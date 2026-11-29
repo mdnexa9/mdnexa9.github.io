@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buying an HTML5 game template: what you actually get — MD Nexa</title>
+<meta name="description" content="A buyer's checklist for HTML5 game templates: what the licence should say, why dependencies rot, how the Play Store wrap works, and the questions to ask before paying.">
+<link rel="canonical" href="https://mdnexa.online/articles/html5-game-template-buyers-guide/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Buying an HTML5 game template: what you actually get">
+<meta property="og:description" content="The licence, the dependencies, the Play Store wrap — and the questions worth asking before you pay for a game template.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+article.prose pre{background:#0b0e1a;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:22px 0}
+article.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+article.prose p code,article.prose li code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:.92em}
+article.prose h2{margin-top:44px}
+article.prose table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14.5px}
+article.prose th,article.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+article.prose th{color:#9aa6c4;font-weight:600}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Buying an HTML5 game template: what you actually get","datePublished":"2026-11-29","author":{"@type":"Organization","name":"MD Nexa"},"publisher":{"@type":"Organization","name":"MD Nexa"},"mainEntityOfPage":"https://mdnexa.online/articles/html5-game-template-buyers-guide/"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Writing · November 2026</p>
+<h1 class="display">Buying a game template?<br><em>Read the licence first.</em></h1>
+<p class="lead">Most templates are sold on a screenshot. What actually decides whether you can ship the thing is the licence, the dependency list, and whether the code still runs in two years.</p>
+</div></section>
+
+<article class="prose"><div class="wrap">
+
+<h2>The screenshot is not the product</h2>
+<p>A marketplace listing shows you a game that looks finished. It does not show you whether the physics are frame-rate dependent, whether the art is licensed for commercial use, or whether the seller can resell the same template to nine hundred other people who then compete with you in the same store category.</p>
+<p>None of that is dishonest — it is just not photographed. So the useful question is not “does it look good?” but “what exactly do I own after paying?”</p>
+
+<h2>Four questions that separate a usable kit from a demo</h2>
+<p><strong>1. What does the licence let you do?</strong> The phrase to look for is <em>commercial use permitted</em>, and the sentence to look for is what it forbids. A sane licence allows unlimited commercial projects, client work included, and forbids one thing only: reselling the template itself as a template. If the licence says “personal use only”, your Shopify game is a violation on launch day.</p>
+<p><strong>2. How many files do I have to understand?</strong> A template with forty files and a bundler means you now maintain a build system you did not want. A template with five folders, each holding an HTML file and a JavaScript file, means you can find the line that sets the speed.</p>
+<p><strong>3. What breaks when the seller disappears?</strong> If the code needs a CDN, a licence server, an API key or the seller's own backend, then their outage is your outage. Static files have no such failure mode: copy them to any host and they run.</p>
+<p><strong>4. Is there a refund policy with a human on the other end?</strong> Thirty days, reply to the receipt, no interrogation. A seller who will not say that in writing is telling you something.</p>
+
+<h2>Dependencies rot faster than code</h2>
+<p>The most common way a paid template becomes worthless is not a bug — it is <code>npm install</code> failing two years later because a transitive dependency published a breaking change or was unpublished entirely. The game code never changed; the lockfile did.</p>
+<p>That is the entire argument for vanilla JavaScript in a small kit: no <code>package.json</code>, nothing to install, nothing to audit on a Tuesday because a maintainer you have never met shipped a major version.</p>
+<pre><code># What you want to see in the ZIP
+folder/
+  index.html      ← open this, the game runs
+  game.js         ← the whole game, readable
+  style.css       ← colours and layout
+
+# What you do not want to see
+package.json  node_modules/  webpack.config.js  .env</code></pre>
+
+<h2>The hard part is not the game, it is the store</h2>
+<p>Shipping to Google Play from HTML5 is a WebView wrapper: Capacitor or a small Android activity pointing at your <code>index.html</code>. That part is genuinely twenty minutes. What actually costs weeks is everything around it — the signed bundle, the icon set, the privacy policy, the data-safety form, the closed testing track Google now requires for new personal developer accounts, and the rejection email that arrives because the game referenced a permission it never used.</p>
+<p>A good kit documents that sequence. A template that stops at “here is the code” leaves you to discover the rest in the review queue.</p>
+
+<h2>What a cheap kit should and should not include</h2>
+<table>
+<tr><th>Should include</th><th>Reason</th></tr>
+<tr><td>Readable, unminified source</td><td>You are buying code to change, not a black box</td></tr>
+<tr><td>Written commercial licence</td><td>The whole point of paying is legal clarity</td></tr>
+<tr><td>Launcher page for the set</td><td>Five games are worth more than one in a portfolio</td></tr>
+<tr><td>A shipping guide to the store</td><td>That is where projects actually die</td></tr>
+<tr><td>Customisation notes</td><td>Recolour, retune difficulty, rename — in ten minutes</td></tr>
+</table>
+<p>And things that should raise an eyebrow: a price so low that support cannot exist, art with no stated licence, code that only runs on the seller's demo domain, or a “lifetime updates” promise with no version history.</p>
+
+<h2>The test I would run before paying</h2>
+<p>Ask the seller for one file. Not a demo video, one JavaScript file from the ZIP. If they send it, you can judge style, comment quality and whether the loop is a real game loop. If they refuse, you have learned the answer for free.</p>
+<p>And ask what happens on refund. A seller who answers both questions in an hour is a seller whose template you can buy.</p>
+
+<h2>Where our kit fits in this</h2>
+<p>The <strong>MD Nexa Game Kit</strong> is five vanilla-JS games — Stack Tower, Color Sort, Arrow Out, 2048, Neon Dodge — in about 1,500 lines with a launcher page, a customisation guide, a Play Store shipping guide and a commercial licence. No dependencies, no build step, no network requests. If the checklist above is the one you would use anyway, it is built to pass it.</p>
+<p><a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20">Game Kit — $39, or $31.20 with code LAUNCH20</a></p>
+<p style="opacity:.65;font-size:14px;margin-top:18px">30-day refund. One-time price. Read the <a href="/store/">store page</a> for the full terms, or the <a href="/articles/html5-games-no-build-step/">technical write-up</a> for the code itself.</p>
+</div></article>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></div>
+<div><h4>Products</h4><a href="https://nexa1.gumroad.com/l/game-kit">Game Kit — $39</a><a href="https://nexa1.gumroad.com/l/landing-kit">Landing Kit — $29</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · Kits on Gumroad.</span></div></div></footer>
+</body>
+</html>
