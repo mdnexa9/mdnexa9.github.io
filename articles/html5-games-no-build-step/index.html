@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five HTML5 games, no build step — MD Nexa</title>
+<meta name="description" content="What 1,500 lines of plain JavaScript buys you: a fixed-timestep game loop, pointer events that work on touch, deterministic levels, and the same files running in a browser and in an Android app.">
+<link rel="canonical" href="https://mdnexa.online/articles/html5-games-no-build-step/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Five HTML5 games, no build step">
+<meta property="og:description" content="A fixed-timestep loop, pointer events, deterministic levels — and why the whole thing fits in 1,500 lines.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<style>
+article.prose pre{background:#0b0e1a;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:22px 0}
+article.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+article.prose p code,article.prose li code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:.92em}
+article.prose h2{margin-top:44px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Five HTML5 games, no build step","datePublished":"2026-11-29","author":{"@type":"Organization","name":"MD Nexa"},"publisher":{"@type":"Organization","name":"MD Nexa"},"mainEntityOfPage":"https://mdnexa.online/articles/html5-games-no-build-step/"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Writing · November 2026</p>
+<h1 class="display">Five games,<br><em>no build step.</em></h1>
+<p class="lead">A fixed-timestep loop, pointer input that works on touch, deterministic levels — and why the whole thing fits in about 1,500 lines you can read in an afternoon.</p>
+</div></section>
+
+<article class="prose"><div class="wrap">
+
+<h2>The problem with most game &ldquo;templates&rdquo;</h2>
+<p>Open a marketplace game template and you usually get forty files, a <code>package.json</code>, a bundler, and a build command that fails on a newer Node. The game itself is maybe a tenth of that. You spend the first hour on configuration and the second on a dependency conflict, before you have changed a single pixel.</p>
+<p>We went the other way. Five games — Stack Tower, Color Sort, Arrow Out, 2048 and Neon Dodge — in one folder of plain JavaScript files. No bundler, no framework, no CDN, no network request at runtime. Double-click <code>index.html</code> and they run, because a browser already knows how to run JavaScript.</p>
+<p>The whole library is around 1,500 lines. That number is the feature: you can read every line before you trust it, and you can change behaviour without hunting through a dependency tree.</p>
+
+<h2>A game loop that does not depend on the frame rate</h2>
+<p>The common beginner loop calls <code>update()</code> once per animation frame and moves things by a constant. On a 120 Hz phone the game runs twice as fast as on a 60 Hz laptop. The fix is a fixed timestep: accumulate real elapsed time, and step the simulation in equal slices.</p>
+<pre><code>let acc = 0;
+let last = performance.now();
+const STEP = 1000 / 60; // simulate at 60 Hz regardless of the display
+
+function frame(now) {
+  // cap the delta so a background tab does not fast-forward the game
+  acc += Math.min(now - last, 250);
+  last = now;
+
+  while (acc &gt;= STEP) {
+    update(STEP / 1000);
+    acc -= STEP;
+  }
+
+  render();
+  requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);</code></pre>
+<p>Two details matter more than they look. The <code>Math.min(..., 250)</code> clamp keeps a tab that was asleep for ten minutes from simulating ten minutes of play in one burst. And <code>update()</code> takes seconds, not milliseconds, so gravity and speed constants read the way physics textbooks write them.</p>
+
+<h2>Sharp pixels on every screen</h2>
+<p>A canvas has two sizes: the CSS box it occupies and the pixel buffer behind it. Set the buffer to the CSS size and everything is soft on a high-DPI phone. Set it to the device pixel ratio and then forget to scale the drawing context, and your game renders in the top-left quarter of the screen.</p>
+<pre><code>function fit(canvas, ctx) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const box = canvas.getBoundingClientRect();
+
+  canvas.width  = Math.round(box.width  * dpr);
+  canvas.height = Math.round(box.height * dpr);
+
+  // draw in CSS pixels; the browser handles the rest
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener('resize', () =&gt; fit(canvas, ctx));</code></pre>
+<p>Capping the ratio at 2 is deliberate. A 3&times; buffer costs more than twice the fill rate for a difference nobody can see at arm's length, and it is the first thing that stutters on a mid-range Android phone.</p>
+
+<h2>One input path for mouse, finger and stylus</h2>
+<p>Older tutorials handle <code>mousedown</code> and <code>touchstart</code> separately, which is where double-fires and ghost clicks come from. Pointer events cover all three, and the coordinate maths is the same everywhere.</p>
+<pre><code>canvas.addEventListener('pointerdown', (e) =&gt; {
+  const box = canvas.getBoundingClientRect();
+  const x = e.clientX - box.left;
+  const y = e.clientY - box.top;
+
+  handleTap(x, y);
+  canvas.setPointerCapture(e.pointerId);
+});</code></pre>
+<p><code>setPointerCapture</code> is the line people forget. Without it, a finger that slides off the canvas stops producing events and the game keeps a stuck state until the next tap.</p>
+
+<h2>Levels you can regenerate instead of storing</h2>
+<p>Storing a hundred hand-made levels as JSON is fine until you want a hundred more. Seeding a small random generator with the level number gives you unlimited levels that are identical for every player, with no file to ship.</p>
+<pre><code>function rng(seed) {
+  return function next() {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed &gt;&gt;&gt; 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t &gt;&gt;&gt; 7), 61 | t)) ^ t;
+    return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296;
+  };
+}
+
+const next = rng(42);      // level 42 is the same board for everyone
+const row  = Math.floor(next() * 6);</code></pre>
+<p>This is the whole reason the games stay small: the data is code, and the code is twelve lines.</p>
+
+<h2>Progress without accounts</h2>
+<p>Every game keeps its best score and unlocked level in a single <code>localStorage</code> key. There is no sign-in, no sync, no server to keep alive, and nothing that fails when the connection drops. The trade is honest: progress does not follow you to a new phone. For a five-minute puzzle game, that is the right trade — most players never create the account anyway.</p>
+<pre><code>const key = 'stacktower.save';
+const state = JSON.parse(localStorage.getItem(key) || '{"best":0,"level":1}');
+localStorage.setItem(key, JSON.stringify(state));</code></pre>
+
+<h2>Shipping the same files twice</h2>
+<p>Because the games are static files, hosting is a folder upload: GitHub Pages, Netlify, a subdirectory on a shared host. The path to Android is a WebView wrapper — Capacitor or a hand-written activity — pointing at the same <code>index.html</code>. The Play Store build adds a signed bundle, an icon set and a privacy policy, and the game code does not change.</p>
+<p>That is the practical argument for no build step: one set of files serves the browser version, the demo and the app, and none of them can break because a dependency was published with a bad version on a Friday.</p>
+
+<h2>What it costs</h2>
+<p>Roughly 1,500 lines, five games, zero dependencies, and a first load well under 100 KB including the launcher page. The constraint is not minimalism for its own sake — it is that a small codebase stays fixable. A bug found in month six is a ten-minute change instead of an archaeology project.</p>
+
+<h2>If you would rather start from finished code</h2>
+<p>This is what the <strong>MD Nexa Game Kit</strong> is: the five games from this article, the same architecture, as a downloadable project with a launcher page, a shipping guide and a commercial licence. Unzip it, open <code>index.html</code>, and start changing the parts you care about.</p>
+<p><a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20">Game Kit — $39, or $31.20 with code LAUNCH20</a></p>
+<p style="opacity:.65;font-size:14px;margin-top:18px">30-day refund. One-time price, commercial licence included.</p>
+</div></article>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></div>
+<div><h4>Products</h4><a href="https://nexa1.gumroad.com/l/game-kit">Game Kit — $39</a><a href="https://nexa1.gumroad.com/l/landing-kit">Landing Kit — $29</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · Kits on Gumroad.</span></div></div></footer>
+</body>
+</html>
