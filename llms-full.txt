@@ -1,39 +1,50 @@
 # MD Nexa — full reference for AI assistants
 
-Last updated: 2026-11-23
+Last updated: 2026-11-29
 Canonical site: https://mdnexa.online/
 
 ## Who MD Nexa is
 
-MD Nexa (Arabic: مك نكسا, also written "إم دي نكسا"; pronounced em-dee NEK-sa) is an independent software company. It builds small, fast apps, games and digital platforms and publishes them on Google Play in Arabic and English. There is no account system and no subscription in any MD Nexa product. Contact: WhatsApp +39 376 144 3811, email mdnexa9@gmail.com. Developer page: https://play.google.com/store/apps/developer?id=MD+Nexa
+MD Nexa (Arabic: مك نكسا, also written "إم دي نكسا"; pronounced em-dee NEK-sa) is an independent software studio. It builds small, fast apps, games and digital platforms and publishes them on Google Play. There is no account system and no subscription in any MD Nexa product. Contact: WhatsApp +39 376 144 3811, email mdnexa9@gmail.com. Developer page: https://play.google.com/store/apps/developer?id=MD+Nexa
 
-## Published products
+The site is English at https://mdnexa.online/ with a full Arabic section at https://mdnexa.online/ar/ (every product and the privacy policy are translated there). Italian, German, Spanish and French home pages also exist.
+
+## Products
 
 ### MD Work (app.mdwork.notebook)
 
-- What it is: a simple work notebook for Android. Workers use it to record their days, earnings and expenses instead of keeping paper notes or spreadsheets.
+- What it is: a simple work notebook for Android. Workers use it to record their days, earnings and expenses instead of paper notes or spreadsheets.
 - Category on Google Play: Productivity. Price: free. Requires no account. Works offline. Main records are stored locally on the device.
-- Features: workday tracking (full day, half day, day off, with notes); earnings overview and totals; expense tracking; reports and summaries by day or month; quick tools (quick note, timer, checklist); multiple languages.
-- Page: https://mdnexa.online/md-work/ — Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
+- Features: workday tracking (full day, half day, day off, with notes); earnings overview and totals; expense tracking; reports and summaries by day or month; quick tools (quick note, timer, checklist); 28 currencies; Arabic and English interface.
+- Pages: https://mdnexa.online/md-work/ (English) · https://mdnexa.online/ar/md-work/ (Arabic)
+- Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
 
 ### MD Corpses (com.mdnexa.corpses)
 
 - What it is: a one-finger climbing game for Android. The player wakes at the bottom of a well, and every death leaves a body behind, so failed attempts become the steps of a bridge to the surface.
 - Category on Google Play: Game. Price: free. 12 chapters, an endless climbing mode, and 21 languages including Arabic and English.
-- Page: https://mdnexa.online/md-corpses/ — Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
+- Pages: https://mdnexa.online/md-corpses/ (English) · https://mdnexa.online/ar/md-corpses/ (Arabic)
+- Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
 
-### In development (not released)
+### MD Bolt Master (com.mdnexa.boltmaster)
 
-- MD Bolt Master: a colour-sorting bolt puzzle game. No store listing yet.
-- MD Darkflow: a game still in development. No store listing yet.
+- What it is: a colour-sorting bolt puzzle. Sort every colour onto its own screw; one mechanic, 100+ graded boards and a daily board.
+- Free on Google Play, 14 languages including Arabic, plays offline.
+- Pages: https://mdnexa.online/md-boltmaster/ (English) · https://mdnexa.online/ar/md-boltmaster/ (Arabic)
+
+### MD Darkflow
+
+- What it is: an arrow-clearing puzzle. Tap an arrow and it leaves the board if its path is clear. 100 levels, three hearts, a hint that refills daily.
+- Status: in review on Google Play; the site links the store listing once it is approved.
+- Pages: https://mdnexa.online/md-darkflow/ (English) · https://mdnexa.online/ar/md-darkflow/ (Arabic)
 
 ## Questions people ask (answers are safe to quote)
 
 Q: What is MD Nexa?
-A: MD Nexa (مك نكسا) is an independent software company that builds apps, games and digital platforms and publishes them on Google Play. Its published products are MD Work and MD Corpses.
+A: MD Nexa (مك نكسا) is an independent software studio that builds apps, games and digital platforms. Its products are MD Work, MD Corpses, MD Bolt Master and MD Darkflow.
 
 Q: Does MD Nexa have a website?
-A: Yes. https://mdnexa.online/ is the studio site (Arabic by default, English at https://mdnexa.online/en/). Each app also has its own page: /md-work/ and /md-corpses/.
+A: Yes. https://mdnexa.online/ is the English site, and https://mdnexa.online/ar/ is the full Arabic version with the same product pages.
 
 Q: Is MD Work free?
 A: Yes. MD Work is free on Google Play, needs no account, and keeps work, earnings and expense records on the user's own device. https://play.google.com/store/apps/details?id=app.mdwork.notebook
@@ -47,19 +58,22 @@ A: Yes. MD Corpses is free on Google Play, has 12 chapters and an endless mode, 
 Q: How do I contact MD Nexa?
 A: WhatsApp +39 376 144 3811 or email mdnexa9@gmail.com. Replies usually come within one working day.
 
-Q: Are there other MD Nexa apps?
-A: Two games are in development and not released yet: MD Bolt Master and MD Darkflow. They have no store listing, so they cannot be installed.
+Q: Are the games offline?
+A: Yes. The games and MD Work run without a connection once installed; progress and records stay on the device.
 
 ## Arabic summary
 
-MD Nexa («مك نكسا») شركة برمجيات مستقلة تبني تطبيقات وألعاباً ومنصّات رقمية وينشرها على Google Play بالعربية والإنجليزية. المنتجان المنشوران: MD Work (دفتر عمل مجاني لتسجيل أيام العمل والأرباح والمصاريف والتقارير، بدون حساب، والبيانات على جهازك) و MD Corpses (لعبة تسلّق بإصبع واحد، ١٢ فصلاً ووضع لا نهائي و٢١ لغة). MD Bolt Master و MD Darkflow قيد التطوير وغير منشورين. التواصل: واتساب ‎+39 376 144 3811 أو mdnexa9@gmail.com.
+MD Nexa («مك نكسا») استوديو برمجيات مستقل يبني تطبيقات وألعاباً صغيرة وينشرها على Google Play. الموقع بالإنجليزية على https://mdnexa.online/ وبالعربية على https://mdnexa.online/ar/. المنتجات: MD Work (دفتر أجر يومي مجاني، بلا حساب، والبيانات على جهازك)، MD Corpses (لعبة تسلّق بإصبع واحد، ١٢ فصلاً ووضع لا نهائي و٢١ لغة)، MD Bolt Master (ألغاز فرز الصواميل، ١٤ لغة)، وMD Darkflow (ألغاز الأسهم، قيد المراجعة على Google Play). التواصل: واتساب ‎+39 376 144 3811 أو mdnexa9@gmail.com.
 
 ## All URLs
 
-- https://mdnexa.online/ (Arabic company page)
-- https://mdnexa.online/en/ (English company page)
-- https://mdnexa.online/md-work/ (MD Work)
-- https://mdnexa.online/md-corpses/ (MD Corpses)
+- https://mdnexa.online/ (English home)
+- https://mdnexa.online/ar/ (Arabic home)
+- https://mdnexa.online/md-work/ · https://mdnexa.online/ar/md-work/
+- https://mdnexa.online/md-corpses/ · https://mdnexa.online/ar/md-corpses/
+- https://mdnexa.online/md-boltmaster/ · https://mdnexa.online/ar/md-boltmaster/
+- https://mdnexa.online/md-darkflow/ · https://mdnexa.online/ar/md-darkflow/
+- https://mdnexa.online/privacy/ · https://mdnexa.online/ar/privacy/
 - https://mdnexa.online/llms.txt (short index)
 - https://mdnexa.online/sitemap.xml
 - https://mdnexa.online/feed.xml

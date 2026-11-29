@@ -1,60 +1,40 @@
 # MD Nexa
 
-> MD Nexa (مك نكسا) is an independent software company. It builds small, fast apps, games and digital platforms and publishes them on Google Play in Arabic and English. No accounts, no subscriptions.
+> MD Nexa (مك نكسا) is an independent software studio. It builds small Android games and tools and publishes them on Google Play. No accounts, no subscriptions, no cloud sync.
 
 ## Products
 
-- [MD Work](https://mdnexa.online/md-work/): work notebook for Android. Tracks workdays, half-days and days off, earnings, expenses, plus daily and monthly reports, quick note, timer and checklist. Free, no account, records stored on the device. Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
-- [MD Corpses](https://mdnexa.online/md-corpses/): one-finger climbing game. 12 chapters, endless mode, 21 languages including Arabic. Free. Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
-  Privacy policy: /md-corpses/privacy/
-- MD Bolt Master: colour-sorting puzzle game, in development, not released yet.
-- MD Darkflow: game in development, not released yet.
-
-## Pages (Arabic)
-
-- [MD Nexa home](https://mdnexa.online/): the company home page — three pillars (original games, digital platforms and services, new projects), product cards, real Google Play screenshots and contact details.
-- [About the company](https://mdnexa.online/company/): MD Nexa as an independent technology company — positioning, pillars, build principles and every product link. Tagline: "Simplicity is our strength."
-- [Services](https://mdnexa.online/services/): client work — Android apps, web platforms and internal tools, games. Written scope before work starts, weekly delivery, fixed price per stage, source code and publishing accounts owned by the client, no lock-in.
-- [Support](https://mdnexa.online/support/): WhatsApp, email, frequently asked questions and per-product help links; replies within one working day.
-- [MD Work page](https://mdnexa.online/md-work/): what the app does, its features and store screenshots.
-- [MD Corpses page](https://mdnexa.online/md-corpses/): how the game plays, its features and store screenshots.
-- [Pay calculation guide](https://mdnexa.online/guide/): how a full day, half day, hourly rate and overtime are calculated, with worked numbers — useful for anyone using MD Work.
-- [Privacy policy](https://mdnexa.online/privacy/): what mdnexa.online and MD Work do with data — records stay on the device, ads by Google AdMob, site analytics.
+- [MD Work](https://mdnexa.online/md-work/): a day-rate notebook for Android. Full days, half days and days off, earnings and expenses, daily and monthly reports, quick note, timer and checklist. Free, no account, records stored on the device. Arabic page: https://mdnexa.online/ar/md-work/ · Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
+- [MD Corpses](https://mdnexa.online/md-corpses/): a one-finger climbing game. 12 chapters, an endless mode, 21 languages including Arabic. Free. Arabic page: https://mdnexa.online/ar/md-corpses/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
+- [MD Bolt Master](https://mdnexa.online/md-boltmaster/): a colour-sorting bolt puzzle. 100+ graded boards, a daily board, 14 languages, plays offline. Arabic page: https://mdnexa.online/ar/md-boltmaster/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster
+- [MD Darkflow](https://mdnexa.online/md-darkflow/): an arrow-clearing puzzle. 100 levels, three hearts, a daily hint. In review on Google Play. Arabic page: https://mdnexa.online/ar/md-darkflow/
 
 ## Pages (English)
 
-- [MD Nexa, English](https://mdnexa.online/en/): the home page in English, with the same pillars and products.
-- [About the company, English](https://mdnexa.online/en/company/) · [Services, English](https://mdnexa.online/en/services/) · [Support, English](https://mdnexa.online/en/support/).
-- [MD Work, English](https://mdnexa.online/en/md-work/): the app in English, with features and store screenshots.
-- [MD Corpses, English](https://mdnexa.online/en/md-corpses/): the game in English, with how it plays and store screenshots.
-- [Privacy policy, English](https://mdnexa.online/en/privacy/): the same policy in English, also published in Italian at https://mdnexa.online/it/privacy/.
+- [Home](https://mdnexa.online/): the studio front page — products, direction, the studio rules and short answers.
+- [Studio](https://mdnexa.online/studio/) · [Brand](https://mdnexa.online/brand/) · [Contact](https://mdnexa.online/contact/) · [Privacy](https://mdnexa.online/privacy/)
+- [Company](https://mdnexa.online/en/company/) · [Services](https://mdnexa.online/en/services/) · [Support](https://mdnexa.online/en/support/)
+- [Pay guide](https://mdnexa.online/en/guide/) · [Articles](https://mdnexa.online/en/articles/) · [Work hours](https://mdnexa.online/en/work-hours/)
+- [Work hours tracker](https://mdnexa.online/en/work-hours-tracker/) · [Hourly wage calculator](https://mdnexa.online/en/hourly-wage-calculator/) · [Overtime pay calculator](https://mdnexa.online/en/overtime-pay-calculator/) · [Day rate vs hourly rate](https://mdnexa.online/en/day-rate-vs-hourly-rate/) · [Unpaid wages](https://mdnexa.online/en/unpaid-wages/) · [Work time record](https://mdnexa.online/en/work-time-record/)
 
-## Articles
+## Pages (Arabic)
 
-- [حساب ساعات العمل](https://mdnexa.online/hisab-saat-al-amal/) (Arabic): converting clock-in and clock-out times into paid hours, with the break deducted, minutes as decimals, weekly totals and overtime.
-- [أجر الساعة من الراتب الشهري](https://mdnexa.online/ajr-al-sa-a/) (Arabic): monthly salary to hourly rate, the four divisors in use (208, 174, 176, 240) and why the divisor changes the rate by up to 20%.
-- [كم ساعة عمل في الشهر](https://mdnexa.online/saat-al-amal-fi-al-shahr/) (Arabic): where 208, 174, 176 and 240 come from, and how to count a real month's hours.
-- [حساب الساعات الإضافية](https://mdnexa.online/saat-idafiya/) (Arabic): overtime = hours over the normal week × hourly rate × multiplier, with a worked week and the common multipliers.
-- [تأخر الراتب](https://mdnexa.online/ajr-mutaakhkhir/) (Arabic): evidence to keep, a first written message, a claim template, internal escalation and the labour authority step.
-- [Work hours tracker](https://mdnexa.online/en/work-hours-tracker/): the fields a tracker needs and the one-minute daily routine.
-- [Hourly wage calculator](https://mdnexa.online/en/hourly-wage-calculator/): formulas and worked examples for hours × rate.
-- [Overtime pay calculator](https://mdnexa.online/en/overtime-pay-calculator/): base rate, multiplier and hours, with time-and-a-half examples.
-- [Day rate or hourly rate](https://mdnexa.online/en/day-rate-vs-hourly-rate/): converting one into the other and the break-even hours.
-- [Unpaid wages](https://mdnexa.online/en/unpaid-wages/): what to do when pay is late.
-- [Registro ore lavorate](https://mdnexa.online/it/registro-ore-lavorate/) · [Paga oraria](https://mdnexa.online/it/paga-oraria/) · [Ore non pagate](https://mdnexa.online/it/ore-non-pagate/) (Italian).
+- [الرئيسية](https://mdnexa.online/ar/): المنتجات والاتجاه وقواعد الاستوديو وأسئلة متكررة.
+- [من نحن](https://mdnexa.online/company/) · [الخدمات](https://mdnexa.online/services/) · [الدعم](https://mdnexa.online/support/) · [الخصوصية](https://mdnexa.online/ar/privacy/)
+- [دليل الأجر](https://mdnexa.online/guide/) · [المقالات](https://mdnexa.online/articles/) · [ساعات العمل](https://mdnexa.online/work-hours/) · [الألعاب](https://mdnexa.online/games/)
+- [حساب ساعات العمل](https://mdnexa.online/hisab-saat-al-amal/) · [أجر الساعة](https://mdnexa.online/ajr-al-sa-a/) · [ساعات الشهر](https://mdnexa.online/saat-al-amal-fi-al-shahr/) · [الساعات الإضافية](https://mdnexa.online/saat-idafiya/) · [تأخر الراتب](https://mdnexa.online/ajr-mutaakhkhir/)
+
+## Other languages
+
+- Italian: https://mdnexa.online/it/ · privacy https://mdnexa.online/it/privacy/
+- German: https://mdnexa.online/de/ · Spanish: https://mdnexa.online/es/ · French: https://mdnexa.online/fr/
 
 ## Reference
 
-- [Full text for assistants](https://mdnexa.online/llms-full.txt): every product fact and answer in one file.
-- [Sitemap](https://mdnexa.online/sitemap.xml) · [Feed](https://mdnexa.online/feed.xml)
+- [Full text for assistants](https://mdnexa.online/llms-full.txt) · [Sitemap](https://mdnexa.online/sitemap.xml) · [Feed](https://mdnexa.online/feed.xml)
 
 ## Contact
 
 - WhatsApp: +39 376 144 3811
 - Email: mdnexa9@gmail.com
 - Developer page: https://play.google.com/store/apps/developer?id=MD+Nexa
-
-## Games
-- MD Darkflow: https://mdnexa.online/md-darkflow/ (Play: https://play.google.com/store/apps/details?id=com.mdnexa.Darkflow)
-- MD Bolt Master: https://mdnexa.online/md-boltmaster/ (Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster)
-- Games hub and guides: https://mdnexa.online/games/

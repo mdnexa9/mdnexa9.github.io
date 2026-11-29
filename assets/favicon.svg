@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="MD Nexa">
-  <rect width="120" height="120" rx="27" fill="#0a0e1a"/>
   <defs>
-    <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee0ff"/><stop offset="1" stop-color="#4c7cf5"/></linearGradient>
-    <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#a274ff"/></linearGradient>
-    <linearGradient id="f3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa8f0"/><stop offset="1" stop-color="#7c5bf6"/></linearGradient>
+    <radialGradient id="bgGlow" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#1b2150"/>
+      <stop offset="0.55" stop-color="#0b0d1c"/>
+      <stop offset="1" stop-color="#06070f"/>
+    </radialGradient>
+    <linearGradient id="gradL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43c9f7"/><stop offset="1" stop-color="#3d7bf0"/></linearGradient>
+    <linearGradient id="gradR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b73f2"/><stop offset="1" stop-color="#8b5cf0"/></linearGradient>
+    <linearGradient id="gradM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7ef2"/><stop offset="1" stop-color="#6a5ae0"/></linearGradient>
   </defs>
-  <rect x="22" y="34" width="21" height="52" rx="10.5" fill="url(#f1)"/>
-  <rect x="77" y="22" width="21" height="64" rx="10.5" fill="url(#f2)"/>
-  <g transform="rotate(38 60 56)"><rect x="41" y="35" width="32" height="21" rx="10.5" fill="url(#f3)"/></g>
+  <rect width="120" height="120" rx="27" fill="url(#bgGlow)"/>
+  <circle cx="60" cy="54" r="50.4" fill="none" stroke="#4a56c8" stroke-opacity="0.16" stroke-width="0.72"/>
+  <g transform="translate(18 18.799999999999997) scale(0.2)">
+    <rect x="0" y="85" width="98" height="327" rx="26" fill="url(#gradL)"/>
+    <rect x="322" y="0" width="98" height="330" rx="26" fill="url(#gradR)"/>
+    <path d="M123 119Q123 95 144.9 104.81L264.1 158.19Q286 168 286 192L286 249Q286 273 264.1 263.19L144.9 209.81Q123 200 123 176Z" fill="url(#gradM)"/>
+  </g>
 </svg>
