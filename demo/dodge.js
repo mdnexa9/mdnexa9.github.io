@@ -10,6 +10,7 @@
   var bestEl = document.getElementById('best');
   var ov = document.getElementById('ov');
   var ovScore = document.getElementById('ovScore');
+  var intro = document.getElementById('intro');
 
   var W = 360, H = 640;
   var BLOCK_COLORS = ['#4ed5ff', '#7b8cf8', '#9e6df7', '#f7a26d', '#5ce0b0', '#ff7ba8'];
@@ -51,9 +52,12 @@
     scoreEl.textContent = '0';
     bestEl.textContent = String(best);
     ov.classList.add('hide');
-    var intro = document.getElementById('intro');
-    if (intro) intro.classList.add('hide');
     last = 0;
+  }
+
+  function begin() {
+    if (intro) intro.classList.add('hide');
+    reset();
   }
 
   function spawn() {
@@ -196,8 +200,7 @@
   window.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
     if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
-    if (e.key === 'Enter' && state === 'over') reset();
-    if (e.key === 'Enter' && state === 'ready') reset();
+    if (e.key === 'Enter' && (state === 'over' || state === 'ready')) begin();
     if (e.key === ' ') e.preventDefault();
   });
   window.addEventListener('keyup', function (e) {
@@ -207,7 +210,7 @@
 
   document.getElementById('again').addEventListener('click', reset);
   var startBtn = document.getElementById('startDemo');
-  if (startBtn) startBtn.addEventListener('click', reset);
+  if (startBtn) startBtn.addEventListener('click', begin);
   window.addEventListener('resize', function () { resize(); draw(); });
 
   resize();
