@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2048 — a free browser game by MD Nexa</title>
+<meta name="description" content="The sliding tile classic, free in your browser. Swipe or use the arrow keys; your best score is kept on the device.">
+<style>
+:root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#05060c;color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;-webkit-user-select:none;user-select:none}
+.hud{width:min(100%,400px);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hud b{display:block;font-size:20px;color:var(--text);letter-spacing:0;text-transform:none}
+.stage{position:relative;width:min(100%,400px);touch-action:none}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#0d1120;border:1px solid var(--line);border-radius:20px;padding:9px}
+.cell{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:clamp(18px,5.6vw,28px);letter-spacing:-.02em;transition:background .12s ease,color .12s ease}
+.t2{background:#2b3554;color:#dfe6ff}
+.t4{background:#33406b;color:#eef1f9}
+.t8{background:#3f5bb8;color:#fff}
+.t16{background:#4a6bd6;color:#fff}
+.t32{background:#5b7ef0;color:#fff}
+.t64{background:#7b8cf8;color:#fff}
+.t128{background:#9e6df7;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t256{background:#b45fe8;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t512{background:#d156d6;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t1024{background:#f06fc0;color:#1b0a16;font-size:clamp(14px,4.4vw,21px)}
+.t2048{background:#4ed5ff;color:#04202c;font-size:clamp(14px,4.4vw,21px);box-shadow:0 0 26px -4px #4ed5ff}
+.pop{animation:pop .16s ease}
+@keyframes pop{from{transform:scale(.82)}to{transform:scale(1)}}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,6,12,.92);border-radius:20px;text-align:center;padding:20px}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:24px}
+.ov .big{font-size:42px;font-weight:750;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.ov p{margin:0;color:var(--muted)}
+button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:11px 22px;background:var(--grad);color:#08101f;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
+.hint{margin:0;color:#6f7a96;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="hud">
+  <div>Score<b id="score">0</b></div>
+  <div style="text-align:right">Best<b id="best">0</b></div>
+</div>
+<div class="stage">
+  <div id="board"></div>
+  <div id="ov" class="ov hide">
+    <h2>No moves left</h2>
+    <div class="big" id="ovScore">0</div>
+    <p>score</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button id="again">Play again</button>
+      <a class="back" href="/play/">All games</a>
+    </div>
+  </div>
+</div>
+<div style="display:flex;gap:10px"><button class="ghost" id="restart">Restart</button></div>
+<p class="hint">Swipe or use the arrow keys to slide the tiles.</p>
+<script src="game.js"></script>
+</body>
+</html>
