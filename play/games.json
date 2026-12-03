@@ -2000,5 +2000,44 @@
   "score": 3.5,
   "blurb": "A puzzle game that teaches quantum computing by making you build the circuits.",
   "own": false
+ },
+ {
+  "title": "Astray",
+  "slug": "astray",
+  "url": "https://wwwtyro.github.io/Astray/",
+  "license": "Unlicense",
+  "license_full": "Unlicense",
+  "repo": "https://github.com/wwwtyro/Astray",
+  "author": "wwwtyro",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "A first-person WebGL maze where you steer a marble out of a wooden labyrinth. No score, no timer — only the walls.",
+  "own": false
+ },
+ {
+  "title": "Radius Raid",
+  "slug": "radius-raid",
+  "url": "https://jackrugile.com/radius-raid/",
+  "license": "MIT",
+  "license_full": "MIT",
+  "repo": "https://github.com/jackrugile/radius-raid-js13k",
+  "author": "jackrugile",
+  "category": "shooter",
+  "score": 4.0,
+  "blurb": "A small twin-stick space shooter: hold to fire, survive the ring of enemies, keep an eye on the radar.",
+  "own": false
+ },
+ {
+  "title": "Clumsy Bird",
+  "slug": "clumsy-bird",
+  "url": "https://ellisonleao.github.io/clumsy-bird/",
+  "license": "GPL-3.0",
+  "license_full": "GPL-3.0",
+  "repo": "https://github.com/ellisonleao/clumsy-bird",
+  "author": "ellisonleao",
+  "category": "action",
+  "score": 3.5,
+  "blurb": "The one-button flyer: tap to flap and slip between the pipes. A MelonJS remake of the flappy classic.",
+  "own": false
  }
 ]
