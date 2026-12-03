@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Play — MD Nexa browser games</title>
-<meta name="description" content="Two free browser games by MD Nexa: Neon Dodge and 2048. No install, no account, works offline.">
+<meta name="description" content="Free browser games by MD Nexa: Neon Dodge and 2048. No install, no account, no download.">
 <style>
 :root{--ink:#05060c;--panel:#0a0d18;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
 *{box-sizing:border-box}
@@ -12,7 +12,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 -apple-syst
 a{color:inherit;text-decoration:none}
 .wrap{max-width:880px;margin:0 auto;padding:48px 22px}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
-p.lead{color:var(--muted);margin:0 0 34px;max-width:56ch}
+p.lead{color:var(--muted);margin:0 0 26px;max-width:56ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:#3b4a74;transform:translateY(-2px)}
@@ -20,22 +20,32 @@ p.lead{color:var(--muted);margin:0 0 34px;max-width:56ch}
 .kind{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7c87a4}
 .card p.d{margin:0;color:var(--muted);font-size:15px}
 .go{display:inline-block;margin-top:14px;font-weight:650;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-footer{margin-top:44px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+.search{display:flex;margin:0 0 22px}
+.search input{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px 18px;font:inherit;font-size:15px}
+.search input::placeholder{color:#7c87a4}
+.search input:focus{outline:none;border-color:#3d4d78}
+.empty{color:var(--muted);font-size:15px;margin:0}
+footer{margin-top:44px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
 footer a{color:#9fb0ff}
 </style>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
 <body>
 <main class="wrap">
 <p style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#8b96b4;margin:0 0 26px"><a href="/" style="color:#9fb0ff">MD Nexa</a><span>·</span><a href="/products/" style="color:#9fb0ff">All products</a><span>·</span><span>Browser games</span></p>
-<h1>Two games you can play right now.</h1>
+<h1>Games you can play right now.</h1>
 <p class="lead">Both are free, run in the browser, and need no install, account or network once loaded. One HTML file each, plain JavaScript.</p>
-<div class="grid">
-  <a class="card" href="/play/dodge/"><p class="kind">Reflex</p><h2>Neon Dodge</h2><p class="d">Drag or use the arrow keys to dodge falling blocks that speed up the longer you survive.</p><span class="go">Play →</span></a>
-  <a class="card" href="/play/2048/"><p class="kind">Numbers</p><h2>2048</h2><p class="d">The sliding tile classic. Swipe or arrow keys; your best score is kept on your device.</p><span class="go">Play →</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the games — dodge, numbers…" aria-label="Search browser games"></div>
+<div class="grid" id="grid">
+  <a class="card" data-name="neon dodge reflex arcade dodge blocks survive" href="/play/dodge/"><p class="kind">Reflex</p><h2>Neon Dodge</h2><p class="d">Drag or use the arrow keys to dodge falling blocks that speed up the longer you survive.</p><span class="go">Play →</span></a>
+  <a class="card" data-name="2048 numbers puzzle tiles merge sliding classic" href="/play/2048/"><p class="kind">Numbers</p><h2>2048</h2><p class="d">The sliding tile classic. Swipe or arrow keys; your best score is kept on your device.</p><span class="go">Play →</span></a>
 </div>
+<p class="empty" id="empty" hidden>No game matches that word — try “dodge” or “numbers”.</p>
 <footer>
-  Made by <a href="/">MD Nexa</a> · the full source of these games, plus three more, is the <a href="https://nexa1.gumroad.com/l/game-kit">Game Kit</a>.
+  Made by <a href="/">MD Nexa</a> · all products are on <a href="/products/">one page</a> · the full source of these games, plus three more, is the <a href="https://nexa1.gumroad.com/l/game-kit">Game Kit</a>. Free games and apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
 </footer>
 </main>
+<script>(function(){var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('#grid .card')),empty=document.getElementById('empty');
+function render(){var t=q.value.trim().toLowerCase(),n=0;items.forEach(function(el){var ok=!t||el.getAttribute('data-name').indexOf(t)>-1;el.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+q.addEventListener('input',render);render();})();</script>
 </body>
 </html>
