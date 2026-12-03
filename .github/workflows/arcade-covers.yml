@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "play/games.txt"
+      - "play/games*.txt"
       - ".github/scripts/arcade_build.py"
       - ".github/scripts/arcade_covers.py"
       - ".github/workflows/arcade-covers.yml"
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the arcade page from the data file
+      - name: Build the arcade page from the data files
         run: python .github/scripts/arcade_build.py
       - name: Install browser and image tools
         run: |
