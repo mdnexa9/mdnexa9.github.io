@@ -1,0 +1,3 @@
+Astray|action|4.5|Unlicense|https://wwwtyro.github.io/Astray/|https://github.com/wwwtyro/Astray|A first-person WebGL maze where you steer a marble out of a wooden labyrinth. No score, no timer — only the walls.
+Radius Raid|shooter|4.0|MIT|https://jackrugile.com/radius-raid/|https://github.com/jackrugile/radius-raid-js13k|A small twin-stick space shooter: hold to fire, survive the ring of enemies, keep an eye on the radar.
+Clumsy Bird|action|3.5|GPL-3.0|https://ellisonleao.github.io/clumsy-bird/|https://github.com/ellisonleao/clumsy-bird|The one-button flyer: tap to flap and slip between the pipes. A MelonJS remake of the flappy classic.

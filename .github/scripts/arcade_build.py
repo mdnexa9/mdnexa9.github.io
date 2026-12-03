@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build play/index.html and play/games.json from play/games.txt.
+"""Build play/index.html and play/games.json from play/games.txt (+ extras).
 
 Run by .github/workflows/arcade-covers.yml so the arcade page is regenerated
-from the data file (no hand-edited HTML). games.txt rows are
+from the data files (no hand-edited HTML). Each row is
     title|category|score|licence|url|source repo|blurb
+Rows in play/games-extra*.txt are appended, so a game can be added without
+rewriting the main list.
 """
 import json, html, re, pathlib
 
@@ -11,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 if not (ROOT / "play").is_dir():
     ROOT = pathlib.Path(__file__).resolve().parent
 DATA_FILE = ROOT / "play" / "games.txt"
+EXTRA_FILES = sorted((ROOT / "play").glob("games-extra*.txt"))
 OUT_HTML = ROOT / "play" / "index.html"
 OUT_JSON = ROOT / "play" / "games.json"
 
@@ -43,18 +46,18 @@ def licence_short(l):
 
 
 def load():
-    games, seen = [], set()
-    for raw in DATA_FILE.read_text(encoding="utf-8").splitlines():
+    games, seen, rows = [], set(), []
+    for path in [DATA_FILE] + EXTRA_FILES:
+        if path.exists():
+            rows += path.read_text(encoding="utf-8").splitlines()
+    for raw in rows:
         raw = raw.strip()
         if not raw or raw.startswith("#"):
             continue
         parts = (raw.split("|") + [""] * 7)[:7]
         title, cat, score, lic, url, repo, blurb = [p.strip() for p in parts]
         own = url.startswith("/play/")
-        if own:
-            slug = url.strip("/").split("/")[-1]
-        else:
-            slug = slugify(title)
+        slug = url.strip("/").split("/")[-1] if own else slugify(title)
         if not own and not lic:
             raise SystemExit("no licence for " + title)
         base, n = slug, 2
@@ -110,10 +113,11 @@ def main():
     sections = ['<section class="group" id="g-own">\n<div class="group-head"><h2>Built by MD Nexa</h2><span>Our own code · plays on this site</span></div>\n<div class="grid">\n'
                 + "\n".join(card(g) for g in own) + "\n</div>\n</section>"]
     for k, label in CATS:
-        if not by_cat[k]:
+        items = [g for g in by_cat[k] if not g["own"]]
+        if not items:
             continue
-        sections.append('<section class="group" data-cat="%s">\n<div class="group-head"><h2>%s</h2><span>%d games</span></div>\n<div class="grid">\n' % (k, label, counts[k])
-                        + "\n".join(card(g) for g in by_cat[k]) + "\n</div>\n</section>")
+        sections.append('<section class="group" data-cat="%s">\n<div class="group-head"><h2>%s</h2><span>%d games</span></div>\n<div class="grid">\n' % (k, label, len(items))
+                        + "\n".join(card(g) for g in items) + "\n</div>\n</section>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],

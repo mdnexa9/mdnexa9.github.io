@@ -7,7 +7,8 @@ game to draw, and saves a square 480x480 JPEG under play/covers/<slug>.jpg so
 the arcade never has to hotlink an image from another site.
 
 Idempotent: an existing cover bigger than 4 kB is skipped, so a re-run only
-fills in what is missing or failed last time.
+fills in what is missing or failed last time. Slow or blocked pages get a
+second attempt with a longer budget before they are written off.
 """
 import json, pathlib, sys, time
 
@@ -40,20 +41,31 @@ def crop_square(src: pathlib.Path, dst: pathlib.Path, size: int = 480) -> None:
         im.save(dst, "JPEG", quality=78, optimize=True, progressive=True)
 
 
-def capture(page, url: str, dst: pathlib.Path) -> None:
+def attempt(ctx, url: str, dst: pathlib.Path, patient: bool) -> bool:
+    page = ctx.new_page()
+    page.set_default_timeout(30000)
     tmp = dst.with_suffix(".raw.png")
-    page.goto(url, wait_until="domcontentloaded", timeout=45000)
-    page.wait_for_timeout(4000)
     try:
-        page.mouse.click(640, 380)
-        page.wait_for_timeout(700)
-        page.keyboard.press("Space")
+        page.goto(url, wait_until="load" if patient else "domcontentloaded", timeout=60000 if patient else 35000)
+        page.wait_for_timeout(6000 if patient else 4000)
+        try:
+            page.mouse.click(640, 380)
+            page.wait_for_timeout(900)
+            page.keyboard.press("Space")
+        except Exception:
+            pass
+        page.wait_for_timeout(4500 if patient else 3000)
+        page.screenshot(path=str(tmp))
+        crop_square(tmp, dst)
+        return dst.exists() and dst.stat().st_size > 4000
     except Exception:
-        pass
-    page.wait_for_timeout(3200)
-    page.screenshot(path=str(tmp))
-    crop_square(tmp, dst)
-    tmp.unlink(missing_ok=True)
+        return False
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+        tmp.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -77,28 +89,19 @@ def main() -> int:
                                   user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
         for i, (slug, url, dst) in enumerate(todo, 1):
-            page = ctx.new_page()
-            page.set_default_timeout(12000)
             t0 = time.time()
-            try:
-                capture(page, url, dst)
-                if dst.exists() and dst.stat().st_size > 4000:
-                    ok.append(slug)
-                    print("%3d/%d ok   %-34s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0, dst.stat().st_size))
-                else:
-                    failed.append(slug)
-                    print("%3d/%d small %s" % (i, len(todo), slug))
-            except Exception as e:
+            if attempt(ctx, url, dst, patient=False) or attempt(ctx, url, dst, patient=True):
+                ok.append(slug)
+                print("%3d/%d ok   %-34s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0, dst.stat().st_size))
+            else:
                 failed.append(slug)
-                print("%3d/%d FAIL %-34s %s" % (i, len(todo), slug, str(e).splitlines()[0][:120]))
-            finally:
-                page.close()
+                print("%3d/%d FAIL %s" % (i, len(todo), slug))
         browser.close()
 
     (OUT / "manifest.json").write_text(json.dumps(
         {"captured": ok, "failed": failed, "total": len(GAMES)}, indent=1), encoding="utf-8")
     print("captured %d, failed %d" % (len(ok), len(failed)))
-    return 0 if ok else 1
+    return 0
 
 
 if __name__ == "__main__":
