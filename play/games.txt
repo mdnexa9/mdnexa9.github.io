@@ -1,0 +1,154 @@
+Neon Dodge|action|4.0|MD Nexa|/play/dodge/|-|Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.
+2048|puzzle|4.5|MD Nexa|/play/2048/|-|Our build of the sliding-tile classic. Works offline and keeps your best score on your device.
+2048 by Gabriele Cirulli|puzzle|4.5|MIT|https://play2048.co|https://github.com/gabrielecirulli/2048|The original open-source 2048 — merge the tiles, chase the 2048 square, restart in one tap.
+Cube Composer|puzzle|4.5|MIT|https://david-peter.de/cube-composer/|https://github.com/sharkdp/cube-composer|A quiet puzzle about functional programming: drag cubes until the pattern matches the target.
+Tower Game|puzzle|4.0|MIT|https://iamkun.github.io/tower_game/|https://github.com/iamkun/tower_game|Stack floors and windows as high as you can — a one-button canvas builder with a lovely score.
+Hexapipes|puzzle|4.5|MIT|https://hexapipes.vercel.app/hexagonal/5|https://github.com/gereleth/hexapipes|Rotate hexagonal pipes until every colour connects. Generated boards, endless size options.
+Tessel|puzzle|4.0|GPL-3.0|https://play.tessel.at|https://github.com/gvtulder/tessel|Place coloured tiles so that matching edges touch; small rules, surprisingly deep boards.
+Jewels Back|puzzle|3.5|MIT|https://erickpetru.github.io/js13k-jewelsback/|https://github.com/ErickPetru/js13k-jewelsback|A match-three in a tiny js13k package: swap gems, clear lines, beat the clock.
+Fifteen Puzzle|puzzle|3.5|MIT|https://kirilllive.github.io/Fifteen_puzzle_maker/|https://github.com/Kirilllive/Fifteen_puzzle_maker|The sliding-number classic, with a generator so you can build your own starting boards.
+15 Puzzle|puzzle|3.5|MIT|https://fifteen-puzzle.richterich.dev/|https://github.com/richterich/js-15-puzzle|A clean, responsive take on the sliding fifteen puzzle that works on a phone.
+Pixel|puzzle|3.5|MIT|https://carlosrafaelgn.github.io/pixel/|https://github.com/carlosrafaelgn/pixel|Draw a path through the maze and collect every dot without crossing your own line.
+Black Hole Square|puzzle|3.5|MIT|https://quinten.github.io/black-hole-square/|https://github.com/Quinten/black-hole-square|A js13k puzzle: fold the board into the hole in the middle with as few moves as possible.
+Series of Tubes|puzzle|4.0|MIT|https://seriesoftub.es/|https://github.com/fjaeckel/seriesoftubes|A cartoon puzzle about routing internet traffic — lay fibre, keep the packets moving.
+Link Up|puzzle|3.5|MIT|https://4ark.me/linkup/|https://github.com/gd4Ark/linkup|The classic tile-matching game: join identical pictures with at most two corners.
+Block Drop|puzzle|3.5|MIT|https://brandonp2412.github.io/BlockDrop/play/|https://github.com/brandonp2412/BlockDrop|A falling-block puzzle with keyboard, touch and gamepad controls and a marathon mode.
+Abalassembly|puzzle|3.5|GPL-3.0|https://ocj94.github.io/Abalassembly/|https://github.com/ocj94/Abalassembly|Abalone in one HTML file: push your opponent's marbles off the board, 80 puzzles included.
+Linjat|puzzle|4.0|MIT|https://linjat.snellman.net/|https://github.com/jsnell/linjat|Fill the grid with loops that satisfy every clue; a sharp little logic puzzle by a Google engineer.
+8 Puzzle|puzzle|3.0|GPL-3.0|https://murhafsousli.github.io/8puzzle/|https://github.com/MurhafSousli/8puzzle|A stylish, animated version of the sliding-tile puzzle for desktop and mobile.
+Metronomicon|puzzle|3.5|MIT|https://marcozorn.github.io/Metronomicon/|https://github.com/MarcoZorn/Metronomicon|A rhythm dungeon crawler: every move costs a beat, so plan your steps to the music.
+Minesweeper|puzzle|3.5|MIT|https://app.flyerq.com/minesweeper/|https://github.com/flyerq/minesweeper|Minesweeper for every screen size, with flag mode and three difficulty levels.
+Emoji Minesweeper|puzzle|3.5|AGPL-3.0|https://thumbfeed.com/emoji-minesweeper/|https://github.com/michaelkolesidis/emoji-minesweeper|Minesweeper with emoji instead of numbers — silly, quick, and harder than it looks.
+Arrows|puzzle|3.0|MIT|http://lmellblom.github.io/TDDD23-Arrows/|https://github.com/lmellblom/TDDD23-Arrows|A small Phaser puzzle: clear the board by shooting arrows that bounce off the walls.
+Rubik's Cube|puzzle|4.0|MIT|https://pengfeiw.github.io/rubiks-cube/|https://github.com/pengfeiw/rubiks-cube|A smooth three.js Rubik's cube you can twist with the mouse — and scramble again.
+Merge Kingdom|puzzle|3.0|MIT|https://merge-kingdom.vercel.app/|https://github.com/yuvraj-singh-r/merge-kingdom|Merge-and-build strategy: combine what you have until a kingdom appears.
+Star Battle|shooter|4.0|MIT|https://4ark.me/star-battle/|https://github.com/gd4Ark/star-battle|A polished spaceship shooter in plain canvas: dodge, fire, grab power-ups, chase the high score.
+Operation Ironhold|shooter|4.0|MIT|https://starknightt.github.io/operation-ironhold/|https://github.com/StarKnightt/operation-ironhold|A complete first-person shooter in a single HTML file — no build step, no install.
+Synthblast|shooter|4.0|Apache-2.0|https://synthblast.com|https://github.com/brianrisk/SYNTHBLAST-threejs-game|A retro-futuristic tank duel in three.js with a synth soundtrack and one-more-round feel.
+Claude of Tanks|shooter|3.5|MIT|https://cot.kevinliu.studio|https://github.com/Kevin-Liu-01/Claude-of-Tanks|An armoured combat simulator in three.js: drive, aim and trade shells on open ground.
+Hypersomnia|shooter|4.0|AGPL-3.0|https://hypersomnia.io/|https://github.com/TeamHypersomnia/Hypersomnia|A top-down multiplayer shooter written from scratch; the web build plays straight in the tab.
+Mk48|shooter|4.0|AGPL-3.0|https://mk48.io|https://github.com/SoftbearStudios/mk48|Ship combat against other players in the browser: pick a vessel, hunt, and try not to sink.
+Corosolto|shooter|3.5|AGPL-3.0|https://www.corosolto.com.br|https://github.com/corosolto/client|A satirical multiplayer FPS with caricature factions and a very Brazilian sense of humour.
+Space Shooter|shooter|3.5|MIT|https://gh-space-shooter.kiyo-n-zane.com|https://github.com/czl9707/gh-space-shooter|Turns your GitHub contribution graph into a space shooter — your commits become the enemies.
+Bullet Hell|shooter|3.5|MIT|https://selenebun.github.io/bullethell/|https://github.com/selenebun/bullethell|A hand-coded bullet-hell: thousands of bullets, one tiny hitbox, pure pattern reading.
+Eviov|shooter|3.5|AGPL-3.0|https://eviov.github.io|https://github.com/eviov/eviov|A minimal twin-stick arena shooter — survive the swarm and climb the wave counter.
+Generic Space Shooter|shooter|3.5|MIT|https://www.jafnee.com/Generic-Space-Shooter/|https://github.com/Jafnee/Generic-Space-Shooter|A side-scrolling space shooter with waves, upgrades and an honest name.
+Vector Storm|shooter|3.5|MIT|https://vector-storm.vercel.app|https://github.com/ChristianOellers/Vector-Storm|Arcade space combat in the vector-line style of the early eighties.
+Three.js Shmup|shooter|3.0|MIT|https://nrsharip.github.io/threejs-shmup/|https://github.com/nrsharip/threejs-shmup|A small shoot-'em-up built to try out three.js and a physics engine.
+Blastar|shooter|3.5|GPL-3.0|https://ojaswy.github.io/Blastar/|https://github.com/Ojaswy/Blastar|A modern remake of the 1984 space game Elon Musk wrote as a child — arrows to move, space to fire.
+Cube Shooter|shooter|3.0|MIT|https://mrbid.github.io/cubeshooter/|https://github.com/mrbid/Cubes2|A simple 3D arcade shooter: cubes, crosshairs, and a score to beat.
+Serious Shooter|shooter|3.0|MIT|https://mrbid.github.io/seriousshooter/|https://github.com/mrbid/SeriousShooter|A light 3D shooter starring Tux — nothing to do with any commercial game, as the author insists.
+Death Game|shooter|3.5|MIT|https://sebadorn.github.io/js13k-2022-death/|https://github.com/sebadorn/js13k-2022-death|A js13k entry about dodging the reaper — tiny download, sharp arcade feel.
+Kessler Cascade|shooter|3.5|GPL-3.0|https://kessler.caliberda.com.br/|https://github.com/cesarkali/Kessler-Cascade|An arena shooter where gravity is the weapon: pull debris into orbit and let it fall.
+Shoot Game|shooter|3.0|MIT|https://shootgame.kimhwan.com/|https://github.com/akon47/shoot_game|A tidy canvas shooter built with vanilla JavaScript — move, aim, survive.
+Clash of Space|shooter|3.0|MIT|https://clashofspace.netlify.app/|https://github.com/Rajspeaks/clash-of-space|A small HTML5 space shooter with escalating waves.
+Space Miner|action|3.0|MIT|https://mrbid.github.io/spaceminer/|https://github.com/mrbid/SpaceMiner|Fly a 3D mining craft, collect what you can, and stay out of trouble.
+Block Catcher|action|3.0|Apache-2.0|http://zerebos.github.io/BlockCatcher/|https://github.com/zerebos/BlockCatcher|A WebGL reflex game: catch the falling blocks and keep the pile from winning.
+Snack Hole|action|4.0|MIT|https://samadipour.github.io/snack-hole-game/|https://github.com/SamadiPour/snack-hole-game|Steer a hole through a low-poly city and swallow everything smaller than you. Absurdly more-ish.
+Achtung, die Kurve|action|4.0|GPL-3.0|https://achtungkurve.com|https://github.com/maechler/kurve|The multiplayer snake-in-a-tunnel classic, on the web: turn, trap your friends, don't hit the wall.
+Tuxocide|action|3.0|MIT|https://mrbid.github.io/tuxocide/|https://github.com/mrbid/Tuxocide|A war between penguins in Antarctica, played in the browser.
+Snowball 2|action|3.0|MIT|https://snowball.mobi/|https://github.com/mrbid/SNOWBALL2|A speed-run game in the spirit of a buzz-wire: guide the ball home without touching the edges.
+Snakeball|action|3.0|MIT|https://snakeball.jiejoe.com|https://github.com/JIEJOE-Visual/snakeball|A bright little arcade game about steering a growing ball without trapping yourself.
+Space Huggers|action|4.5|GPL-3.0|https://killedbyapixel.github.io/SpaceHuggers/|https://github.com/KilledByAPixel/SpaceHuggers|A roguelike platformer with destructible terrain, crammed into 13 kilobytes of JavaScript.
+Stack|action|3.5|MIT|https://ustymukhman.github.io/Stack/Build/|https://github.com/UstymUkhman/Stack|The tower-stacking reflex game in 3D — tap at the right moment, build the highest stack.
+Zigzag|action|3.5|AGPL-3.0|https://zigzag.michaelkolesidis.com/|https://github.com/michaelkolesidis/zigzag|Stay on the wall as it zigzags away — a 3D twist on the one-button test of nerve.
+Cross Road|action|3.5|MIT|https://cross-road-eight.vercel.app|https://github.com/hexianWeb/CrossRoad|A three.js take on the chicken-crossing-the-road game, with traffic and a sense of doom.
+Tiny Crate|platformer|3.5|Unlicense|https://harmonymonroe.github.io/|https://github.com/HarmonyHoney/tiny_crate|A Godot-made puzzle platformer about chucking crates — short, charming, playable in the tab.
+Spike Sprint|platformer|3.0|MIT|https://shifulegend.github.io/spike-sprint/|https://github.com/shifulegend/spike-sprint|A pixel endless runner: jump the spikes, mind the gap, go again.
+Jumper|platformer|3.0|MIT|https://torresjdev.github.io/TS-Phaser-Game-Jumper/|https://github.com/TorresjDev/TS-Phaser-Game-Jumper|A Phaser platformer: collect the coins, dodge the bombs, reach the flag.
+Adventures of Red|platformer|3.0|MIT|https://rededge.is-a.dev/adventures-of-red/|https://github.com/RedEdge967/adventures-of-red|A little platformer made in four hours — and it shows, in the nicest way.
+Euphrosine Wants Ten Dots|platformer|3.5|MIT|https://quinten.github.io/euphrosine-wants-ten-dots/|https://github.com/Quinten/euphrosine-wants-ten-dots|A ladybug, ten dots to collect, and a level design that keeps you hopping.
+Beachy Beachy Ball|platformer|3.5|AGPL-3.0|https://beachybeachyball.michaelkolesidis.com|https://github.com/michaelkolesidis/beachy-beachy-ball|Roll a beach ball across the sand and see if you can reach the end of the level.
+HexGL|racing|4.5|MIT|http://hexgl.bkcore.com|https://github.com/BKcore/HexGL|A futuristic anti-gravity racer in WebGL — still one of the best looking things in a browser tab.
+Drive Mad|racing|3.5|MIT|https://drive-mad-car-game-71486c.netlify.app/|https://github.com/md-abu-kayser/drive-mad|A dependency-free arcade driving game: flat out, flip the car, try the next track.
+Snowboarder|racing|3.0|MIT|https://mrbid.github.io/snowboarder/|https://github.com/mrbid/Snowboarder|A simple 3D snowboarding run — carve down the slope and stay upright.
+Cuberun|racing|3.5|MIT|https://cuberun.adamkarlsten.com|https://github.com/akarlsten/cuberun|A small 3D runner built with react-three-fiber: jump the gaps, hit the boosters.
+OpenFront|strategy|4.5|AGPL-3.0|https://openfront.io/|https://github.com/openfrontio/OpenFrontIO|A real-time strategy game against hundreds of players: expand, ally, invade, hold the map.
+Kiomet|strategy|4.0|AGPL-3.0|https://kiomet.com|https://github.com/SoftbearStudios/kiomet|Real-time territory strategy in the browser — send your armies, take the province, repeat.
+Civis|strategy|3.5|GPL-3.0|https://venerons.github.io/civis/|https://github.com/Venerons/civis|A JavaScript 4X game: explore the map, settle cities, out-tech your rivals.
+Solaris|strategy|3.5|GPL-3.0|https://solaris.games|https://github.com/solaris-games/solaris|Galactic conquest with intrigue: research, build fleets, and negotiate badly with other players.
+OpenDominion|strategy|3.5|AGPL-3.0|https://www.opendominion.net/|https://github.com/OpenDominion/OpenDominion|A persistent fantasy strategy game in the old browser-game tradition — rounds, realms and war.
+Globulation 2|strategy|4.0|GPL-3.0|https://glob2.online/|https://github.com/Globulation2/glob2|An open-source RTS where your units decide the details themselves — you only set the goals.
+Librehold|strategy|3.5|AGPL-3.0|https://librehold.org|https://github.com/librehold-game/librehold|Grow a settlement from a handful of survivors; a free browser strategy game with a slow burn.
+Server Survival|strategy|3.5|MIT|https://pshenok.github.io/server-survival/|https://github.com/pshenok/server-survival|Tower defence that teaches cloud architecture: place services, survive the traffic spikes.
+The Human Box|strategy|3.5|MIT|https://thehumanbox.com|https://github.com/1homsi/thehumanbox|A civilisation sandbox: tribes invent their own gods, laws and wars while you watch.
+Aether Front|strategy|3.5|MIT|https://zhuanght-1201.github.io/aether-front/|https://github.com/ZhuangHT-1201/aether-front|A polished, dependency-free browser RTS: gather aether, build, and push the front line.
+Comets and the Commander|strategy|3.0|MIT|https://cursedprograms.github.io/comets-and-the-commander/|https://github.com/CursedPrograms/comets-and-the-commander|A 3D space RTS in the browser: command a carrier and manage a small fleet.
+Medieval War|strategy|3.0|MIT|https://tranchikhang.github.io/MedievalWar/|https://github.com/tranchikhang/MedievalWar|A turn-based strategy skirmish built with Phaser 3 — move, attack, take the field.
+Inkline Town|strategy|3.5|Apache-2.0|https://inkline.typeonce.games|https://github.com/SandroMaglione/inkline-town|A town simulation drawn in pale isometric line art; watch a little economy find its feet.
+Farmhand|strategy|3.5|GPL-2.0|https://www.farmhand.life|https://github.com/jeremyckahn/farmhand|A resource-management farming game that fits in a browser tab and eats an evening.
+Moon Rover|strategy|3.0|MIT|https://winchxyz.github.io/moon-rover/|https://github.com/winchxyz/moon-rover|Survey the lunar surface in WebGL2 with no build step — drive, scan, survive.
+Last Hex|strategy|3.0|MIT|https://last-hex-igts.onrender.com/|https://github.com/reedhan-g/Last_Hex_IGTS|A compact hex-grid strategy game: claim the triangle, hold the last hex.
+Creator|strategy|3.0|Apache-2.0|https://creator-game.onrender.com/|https://github.com/dkconnect/Creator|A 16×16 dice-and-territory board game that runs in the browser.
+World Tycoon|strategy|3.0|MIT|https://jasa.hk/tycoon/|https://github.com/Jasame/jasa-tycoon|A remote-playable board game of property and luck for two to four players.
+Slay the Web|rpg|4.5|AGPL-3.0|https://www.slaytheweb.cards|https://github.com/oskarrough/slaytheweb|A single-player deck-building roguelike in the browser — cards, monsters, and one more run.
+Quick Dungeon Crawler|rpg|3.5|AGPL-3.0|https://dungeon.werkstattl.com/|https://github.com/Werkstattl/quick-dungeon-crawler-rpg-od|Endless dungeon crawling on demand: pick a class, descend, see how far you get.
+Flying Tower|rpg|3.0|Apache-2.0|https://thealchemist64.github.io/Flying-Tower/|https://github.com/TheAlchemist64/Flying-Tower|An open-source roguelike dungeon crawler in modern JavaScript.
+Bisby's Escape|rpg|3.0|MIT|http://walsh9.github.io/7drl2016/|https://github.com/walsh9/7drl2016|A turn-based dig-dug-like made for a seven-day roguelike jam.
+Rogue Rogue|rpg|4.0|MIT|https://www.kesiev.com/roguerogue/|https://github.com/kesiev/roguerogue|A secrets-packed roguelite platformer on a single screen — small, dense, replayable.
+Dungeon Scoundrel|rpg|3.5|MIT|https://dungeonscoundrel.com/|https://github.com/ehgzao/DungeonScoundrel|A challenging roguelike card game in vanilla JavaScript: every card is a decision.
+Violence Town|rpg|3.0|MIT|https://violencetown.russelldangerr.com|https://github.com/RussellDangerr/violencetown|A browser action-RPG of small violences, drawn in a rough, handmade style.
+Hearthfall|rpg|3.0|MIT|https://hearthfall.vercel.app|https://github.com/btn0s/hearthfall|A commune-survival roguelike in the browser — keep the settlement alive through winter.
+Erugo|rpg|3.0|GPL-3.0|https://na4n.org/erugo/|https://github.com/na4n/erugo|A traditional ASCII-flavoured roguelike that runs entirely in the page.
+Roguelike Demo|rpg|3.0|MIT|https://react-roguelike-demo.netlify.app|https://github.com/TimAstier/react-roguelike|A compact roguelike built with React and TypeScript — a nice reference and a playable dungeon.
+Civic Nightmare|rpg|3.5|MIT|https://daniele-cangi.github.io/civic-nightmare/|https://github.com/Daniele-Cangi/civic-nightmare|A surreal 16-bit political satire RPG made with Godot and exported for the web.
+Dark Sun Dungeon|rpg|3.0|MIT|https://dark-sun-dungeon.vercel.app|https://github.com/Byrcen/dark-sun-dungeon|A single-file sci-fi survival dungeon you can finish in ten minutes.
+Slop Dungeon|rpg|3.0|MIT|https://slop-dungeon.vercel.app|https://github.com/felixpalingan/Slop-dungeon|A chaotic one-to-six-player roguelike dungeon crawler built for the browser.
+Sigilweave|rpg|3.5|MIT|https://niangaol.github.io/Sigilweave/|https://github.com/Niangaol/Sigilweave|A survivor-style deck-builder where you weave spells on a grid while the swarm closes in.
+Kaetram|rpg|4.0|MPL-2.0|https://kaetram.com|https://github.com/Kaetram/Kaetram-Open|An open-source 2D MMORPG: make a character, wander the map, fight and trade with other players.
+Reldens|rpg|3.5|MIT|https://demo.reldens.com/|https://github.com/damian-pastorini/reldens|An open MMORPG platform you can play as a guest — walk, fight, and poke at the systems.
+Biomes|rpg|4.0|MIT|https://biomes.gg/|https://github.com/ill-inc/biomes-game|An open-source sandbox MMORPG built for the web with WebGL — a whole world in a tab.
+Global Collapse|rpg|3.0|MIT|https://global-collapse.com|https://github.com/matronator/GlobalCollapse|A browser MMORPG set in a pandemic-struck world; installable as a PWA.
+The Unfinished Hand|rpg|3.5|MIT|https://unfinishedhand.birchapps.com/?lang=en|https://github.com/dongnguyenvie/the-unfinished-hand-online|A pencil-sketch 3D MMO-lite RPG: the world looks unfinished because it is.
+The Tale|rpg|3.0|BSD-3-Clause|https://the-tale.org/|https://github.com/the-tale/the-tale|A long-running text MMORPG where the world carries on without you. Russian language.
+The Royal Game of Ur|cards|4.5|MIT|https://royalur.net|https://github.com/RoyalUr/RoyalUr.net|The four-thousand-year-old board game, beautifully implemented, with online play and AI.
+Connect Four|cards|3.5|MIT|https://kenrick95.github.io/c4/|https://github.com/kenrick95/c4|Connect four in canvas: local two-player or against the computer.
+Chess|cards|3.5|MIT|https://kbjorklu.github.io/chess/|https://github.com/kbjorklu/chess|A complete JavaScript chess game — legal moves, castling, promotion, the lot.
+Mahjong Solitaire|cards|4.0|MIT|https://ffalt.github.io/mah/|https://github.com/ffalt/mah|Mahjong solitaire with many layouts, hints and a shuffle when you get stuck.
+BUGOUT Go|cards|3.5|MIT|https://go.terkwood.farm|https://github.com/Terkwood/BUGOUT|Play Go in the browser against a bot or a friend, on boards from 9×9 to 19×19.
+JS Igo|cards|3.0|BSD-2-Clause|https://misohena.github.io/js_igo/|https://github.com/misohena/js_igo|A clean Go board with scoring and variations — a quiet, precise little app.
+Othello|cards|3.0|GPL-3.0|https://w-henderson.github.io/Othello/|https://github.com/w-henderson/Othello|Reversi/Othello with a tidy interface and several difficulty levels.
+555 Gomoku|cards|3.0|MIT|https://tonnychiulab.github.io/555/|https://github.com/tonnychiulab/555|First-person 3D Gomoku in pure HTML, CSS and SVG — five in a row, with a twist.
+Hex Chess|cards|3.0|MIT|https://gddickinson.github.io/hexChess/|https://github.com/gddickinson/hexChess|Chess on a hexagonal board: same pieces, entirely new geometry to learn.
+Quarto|cards|3.5|AGPL-3.0|https://games.stavros.io/quarto/|https://github.com/skorokithakis/quarto|The elegant four-in-a-row game where you choose the piece your opponent must play.
+Kingdomino 3D|cards|3.0|MIT|https://1amthis.github.io/kingdomino-3d/|https://github.com/1amthis/kingdomino-3d|Kingdomino in 3D against the computer — draft tiles, grow your kingdom.
+Baghchal|cards|3.0|BSD-3-Clause|https://sumn2u.github.io/baghchal/|https://github.com/sumn2u/baghchal|The Nepali tiger-and-goats board game, with an AI that actually tries.
+Klondike|cards|3.0|ISC|https://www.klondikemmo.com/|https://github.com/ctsrc/cardgame|Klondike solitaire, touch-friendly and playable without an account.
+Solitaire|cards|3.0|MIT|https://www.adsgames.net/games/solitaire|https://github.com/AdsGames/solitaire-js|A Phaser 3 solitaire with drag-and-drop cards and a working undo.
+Scopa|cards|3.0|MIT|https://omerkel.github.io/Finucci/javascript/html5/src/|https://github.com/OMerkel/Finucci|The Italian card game Scopa, with a computer opponent to learn against.
+Memory Match|cards|3.0|MIT|https://flipcard.prathameshdhande.com/|https://github.com/PrathameshDhande22/Flip-Card-Memory-Game|Flip the cards, remember the pairs, beat your own time.
+Alchemy with Friends|cards|3.0|MIT|https://nogames.surge.sh|https://github.com/NoahVl/Alchemy-with-Friends-Online|An online fill-in-the-blank party game to play with friends in a room.
+Tic-Tac-Toe|cards|2.5|MIT|https://williankeller.github.io/really-smart-tic-tac-toe/|https://github.com/williankeller/really-smart-tic-tac-toe|Tic-tac-toe against an unbeatable minimax opponent — good for learning the limits of a perfect game.
+Idle Space|idle|3.5|MIT|https://scorzy.github.io/IdleSpace/|https://github.com/scorzy/IdleSpace|Build a space empire one slow click at a time; numbers go up, as they should.
+Idle Ant|idle|3.0|MIT|https://scorzy.github.io/IdleAnt/|https://github.com/scorzy/IdleAnt|An incremental game about a colony of ants doing the work for you.
+Idle Ant 2|idle|3.0|MIT|https://scorzy.github.io/IdleAnt2/|https://github.com/scorzy/IdleAnt2|The sequel: more ants, more upgrades, more waiting.
+Idle Space 2|idle|3.0|MIT|https://scorzy.github.io/IdleSpace2/|https://github.com/scorzy/IdleSpace2|The second helping of the space incremental — prestige and start again, bigger.
+Yet Another Idle RPG|idle|3.5|MIT|https://miktaew.github.io/yet-another-idle-rpg/|https://github.com/miktaew/yet-another-idle-rpg|A small idle RPG: your hero grinds while you watch the numbers climb.
+Beerplop|idle|3.0|MIT|https://wol-soft.de/apps/beerplop/plop|https://github.com/wol-soft/beerplop|A German incremental game about brewing — a proper long-haul clicker.
+Atom Clicker|idle|3.0|GPL-3.0|https://atom-clicker.ayfri.com|https://github.com/Ayfri/Atom-Clicker|Click atoms, build an atomic empire, and prestige when the numbers stop satisfying.
+Button Clicker|idle|3.0|MIT|https://remarkablegames.org/button-clicker/|https://github.com/remarkablegames/button-clicker|The most honest idle game there is: a button, and a number that grows.
+Cuque Clicker|idle|3.0|MIT|https://flipbit03.github.io/cuqueclicker/|https://github.com/flipbit03/cuqueclicker|A terminal-style idle clicker with an ASCII interface and a lot of upgrades.
+Click.htm|idle|3.0|CC0-1.0|https://iterami.github.io/Click.htm/|https://github.com/iterami/Click.htm|A tiny CC0 idling game about clicking a code-themed button. Perfect for a coffee break.
+Blorb Clicker|idle|3.0|GPL-3.0|https://sevenducks.github.io/BlorbClicker/|https://github.com/SevenDucks/BlorbClicker|An incremental game about feeding a blorb. It only wants clicks.
+Point Generation|idle|3.0|MIT|https://deleteduser-0.github.io/Point-Generation/|https://github.com/DeletedUser-0/Point-Generation|A minimal incremental game: generate points, buy generators, repeat.
+Stardust Tycoon|idle|3.5|MIT|https://noah-simons.github.io/Stardust-Tycoon/|https://github.com/Noah-Simons/Stardust-Tycoon|A cosy idle game where the only goal is collecting stardust — no pressure at all.
+Rule over the Universe|idle|3.0|GPL-3.0|https://thundersmotch.github.io/RotU/|https://github.com/ThunderSmotch/RotU|An idle game about ruling everything, starting from almost nothing.
+Ultimate Clicker|idle|3.0|GPL-3.0|https://clickerultimate.github.io/|https://github.com/clickerultimate/clickerultimate.github.io|A long-running community clicker with far more upgrades than is reasonable.
+Idle Xiuxian|idle|3.5|MIT|https://idle-xiuxian.wenzi.games/|https://github.com/setube/vue-idle-xiuxian|A Chinese cultivation idle game: meditate, break through, ascend. Chinese language.
+Code Deity|idle|3.0|MIT|https://code-deity.stormlee.work/|https://github.com/lzy1960/code-deity|A slow, text-heavy idle game about programming and technological evolution.
+Quick Click|idle|2.5|MIT|https://bazzerdv.github.io/quickclick/|https://github.com/BazzerDv/quickclick|A tiny ASCII-art clicker for people who like their games honest.
+Classic Pool|sports|4.0|MIT|https://henshmi.github.io/Classic-Pool-Game/|https://github.com/henshmi/Classic-Pool-Game|Eight-ball pool with real physics, aim assist and a computer opponent.
+Billiards|sports|3.5|GPL-3.0|https://billiards.tailuge.workers.dev/|https://github.com/tailuge/billiards|Billiards physics in the browser — a clean table and a satisfying break.
+Snowling|sports|3.0|MIT|https://mrbid.github.io/snowling/|https://github.com/mrbid/Snowling|A festive 3D bowling game with a wintry theme.
+Tux Pusher|sports|3.0|GPL-2.0|https://tuxpusher.com/|https://github.com/mrbid/TuxPusher|A 3D coin-pusher arcade machine starring Tux, the Linux penguin.
+K8s Games|learn|3.5|Apache-2.0|https://k8sgames.com|https://github.com/rohitg00/k8sgames|Learn Kubernetes by playing: deploy pods, fix crash loops, and type real commands.
+Design Patterns Game|learn|3.5|Unlicense|https://designpatternsgame.com|https://github.com/zoltantothcom/Design-Patterns-JavaScript|A quiz that tests whether you can spot the Gang of Four patterns in real code.
+JS Pop Quiz|learn|3.0|MIT|https://js-pop-quiz.vercel.app/|https://github.com/WeiChiaChang/js-pop-quiz|A quick JavaScript quiz — questions, a timer, and a score at the end.
+Quiz Game|learn|3.0|MIT|https://quizi.vercel.app|https://github.com/cosmoart/quiz-game|A general-knowledge quiz with generated questions and instant feedback.
+Atom's Game|learn|3.0|GPL-3.0|https://allexlima.github.io/AtomsGame/|https://github.com/allexlima/AtomsGame|An educational game about chemistry: build atoms and learn the periodic table.
+Trivia|learn|3.0|MIT|https://glauberm.github.io/trivia-game/|https://github.com/glauberm/a_trivia_game|A small trivia game with a clean interface and a handful of categories.
+Factors Game|learn|3.0|MIT|https://mnito.github.io/factors-game/|https://github.com/mnito/factors-game|The best maths game about factors you will play today — quick and oddly addictive.
+Typer|learn|3.0|MIT|https://typer.vercel.app/|https://github.com/ninest/typer|A ten-second typing game: type the words, beat the clock, do it again.
+Hangman|learn|2.5|MIT|http://www.hangman-js.epizy.com/|https://github.com/abdoutech19/hangman-game|The word game, rebuilt in vanilla JavaScript and friendly on phones.
+Guitar Bro|learn|3.0|MIT|https://makaroni4.github.io/guitar_bro/|https://github.com/makaroni4/guitar_bro|A browser game that trains your ear for guitar notes — practice disguised as play.
+The Qubit Factory|learn|3.5|Apache-2.0|https://www.qubitfactory.io/|https://github.com/awslabs/the-qubit-factory|A puzzle game that teaches quantum computing by making you build the circuits.
