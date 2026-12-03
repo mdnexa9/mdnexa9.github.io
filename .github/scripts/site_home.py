@@ -29,11 +29,12 @@ def prod_block(p, flip=False):
     return f'<div class="prod{" flip" if flip else ""}">{shot}{body}</div>'
 
 
-DARK = ('<div class="prod flip"><div class="shot soon"><b>MD Darkflow</b><span>Google Play listing in progress</span></div>'
+DARK = ('<div class="prod flip"><div class="shot soon"><b>MD Darkflow</b><span>100 levels, live on Google Play</span></div>'
         '<div><div class="appname"><div><h3>MD Darkflow</h3><p class="tag">Puzzle · Android</p></div></div>'
         '<p>Tap an arrow and it leaves the board — but only if its path is clear. A hundred levels, three hearts, and a hint that refills once a day.</p>'
-        '<ul class="tags"><li>In review on Google Play</li><li>100 levels</li></ul>'
-        '<a class="link" href="/md-darkflow/">Read about MD Darkflow →</a></div></div>')
+        '<ul class="tags"><li>Free on Google Play</li><li>100 levels</li><li>Plays offline</li></ul>'
+        '<a class="link" href="https://play.google.com/store/apps/details?id=com.mdnexa.Darkflow">Get MD Darkflow on Google Play →</a>'
+        '<br><a class="link" href="/md-darkflow/">Read about MD Darkflow →</a></div></div>')
 
 BODY = f"""<main>
 <section class="hero"><div class="wrap">
