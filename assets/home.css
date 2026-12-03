@@ -45,3 +45,24 @@
 .lnks a:hover{color:#fff;border-color:#33405e}
 @media(max-width:980px){.hgrid{grid-template-columns:1fr;gap:34px}.bento{grid-template-columns:1fr}.hero.split{padding:52px 0 40px}}
 @media(max-width:620px){.pane{padding:20px}.pane .pgrid{grid-template-columns:1fr}.hmosaic{gap:9px}.tile.span2{aspect-ratio:1024/520}}
+/* accent colours: product cards + browser-game rows (no markup change needed) */
+.pane .pgrid .pitem{--c:#7b8cf8}
+.pane .pgrid .pitem:nth-child(1){--c:#4ed5ff}
+.pane .pgrid .pitem:nth-child(2){--c:#ffb454}
+.pane .pgrid .pitem:nth-child(3){--c:#7ef0c0}
+.pane .pgrid .pitem:nth-child(4){--c:#b79bff}
+.pitem .thumb{position:relative}
+.pitem .thumb:after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);opacity:.9}
+.pitem .meta{color:var(--c);display:flex;align-items:center;gap:7px}
+.pitem .meta:before{content:'';width:6px;height:6px;border-radius:999px;background:var(--c);flex:0 0 auto}
+.pitem:hover{border-color:var(--c);box-shadow:0 18px 42px -28px var(--c)}
+.pitem:hover h3{color:var(--c)}
+.glist .grow{--c:#7c87a4;position:relative}
+.glist .grow:nth-child(1){--c:#4ed5ff}
+.glist .grow:nth-child(2){--c:#ffb454}
+.glist .grow:nth-child(3){--c:#a98bff}
+.grow .gtag{color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:4px 9px;border-radius:999px;min-width:0;text-align:center}
+.grow:hover{background:color-mix(in srgb,var(--c) 9%,var(--panel2))}
+.grow:before{content:'';position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--c);opacity:0;transition:opacity .15s}
+.grow:hover:before{opacity:1}
+.grow .gopen{color:var(--c)}
