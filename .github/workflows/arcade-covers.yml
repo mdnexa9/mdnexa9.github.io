@@ -1,0 +1,45 @@
+name: Arcade covers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "play/games.txt"
+      - ".github/scripts/arcade_build.py"
+      - ".github/scripts/arcade_covers.py"
+      - ".github/workflows/arcade-covers.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    if: ${{ !contains(github.event.head_commit.message, '[covers-bot]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the arcade page from the data file
+        run: python .github/scripts/arcade_build.py
+      - name: Install browser and image tools
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Capture one screenshot per game
+        continue-on-error: true
+        run: python .github/scripts/arcade_covers.py
+      - name: Commit the page and the covers
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Add real game screenshots for the arcade [covers-bot]"
+          git push
