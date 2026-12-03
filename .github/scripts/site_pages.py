@@ -13,10 +13,10 @@ ITEMS = [
          paras=[("How it plays", "Bolts arrive stacked in colours. You move a nut onto the screw of the same colour; a screw holds only its own. Levels grow by adding colours, tighter spacing and a few parts that need to be freed before others can move."),
                 ("How it is built", "The board is generated from a solved state, so a level can never be impossible. Stars are earned per solve and spent on hints; the daily board is the same for every player and resets at local midnight.")],
          bullets=["A daily board shared by every player", "Stars for hints, earned by solving, never sold", "Written by hand in fourteen languages"]),
-    dict(slug="md-darkflow", name="MD Darkflow", tag="Puzzle game · Android", store="",
+    dict(slug="md-darkflow", name="MD Darkflow", tag="Puzzle game · Android", store=PLAY + "com.mdnexa.Darkflow",
          icon="", shot="",
          lead="Tap an arrow and it leaves the board, but only if its path is clear. A hundred levels, three hearts, and one hint a day.",
-         specs=[("Status", "Google Play listing in progress"), ("Levels", "100"), ("Lives", "Three hearts"), ("Platform", "Android")],
+         specs=[("Price", "Free on Google Play"), ("Levels", "100"), ("Lives", "Three hearts"), ("Platform", "Android")],
          paras=[("How it plays", "Arrows sit on a black board pointing in four directions. Tap one and it slides off if nothing blocks the way; tap the wrong one and you lose a heart. The board is fully visible, so every loss is a mistake you can see coming next time."),
                 ("How it is built", "Levels are authored, not generated, and ordered by the number of moves a clean solve needs. Three hearts per attempt, a hint that refills daily, and no timer anywhere.")],
          bullets=["Fully visible boards, no guessing", "Three hearts, no energy timers", "Hint refills once a day"]),
@@ -41,7 +41,7 @@ ITEMS = [
 
 def product(it):
     shot = (f'<div class="shot"><img src="{it["shot"]}" alt="{it["name"]}" loading="lazy"></div>' if it["shot"]
-            else '<div class="shot soon"><b>MD Darkflow</b><span>Google Play listing in progress</span></div>')
+            else f'<div class="shot soon"><b>{it["name"]}</b><span>{it["specs"][1][1]}</span></div>')
     icon = f'<img src="{it["icon"]}" alt="" loading="lazy">' if it["icon"] else ""
     cta = (f'<a class="btn" href="{it["store"]}">Get it on Google Play</a>' if it["store"]
            else '<span class="btn ghost" style="cursor:default">Coming to Google Play</span>')
