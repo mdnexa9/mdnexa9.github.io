@@ -1,24 +1,14 @@
 {
  "captured": [
-  "tower-game",
-  "metronomicon",
-  "serious-shooter",
-  "dungeon-scoundrel",
-  "dark-sun-dungeon",
-  "kingdomino-3d",
-  "the-qubit-factory",
-  "astray",
-  "radius-raid",
-  "clumsy-bird"
+  "operation-ironhold",
+  "moon-rover"
  ],
  "failed": [
-  "operation-ironhold",
   "eviov",
   "snakeball",
   "cross-road",
   "server-survival",
   "aether-front",
-  "moon-rover",
   "point-generation",
   "quick-click",
   "hangman"
