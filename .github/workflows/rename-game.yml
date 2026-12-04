@@ -1,0 +1,36 @@
+# Runs the rename sweep once, on push of the script above.
+name: Rename the browser game
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/rename_game.py"
+      - ".github/workflows/rename-game.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rename-game
+  cancel-in-progress: true
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sweep the name
+        run: python .github/scripts/rename_game.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Rename the browser game to Nexa Dodge (the old name was taken on Play and PLIX)"
+            git push
+          fi
