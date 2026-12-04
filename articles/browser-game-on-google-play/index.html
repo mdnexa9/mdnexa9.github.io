@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Put a browser game on Google Play without a framework — MD Nexa</title>
+<meta name="description" content="The four things that decide whether an HTML5 game survives Google Play review: the wrapper you pick, offline assets, the minimum-functionality policy, and a data-safety form that matches your code.">
+<link rel="canonical" href="https://mdnexa.online/articles/browser-game-on-google-play/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/browser-game-on-google-play/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/browser-game-on-google-play/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/browser-game-on-google-play/">
+<meta property="og:title" content="Put a browser game on Google Play without a framework">
+<meta property="og:description" content="The wrapper, the offline assets, the policy that rejects webview shells, and the data-safety form nobody reads until it costs them a week.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MD Nexa">
+<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · 8 min · 4 December 2026</p>
+<h1 class="display">A browser game<br><em>on Google Play.</em></h1>
+<p class="lead">Unzipping a game and opening it in a browser takes a minute. Getting the same folder accepted on Google Play takes a weekend, and four things decide whether it survives. Here is the order we do it in, with the parts that cost us time.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+<h2>What you actually need</h2>
+<p>A Play release is not a website. You need a signed bundle, an app icon, at least two screenshots, a short and a long description, a privacy policy URL, and a data-safety form that declares exactly what your code collects. None of that is hard; all of it is unglamorous, and the form is the one that catches people.</p>
+
+<h2>The wrapper: pick the smallest thing that works</h2>
+<p>Three options, in order of effort:</p>
+<ul>
+<li><strong>Capacitor</strong> — the friendliest path. It generates a real Android project with a WebView, keeps your folder of HTML and JavaScript untouched, and gives you plugins for the things a game eventually needs: status bar, vibration, in-app review. The cost is a Node toolchain and a Gradle build on your machine.</li>
+<li><strong>One WebView activity</strong> — a single Android project, one activity, <code>webView.loadUrl("file:///android_asset/index.html")</code>. About forty lines of Java or Kotlin and no toolchain beyond Android Studio. This is what we use for the small games, because nothing in them needs to talk to the device.</li>
+<li><strong>A Trusted Web Activity</strong> — the browser wrapper, for a game that already lives at a URL. Cheapest of all, but it needs a verified domain link and it behaves like a browser tab, which is not always what you want a game to feel like.</li>
+</ul>
+<p>Whichever you pick, the rule is the same: the game folder stays the same folder. If wrapping it means rewriting the game, the wrapper is too big.</p>
+
+<h2>Offline is the whole trick</h2>
+<p>Copy the game into <code>android/app/src/main/assets/</code> and load it from there, not from a server. No CDN, no web font, no analytics script that blocks the first frame on a train. A canvas game that draws in a fixed virtual size and scales by device pixel ratio will look identical on a three-year-old phone and on a tablet, and it will start in one round trip instead of four.</p>
+<p>Store progress in <code>localStorage</code> behind a <code>try/catch</code>, with namespaced keys. Private mode and a future second game in the same app will both thank you.</p>
+
+<h2>The policy that rejects webview games</h2>
+<p>Google's minimum-functionality policy exists to stop apps that are a browser pointed at one page with nothing added. A game usually passes, because a game is content, not a frame around someone else's website. What does not pass: a wrapper with a menu that opens your site, an app whose only feature is a link, or a bundle that shows a loading spinner when the network is down.</p>
+<p>Practical version: the game must work in airplane mode, the icon and screenshots must show the game and not a mockup, and the store listing must not promise features the build does not have. Reviews are done by people reading your listing next to a running build.</p>
+
+<h2>The data-safety form nobody reads until it costs a week</h2>
+<p>List every SDK in the build and what it collects. WebView, no ads, no analytics: <em>no data collected</em>, and you are done in two minutes. Add AdMob and you now collect a device advertising ID, and the form, the privacy policy and the Play listing must all say so in the same words. Three places, one sentence, or the review comes back.</p>
+<p>The same applies to the privacy policy on your own site. Ours said "no cookies, no analytics" for a month while a counter on every page said otherwise, and the app listings quietly contradicted it with "Contains ads". Fixing a policy is cheap. Fixing a policy after a complaint is not.</p>
+
+<h2>Signing, versioning, and the boring afternoon</h2>
+<p>Generate an upload key, keep the <code>.jks</code> file and its passwords somewhere you will still have them in two years, and let Play App Signing hold the release key. Version code goes up by one on every upload; a version code never goes down. When Google raises the required target API level, you rebuild the same project with a newer SDK and upload again — which is why a thin wrapper is worth more than a clever one.</p>
+
+<h2>What it costs</h2>
+<p>A one-time twenty-five dollar developer registration, no per-app fee, and a review measured in hours to a few days. The real cost is the afternoon you spend on icons, screenshots and the listing text, and the second afternoon when the first upload is rejected for something in that text.</p>
+
+<h2>Questions we get</h2>
+<p><strong>Do I need to learn Kotlin?</strong> No, if you keep the wrapper to one activity. Yes, if you want in-app purchases, notifications or a proper settings screen.</p>
+<p><strong>Will Play accept a game made in plain JavaScript?</strong> Yes. Nobody at review asks which framework drew the canvas. They ask whether it opens, whether the screenshots match, and whether the data-safety form matches the build.</p>
+<p><strong>Can I ship the same game on the web and on Play?</strong> Yes, and you should: the web build is the demo, the store build is the product, and they share one folder. Two of the games in our <a class="link" href="/play/">arcade</a> are the same files that ship in the <a class="link" href="/store/">Game Kit</a>.</p>
+
+<h2>If you want the folder that already passes</h2>
+<p>The <a class="link" href="https://nexa1.gumroad.com/l/game-kit">MD Nexa Game Kit</a> is five finished games in plain JavaScript, a launcher page, and a shipping guide that covers this article as a checklist — wrapper, assets, data safety, signing, and the rejection reasons we hit ourselves. Thirty-nine dollars once, commercial licence, thirty-day refund. If you would rather look before buying, <a class="link" href="/play/dodge/">play Neon Dodge in the tab</a>; it is one of the five.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/md-darkflow/">MD Darkflow</a><a href="/md-boltmaster/">MD Bolt Master</a><a href="/md-corpses/">MD Corpses</a><a href="/md-work/">MD Work</a></div>
+<div><h4>Store</h4><a href="/store/">Store</a><a href="https://nexa1.gumroad.com/l/game-kit">Game Kit — $39</a><a href="https://nexa1.gumroad.com/l/landing-kit">Landing Kit — $29</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Android today, not Android forever.</span></div></div></footer>
+</body></html>
