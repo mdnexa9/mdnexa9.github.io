@@ -9,3 +9,6 @@ Tic Tac Tactics|cards|4.2|MD Nexa|/play/tic-tac-tactics/|-|Our tic-tac-toe with 
 Kalima|learn|4.6|MD Nexa|/play/kalima/|-|Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.
 Slice Rush|action|4.8|MD Nexa|/play/slice-rush/|-|Our slicing arcade: swipe through flying fruit, chain combos and keep the blade away from the bombs.
 Neon Stack|puzzle|4.7|MD Nexa|/play/neon-stack/|-|Our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits.
+Turbo Drift|racing|4.7|MD Nexa|/play/turbo-drift/|-|Our night racer: steer through traffic on a winding neon highway, bank nitro coins for a boost and keep three lives.
+Neon Runner|platformer|4.7|MD Nexa|/play/neon-runner/|-|Our one-tap platformer: jump the gaps, double jump in mid-air, dodge the spikes and collect coins as the city scrolls faster.
+Void Patrol|shooter|4.7|MD Nexa|/play/void-patrol/|-|Our space shooter: drag to fly, the ship fires by itself, and every wave brings more enemies, triple guns and shields.
