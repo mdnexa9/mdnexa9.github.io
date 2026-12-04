@@ -7,12 +7,17 @@ game to draw, and saves a square 480x480 JPEG under play/covers/<slug>.jpg so
 the arcade never has to hotlink an image from another site.
 
 Idempotent: an existing cover bigger than 4 kB is skipped, so a re-run only
-fills in what is missing or failed last time. Slow or blocked pages get a
-second attempt with a longer budget before they are written off.
+fills in what is missing or failed last time.
+
+Why some pages used to fail silently: a WebGL game or a start screen shows a
+flat frame for the first seconds, so the old single screenshot was either
+blank or a menu. Now every page is nudged (start button, click, Space/Enter)
+and sampled four times; the frame with the most visual detail wins, and a
+flat frame is treated as a failure instead of being saved.
 """
 import json, pathlib, sys, time
 
-from PIL import Image
+from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -30,6 +35,8 @@ LAUNCH_ARGS = [
     "--mute-audio",
 ]
 
+START_HINTS = ("start", "play", "tap to", "click to", "begin", "launch")
+
 
 def crop_square(src: pathlib.Path, dst: pathlib.Path, size: int = 480) -> None:
     with Image.open(src) as im:
@@ -41,21 +48,58 @@ def crop_square(src: pathlib.Path, dst: pathlib.Path, size: int = 480) -> None:
         im.save(dst, "JPEG", quality=78, optimize=True, progressive=True)
 
 
-def attempt(ctx, url: str, dst: pathlib.Path, patient: bool) -> bool:
-    page = ctx.new_page()
-    page.set_default_timeout(30000)
-    tmp = dst.with_suffix(".raw.png")
-    try:
-        page.goto(url, wait_until="load" if patient else "domcontentloaded", timeout=60000 if patient else 35000)
-        page.wait_for_timeout(6000 if patient else 4000)
+def interest(path: pathlib.Path) -> float:
+    """How much is actually drawn: a blank or flat frame scores near zero."""
+    with Image.open(path) as im:
+        grey = im.convert("L").resize((192, 192))
+        return float(ImageStat.Stat(grey).stddev[0])
+
+
+def nudge(page) -> None:
+    """Get past a start screen: try a labelled button, then click, then keys."""
+    for label in START_HINTS:
         try:
-            page.mouse.click(640, 380)
-            page.wait_for_timeout(900)
-            page.keyboard.press("Space")
+            el = page.get_by_text(label, exact=False).first
+            if el.is_visible(timeout=700):
+                el.click(timeout=1500)
+                page.wait_for_timeout(1200)
+                return
+        except Exception:
+            continue
+    try:
+        page.mouse.click(640, 400)
+        page.wait_for_timeout(800)
+    except Exception:
+        pass
+    for key in ("Space", "Enter"):
+        try:
+            page.keyboard.press(key)
+            page.wait_for_timeout(500)
         except Exception:
             pass
-        page.wait_for_timeout(4500 if patient else 3000)
-        page.screenshot(path=str(tmp))
+
+
+def attempt(ctx, url: str, dst: pathlib.Path, patient: bool) -> bool:
+    page = ctx.new_page()
+    page.set_default_timeout(25000)
+    tmp = dst.with_suffix(".raw.png")
+    best, best_score = None, 0.0
+    try:
+        page.goto(url, wait_until="load" if patient else "domcontentloaded",
+                  timeout=60000 if patient else 40000)
+        page.wait_for_timeout(3000)
+        nudge(page)
+        for wait in (3000, 5000, 7000, 9000):
+            page.wait_for_timeout(wait)
+            page.screenshot(path=str(tmp))
+            score = interest(tmp)
+            if score > best_score + 0.5:
+                best_score, best = score, tmp.read_bytes()
+            if best_score >= 18:
+                break
+        if not best or best_score < 6.0:
+            return False
+        tmp.write_bytes(best)
         crop_square(tmp, dst)
         return dst.exists() and dst.stat().st_size > 4000
     except Exception:
