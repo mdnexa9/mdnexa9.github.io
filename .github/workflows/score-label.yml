@@ -1,0 +1,37 @@
+# Labels the arcade star score as MD Nexa's own, so it cannot read as a
+# player average. Runs once on the script above; inert afterwards.
+name: Label the arcade score
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/score_label.py"
+      - ".github/workflows/score-label.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: score-label
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the generator
+        run: python .github/scripts/score_label.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add .github/scripts/arcade_build.py
+          if git diff --staged --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Label the arcade score as ours, not a player average"
+            git push
+          fi
