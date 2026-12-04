@@ -1,4 +1,9 @@
 Astray|action|4.5|Unlicense|https://wwwtyro.github.io/Astray/|https://github.com/wwwtyro/Astray|A first-person WebGL maze where you steer a marble out of a wooden labyrinth. No score, no timer — only the walls.
 Radius Raid|shooter|4.0|MIT|https://jackrugile.com/radius-raid/|https://github.com/jackrugile/radius-raid-js13k|A small twin-stick space shooter: hold to fire, survive the ring of enemies, keep an eye on the radar.
 Clumsy Bird|action|3.5|GPL-3.0|https://ellisonleao.github.io/clumsy-bird/|https://github.com/ellisonleao/clumsy-bird|The one-button flyer: tap to flap and slip between the pipes. A MelonJS remake of the flappy classic.
-# Any push touching this file asks the bot to retry screenshots that are still missing.
+Neon Snake|action|4.6|MD Nexa|/play/neon-snake/|-|Our snake game on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.
+Brick Breaker|action|4.5|MD Nexa|/play/brick-breaker/|-|Our paddle-and-ball game: bounce, break every neon brick, keep three lives and survive the faster levels.
+Sky Hop|action|4.4|MD Nexa|/play/sky-hop/|-|Our one-tap flyer: lift a glowing orb through the gaps in neon towers while the scroll keeps speeding up.
+Memory Grid|puzzle|4.3|MD Nexa|/play/memory-grid/|-|Our memory game: sixteen cards, eight pairs, and a score that counts both your moves and your seconds.
+Tic Tac Tactics|cards|4.2|MD Nexa|/play/tic-tac-tactics/|-|Our tic-tac-toe with three difficulty levels and an AI that plays a perfect game on hard.
+Kalima|learn|4.6|MD Nexa|/play/kalima/|-|Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.
