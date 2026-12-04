@@ -1,0 +1,45 @@
+name: Feed the products section
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/feed_section.py"
+      - ".github/workflows/feed-section.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed-section
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the patch
+        run: python .github/scripts/feed_section.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Catalogue: add the portal guide and the writing index entry [feed-bot]"
+          for attempt in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            git fetch origin main
+            git rebase --autostash origin/main || { git rebase --abort || true; }
+            sleep 10
+          done
+          exit 1
