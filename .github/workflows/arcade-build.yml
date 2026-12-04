@@ -1,0 +1,45 @@
+# Regenerates play/index.html and play/games.json from play/games*.txt
+name: Arcade build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "play/games.txt"
+      - "play/games-extra*.txt"
+      - "play/ratings.js"
+      - ".github/scripts/arcade_build.py"
+      - ".github/scripts/arcade_widgets.py"
+      - ".github/workflows/arcade-build.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[build-bot]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the arcade page
+        run: |
+          python .github/scripts/arcade_build.py
+          python .github/scripts/arcade_widgets.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/index.html play/games.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Rebuild the arcade page [build-bot]"
+          git push
