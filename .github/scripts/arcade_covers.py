@@ -2,12 +2,9 @@
 """Capture one real screenshot per arcade game and store it in play/covers/.
 
 Runs inside GitHub Actions (see .github/workflows/arcade-covers.yml): it reads
-play/games.json, opens each author's page in headless Chromium, waits for the
-game to draw, and saves a square 480x480 JPEG under play/covers/<slug>.jpg so
-the arcade never has to hotlink an image from another site.
-
-Idempotent: existing covers bigger than 4 kB are skipped, so a re-run only
-fills in what is missing or failed last time.
+play/games.json, opens each page in headless Chromium, waits for the game to
+draw, and saves a square 480x480 JPEG under play/covers/<slug>.jpg so the
+arcade never has to hotlink an image from another site.
 """
 import json, pathlib, sys, time
 
@@ -40,19 +37,35 @@ def crop_square(src: pathlib.Path, dst: pathlib.Path, size: int = 480) -> None:
         im.save(dst, "JPEG", quality=78, optimize=True, progressive=True)
 
 
-def capture(page, url: str, dst: pathlib.Path) -> None:
+def capture(page, url: str, dst: pathlib.Path, own: bool = False) -> None:
     tmp = dst.with_suffix(".raw.png")
     page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    if own and page.locator(".pstage, canvas, #board").count() == 0:
+        # Pages deploys take a minute; give a fresh page a second chance.
+        page.wait_for_timeout(20000)
+        page.reload(wait_until="domcontentloaded", timeout=45000)
     page.wait_for_timeout(4000)
     # many games need one interaction before they animate
     try:
-        page.mouse.click(640, 380)
-        page.wait_for_timeout(700)
+        page.mouse.click(640, 400)
+        page.wait_for_timeout(900)
         page.keyboard.press("Space")
     except Exception:
         pass
-    page.wait_for_timeout(3200)
-    page.screenshot(path=str(tmp))
+    page.wait_for_timeout(2600)
+    shot = False
+    if own:
+        # our play page: shoot the stage itself, so the cover is the game
+        try:
+            stage = page.locator(".pstage")
+            stage.wait_for(state="visible", timeout=4000)
+            page.wait_for_timeout(800)
+            stage.screenshot(path=str(tmp))
+            shot = True
+        except Exception:
+            shot = False
+    if not shot:
+        page.screenshot(path=str(tmp))
     crop_square(tmp, dst)
     tmp.unlink(missing_ok=True)
 
@@ -61,15 +74,15 @@ def main() -> int:
     todo = []
     for g in GAMES:
         dst = OUT / (g["slug"] + ".jpg")
-        if dst.exists() and dst.stat().st_size > 4000:
+        # Our own covers are retaken every run: the pages and the games change.
+        if dst.exists() and dst.stat().st_size > 4000 and not g["own"]:
             continue
         url = g["url"]
         own = url.startswith("/")
         if own:
-            url = SITE + url
+            # play/<slug>/ is the game page now; the game itself is one level down
+            url = SITE + url.rstrip("/") + "/play/"
         todo.append((g["slug"], url, dst, own))
-    # Our own pages live on this site: capture them first, so a cover run that
-    # starts while a fresh deploy is still propagating does not starve them.
     todo.sort(key=lambda t: 0 if t[3] else 1)
     print("to capture:", len(todo))
     if not todo:
@@ -87,9 +100,9 @@ def main() -> int:
             t0 = time.time()
             try:
                 try:
-                    capture(page, url, dst)
+                    capture(page, url, dst, _own)
                 except Exception:
-                    capture(page, url, dst)
+                    capture(page, url, dst, _own)
                 if dst.exists() and dst.stat().st_size > 4000:
                     ok.append(slug)
                     print("%3d/%d ok   %-34s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0, dst.stat().st_size))
