@@ -1,7 +1,8 @@
 name: Arcade pages
 
 # Builds the pages for our own games (play/<slug>/index.html) from the sources
-# in arcade_games/: the metadata in build.py and the game code in js/.
+# in arcade_games/: the metadata in games.py, the markup in build.py and the
+# game code in js/.
 # Generated pages are committed back, so GitHub Pages keeps serving static
 # files and search engines get a real page per game.
 
@@ -30,7 +31,7 @@ jobs:
       - name: Build the game pages
         run: |
           set -euo pipefail
-          python3 arcade_games/build.py
+          python3 arcade_games/build_all.py
 
       - name: Commit the pages
         run: |

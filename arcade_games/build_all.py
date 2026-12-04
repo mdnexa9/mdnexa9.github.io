@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Entry point: render a page for every game in games.py.
+
+build.py is the renderer (markup, JSON-LD, widget slots); games.py is the
+copy and configuration. Keeping them apart means adding a game touches only
+games.py and js/<slug>.js.
+
+Run:  python3 arcade_games/build_all.py
+"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import build  # noqa: E402
+import games  # noqa: E402
+
+build.GAMES = games.GAMES
+
+if __name__ == '__main__':
+    build.main()
