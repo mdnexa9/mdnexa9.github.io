@@ -1,10 +1,9 @@
 name: Arcade pages
 
-# Builds the pages for our own games (play/<slug>/index.html) from the sources
-# in arcade_games/: the metadata in games.py, the markup in build.py and the
-# game code in js/.
-# Generated pages are committed back, so GitHub Pages keeps serving static
-# files and search engines get a real page per game.
+# Builds the pages for our own games (play/<slug>/index.html and the play page
+# play/<slug>/play/index.html) from arcade_games/. Generated pages are committed
+# back, so GitHub Pages keeps serving static files and search engines get a real
+# page per game.
 
 on:
   workflow_dispatch:
@@ -31,14 +30,14 @@ jobs:
       - name: Build the game pages
         run: |
           set -euo pipefail
-          python3 arcade_games/build_all.py
+          python3 arcade_games/build.py
 
       - name: Commit the pages
         run: |
           set -euo pipefail
           git config user.name "MD Nexa Bot"
           git config user.email "mdnexa9@gmail.com"
-          git add play/*/index.html
+          git add 'play/*/index.html' 'play/*/play/index.html'
           if git diff --cached --quiet; then echo "pages unchanged"; exit 0; fi
           git commit -m "Rebuild our game pages [pages-bot]"
           git push

@@ -7,3 +7,5 @@ Sky Hop|action|4.4|MD Nexa|/play/sky-hop/|-|Our one-tap flyer: lift a glowing or
 Memory Grid|puzzle|4.3|MD Nexa|/play/memory-grid/|-|Our memory game: sixteen cards, eight pairs, and a score that counts both your moves and your seconds.
 Tic Tac Tactics|cards|4.2|MD Nexa|/play/tic-tac-tactics/|-|Our tic-tac-toe with three difficulty levels and an AI that plays a perfect game on hard.
 Kalima|learn|4.6|MD Nexa|/play/kalima/|-|Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.
+Slice Rush|action|4.8|MD Nexa|/play/slice-rush/|-|Our slicing arcade: swipe through flying fruit, chain combos and keep the blade away from the bombs.
+Neon Stack|puzzle|4.7|MD Nexa|/play/neon-stack/|-|Our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits.
