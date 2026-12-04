@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2048 — a free browser game by MD Nexa</title>
-<meta name="description" content="The sliding tile classic, free in your browser. Swipe or use the arrow keys; your best score is kept on the device.">
+<title>2048 — free sliding tile puzzle in your browser | MD Nexa</title>
+<meta name="description" content="Play the 2048 sliding tile puzzle free in your browser. Swipe or use the arrow keys, merge matching tiles, and climb to 2048 without an install or an account.">
+<link rel="canonical" href="https://mdnexa.online/play/2048/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2048 — a free browser game by MD Nexa">
+<meta property="og:description" content="The sliding tile classic, one board, no install, no account.">
+<meta property="og:url" content="https://mdnexa.online/play/2048/">
+<meta property="og:image" content="https://mdnexa.online/play/covers/2048.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 :root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#05060c;color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;-webkit-user-select:none;user-select:none}
+html,body{margin:0;background:#05060c;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100vh;min-height:100dvh;padding:12px;touch-action:none}
 .hud{width:min(100%,400px);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .hud b{display:block;font-size:20px;color:var(--text);letter-spacing:0;text-transform:none}
 .stage{position:relative;width:min(100%,400px);touch-action:none}
@@ -36,29 +47,94 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:11px 22px;background:var(--grad);color:#08101f;cursor:pointer}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
-.hint{margin:0;color:#6f7a96;font-size:12.5px}
+.hint{margin:0;color:#6f7a96;font-size:12.5px;text-align:center}
+.about{max-width:760px;margin:0 auto;padding:30px 20px 70px;-webkit-user-select:text;user-select:text}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#7c87a4;margin:0 0 18px}
+.crumbs a{color:#9fb0ff;text-decoration:none}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 10px}
+p{color:#b7c1d8;margin:0 0 13px}
+ul{color:#b7c1d8;margin:0 0 14px;padding-inline-start:20px}
+li{margin:0 0 5px}
+a{color:#9fb0ff}
+.card{background:#0a0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0}
+.card h2{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.rate{font-size:13.5px}
+.rate .rb{font-size:24px}
+.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#6f7a96;line-height:1.9}
 </style>
-<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"2048","url":"https://mdnexa.online/play/2048/","description":"The 2048 sliding tile puzzle: merge matching numbers on a 4x4 board and reach the 2048 tile.","genre":["Puzzle","Numbers"],"gamePlatform":["Web browser","Mobile browser"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this 2048 free?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no account and no install. Your best score is kept on your device."}},{"@type":"Question","name":"How do you play 2048?","acceptedAnswer":{"@type":"Answer","text":"Swipe or press the arrow keys to slide every tile in that direction. Two tiles with the same number merge into one and the score goes up."}},{"@type":"Question","name":"Is there a winning square?","acceptedAnswer":{"@type":"Answer","text":"Building the 2048 tile is the classic goal; the board keeps going after that if there is still a move available."}}]}</script>
+<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head>
 <body>
-<div class="hud">
-  <div>Score<b id="score">0</b></div>
-  <div style="text-align:right">Best<b id="best">0</b></div>
-</div>
-<div class="stage">
-  <div id="board"></div>
-  <div id="ov" class="ov hide">
-    <h2>No moves left</h2>
-    <div class="big" id="ovScore">0</div>
-    <p>score</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-      <button id="again">Play again</button>
-      <a class="back" href="/play/">All games</a>
+
+<div class="app">
+  <div class="hud">
+    <div>Score<b id="score">0</b></div>
+    <div style="text-align:right">Best<b id="best">0</b></div>
+  </div>
+  <div class="stage">
+    <div id="board"></div>
+    <div id="ov" class="ov hide">
+      <h2>No moves left</h2>
+      <div class="big" id="ovScore">0</div>
+      <p>score</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button id="again">Play again</button>
+        <a class="back" href="/play/">All games</a>
+      </div>
     </div>
   </div>
+  <div style="display:flex;gap:10px"><button class="ghost" id="restart">Restart</button></div>
+  <p class="hint">Swipe or use the arrow keys to slide the tiles.</p>
 </div>
-<div style="display:flex;gap:10px"><button class="ghost" id="restart">Restart</button></div>
-<p class="hint">Swipe or use the arrow keys to slide the tiles.</p>
 
+<main class="about">
+  <nav class="crumbs"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>2048</span></nav>
+  <h1>2048</h1>
+  <p>The sliding tile puzzle: every move pushes all the tiles in one direction, and two tiles showing the same number merge into their double. Two new tiles appear after each move, and the board is full when nothing can merge — that is the end of the round.</p>
+
+  <div class="card">
+    <h2>Rate this game</h2>
+    <div class="rate" data-rate="2048"></div>
+  </div>
+
+  <h2>How to play</h2>
+  <ul>
+    <li><b>Phone:</b> swipe anywhere on the board — up, down, left or right.</li>
+    <li><b>Desktop:</b> use the arrow keys; <b>Restart</b> clears the board.</li>
+    <li>The score is the total of every tile you create by merging. Your best score stays on the device.</li>
+  </ul>
+
+  <h2>How to last longer</h2>
+  <ul>
+    <li>Pick one corner and keep your biggest tile there; never slide it out.</li>
+    <li>Use only two directions most of the time (for example left and up) so the board stays tidy.</li>
+    <li>Avoid pressing a direction that does nothing — it does not move a tile but still costs you tempo.</li>
+  </ul>
+
+  <div class="card">
+    <h2>Top scores</h2>
+    <div data-scores="2048" data-limit="10"></div>
+    <div data-submit-score="2048" data-over="#ov" data-score-src="#ovScore" style="display:none"></div>
+  </div>
+
+  <div class="faq">
+    <h2>Questions</h2>
+    <p><b>Is it free?</b> Yes — no account, no install, no ads inside the board.</p>
+    <p><b>Does it work offline?</b> Once the page has loaded, the whole game runs in the tab.</p>
+    <p><b>Who made it?</b> MD Nexa — our own code. For a reflex game instead, try <a href="/play/dodge/">Neon Dodge</a>.</p>
+  </div>
+
+  <footer>
+    More free browser games on the <a href="/play/">MD Nexa arcade</a> · our apps on <a href="/products/">one page</a>.
+  </footer>
+</main>
+
+<script data-goatcounter="https://mdnexa9.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/play/ratings.js" defer></script>
 <script src="game.js"></script>
 </body>
 </html>
