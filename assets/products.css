@@ -30,6 +30,11 @@ the rest of the site keeps loading the same small sheet.
 .pitem .price{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:#22d3ee;text-decoration:none}
 .pitem .price em{font-style:normal;font-weight:400;color:#7c87a4}
 
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:34px 0 4px}
+.links a{display:flex;flex-direction:column;gap:3px;background:#080b15;border:1px solid #161d33;border-radius:12px;padding:13px 15px;color:#e7e9f5;font-size:13.5px;text-decoration:none;transition:border-color .16s}
+.links a:hover{border-color:#2d3a63;text-decoration:none}
+.links a span{color:#7c87a4;font-size:12px;letter-spacing:.02em}
+
 .empty-state{color:#7c87a4;font-size:14px;padding:18px 0}
 
 @media (max-width:520px){
@@ -37,4 +42,5 @@ the rest of the site keeps loading the same small sheet.
   .pitem .body{padding:11px 12px 13px}
   .pitem h3{font-size:14px}
   .pitem p{font-size:12.5px}
+  .links{grid-template-columns:1fr}
 }
