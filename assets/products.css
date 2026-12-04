@@ -1,0 +1,40 @@
+/* Styles for the catalogue page (/products/ and /ar/products/).
+
+These classes were referenced by the markup but were never in site.css, so the
+whole catalogue rendered as an unstyled list of links. Kept in their own file so
+the rest of the site keeps loading the same small sheet.
+*/
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 22px}
+.filters input[type=search]{flex:1 1 220px;min-width:170px;background:#0b0f1c;border:1px solid #1d2440;color:#e7e9f5;border-radius:10px;padding:11px 14px;font:inherit;font-size:14px}
+.filters input[type=search]:focus{outline:none;border-color:#3b4a7a}
+
+.chip{background:#0b0f1c;border:1px solid #1d2440;color:#9aa3c0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s}
+.chip:hover{color:#e7e9f5;border-color:#3b4a7a}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060c;border-color:transparent;font-weight:600}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:0 0 44px}
+
+.pitem{display:flex;flex-direction:column;background:#080b15;border:1px solid #161d33;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .18s,transform .18s}
+.pitem:hover,.pitem:focus-visible{border-color:#2d3a63;transform:translateY(-2px);text-decoration:none}
+.pitem .thumb{aspect-ratio:1/1;background:#0a0e1a;overflow:hidden;text-decoration:none}
+.pitem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pitem .thumb.soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 42%,#241b52,#0a0d18 72%);text-align:center;padding:18px}
+.pitem .thumb.soon b{font-size:14px;letter-spacing:.14em;color:#d6ceff;font-weight:700}
+.pitem .thumb.soon span{font-size:11.5px;line-height:1.4;color:#9d92e0}
+
+.pitem .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pitem .meta{margin:0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#7c87a4;text-decoration:none}
+.pitem h3{margin:0;font-size:15.5px;line-height:1.3;color:#f2f3fa;text-decoration:none}
+.pitem p{margin:0;font-size:13px;line-height:1.5;color:#9aa3c0;text-decoration:none}
+.pitem .price{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:#22d3ee;text-decoration:none}
+.pitem .price em{font-style:normal;font-weight:400;color:#7c87a4}
+
+.empty-state{color:#7c87a4;font-size:14px;padding:18px 0}
+
+@media (max-width:520px){
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .pitem .body{padding:11px 12px 13px}
+  .pitem h3{font-size:14px}
+  .pitem p{font-size:12.5px}
+}
