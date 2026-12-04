@@ -111,7 +111,7 @@
     <p><code>play-icon-512.png</code>, <code>feature-graphic-1024x500.png</code>, <code>mipmap-*/ic_launcher.png</code>
     for the five densities, <code>favicon-32.png</code>, <code>apple-touch-icon-180.png</code>,
     <code>icon-192.png</code>, <code>icon-512.png</code> — plus a <code>README.txt</code> that says where each file belongs.</p>
-    <p>Two notes worth knowing: Play rejects an app icon with an alpha channel, so the 512 icon here is flattened
+    <p>Two notes worth knowing: The 512 icon here is flattened
     onto a solid background; and the feature graphic is cropped, not squeezed — your image is scaled to cover
     1024×500 and the icon sits on top of a darkened copy of it.</p>
   </section>
@@ -417,7 +417,7 @@ zipBtn.addEventListener('click', function () {
     'https://mdnexa.online/tools/app-assets/',
     '',
     'Where each file goes:',
-    '- play-icon-512.png            Play Console > Store listing > App icon (512x512, no alpha)',
+    '- play-icon-512.png            Play Console > Store listing > App icon (512x512, 32-bit PNG, nothing see-through)',
     '- feature-graphic-1024x500.png Play Console > Store listing > Feature graphic',
     '- mipmap-*/ic_launcher.png     android/app/src/main/res/mipmap-* (48 mdpi ... 192 xxxhdpi)',
     '- icon-192.png / icon-512.png  PWA manifest icons',
