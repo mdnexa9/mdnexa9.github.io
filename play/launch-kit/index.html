@@ -370,6 +370,9 @@ function roundRect(x, y, w, h, r) {
 
 function drawSky() {
   var hy = horizonY();
+  /* full clear: the canvas has no alpha, so every frame must paint edge to edge */
+  ctx.fillStyle = '#070912';
+  ctx.fillRect(0, 0, W, H);
   var g = ctx.createLinearGradient(0, 0, 0, hy);
   g.addColorStop(0, '#05060c');
   g.addColorStop(0.55, '#0d0f24');
