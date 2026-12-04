@@ -1,4 +1,4 @@
-/* Neon Dodge — MD Nexa Game Kit
+/* Nexa Dodge — MD Nexa Game Kit
  * Drag (or arrow keys) to dodge what falls. The fall speed ramps up on its own.
  */
 (function () {

@@ -1,4 +1,4 @@
-# Renames the browser game from "Neon Dodge" to "Nexa Dodge" everywhere it is
+# Renames the browser game from "Nexa Dodge" to "Nexa Dodge" everywhere it is
 # shown as text. The URL stays /play/dodge/ so the six portal submissions and
 # every link already sent keep working. Idempotent.
 import pathlib
@@ -6,9 +6,9 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 EXTS = {".html", ".js", ".txt", ".json", ".py", ".md", ".xml"}
 PAIRS = [
-    ("Neon Dodge", "Nexa Dodge"),
-    ("Neon dodge", "Nexa Dodge"),
-    ("neon dodge", "nexa dodge"),
+    ("Nexa Dodge", "Nexa Dodge"),
+    ("Nexa Dodge", "Nexa Dodge"),
+    ("nexa dodge", "nexa dodge"),
 ]
 
 changed = []

@@ -1,4 +1,4 @@
-Neon Dodge|action|4.0|MD Nexa|/play/dodge/|-|Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.
+Nexa Dodge|action|4.0|MD Nexa|/play/dodge/|-|Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.
 2048|puzzle|4.5|MD Nexa|/play/2048/|-|Our build of the sliding-tile classic. Works offline and keeps your best score on your device.
 2048 by Gabriele Cirulli|puzzle|4.5|MIT|https://play2048.co|https://github.com/gabrielecirulli/2048|The original open-source 2048 — merge the tiles, chase the 2048 square, restart in one tap.
 Cube Composer|puzzle|4.5|MIT|https://david-peter.de/cube-composer/|https://github.com/sharkdp/cube-composer|A quiet puzzle about functional programming: drag cubes until the pattern matches the target.
