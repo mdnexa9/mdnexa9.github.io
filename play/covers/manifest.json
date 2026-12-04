@@ -1,11 +1,7 @@
 {
  "captured": [
-  "neon-snake",
-  "brick-breaker",
-  "sky-hop",
-  "memory-grid",
-  "tic-tac-tactics",
-  "kalima"
+  "slice-rush",
+  "neon-stack"
  ],
  "failed": [
   "eviov",
@@ -14,5 +10,5 @@
   "point-generation",
   "quick-click"
  ],
- "total": 163
+ "total": 165
 }
