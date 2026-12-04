@@ -1,0 +1,42 @@
+name: Catalogue styles
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/products_css.py"
+      - ".github/workflows/products-css.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: products-css
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Run the patch
+        run: python .github/scripts/products_css.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Catalogue: load the grid stylesheet and count twelve [css-bot]"
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase --autostash origin/main || { git rebase --abort || true; }
+            sleep 10
+          done
+          exit 1
