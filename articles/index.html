@@ -1,14 +1,29 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Writing — MD Nexa</title>
-<meta name="description" content="Notes from the studio on shipping small software: HTML5 games without a build step, how to judge a paid template, and the real numbers from a launch nobody saw.">
+<title>Writing — build notes from an independent studio | MD Nexa</title>
+<meta name="description" content="How the MD Nexa apps and kits are actually built: the decisions, the code and the numbers, with no growth advice and no tool roundups.">
 <link rel="canonical" href="https://mdnexa.online/articles/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/">
 <meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/">
+<meta property="og:title" content="Writing — MD Nexa">
+<meta property="og:description" content="Build notes from an independent studio: the decisions, the code and the numbers.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MD Nexa">
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
 <body>
 <header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></nav></div></header>
@@ -20,11 +35,13 @@
 </div></section>
 
 <section class="blk"><div class="wrap">
-<div class="prod"><div class="shot soon"><b>03</b><span>Numbers · 6 min</span></div><div><div class="appname"><div><h3>Three weeks, 23 views</h3><p class="tag">December 2026</p></div></div><p>The real numbers from a launch nobody arrived for: 23 views on itch, zero sales on four products, 6,984 views on YouTube — and the one page that changed anything.</p><a class="link" href="/articles/three-weeks-23-views/">Read the article →</a></div></div>
+<div class="prod"><div class="shot soon"><b>04</b><span>Build notes · 8 min</span></div><div><div class="appname"><div><h3>A browser game on Google Play</h3><p class="tag">December 2026</p></div></div><p>The wrapper you pick, the offline assets, the minimum-functionality policy that rejects webview shells, and the data-safety form nobody reads until it costs a week.</p><a class="link" href="/articles/browser-game-on-google-play/">Read the article →</a></div></div>
 
-<div class="prod flip"><div class="shot soon"><b>02</b><span>Buying guide · 7 min</span></div><div><div class="appname"><div><h3>Buying a game template? Read the licence first</h3><p class="tag">November 2026</p></div></div><p>The four questions that separate a usable kit from a demo: licence scope, file count, what breaks when the seller disappears, and the refund policy. Plus the one test to run before paying.</p><a class="link" href="/articles/html5-game-template-buyers-guide/">Read the article →</a></div></div>
+<div class="prod flip"><div class="shot soon"><b>03</b><span>Numbers · 6 min</span></div><div><div class="appname"><div><h3>Three weeks, 23 views</h3><p class="tag">December 2026</p></div></div><p>The real numbers from a launch nobody arrived for: 23 views on itch, zero sales on four products, 6,984 views on YouTube — and the one page that changed anything.</p><a class="link" href="/articles/three-weeks-23-views/">Read the article →</a></div></div>
 
-<div class="prod"><div class="shot soon"><b>01</b><span>JavaScript · 8 min</span></div><div><div class="appname"><div><h3>Five games, no build step</h3><p class="tag">November 2026</p></div></div><p>What 1,500 lines of readable JavaScript buys you, why the game loop is fixed-timestep, and how to ship the same files to a browser and to Android.</p><a class="link" href="/articles/html5-games-no-build-step/">Read the article →</a></div></div>
+<div class="prod"><div class="shot soon"><b>02</b><span>Buying guide · 7 min</span></div><div><div class="appname"><div><h3>Buying a game template? Read the licence first</h3><p class="tag">November 2026</p></div></div><p>The four questions that separate a usable kit from a demo: licence scope, file count, what breaks when the seller disappears, and the refund policy. Plus the one test to run before paying.</p><a class="link" href="/articles/html5-game-template-buyers-guide/">Read the article →</a></div></div>
+
+<div class="prod flip"><div class="shot soon"><b>01</b><span>JavaScript · 8 min</span></div><div><div class="appname"><div><h3>Five games, no build step</h3><p class="tag">November 2026</p></div></div><p>What 1,500 lines of readable JavaScript buys you, why the game loop is fixed-timestep, and how to ship the same files to a browser and to Android.</p><a class="link" href="/articles/html5-games-no-build-step/">Read the article →</a></div></div>
 
 <div class="cta"><a class="btn" href="/store/">See the kits</a><a class="btn ghost" href="/affiliates/">Earn 30% recommending them</a></div>
 </div></section>
