@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky Hop — free one-tap flying game in the browser | MD Nexa</title>
+<meta name="description" content="Sky Hop is a free one-tap browser game by MD Nexa: tap to lift a glowing orb through gaps in neon towers. One button, endless towers, and a score that only goes up while you stay airborne.">
+<link rel="canonical" href="https://mdnexa.online/play/sky-hop/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sky Hop — a free one-tap browser game by MD Nexa">
+<meta property="og:description" content="Tap to fly, slip through the gaps, and see how many towers you can pass.">
+<meta property="og:url" content="https://mdnexa.online/play/sky-hop/">
+<meta property="og:image" content="https://mdnexa.online/play/covers/sky-hop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05060c;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100vh;min-height:100dvh;padding:10px;touch-action:none}
+.hud{width:min(100%,360px);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hud b{display:block;font-size:22px;color:var(--text);letter-spacing:0;text-transform:none}
+.hud .r{text-align:right}
+.stage{position:relative;width:min(100%,360px);aspect-ratio:9/16;max-height:calc(100dvh - 110px)}
+canvas{width:100%;height:100%;display:block;border-radius:22px;border:1px solid var(--line);background:#080a14;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(5,6,12,.88);backdrop-filter:blur(6px);border-radius:22px;z-index:3}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:26px}
+.ov p{margin:0;color:var(--muted);font-size:15px}
+.ov .big{font-size:46px;font-weight:750;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:12px 24px;background:var(--grad);color:#08101f;cursor:pointer}
+a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hint{margin:0;color:#6f7a96;font-size:12.5px;text-align:center}
+.about{max-width:760px;margin:0 auto;padding:30px 20px 70px;-webkit-user-select:text;user-select:text}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#7c87a4;margin:0 0 18px}
+.crumbs a{color:#9fb0ff;text-decoration:none}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 10px}
+p{color:#b7c1d8;margin:0 0 13px}
+ul{color:#b7c1d8;margin:0 0 14px;padding-inline-start:20px}
+li{margin:0 0 5px}
+a{color:#9fb0ff}
+.card{background:#0a0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0}
+.card h2{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.rate{font-size:13.5px}
+.rate .rb{font-size:24px}
+.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#6f7a96;line-height:1.9}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;height:100%;padding:18px}
+.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0a0d18;color:#4ed5ff;font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard .face{line-height:1;font-weight:700}
+.mcard.open,.mcard.done{background:#111a33;border-color:#4ed5ff;box-shadow:0 0 22px rgba(78,213,255,.25)}
+.mcard.done{opacity:.55}
+.stage.dom{display:flex;flex-direction:column}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;aspect-ratio:1;padding:14px}
+.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0a0d18;color:#eef1f9;font-size:clamp(30px,10vw,48px);font-weight:750;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.tcell.x{color:#4ed5ff;text-shadow:0 0 22px rgba(78,213,255,.5)}
+.tcell.o{color:#ff5fd2;text-shadow:0 0 22px rgba(255,95,210,.45)}
+.tcell:disabled{cursor:default}
+.levels{display:flex;gap:8px;justify-content:center;padding:0 14px 12px}
+.levels button{padding:8px 14px;font-size:12.5px;background:#121729;color:#a7b2cc;border:1px solid var(--line)}
+.levels button.on{background:var(--grad);color:#08101f;border-color:transparent}
+.status{margin:0;padding:0 16px 14px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
+.kwrap{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;padding:16px 14px;direction:rtl}
+.word{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:56px;align-items:center}
+.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0a0d18;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#39415c}
+.wcell.on{color:#eef1f9;border-color:#4ed5ff;box-shadow:0 0 18px rgba(78,213,255,.2)}
+.khint{text-align:center;color:#98a3bf;font-size:14px;margin:0}
+.kmsg{text-align:center;color:#8ef0c0;font-size:13px;margin:0;min-height:36px}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.kkey{border-radius:10px;border:1px solid var(--line);background:#0f1424;color:#dfe6f7;font-size:16px;padding:8px 0;cursor:pointer;font-weight:600}
+.kkey.used{background:#0a2418;border-color:#2f7a52;color:#8ef0c0}
+.kkey.bad{background:#2a1119;border-color:#7a2f44;color:#ff9bab}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sky Hop", "url": "https://mdnexa.online/play/sky-hop/", "description": "Sky Hop is a free one-tap browser game by MD Nexa: tap to lift a glowing orb through gaps in neon towers. One button, endless towers, and a score that only goes up while you stay airborne.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Sky Hop free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no account, no install, and it plays in any modern browser."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded the game keeps running without a connection."}}, {"@type": "Question", "name": "Why do the gaps get smaller?", "acceptedAnswer": {"@type": "Answer", "text": "Every fifth tower tightens the gap slightly and speeds the scroll up, so the score keeps getting harder to extend."}}]}</script>
+<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head>
+<body>
+
+<div class="app">
+  <div class="hud">
+    <div>Score<b id="score">0</b></div>
+    <div class="r">Best<b id="best">0</b></div>
+  </div>
+  <div class="stage">
+    <canvas id="c" aria-label="Sky Hop game board"></canvas>
+    <div id="ov" class="ov hide">
+      <h2 id="ovTitle">Down</h2>
+      <div class="big" id="ovScore">0</div>
+      <p id="ovNote">towers passed</p>
+      <div class="row"><button id="again">Try again</button><a class="back" href="/play/">All games</a></div>
+    </div>
+  </div>
+  <p class="hint">Tap, click or press Space to flap · Enter restarts</p>
+</div>
+
+<main class="about">
+  <nav class="crumbs"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>Sky Hop</span></nav>
+  <h1>Sky Hop</h1>
+  <p>One button, endless towers. Tap to lift the orb, let it fall between taps, and slip through the gap in each neon tower. The towers drift faster and the gaps narrow as your score climbs.</p>
+
+  <div class="card">
+    <h2>Rate this game</h2>
+    <div class="rate" data-rate="sky-hop"></div>
+  </div>
+
+  <h2>How to play</h2>
+  <ul>
+    <li><b>Phone:</b> tap anywhere on the board to lift the orb.</li>
+    <li><b>Desktop:</b> click the board or press Space. Enter restarts after a crash.</li>
+    <li>Gravity never stops — you are always either rising from a tap or falling between them.</li>
+  </ul>
+
+  <h2>Tips that actually help</h2>
+  <ul>
+    <li>Small, even taps keep you level. One big tap sends you too high and the next gap is below you.</li>
+    <li>Aim for the middle of the gap, not its edge: the orb has width.</li>
+    <li>Watch the next tower while you pass the current one, not after.</li>
+  </ul>
+
+  <div class="card">
+    <h2>Top scores</h2>
+    <div data-scores="sky-hop" data-limit="10"></div>
+    <div data-submit-score="sky-hop" data-over="#ov" data-score-src="#ovScore" style="display:none"></div>
+  </div>
+
+  <div class="faq">
+    <h2>Questions</h2>
+    <p><b>Is Sky Hop free?</b> Yes. Free, no account, no install, and it plays in any modern browser.</p>
+    <p><b>Does it work offline?</b> Once the page has loaded the game keeps running without a connection.</p>
+    <p><b>Why do the gaps get smaller?</b> Every fifth tower tightens the gap slightly and speeds the scroll up, so the score keeps getting harder to extend.</p>
+  </div>
+
+  <footer>
+    More free browser games on the MD Nexa arcade. Sky Hop is our own code, made in-house.<br>
+    <a href="/play/neon-snake/">Neon Snake</a> · <a href="/play/brick-breaker/">Brick Breaker</a> · <a href="/play/memory-grid/">Memory Grid</a> · <a href="/play/tic-tac-tactics/">Tic Tac Tactics</a> · <a href="/play/2048/">2048</a> · <a href="/play/dodge/">Neon Dodge</a>
+  </footer>
+</main>
+
+<script src="/play/ratings.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var cv = document.getElementById('c');
+  var x = cv.getContext('2d');
+  var W = 720, H = 1040;
+  cv.width = W; cv.height = H;
+
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var ov = document.getElementById('ov');
+  var ovScore = document.getElementById('ovScore');
+  var again = document.getElementById('again');
+  var KEY = 'mdn:best:sky-hop';
+
+  var best = 0;
+  try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+  bestEl.textContent = best;
+
+  var GRAV = 0.62, FLAP = -9.2;
+  var bird = { x: 210, y: H / 2, r: 22, vy: 0, rot: 0 };
+  var pipes = [];
+  var score = 0, alive = true, started = false, t = 0;
+  var speed = 4.6, gap = 300, spacing = 430;
+  var trail = [];
+
+  function reset() {
+    bird.y = H / 2; bird.vy = 0; bird.rot = 0;
+    pipes = [];
+    score = 0; alive = true; started = false; t = 0;
+    speed = 4.6; gap = 300;
+    trail = [];
+    scoreEl.textContent = '0';
+    ov.classList.add('hide');
+    spawn(H + 260);
+    spawn(H + 260 + spacing);
+    spawn(H + 260 + spacing * 2);
+  }
+
+  function spawn(atX) {
+    var margin = 150;
+    var top = margin + Math.random() * (H - gap - margin * 2);
+    pipes.push({ x: atX, top: top, gap: gap, passed: false });
+  }
+
+  function flap() {
+    if (!alive) { reset(); return; }
+    started = true;
+    bird.vy = FLAP;
+  }
+
+  function over() {
+    alive = false;
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem(KEY, String(best)); } catch (e) {}
+      bestEl.textContent = best;
+    }
+    ovScore.textContent = score;
+    ov.classList.remove('hide');
+  }
+
+  function update(dt) {
+    if (!started) {
+      bird.y = H / 2 + Math.sin(t / 380) * 12;
+      t += dt;
+      return;
+    }
+    t += dt;
+    bird.vy += GRAV;
+    bird.y += bird.vy;
+    bird.rot = Math.max(-0.45, Math.min(0.9, bird.vy / 14));
+
+    if (bird.y - bird.r < 0) { bird.y = bird.r; bird.vy = 0; }
+    if (bird.y + bird.r > H) { bird.y = H - bird.r; return over(); }
+
+    for (var i = 0; i < pipes.length; i++) {
+      var p = pipes[i];
+      p.x -= speed;
+
+      if (!p.passed && p.x + 110 < bird.x - bird.r) {
+        p.passed = true;
+        score += 1;
+        scoreEl.textContent = score;
+        if (score % 5 === 0 && gap > 210) gap = Math.max(210, gap - 10);
+        if (speed < 7.4) speed += 0.12;
+      }
+
+      if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + 110) {
+        if (bird.y - bird.r < p.top || bird.y + bird.r > p.top + p.gap) return over();
+      }
+    }
+
+    if (pipes.length && pipes[0].x < -160) pipes.shift();
+    var last = pipes[pipes.length - 1];
+    if (!last || last.x < W - spacing) spawn(W + 40);
+
+    trail.unshift({ x: bird.x, y: bird.y });
+    if (trail.length > 12) trail.pop();
+  }
+
+  function draw() {
+    var g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a1030');
+    g.addColorStop(0.55, '#0a0b18');
+    g.addColorStop(1, '#05060c');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+
+    x.fillStyle = 'rgba(255,255,255,0.5)';
+    for (var s = 0; s < 38; s++) {
+      var sx = (s * 137) % W;
+      var sy = (s * 311 + t * 0.02) % H;
+      x.globalAlpha = 0.15 + 0.25 * ((s % 5) / 5);
+      x.fillRect(sx, sy, 3, 3);
+    }
+    x.globalAlpha = 1;
+
+    for (var i = 0; i < pipes.length; i++) {
+      var p = pipes[i];
+      var pg = x.createLinearGradient(p.x, 0, p.x + 110, 0);
+      pg.addColorStop(0, '#4ed5ff');
+      pg.addColorStop(1, '#7b8cf8');
+      x.fillStyle = pg;
+      x.shadowColor = '#4ed5ff';
+      x.shadowBlur = 20;
+      x.fillRect(p.x, 0, 110, p.top);
+      x.fillRect(p.x, p.top + p.gap, 110, H - p.top - p.gap);
+      x.shadowBlur = 0;
+      x.fillStyle = 'rgba(5,6,12,0.55)';
+      x.fillRect(p.x + 14, p.top - 26, 82, 26);
+      x.fillRect(p.x + 14, p.top + p.gap, 82, 26);
+    }
+
+    for (var k = trail.length - 1; k >= 0; k--) {
+      var pt = trail[k];
+      x.fillStyle = 'rgba(158,109,247,' + (0.16 * (1 - k / trail.length)).toFixed(3) + ')';
+      x.beginPath();
+      x.arc(pt.x, pt.y, bird.r * (0.9 - k * 0.05), 0, Math.PI * 2);
+      x.fill();
+    }
+
+    x.save();
+    x.translate(bird.x, bird.y);
+    x.rotate(bird.rot);
+    x.shadowColor = '#9e6df7';
+    x.shadowBlur = 28;
+    var bg = x.createRadialGradient(-6, -6, 4, 0, 0, bird.r);
+    bg.addColorStop(0, '#ffffff');
+    bg.addColorStop(0.5, '#9e6df7');
+    bg.addColorStop(1, '#4ed5ff');
+    x.fillStyle = bg;
+    x.beginPath();
+    x.arc(0, 0, bird.r, 0, Math.PI * 2);
+    x.fill();
+    x.shadowBlur = 0;
+    x.fillStyle = '#05060c';
+    x.beginPath(); x.arc(8, -6, 4.4, 0, Math.PI * 2); x.fill();
+    x.fillRect(10, 4, 20, 7);
+    x.restore();
+
+    if (!started && alive) {
+      x.fillStyle = 'rgba(238,241,249,0.85)';
+      x.font = '600 30px -apple-system, Segoe UI, Roboto, sans-serif';
+      x.textAlign = 'center';
+      x.fillText('Tap, click or press Space', W / 2, H - 230);
+    }
+  }
+
+  var last = 0;
+  function loop(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(ts - last, 60);
+    last = ts;
+    if (alive) update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  cv.addEventListener('pointerdown', function (ev) { ev.preventDefault(); flap(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === ' ' || ev.key === 'ArrowUp' || ev.key === 'Enter') {
+      ev.preventDefault();
+      if (!alive && ev.key !== 'Enter') return;
+      flap();
+    }
+  });
+  again.addEventListener('click', function (ev) { ev.stopPropagation(); reset(); });
+
+  reset();
+  requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
