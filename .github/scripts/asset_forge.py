@@ -53,3 +53,16 @@ if '/tools/app-assets/' not in s:
     print('sitemap updated')
 else:
     print('sitemap already has the tool')
+
+# The Play icon is a 32-bit PNG; say that instead of claiming the file has no alpha.
+page = ROOT / 'tools/app-assets/index.html'
+if page.exists():
+    t = page.read_text(encoding='utf-8')
+    t2 = t.replace('(512x512, no alpha)', '(512x512, 32-bit PNG, nothing see-through)')
+    t2 = t2.replace('Play rejects an app icon with an alpha channel, so the 512 icon here is flattened',
+                    'The 512 icon here is flattened')
+    if t2 != t:
+        page.write_text(t2, encoding='utf-8')
+        print('tool copy fixed')
+    else:
+        print('tool copy already fixed')
