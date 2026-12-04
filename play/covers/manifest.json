@@ -1,14 +1,25 @@
 {
  "captured": [
+  "dodge",
+  "2048",
+  "brick-breaker",
+  "sky-hop",
+  "memory-grid",
+  "tic-tac-tactics",
+  "kalima",
   "slice-rush",
   "neon-stack"
  ],
  "failed": [
+  "neon-snake",
+  "turbo-drift",
+  "neon-runner",
+  "void-patrol",
   "eviov",
   "cross-road",
   "aether-front",
   "point-generation",
   "quick-click"
  ],
- "total": 165
+ "total": 168
 }
