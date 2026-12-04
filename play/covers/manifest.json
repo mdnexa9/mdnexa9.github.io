@@ -1,7 +1,11 @@
 {
  "captured": [
-  "snakeball",
-  "server-survival"
+  "neon-snake",
+  "brick-breaker",
+  "sky-hop",
+  "memory-grid",
+  "tic-tac-tactics",
+  "kalima"
  ],
  "failed": [
   "eviov",
@@ -10,5 +14,5 @@
   "point-generation",
   "quick-click"
  ],
- "total": 157
+ "total": 163
 }
