@@ -1,9 +1,10 @@
 (function () {
   'use strict';
 
+  var K = window.Kit;
   var cv = document.getElementById('c');
   var x = cv.getContext('2d');
-  var N = 18, U = 40, S = N * U;
+  var N = 18, U = 44, S = N * U;
   cv.width = S; cv.height = S;
 
   var scoreEl = document.getElementById('score');
@@ -12,16 +13,17 @@
   var ovScore = document.getElementById('ovScore');
   var again = document.getElementById('again');
   var KEY = 'mdn:best:neon-snake';
+  var CY = '#38e8ff', VI = '#a06bff', PK = '#ff5fd2';
 
   var best = 0;
   try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
   bestEl.textContent = best;
 
-  var snake, dir, queue, food, score, alive, speed, acc, last;
+  var snake, dir, queue, food, score, alive, speed, acc, last, combo, comboT, flash, grow;
 
   function place() {
     do {
-      food = { x: (Math.random() * N) | 0, y: (Math.random() * N) | 0 };
+      food = { x: (Math.random() * N) | 0, y: (Math.random() * N) | 0, born: 0 };
     } while (snake.some(function (s) { return s.x === food.x && s.y === food.y; }));
   }
 
@@ -31,9 +33,14 @@
     queue = [];
     score = 0;
     alive = true;
-    speed = 150;
+    speed = 155;
     acc = 0;
     last = 0;
+    combo = 0;
+    comboT = 0;
+    flash = 0;
+    grow = 0;
+    K.reset();
     scoreEl.textContent = '0';
     ov.classList.add('hide');
     place();
@@ -41,6 +48,13 @@
 
   function over() {
     alive = false;
+    K.fx('lose');
+    K.shake(20);
+    K.haptic(40);
+    for (var i = 0; i < snake.length; i += 1) {
+      K.burst(snake[i].x * U + U / 2, snake[i].y * U + U / 2, 3, { color: i ? CY : '#e8fbff', speed: 6, life: 0.7 });
+    }
+    flash = 1;
     if (score > best) {
       best = score;
       try { localStorage.setItem(KEY, String(best)); } catch (e) {}
@@ -59,64 +73,103 @@
     }
     snake.unshift(head);
     if (head.x === food.x && head.y === food.y) {
-      score += 10;
+      combo = comboT > 0 ? combo + 1 : 1;
+      comboT = 3.4;
+      var pts = 10 * Math.min(combo, 5);
+      score += pts;
       scoreEl.textContent = score;
-      if (speed > 70) speed -= 2.5;
+      K.fx('eat');
+      K.burst(food.x * U + U / 2, food.y * U + U / 2, 16, { color: combo > 1 ? '#ffd166' : PK, speed: 7, life: 0.55, size: 3 });
+      K.pop(food.x * U + U / 2, food.y * U + U / 2, '+' + pts + (combo > 1 ? ' ×' + combo : ''), combo > 1 ? '#ffd166' : '#9df6ff');
+      K.shake(3);
+      K.haptic(8);
+      if (speed > 72) speed -= 2.2;
+      grow += 1;
       place();
+    } else if (grow > 0) {
+      grow -= 1;
     } else {
       snake.pop();
     }
   }
 
-  function roundRect(px, py, w, h, r) {
-    x.beginPath();
-    x.moveTo(px + r, py);
-    x.arcTo(px + w, py, px + w, py + h, r);
-    x.arcTo(px + w, py + h, px, py + h, r);
-    x.arcTo(px, py + h, px, py, r);
-    x.arcTo(px, py, px + w, py, r);
-    x.closePath();
-  }
+  function draw(ts) {
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, S, S);
 
-  function draw() {
-    x.fillStyle = '#080a14';
+    var bg = x.createRadialGradient(S * 0.5, S * 0.42, 40, S * 0.5, S * 0.5, S * 0.78);
+    bg.addColorStop(0, '#101a3a');
+    bg.addColorStop(1, '#05060f');
+    x.fillStyle = bg;
     x.fillRect(0, 0, S, S);
 
-    x.strokeStyle = 'rgba(78,213,255,0.055)';
+    x.strokeStyle = 'rgba(78,213,255,0.06)';
     x.lineWidth = 1;
     for (var i = 1; i < N; i++) {
+      x.beginPath(); x.moveTo(i * U, 0); x.lineTo(i * U, S); x.stroke();
+      x.beginPath(); x.moveTo(0, i * U); x.lineTo(S, i * U); x.stroke();
+    }
+
+    var t = ts / 1000;
+    var p = 0.82 + 0.18 * Math.sin(t * 7);
+    var fx = food.x * U + U / 2, fy = food.y * U + U / 2;
+    x.save();
+    x.globalCompositeOperation = 'lighter';
+    for (var r = 3; r >= 1; r--) {
+      x.globalAlpha = 0.12 * r;
+      x.fillStyle = PK;
+      x.beginPath(); x.arc(fx, fy, U * 0.26 * p * r * 0.9, 0, 6.2832); x.fill();
+    }
+    x.restore();
+    x.fillStyle = '#ffe6fa';
+    x.shadowColor = PK; x.shadowBlur = 30;
+    x.beginPath(); x.arc(fx, fy, U * 0.2 * p, 0, 6.2832); x.fill();
+    x.shadowBlur = 0;
+
+    if (snake.length) {
+      var pts = snake.map(function (s) { return { x: s.x * U + U / 2, y: s.y * U + U / 2 }; });
+      var prog = alive ? Math.min(1, acc / speed) : 1;
+      var head = pts[0];
+      var hx = head.x + dir.x * U * (prog - 1), hy = head.y + dir.y * U * (prog - 1);
+      pts[0] = { x: hx, y: hy };
+
+      var g = x.createLinearGradient(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y);
+      g.addColorStop(0, '#d7fdff');
+      g.addColorStop(0.35, CY);
+      g.addColorStop(1, VI);
+
+      x.lineJoin = 'round';
+      x.lineCap = 'round';
+      x.shadowColor = CY;
+      x.shadowBlur = 26;
+      x.strokeStyle = 'rgba(56,232,255,0.30)';
+      x.lineWidth = U * 0.95;
       x.beginPath();
-      x.moveTo(i * U, 0); x.lineTo(i * U, S);
-      x.moveTo(0, i * U); x.lineTo(S, i * U);
+      x.moveTo(pts[0].x, pts[0].y);
+      for (var k = 1; k < pts.length; k++) x.lineTo(pts[k].x, pts[k].y);
       x.stroke();
+
+      x.shadowBlur = 0;
+      x.strokeStyle = g;
+      x.lineWidth = U * 0.72;
+      x.beginPath();
+      x.moveTo(pts[0].x, pts[0].y);
+      for (var k2 = 1; k2 < pts.length; k2++) x.lineTo(pts[k2].x, pts[k2].y);
+      x.stroke();
+
+      x.fillStyle = 'rgba(255,255,255,0.92)';
+      x.beginPath(); x.arc(hx, hy, U * 0.2, 0, 6.2832); x.fill();
+      var ex = hx + dir.x * 7, ey = hy + dir.y * 7;
+      x.fillStyle = '#04202b';
+      x.beginPath(); x.arc(ex - dir.y * 5, ey - dir.x * 5, 3.2, 0, 6.2832); x.fill();
+      x.beginPath(); x.arc(ex + dir.y * 5, ey + dir.x * 5, 3.2, 0, 6.2832); x.fill();
     }
 
-    var p = 0.8 + 0.2 * Math.sin(Date.now() / 280);
-    x.fillStyle = '#ff5fd2';
-    x.shadowColor = '#ff5fd2';
-    x.shadowBlur = 26 * p;
-    x.beginPath();
-    x.arc(food.x * U + U / 2, food.y * U + U / 2, U * 0.3 * p, 0, Math.PI * 2);
-    x.fill();
-    x.shadowBlur = 0;
-
-    for (var j = snake.length - 1; j >= 0; j--) {
-      var s = snake[j];
-      var f = snake.length > 1 ? j / (snake.length - 1) : 0;
-      x.fillStyle = j === 0 ? '#c9fbff' : 'rgba(78,213,255,' + (0.92 - 0.6 * f).toFixed(2) + ')';
-      x.shadowColor = '#4ed5ff';
-      x.shadowBlur = j === 0 ? 24 : 0;
-      roundRect(s.x * U + 2, s.y * U + 2, U - 4, U - 4, 9);
-      x.fill();
+    K.draw(x);
+    if (flash > 0) {
+      x.fillStyle = 'rgba(255,60,110,' + (flash * 0.35).toFixed(3) + ')';
+      x.fillRect(0, 0, S, S);
     }
-    x.shadowBlur = 0;
-
-    var h = snake[0];
-    x.fillStyle = '#06121d';
-    var ex = h.x * U + U / 2 + dir.x * 5;
-    var ey = h.y * U + U / 2 + dir.y * 5;
-    x.beginPath(); x.arc(ex - 4, ey - 3, 2.6, 0, Math.PI * 2); x.fill();
-    x.beginPath(); x.arc(ex + 4, ey + 3, 2.6, 0, Math.PI * 2); x.fill();
   }
 
   function loop(ts) {
@@ -130,8 +183,14 @@
         step();
         if (!alive) break;
       }
+      if (comboT > 0) {
+        comboT -= dt / 1000;
+        if (comboT <= 0) combo = 0;
+      }
     }
-    draw();
+    if (flash > 0) flash = Math.max(0, flash - dt / 400);
+    K.update(dt / 1000);
+    draw(ts);
     requestAnimationFrame(loop);
   }
 
@@ -157,17 +216,18 @@
   var sx = 0, sy = 0;
   cv.addEventListener('pointerdown', function (ev) {
     sx = ev.clientX; sy = ev.clientY;
-    cv.setPointerCapture(ev.pointerId);
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
   });
   cv.addEventListener('pointerup', function (ev) {
     var dx = ev.clientX - sx, dy = ev.clientY - sy;
-    if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+    if (Math.abs(dx) < 16 && Math.abs(dy) < 16) return;
     if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0);
     else turn(0, dy > 0 ? 1 : -1);
   });
   cv.addEventListener('touchmove', function (ev) { ev.preventDefault(); }, { passive: false });
 
   again.addEventListener('click', reset);
+  if (window.Kit) Kit.wireSound();
   reset();
   requestAnimationFrame(loop);
 })();
