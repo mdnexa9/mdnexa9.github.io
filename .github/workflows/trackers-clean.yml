@@ -1,0 +1,36 @@
+# Runs the GoatCounter clean-up once, on push of the script above.
+name: Remove the retired counter
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/trackers_clean.py"
+      - ".github/workflows/trackers-clean.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trackers-clean
+  cancel-in-progress: true
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip the GoatCounter tag
+        run: python .github/scripts/trackers_clean.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Remove the retired GoatCounter tag from the pages"
+            git push
+          fi
