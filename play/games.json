@@ -2143,5 +2143,44 @@
   "score": 4.7,
   "blurb": "Our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits.",
   "own": true
+ },
+ {
+  "title": "Turbo Drift",
+  "slug": "turbo-drift",
+  "url": "/play/turbo-drift/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "racing",
+  "score": 4.7,
+  "blurb": "Our night racer: steer through traffic on a winding neon highway, bank nitro coins for a boost and keep three lives.",
+  "own": true
+ },
+ {
+  "title": "Neon Runner",
+  "slug": "neon-runner",
+  "url": "/play/neon-runner/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "platformer",
+  "score": 4.7,
+  "blurb": "Our one-tap platformer: jump the gaps, double jump in mid-air, dodge the spikes and collect coins as the city scrolls faster.",
+  "own": true
+ },
+ {
+  "title": "Void Patrol",
+  "slug": "void-patrol",
+  "url": "/play/void-patrol/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.7,
+  "blurb": "Our space shooter: drag to fly, the ship fires by itself, and every wave brings more enemies, triple guns and shields.",
+  "own": true
  }
 ]
