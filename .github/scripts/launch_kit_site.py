@@ -7,8 +7,8 @@ loudly instead of guessing when an anchor is missing.
 import subprocess
 import sys
 
-EN = "products/index.html"
-AR = "ar/products/index.html"
+CAT_EN = "products/index.html"
+CAT_AR = "ar/products/index.html"
 STORE_EN = "store/index.html"
 STORE_AR = "ar/store/index.html"
 SITEMAP = "sitemap.xml"
@@ -25,7 +25,7 @@ CARD_AR = '''<a class="pitem" data-t="kit" data-name="حزمة الإطلاق أ
 </a>
 '''
 
-STORE_EN = '''<section class="blk" id="play-launch-kit">
+BLOCK_EN = '''<section class="blk" id="play-launch-kit">
   <div class="wrap">
     <p class="eyebrow"><i></i>New — the Android path</p>
     <div class="prod">
@@ -60,7 +60,7 @@ STORE_EN = '''<section class="blk" id="play-launch-kit">
 
 '''
 
-STORE_AR = '''<section class="blk" id="play-launch-kit">
+BLOCK_AR = '''<section class="blk" id="play-launch-kit">
   <div class="wrap">
     <p class="eyebrow"><i></i>جديد — طريق أندرويد</p>
     <div class="prod">
@@ -182,10 +182,10 @@ def run(*args):
 
 
 changed = False
-changed |= patch_catalogue(EN, EN_REPS, CARD_EN)
-changed |= patch_catalogue(AR, AR_REPS, CARD_AR)
-changed |= patch_store(STORE_EN, STORE_EN) if False else patch_store(STORE_EN, STORE_EN_BLOCK)
-changed |= patch_store(STORE_AR, STORE_AR_BLOCK)
+changed |= patch_catalogue(CAT_EN, EN_REPS, CARD_EN)
+changed |= patch_catalogue(CAT_AR, AR_REPS, CARD_AR)
+changed |= patch_store(STORE_EN, BLOCK_EN)
+changed |= patch_store(STORE_AR, BLOCK_AR)
 changed |= sitemap()
 
 if not changed:
