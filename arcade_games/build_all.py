@@ -15,8 +15,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build  # noqa: E402
 import games  # noqa: E402
 import games_batch2  # noqa: E402
+import games_batch3  # noqa: E402
 
-build.GAMES = games.GAMES + games_batch2.GAMES
+build.GAMES = games.GAMES + games_batch2.GAMES + games_batch3.GAMES
 
 if __name__ == '__main__':
     build.main()
