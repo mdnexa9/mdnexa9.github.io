@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Play Launch Kit — play the demo game in your browser — MD Nexa</title>
+<meta name="description" content="The demo game that ships inside the Play Launch Kit. Play it here first, no download and no account: switch lanes, dodge the blocks, and see what the Android wrapper puts on a phone.">
+<link rel="canonical" href="https://mdnexa.online/play/launch-kit/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/play/launch-kit/">
+<meta property="og:title" content="Play Launch Kit — the demo game">
+<meta property="og:description" content="Play the game that ships inside the kit, then put your own game on a phone.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<style>
+  body{background:#05060c;margin:0}
+  .kit-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #161d33;background:#080b15}
+  .kit-bar .back{color:#9aa3c0;text-decoration:none;font-size:14px}
+  .kit-bar .back:hover{color:#e7e9f5}
+  .kit-bar .ttl{font-weight:700;color:#f2f3fa;font-size:15px;margin-right:auto}
+  .kit-bar .ttl small{display:block;font-weight:400;color:#7c87a4;font-size:12px;letter-spacing:.04em}
+  .kit-bar .buy{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060c;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  .stage{position:relative;height:calc(100vh - 132px);min-height:420px;background:#0B1020;overflow:hidden}
+  #c{display:block;width:100%;height:100%;touch-action:none}
+  .over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(5,6,12,.86);z-index:2}
+  .over.show{display:flex}
+  .over h2{margin:0;font-size:22px;color:#f2f3fa}
+  .over p{margin:0;max-width:420px;color:#9aa3c0;font-size:14px;line-height:1.6}
+  .over a.btn{background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#05060c;border-radius:10px;padding:12px 20px;font-weight:700;text-decoration:none}
+  .over button{background:#0b0f1c;border:1px solid #1d2440;color:#e7e9f5;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+  .kit-foot{padding:14px 16px;border-top:1px solid #161d33;background:#080b15;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .kit-foot p{margin:0;color:#7c87a4;font-size:12.5px;line-height:1.5;max-width:640px}
+  .kit-foot a{color:#22d3ee;text-decoration:none}
+</style>
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head>
+<body>
+<div class="kit-bar">
+  <a class="back" href="/products/">← All products</a>
+  <span class="ttl">Nexa Lanes<small>the demo game inside the Play Launch Kit</small></span>
+  <a class="buy" href="https://nexa1.gumroad.com/l/play-launch-kit">Get the kit — $19</a>
+</div>
+
+<div class="stage">
+  <canvas id="c"></canvas>
+  <div class="over" id="over">
+    <h2>Run over</h2>
+    <p>This exact game — one canvas, one file, no dependencies — is what the kit wraps into an Android app. Your game replaces it in one folder.</p>
+    <button id="again">Play again</button>
+    <a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">Get the kit — $19</a>
+  </div>
+</div>
+
+<div class="kit-foot">
+  <p>Tap left or right (or use ← →) to switch lanes. Nothing to install, no account, no ads. The kit ships this game plus a single-activity Android wrapper, a publishing guide and a store-listing template — <a href="https://nexa1.gumroad.com/l/play-launch-kit">$19, one time</a>.</p>
+</div>
+
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+const over = document.getElementById('over'), again = document.getElementById('again');
+let W = innerWidth, H = innerHeight, lane = 1, best = 0, score = 0, dead = false, last = 0, spawnAt = 0;
+try { best = +(localStorage.getItem('mdnexa_lanes_best') || 0); } catch (e) { best = 0; }
+const blocks = [];
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  const r = c.parentElement.getBoundingClientRect();
+  W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+  c.width = W * d; c.height = H * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', size); size();
+
+function reset() { dead = false; score = 0; blocks.length = 0; over.classList.remove('show'); last = performance.now(); spawnAt = last + 700; }
+
+function spawn(now) { blocks.push({ lane: Math.floor(Math.random() * 3), y: -60, speed: 240 + score * 3 }); spawnAt = now + Math.max(320, 760 - score * 8); }
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  const laneW = W / 3;
+
+  x.fillStyle = '#0B1020'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(110,231,255,.13)'; x.lineWidth = 1;
+  for (let i = 1; i < 3; i++) { x.beginPath(); x.moveTo(i * laneW, 0); x.lineTo(i * laneW, H); x.stroke(); }
+
+  if (!dead) {
+    if (now > spawnAt) spawn(now);
+    score += dt * 20;
+    for (const b of blocks) {
+      b.y += b.speed * dt;
+      x.fillStyle = '#FF6B8A';
+      x.fillRect(b.lane * laneW + laneW * 0.2, b.y, laneW * 0.6, 34);
+      if (b.y > H - 118 && b.y < H - 46 && b.lane === lane) die();
+    }
+    for (let i = blocks.length - 1; i >= 0; i--) if (blocks[i].y > H + 60) blocks.splice(i, 1);
+  } else {
+    for (const b of blocks) { x.fillStyle = 'rgba(255,107,138,.5)'; x.fillRect(b.lane * laneW + laneW * 0.2, b.y, laneW * 0.6, 34); }
+  }
+
+  x.fillStyle = '#6EE7FF';
+  x.fillRect(lane * laneW + laneW * 0.25, H - 118, laneW * 0.5, 72);
+
+  x.fillStyle = '#E8F6FF'; x.font = '600 20px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  x.fillText('Score ' + Math.floor(score), 18, 38);
+  x.fillStyle = '#7c87a4'; x.font = '14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  x.fillText('Best ' + Math.floor(best), 18, 62);
+
+  requestAnimationFrame(frame);
+}
+
+function die() {
+  dead = true;
+  const s = Math.floor(score);
+  if (s > best) { best = s; try { localStorage.setItem('mdnexa_lanes_best', String(best)); } catch (e) {} }
+  over.classList.add('show');
+}
+
+function move(d) { if (!dead) lane = Math.min(2, Math.max(0, lane + d)); }
+function tap(e) {
+  const p = (e.touches ? e.touches[0].clientX : e.clientX) || 0;
+  const r = c.getBoundingClientRect();
+  move((p - r.left) < r.width / 2 ? -1 : 1);
+}
+c.addEventListener('touchstart', e => { e.preventDefault(); tap(e); }, { passive: false });
+c.addEventListener('mousedown', e => { e.preventDefault(); tap(e); });
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') move(-1);
+  if (e.key === 'ArrowRight' || e.key === 'd') move(1);
+  if (e.key === ' ' && dead) reset();
+});
+again.addEventListener('click', reset);
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
