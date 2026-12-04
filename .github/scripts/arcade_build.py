@@ -26,12 +26,13 @@ CATS = [
     ("cards", "Cards & board"),
     ("idle", "Idle & clicker"),
     ("sports", "Sports"),
+    ("fighting", "Fighting"),
     ("learn", "Learning & quizzes"),
 ]
 COLORS = {
     "action": "#38e8ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
     "puzzle": "#b79bff", "strategy": "#5be3c5", "rpg": "#a98bff", "cards": "#7dd3fc",
-    "idle": "#8ef0c0", "sports": "#ffd166", "learn": "#8fb8ff",
+    "idle": "#8ef0c0", "sports": "#ffd166", "fighting": "#ff5f7a", "learn": "#8fb8ff",
 }
 
 
