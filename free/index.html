@@ -119,10 +119,10 @@ that difference was worth building.]
   try{
     var body = JSON.stringify({p: location.pathname, r: document.referrer || ""});
     if (navigator.sendBeacon) {
-      navigator.sendBeacon("https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",
+      navigator.sendBeacon("https://md-nexa-ndryar-preview.freebuff.site/api/hit",
         new Blob([body], {type: "text/plain"}));
     } else {
-      fetch("https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",
+      fetch("https://md-nexa-ndryar-preview.freebuff.site/api/hit",
         {method: "POST", body: body, keepalive: true, headers: {"content-type": "text/plain"}});
     }
   }catch(e){}
