@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Asset Forge — Google Play icon sizes & feature graphic, free</title>
+<meta name="description" content="Upload one image and get every Google Play icon size (512 store icon, 48–192 launcher mipmaps), a 1024×500 feature graphic, favicons and PWA icons, zipped. Free, runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://mdnexa.online/tools/app-assets/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/tools/app-assets/">
+<meta property="og:title" content="App Asset Forge — every Play icon size from one image">
+<meta property="og:description" content="One image in, every Google Play and web icon size out, plus a 1024×500 feature graphic, in one ZIP. Free.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#05060c;color:#e9ecf7;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  a{color:#5ee7ff}
+  .forge{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  .forge h1{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  .forge .lede{color:#9aa6c9;max-width:62ch;line-height:1.6;margin:0 0 22px}
+  .drop{display:block;border:1.5px dashed #2a3555;border-radius:16px;padding:34px 20px;text-align:center;
+    background:linear-gradient(180deg,#0b1120,#080b14);cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover,.drop.hot{border-color:#5ee7ff;background:linear-gradient(180deg,#0d1526,#0a0f1a)}
+  .drop b{display:block;font-size:16px;margin-bottom:6px}
+  .drop span{color:#7f8bb0;font-size:13px}
+  .drop input{display:none}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .row label{flex:1 1 220px;min-width:0}
+  .row label span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7f8bb0;margin-bottom:6px}
+  .row input[type=text]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #232d4b;
+    background:#0a0e19;color:#e9ecf7;font:inherit}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:22px 0 0}
+  .asset{background:#0a0e19;border:1px solid #1b2438;border-radius:12px;padding:10px;text-align:center}
+  .asset .pv{height:104px;display:grid;place-items:center;background:#060912;border-radius:8px;overflow:hidden}
+  .asset .pv img{max-width:100%;max-height:100%;display:block}
+  .asset h4{margin:8px 0 2px;font-size:12px;font-weight:700}
+  .asset p{margin:0 0 8px;font-size:11px;color:#7f8bb0}
+  .asset a{display:inline-block;font-size:11px;padding:6px 10px;border-radius:7px;background:#141c30;
+    color:#cfe0ff;text-decoration:none;border:1px solid #24304f}
+  .asset a:hover{border-color:#5ee7ff;color:#fff}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 0}
+  .go{background:linear-gradient(120deg,#5ee7ff,#a78bfa);color:#05060c;border:0;border-radius:11px;
+    padding:13px 20px;font:inherit;font-weight:800;cursor:pointer}
+  .go[disabled]{opacity:.4;cursor:not-allowed}
+  .status{color:#8b96b8;font-size:13px}
+  .status b{color:#5ee7ff}
+  table.sizes{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:13px}
+  table.sizes th,table.sizes td{text-align:left;padding:9px 10px;border-bottom:1px solid #1b2438}
+  table.sizes th{color:#7f8bb0;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  table.sizes td:first-child{color:#e9ecf7}
+  table.sizes code{color:#9fe8ff}
+  section.blk{margin-top:38px}
+  .blk h2{font-size:19px;margin:0 0 8px}
+  .blk p{color:#9aa6c9;line-height:1.65;margin:0 0 8px}
+  .blk code{color:#9fe8ff}
+  .cta{margin-top:34px;padding:20px;border-radius:14px;border:1px solid #24304f;
+    background:linear-gradient(135deg,#0c1220,#0a0e19);display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .cta p{margin:0;color:#b9c4dd;max-width:46ch;line-height:1.55}
+  .cta a{background:linear-gradient(120deg,#ffd75e,#ff9a3d);color:#05060c;font-weight:800;
+    padding:12px 18px;border-radius:10px;text-decoration:none;white-space:nowrap}
+  footer.site{margin-top:40px;padding:22px 18px;border-top:1px solid #141c2c;color:#7f8bb0;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main class="forge">
+  <h1>App Asset Forge</h1>
+  <p class="lede">Drop one square image. You get the Google Play store icon at 512×512, every Android launcher
+  mipmap from 48 to 192, a 1024×500 feature graphic built from your artwork, the favicon and PWA icons —
+  each one download-ready, or all of them in a single ZIP. Nothing is uploaded: the resizing happens in your browser.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+    <b id="dropTitle">Choose an image or drop it here</b>
+    <span>PNG, JPEG, WebP or SVG · at least 512×512 works best · it never leaves your device</span>
+  </label>
+
+  <div class="row">
+    <label><span>App name (on the feature graphic)</span>
+      <input type="text" id="appName" maxlength="28" placeholder="Nexa Lanes"></label>
+    <label><span>Tagline (optional)</span>
+      <input type="text" id="tagline" maxlength="48" placeholder="One-touch neon arcade runner"></label>
+  </div>
+
+  <div class="actions">
+    <button class="go" id="zipBtn" disabled>Download all as ZIP</button>
+    <span class="status" id="status">Waiting for an image.</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="blk">
+    <h2>The sizes Google Play actually asks for</h2>
+    <p>These are the numbers from Google's own asset requirements. The tool above produces every row that needs an image.</p>
+    <table class="sizes">
+      <thead><tr><th>Asset</th><th>Size</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td>Store icon</td><td><code>512 × 512</code> PNG, no transparency</td><td>Play Console → Store listing → App icon</td></tr>
+        <tr><td>Feature graphic</td><td><code>1024 × 500</code> JPEG or 24-bit PNG</td><td>Top of the listing, above the screenshots</td></tr>
+        <tr><td>Launcher mipmaps</td><td><code>48 / 72 / 96 / 144 / 192</code></td><td><code>res/mipmap-mdpi … xxxhdpi</code></td></tr>
+        <tr><td>Phone screenshots</td><td>2–8 images, 16:9 or 9:16, min 320px</td><td>Screenshots — take them on a device</td></tr>
+        <tr><td>Web / PWA icons</td><td><code>32 / 180 / 192 / 512</code></td><td>Favicon, Apple touch icon, manifest</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="blk">
+    <h2>What the ZIP contains</h2>
+    <p><code>play-icon-512.png</code>, <code>feature-graphic-1024x500.png</code>, <code>mipmap-*/ic_launcher.png</code>
+    for the five densities, <code>favicon-32.png</code>, <code>apple-touch-icon-180.png</code>,
+    <code>icon-192.png</code>, <code>icon-512.png</code> — plus a <code>README.txt</code> that says where each file belongs.</p>
+    <p>Two notes worth knowing: Play rejects an app icon with an alpha channel, so the 512 icon here is flattened
+    onto a solid background; and the feature graphic is cropped, not squeezed — your image is scaled to cover
+    1024×500 and the icon sits on top of a darkened copy of it.</p>
+  </section>
+
+  <div class="cta">
+    <p>Next step after the artwork: getting the build itself into Play. The <b>Play Launch Kit</b> is the wrapper,
+    the build steps and the listing copy we use for our own games — it ships this arcade demo and a commercial licence.</p>
+    <a href="/play/launch-kit/">See the kit — $12</a>
+  </div>
+</main>
+
+<footer class="site">© MD Nexa · <a href="/products/">All products</a> · <a href="/privacy/">Privacy</a></footer>
+
+<script>
+(function () {
+'use strict';
+var drop = document.getElementById('drop');
+var fileInput = document.getElementById('file');
+var grid = document.getElementById('grid');
+var statusEl = document.getElementById('status');
+var zipBtn = document.getElementById('zipBtn');
+var appNameEl = document.getElementById('appName');
+var taglineEl = document.getElementById('tagline');
+
+var source = null;
+var assets = [];
+
+var SIZES = [
+  { name: 'play-icon-512.png', size: 512, label: 'Play store icon', note: '512 × 512 · opaque' },
+  { name: 'mipmap-xxxhdpi/ic_launcher.png', size: 192, label: 'Launcher xxxhdpi', note: '192 × 192' },
+  { name: 'mipmap-xxhdpi/ic_launcher.png', size: 144, label: 'Launcher xxhdpi', note: '144 × 144' },
+  { name: 'mipmap-xhdpi/ic_launcher.png', size: 96, label: 'Launcher xhdpi', note: '96 × 96' },
+  { name: 'mipmap-hdpi/ic_launcher.png', size: 72, label: 'Launcher hdpi', note: '72 × 72' },
+  { name: 'mipmap-mdpi/ic_launcher.png', size: 48, label: 'Launcher mdpi', note: '48 × 48' },
+  { name: 'icon-512.png', size: 512, label: 'PWA icon', note: '512 × 512' },
+  { name: 'icon-192.png', size: 192, label: 'PWA icon', note: '192 × 192' },
+  { name: 'apple-touch-icon-180.png', size: 180, label: 'Apple touch icon', note: '180 × 180' },
+  { name: 'favicon-32.png', size: 32, label: 'Favicon', note: '32 × 32' }
+];
+
+function canvasOf(w, h) {
+  var c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+
+function squareIcon(img, size, opaque) {
+  var c = canvasOf(size, size), x = c.getContext('2d');
+  if (opaque) { x.fillStyle = '#0b1120'; x.fillRect(0, 0, size, size); }
+  var s = Math.max(size / img.width, size / img.height);
+  var w = img.width * s, h = img.height * s;
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+  return c;
+}
+
+function roundRect(x, px, py, w, h, r) {
+  x.beginPath();
+  x.moveTo(px + r, py);
+  x.arcTo(px + w, py, px + w, py + h, r);
+  x.arcTo(px + w, py + h, px, py + h, r);
+  x.arcTo(px, py + h, px, py, r);
+  x.arcTo(px, py, px + w, py, r);
+  x.closePath();
+}
+
+function featureGraphic(img, title, tagline) {
+  var W = 1024, H = 500;
+  var c = canvasOf(W, H), x = c.getContext('2d');
+
+  var s = Math.max(W / img.width, H / img.height);
+  var bw = img.width * s, bh = img.height * s;
+  var bg = canvasOf(W, H), bx = bg.getContext('2d');
+  bx.imageSmoothingQuality = 'high';
+  bx.drawImage(img, (W - bw) / 2, (H - bh) / 2, bw, bh);
+
+  try {
+    x.filter = 'blur(22px) saturate(1.2)';
+    x.drawImage(bg, -20, -20, W + 40, H + 40);
+    x.filter = 'none';
+  } catch (e) {
+    x.drawImage(bg, 0, 0, W, H);
+  }
+
+  var grad = x.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, 'rgba(4,5,10,.94)');
+  grad.addColorStop(0.55, 'rgba(4,5,10,.72)');
+  grad.addColorStop(1, 'rgba(4,5,10,.45)');
+  x.fillStyle = grad;
+  x.fillRect(0, 0, W, H);
+
+  x.fillStyle = 'rgba(94,231,255,.85)';
+  x.fillRect(0, 0, W, 3);
+  x.fillStyle = 'rgba(255,46,136,.75)';
+  x.fillRect(0, H - 3, W, 3);
+
+  var S = 232, ix = 64, iy = (H - S) / 2;
+  var icon = squareIcon(img, S, true);
+  x.save();
+  x.shadowColor = 'rgba(94,231,255,.55)';
+  x.shadowBlur = 34;
+  roundRect(x, ix, iy, S, S, 46);
+  x.fillStyle = 'rgba(11,17,32,.9)';
+  x.fill();
+  x.restore();
+  x.save();
+  roundRect(x, ix, iy, S, S, 46);
+  x.clip();
+  x.drawImage(icon, ix, iy, S, S);
+  x.restore();
+  x.strokeStyle = 'rgba(255,255,255,.5)';
+  x.lineWidth = 2;
+  roundRect(x, ix + 1, iy + 1, S - 2, S - 2, 45);
+  x.stroke();
+
+  var tx = ix + S + 44;
+  var maxW = W - tx - 56;
+  var name = (title || 'YOUR APP').toUpperCase();
+  x.fillStyle = '#ffffff';
+  x.textBaseline = 'alphabetic';
+  var size = 52;
+  do {
+    x.font = '800 ' + size + 'px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    if (x.measureText(name).width <= maxW) break;
+    size -= 2;
+  } while (size > 22);
+  x.shadowColor = 'rgba(255,46,136,.6)';
+  x.shadowBlur = 26;
+  x.fillText(name, tx, tagline ? H / 2 - 6 : H / 2 + 16);
+  x.shadowBlur = 0;
+
+  if (tagline) {
+    x.fillStyle = 'rgba(159,232,255,.92)';
+    x.font = '600 24px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    x.fillText(tagline, tx, H / 2 + 40);
+  }
+
+  return c;
+}
+
+var CRC_TABLE = (function () {
+  var t = new Uint32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(files) {
+  var enc = new TextEncoder();
+  var locals = [], centrals = [], offset = 0;
+
+  function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+  function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+  function block(arr, name) {
+    var out = new Uint8Array(arr.length + name.length);
+    out.set(arr, 0);
+    out.set(name, arr.length);
+    return out;
+  }
+
+  files.forEach(function (f) {
+    var name = enc.encode(f.name);
+    var data = f.data;
+    var crc = crc32(data);
+
+    var localHead = block([].concat(
+      u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length),
+      u16(name.length), u16(0)
+    ), name);
+
+    var cdHead = block([].concat(
+      u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length),
+      u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset)
+    ), name);
+
+    locals.push(localHead, data);
+    centrals.push(cdHead);
+    offset += localHead.length + data.length;
+  });
+
+  var cdSize = centrals.reduce(function (s, c) { return s + c.length; }, 0);
+  var eocd = new Uint8Array([].concat(
+    u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+    u32(cdSize), u32(offset), u16(0)
+  ));
+
+  var out = new Uint8Array(offset + cdSize + eocd.length);
+  var pos = 0;
+  locals.concat(centrals, [eocd]).forEach(function (p) {
+    out.set(p, pos);
+    pos += p.length;
+  });
+  return out;
+}
+
+function toBlob(canvas) {
+  return new Promise(function (res) { canvas.toBlob(res, 'image/png'); });
+}
+
+function render() {
+  if (!source) return;
+  assets = [];
+  grid.innerHTML = '';
+
+  var slots = new Array(SIZES.length + 1);
+  var jobs = SIZES.map(function (def, i) {
+    var opaque = def.name === 'play-icon-512.png';
+    var canvas = squareIcon(source, def.size, opaque);
+    return toBlob(canvas).then(function (blob) {
+      slots[i + 1] = { name: def.name, label: def.label, note: def.note, blob: blob, url: URL.createObjectURL(blob) };
+    });
+  });
+
+  var fg = featureGraphic(source, appNameEl.value.trim(), taglineEl.value.trim());
+  jobs.push(toBlob(fg).then(function (blob) {
+    slots[0] = {
+      name: 'feature-graphic-1024x500.png', label: 'Feature graphic', note: '1024 × 500',
+      blob: blob, url: URL.createObjectURL(blob), wide: true
+    };
+  }));
+
+  Promise.all(jobs).then(function () {
+    assets = slots.filter(Boolean);
+    assets.forEach(function (a) {
+      var card = document.createElement('div');
+      card.className = 'asset';
+      var pv = document.createElement('div');
+      pv.className = 'pv';
+      var img = document.createElement('img');
+      img.src = a.url; img.alt = a.label + ' ' + a.note;
+      pv.appendChild(img);
+      var h = document.createElement('h4');
+      h.textContent = a.label;
+      var p = document.createElement('p');
+      p.textContent = a.note;
+      var link = document.createElement('a');
+      link.href = a.url; link.download = a.name.split('/').pop(); link.textContent = 'Download';
+      card.appendChild(pv); card.appendChild(h); card.appendChild(p); card.appendChild(link);
+      if (a.wide) card.style.gridColumn = 'span 2';
+      grid.appendChild(card);
+    });
+    var kb = Math.round(assets.reduce(function (s, a) { return s + a.blob.size; }, 0) / 1024);
+    statusEl.innerHTML = '<b>' + assets.length + ' files</b> ready · ' + kb + ' KB total';
+    zipBtn.disabled = false;
+  });
+}
+
+function loadFile(file) {
+  if (!file || !/^image\//.test(file.type)) {
+    statusEl.textContent = 'That file is not an image.';
+    return;
+  }
+  statusEl.textContent = 'Reading ' + file.name + '…';
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function () {
+    source = img;
+    document.getElementById('dropTitle').textContent = file.name;
+    render();
+  };
+  img.onerror = function () {
+    statusEl.textContent = 'That image could not be read.';
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+fileInput.addEventListener('change', function () { loadFile(fileInput.files && fileInput.files[0]); });
+
+['dragenter', 'dragover'].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('hot'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hot'); });
+});
+drop.addEventListener('drop', function (e) {
+  var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+
+appNameEl.addEventListener('input', function () { if (source) render(); });
+taglineEl.addEventListener('input', function () { if (source) render(); });
+
+zipBtn.addEventListener('click', function () {
+  if (!assets.length) return;
+  zipBtn.disabled = true;
+  statusEl.textContent = 'Building the ZIP…';
+
+  var readme = [
+    'App Asset Forge — MD Nexa',
+    'https://mdnexa.online/tools/app-assets/',
+    '',
+    'Where each file goes:',
+    '- play-icon-512.png            Play Console > Store listing > App icon (512x512, no alpha)',
+    '- feature-graphic-1024x500.png Play Console > Store listing > Feature graphic',
+    '- mipmap-*/ic_launcher.png     android/app/src/main/res/mipmap-* (48 mdpi ... 192 xxxhdpi)',
+    '- icon-192.png / icon-512.png  PWA manifest icons',
+    '- apple-touch-icon-180.png     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">',
+    '- favicon-32.png               <link rel="icon" sizes="32x32" href="/favicon-32.png">',
+    '',
+    'Screenshots are not generated here: take them on a real device, 16:9 or 9:16, at least 320px on the short side.'
+  ].join('\n');
+
+  var files = [{ name: 'README.txt', data: new TextEncoder().encode(readme) }];
+  var reads = assets.map(function (a) {
+    return a.blob.arrayBuffer().then(function (buf) {
+      files.push({ name: a.name, data: new Uint8Array(buf) });
+    });
+  });
+
+  Promise.all(reads).then(function () {
+    var bytes = makeZip(files);
+    var blob = new Blob([bytes], { type: 'application/zip' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'app-assets.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
+    statusEl.innerHTML = '<b>app-assets.zip</b> downloaded · ' + Math.round(blob.size / 1024) + ' KB';
+    zipBtn.disabled = false;
+  }).catch(function () {
+    statusEl.textContent = 'The ZIP could not be built. Try a smaller image.';
+    zipBtn.disabled = false;
+  });
+});
+})();
+</script>
+</body>
+</html>
