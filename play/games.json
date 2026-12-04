@@ -2182,5 +2182,44 @@
   "score": 4.7,
   "blurb": "Our space shooter: drag to fly, the ship fires by itself, and every wave brings more enemies, triple guns and shields.",
   "own": true
+ },
+ {
+  "title": "Neon Bowling",
+  "slug": "neon-bowling",
+  "url": "/play/neon-bowling/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "sports",
+  "score": 4.6,
+  "blurb": "Our ten-pin bowling: drag to set the angle and power, hook the ball into the pocket and let the pins knock each other down over ten frames.",
+  "own": true
+ },
+ {
+  "title": "Pulse Fighter",
+  "slug": "pulse-fighter",
+  "url": "/play/pulse-fighter/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "fighting",
+  "score": 4.7,
+  "blurb": "Our one-on-one fighter: punch, kick and block a rival who telegraphs every attack, and time the block for a perfect counter.",
+  "own": true
+ },
+ {
+  "title": "Gravity Well",
+  "slug": "gravity-well",
+  "url": "/play/gravity-well/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "Our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries.",
+  "own": true
  }
 ]
