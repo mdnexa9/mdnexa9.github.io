@@ -4,320 +4,263 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon Snake — free snake game in the browser | MD Nexa</title>
-<meta name="description" content="Neon Snake is a free HTML5 snake game by MD Nexa: steer a glowing snake around a neon grid, eat the pink orbs, grow longer and avoid the walls and your own tail. No install, no account, works on phone and desktop.">
+<meta name="description" content="Neon Snake is a free HTML5 snake game by MD Nexa: steer a glowing snake around a neon grid, eat the orbs, chain combos for more points and avoid the walls and your own tail. No install, no account, works on phone and desktop.">
 <link rel="canonical" href="https://mdnexa.online/play/neon-snake/">
-<meta name="theme-color" content="#05060c">
+<meta name="theme-color" content="#060511">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
 <meta property="og:title" content="Neon Snake — a free browser game by MD Nexa">
-<meta property="og:description" content="Eat the orbs, grow longer, do not crash. One canvas, no install, no account.">
+<meta property="og:description" content="Eat the orbs, chain the combo, grow longer. One canvas, no install, no account.">
 <meta property="og:url" content="https://mdnexa.online/play/neon-snake/">
 <meta property="og:image" content="https://mdnexa.online/play/covers/neon-snake.jpg">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Snake — a free browser game by MD Nexa">
+<meta name="twitter:image" content="https://mdnexa.online/play/covers/neon-snake.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-:root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+<style>:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
 *{box-sizing:border-box}
-html,body{margin:0;background:#05060c;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
-body{-webkit-user-select:none;user-select:none}
-.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100vh;min-height:100dvh;padding:10px;touch-action:none}
-.hud{width:min(100%,360px);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.hud b{display:block;font-size:22px;color:var(--text);letter-spacing:0;text-transform:none}
-.hud .r{text-align:right}
-.stage{position:relative;width:min(100%,360px);aspect-ratio:9/16;max-height:calc(100dvh - 110px)}
-canvas{width:100%;height:100%;display:block;border-radius:22px;border:1px solid var(--line);background:#080a14;touch-action:none}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(5,6,12,.88);backdrop-filter:blur(6px);border-radius:22px;z-index:3}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(720px 420px at 12% -8%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),
+ radial-gradient(760px 480px at 92% 4%,color-mix(in srgb,var(--b) 24%,transparent),transparent 72%),
+ radial-gradient(900px 620px at 50% 110%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:20px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 22px 70px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#817da6;margin:6px 0 20px}
+.crumbs a:hover{color:var(--a)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:center;margin:0 0 34px}
+.art{position:relative;border-radius:26px;padding:2px;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,transparent),color-mix(in srgb,var(--b) 70%,transparent));box-shadow:0 40px 90px -50px color-mix(in srgb,var(--a) 85%,transparent)}
+.art .inner{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:
+ radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--a) 34%,#0a0a1c),#080715 72%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:rgba(244,242,255,.14)}
+.art .glare{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,4,14,.72));pointer-events:none}
+.art .tag{position:absolute;left:14px;bottom:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(6,5,17,.75);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:0 0 14px}
+.kicker i{width:26px;height:2px;background:linear-gradient(90deg,var(--a),var(--b));display:inline-block;border-radius:2px}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+.tagline{color:#cfcbe8;font-size:clamp(16px,1.9vw,19px);margin:0 0 22px;max-width:44ch}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16.5px;padding:16px 30px;border-radius:999px;color:#050311;
+ background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 18px 44px -18px color-mix(in srgb,var(--a) 80%,transparent);transition:transform .14s,box-shadow .14s}
+.btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 24px 54px -18px color-mix(in srgb,var(--b) 90%,transparent)}
+.btn span{font-size:13px;opacity:.62;font-weight:700}
+.free{color:#8b87b0;font-size:13px;line-height:1.5}
+.free b{color:#cfcbe8;font-weight:650}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 0;padding:0;list-style:none}
+.meta li{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:#c9c5e6;border:1px solid var(--line);background:rgba(12,10,30,.7);border-radius:999px;padding:6px 12px}
+.ratebox{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.66);max-width:430px}
+.ratebox .rate{font-size:13.5px}
+.ratebox .rb{font-size:24px}
+.rate-label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a86ae;margin:0 0 4px}
+
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:0 0 18px}
+.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,14,38,.86),rgba(9,8,22,.86));padding:24px 26px;margin:0 0 18px}
+.panel h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9691bd;margin:0 0 14px;font-weight:750}
+.panel h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.panel p,.panel li{color:#bdb8da}
+.panel p{margin:0 0 12px}
+.panel ul{margin:0;padding-inline-start:19px}
+.panel li{margin:0 0 9px}
+.panel li b{color:#fff}
+.panel li::marker{color:var(--a)}
+.faq{border-top:1px solid var(--line);margin:30px 0 0;padding-top:6px}
+.faq p{margin:0 0 14px;color:#b6b1d6}
+.faq b{color:#fff;display:block;margin:0 0 2px}
+.scores .lb{margin-top:4px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.relcard{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.6);transition:border-color .15s,transform .15s}
+.relcard:hover{border-color:var(--a);transform:translateY(-2px)}
+.relcard .rimg{width:54px;height:54px;flex:0 0 54px;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 30%,#0b0a1c),#080715)}
+.relcard img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard span{font-size:13.5px;font-weight:650;line-height:1.3}
+footer.site{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 46px;color:#726e94;font-size:13px;border-top:1px solid var(--line);padding-top:20px;line-height:1.9}
+footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+
+/* ---------- the game itself ---------- */
+.playbody{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#04030c}
+.playbody::before{display:none}
+.pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
+.pback:hover{border-color:var(--a);color:#fff}
+.ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
+.ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pactions{margin-inline-start:auto;display:flex;gap:8px}
+.ico{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);color:#cfcbe8;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ico:hover{border-color:var(--a);color:#fff}
+.ico:focus-visible,.pback:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pshell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px;min-height:0}
+.phud{width:min(100%,420px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:10.5px;color:#8a86ae;letter-spacing:.13em;text-transform:uppercase}
+.phud b{display:block;font-size:22px;color:#fff;letter-spacing:-.01em;text-transform:none;font-weight:800;line-height:1.15}
+.phud .r{text-align:right}
+.pstage{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:calc(100dvh - 168px);border-radius:24px;overflow:hidden;
+ box-shadow:0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--a) 70%,transparent),0 40px 90px -40px #000}
+.pstage canvas{width:100%;height:100%;display:block;background:#04040c;touch-action:none}
+.pstage.dom{display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0a1e,#05040d)}
+.phint{margin:0;color:#7b77a0;font-size:12.5px;text-align:center;max-width:420px}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:rgba(5,4,14,.9);backdrop-filter:blur(7px);z-index:3}
 .ov.hide{display:none}
-.ov h2{margin:0;font-size:26px}
-.ov p{margin:0;color:var(--muted);font-size:15px}
-.ov .big{font-size:46px;font-weight:750;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
-button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:12px 24px;background:var(--grad);color:#08101f;cursor:pointer}
-a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.hint{margin:0;color:#6f7a96;font-size:12.5px;text-align:center}
-.about{max-width:760px;margin:0 auto;padding:30px 20px 70px;-webkit-user-select:text;user-select:text}
-.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#7c87a4;margin:0 0 18px}
-.crumbs a{color:#9fb0ff;text-decoration:none}
-h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
-h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 10px}
-p{color:#b7c1d8;margin:0 0 13px}
-ul{color:#b7c1d8;margin:0 0 14px;padding-inline-start:20px}
-li{margin:0 0 5px}
-a{color:#9fb0ff}
-.card{background:#0a0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0}
-.card h2{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
-.rate{font-size:13.5px}
-.rate .rb{font-size:24px}
-.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#6f7a96;line-height:1.9}
+.ov h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.ov .big{font-size:56px;font-weight:850;line-height:1;letter-spacing:-.04em;background:linear-gradient(96deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov p{margin:0;color:var(--muted);font-size:13.5px}
+.ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.ov button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(96deg,var(--a),var(--b));color:#050311;cursor:pointer}
+.ov a.back{color:#a9a4d6;font-size:12.5px;text-decoration:underline;text-decoration-color:#332e58;align-self:center}
+.ov .postwrap{margin-top:8px;width:100%;max-width:320px}
+.ov .post{justify-content:center}
+.ov .post input{background:#0d0b22;border-color:var(--line)}
+
+/* ---------- in-game DOM boards ---------- */
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;height:100%;padding:18px}
-.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0a0d18;color:#4ed5ff;font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b22;color:var(--a);font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard:active{transform:scale(.96)}
 .mcard .face{line-height:1;font-weight:700}
-.mcard.open,.mcard.done{background:#111a33;border-color:#4ed5ff;box-shadow:0 0 22px rgba(78,213,255,.25)}
-.mcard.done{opacity:.55}
-.stage.dom{display:flex;flex-direction:column}
+.mcard.open,.mcard.done{background:#171345;border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.mcard.done{opacity:.5}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;aspect-ratio:1;padding:14px}
-.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0a0d18;color:#eef1f9;font-size:clamp(30px,10vw,48px);font-weight:750;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-.tcell.x{color:#4ed5ff;text-shadow:0 0 22px rgba(78,213,255,.5)}
-.tcell.o{color:#ff5fd2;text-shadow:0 0 22px rgba(255,95,210,.45)}
+.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0d0b22;color:#f4f2ff;font-size:clamp(30px,10vw,48px);font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.tcell.x{color:var(--a);text-shadow:0 0 24px color-mix(in srgb,var(--a) 70%,transparent)}
+.tcell.o{color:#ff5fd2;text-shadow:0 0 24px rgba(255,95,210,.6)}
 .tcell:disabled{cursor:default}
 .levels{display:flex;gap:8px;justify-content:center;padding:0 14px 12px}
-.levels button{padding:8px 14px;font-size:12.5px;background:#121729;color:#a7b2cc;border:1px solid var(--line)}
-.levels button.on{background:var(--grad);color:#08101f;border-color:transparent}
-.status{margin:0;padding:0 16px 14px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
+.levels button{padding:8px 14px;font-size:12.5px;background:#141130;color:#b6b1d6;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.levels button.on{background:linear-gradient(96deg,var(--a),var(--b));color:#050311;border-color:transparent;font-weight:700}
+.status{margin:0;padding:0 16px 12px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
 .kwrap{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;padding:16px 14px;direction:rtl}
 .word{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:56px;align-items:center}
-.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0a0d18;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#39415c}
-.wcell.on{color:#eef1f9;border-color:#4ed5ff;box-shadow:0 0 18px rgba(78,213,255,.2)}
-.khint{text-align:center;color:#98a3bf;font-size:14px;margin:0}
+.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0d0b22;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#3c3768}
+.wcell.on{color:#fff;border-color:var(--a);box-shadow:0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.khint{text-align:center;color:#a7a3c8;font-size:14px;margin:0}
 .kmsg{text-align:center;color:#8ef0c0;font-size:13px;margin:0;min-height:36px}
 .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.kkey{border-radius:10px;border:1px solid var(--line);background:#0f1424;color:#dfe6f7;font-size:16px;padding:8px 0;cursor:pointer;font-weight:600}
-.kkey.used{background:#0a2418;border-color:#2f7a52;color:#8ef0c0}
+.kkey{border-radius:10px;border:1px solid var(--line);background:#141130;color:#e6e2ff;font-size:16px;padding:8px 0;cursor:pointer;font-weight:650}
+.kkey.used{background:#0c2a1e;border-color:#2f7a52;color:#8ef0c0}
 .kkey.bad{background:#2a1119;border-color:#7a2f44;color:#ff9bab}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:22px}
+ .art{max-width:420px;margin:0 auto;width:100%}
+ h1{font-size:clamp(34px,9vw,48px)}
+ .grid2{grid-template-columns:1fr}
+ .rel{grid-template-columns:1fr 1fr}
+ .wrap{padding:4px 18px 56px}
+}
+@media(max-width:520px){
+ .rel{grid-template-columns:1fr}
+ .panel{padding:20px}
+ .top{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Snake", "url": "https://mdnexa.online/play/neon-snake/", "description": "Neon Snake is a free HTML5 snake game by MD Nexa: steer a glowing snake around a neon grid, eat the pink orbs, grow longer and avoid the walls and your own tail. No install, no account, works on phone and desktop.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Snake", "url": "https://mdnexa.online/play/neon-snake/", "description": "Neon Snake is a free HTML5 snake game by MD Nexa: steer a glowing snake around a neon grid, eat the orbs, chain combos for more points and avoid the walls and your own tail. No install, no account, works on phone and desktop.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/neon-snake.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Neon Snake free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, needs no account and plays in the browser on phone or desktop."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded, yes — the whole game is one script drawing on a canvas, with nothing to download while you play."}}, {"@type": "Question", "name": "How does the game get harder?", "acceptedAnswer": {"@type": "Answer", "text": "Every orb you eat shortens the delay between moves, so the snake speeds up the longer you survive."}}]}</script>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
 </head>
-<body>
+<body style="--a:#38e8ff;--b:#a06bff">
+<header class="top">
+  <a class="brand" href="/"><i></i>MD Nexa</a>
+  <nav><a href="/play/">Arcade</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+</header>
 
-<div class="app">
-  <div class="hud">
-    <div>Score<b id="score">0</b></div>
-    <div class="r">Best<b id="best">0</b></div>
-  </div>
-  <div class="stage">
-    <canvas id="c" aria-label="Neon snake game board"></canvas>
-    <div id="ov" class="ov hide">
-      <h2 id="ovTitle">Crashed</h2>
-      <div class="big" id="ovScore">0</div>
-      <p id="ovNote">orbs eaten</p>
-      <div class="row"><button id="again">Try again</button><a class="back" href="/play/">All games</a></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>Neon Snake</span></nav>
+
+  <section class="hero">
+    <div class="art">
+      <div class="inner">
+        <span class="letter" aria-hidden="true">N</span>
+        <img src="/play/covers/neon-snake.jpg" alt="Neon Snake gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <span class="glare"></span>
+        <span class="tag">Made by MD Nexa</span>
+      </div>
     </div>
+    <div class="copy">
+      <p class="kicker"><i></i>Arcade · reflex</p>
+      <h1>Neon Snake</h1>
+      <p class="tagline">The classic, rebuilt: a glowing snake, a neon grid, and a combo meter that rewards nerve.</p>
+      <div class="cta">
+        <a class="btn" href="https://mdnexa.online/play/neon-snake/play/">Play now <span>▶</span></a>
+        <p class="free"><b>Free</b> · no install<br>no account · phone &amp; desktop</p>
+      </div>
+      <ul class="meta">
+        <li>1 player</li>
+        <li>Swipe &amp; arrows</li>
+        <li>Combo scoring</li>
+      </ul>
+      <div class="ratebox">
+        <span class="rate-label">Rate this game</span>
+        <div class="rate" data-rate="neon-snake"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>About the game</h2>
+      <p>You steer a glowing snake around a neon grid. Every orb makes it longer and a little faster, and eating again quickly builds a combo that multiplies the points — but the walls and your own tail end the run instantly. It is the oldest arcade idea there is, rebuilt here with real speed curves, a combo meter and a high score that stays on your device.</p>
+      <h2 style="margin-top:22px">How to play</h2>
+      <ul>
+        <li><b>Phone:</b> swipe left, right, up or down anywhere on the board.</li>
+        <li><b>Desktop:</b> arrow keys or W A S D. The snake never stops moving.</li>
+        <li><b>Combo:</b> eat another orb within three seconds and the multiplier goes up, to a maximum of ×5.</li>
+      </ul>
+    </section>
+    <aside>
+      <section class="panel scores">
+        <h2>Top scores</h2>
+        <div data-scores="neon-snake" data-limit="10"></div>
+        <p style="margin:12px 0 0;font-size:12.5px;color:#817da6">Finish a round on the play screen to post your run to the board.</p>
+      </section>
+      <section class="panel">
+        <h2>Tips that actually help</h2>
+        <ul>
+          <li>Turn early. The snake moves one cell at a time, so start the turn a cell before the corner you want.</li>
+        <li>Keep to the outer ring when you are long: the middle fills up with your own tail.</li>
+        <li>Chase the combo only while the board is open. A ×4 is worth more than dying for a ×5.</li>
+        </ul>
+      </section>
+    </aside>
   </div>
-  <p class="hint">Swipe on the board, or use the arrow keys (WASD works too)</p>
-</div>
 
-<main class="about">
-  <nav class="crumbs"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>Neon Snake</span></nav>
-  <h1>Neon Snake</h1>
-  <p>The oldest arcade idea, rebuilt on a neon grid: you steer a glowing snake, every orb you eat makes it longer and a little faster, and the walls and your own tail end the run. The score is simply how many orbs you can swallow before the grid closes in.</p>
-
-  <div class="card">
-    <h2>Rate this game</h2>
-    <div class="rate" data-rate="neon-snake"></div>
-  </div>
-
-  <h2>How to play</h2>
-  <ul>
-    <li><b>Phone:</b> swipe left, right, up or down anywhere on the board.</li>
-    <li><b>Desktop:</b> arrow keys or W A S D. The snake never stops moving.</li>
-    <li><b>Restart:</b> press Enter or tap “Try again”. Your best score stays on this device.</li>
-  </ul>
-
-  <h2>Tips that actually help</h2>
-  <ul>
-    <li>Turn early. The snake moves one cell at a time, so start the turn a cell before the corner you want.</li>
-    <li>Keep to the outer ring when you are long: the middle fills up with your own tail.</li>
-    <li>Plan two turns ahead. The input queue holds a couple of turns, so a quick double tap is safe.</li>
-  </ul>
-
-  <div class="card">
-    <h2>Top scores</h2>
-    <div data-scores="neon-snake" data-limit="10"></div>
-    <div data-submit-score="neon-snake" data-over="#ov" data-score-src="#ovScore" style="display:none"></div>
-  </div>
-
-  <div class="faq">
+  <section class="panel">
     <h2>Questions</h2>
-    <p><b>Is Neon Snake free?</b> Yes. It is free, needs no account and plays in the browser on phone or desktop.</p>
-    <p><b>Does it work offline?</b> Once the page has loaded, yes — the whole game is one script drawing on a canvas, with nothing to download while you play.</p>
-    <p><b>How does the game get harder?</b> Every orb you eat shortens the delay between moves, so the snake speeds up the longer you survive.</p>
-  </div>
+    <div class="faq">
+      <p><b>Is Neon Snake free?</b>Yes. It is free, needs no account and plays in the browser on phone or desktop.</p>
+        <p><b>Does it work offline?</b>Once the page has loaded, yes — the whole game is one script drawing on a canvas, with nothing to download while you play.</p>
+        <p><b>How does the game get harder?</b>Every orb you eat shortens the delay between moves, so the snake speeds up the longer you survive.</p>
+    </div>
+  </section>
 
-  <footer>
-    More free browser games on the MD Nexa arcade. Neon Snake is our own code, made in-house.<br>
-    <a href="/play/brick-breaker/">Brick Breaker</a> · <a href="/play/sky-hop/">Sky Hop</a> · <a href="/play/memory-grid/">Memory Grid</a> · <a href="/play/tic-tac-tactics/">Tic Tac Tactics</a> · <a href="/play/2048/">2048</a> · <a href="/play/dodge/">Neon Dodge</a>
-  </footer>
+  <section class="panel">
+    <h2>More from the studio</h2>
+    <div class="rel">
+      <a class="relcard" href="/play/slice-rush/"><span class="rimg"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Slice Rush</span></a>
+      <a class="relcard" href="/play/neon-stack/"><span class="rimg"><img src="/play/covers/neon-stack.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Stack</span></a>
+      <a class="relcard" href="/play/brick-breaker/"><span class="rimg"><img src="/play/covers/brick-breaker.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Brick Breaker</span></a>
+      <a class="relcard" href="/play/sky-hop/"><span class="rimg"><img src="/play/covers/sky-hop.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Sky Hop</span></a>
+      <a class="relcard" href="/play/2048/"><span class="rimg"><img src="/play/covers/2048.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>2048</span></a>
+      <a class="relcard" href="/play/dodge/"><span class="rimg"><img src="/play/covers/dodge.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Dodge</span></a>
+    </div>
+  </section>
 </main>
 
+<footer class="site">
+  Neon Snake is our own code, made in-house. No third-party assets.<br>
+  <a href="/play/">All games</a> · <a href="/play/neon-snake/play/">Play now</a>
+</footer>
+
 <script src="/play/ratings.js" defer></script>
-<script>
-(function () {
-  'use strict';
-
-  var cv = document.getElementById('c');
-  var x = cv.getContext('2d');
-  var N = 18, U = 40, S = N * U;
-  cv.width = S; cv.height = S;
-
-  var scoreEl = document.getElementById('score');
-  var bestEl = document.getElementById('best');
-  var ov = document.getElementById('ov');
-  var ovScore = document.getElementById('ovScore');
-  var again = document.getElementById('again');
-  var KEY = 'mdn:best:neon-snake';
-
-  var best = 0;
-  try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
-  bestEl.textContent = best;
-
-  var snake, dir, queue, food, score, alive, speed, acc, last;
-
-  function place() {
-    do {
-      food = { x: (Math.random() * N) | 0, y: (Math.random() * N) | 0 };
-    } while (snake.some(function (s) { return s.x === food.x && s.y === food.y; }));
-  }
-
-  function reset() {
-    snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
-    dir = { x: 1, y: 0 };
-    queue = [];
-    score = 0;
-    alive = true;
-    speed = 150;
-    acc = 0;
-    last = 0;
-    scoreEl.textContent = '0';
-    ov.classList.add('hide');
-    place();
-  }
-
-  function over() {
-    alive = false;
-    if (score > best) {
-      best = score;
-      try { localStorage.setItem(KEY, String(best)); } catch (e) {}
-      bestEl.textContent = best;
-    }
-    ovScore.textContent = score;
-    ov.classList.remove('hide');
-  }
-
-  function step() {
-    if (queue.length) dir = queue.shift();
-    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-    if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N) return over();
-    for (var i = 0; i < snake.length - 1; i++) {
-      if (snake[i].x === head.x && snake[i].y === head.y) return over();
-    }
-    snake.unshift(head);
-    if (head.x === food.x && head.y === food.y) {
-      score += 10;
-      scoreEl.textContent = score;
-      if (speed > 70) speed -= 2.5;
-      place();
-    } else {
-      snake.pop();
-    }
-  }
-
-  function roundRect(px, py, w, h, r) {
-    x.beginPath();
-    x.moveTo(px + r, py);
-    x.arcTo(px + w, py, px + w, py + h, r);
-    x.arcTo(px + w, py + h, px, py + h, r);
-    x.arcTo(px, py + h, px, py, r);
-    x.arcTo(px, py, px + w, py, r);
-    x.closePath();
-  }
-
-  function draw() {
-    x.fillStyle = '#080a14';
-    x.fillRect(0, 0, S, S);
-
-    x.strokeStyle = 'rgba(78,213,255,0.055)';
-    x.lineWidth = 1;
-    for (var i = 1; i < N; i++) {
-      x.beginPath();
-      x.moveTo(i * U, 0); x.lineTo(i * U, S);
-      x.moveTo(0, i * U); x.lineTo(S, i * U);
-      x.stroke();
-    }
-
-    var p = 0.8 + 0.2 * Math.sin(Date.now() / 280);
-    x.fillStyle = '#ff5fd2';
-    x.shadowColor = '#ff5fd2';
-    x.shadowBlur = 26 * p;
-    x.beginPath();
-    x.arc(food.x * U + U / 2, food.y * U + U / 2, U * 0.3 * p, 0, Math.PI * 2);
-    x.fill();
-    x.shadowBlur = 0;
-
-    for (var j = snake.length - 1; j >= 0; j--) {
-      var s = snake[j];
-      var f = snake.length > 1 ? j / (snake.length - 1) : 0;
-      x.fillStyle = j === 0 ? '#c9fbff' : 'rgba(78,213,255,' + (0.92 - 0.6 * f).toFixed(2) + ')';
-      x.shadowColor = '#4ed5ff';
-      x.shadowBlur = j === 0 ? 24 : 0;
-      roundRect(s.x * U + 2, s.y * U + 2, U - 4, U - 4, 9);
-      x.fill();
-    }
-    x.shadowBlur = 0;
-
-    var h = snake[0];
-    x.fillStyle = '#06121d';
-    var ex = h.x * U + U / 2 + dir.x * 5;
-    var ey = h.y * U + U / 2 + dir.y * 5;
-    x.beginPath(); x.arc(ex - 4, ey - 3, 2.6, 0, Math.PI * 2); x.fill();
-    x.beginPath(); x.arc(ex + 4, ey + 3, 2.6, 0, Math.PI * 2); x.fill();
-  }
-
-  function loop(ts) {
-    if (!last) last = ts;
-    var dt = Math.min(ts - last, 120);
-    last = ts;
-    if (alive) {
-      acc += dt;
-      while (acc >= speed) {
-        acc -= speed;
-        step();
-        if (!alive) break;
-      }
-    }
-    draw();
-    requestAnimationFrame(loop);
-  }
-
-  function turn(nx, ny) {
-    var cur = queue.length ? queue[queue.length - 1] : dir;
-    if (nx === -cur.x && ny === -cur.y) return;
-    if (nx === cur.x && ny === cur.y) return;
-    if (queue.length > 2) return;
-    queue.push({ x: nx, y: ny });
-  }
-
-  document.addEventListener('keydown', function (ev) {
-    var k = ev.key;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') turn(-1, 0);
-    else if (k === 'ArrowRight' || k === 'd' || k === 'D') turn(1, 0);
-    else if (k === 'ArrowUp' || k === 'w' || k === 'W') turn(0, -1);
-    else if (k === 'ArrowDown' || k === 's' || k === 'S') turn(0, 1);
-    else if (k === 'Enter' && !alive) reset();
-    else return;
-    ev.preventDefault();
-  }, { passive: false });
-
-  var sx = 0, sy = 0;
-  cv.addEventListener('pointerdown', function (ev) {
-    sx = ev.clientX; sy = ev.clientY;
-    cv.setPointerCapture(ev.pointerId);
-  });
-  cv.addEventListener('pointerup', function (ev) {
-    var dx = ev.clientX - sx, dy = ev.clientY - sy;
-    if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
-    if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0);
-    else turn(0, dy > 0 ? 1 : -1);
-  });
-  cv.addEventListener('touchmove', function (ev) { ev.preventDefault(); }, { passive: false });
-
-  again.addEventListener('click', reset);
-  reset();
-  requestAnimationFrame(loop);
-})();
-
-</script>
 </body>
 </html>

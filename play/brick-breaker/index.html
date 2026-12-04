@@ -4,418 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brick Breaker — free breakout game in the browser | MD Nexa</title>
-<meta name="description" content="Brick Breaker is a free HTML5 paddle-and-ball game by MD Nexa: bounce the ball off your paddle, clear every neon brick, and keep the ball alive across levels that get faster. No install, no account.">
+<meta name="description" content="Brick Breaker is a free HTML5 paddle-and-ball game by MD Nexa: bounce the ball, clear every neon brick, collect power-ups and survive levels that get faster. No install, no account, on phone and desktop.">
 <link rel="canonical" href="https://mdnexa.online/play/brick-breaker/">
-<meta name="theme-color" content="#05060c">
+<meta name="theme-color" content="#060511">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Brick Breaker — a free browser game by MD Nexa">
-<meta property="og:description" content="Clear every neon brick, keep three lives, and survive the faster levels.">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:title" content="Brick Breaker — power-ups, combos and neon bricks">
+<meta property="og:description" content="Clear every brick, grab the power-ups, keep three lives alive.">
 <meta property="og:url" content="https://mdnexa.online/play/brick-breaker/">
 <meta property="og:image" content="https://mdnexa.online/play/covers/brick-breaker.jpg">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brick Breaker — power-ups, combos and neon bricks">
+<meta name="twitter:image" content="https://mdnexa.online/play/covers/brick-breaker.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-:root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+<style>:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
 *{box-sizing:border-box}
-html,body{margin:0;background:#05060c;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
-body{-webkit-user-select:none;user-select:none}
-.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100vh;min-height:100dvh;padding:10px;touch-action:none}
-.hud{width:min(100%,360px);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.hud b{display:block;font-size:22px;color:var(--text);letter-spacing:0;text-transform:none}
-.hud .r{text-align:right}
-.stage{position:relative;width:min(100%,360px);aspect-ratio:9/16;max-height:calc(100dvh - 110px)}
-canvas{width:100%;height:100%;display:block;border-radius:22px;border:1px solid var(--line);background:#080a14;touch-action:none}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(5,6,12,.88);backdrop-filter:blur(6px);border-radius:22px;z-index:3}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(720px 420px at 12% -8%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),
+ radial-gradient(760px 480px at 92% 4%,color-mix(in srgb,var(--b) 24%,transparent),transparent 72%),
+ radial-gradient(900px 620px at 50% 110%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:20px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 22px 70px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#817da6;margin:6px 0 20px}
+.crumbs a:hover{color:var(--a)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:center;margin:0 0 34px}
+.art{position:relative;border-radius:26px;padding:2px;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,transparent),color-mix(in srgb,var(--b) 70%,transparent));box-shadow:0 40px 90px -50px color-mix(in srgb,var(--a) 85%,transparent)}
+.art .inner{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:
+ radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--a) 34%,#0a0a1c),#080715 72%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:rgba(244,242,255,.14)}
+.art .glare{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,4,14,.72));pointer-events:none}
+.art .tag{position:absolute;left:14px;bottom:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(6,5,17,.75);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:0 0 14px}
+.kicker i{width:26px;height:2px;background:linear-gradient(90deg,var(--a),var(--b));display:inline-block;border-radius:2px}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+.tagline{color:#cfcbe8;font-size:clamp(16px,1.9vw,19px);margin:0 0 22px;max-width:44ch}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16.5px;padding:16px 30px;border-radius:999px;color:#050311;
+ background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 18px 44px -18px color-mix(in srgb,var(--a) 80%,transparent);transition:transform .14s,box-shadow .14s}
+.btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 24px 54px -18px color-mix(in srgb,var(--b) 90%,transparent)}
+.btn span{font-size:13px;opacity:.62;font-weight:700}
+.free{color:#8b87b0;font-size:13px;line-height:1.5}
+.free b{color:#cfcbe8;font-weight:650}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 0;padding:0;list-style:none}
+.meta li{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:#c9c5e6;border:1px solid var(--line);background:rgba(12,10,30,.7);border-radius:999px;padding:6px 12px}
+.ratebox{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.66);max-width:430px}
+.ratebox .rate{font-size:13.5px}
+.ratebox .rb{font-size:24px}
+.rate-label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a86ae;margin:0 0 4px}
+
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:0 0 18px}
+.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,14,38,.86),rgba(9,8,22,.86));padding:24px 26px;margin:0 0 18px}
+.panel h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9691bd;margin:0 0 14px;font-weight:750}
+.panel h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.panel p,.panel li{color:#bdb8da}
+.panel p{margin:0 0 12px}
+.panel ul{margin:0;padding-inline-start:19px}
+.panel li{margin:0 0 9px}
+.panel li b{color:#fff}
+.panel li::marker{color:var(--a)}
+.faq{border-top:1px solid var(--line);margin:30px 0 0;padding-top:6px}
+.faq p{margin:0 0 14px;color:#b6b1d6}
+.faq b{color:#fff;display:block;margin:0 0 2px}
+.scores .lb{margin-top:4px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.relcard{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.6);transition:border-color .15s,transform .15s}
+.relcard:hover{border-color:var(--a);transform:translateY(-2px)}
+.relcard .rimg{width:54px;height:54px;flex:0 0 54px;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 30%,#0b0a1c),#080715)}
+.relcard img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard span{font-size:13.5px;font-weight:650;line-height:1.3}
+footer.site{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 46px;color:#726e94;font-size:13px;border-top:1px solid var(--line);padding-top:20px;line-height:1.9}
+footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+
+/* ---------- the game itself ---------- */
+.playbody{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#04030c}
+.playbody::before{display:none}
+.pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
+.pback:hover{border-color:var(--a);color:#fff}
+.ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
+.ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pactions{margin-inline-start:auto;display:flex;gap:8px}
+.ico{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);color:#cfcbe8;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ico:hover{border-color:var(--a);color:#fff}
+.ico:focus-visible,.pback:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pshell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px;min-height:0}
+.phud{width:min(100%,420px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:10.5px;color:#8a86ae;letter-spacing:.13em;text-transform:uppercase}
+.phud b{display:block;font-size:22px;color:#fff;letter-spacing:-.01em;text-transform:none;font-weight:800;line-height:1.15}
+.phud .r{text-align:right}
+.pstage{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:calc(100dvh - 168px);border-radius:24px;overflow:hidden;
+ box-shadow:0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--a) 70%,transparent),0 40px 90px -40px #000}
+.pstage canvas{width:100%;height:100%;display:block;background:#04040c;touch-action:none}
+.pstage.dom{display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0a1e,#05040d)}
+.phint{margin:0;color:#7b77a0;font-size:12.5px;text-align:center;max-width:420px}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:rgba(5,4,14,.9);backdrop-filter:blur(7px);z-index:3}
 .ov.hide{display:none}
-.ov h2{margin:0;font-size:26px}
-.ov p{margin:0;color:var(--muted);font-size:15px}
-.ov .big{font-size:46px;font-weight:750;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
-button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:12px 24px;background:var(--grad);color:#08101f;cursor:pointer}
-a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.hint{margin:0;color:#6f7a96;font-size:12.5px;text-align:center}
-.about{max-width:760px;margin:0 auto;padding:30px 20px 70px;-webkit-user-select:text;user-select:text}
-.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#7c87a4;margin:0 0 18px}
-.crumbs a{color:#9fb0ff;text-decoration:none}
-h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
-h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 10px}
-p{color:#b7c1d8;margin:0 0 13px}
-ul{color:#b7c1d8;margin:0 0 14px;padding-inline-start:20px}
-li{margin:0 0 5px}
-a{color:#9fb0ff}
-.card{background:#0a0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0}
-.card h2{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
-.rate{font-size:13.5px}
-.rate .rb{font-size:24px}
-.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#6f7a96;line-height:1.9}
+.ov h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.ov .big{font-size:56px;font-weight:850;line-height:1;letter-spacing:-.04em;background:linear-gradient(96deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov p{margin:0;color:var(--muted);font-size:13.5px}
+.ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.ov button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(96deg,var(--a),var(--b));color:#050311;cursor:pointer}
+.ov a.back{color:#a9a4d6;font-size:12.5px;text-decoration:underline;text-decoration-color:#332e58;align-self:center}
+.ov .postwrap{margin-top:8px;width:100%;max-width:320px}
+.ov .post{justify-content:center}
+.ov .post input{background:#0d0b22;border-color:var(--line)}
+
+/* ---------- in-game DOM boards ---------- */
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;height:100%;padding:18px}
-.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0a0d18;color:#4ed5ff;font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b22;color:var(--a);font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard:active{transform:scale(.96)}
 .mcard .face{line-height:1;font-weight:700}
-.mcard.open,.mcard.done{background:#111a33;border-color:#4ed5ff;box-shadow:0 0 22px rgba(78,213,255,.25)}
-.mcard.done{opacity:.55}
-.stage.dom{display:flex;flex-direction:column}
+.mcard.open,.mcard.done{background:#171345;border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.mcard.done{opacity:.5}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;aspect-ratio:1;padding:14px}
-.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0a0d18;color:#eef1f9;font-size:clamp(30px,10vw,48px);font-weight:750;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-.tcell.x{color:#4ed5ff;text-shadow:0 0 22px rgba(78,213,255,.5)}
-.tcell.o{color:#ff5fd2;text-shadow:0 0 22px rgba(255,95,210,.45)}
+.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0d0b22;color:#f4f2ff;font-size:clamp(30px,10vw,48px);font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.tcell.x{color:var(--a);text-shadow:0 0 24px color-mix(in srgb,var(--a) 70%,transparent)}
+.tcell.o{color:#ff5fd2;text-shadow:0 0 24px rgba(255,95,210,.6)}
 .tcell:disabled{cursor:default}
 .levels{display:flex;gap:8px;justify-content:center;padding:0 14px 12px}
-.levels button{padding:8px 14px;font-size:12.5px;background:#121729;color:#a7b2cc;border:1px solid var(--line)}
-.levels button.on{background:var(--grad);color:#08101f;border-color:transparent}
-.status{margin:0;padding:0 16px 14px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
+.levels button{padding:8px 14px;font-size:12.5px;background:#141130;color:#b6b1d6;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.levels button.on{background:linear-gradient(96deg,var(--a),var(--b));color:#050311;border-color:transparent;font-weight:700}
+.status{margin:0;padding:0 16px 12px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
 .kwrap{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;padding:16px 14px;direction:rtl}
 .word{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:56px;align-items:center}
-.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0a0d18;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#39415c}
-.wcell.on{color:#eef1f9;border-color:#4ed5ff;box-shadow:0 0 18px rgba(78,213,255,.2)}
-.khint{text-align:center;color:#98a3bf;font-size:14px;margin:0}
+.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0d0b22;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#3c3768}
+.wcell.on{color:#fff;border-color:var(--a);box-shadow:0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.khint{text-align:center;color:#a7a3c8;font-size:14px;margin:0}
 .kmsg{text-align:center;color:#8ef0c0;font-size:13px;margin:0;min-height:36px}
 .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.kkey{border-radius:10px;border:1px solid var(--line);background:#0f1424;color:#dfe6f7;font-size:16px;padding:8px 0;cursor:pointer;font-weight:600}
-.kkey.used{background:#0a2418;border-color:#2f7a52;color:#8ef0c0}
+.kkey{border-radius:10px;border:1px solid var(--line);background:#141130;color:#e6e2ff;font-size:16px;padding:8px 0;cursor:pointer;font-weight:650}
+.kkey.used{background:#0c2a1e;border-color:#2f7a52;color:#8ef0c0}
 .kkey.bad{background:#2a1119;border-color:#7a2f44;color:#ff9bab}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:22px}
+ .art{max-width:420px;margin:0 auto;width:100%}
+ h1{font-size:clamp(34px,9vw,48px)}
+ .grid2{grid-template-columns:1fr}
+ .rel{grid-template-columns:1fr 1fr}
+ .wrap{padding:4px 18px 56px}
+}
+@media(max-width:520px){
+ .rel{grid-template-columns:1fr}
+ .panel{padding:20px}
+ .top{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brick Breaker", "url": "https://mdnexa.online/play/brick-breaker/", "description": "Brick Breaker is a free HTML5 paddle-and-ball game by MD Nexa: bounce the ball off your paddle, clear every neon brick, and keep the ball alive across levels that get faster. No install, no account.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Brick Breaker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free, no account, no install. It runs in the browser on phone and desktop."}}, {"@type": "Question", "name": "How many levels are there?", "acceptedAnswer": {"@type": "Answer", "text": "Levels keep going: every cleared wall adds a row of bricks and a little more ball speed."}}, {"@type": "Question", "name": "What happens when I lose the ball?", "acceptedAnswer": {"@type": "Answer", "text": "You lose one of three lives. The ball goes back on the paddle and waits for a tap. When the lives reach zero the run ends and your score is saved on the device."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brick Breaker", "url": "https://mdnexa.online/play/brick-breaker/", "description": "Brick Breaker is a free HTML5 paddle-and-ball game by MD Nexa: bounce the ball, clear every neon brick, collect power-ups and survive levels that get faster. No install, no account, on phone and desktop.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/brick-breaker.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Brick Breaker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free, no account, no install. It runs in the browser on phone and desktop."}}, {"@type": "Question", "name": "How many levels are there?", "acceptedAnswer": {"@type": "Answer", "text": "Levels keep going: every cleared wall adds a row of bricks and a little more ball speed."}}, {"@type": "Question", "name": "What happens when I lose the ball?", "acceptedAnswer": {"@type": "Answer", "text": "You lose one of three lives. The ball goes back on the paddle and waits for a tap. When the lives reach zero the run ends and your score is saved."}}]}</script>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
 </head>
-<body>
+<body style="--a:#ff8a4c;--b:#ff2e93">
+<header class="top">
+  <a class="brand" href="/"><i></i>MD Nexa</a>
+  <nav><a href="/play/">Arcade</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+</header>
 
-<div class="app">
-  <div class="hud">
-    <div>Score<b id="score">0</b></div>
-    <div class="r">Lives<b id="lives">0</b></div>
-    <div>Level<b id="level">0</b></div>
-    <div class="r">Best<b id="best">0</b></div>
-  </div>
-  <div class="stage">
-    <canvas id="c" aria-label="Brick breaker game board"></canvas>
-    <div id="ov" class="ov hide">
-      <h2 id="ovTitle">Game over</h2>
-      <div class="big" id="ovScore">0</div>
-      <p id="ovNote">points</p>
-      <div class="row"><button id="again">Play again</button><a class="back" href="/play/">All games</a></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>Brick Breaker</span></nav>
+
+  <section class="hero">
+    <div class="art">
+      <div class="inner">
+        <span class="letter" aria-hidden="true">B</span>
+        <img src="/play/covers/brick-breaker.jpg" alt="Brick Breaker gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <span class="glare"></span>
+        <span class="tag">Made by MD Nexa</span>
+      </div>
     </div>
+    <div class="copy">
+      <p class="kicker"><i></i>Arcade · momentum</p>
+      <h1>Brick Breaker</h1>
+      <p class="tagline">A paddle, a ball and a wall of neon. Power-ups change the game; combos keep the score climbing.</p>
+      <div class="cta">
+        <a class="btn" href="https://mdnexa.online/play/brick-breaker/play/">Play now <span>▶</span></a>
+        <p class="free"><b>Free</b> · no install<br>no account · phone &amp; desktop</p>
+      </div>
+      <ul class="meta">
+        <li>1 player</li>
+        <li>Touch &amp; keyboard</li>
+        <li>Power-ups</li>
+      </ul>
+      <div class="ratebox">
+        <span class="rate-label">Rate this game</span>
+        <div class="rate" data-rate="brick-breaker"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>About the game</h2>
+      <p>The arcade classic with the parts that made it worth a coin: a combo counter that rewards a long rally, four collectible power-ups — wide paddle, slow ball, multiball and an extra life — and bricks that hit back harder with every level. Three lives, one ball, and a wall that gets denser each time you clear it.</p>
+      <h2 style="margin-top:22px">How to play</h2>
+      <ul>
+        <li><b>Phone:</b> drag a finger across the board — the paddle follows your touch.</li>
+        <li><b>Desktop:</b> move the mouse, or hold the left and right arrow keys.</li>
+        <li><b>Launch:</b> tap the board or press Space to send the ball. Space also restarts after a game over.</li>
+        <li><b>Power-ups:</b> catch the falling tiles — <b>W</b> widens the paddle, <b>S</b> slows the ball, <b>3</b> splits it in three, <b>+</b> gives a life.</li>
+      </ul>
+    </section>
+    <aside>
+      <section class="panel scores">
+        <h2>Top scores</h2>
+        <div data-scores="brick-breaker" data-limit="10"></div>
+        <p style="margin:12px 0 0;font-size:12.5px;color:#817da6">Finish a round on the play screen to post your run to the board.</p>
+      </section>
+      <section class="panel">
+        <h2>Tips that actually help</h2>
+        <ul>
+          <li>Hit the ball with the edge of the paddle when you need a steep angle to reach the last bricks in a corner.</li>
+        <li>Break the top rows first: the ball spends more time up there and you get more hits per launch.</li>
+        <li>Save a multiball for a level you are about to clear — three balls make short work of a fresh wall.</li>
+        </ul>
+      </section>
+    </aside>
   </div>
-  <p class="hint">Move the paddle with your finger, the mouse or the arrow keys</p>
-</div>
 
-<main class="about">
-  <nav class="crumbs"><a href="/">MD Nexa</a><span>·</span><a href="/play/">Arcade</a><span>·</span><span>Brick Breaker</span></nav>
-  <h1>Brick Breaker</h1>
-  <p>A paddle, a ball and a wall of neon bricks. Every brick you break scores, clearing the wall moves you to a faster level, and three lives is all you get. It is the arcade classic rebuilt as one small page.</p>
-
-  <div class="card">
-    <h2>Rate this game</h2>
-    <div class="rate" data-rate="brick-breaker"></div>
-  </div>
-
-  <h2>How to play</h2>
-  <ul>
-    <li><b>Phone:</b> drag a finger across the board — the paddle follows your touch.</li>
-    <li><b>Desktop:</b> move the mouse, or hold the left and right arrow keys.</li>
-    <li><b>Launch:</b> tap the board or press Space to send the ball. Space also restarts after a game over.</li>
-    <li>Where the ball hits the paddle matters: the edges send it off at a sharper angle.</li>
-  </ul>
-
-  <h2>Tips that actually help</h2>
-  <ul>
-    <li>Hit the ball with the edge of the paddle when you need a steep angle to reach the last bricks in a corner.</li>
-    <li>Break the top rows first: the ball spends more time up there and you get more hits per launch.</li>
-    <li>On higher levels some bricks take two hits — they show a dot until the second one.</li>
-  </ul>
-
-  <div class="card">
-    <h2>Top scores</h2>
-    <div data-scores="brick-breaker" data-limit="10"></div>
-    <div data-submit-score="brick-breaker" data-over="#ov" data-score-src="#ovScore" style="display:none"></div>
-  </div>
-
-  <div class="faq">
+  <section class="panel">
     <h2>Questions</h2>
-    <p><b>Is Brick Breaker free?</b> Yes — free, no account, no install. It runs in the browser on phone and desktop.</p>
-    <p><b>How many levels are there?</b> Levels keep going: every cleared wall adds a row of bricks and a little more ball speed.</p>
-    <p><b>What happens when I lose the ball?</b> You lose one of three lives. The ball goes back on the paddle and waits for a tap. When the lives reach zero the run ends and your score is saved on the device.</p>
-  </div>
+    <div class="faq">
+      <p><b>Is Brick Breaker free?</b>Yes — free, no account, no install. It runs in the browser on phone and desktop.</p>
+        <p><b>How many levels are there?</b>Levels keep going: every cleared wall adds a row of bricks and a little more ball speed.</p>
+        <p><b>What happens when I lose the ball?</b>You lose one of three lives. The ball goes back on the paddle and waits for a tap. When the lives reach zero the run ends and your score is saved.</p>
+    </div>
+  </section>
 
-  <footer>
-    More free browser games on the MD Nexa arcade. Brick Breaker is our own code, made in-house.<br>
-    <a href="/play/neon-snake/">Neon Snake</a> · <a href="/play/sky-hop/">Sky Hop</a> · <a href="/play/memory-grid/">Memory Grid</a> · <a href="/play/tic-tac-tactics/">Tic Tac Tactics</a> · <a href="/play/2048/">2048</a> · <a href="/play/dodge/">Neon Dodge</a>
-  </footer>
+  <section class="panel">
+    <h2>More from the studio</h2>
+    <div class="rel">
+      <a class="relcard" href="/play/slice-rush/"><span class="rimg"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Slice Rush</span></a>
+      <a class="relcard" href="/play/neon-snake/"><span class="rimg"><img src="/play/covers/neon-snake.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Snake</span></a>
+      <a class="relcard" href="/play/neon-stack/"><span class="rimg"><img src="/play/covers/neon-stack.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Stack</span></a>
+      <a class="relcard" href="/play/sky-hop/"><span class="rimg"><img src="/play/covers/sky-hop.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Sky Hop</span></a>
+      <a class="relcard" href="/play/memory-grid/"><span class="rimg"><img src="/play/covers/memory-grid.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Memory Grid</span></a>
+      <a class="relcard" href="/play/2048/"><span class="rimg"><img src="/play/covers/2048.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>2048</span></a>
+    </div>
+  </section>
 </main>
 
+<footer class="site">
+  Brick Breaker is our own code, made in-house. No third-party assets.<br>
+  <a href="/play/">All games</a> · <a href="/play/brick-breaker/play/">Play now</a>
+</footer>
+
 <script src="/play/ratings.js" defer></script>
-<script>
-(function () {
-  'use strict';
-
-  var cv = document.getElementById('c');
-  var x = cv.getContext('2d');
-  var W = 720, H = 1040;
-  cv.width = W; cv.height = H;
-
-  var scoreEl = document.getElementById('score');
-  var bestEl = document.getElementById('best');
-  var livesEl = document.getElementById('lives');
-  var levelEl = document.getElementById('level');
-  var ov = document.getElementById('ov');
-  var ovScore = document.getElementById('ovScore');
-  var ovTitle = document.getElementById('ovTitle');
-  var again = document.getElementById('again');
-  var KEY = 'mdn:best:brick-breaker';
-
-  var best = 0;
-  try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
-  bestEl.textContent = best;
-
-  var paddle = { x: W / 2, w: 150, h: 16, y: H - 78 };
-  var ball = { x: 0, y: 0, vx: 0, vy: 0, r: 13 };
-  var bricks = [];
-  var score = 0, lives = 3, level = 1, running = true, stuck = true;
-  var keys = { left: false, right: false };
-  var ballSpeed = 8;
-
-  var COLORS = ['#4ed5ff', '#7b8cf8', '#9e6df7', '#ff5fd2', '#ff8a4c'];
-
-  function makeBricks() {
-    bricks = [];
-    var cols = 8, rows = 4 + Math.min(level, 3);
-    var pad = 46, gap = 9;
-    var bw = (W - pad * 2 - gap * (cols - 1)) / cols;
-    var bh = 40;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        bricks.push({
-          x: pad + c * (bw + gap),
-          y: 110 + r * (bh + gap),
-          w: bw, h: bh,
-          hp: r < 2 && level > 1 ? 2 : 1,
-          color: COLORS[r % COLORS.length]
-        });
-      }
-    }
-  }
-
-  function attach() {
-    stuck = true;
-    paddle.x = W / 2;
-    ball.x = W / 2;
-    ball.y = paddle.y - ball.r - 2;
-    ball.vx = 0;
-    ball.vy = 0;
-  }
-
-  function launch() {
-    if (!stuck || !running) return;
-    stuck = false;
-    var a = -Math.PI / 2 + (Math.random() - 0.5) * 0.7;
-    ballSpeed = 8 + level * 0.6;
-    ball.vx = Math.cos(a) * ballSpeed;
-    ball.vy = Math.sin(a) * ballSpeed;
-  }
-
-  function reset(full) {
-    if (full) { score = 0; lives = 3; level = 1; scoreEl.textContent = '0'; }
-    livesEl.textContent = lives;
-    levelEl.textContent = level;
-    makeBricks();
-    running = true;
-    ov.classList.add('hide');
-    attach();
-  }
-
-  function gameOver(win) {
-    running = false;
-    if (score > best) {
-      best = score;
-      try { localStorage.setItem(KEY, String(best)); } catch (e) {}
-      bestEl.textContent = best;
-    }
-    ovTitle.textContent = win ? 'All clear' : 'Out of lives';
-    ovScore.textContent = score;
-    ov.classList.remove('hide');
-  }
-
-  function hitBrick(b) {
-    b.hp -= 1;
-    score += b.hp > 0 ? 5 : 10;
-    scoreEl.textContent = score;
-    return b.hp <= 0;
-  }
-
-  function moveBall() {
-    if (stuck) {
-      ball.x = paddle.x;
-      ball.y = paddle.y - ball.r - 2;
-      return;
-    }
-    ball.x += ball.vx;
-    ball.y += ball.vy;
-
-    if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
-    if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); }
-    if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy = Math.abs(ball.vy); }
-
-    if (ball.y - ball.r > H) {
-      lives -= 1;
-      livesEl.textContent = lives;
-      if (lives <= 0) return gameOver(false);
-      attach();
-      return;
-    }
-
-    var pl = paddle.x - paddle.w / 2, pr = paddle.x + paddle.w / 2;
-    if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r < paddle.y + paddle.h &&
-        ball.x >= pl - ball.r && ball.x <= pr + ball.r) {
-      var rel = (ball.x - paddle.x) / (paddle.w / 2);
-      rel = Math.max(-1, Math.min(1, rel));
-      var ang = rel * 1.05;
-      var sp = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
-      ball.vx = Math.sin(ang) * sp;
-      ball.vy = -Math.abs(Math.cos(ang) * sp);
-      ball.y = paddle.y - ball.r - 1;
-    }
-
-    for (var i = 0; i < bricks.length; i++) {
-      var b = bricks[i];
-      if (!b) continue;
-      if (ball.x + ball.r < b.x || ball.x - ball.r > b.x + b.w) continue;
-      if (ball.y + ball.r < b.y || ball.y - ball.r > b.y + b.h) continue;
-
-      var overlapL = ball.x + ball.r - b.x;
-      var overlapR = b.x + b.w - (ball.x - ball.r);
-      var overlapT = ball.y + ball.r - b.y;
-      var overlapB = b.y + b.h - (ball.y - ball.r);
-      var min = Math.min(overlapL, overlapR, overlapT, overlapB);
-      if (min === overlapL) { ball.vx = -Math.abs(ball.vx); ball.x = b.x - ball.r; }
-      else if (min === overlapR) { ball.vx = Math.abs(ball.vx); ball.x = b.x + b.w + ball.r; }
-      else if (min === overlapT) { ball.vy = -Math.abs(ball.vy); ball.y = b.y - ball.r; }
-      else { ball.vy = Math.abs(ball.vy); ball.y = b.y + b.h + ball.r; }
-
-      if (hitBrick(b)) bricks[i] = null;
-      break;
-    }
-
-    if (bricks.length && bricks.every(function (b) { return !b; })) {
-      level += 1;
-      levelEl.textContent = level;
-      makeBricks();
-      attach();
-      score += 25;
-      scoreEl.textContent = score;
-    }
-  }
-
-  function draw() {
-    var g = x.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#070912');
-    g.addColorStop(1, '#05060c');
-    x.fillStyle = g;
-    x.fillRect(0, 0, W, H);
-
-    x.strokeStyle = 'rgba(78,213,255,0.05)';
-    for (var i = 1; i < 9; i++) {
-      x.beginPath(); x.moveTo(i * 80, 0); x.lineTo(i * 80, H); x.stroke();
-    }
-
-    for (var j = 0; j < bricks.length; j++) {
-      var b = bricks[j];
-      if (!b) continue;
-      x.fillStyle = b.color;
-      x.globalAlpha = b.hp > 1 ? 1 : 0.82;
-      x.shadowColor = b.color;
-      x.shadowBlur = 14;
-      x.beginPath();
-      var r = 9;
-      x.moveTo(b.x + r, b.y);
-      x.arcTo(b.x + b.w, b.y, b.x + b.w, b.y + b.h, r);
-      x.arcTo(b.x + b.w, b.y + b.h, b.x, b.y + b.h, r);
-      x.arcTo(b.x, b.y + b.h, b.x, b.y, r);
-      x.arcTo(b.x, b.y, b.x + b.w, b.y, r);
-      x.closePath();
-      x.fill();
-      x.shadowBlur = 0;
-      x.globalAlpha = 1;
-      if (b.hp > 1) {
-        x.fillStyle = 'rgba(255,255,255,0.45)';
-        x.beginPath(); x.arc(b.x + b.w / 2, b.y + b.h / 2, 5, 0, Math.PI * 2); x.fill();
-      }
-    }
-
-    var pg = x.createLinearGradient(paddle.x - paddle.w / 2, 0, paddle.x + paddle.w / 2, 0);
-    pg.addColorStop(0, '#4ed5ff');
-    pg.addColorStop(1, '#9e6df7');
-    x.fillStyle = pg;
-    x.shadowColor = '#7b8cf8';
-    x.shadowBlur = 18;
-    x.beginPath();
-    var rr = paddle.h / 2;
-    var px = paddle.x - paddle.w / 2;
-    x.moveTo(px + rr, paddle.y);
-    x.arcTo(px + paddle.w, paddle.y, px + paddle.w, paddle.y + paddle.h, rr);
-    x.arcTo(px + paddle.w, paddle.y + paddle.h, px, paddle.y + paddle.h, rr);
-    x.arcTo(px, paddle.y + paddle.h, px, paddle.y, rr);
-    x.arcTo(px, paddle.y, px + paddle.w, paddle.y, rr);
-    x.closePath();
-    x.fill();
-
-    x.fillStyle = '#eef1f9';
-    x.shadowColor = '#4ed5ff';
-    x.shadowBlur = 22;
-    x.beginPath(); x.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); x.fill();
-    x.shadowBlur = 0;
-
-    if (stuck && running) {
-      x.fillStyle = 'rgba(238,241,249,0.6)';
-      x.font = '600 26px -apple-system, Segoe UI, Roboto, sans-serif';
-      x.textAlign = 'center';
-      x.fillText('Tap or press Space to launch', W / 2, H - 170);
-    }
-  }
-
-  function loop() {
-    if (running) {
-      if (keys.left) paddle.x -= 11;
-      if (keys.right) paddle.x += 11;
-      paddle.x = Math.max(paddle.w / 2, Math.min(W - paddle.w / 2, paddle.x));
-      if (!stuck) moveBall();
-      else { ball.x = paddle.x; ball.y = paddle.y - ball.r - 2; }
-    }
-    draw();
-    requestAnimationFrame(loop);
-  }
-
-  function point(clientX) {
-    var r = cv.getBoundingClientRect();
-    var rel = (clientX - r.left) / r.width;
-    paddle.x = Math.max(paddle.w / 2, Math.min(W - paddle.w / 2, rel * W));
-    if (stuck) { ball.x = paddle.x; ball.y = paddle.y - ball.r - 2; }
-  }
-
-  cv.addEventListener('pointermove', function (ev) { point(ev.clientX); });
-  cv.addEventListener('pointerdown', function (ev) { point(ev.clientX); launch(); });
-  cv.addEventListener('touchmove', function (ev) { ev.preventDefault(); }, { passive: false });
-
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { keys.left = true; ev.preventDefault(); }
-    else if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { keys.right = true; ev.preventDefault(); }
-    else if (ev.key === ' ' || ev.key === 'Enter') {
-      ev.preventDefault();
-      if (!running) reset(true); else launch();
-    }
-  });
-  document.addEventListener('keyup', function (ev) {
-    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') keys.left = false;
-    else if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') keys.right = false;
-  });
-
-  again.addEventListener('click', function () { reset(true); });
-
-  reset(true);
-  requestAnimationFrame(loop);
-})();
-
-</script>
 </body>
 </html>
