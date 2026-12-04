@@ -2039,5 +2039,83 @@
   "score": 3.5,
   "blurb": "The one-button flyer: tap to flap and slip between the pipes. A MelonJS remake of the flappy classic.",
   "own": false
+ },
+ {
+  "title": "Neon Snake",
+  "slug": "neon-snake",
+  "url": "/play/neon-snake/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "Our snake game on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.",
+  "own": true
+ },
+ {
+  "title": "Brick Breaker",
+  "slug": "brick-breaker",
+  "url": "/play/brick-breaker/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "Our paddle-and-ball game: bounce, break every neon brick, keep three lives and survive the faster levels.",
+  "own": true
+ },
+ {
+  "title": "Sky Hop",
+  "slug": "sky-hop",
+  "url": "/play/sky-hop/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.4,
+  "blurb": "Our one-tap flyer: lift a glowing orb through the gaps in neon towers while the scroll keeps speeding up.",
+  "own": true
+ },
+ {
+  "title": "Memory Grid",
+  "slug": "memory-grid",
+  "url": "/play/memory-grid/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.3,
+  "blurb": "Our memory game: sixteen cards, eight pairs, and a score that counts both your moves and your seconds.",
+  "own": true
+ },
+ {
+  "title": "Tic Tac Tactics",
+  "slug": "tic-tac-tactics",
+  "url": "/play/tic-tac-tactics/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "cards",
+  "score": 4.2,
+  "blurb": "Our tic-tac-toe with three difficulty levels and an AI that plays a perfect game on hard.",
+  "own": true
+ },
+ {
+  "title": "Kalima",
+  "slug": "kalima",
+  "url": "/play/kalima/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "learn",
+  "score": 4.6,
+  "blurb": "Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.",
+  "own": true
  }
 ]
