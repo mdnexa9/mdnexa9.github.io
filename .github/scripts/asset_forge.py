@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the App Asset Forge free tool to the English and Arabic catalogues."""
+"""Catalogue card for App Asset Forge, plus the $12 price across the site."""
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -66,3 +66,17 @@ if page.exists():
         print('tool copy fixed')
     else:
         print('tool copy already fixed')
+
+# Play Launch Kit: $19 -> $12 everywhere it is quoted.
+PRICED = ['products/index.html', 'play/launch-kit/index.html', 'store/index.html',
+          'ar/products/index.html', 'ar/store/index.html']
+for rel in PRICED:
+    p = ROOT / rel
+    if not p.exists():
+        continue
+    s = p.read_text(encoding='utf-8')
+    n = s.count('$19') + s.count('\u0661\u0669 \u062f\u0648\u0644\u0627\u0631\u0627\u064b')
+    s2 = s.replace('$19', '$12').replace('\u0661\u0669 \u062f\u0648\u0644\u0627\u0631\u0627\u064b', '\u0661\u0662 \u062f\u0648\u0644\u0627\u0631\u0627\u064b')
+    if s2 != s:
+        p.write_text(s2, encoding='utf-8')
+    print(rel, 'price mentions:', n)
