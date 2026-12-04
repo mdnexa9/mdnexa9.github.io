@@ -2117,5 +2117,31 @@
   "score": 4.6,
   "blurb": "Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.",
   "own": true
+ },
+ {
+  "title": "Slice Rush",
+  "slug": "slice-rush",
+  "url": "/play/slice-rush/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.8,
+  "blurb": "Our slicing arcade: swipe through flying fruit, chain combos and keep the blade away from the bombs.",
+  "own": true
+ },
+ {
+  "title": "Neon Stack",
+  "slug": "neon-stack",
+  "url": "/play/neon-stack/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "Our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits.",
+  "own": true
  }
 ]
