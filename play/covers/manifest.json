@@ -1,7 +1,6 @@
 {
  "captured": [
-  "operation-ironhold",
-  "moon-rover"
+  "hangman"
  ],
  "failed": [
   "eviov",
@@ -10,8 +9,7 @@
   "server-survival",
   "aether-front",
   "point-generation",
-  "quick-click",
-  "hangman"
+  "quick-click"
  ],
  "total": 157
 }
