@@ -132,7 +132,7 @@ if (location.protocol !== 'file:') {
 </head>
 <body>
 <div id="app">
-  <div class="stage" id="stage">
+  <div class="stage" id="board">
     <canvas id="c"></canvas>
     <div class="crt"></div>
 
@@ -177,7 +177,7 @@ if (location.protocol === 'file:') document.body.classList.add('standalone');
 
 var cv = document.getElementById('c');
 var ctx = cv.getContext('2d', { alpha: false });
-var stage = document.getElementById('stage');
+var stage = document.getElementById('board');
 var elScore = document.getElementById('score');
 var elHi = document.getElementById('hi');
 var elStage = document.getElementById('stage');
