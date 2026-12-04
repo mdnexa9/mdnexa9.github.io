@@ -87,20 +87,20 @@ kit.write("contact/index.html", kit.page("/contact/", "Contact — MD Nexa", "Co
 
 PRIVACY = """<main><section class="hero"><div class="wrap">
 <p class="eyebrow"><i></i>Privacy</p><h1 class="display">What we collect:<br><em>as little as possible.</em></h1>
-<p class="lead">The short version: this website sets no cookies and runs no analytics, and none of our apps require an account.</p></div></section>
+<p class="lead">The short version: no accounts anywhere, no cookies, and the only thing this site counts is page views — no profile, no advertising ID, nothing that follows you to another site.</p></div></section>
 <section class="blk"><div class="wrap"><article class="prose">
-<h2>This website</h2><p>Pages are served statically. We do not set cookies, do not run a tracking script and do not build a profile of visitors. Server logs kept by the host contain IP addresses and are used only for security and capacity.</p>
-<h2 id="apps">Our apps</h2><p>Games and tools work without an account. Progress and notes are stored on your device. Google Play may collect install and crash data under Google's own policies; the Play listing of each app carries the current data-safety declaration.</p>
+<h2>This website</h2><p>Pages are served statically and no cookies are set. Each page view sends one small signal to our own counter: the address of the page and, if your browser provides one, the site that linked you here. We keep counts of those two things and nothing else — no name, no account, no identifier that is stored on your device, and no third-party advertising or analytics network involved. Server logs kept by the host contain IP addresses and are used only for security and capacity.</p>
+<h2 id="apps">Our apps</h2><p>Games and tools work without an account, and progress and notes are stored on your device. Some of the free games show ads served by Google AdMob, which may use the advertising ID of your device to choose and measure those ads; you can reset or delete that ID in your Android settings. Google Play may also collect install and crash data under Google's own policies, and the Play listing of each app carries its current data-safety declaration.</p>
 <h2>Children</h2><p>None of our apps is directed at children under 13, and we do not knowingly collect personal data from them.</p>
 <h2>Your requests</h2><p>To ask what is held about you, or to have it removed, write to <a class="link" href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a>. Because we do not run accounts, deleting an app removes its data with it.</p>
-<h2>Changes</h2><p>If this policy changes, the date below changes with it.</p><p><small>Last updated 28 November 2026.</small></p>
+<h2>Changes</h2><p>If this policy changes, the date below changes with it.</p><p><small>Last updated 4 December 2026.</small></p>
 </article></div></section></main>"""
-kit.write("privacy/index.html", kit.page("/privacy/", "Privacy — MD Nexa", "How MD Nexa handles data: no cookies or analytics on the site, no accounts in the apps, notes stay on your device.", PRIVACY))
+kit.write("privacy/index.html", kit.page("/privacy/", "Privacy — MD Nexa", "How MD Nexa handles data: no accounts, no cookies, a page-view counter that keeps only counts, and the ad rules for the free games.", PRIVACY))
 
 BRAND = """<main><section class="hero"><div class="wrap">
 <p class="eyebrow"><i></i>Brand</p><h1 class="display">The mark and<br><em>how to use it.</em></h1>
 <p class="lead">Three rounded bars — cyan, diagonal, indigo — on a near-black field. The mark stands alone; the wordmark is set in spaced capitals beside it.</p>
-<div class="cta"><a class="btn" href="/assets/logo.svg">Download SVG</a><a class="btn ghost" href="/assets/icon-512.png">512 px PNG</a></div></div></section>
+<div class="cta"><a class="btn" href="/assets/logo.svg">Download SVG</a><a class="btn" href="/assets/icon-512.png">512 px PNG</a></div></div></section>
 <section class="blk"><div class="wrap"><div class="grid3">
 <div class="card"><span class="num">01</span><h3>Clear space</h3><p>Keep a margin equal to the width of one bar on every side. Never place the mark on a busy photo.</p></div>
 <div class="card"><span class="num">02</span><h3>Colour</h3><p>Cyan #4ED5FF to indigo #9E6DF7. On light backgrounds use the dark field tile, not the bare bars.</p></div>
