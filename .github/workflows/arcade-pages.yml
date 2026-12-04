@@ -30,7 +30,7 @@ jobs:
       - name: Build the game pages
         run: |
           set -euo pipefail
-          python3 arcade_games/build.py
+          python3 arcade_games/build_all.py
 
       - name: Commit the pages
         run: |
