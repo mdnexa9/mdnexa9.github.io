@@ -1,0 +1,59 @@
+# The site build regenerated index.html from the older site_home.py and dropped the
+# browser-games section. This puts the newer homepage back from commit 17a0dec,
+# renames the game and makes sure the visit counter is still in the head.
+name: Restore the homepage
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-home.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-home
+  cancel-in-progress: true
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Put the newer homepage back
+        run: |
+          set -euo pipefail
+          git show 17a0decc8ff290e5db5315c97053181ee606095f:index.html > index.html
+          python - <<'PY'
+          import pathlib
+
+          p = pathlib.Path("index.html")
+          h = p.read_text(encoding="utf-8")
+          h = h.replace("Neon Dodge", "Nexa Dodge").replace("neon dodge", "nexa dodge")
+          if "/api/hit" not in h:
+              beacon = ('<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",'
+                        'b=JSON.stringify({p:location.pathname,r:document.referrer});'
+                        'if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}'
+                        'else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}'
+                        'catch(e){}})();</script>')
+              h = h.replace("</head>", beacon + "</head>", 1)
+          p.write_text(h, encoding="utf-8")
+          print("restored", len(h), "bytes; arcade link:", "Open the arcade" in h)
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add index.html
+          if git diff --staged --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Homepage: restore the version with the arcade and the kits"
+            git push
+          fi
