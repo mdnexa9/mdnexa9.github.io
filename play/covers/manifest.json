@@ -8,18 +8,21 @@
   "tic-tac-tactics",
   "kalima",
   "slice-rush",
-  "neon-stack"
+  "neon-stack",
+  "turbo-drift",
+  "pulse-fighter"
  ],
  "failed": [
   "neon-snake",
-  "turbo-drift",
   "neon-runner",
   "void-patrol",
+  "neon-bowling",
+  "gravity-well",
   "eviov",
   "cross-road",
   "aether-front",
   "point-generation",
   "quick-click"
  ],
- "total": 168
+ "total": 171
 }
