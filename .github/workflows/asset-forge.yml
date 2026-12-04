@@ -1,0 +1,21 @@
+name: asset-forge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the catalogues
+        run: python3 .github/scripts/asset_forge.py
+      - name: Commit
+        run: |
+          git config user.name "mdnexa bot"
+          git config user.email "bot@mdnexa.online"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Add App Asset Forge to the product catalogues" && git push; fi
