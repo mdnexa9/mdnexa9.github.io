@@ -226,6 +226,11 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   border:1px solid rgba(255,255,255,.28);white-space:nowrap}
  .phint{display:none}
 }
+/* Landscape phone: the page keeps only its top bar, so the stage gets the
+   height back that the empty HUD and the hint used to reserve. */
+@media (orientation:landscape) and (max-height:560px){
+ .pshell{--chrome:66px;--sw:min(calc(100vw - 12px),calc((100dvh - var(--chrome)) * 1.7778))}
+}
 </style>
     <iframe class="pel-frame" src="/play/pelican-ride/game/index.html" title="Pelican Coast Ride" allow="fullscreen; autoplay" loading="eager"></iframe>
     <span class="pel-turn" aria-hidden="true">↻ Turn your phone sideways for the full view</span>
