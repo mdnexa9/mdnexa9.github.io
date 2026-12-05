@@ -1,0 +1,85 @@
+name: TinyWorld import
+
+# One-shot import of the TinyWorld game (MIT, github.com/zann06/TinyWorld).
+#
+# Nothing is downloaded at runtime by the site: this job fetches the pinned
+# upstream commit, builds it with relative asset paths, copies the built game
+# into play/tiny-world/game/, adds the licence and a note on what we changed,
+# makes the cover from the author's own screenshot, and lists the game in the
+# arcade index. The same job also repairs the Neon Vortex frame loop.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the upstream source at a pinned commit
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/tw.zip "https://codeload.github.com/zann06/TinyWorld/zip/9844ffda7411d9a17f6c25bdba85f8fe067c7f42"
+          rm -rf /tmp/tw && mkdir -p /tmp/tw
+          unzip -q /tmp/tw.zip -d /tmp/tw
+          mv /tmp/tw/TinyWorld-* /tmp/tw/src
+          ls /tmp/tw/src | head
+
+      - name: Build the game with relative asset paths
+        working-directory: /tmp/tw/src
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npx vite build --base=./ --outDir dist
+          du -sh dist && find dist -type f | head
+
+      - name: Copy the build into the site
+        run: |
+          set -euo pipefail
+          rm -rf play/tiny-world/game
+          mkdir -p play/tiny-world
+          cp -r /tmp/tw/src/dist play/tiny-world/game
+          cp /tmp/tw/src/LICENSE play/tiny-world/game/LICENSE-tinyworld.txt
+          cp /tmp/tw/src/ASSET_CREDITS.md play/tiny-world/game/ASSET_CREDITS.md
+          python .github/scripts/tinyworld_import.py
+
+      - name: Make the cover from the author's own screenshot
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image
+          src = "/tmp/tw/src/docs/screenshots/island-dusk.png"
+          im = Image.open(src)
+          im.crop((420, 140, 1180, 900)).convert("RGB").resize((480, 480), Image.LANCZOS).save(
+              "play/covers/tiny-world.jpg", quality=86, optimize=True)
+          print("cover written")
+          PY
+
+      - name: Repair the Neon Vortex frame loop
+        run: python .github/scripts/vortex_freeze_fix.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/tiny-world play/covers/tiny-world.jpg tools/build_catalog.py play/neon-vortex/game/game.js
+          if git diff --cached --quiet; then echo "already up to date"; exit 0; fi
+          git commit -m "TinyWorld: build the MIT game from source and host it [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
