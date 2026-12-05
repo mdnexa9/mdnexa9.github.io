@@ -23,6 +23,8 @@ OWN = [
      "Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up."),
     ("2048", "2048", "puzzle", 4.5,
      "Our build of the sliding-tile classic. Works offline and keeps your best score on your device."),
+    ("Pipeworks 3D", "hexapipes", "puzzle", 4.6,
+     "A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains."),
     ("Memory Grid 3D", "memory-grid", "puzzle", 4.7,
      "Sixteen neon cards in a 3D vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can."),
     ("Neon Runner", "neon-runner", "platformer", 4.7,
@@ -59,7 +61,7 @@ OWN = [
 
 # Imported games an own build has replaced. They are removed from the index and
 # from games.json, so nobody is sent to an older page for a game we now make.
-REPLACED = ["memory-match"]
+REPLACED = ["memory-match", "hexapipes"]
 
 CATS = [
     ("action", "Action & reflex"),
