@@ -12,15 +12,16 @@ const LANES = 12;                 // sectors around the tube
 const TAU = Math.PI * 2;
 const STEP = TAU / LANES;
 const R = 6;                      // tunnel radius
-const SHIP_R = 5.3;               // how far from the axis the ship rides
+const SHIP_R = 5.15;              // how far from the axis the ship rides
+const CAM_Z = 5.4;                // camera distance down the tube
 const SHIP_Z = 0;
-const GATE_H = 1.6;               // depth of a wall
+const GATE_H = 2.4;               // depth of a wall
 const HIT_Z = 1.4;                // depth window where a wall can hit you
 const BASE_SPEED = 42;            // units per second at the start
 const MAX_SPEED = 115;
 const RAMP = 1.55;                // speed gained per second of a run
 const GAP_TIME = 0.78;            // seconds between walls at the current speed
-const RING_COUNT = 46;
+const RING_COUNT = 60;
 const GATES = 16;
 const ORBS = 26;
 const SHIELDS = 3;
@@ -53,9 +54,9 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(COL.bg);
-scene.fog = new THREE.Fog(COL.bg, 34, 150);
-const camera = new THREE.PerspectiveCamera(76, 1, 0.1, 260);
-camera.position.set(0, 0, 7.6);
+scene.fog = new THREE.Fog(COL.bg, 24, 128);
+const camera = new THREE.PerspectiveCamera(82, 1, 0.1, 300);
+camera.position.set(0, 0, CAM_Z);
 
 const glowTex = (() => {
   const s = 128, c = document.createElement('canvas');
@@ -80,9 +81,22 @@ for (let i = 0; i < RING_COUNT; i++) {
   const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
     color: COL.ring, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
   }));
-  m.position.z = 6 - i * 6;
+  m.position.z = 9 - i * 5;
   scene.add(m);
   rings.push(m);
+}
+
+// The tube body: a dark shell you are flying through. Without it the rings
+// read as circles in empty space; with it the gaps in the walls read as holes.
+{
+  const g = new THREE.CylinderGeometry(R * 1.002, R * 1.002, 320, LANES, 1, true);
+  g.rotateX(-Math.PI / 2);
+  const shell = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
+    color: 0x081127, side: THREE.BackSide, transparent: true, opacity: 0.82, depthWrite: false,
+  }));
+  shell.position.z = -150;
+  shell.renderOrder = -1;
+  scene.add(shell);
 }
 
 // Twelve rails running down the tube: they read as walls without hiding the gaps.
@@ -91,11 +105,11 @@ for (let i = 0; i < RING_COUNT; i++) {
   for (let i = 0; i < LANES; i++) {
     const a = i * STEP;
     const x = Math.sin(a) * R, y = Math.cos(a) * R;
-    pts.push(new THREE.Vector3(x, y, 10), new THREE.Vector3(x, y, -190));
+    pts.push(new THREE.Vector3(x, y, 10), new THREE.Vector3(x, y, -230));
   }
   const g = new THREE.BufferGeometry().setFromPoints(pts);
   scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({
-    color: COL.rail, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false,
+    color: 0x1d4f92, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
 }
 
@@ -156,8 +170,20 @@ for (let i = 0; i < GATES; i++) {
     g.add(holder);
     sectors.push(holder);
   }
+  // A thin rim across the whole ring marks the plane of the wall early on.
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.018, 3, LANES), new THREE.MeshBasicMaterial({
+    color: 0xff6fb5, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  g.add(rim);
+  // A soft glow in the open gap: it tells the eye where to aim from far away.
+  const aim = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0x46f2c0, transparent: true, opacity: 0.75,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  aim.scale.set(1.5, 1.5, 1);
+  g.add(aim);
   scene.add(g);
-  gates.push({ obj: g, sectors, blocked: new Uint8Array(LANES), z: 0, live: false });
+  gates.push({ obj: g, sectors, rim, aim, blocked: new Uint8Array(LANES), z: 0, live: false });
 }
 
 /* -------------------------------------------------------------------- orbs */
@@ -269,6 +295,20 @@ function spawnGate(gate, z, level) {
   gate.obj.position.z = z;
   gate.obj.visible = true;
   for (let l = 0; l < LANES; l++) gate.sectors[l].visible = gate.blocked[l] === 1;
+  const open = freeLanes(gate.blocked);
+  if (open.length) {
+    // centre of the free run, so the aim glow sits in the hole and not at one edge
+    let first = open[0];
+    for (let i = 1; i < open.length; i++) {
+      if (open[i] !== (open[i - 1] + 1) % LANES) { first = open[i]; break; }
+    }
+    const mid = (first + (open.length - 1) / 2) * STEP;
+    gate.aim.position.set(Math.sin(mid) * SHIP_R, Math.cos(mid) * SHIP_R, 0);
+    gate.aim.visible = true;
+    gate.aim.scale.setScalar(1.2 + open.length * 0.18);
+  } else {
+    gate.aim.visible = false;
+  }
   return gate;
 }
 
@@ -289,7 +329,7 @@ function resetRun() {
   posted = false;
   for (const g of gates) { g.live = false; g.obj.visible = false; }
   for (const o of orbs) { o.live = false; o.obj.visible = false; }
-  for (let i = 0; i < RING_COUNT; i++) rings[i].position.z = 6 - i * 6;
+  for (let i = 0; i < RING_COUNT; i++) rings[i].position.z = 9 - i * 5;
   paintHud(true);
   ui.post.disabled = false;
   ui.post.textContent = 'Post score';
@@ -412,7 +452,7 @@ function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.fov = w / h < 1 ? 92 : 76;
+  camera.fov = w / h < 1 ? 98 : 82;
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -513,7 +553,7 @@ function update(dt) {
   // rings always drift, so the menu has life too
   for (const r of rings) {
     r.position.z += (state === 'playing' ? speed : 16) * dt;
-    if (r.position.z > 10) r.position.z -= RING_COUNT * 6;
+    if (r.position.z > 10) r.position.z -= RING_COUNT * 5;
     const d = clamp(1 - Math.abs(r.position.z - 4) / 150, 0.12, 1);
     r.material.color.setHex(d > 0.55 ? COL.ringHot : COL.ring);
     r.material.opacity = 0.22 + d * 0.7;
@@ -529,14 +569,14 @@ function update(dt) {
   ship.rotation.set(0, 0, -shipAngle);
   ship.visible = state !== 'over';
   if (invuln > 0) ship.visible = Math.floor(invuln * 14) % 2 === 0;
-  ship.scale.setScalar(state === 'playing' ? 1.25 : 1.4);
+  ship.scale.setScalar(state === 'playing' ? 1.35 : 1.5);
 
   // camera: sits just inside the tube and sways towards the ship
-  const sway = state === 'playing' ? 0.9 : 0.2;
+  const sway = state === 'playing' ? 0.7 : 0.15;
   camera.position.x += (Math.sin(shipAngle) * sway - camera.position.x) * Math.min(1, dt * 3);
   camera.position.y += (Math.cos(shipAngle) * sway - camera.position.y) * Math.min(1, dt * 3);
-  camera.position.z = 7.6;
-  camera.lookAt(0, 0, -16);
+  camera.position.z = CAM_Z;
+  camera.lookAt(0, 0, -14);
   if (shake > 0) {
     camera.position.x += (Math.random() - 0.5) * shake * 0.9;
     camera.position.y += (Math.random() - 0.5) * shake * 0.9;
