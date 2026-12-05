@@ -7,6 +7,13 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Every Google Play icon size, and what Play does to them</title>
+      <link>https://mdnexa.online/articles/google-play-icon-sizes/</link>
+      <guid>https://mdnexa.online/articles/google-play-icon-sizes/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>512x512 with alpha, the 1024x500 feature graphic without it, five mipmap folders and the screenshot ratio rule that gets files refused.</description>
+    </item>
+    <item>
       <title>من الراتب الشهري إلى أجر الساعة: المعادلة والقواسم</title>
       <link>https://mdnexa.online/ajr-al-sa-a/</link>
       <guid>https://mdnexa.online/ajr-al-sa-a/</guid>
