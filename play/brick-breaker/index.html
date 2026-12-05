@@ -163,6 +163,12 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .top{padding:16px 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pshell{--sw:min(calc(100vw - 22px),calc((100dvh - 194px) * .6102));gap:10px;padding:8px}
+.phud{width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
+.phint{max-width:var(--sw);line-height:1.5}
+@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Brick Breaker", "url": "https://mdnexa.online/play/brick-breaker/", "description": "Brick Breaker is a free HTML5 paddle-and-ball game by MD Nexa: bounce the ball, clear every neon brick, collect power-ups and survive levels that get faster. No install, no account, on phone and desktop.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/brick-breaker.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Brick Breaker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free, no account, no install. It runs in the browser on phone and desktop."}}, {"@type": "Question", "name": "How many levels are there?", "acceptedAnswer": {"@type": "Answer", "text": "Levels keep going: every cleared wall adds a row of bricks and a little more ball speed."}}, {"@type": "Question", "name": "What happens when I lose the ball?", "acceptedAnswer": {"@type": "Answer", "text": "You lose one of three lives. The ball goes back on the paddle and waits for a tap. When the lives reach zero the run ends and your score is saved."}}]}</script>

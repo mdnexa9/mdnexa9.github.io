@@ -163,6 +163,12 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .top{padding:16px 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pshell{--sw:min(calc(100vw - 22px),calc((100dvh - 194px) * .6102));gap:10px;padding:8px}
+.phud{width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
+.phint{max-width:var(--sw);line-height:1.5}
+@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sky Hop", "url": "https://mdnexa.online/play/sky-hop/", "description": "Sky Hop is a free one-tap browser game by MD Nexa: tap to lift a glowing orb through gaps in neon towers. One button, endless towers, and a score that only goes up while you stay airborne.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/sky-hop.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Sky Hop free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no account, no install, and it plays in any modern browser."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded the game keeps running without a connection."}}, {"@type": "Question", "name": "Why do the gaps get smaller?", "acceptedAnswer": {"@type": "Answer", "text": "Every fifth tower tightens the gap slightly and speeds the scroll up, so the score keeps getting harder to extend."}}]}</script>

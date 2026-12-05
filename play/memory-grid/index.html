@@ -163,6 +163,12 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .top{padding:16px 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pshell{--sw:min(calc(100vw - 22px),calc((100dvh - 194px) * .6102));gap:10px;padding:8px}
+.phud{width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
+.phint{max-width:var(--sw);line-height:1.5}
+@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Memory Grid", "url": "https://mdnexa.online/play/memory-grid/", "description": "Memory Grid is a free browser memory game by MD Nexa: flip sixteen cards, find the eight matching pairs, and finish in as few moves as you can. No install, no account, works on phone and desktop.", "genre": ["Puzzle", "Memory"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/memory-grid.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Memory Grid free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no account, no install, and it plays in any modern browser."}}, {"@type": "Question", "name": "How is the score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each move and each second costs points, starting from a base of 420 with a floor of 60 — a clean, fast round scores highest."}}, {"@type": "Question", "name": "Is it the same board every time?", "acceptedAnswer": {"@type": "Answer", "text": "No. The eight symbols are shuffled into a new order on every play."}}]}</script>
