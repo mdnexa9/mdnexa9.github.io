@@ -53,6 +53,36 @@ FOOT = """<footer class="site"><div class="wrap"><div class="cols">
 </body></html>
 """
 
+# Listings that went live after pp_content.py was written. Kept here so the
+# /where/ page can be refreshed without touching the content module.
+EXTRA_PLACES = [
+    ("https://slowden.com/games/neon-dodge/", "Nexa Dodge on SlowDen",
+     "Their page embeds the build hosted at mdnexa.online/play/dodge/ in a frame, so a play there is a play on our "
+     "server, and the page links back to it."),
+    ("https://gamehub.ignlab.net/g/neon-dodge", "Nexa Dodge on GameHub",
+     "An indie-game listing that links to mdnexa.online/play/dodge/ and to the studio, so a visitor there can reach "
+     "the game and the rest of the work."),
+]
+
+PLACE_NAMES = {
+    "mdnexa.online": "mdnexa.online",
+    "play.google.com": "MD Nexa on Google Play",
+    "nexa1.gumroad.com": "The MD Nexa storefront",
+    "mdnexa.itch.io": "MD Nexa on itch.io",
+    "lowtimegames.com": "Nexa Dodge on Low Time Games",
+    "antgames.ai": "Nexa Dodge on Ant Games",
+    "slowden.com": "Nexa Dodge on SlowDen",
+    "gamehub.ignlab.net": "Nexa Dodge on GameHub",
+}
+
+NUM_WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight",
+             9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+
+def places():
+    out = list(C.PLACES) + EXTRA_PLACES
+    return [(h, label, note, PLACE_NAMES.get(h.split("/")[2], label)) for h, label, note in out]
+
 
 def crumbs(name, url):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -126,40 +156,42 @@ def render_page(p):
 
 def render_where():
     url = "https://mdnexa.online/where/"
+    pl = places()
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "MD Nexa",
            "url": "https://mdnexa.online/", "email": "mdnexa9@gmail.com",
-           "sameAs": [h for h, _, _ in C.PLACES[1:]]}
+           "sameAs": [p[0] for p in pl[1:]]}
     head = HEAD.format(
-        title="Where to find MD Nexa — Google Play, Gumroad, itch.io, Low Time Games, Ant Games",
-        desc="Every place MD Nexa publishes: the Google Play developer page, the Gumroad storefront, itch.io, Low Time Games and Ant Games — and the links from each one back to mdnexa.online.",
+        title="Where to find MD Nexa — Google Play, Gumroad, itch.io, SlowDen, GameHub, Low Time Games, Ant Games",
+        desc="Every place MD Nexa publishes: the Google Play developer page, the Gumroad storefront, itch.io, SlowDen, "
+             "GameHub, Low Time Games and Ant Games — what each one holds, and the link from each back to mdnexa.online.",
         url=url, ogtitle="Where to find MD Nexa", image=C.OG, schema=json.dumps(org, ensure_ascii=False))
     cards = []
-    for i, (href, label, note) in enumerate(C.PLACES, 1):
-        name = ("mdnexa.online", "Google Play", "Gumroad", "itch.io", "Low Time Games", "Ant Games")[i - 1]
+    for i, (href, label, note, name) in enumerate(pl, 1):
         cards.append('<div class="card"><span class="num">%02d</span><h3>%s</h3>'
                      '<p style="margin:0 0 14px">%s</p><a class="link" href="%s">%s ↗</a></div>'
                      % (i, name, note, href, label))
     body = ['<main>', '<section class="hero"><div class="wrap">',
             '<p class="eyebrow"><i></i>Where we are</p>',
-            '<h1 class="display">Six places,<br><em>one studio</em></h1>',
+            '<h1 class="display">%s places,<br><em>one studio</em></h1>' % NUM_WORDS.get(len(pl), "All"),
             '<p class="lead">MD Nexa is small enough that every listing below is ours: the same four free apps, the '
-            'same two browser games and the same files, published where you already are. Each of them links back to '
-            'mdnexa.online, so the version you find there is the version we ship.</p>',
+            'same two browser games and the same files, published where you already are. Where a listing can hold a '
+            'link it points back here, and the portals that embed the game play the build hosted at '
+            'mdnexa.online/play/dodge/ rather than a copy of it.</p>',
             '<div class="cta"><a class="btn" href="/products/">All products</a>'
             '<a class="btn ghost" href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a></div>',
-            '<div class="trust"><span>6 listings</span><span>All linked to this site</span>'
-            '<span>No account needed</span><span>Updated 5 Dec 2026</span></div>',
+            '<div class="trust"><span>%d listings</span><span>All point back to this site</span>'
+            '<span>No account needed</span><span>Checked 5 Dec 2026</span></div>' % len(pl),
             '</div></section>',
             '<section class="blk" style="padding-top:0"><div class="wrap">',
             '<h2 class="sec">The listings</h2>',
-            '<p class="sec">Store pages, app directories and game portals. The link on each one is the one we control, '
-            'and it points here.</p><div class="grid3">%s</div>' % "".join(cards),
+            '<p class="sec">Stores, app directories and game portals. What each one holds, and the link we keep an eye '
+            'on.</p><div class="grid3">%s</div>' % "".join(cards),
             '<link rel="stylesheet" href="/assets/products.css"></div></section>',
             '<section class="blk alt"><div class="wrap"><h2 class="sec">Why this page exists</h2>',
             '<p class="sec">Because a listing you cannot find is not a listing. This is the one page that says where '
             'the studio is, without a search box in the way.</p><div class="grid3">',
-            '<div class="card"><h3>Every link points home</h3><p>The game portals play mdnexa.online/play/dodge/ '
-            'rather than a copy. The store pages describe the same files you can read about here.</p></div>',
+            '<div class="card"><h3>The portals play our build</h3><p>SlowDen frames mdnexa.online/play/dodge/ '
+            'directly, and the listing pages link to it, so the game they send people to is the one we ship.</p></div>',
             '<div class="card"><h3>Nothing is exclusive</h3><p>No listing has a version we do not sell everywhere '
             'else. If a price is different, the store page is the one that is right.</p></div>',
             '<div class="card"><h3>One address for support</h3><p>Whatever store you bought from, the refund and the '
