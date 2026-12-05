@@ -29,6 +29,7 @@ import pelican3d  # noqa: E402
 import play_layout  # noqa: E402
 import play_size  # noqa: E402
 import play_ui  # noqa: E402
+import tinyworld  # noqa: E402
 import vortex3d  # noqa: E402
 
 build.GAMES = (games.GAMES + games_batch2.GAMES + games_batch3.GAMES
@@ -39,6 +40,7 @@ memory3d.apply(build)
 hexapipes3d.apply(build)
 pelican3d.apply(build)
 vortex3d.apply(build)
+tinyworld.apply(build)
 play_size.apply(build)
 
 if __name__ == '__main__':
