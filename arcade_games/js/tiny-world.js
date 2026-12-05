@@ -36,7 +36,10 @@
   }
 
   function name() {
-    try { return localStorage.getItem('mdn:name') || ''; } catch (e) { return ''; }
+    try {
+      var saved = localStorage.getItem('mdn:name');
+      return saved || 'Explorer';
+    } catch (e) { return 'Explorer'; }
   }
 
   var bar = document.querySelector('.pbar .pactions');
@@ -50,7 +53,17 @@
     'margin-inline-end:8px;white-space:nowrap';
   bar.insertBefore(btn, bar.firstChild);
 
+  // The label is repainted on a timer (the count changes as you find things),
+  // so the result of a post has to be remembered, or the timer would wipe it.
+  var posted = '';
+
   function paint() {
+    if (posted) {
+      btn.textContent = posted;
+      btn.disabled = true;
+      btn.style.opacity = '1';
+      return;
+    }
     var n = finds();
     btn.disabled = n === 0;
     btn.style.opacity = n === 0 ? '.55' : '1';
@@ -62,20 +75,22 @@
   btn.addEventListener('click', function () {
     var n = finds();
     if (!n || btn.disabled) return;
-    var who = name() || 'Explorer';
     btn.disabled = true;
     btn.textContent = 'Posting\u2026';
     var mdn = window.MDN;
     if (!mdn || typeof mdn.postScore !== 'function') {
-      btn.textContent = 'Saved on this device';
+      posted = 'Saved on this device';
+      paint();
       return;
     }
-    mdn.postScore(SLUG, n, who).then(function (r) {
-      btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+    mdn.postScore(SLUG, n, name()).then(function (r) {
+      posted = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+      paint();
       var board = document.querySelector('[data-scores="' + SLUG + '"]');
       if (board && board._mdnReload && r && r.scores) board._mdnReload(r.scores);
     }).catch(function () {
-      btn.textContent = 'Saved on this device';
+      posted = 'Saved on this device';
+      paint();
     });
   });
 })();
