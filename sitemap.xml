@@ -137,6 +137,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/browser-game-portals/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/articles/bundles-vs-kits/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/bundles-vs-kits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/bundles-vs-kits/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/articles/color-sort-puzzle-benefits/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
