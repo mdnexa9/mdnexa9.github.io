@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrapping an HTML5 game for Google Play: what decides whether it ships — MD Nexa</title>
+<meta name="description" content="Assets instead of file://, the WebView settings that stop a broken canvas, the back button, the cutout, and the one file that decides whether AdMob pays you. The order the work happens in.">
+<link rel="canonical" href="https://mdnexa.online/articles/wrap-html5-game-for-google-play/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/wrap-html5-game-for-google-play/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/wrap-html5-game-for-google-play/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/wrap-html5-game-for-google-play/">
+<meta property="og:title" content="Wrapping an HTML5 game for Google Play: what decides whether it ships">
+<meta property="og:description" content="Assets instead of file://, the WebView settings that stop a broken canvas, the back button, the cutout, and the one file that decides whether AdMob pays you. The order the work happens in.">
+<meta property="og:image" content="https://mdnexa.online/assets/covers/play-launch-kit.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/covers/play-launch-kit.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Wrapping an HTML5 game for Google Play: what decides whether it ships", "description": "Assets instead of file://, the WebView settings that stop a broken canvas, the back button, the cutout, and the one file that decides whether AdMob pays you. The order the work happens in.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/wrap-html5-game-for-google-play/"}, "image": "https://mdnexa.online/assets/covers/play-launch-kit.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://mdnexa.online/products/"}, {"@type": "ListItem", "position": 3, "name": "Build notes", "item": "https://mdnexa.online/articles/wrap-html5-game-for-google-play/"}]}]</script>
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b]),{type:"text/plain"})}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/products/" aria-current="page">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · Android</p>
+<h1 class="display">A WebView is not<br><em>a website</em></h1>
+<p class="lead">Every guide to wrapping a browser game for Google Play says the same first line: put the
+files in <code>assets/</code>, load them in a WebView, publish. That sentence is true and useless. What
+decides whether the app ships is the eleven settings underneath it — three of which cost us a rejected
+build.</p>
+<div class="cta"><a class="btn" href="/downloads/play-submission-checklist.html">The printable checklist</a>
+<a class="btn ghost" href="/products/game-kit/">The game source we wrap</a></div>
+<div class="trust"><span>Nine minutes</span><span>Written from a rejected build</span>
+<span>Checked 5 Dec 2026</span></div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">First, the part nobody puts in the tutorial</h2>
+<p class="sec">Play's minimum-functionality policy rejects an app that only loads a URL. A wrapper has to
+behave like an app: run from files inside the package, work with the network off, no address bar, no
+pinch-zoom, no browser chrome. If your plan is "point a WebView at my site", the plan is a rejection, and
+no amount of icon polish changes that. The rest of this article assumes the game really is inside the APK.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The loader, which is where the white screen comes from</h2>
+<p class="sec">This is the single most common failure, and it became common in 2020 when <code>file://</code>
+URLs stopped being allowed inside WebView on API 30 and above. The old answer — <code>loadUrl("file:///android_asset/index.html")</code>
+— now gives you a blank screen with nothing useful in logcat.</p>
+<p class="sec">The current answer is <code>WebViewAssetLoader</code>. You register an assets handler, and you
+load from a synthetic origin, <code>https://appassets.androidplatform.net/assets/index.html</code>. Two
+consequences, both good: the game runs on a real <code>https</code> origin, so <code>localStorage</code> and
+<code>AudioContext</code> behave the way they do in a browser; and relative paths keep working, so you do not
+have to rewrite your game to ship it.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">Six settings that separate a game from a broken page</h2>
+<ol class="specs">
+<li><b>Zoom off.</b><span><code>setSupportZoom(false)</code>, <code>setBuiltInZoomControls(false)</code>,
+<code>setDisplayZoomControls(false)</code>, and a viewport meta with <code>user-scalable=no</code>. Without
+these, a two-finger tap zooms the canvas and the game is unplayable on every phone — and it looks like a bug
+in your game, not in the wrapper.</span></li>
+<li><b>Back button handled.</b><span>An <code>OnBackPressedCallback</code> that pauses or asks before exiting.
+Reviewers press back within the first minute; an app that dies mid-run reads as unfinished.</span></li>
+<li><b>Audio unlocked by a gesture.</b><span>Mobile WebView will not start an <code>AudioContext</code> without
+a user gesture. Create or resume it on the first <code>touchstart</code> — otherwise you ship a silent game and
+nobody files a bug, they just leave.</span></li>
+<li><b>Screen kept awake.</b><span><code>FLAG_KEEP_SCREEN_ON</code>. A reaction game that dims at thirty
+seconds earns one star, not a bug report.</span></li>
+<li><b>Cutout and gesture bar respected.</b><span><code>layoutInDisplayCutoutMode = shortEdges</code> and
+padding for the navigation bar, or the bottom row sits under the home indicator and cannot be tapped.</span></li>
+<li><b>Render loop paused on focus loss.</b><span><code>onPause</code> and <code>onResume</code> stop and
+restart the loop. A game that keeps drawing in the background shows up in Android vitals as battery
+drain.</span></li>
+</ol>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The listing is part of the build</h2>
+<p class="sec">Four images and one text file decide whether the release goes through and whether it earns
+anything: the <strong>512×512</strong> store icon (32-bit PNG, under 1 MB, no rounded corners drawn in — Play
+masks it again), the <strong>1024×500</strong> feature graphic with no alpha, at least two screenshots whose
+sides are between 320 and 3840 pixels, a privacy policy URL, and <code>app-ads.txt</code> on the website
+listed in your developer contact.</p>
+<p class="sec">That last one is the quiet one. AdMob reads <code>app-ads.txt</code> from the domain in your
+Play listing, not from wherever you think you published it. If the listing says <code>yourname.github.io</code>
+and the file lives on your custom domain, the crawler gets a redirect to another domain and gives up —
+monetization stays off and the email says only "could not be verified".</p>
+<p class="sec">We put the sizes, the empty templates and the rejection list in a free ZIP, and the twelve
+checks in a printable page: <a class="link" href="/downloads/play-upload-kit.zip">the templates</a> and
+<a class="link" href="/downloads/play-submission-checklist.html">the checklist</a>. No email, no account.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">What this costs, honestly</h2>
+<p class="sec">A wrapper is a weekend, not a product. The settings above take an afternoon once you know them;
+the game is the part that takes longer, which is why the kit exists at $39 for five games and $12 for one. If
+you already have a game running in a browser and it holds up on a phone, the Android side is the easy half.</p>
+<p class="sec">If it does not hold up on a phone — if the canvas is built for a mouse, if the buttons are
+twelve pixels wide — no wrapper saves it. Play the game on your own phone with the wifi off before you write a
+line of Kotlin. That is the check nobody puts in the tutorial either.</p>
+<p class="sec">Play it now, free: <a class="link" href="/play/dodge/">Nexa Dodge</a> and
+<a class="link" href="/play/2048/">2048</a> are the same files we ship inside the kit, wrapped exactly this
+way.</p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/game-kit/">Game Kit</a><a href="/products/landing-kit/">Landing Kit</a><a href="/products/launch-copy-pack/">Launch Copy Pack</a><a href="/products/launch-audit/">Launch Audit</a></div>
+<div><h4>Store</h4><a href="/store/">Store</a><a href="/play/launch-kit/">Play Launch Kit — $12</a><a href="/tools/app-assets/">App Asset Forge — free</a><a href="/where/">Where to find us</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="https://lowtimegames.com/games/neon-dodge/">Low Time Games</a><a href="https://antgames.ai/community/neon-dodge/">Ant Games</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>
