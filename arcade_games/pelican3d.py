@@ -38,6 +38,11 @@ CSS = """
   border:1px solid rgba(255,255,255,.28);white-space:nowrap}
  .phint{display:none}
 }
+/* Landscape phone: the page keeps only its top bar, so the stage gets the
+   height back that the empty HUD and the hint used to reserve. */
+@media (orientation:landscape) and (max-height:560px){
+ .pshell{--chrome:66px;--sw:min(calc(100vw - 12px),calc((100dvh - var(--chrome)) * 1.7778))}
+}
 """
 
 GAME = {
@@ -94,7 +99,7 @@ GAME = {
     'faq': [
         ('Is Pelican Coast Ride free?', 'Yes — free to play, no account, no install, and no redirect: the whole game is served from mdnexa.online.'),
         ('Who made it?', 'Pelican Ride is an open-source game by liyue-aigc, released under the MIT licence. We host it here, translated its interface to English and connected its leaderboard to ours; the code, art and sound are the author’s.'),
-        ('Does it work on a phone?', 'Yes. Touch steering, jump and boost buttons appear automatically on phones and tablets; landscape gives the widest view.'),
+        ('Does it work on a phone?', 'Yes. Touch steering, jump and boost buttons appear automatically on phones and tablets; in portrait the stage turns the game sideways and fills the screen.'),
         ('Does it need a fast computer?', 'It is a real 3D scene, so a recent phone or laptop is best. If the scene is heavy, the free camera and the overhead view are the lightest angles.'),
         ('Where do the scores come from?', 'Each player posts their own run at the end of a ride. The board on this page is shared by everyone playing on MD Nexa, not stored on one device.'),
     ],
