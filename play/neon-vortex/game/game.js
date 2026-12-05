@@ -13,7 +13,7 @@ const TAU = Math.PI * 2;
 const STEP = TAU / LANES;
 const R = 6;                      // tunnel radius
 const SHIP_R = 5.15;              // how far from the axis the ship rides
-const CAM_Z = 5.4;                // camera distance down the tube
+const CAM_Z = 8.6;                // camera distance down the tube
 const SHIP_Z = 0;
 const GATE_H = 2.4;               // depth of a wall
 const HIT_Z = 1.4;                // depth window where a wall can hit you
@@ -54,7 +54,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(COL.bg);
-scene.fog = new THREE.Fog(COL.bg, 24, 128);
+scene.fog = new THREE.Fog(COL.bg, 30, 155);
 const camera = new THREE.PerspectiveCamera(82, 1, 0.1, 300);
 camera.position.set(0, 0, CAM_Z);
 
@@ -91,12 +91,19 @@ for (let i = 0; i < RING_COUNT; i++) {
 {
   const g = new THREE.CylinderGeometry(R * 1.002, R * 1.002, 320, LANES, 1, true);
   g.rotateX(-Math.PI / 2);
-  const shell = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
-    color: 0x081127, side: THREE.BackSide, transparent: true, opacity: 0.82, depthWrite: false,
-  }));
-  shell.position.z = -150;
-  shell.renderOrder = -1;
-  scene.add(shell);
+  // Twelve long panels with a seam between them: the tube has a body now, and
+  // the seams are the lines your eye follows down the tunnel.
+  for (let l = 0; l < LANES; l++) {
+    const pg = new THREE.CylinderGeometry(R * 0.996, R * 0.996, 320, 2, 1, true, l * STEP, STEP * 0.9);
+    pg.rotateX(-Math.PI / 2);
+    const panel = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({
+      color: l % 2 ? 0x0a1730 : 0x102a52, side: THREE.BackSide, transparent: true,
+      opacity: l % 2 ? 0.5 : 0.78, depthWrite: false,
+    }));
+    panel.position.z = -150;
+    panel.renderOrder = -1;
+    scene.add(panel);
+  }
 }
 
 // Twelve rails running down the tube: they read as walls without hiding the gaps.
@@ -111,6 +118,26 @@ for (let i = 0; i < RING_COUNT; i++) {
   scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({
     color: 0x1d4f92, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
   })));
+}
+
+/* ----------------------------------------------------------------- streaks */
+// Short dashes racing towards the camera: they are what actually sells speed.
+const STREAKS = 90;
+const streaks = [];
+let streakGeo = null;
+{
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(STREAKS * 6), 3));
+  const lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+    color: 0x9fe9ff, transparent: true, opacity: 0.55,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  lines.frustumCulled = false;
+  scene.add(lines);
+  streakGeo = g;
+  for (let i = 0; i < STREAKS; i++) {
+    streaks.push({ i, a: Math.random() * TAU, z: -Math.random() * 220, len: 2 + Math.random() * 6 });
+  }
 }
 
 /* -------------------------------------------------------------------- ship */
@@ -216,6 +243,21 @@ for (let i = 0; i < 14; i++) {
 }
 function burst(x, y, z, color, size = 1.6, count = 4) {
   let used = 0;
+  // speed streaks
+  {
+    const arr = streakGeo.attributes.position.array;
+    const rate = (state === 'playing' ? speed : 24) * dt * 1.5;
+    for (const st of streaks) {
+      st.z += rate;
+      if (st.z > 9) { st.z -= 230; st.a = Math.random() * TAU; st.len = 2 + Math.random() * 6; }
+      const x = Math.sin(st.a) * (R - 1.1), y = Math.cos(st.a) * (R - 1.1);
+      const k = st.i * 6;
+      arr[k] = x; arr[k + 1] = y; arr[k + 2] = st.z;
+      arr[k + 3] = x; arr[k + 4] = y; arr[k + 5] = st.z - st.len;
+    }
+    streakGeo.attributes.position.needsUpdate = true;
+  }
+
   for (const b of bursts) {
     if (b.life > 0) continue;
     b.s.visible = true;
@@ -556,7 +598,7 @@ function update(dt) {
     if (r.position.z > 10) r.position.z -= RING_COUNT * 5;
     const d = clamp(1 - Math.abs(r.position.z - 4) / 150, 0.12, 1);
     r.material.color.setHex(d > 0.55 ? COL.ringHot : COL.ring);
-    r.material.opacity = 0.22 + d * 0.7;
+    r.material.opacity = 0.16 + d * 0.55;
   }
 
   // the ship bobs on the wall and leans into the turn
@@ -569,7 +611,7 @@ function update(dt) {
   ship.rotation.set(0, 0, -shipAngle);
   ship.visible = state !== 'over';
   if (invuln > 0) ship.visible = Math.floor(invuln * 14) % 2 === 0;
-  ship.scale.setScalar(state === 'playing' ? 1.35 : 1.5);
+  ship.scale.setScalar(state === 'playing' ? 1.7 : 1.9);
 
   // camera: sits just inside the tube and sways towards the ship
   const sway = state === 'playing' ? 0.7 : 0.15;
