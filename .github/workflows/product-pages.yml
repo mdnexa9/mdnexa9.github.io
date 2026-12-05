@@ -77,7 +77,15 @@ jobs:
             exit 0
           fi
           git commit -m "Product pages, icons, sitemap and the /where/ page"
-          git push
+          # Two pushes that arrive together race for the same branch; rebase and
+          # try again instead of turning that into a red build and an email.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push rejected, rebasing (attempt $attempt)"
+            git pull --rebase --autostash origin main || true
+          done
+          exit 1
 
       - name: Tell the search engines
+        continue-on-error: true
         run: bash scripts/indexnow.sh
