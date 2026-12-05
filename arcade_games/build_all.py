@@ -23,3 +23,4 @@ play_layout.apply(build)
 
 if __name__ == '__main__':
     build.main()
+    play_layout.enhance(build)
