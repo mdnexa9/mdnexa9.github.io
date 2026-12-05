@@ -19,6 +19,32 @@ enhance() after it.
 # Copy and HUD changes for a game whose code changed but whose entry lives in
 # an older batch file. Keys are plain dict fields from games.py / games_batch*.
 TWEAKS = {
+    'neon-runner': {
+        'ratio': '16/9',
+        'tagline': 'A rooftop run over a neon city in perspective: tap to jump, tap again to double jump, and keep off the spikes, the gaps and the drones.',
+        'meta': ['1 player', 'One tap', 'Endless city'],
+        'hero': 'The runner never stops, so the whole game is timing: tap to jump, hold a little longer to clear a high ledge, and use the second jump when your first one was too early. The roofs climb and dip, the gaps widen with the speed, and the city behind them is drawn in perspective, so the street falls away into the canyon as you run. Neon spikes sit exactly where you would land if you jumped without looking, and hover drones patrol the gaps. Three hearts, and the run only ends when they are gone.',
+        'ov_title': 'Run over', 'ov_note': 'distance', 'again': 'Run again',
+        'hint': 'Tap to jump · tap again in the air to double jump · hold for a higher jump',
+        'hud': [('Distance', 'score'), ('Hearts', 'lives'), ('Best', 'best')],
+        'howto': [
+            '<b>Jump:</b> tap the screen, click, or press Space. Release early to cut the jump short; hold and you rise higher.',
+            '<b>Double jump:</b> one more tap while you are in the air lifts you again — that is how you save a jump you started too early.',
+            '<b>Drones:</b> the hover drones in the gaps bob up and down. Time the double jump to pass above or below them.',
+            '<b>Stay alive:</b> spikes, drones and long falls cost one of three hearts, and the run ends when they are all gone.',
+        ],
+        'tips': [
+            'Jump late, not early: the roof edge is a safe place to stand and the gap is shorter than it looks at speed.',
+            'Keep the double jump in reserve. Most deaths are a single jump that was barely too short.',
+            'The coin arc over a gap shows the jump line — take the middle coin and you clear the gap comfortably.',
+            'A drone sits high, so the safe line under it is usually also the fast line.',
+        ],
+        'faq': [
+            ('Is Neon Runner free?', 'Yes — free, no account, no install, and it runs in the browser on phone and desktop.'),
+            ('Is it the same every run?', 'No. The roofs, gaps, spikes, coins and drones are generated fresh for every run, and the scroll speed rises as you get further.'),
+            ('How do I get a high score?', 'Distance is the score: about twenty-six pixels per point, so surviving one more second is worth more than any coin.'),
+        ],
+    },
     'sky-hop': {
         'ratio': '16/9',
         'tagline': 'A paper glider over a sunset city: tap to lift, slip through the shard towers, ride the thermals and never run out of hearts.',
@@ -91,9 +117,13 @@ def stage_css(ratio):
     """A stage sized by the game's own canvas, never taller than the window."""
     rw, rh = (float(v) for v in ratio.split('/'))
     return (
-        '\n.pshell{--sw:min(calc(100vw - 18px),calc((100dvh - 118px) * %.4f))}'
-        '\n.pstage{aspect-ratio:%s;max-height:calc(100dvh - 118px)}'
+        '\n.pshell{--sw:min(calc(100vw - 20px),calc((100dvh - 126px) * %.4f))}'
+        '\n.pshell .phud,.pshell .phint{width:min(100%%,var(--sw));max-width:var(--sw)}'
+        '\n.pstage{aspect-ratio:%s;max-height:calc(100dvh - 126px)}'
         '\n.prail{display:none}'
+        '\n.pshell:fullscreen{background:#04030c;padding:0;gap:0}'
+        '\n.pshell:fullscreen .phint{display:none}'
+        '\n.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw}'
         '\n@media(max-width:900px){.pshell{--sw:calc(100vw - 14px)}'
         '.pstage{max-height:none}}'
     ) % (rw / rh, ratio.replace('/', ' / '))
@@ -109,13 +139,12 @@ def enhance(build):
         if 'id="re"' in html:
             continue
 
-        ratio = game.get('ratio')
-        if ratio:
-            rw, rh = (float(v) for v in ratio.split('/'))
-            if rw > rh:
-                html = html.replace('<body class="playbody"',
-                                    '<body class="playbody wide"', 1)
-            html = html.replace('</style>', stage_css(ratio) + '\n</style>', 1)
+        ratio = game.get('ratio') or '9/16'
+        rw, rh = (float(v) for v in ratio.split('/'))
+        if rw > rh:
+            html = html.replace('<body class="playbody"',
+                                '<body class="playbody wide"', 1)
+        html = html.replace('</style>', stage_css(ratio) + '\n</style>', 1)
 
         html = html.replace('<div class="pactions">', RESTART_BUTTON, 1)
         html = html.replace('</body>', RESTART_JS + '</body>', 1)
