@@ -450,12 +450,19 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   var hud = document.querySelector('.phud');
   if (hud && !hud.textContent.trim()) hud.style.display = 'none';
 
-  // The game prints its own rotate hint; the stage already says it in words.
   try {
     var doc = frame && frame.contentDocument;
     if (doc) {
       var st = doc.createElement('style');
-      st.textContent = '#rotate-hint{display:none!important}';
+      // Our pill already explains the rotation; and in a short landscape frame
+      // the game's own hint chip and sticker-sized HUD would collide, so the
+      // chip goes and the cards tighten up.
+      st.textContent = '#rotate-hint{display:none!important}' +
+        '@media (max-height:430px){#hint{display:none!important}' +
+        '.stat{min-width:0;padding:4px 10px 4px 6px;gap:6px}' +
+        '.stat svg{width:24px;height:24px}.stat-value{font-size:16px}' +
+        '.stat-label{font-size:9px}.hud-btns .chip{font-size:11px;padding:6px 9px}' +
+        '.hud-top{gap:6px}.hearts{padding:3px 9px}.heart{font-size:15px}}';
       doc.head.appendChild(st);
     }
   } catch (e) { /* cross-origin: leave the game as it is */ }
