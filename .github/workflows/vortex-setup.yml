@@ -1,0 +1,37 @@
+name: Neon Vortex setup
+
+# One-shot setup for the new game: copies the vendored Three.js library next to
+# the game (it is already in the repository for Pelican Coast Ride) and adds the
+# game to the arcade index table. Nothing is downloaded from outside.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vendor Three.js next to the game
+        run: |
+          set -euo pipefail
+          mkdir -p play/neon-vortex/game/vendor
+          cp play/pelican-ride/game/vendor/three.module.min.js play/neon-vortex/game/vendor/
+          ls -l play/neon-vortex/game/vendor/
+      - name: Add the catalog row
+        run: python .github/scripts/vortex_catalog.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/neon-vortex/game/vendor/three.module.min.js tools/build_catalog.py
+          if git diff --cached --quiet; then echo "already up to date"; exit 0; fi
+          git commit -m "Neon Vortex: vendor Three.js and list it in the arcade [setup-bot]"
+          git push
