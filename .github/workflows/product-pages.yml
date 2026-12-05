@@ -1,8 +1,8 @@
 name: Product pages, covers and /where/
 
 # Builds the product pages, /where/ and the catalogue covers, patches the
-# catalogue, store, footers and sitemap, redraws the icon set, links it, and adds
-# the homepage structured data. Idempotent: the second run changes nothing.
+# catalogue, store, footers and sitemap, redraws the icon set, links it, adds the
+# homepage structured data and the free block. Idempotent.
 
 on:
   push:
@@ -51,6 +51,9 @@ jobs:
 
       - name: Brand links and structured data
         run: python3 .github/scripts/pp_brand.py
+
+      - name: Free block on the homepage
+        run: python3 .github/scripts/pp_home_free.py
 
       - name: Sitemap from the files and their history
         run: python3 .github/scripts/pp_sitemap_dates.py
