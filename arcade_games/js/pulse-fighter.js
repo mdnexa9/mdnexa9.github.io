@@ -479,7 +479,7 @@
 
     x.fillStyle = '#9a95bd';
     x.font = '600 13px -apple-system,Segoe UI,Roboto,sans-serif';
-    x.fillText('ROUND ' + Math.min(round, 3) + ' · ' + wins + '–' + losses, 44, top + 58);
+    x.fillText('ROUND ' + Math.min(round, 3) + ' · ' + wins + '–' + losses, 44, top + 56);
 
     /* clock */
     x.textAlign = 'center';
@@ -491,7 +491,7 @@
     /* pulse meter label */
     x.fillStyle = specialReady() ? '#ffd166' : '#5f5a85';
     x.font = '700 10px -apple-system,Segoe UI,Roboto,sans-serif';
-    x.fillText(specialReady() ? 'PULSE READY — O' : 'PULSE ' + Math.round(meter) + '%', 44, top + 46);
+    x.fillText(specialReady() ? 'PULSE READY — O' : 'PULSE ' + Math.round(meter) + '%', 44, top + 74);
     x.restore();
   }
 
@@ -677,6 +677,9 @@
 
   again.addEventListener('click', reset);
   K.wireSound();
+
+  var hintEl = document.querySelector('.phint');
+  if (hintEl) hintEl.textContent = 'Move: A / D or the arrows · Punch: J · Kick: K · Block: L (hold) · Pulse: O — or use the pads';
 
   reset();
   requestAnimationFrame(loop);
