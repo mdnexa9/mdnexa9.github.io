@@ -168,7 +168,21 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .phud{width:var(--sw)}
 .pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
 .phint{max-width:var(--sw);line-height:1.5}
-@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
+@media (min-width:1100px){
+ .pshell{--sw:min(calc(100vw - 620px),calc((100dvh - 96px) * .6102));gap:8px;padding:6px}
+ .prail{position:absolute;top:50%;transform:translateY(-50%);width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+ .prail.l{inset-inline-start:26px}
+ .prail.r{inset-inline-end:26px}
+ .prail .rk{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d78a4;margin:0 0 2px}
+ .prail h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:850}
+ .prail p{margin:0;font-size:12.5px;line-height:1.55;color:#9d98bd}
+ .prail .plink{font-size:12px;color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+ .prail .pmore{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+ .prail .pmore a{display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,24,.55);font-size:12.5px;font-weight:650;color:#cfcbe8}
+ .prail .pmore a:hover{border-color:var(--a)}
+ .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
+}
+@media (max-width:1099px){.prail{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Snake", "url": "https://mdnexa.online/play/neon-snake/", "description": "Neon Snake is a free HTML5 snake game by MD Nexa: steer a glowing snake around a neon grid, eat the orbs, chain combos for more points and avoid the walls and your own tail. No install, no account, works on phone and desktop.", "genre": ["Arcade", "Action"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/neon-snake.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Neon Snake free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, needs no account and plays in the browser on phone or desktop."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded, yes — the whole game is one script drawing on a canvas, with nothing to download while you play."}}, {"@type": "Question", "name": "How does the game get harder?", "acceptedAnswer": {"@type": "Answer", "text": "Every orb you eat shortens the delay between moves, so the snake speeds up the longer you survive."}}]}</script>

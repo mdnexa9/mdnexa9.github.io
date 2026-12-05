@@ -163,7 +163,21 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .phud{width:var(--sw)}
 .pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
 .phint{max-width:var(--sw);line-height:1.5}
-@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
+@media (min-width:1100px){
+ .pshell{--sw:min(calc(100vw - 620px),calc((100dvh - 96px) * .6102));gap:8px;padding:6px}
+ .prail{position:absolute;top:50%;transform:translateY(-50%);width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+ .prail.l{inset-inline-start:26px}
+ .prail.r{inset-inline-end:26px}
+ .prail .rk{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d78a4;margin:0 0 2px}
+ .prail h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:850}
+ .prail p{margin:0;font-size:12.5px;line-height:1.55;color:#9d98bd}
+ .prail .plink{font-size:12px;color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+ .prail .pmore{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+ .prail .pmore a{display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,24,.55);font-size:12.5px;font-weight:650;color:#cfcbe8}
+ .prail .pmore a:hover{border-color:var(--a)}
+ .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
+}
+@media (max-width:1099px){.prail{display:none}}
 </style>
 </head>
 <body class="playbody" style="--a:#b06bff;--b:#38e8ff">
@@ -177,6 +191,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </div>
 
 <div class="pshell">
+  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Void Patrol</h1><p>Drag anywhere to fly · the ship fires by itself · green for triple guns, blue for a shield</p><a class="plink" href="/play/void-patrol/">Game page</a></aside>
   <div class="phud">
       <div>Score<b id="score">0</b></div>
       <div class="r">Lives<b id="lives">0</b></div>
@@ -192,6 +207,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       <div class="postwrap" data-submit-score="void-patrol" data-over="#ov" data-score-src="#ovScore"></div>
     </div>
   </div>
+  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/turbo-drift/"><img src="/play/covers/turbo-drift.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Turbo Drift</span></a><a href="/play/neon-runner/"><img src="/play/covers/neon-runner.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Neon Runner</span></a><a href="/play/brick-breaker/"><img src="/play/covers/brick-breaker.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Brick Breaker</span></a><a href="/play/slice-rush/"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Slice Rush</span></a></div></aside>
   <p class="phint">Drag anywhere to fly · the ship fires by itself · green for triple guns, blue for a shield</p>
 </div>
 

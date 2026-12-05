@@ -168,7 +168,21 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .phud{width:var(--sw)}
 .pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
 .phint{max-width:var(--sw);line-height:1.5}
-@media (min-width:900px){.pshell{--sw:min(calc(100vw - 64px),calc((100dvh - 176px) * .6102))}}
+@media (min-width:1100px){
+ .pshell{--sw:min(calc(100vw - 620px),calc((100dvh - 96px) * .6102));gap:8px;padding:6px}
+ .prail{position:absolute;top:50%;transform:translateY(-50%);width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+ .prail.l{inset-inline-start:26px}
+ .prail.r{inset-inline-end:26px}
+ .prail .rk{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d78a4;margin:0 0 2px}
+ .prail h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:850}
+ .prail p{margin:0;font-size:12.5px;line-height:1.55;color:#9d98bd}
+ .prail .plink{font-size:12px;color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+ .prail .pmore{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+ .prail .pmore a{display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,24,.55);font-size:12.5px;font-weight:650;color:#cfcbe8}
+ .prail .pmore a:hover{border-color:var(--a)}
+ .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
+}
+@media (max-width:1099px){.prail{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Kalima", "url": "https://mdnexa.online/play/kalima/", "description": "كلمة لعبة عربية مجانية في المتصفح من MD Nexa: خمّن الكلمة المخفية حرفًا حرفًا، عندك ست محاولات خاطئة، وكل كلمة تكشفها تزيد نقاطك. بلا تحميل وبلا حساب، تعمل على الهاتف والكمبيوتر.", "genre": ["Word", "Puzzle", "Educational"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "ar", "image": "https://mdnexa.online/play/covers/kalima.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل لعبة كلمة مجانية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، مجانية تمامًا وبلا حساب وبلا تحميل، تعمل في المتصفح على الهاتف والكمبيوتر."}}, {"@type": "Question", "name": "كم محاولة عندي؟", "acceptedAnswer": {"@type": "Answer", "text": "ست محاولات خاطئة في الجولة، وتُستهلك المحاولة فقط عند اختيار حرف غير موجود في الكلمة."}}, {"@type": "Question", "name": "هل تعمل بلا إنترنت؟", "acceptedAnswer": {"@type": "Answer", "text": "بعد فتح الصفحة تستمر اللعبة بلا اتصال، لأن الكلمات واللعبة كلها داخل الصفحة."}}]}</script>
