@@ -185,6 +185,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <a class="pback" href="https://mdnexa.online/play/night-circuit/" aria-label="Back to the game page">←</a>
   <div class="ptitle">Night Circuit <s>New · made by MD Nexa</s></div>
   <div class="pactions">
+    <button id="re" class="ico" type="button" title="Restart" aria-label="Restart">↺</button>
     <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
     <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
   </div>
@@ -978,6 +979,28 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     if(document.fullscreenElement){document.exitFullscreen()}else{s.requestFullscreen().catch(function(){})}
   })}
   else if(b){b.style.display='none'}
+})();
+</script>
+<script>
+/* One restart path for every game: the ↺ button in the bar, and the button on
+   the game-over card. A game that exposes window.MDN.restart handles it in
+   place; any other game reloads the page, so there is never a dead end. */
+(function(){
+  function again(){
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') { m.restart(); return true; }
+    location.reload();
+    return false;
+  }
+  var re = document.getElementById('re');
+  if (re) re.addEventListener('click', function (e) { e.preventDefault(); again(); });
+  var ag = document.getElementById('again');
+  if (ag) ag.addEventListener('click', function (e) {
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') return;
+    e.preventDefault();
+    setTimeout(function () { location.reload(); }, 20);
+  }, true);
 })();
 </script>
 </body>

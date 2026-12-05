@@ -178,36 +178,43 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.pshell{--sw:min(calc(100vw - 18px),calc((100dvh - 118px) * 1.7778))}
+.pstage{aspect-ratio:16 / 9;max-height:calc(100dvh - 118px)}
+.prail{display:none}
+@media(max-width:900px){.pshell{--sw:calc(100vw - 14px)}.pstage{max-height:none}}
 </style>
 </head>
-<body class="playbody" style="--a:#5eead4;--b:#6366f1">
+<body class="playbody wide" style="--a:#5eead4;--b:#6366f1">
 <div class="pbar">
   <a class="pback" href="https://mdnexa.online/play/sky-hop/" aria-label="Back to the game page">←</a>
   <div class="ptitle">Sky Hop <s>Made by MD Nexa</s></div>
   <div class="pactions">
+    <button id="re" class="ico" type="button" title="Restart" aria-label="Restart">↺</button>
     <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
     <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
   </div>
 </div>
 
 <div class="pshell">
-  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Sky Hop</h1><p>Tap, click or press Space to flap · Enter restarts</p><a class="plink" href="/play/sky-hop/">Game page</a></aside>
+  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Sky Hop</h1><p>Tap, click or press Space to lift · three hearts · fly into a thermal to climb for free</p><a class="plink" href="/play/sky-hop/">Game page</a></aside>
   <div class="phud">
-      <div>Score<b id="score">0</b></div>
-      <div class="r">Best<b id="best">0</b></div>
+      <div>Gates<b id="score">0</b></div>
+      <div class="r">Hearts<b id="lives">0</b></div>
+      <div>Best<b id="best">0</b></div>
   </div>
   <div class="pstage">
     <canvas id="c" aria-label="Sky Hop game board"></canvas>
     <div id="ov" class="ov hide">
       <h2 id="ovTitle">Down</h2>
       <div class="big" id="ovScore">0</div>
-      <p id="ovNote">towers passed</p>
+      <p id="ovNote">gates cleared</p>
       <div class="row"><button id="again" type="button">Try again</button><a class="back" href="https://mdnexa.online/play/sky-hop/">Game page</a></div>
       <div class="postwrap" data-submit-score="sky-hop" data-over="#ov" data-score-src="#ovScore"></div>
     </div>
   </div>
   <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/slice-rush/"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Slice Rush</span></a><a href="/play/neon-stack/"><img src="/play/covers/neon-stack.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Neon Stack</span></a><a href="/play/neon-snake/"><img src="/play/covers/neon-snake.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Neon Snake</span></a><a href="/play/brick-breaker/"><img src="/play/covers/brick-breaker.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Brick Breaker</span></a></div></aside>
-  <p class="phint">Tap, click or press Space to flap · Enter restarts</p>
+  <p class="phint">Tap, click or press Space to lift · three hearts · fly into a thermal to climb for free</p>
 </div>
 
 <script src="/play/ratings.js" defer></script>
@@ -637,6 +644,28 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     if(document.fullscreenElement){document.exitFullscreen()}else{s.requestFullscreen().catch(function(){})}
   })}
   else if(b){b.style.display='none'}
+})();
+</script>
+<script>
+/* One restart path for every game: the ↺ button in the bar, and the button on
+   the game-over card. A game that exposes window.MDN.restart handles it in
+   place; any other game reloads the page, so there is never a dead end. */
+(function(){
+  function again(){
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') { m.restart(); return true; }
+    location.reload();
+    return false;
+  }
+  var re = document.getElementById('re');
+  if (re) re.addEventListener('click', function (e) { e.preventDefault(); again(); });
+  var ag = document.getElementById('again');
+  if (ag) ag.addEventListener('click', function (e) {
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') return;
+    e.preventDefault();
+    setTimeout(function () { location.reload(); }, 20);
+  }, true);
 })();
 </script>
 </body>
