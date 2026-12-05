@@ -1,4 +1,4 @@
-Nexa Dodge|action|4.0|MD Nexa|/play/dodge/|-|Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.
+Neon Dodge|action|4.0|MD Nexa|/play/dodge/|-|Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.
 2048|puzzle|4.5|MD Nexa|/play/2048/|-|Our build of the sliding-tile classic. Works offline and keeps your best score on your device.
 2048 by Gabriele Cirulli|puzzle|4.5|MIT|https://play2048.co|https://github.com/gabrielecirulli/2048|The original open-source 2048 — merge the tiles, chase the 2048 square, restart in one tap.
 Cube Composer|puzzle|4.5|MIT|https://david-peter.de/cube-composer/|https://github.com/sharkdp/cube-composer|A quiet puzzle about functional programming: drag cubes until the pattern matches the target.
@@ -44,7 +44,6 @@ Shoot Game|shooter|3.0|MIT|https://shootgame.kimhwan.com/|https://github.com/ako
 Clash of Space|shooter|3.0|MIT|https://clashofspace.netlify.app/|https://github.com/Rajspeaks/clash-of-space|A small HTML5 space shooter with escalating waves.
 Space Miner|action|3.0|MIT|https://mrbid.github.io/spaceminer/|https://github.com/mrbid/SpaceMiner|Fly a 3D mining craft, collect what you can, and stay out of trouble.
 Block Catcher|action|3.0|Apache-2.0|http://zerebos.github.io/BlockCatcher/|https://github.com/zerebos/BlockCatcher|A WebGL reflex game: catch the falling blocks and keep the pile from winning.
-Snack Hole|action|4.0|MIT|https://samadipour.github.io/snack-hole-game/|https://github.com/SamadiPour/snack-hole-game|Steer a hole through a low-poly city and swallow everything smaller than you. Absurdly more-ish.
 Achtung, die Kurve|action|4.0|GPL-3.0|https://achtungkurve.com|https://github.com/maechler/kurve|The multiplayer snake-in-a-tunnel classic, on the web: turn, trap your friends, don't hit the wall.
 Tuxocide|action|3.0|MIT|https://mrbid.github.io/tuxocide/|https://github.com/mrbid/Tuxocide|A war between penguins in Antarctica, played in the browser.
 Snowball 2|action|3.0|MIT|https://snowball.mobi/|https://github.com/mrbid/SNOWBALL2|A speed-run game in the spirit of a buzz-wire: guide the ball home without touching the edges.
