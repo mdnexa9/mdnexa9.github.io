@@ -3,128 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arcade — 171 free browser games, no install | MD Nexa</title>
-<meta name="description" content="171 free browser games in one place: 18 made in our studio and 153 open-source games by other developers, each with its licence and its source. Filter by genre, search, no install, no account.">
+<title>Arcade — 171 free browser games, open source and ours | MD Nexa</title>
+<meta name="description" content="171 free browser games in one place: 152 open-source games by other developers, each with its licence and its source, plus our own. Filter by genre, search, no install, no account.">
 <link rel="canonical" href="https://mdnexa.online/play/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/play/">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<meta name="theme-color" content="#060511">
+<meta name="theme-color" content="#05060c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The MD Nexa arcade — 171 free browser games">
-<meta property="og:description" content="18 games built in our studio, plus 153 open-source classics. Free, no install, no account.">
+<meta property="og:title" content="The open-source arcade — 171 free browser games">
+<meta property="og:description" content="152 open-source browser games from their own authors, sorted by genre. Free, no install, no account.">
 <meta property="og:url" content="https://mdnexa.online/play/">
 <meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
 <style>
-:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--grad:linear-gradient(100deg,#38e8ff,#a06bff 55%,#ff5fd2)}
+:root{--ink:#05060c;--panel:#0a0d18;--panel2:#0d1120;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
- radial-gradient(760px 460px at 8% -8%,rgba(56,232,255,.18),transparent 70%),
- radial-gradient(820px 520px at 95% 2%,rgba(160,107,255,.24),transparent 72%),
- radial-gradient(900px 620px at 50% 108%,rgba(255,95,210,.12),transparent 70%)}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:30px 22px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 34px;font-size:14px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
-.brand i{width:22px;height:22px;border-radius:7px;background:var(--grad);box-shadow:0 0 18px rgba(56,232,255,.4)}
-.top nav{display:flex;gap:18px;color:var(--muted)}
-.top nav a:hover{color:#fff}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#b3aee0;margin:0 0 16px}
-.eyebrow i{width:28px;height:2px;background:var(--grad);display:inline-block;border-radius:2px}
-h1{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.045em;margin:0 0 16px;font-weight:850;background:linear-gradient(100deg,#fff,#d3ccff 55%,#8ef0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:#bab5da;margin:0;max-width:70ch;font-size:16.5px}
-.lead b{color:#fff}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
-.stats li{border:1px solid var(--line);background:rgba(16,14,38,.7);border-radius:999px;padding:7px 14px;font-size:12.5px;color:#cfcbe8}
-.stats b{color:#fff}
-.tools{position:sticky;top:0;z-index:5;margin:30px -22px 0;padding:14px 22px;background:linear-gradient(to bottom,rgba(6,5,17,.97),rgba(6,5,17,.9));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 22px 64px}
+.crumbs{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:#8b96b4;margin:0 0 30px}
+.crumbs a{color:#9fb0ff}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8b96b4;margin:0 0 16px}
+.eyebrow i{width:26px;height:1px;background:var(--grad);display:inline-block}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:750}
+.lead{color:var(--muted);margin:0;max-width:66ch;font-size:16.5px}
+.lead b{color:#dfe6f8;font-weight:650}
+.tools{position:sticky;top:0;z-index:5;margin:26px -22px 0;padding:14px 22px;background:linear-gradient(to bottom,rgba(5,6,12,.96),rgba(5,6,12,.9));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:14px}
 .search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 17px;font:inherit;font-size:15px}
-.search input::placeholder{color:#7c78a4}
-.search input:focus{outline:none;border-color:#4a3f8c;box-shadow:0 0 0 3px rgba(160,107,255,.16)}
-.count{color:#8a86ae;font-size:12px;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+.search input::placeholder{color:#7c87a4}
+.search input:focus{outline:none;border-color:#3d4d78}
+.count{color:#7c87a4;font-size:12.5px;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;font:inherit;font-size:13px;color:#c9c5e6;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.chip b{color:#8a86ae;font-weight:600;margin-inline-start:4px}
-.chip:hover{border-color:#453a86;color:#fff}
-.chip[aria-pressed="true"]{background:var(--grad);color:#060511;border-color:transparent;font-weight:700}
-.chip[aria-pressed="true"] b{color:#1a1740}
-.group{margin:36px 0 0}
+.chip{flex:0 0 auto;font:inherit;font-size:13px;color:#c3cde4;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.chip b{color:#7c87a4;font-weight:600;margin-inline-start:4px}
+.chip:hover{border-color:#33405e;color:#fff}
+.chip[aria-pressed="true"]{background:#eef1f9;color:#05060c;border-color:#eef1f9}
+.chip[aria-pressed="true"] b{color:#4a536b}
+.group{margin:34px 0 0}
 .group[hidden]{display:none}
 .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:11px;margin:0 0 18px}
-.group-head h2{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#a9a4d6;font-weight:750}
-.group-head span{color:#7c78a4;font-size:12.5px}
-.studio .group-head h2{color:#8ef0c0}
-.studio .group-head{border-bottom-color:rgba(142,240,192,.3)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{--c:#7b8cf8;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .16s,transform .16s,box-shadow .16s}
-.card:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 26px 60px -34px var(--c)}
+.group-head h2{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;font-weight:700}
+.group-head span{color:#6f7a96;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.card{--c:#7b8cf8;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .16s,transform .16s,box-shadow .16s}
+.card:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 20px 44px -28px var(--c)}
 .card[hidden]{display:none}
-.studio .card{border-color:#302a5e;box-shadow:0 22px 54px -44px rgba(160,107,255,.9)}
-.cover{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,#0b0a1c),#080715 74%);border-bottom:1px solid var(--line);overflow:hidden}
-.cover img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
-.card:hover .cover img{transform:scale(1.05)}
-.cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:rgba(244,242,255,.14);letter-spacing:-.04em}
+.cover{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 26%,#080b14),#080b14 72%);border-bottom:1px solid var(--line);overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.card:hover .cover img{transform:scale(1.04)}
+.cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:rgba(238,241,249,.16);letter-spacing:-.04em}
+.cover img{z-index:1}
 .cover.noimg img{display:none}
-.badge{position:absolute;z-index:2;top:10px;inset-inline-start:10px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(6,5,17,.8);border:1px solid var(--line);color:#e6e2ff;backdrop-filter:blur(4px)}
+.badge{position:absolute;z-index:2;top:10px;inset-inline-start:10px;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(5,6,12,.78);border:1px solid var(--line);color:#dfe6f8}
 .badge.os{color:#8ef0c0;border-color:rgba(142,240,192,.34)}
 .body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
-.meta{display:flex;align-items:center;gap:10px;margin:0;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a86ae}
-.kind{color:var(--c);font-weight:700}
-.lic{margin-inline-start:auto;text-transform:none;letter-spacing:.02em;font-size:11px;color:#a9a4d6;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.meta{display:flex;align-items:center;gap:10px;margin:0;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#7c87a4}
+.kind{color:var(--c);font-weight:650}
+.lic{margin-inline-start:auto;text-transform:none;letter-spacing:.02em;font-size:11px;color:#93a0bd;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .card h3{margin:0;font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
 .card h3 a:hover{color:var(--c)}
 .d{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(36,31,69,.8);font-size:12px}
+.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;border-top:1px solid rgba(27,34,54,.75);font-size:12px}
 .stars{color:#ffd166;font-size:12px;letter-spacing:1.5px;white-space:nowrap}
 .stars b{color:#cfd8ee;font-size:12px;letter-spacing:0;font-weight:650;margin-inline-start:4px}
-.src{color:#8a86ae;text-decoration:underline;text-decoration-color:#332e58}
-.src:hover{color:#e6e2ff}
-.play{margin-inline-start:auto;font-weight:750;color:var(--c);white-space:nowrap}
+.src{color:#7c87a4;text-decoration:underline;text-decoration-color:#2b3450}
+.src:hover{color:#cfd8ee}
+.play{margin-inline-start:auto;font-weight:650;color:var(--c);white-space:nowrap}
 .empty{color:var(--muted);font-size:15px;margin:26px 0 0}
-.card .rate{padding-top:7px;margin-top:2px}
-.card .rate .rb{font-size:14px}
-.card .rate .rt-avg{font-size:11.5px}
-.card .rate .rt-note{font-size:10.5px}
-.note{margin:44px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:#a7a3c8;font-size:13.6px;line-height:1.7}
-.note b{color:#fff;font-weight:650}
-.note a{color:#b9b3ff;text-decoration:underline;text-decoration-color:#453a86}
-footer{margin-top:34px;color:#7c78a4;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
-footer a{color:#b9b3ff}
+.note{margin:42px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:#93a0bd;font-size:13.6px;line-height:1.7}
+.note b{color:#dfe6f8;font-weight:650}
+.note a{color:#9fb0ff;text-decoration:underline;text-decoration-color:#33405e}
+footer{margin-top:34px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
+footer a{color:#9fb0ff}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.wrap{padding:22px 18px 52px}.tools{margin-inline:-18px;padding-inline:18px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.wrap{padding:26px 18px 52px}.tools{margin-inline:-18px;padding-inline:18px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MD Nexa Arcade","numberOfItems":171,"itemListElement":[{"@type":"ListItem","position":1,"name":"Neon Dodge","url":"https://mdnexa.online/play/dodge/"},{"@type":"ListItem","position":2,"name":"2048","url":"https://mdnexa.online/play/2048/"},{"@type":"ListItem","position":3,"name":"2048 by Gabriele Cirulli","url":"https://play2048.co"},{"@type":"ListItem","position":4,"name":"Cube Composer","url":"https://david-peter.de/cube-composer/"},{"@type":"ListItem","position":5,"name":"Tower Game","url":"https://iamkun.github.io/tower_game/"},{"@type":"ListItem","position":6,"name":"Hexapipes","url":"https://hexapipes.vercel.app/hexagonal/5"},{"@type":"ListItem","position":7,"name":"Tessel","url":"https://play.tessel.at"},{"@type":"ListItem","position":8,"name":"Jewels Back","url":"https://erickpetru.github.io/js13k-jewelsback/"},{"@type":"ListItem","position":9,"name":"Fifteen Puzzle","url":"https://kirilllive.github.io/Fifteen_puzzle_maker/"},{"@type":"ListItem","position":10,"name":"15 Puzzle","url":"https://fifteen-puzzle.richterich.dev/"},{"@type":"ListItem","position":11,"name":"Pixel","url":"https://carlosrafaelgn.github.io/pixel/"},{"@type":"ListItem","position":12,"name":"Black Hole Square","url":"https://quinten.github.io/black-hole-square/"},{"@type":"ListItem","position":13,"name":"Series of Tubes","url":"https://seriesoftub.es/"},{"@type":"ListItem","position":14,"name":"Link Up","url":"https://4ark.me/linkup/"},{"@type":"ListItem","position":15,"name":"Block Drop","url":"https://brandonp2412.github.io/BlockDrop/play/"},{"@type":"ListItem","position":16,"name":"Abalassembly","url":"https://ocj94.github.io/Abalassembly/"},{"@type":"ListItem","position":17,"name":"Linjat","url":"https://linjat.snellman.net/"},{"@type":"ListItem","position":18,"name":"8 Puzzle","url":"https://murhafsousli.github.io/8puzzle/"},{"@type":"ListItem","position":19,"name":"Metronomicon","url":"https://marcozorn.github.io/Metronomicon/"},{"@type":"ListItem","position":20,"name":"Minesweeper","url":"https://app.flyerq.com/minesweeper/"},{"@type":"ListItem","position":21,"name":"Emoji Minesweeper","url":"https://thumbfeed.com/emoji-minesweeper/"},{"@type":"ListItem","position":22,"name":"Arrows","url":"http://lmellblom.github.io/TDDD23-Arrows/"},{"@type":"ListItem","position":23,"name":"Rubik's Cube","url":"https://pengfeiw.github.io/rubiks-cube/"},{"@type":"ListItem","position":24,"name":"Merge Kingdom","url":"https://merge-kingdom.vercel.app/"},{"@type":"ListItem","position":25,"name":"Star Battle","url":"https://4ark.me/star-battle/"},{"@type":"ListItem","position":26,"name":"Operation Ironhold","url":"https://starknightt.github.io/operation-ironhold/"},{"@type":"ListItem","position":27,"name":"Synthblast","url":"https://synthblast.com"},{"@type":"ListItem","position":28,"name":"Claude of Tanks","url":"https://cot.kevinliu.studio"},{"@type":"ListItem","position":29,"name":"Hypersomnia","url":"https://hypersomnia.io/"},{"@type":"ListItem","position":30,"name":"Mk48","url":"https://mk48.io"},{"@type":"ListItem","position":31,"name":"Corosolto","url":"https://www.corosolto.com.br"},{"@type":"ListItem","position":32,"name":"Space Shooter","url":"https://gh-space-shooter.kiyo-n-zane.com"},{"@type":"ListItem","position":33,"name":"Bullet Hell","url":"https://selenebun.github.io/bullethell/"},{"@type":"ListItem","position":34,"name":"Eviov","url":"https://eviov.github.io"},{"@type":"ListItem","position":35,"name":"Generic Space Shooter","url":"https://www.jafnee.com/Generic-Space-Shooter/"},{"@type":"ListItem","position":36,"name":"Vector Storm","url":"https://vector-storm.vercel.app"},{"@type":"ListItem","position":37,"name":"Three.js Shmup","url":"https://nrsharip.github.io/threejs-shmup/"},{"@type":"ListItem","position":38,"name":"Blastar","url":"https://ojaswy.github.io/Blastar/"},{"@type":"ListItem","position":39,"name":"Cube Shooter","url":"https://mrbid.github.io/cubeshooter/"},{"@type":"ListItem","position":40,"name":"Serious Shooter","url":"https://mrbid.github.io/seriousshooter/"},{"@type":"ListItem","position":41,"name":"Death Game","url":"https://sebadorn.github.io/js13k-2022-death/"},{"@type":"ListItem","position":42,"name":"Kessler Cascade","url":"https://kessler.caliberda.com.br/"},{"@type":"ListItem","position":43,"name":"Shoot Game","url":"https://shootgame.kimhwan.com/"},{"@type":"ListItem","position":44,"name":"Clash of Space","url":"https://clashofspace.netlify.app/"},{"@type":"ListItem","position":45,"name":"Space Miner","url":"https://mrbid.github.io/spaceminer/"},{"@type":"ListItem","position":46,"name":"Block Catcher","url":"http://zerebos.github.io/BlockCatcher/"},{"@type":"ListItem","position":47,"name":"Achtung, die Kurve","url":"https://achtungkurve.com"},{"@type":"ListItem","position":48,"name":"Tuxocide","url":"https://mrbid.github.io/tuxocide/"},{"@type":"ListItem","position":49,"name":"Snowball 2","url":"https://snowball.mobi/"},{"@type":"ListItem","position":50,"name":"Snakeball","url":"https://snakeball.jiejoe.com"},{"@type":"ListItem","position":51,"name":"Space Huggers","url":"https://killedbyapixel.github.io/SpaceHuggers/"},{"@type":"ListItem","position":52,"name":"Stack","url":"https://ustymukhman.github.io/Stack/Build/"},{"@type":"ListItem","position":53,"name":"Zigzag","url":"https://zigzag.michaelkolesidis.com/"},{"@type":"ListItem","position":54,"name":"Cross Road","url":"https://cross-road-eight.vercel.app"},{"@type":"ListItem","position":55,"name":"Tiny Crate","url":"https://harmonymonroe.github.io/"},{"@type":"ListItem","position":56,"name":"Spike Sprint","url":"https://shifulegend.github.io/spike-sprint/"},{"@type":"ListItem","position":57,"name":"Jumper","url":"https://torresjdev.github.io/TS-Phaser-Game-Jumper/"},{"@type":"ListItem","position":58,"name":"Adventures of Red","url":"https://rededge.is-a.dev/adventures-of-red/"},{"@type":"ListItem","position":59,"name":"Euphrosine Wants Ten Dots","url":"https://quinten.github.io/euphrosine-wants-ten-dots/"},{"@type":"ListItem","position":60,"name":"Beachy Beachy Ball","url":"https://beachybeachyball.michaelkolesidis.com"},{"@type":"ListItem","position":61,"name":"Drive Mad","url":"https://drive-mad-car-game-71486c.netlify.app/"},{"@type":"ListItem","position":62,"name":"Snowboarder","url":"https://mrbid.github.io/snowboarder/"},{"@type":"ListItem","position":63,"name":"Cuberun","url":"https://cuberun.adamkarlsten.com"},{"@type":"ListItem","position":64,"name":"OpenFront","url":"https://openfront.io/"},{"@type":"ListItem","position":65,"name":"Kiomet","url":"https://kiomet.com"},{"@type":"ListItem","position":66,"name":"Civis","url":"https://venerons.github.io/civis/"},{"@type":"ListItem","position":67,"name":"Solaris","url":"https://solaris.games"},{"@type":"ListItem","position":68,"name":"OpenDominion","url":"https://www.opendominion.net/"},{"@type":"ListItem","position":69,"name":"Globulation 2","url":"https://glob2.online/"},{"@type":"ListItem","position":70,"name":"Librehold","url":"https://librehold.org"},{"@type":"ListItem","position":71,"name":"Server Survival","url":"https://pshenok.github.io/server-survival/"},{"@type":"ListItem","position":72,"name":"The Human Box","url":"https://thehumanbox.com"},{"@type":"ListItem","position":73,"name":"Aether Front","url":"https://zhuanght-1201.github.io/aether-front/"},{"@type":"ListItem","position":74,"name":"Comets and the Commander","url":"https://cursedprograms.github.io/comets-and-the-commander/"},{"@type":"ListItem","position":75,"name":"Medieval War","url":"https://tranchikhang.github.io/MedievalWar/"},{"@type":"ListItem","position":76,"name":"Inkline Town","url":"https://inkline.typeonce.games"},{"@type":"ListItem","position":77,"name":"Farmhand","url":"https://www.farmhand.life"},{"@type":"ListItem","position":78,"name":"Moon Rover","url":"https://winchxyz.github.io/moon-rover/"},{"@type":"ListItem","position":79,"name":"Last Hex","url":"https://last-hex-igts.onrender.com/"},{"@type":"ListItem","position":80,"name":"Creator","url":"https://creator-game.onrender.com/"},{"@type":"ListItem","position":81,"name":"World Tycoon","url":"https://jasa.hk/tycoon/"},{"@type":"ListItem","position":82,"name":"Slay the Web","url":"https://www.slaytheweb.cards"},{"@type":"ListItem","position":83,"name":"Quick Dungeon Crawler","url":"https://dungeon.werkstattl.com/"},{"@type":"ListItem","position":84,"name":"Flying Tower","url":"https://thealchemist64.github.io/Flying-Tower/"},{"@type":"ListItem","position":85,"name":"Bisby's Escape","url":"http://walsh9.github.io/7drl2016/"},{"@type":"ListItem","position":86,"name":"Rogue Rogue","url":"https://www.kesiev.com/roguerogue/"},{"@type":"ListItem","position":87,"name":"Dungeon Scoundrel","url":"https://dungeonscoundrel.com/"},{"@type":"ListItem","position":88,"name":"Violence Town","url":"https://violencetown.russelldangerr.com"},{"@type":"ListItem","position":89,"name":"Hearthfall","url":"https://hearthfall.vercel.app"},{"@type":"ListItem","position":90,"name":"Erugo","url":"https://na4n.org/erugo/"},{"@type":"ListItem","position":91,"name":"Roguelike Demo","url":"https://react-roguelike-demo.netlify.app"},{"@type":"ListItem","position":92,"name":"Civic Nightmare","url":"https://daniele-cangi.github.io/civic-nightmare/"},{"@type":"ListItem","position":93,"name":"Dark Sun Dungeon","url":"https://dark-sun-dungeon.vercel.app"},{"@type":"ListItem","position":94,"name":"Slop Dungeon","url":"https://slop-dungeon.vercel.app"},{"@type":"ListItem","position":95,"name":"Sigilweave","url":"https://niangaol.github.io/Sigilweave/"},{"@type":"ListItem","position":96,"name":"Kaetram","url":"https://kaetram.com"},{"@type":"ListItem","position":97,"name":"Reldens","url":"https://demo.reldens.com/"},{"@type":"ListItem","position":98,"name":"Biomes","url":"https://biomes.gg/"},{"@type":"ListItem","position":99,"name":"Global Collapse","url":"https://global-collapse.com"},{"@type":"ListItem","position":100,"name":"The Unfinished Hand","url":"https://unfinishedhand.birchapps.com/?lang=en"},{"@type":"ListItem","position":101,"name":"The Tale","url":"https://the-tale.org/"},{"@type":"ListItem","position":102,"name":"The Royal Game of Ur","url":"https://royalur.net"},{"@type":"ListItem","position":103,"name":"Connect Four","url":"https://kenrick95.github.io/c4/"},{"@type":"ListItem","position":104,"name":"Chess","url":"https://kbjorklu.github.io/chess/"},{"@type":"ListItem","position":105,"name":"Mahjong Solitaire","url":"https://ffalt.github.io/mah/"},{"@type":"ListItem","position":106,"name":"BUGOUT Go","url":"https://go.terkwood.farm"},{"@type":"ListItem","position":107,"name":"JS Igo","url":"https://misohena.github.io/js_igo/"},{"@type":"ListItem","position":108,"name":"Othello","url":"https://w-henderson.github.io/Othello/"},{"@type":"ListItem","position":109,"name":"555 Gomoku","url":"https://tonnychiulab.github.io/555/"},{"@type":"ListItem","position":110,"name":"Hex Chess","url":"https://gddickinson.github.io/hexChess/"},{"@type":"ListItem","position":111,"name":"Quarto","url":"https://games.stavros.io/quarto/"},{"@type":"ListItem","position":112,"name":"Kingdomino 3D","url":"https://1amthis.github.io/kingdomino-3d/"},{"@type":"ListItem","position":113,"name":"Baghchal","url":"https://sumn2u.github.io/baghchal/"},{"@type":"ListItem","position":114,"name":"Klondike","url":"https://www.klondikemmo.com/"},{"@type":"ListItem","position":115,"name":"Solitaire","url":"https://www.adsgames.net/games/solitaire"},{"@type":"ListItem","position":116,"name":"Scopa","url":"https://omerkel.github.io/Finucci/javascript/html5/src/"},{"@type":"ListItem","position":117,"name":"Memory Match","url":"https://flipcard.prathameshdhande.com/"},{"@type":"ListItem","position":118,"name":"Alchemy with Friends","url":"https://nogames.surge.sh"},{"@type":"ListItem","position":119,"name":"Tic-Tac-Toe","url":"https://williankeller.github.io/really-smart-tic-tac-toe/"},{"@type":"ListItem","position":120,"name":"Idle Space","url":"https://scorzy.github.io/IdleSpace/"},{"@type":"ListItem","position":121,"name":"Idle Ant","url":"https://scorzy.github.io/IdleAnt/"},{"@type":"ListItem","position":122,"name":"Idle Ant 2","url":"https://scorzy.github.io/IdleAnt2/"},{"@type":"ListItem","position":123,"name":"Idle Space 2","url":"https://scorzy.github.io/IdleSpace2/"},{"@type":"ListItem","position":124,"name":"Yet Another Idle RPG","url":"https://miktaew.github.io/yet-another-idle-rpg/"},{"@type":"ListItem","position":125,"name":"Beerplop","url":"https://wol-soft.de/apps/beerplop/plop"},{"@type":"ListItem","position":126,"name":"Atom Clicker","url":"https://atom-clicker.ayfri.com"},{"@type":"ListItem","position":127,"name":"Button Clicker","url":"https://remarkablegames.org/button-clicker/"},{"@type":"ListItem","position":128,"name":"Cuque Clicker","url":"https://flipbit03.github.io/cuqueclicker/"},{"@type":"ListItem","position":129,"name":"Click.htm","url":"https://iterami.github.io/Click.htm/"},{"@type":"ListItem","position":130,"name":"Blorb Clicker","url":"https://sevenducks.github.io/BlorbClicker/"},{"@type":"ListItem","position":131,"name":"Point Generation","url":"https://deleteduser-0.github.io/Point-Generation/"},{"@type":"ListItem","position":132,"name":"Stardust Tycoon","url":"https://noah-simons.github.io/Stardust-Tycoon/"},{"@type":"ListItem","position":133,"name":"Rule over the Universe","url":"https://thundersmotch.github.io/RotU/"},{"@type":"ListItem","position":134,"name":"Ultimate Clicker","url":"https://clickerultimate.github.io/"},{"@type":"ListItem","position":135,"name":"Idle Xiuxian","url":"https://idle-xiuxian.wenzi.games/"},{"@type":"ListItem","position":136,"name":"Code Deity","url":"https://code-deity.stormlee.work/"},{"@type":"ListItem","position":137,"name":"Quick Click","url":"https://bazzerdv.github.io/quickclick/"},{"@type":"ListItem","position":138,"name":"Classic Pool","url":"https://henshmi.github.io/Classic-Pool-Game/"},{"@type":"ListItem","position":139,"name":"Billiards","url":"https://billiards.tailuge.workers.dev/"},{"@type":"ListItem","position":140,"name":"Snowling","url":"https://mrbid.github.io/snowling/"},{"@type":"ListItem","position":141,"name":"Tux Pusher","url":"https://tuxpusher.com/"},{"@type":"ListItem","position":142,"name":"K8s Games","url":"https://k8sgames.com"},{"@type":"ListItem","position":143,"name":"Design Patterns Game","url":"https://designpatternsgame.com"},{"@type":"ListItem","position":144,"name":"JS Pop Quiz","url":"https://js-pop-quiz.vercel.app/"},{"@type":"ListItem","position":145,"name":"Quiz Game","url":"https://quizi.vercel.app"},{"@type":"ListItem","position":146,"name":"Atom's Game","url":"https://allexlima.github.io/AtomsGame/"},{"@type":"ListItem","position":147,"name":"Trivia","url":"https://glauberm.github.io/trivia-game/"},{"@type":"ListItem","position":148,"name":"Factors Game","url":"https://mnito.github.io/factors-game/"},{"@type":"ListItem","position":149,"name":"Typer","url":"https://typer.vercel.app/"},{"@type":"ListItem","position":150,"name":"Hangman","url":"http://www.hangman-js.epizy.com/"},{"@type":"ListItem","position":151,"name":"Guitar Bro","url":"https://makaroni4.github.io/guitar_bro/"},{"@type":"ListItem","position":152,"name":"The Qubit Factory","url":"https://www.qubitfactory.io/"},{"@type":"ListItem","position":153,"name":"Astray","url":"https://wwwtyro.github.io/Astray/"},{"@type":"ListItem","position":154,"name":"Radius Raid","url":"https://jackrugile.com/radius-raid/"},{"@type":"ListItem","position":155,"name":"Clumsy Bird","url":"https://ellisonleao.github.io/clumsy-bird/"},{"@type":"ListItem","position":156,"name":"Neon Snake","url":"https://mdnexa.online/play/neon-snake/"},{"@type":"ListItem","position":157,"name":"Brick Breaker","url":"https://mdnexa.online/play/brick-breaker/"},{"@type":"ListItem","position":158,"name":"Sky Hop","url":"https://mdnexa.online/play/sky-hop/"},{"@type":"ListItem","position":159,"name":"Memory Grid","url":"https://mdnexa.online/play/memory-grid/"},{"@type":"ListItem","position":160,"name":"Tic Tac Tactics","url":"https://mdnexa.online/play/tic-tac-tactics/"},{"@type":"ListItem","position":161,"name":"Kalima","url":"https://mdnexa.online/play/kalima/"},{"@type":"ListItem","position":162,"name":"Slice Rush","url":"https://mdnexa.online/play/slice-rush/"},{"@type":"ListItem","position":163,"name":"Neon Stack","url":"https://mdnexa.online/play/neon-stack/"},{"@type":"ListItem","position":164,"name":"Turbo Drift","url":"https://mdnexa.online/play/turbo-drift/"},{"@type":"ListItem","position":165,"name":"Neon Runner","url":"https://mdnexa.online/play/neon-runner/"},{"@type":"ListItem","position":166,"name":"Void Patrol","url":"https://mdnexa.online/play/void-patrol/"},{"@type":"ListItem","position":167,"name":"Neon Bowling","url":"https://mdnexa.online/play/neon-bowling/"},{"@type":"ListItem","position":168,"name":"Pulse Fighter","url":"https://mdnexa.online/play/pulse-fighter/"},{"@type":"ListItem","position":169,"name":"Gravity Well","url":"https://mdnexa.online/play/gravity-well/"},{"@type":"ListItem","position":170,"name":"Hole City","url":"https://mdnexa.online/play/hole-city/"},{"@type":"ListItem","position":171,"name":"Night Circuit","url":"https://mdnexa.online/play/night-circuit/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MD Nexa Arcade","numberOfItems":171,"itemListElement":[{"@type":"ListItem","position":1,"name":"Neon Dodge","url":"https://mdnexa.online/play/dodge/"},{"@type":"ListItem","position":2,"name":"2048","url":"https://mdnexa.online/play/2048/"},{"@type":"ListItem","position":3,"name":"Pipeworks 3D","url":"https://mdnexa.online/play/hexapipes/"},{"@type":"ListItem","position":4,"name":"Memory Grid 3D","url":"https://mdnexa.online/play/memory-grid/"},{"@type":"ListItem","position":5,"name":"Neon Runner","url":"https://mdnexa.online/play/neon-runner/"},{"@type":"ListItem","position":6,"name":"Hole City","url":"https://mdnexa.online/play/hole-city/"},{"@type":"ListItem","position":7,"name":"Neon Snake","url":"https://mdnexa.online/play/neon-snake/"},{"@type":"ListItem","position":8,"name":"Night Circuit","url":"https://mdnexa.online/play/night-circuit/"},{"@type":"ListItem","position":9,"name":"Sky Hop","url":"https://mdnexa.online/play/sky-hop/"},{"@type":"ListItem","position":10,"name":"Slice Rush","url":"https://mdnexa.online/play/slice-rush/"},{"@type":"ListItem","position":11,"name":"Turbo Drift","url":"https://mdnexa.online/play/turbo-drift/"},{"@type":"ListItem","position":12,"name":"Gravity Well","url":"https://mdnexa.online/play/gravity-well/"},{"@type":"ListItem","position":13,"name":"Brick Breaker","url":"https://mdnexa.online/play/brick-breaker/"},{"@type":"ListItem","position":14,"name":"Neon Stack","url":"https://mdnexa.online/play/neon-stack/"},{"@type":"ListItem","position":15,"name":"Kalima","url":"https://mdnexa.online/play/kalima/"},{"@type":"ListItem","position":16,"name":"Void Patrol","url":"https://mdnexa.online/play/void-patrol/"},{"@type":"ListItem","position":17,"name":"Tic Tac Tactics","url":"https://mdnexa.online/play/tic-tac-tactics/"},{"@type":"ListItem","position":18,"name":"Pulse Fighter","url":"https://mdnexa.online/play/pulse-fighter/"},{"@type":"ListItem","position":19,"name":"Neon Bowling","url":"https://mdnexa.online/play/neon-bowling/"},{"@type":"ListItem","position":20,"name":"2048 by Gabriele Cirulli","url":"https://play2048.co"},{"@type":"ListItem","position":21,"name":"Cube Composer","url":"https://david-peter.de/cube-composer/"},{"@type":"ListItem","position":22,"name":"Tower Game","url":"https://iamkun.github.io/tower_game/"},{"@type":"ListItem","position":23,"name":"Tessel","url":"https://play.tessel.at"},{"@type":"ListItem","position":24,"name":"Jewels Back","url":"https://erickpetru.github.io/js13k-jewelsback/"},{"@type":"ListItem","position":25,"name":"Fifteen Puzzle","url":"https://kirilllive.github.io/Fifteen_puzzle_maker/"},{"@type":"ListItem","position":26,"name":"15 Puzzle","url":"https://fifteen-puzzle.richterich.dev/"},{"@type":"ListItem","position":27,"name":"Pixel","url":"https://carlosrafaelgn.github.io/pixel/"},{"@type":"ListItem","position":28,"name":"Black Hole Square","url":"https://quinten.github.io/black-hole-square/"},{"@type":"ListItem","position":29,"name":"Series of Tubes","url":"https://seriesoftub.es/"},{"@type":"ListItem","position":30,"name":"Link Up","url":"https://4ark.me/linkup/"},{"@type":"ListItem","position":31,"name":"Block Drop","url":"https://brandonp2412.github.io/BlockDrop/play/"},{"@type":"ListItem","position":32,"name":"Abalassembly","url":"https://ocj94.github.io/Abalassembly/"},{"@type":"ListItem","position":33,"name":"Linjat","url":"https://linjat.snellman.net/"},{"@type":"ListItem","position":34,"name":"8 Puzzle","url":"https://murhafsousli.github.io/8puzzle/"},{"@type":"ListItem","position":35,"name":"Pelican Coast Ride","url":"/play/pelican-ride/"},{"@type":"ListItem","position":36,"name":"Metronomicon","url":"https://marcozorn.github.io/Metronomicon/"},{"@type":"ListItem","position":37,"name":"Minesweeper","url":"https://app.flyerq.com/minesweeper/"},{"@type":"ListItem","position":38,"name":"Emoji Minesweeper","url":"https://thumbfeed.com/emoji-minesweeper/"},{"@type":"ListItem","position":39,"name":"Arrows","url":"http://lmellblom.github.io/TDDD23-Arrows/"},{"@type":"ListItem","position":40,"name":"Rubik's Cube","url":"https://pengfeiw.github.io/rubiks-cube/"},{"@type":"ListItem","position":41,"name":"Merge Kingdom","url":"https://merge-kingdom.vercel.app/"},{"@type":"ListItem","position":42,"name":"Star Battle","url":"https://4ark.me/star-battle/"},{"@type":"ListItem","position":43,"name":"Operation Ironhold","url":"https://starknightt.github.io/operation-ironhold/"},{"@type":"ListItem","position":44,"name":"Synthblast","url":"https://synthblast.com"},{"@type":"ListItem","position":45,"name":"Claude of Tanks","url":"https://cot.kevinliu.studio"},{"@type":"ListItem","position":46,"name":"Hypersomnia","url":"https://hypersomnia.io/"},{"@type":"ListItem","position":47,"name":"Mk48","url":"https://mk48.io"},{"@type":"ListItem","position":48,"name":"Corosolto","url":"https://www.corosolto.com.br"},{"@type":"ListItem","position":49,"name":"Space Shooter","url":"https://gh-space-shooter.kiyo-n-zane.com"},{"@type":"ListItem","position":50,"name":"Bullet Hell","url":"https://selenebun.github.io/bullethell/"},{"@type":"ListItem","position":51,"name":"Eviov","url":"https://eviov.github.io"},{"@type":"ListItem","position":52,"name":"Generic Space Shooter","url":"https://www.jafnee.com/Generic-Space-Shooter/"},{"@type":"ListItem","position":53,"name":"Vector Storm","url":"https://vector-storm.vercel.app"},{"@type":"ListItem","position":54,"name":"Three.js Shmup","url":"https://nrsharip.github.io/threejs-shmup/"},{"@type":"ListItem","position":55,"name":"Blastar","url":"https://ojaswy.github.io/Blastar/"},{"@type":"ListItem","position":56,"name":"Cube Shooter","url":"https://mrbid.github.io/cubeshooter/"},{"@type":"ListItem","position":57,"name":"Serious Shooter","url":"https://mrbid.github.io/seriousshooter/"},{"@type":"ListItem","position":58,"name":"Death Game","url":"https://sebadorn.github.io/js13k-2022-death/"},{"@type":"ListItem","position":59,"name":"Kessler Cascade","url":"https://kessler.caliberda.com.br/"},{"@type":"ListItem","position":60,"name":"Shoot Game","url":"https://shootgame.kimhwan.com/"},{"@type":"ListItem","position":61,"name":"Clash of Space","url":"https://clashofspace.netlify.app/"},{"@type":"ListItem","position":62,"name":"Space Miner","url":"https://mrbid.github.io/spaceminer/"},{"@type":"ListItem","position":63,"name":"Block Catcher","url":"http://zerebos.github.io/BlockCatcher/"},{"@type":"ListItem","position":64,"name":"Achtung, die Kurve","url":"https://achtungkurve.com"},{"@type":"ListItem","position":65,"name":"Tuxocide","url":"https://mrbid.github.io/tuxocide/"},{"@type":"ListItem","position":66,"name":"Snowball 2","url":"https://snowball.mobi/"},{"@type":"ListItem","position":67,"name":"Snakeball","url":"https://snakeball.jiejoe.com"},{"@type":"ListItem","position":68,"name":"Space Huggers","url":"https://killedbyapixel.github.io/SpaceHuggers/"},{"@type":"ListItem","position":69,"name":"Stack","url":"https://ustymukhman.github.io/Stack/Build/"},{"@type":"ListItem","position":70,"name":"Zigzag","url":"https://zigzag.michaelkolesidis.com/"},{"@type":"ListItem","position":71,"name":"Cross Road","url":"https://cross-road-eight.vercel.app"},{"@type":"ListItem","position":72,"name":"Tiny Crate","url":"https://harmonymonroe.github.io/"},{"@type":"ListItem","position":73,"name":"Spike Sprint","url":"https://shifulegend.github.io/spike-sprint/"},{"@type":"ListItem","position":74,"name":"Jumper","url":"https://torresjdev.github.io/TS-Phaser-Game-Jumper/"},{"@type":"ListItem","position":75,"name":"Adventures of Red","url":"https://rededge.is-a.dev/adventures-of-red/"},{"@type":"ListItem","position":76,"name":"Euphrosine Wants Ten Dots","url":"https://quinten.github.io/euphrosine-wants-ten-dots/"},{"@type":"ListItem","position":77,"name":"Beachy Beachy Ball","url":"https://beachybeachyball.michaelkolesidis.com"},{"@type":"ListItem","position":78,"name":"Drive Mad","url":"https://drive-mad-car-game-71486c.netlify.app/"},{"@type":"ListItem","position":79,"name":"Snowboarder","url":"https://mrbid.github.io/snowboarder/"},{"@type":"ListItem","position":80,"name":"Cuberun","url":"https://cuberun.adamkarlsten.com"},{"@type":"ListItem","position":81,"name":"OpenFront","url":"https://openfront.io/"},{"@type":"ListItem","position":82,"name":"Kiomet","url":"https://kiomet.com"},{"@type":"ListItem","position":83,"name":"Civis","url":"https://venerons.github.io/civis/"},{"@type":"ListItem","position":84,"name":"Solaris","url":"https://solaris.games"},{"@type":"ListItem","position":85,"name":"OpenDominion","url":"https://www.opendominion.net/"},{"@type":"ListItem","position":86,"name":"Globulation 2","url":"https://glob2.online/"},{"@type":"ListItem","position":87,"name":"Librehold","url":"https://librehold.org"},{"@type":"ListItem","position":88,"name":"Server Survival","url":"https://pshenok.github.io/server-survival/"},{"@type":"ListItem","position":89,"name":"The Human Box","url":"https://thehumanbox.com"},{"@type":"ListItem","position":90,"name":"Aether Front","url":"https://zhuanght-1201.github.io/aether-front/"},{"@type":"ListItem","position":91,"name":"Comets and the Commander","url":"https://cursedprograms.github.io/comets-and-the-commander/"},{"@type":"ListItem","position":92,"name":"Medieval War","url":"https://tranchikhang.github.io/MedievalWar/"},{"@type":"ListItem","position":93,"name":"Inkline Town","url":"https://inkline.typeonce.games"},{"@type":"ListItem","position":94,"name":"Farmhand","url":"https://www.farmhand.life"},{"@type":"ListItem","position":95,"name":"Moon Rover","url":"https://winchxyz.github.io/moon-rover/"},{"@type":"ListItem","position":96,"name":"Last Hex","url":"https://last-hex-igts.onrender.com/"},{"@type":"ListItem","position":97,"name":"Creator","url":"https://creator-game.onrender.com/"},{"@type":"ListItem","position":98,"name":"World Tycoon","url":"https://jasa.hk/tycoon/"},{"@type":"ListItem","position":99,"name":"Slay the Web","url":"https://www.slaytheweb.cards"},{"@type":"ListItem","position":100,"name":"Quick Dungeon Crawler","url":"https://dungeon.werkstattl.com/"},{"@type":"ListItem","position":101,"name":"Flying Tower","url":"https://thealchemist64.github.io/Flying-Tower/"},{"@type":"ListItem","position":102,"name":"Bisby's Escape","url":"http://walsh9.github.io/7drl2016/"},{"@type":"ListItem","position":103,"name":"Rogue Rogue","url":"https://www.kesiev.com/roguerogue/"},{"@type":"ListItem","position":104,"name":"Dungeon Scoundrel","url":"https://dungeonscoundrel.com/"},{"@type":"ListItem","position":105,"name":"Violence Town","url":"https://violencetown.russelldangerr.com"},{"@type":"ListItem","position":106,"name":"Hearthfall","url":"https://hearthfall.vercel.app"},{"@type":"ListItem","position":107,"name":"Erugo","url":"https://na4n.org/erugo/"},{"@type":"ListItem","position":108,"name":"Roguelike Demo","url":"https://react-roguelike-demo.netlify.app"},{"@type":"ListItem","position":109,"name":"Civic Nightmare","url":"https://daniele-cangi.github.io/civic-nightmare/"},{"@type":"ListItem","position":110,"name":"Dark Sun Dungeon","url":"https://dark-sun-dungeon.vercel.app"},{"@type":"ListItem","position":111,"name":"Slop Dungeon","url":"https://slop-dungeon.vercel.app"},{"@type":"ListItem","position":112,"name":"Sigilweave","url":"https://niangaol.github.io/Sigilweave/"},{"@type":"ListItem","position":113,"name":"Kaetram","url":"https://kaetram.com"},{"@type":"ListItem","position":114,"name":"Reldens","url":"https://demo.reldens.com/"},{"@type":"ListItem","position":115,"name":"Biomes","url":"https://biomes.gg/"},{"@type":"ListItem","position":116,"name":"Global Collapse","url":"https://global-collapse.com"},{"@type":"ListItem","position":117,"name":"The Unfinished Hand","url":"https://unfinishedhand.birchapps.com/?lang=en"},{"@type":"ListItem","position":118,"name":"The Tale","url":"https://the-tale.org/"},{"@type":"ListItem","position":119,"name":"The Royal Game of Ur","url":"https://royalur.net"},{"@type":"ListItem","position":120,"name":"Connect Four","url":"https://kenrick95.github.io/c4/"},{"@type":"ListItem","position":121,"name":"Chess","url":"https://kbjorklu.github.io/chess/"},{"@type":"ListItem","position":122,"name":"Mahjong Solitaire","url":"https://ffalt.github.io/mah/"},{"@type":"ListItem","position":123,"name":"BUGOUT Go","url":"https://go.terkwood.farm"},{"@type":"ListItem","position":124,"name":"JS Igo","url":"https://misohena.github.io/js_igo/"},{"@type":"ListItem","position":125,"name":"Othello","url":"https://w-henderson.github.io/Othello/"},{"@type":"ListItem","position":126,"name":"555 Gomoku","url":"https://tonnychiulab.github.io/555/"},{"@type":"ListItem","position":127,"name":"Hex Chess","url":"https://gddickinson.github.io/hexChess/"},{"@type":"ListItem","position":128,"name":"Quarto","url":"https://games.stavros.io/quarto/"},{"@type":"ListItem","position":129,"name":"Kingdomino 3D","url":"https://1amthis.github.io/kingdomino-3d/"},{"@type":"ListItem","position":130,"name":"Baghchal","url":"https://sumn2u.github.io/baghchal/"},{"@type":"ListItem","position":131,"name":"Klondike","url":"https://www.klondikemmo.com/"},{"@type":"ListItem","position":132,"name":"Solitaire","url":"https://www.adsgames.net/games/solitaire"},{"@type":"ListItem","position":133,"name":"Scopa","url":"https://omerkel.github.io/Finucci/javascript/html5/src/"},{"@type":"ListItem","position":134,"name":"Alchemy with Friends","url":"https://nogames.surge.sh"},{"@type":"ListItem","position":135,"name":"Tic-Tac-Toe","url":"https://williankeller.github.io/really-smart-tic-tac-toe/"},{"@type":"ListItem","position":136,"name":"Idle Space","url":"https://scorzy.github.io/IdleSpace/"},{"@type":"ListItem","position":137,"name":"Idle Ant","url":"https://scorzy.github.io/IdleAnt/"},{"@type":"ListItem","position":138,"name":"Idle Ant 2","url":"https://scorzy.github.io/IdleAnt2/"},{"@type":"ListItem","position":139,"name":"Idle Space 2","url":"https://scorzy.github.io/IdleSpace2/"},{"@type":"ListItem","position":140,"name":"Yet Another Idle RPG","url":"https://miktaew.github.io/yet-another-idle-rpg/"},{"@type":"ListItem","position":141,"name":"Beerplop","url":"https://wol-soft.de/apps/beerplop/plop"},{"@type":"ListItem","position":142,"name":"Atom Clicker","url":"https://atom-clicker.ayfri.com"},{"@type":"ListItem","position":143,"name":"Button Clicker","url":"https://remarkablegames.org/button-clicker/"},{"@type":"ListItem","position":144,"name":"Cuque Clicker","url":"https://flipbit03.github.io/cuqueclicker/"},{"@type":"ListItem","position":145,"name":"Click.htm","url":"https://iterami.github.io/Click.htm/"},{"@type":"ListItem","position":146,"name":"Blorb Clicker","url":"https://sevenducks.github.io/BlorbClicker/"},{"@type":"ListItem","position":147,"name":"Point Generation","url":"https://deleteduser-0.github.io/Point-Generation/"},{"@type":"ListItem","position":148,"name":"Stardust Tycoon","url":"https://noah-simons.github.io/Stardust-Tycoon/"},{"@type":"ListItem","position":149,"name":"Rule over the Universe","url":"https://thundersmotch.github.io/RotU/"},{"@type":"ListItem","position":150,"name":"Ultimate Clicker","url":"https://clickerultimate.github.io/"},{"@type":"ListItem","position":151,"name":"Idle Xiuxian","url":"https://idle-xiuxian.wenzi.games/"},{"@type":"ListItem","position":152,"name":"Code Deity","url":"https://code-deity.stormlee.work/"},{"@type":"ListItem","position":153,"name":"Quick Click","url":"https://bazzerdv.github.io/quickclick/"},{"@type":"ListItem","position":154,"name":"Classic Pool","url":"https://henshmi.github.io/Classic-Pool-Game/"},{"@type":"ListItem","position":155,"name":"Billiards","url":"https://billiards.tailuge.workers.dev/"},{"@type":"ListItem","position":156,"name":"Snowling","url":"https://mrbid.github.io/snowling/"},{"@type":"ListItem","position":157,"name":"Tux Pusher","url":"https://tuxpusher.com/"},{"@type":"ListItem","position":158,"name":"K8s Games","url":"https://k8sgames.com"},{"@type":"ListItem","position":159,"name":"Design Patterns Game","url":"https://designpatternsgame.com"},{"@type":"ListItem","position":160,"name":"JS Pop Quiz","url":"https://js-pop-quiz.vercel.app/"},{"@type":"ListItem","position":161,"name":"Quiz Game","url":"https://quizi.vercel.app"},{"@type":"ListItem","position":162,"name":"Atom's Game","url":"https://allexlima.github.io/AtomsGame/"},{"@type":"ListItem","position":163,"name":"Trivia","url":"https://glauberm.github.io/trivia-game/"},{"@type":"ListItem","position":164,"name":"Factors Game","url":"https://mnito.github.io/factors-game/"},{"@type":"ListItem","position":165,"name":"Typer","url":"https://typer.vercel.app/"},{"@type":"ListItem","position":166,"name":"Hangman","url":"http://www.hangman-js.epizy.com/"},{"@type":"ListItem","position":167,"name":"Guitar Bro","url":"https://makaroni4.github.io/guitar_bro/"},{"@type":"ListItem","position":168,"name":"The Qubit Factory","url":"https://www.qubitfactory.io/"},{"@type":"ListItem","position":169,"name":"Astray","url":"https://wwwtyro.github.io/Astray/"},{"@type":"ListItem","position":170,"name":"Radius Raid","url":"https://jackrugile.com/radius-raid/"},{"@type":"ListItem","position":171,"name":"Clumsy Bird","url":"https://ellisonleao.github.io/clumsy-bird/"}]}</script>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
 </head>
 <body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><i></i>MD Nexa</a><nav><a href="/play/">Arcade</a><a href="/products/">Apps</a><a href="/">Studio</a></nav></div>
+<p class="crumbs"><a href="/">MD Nexa</a><span>·</span><a href="/products/">All products</a><span>·</span><span>Arcade</span></p>
 
 <header>
 <p class="eyebrow"><i></i>Browser games</p>
-<h1>171 games. One tab.<br>Nothing to install.</h1>
-<p class="lead"><b>18 games built in our studio</b>, plus 153 open-source games from other developers — each one credited, licensed and linked to its own source. Every studio game plays right here in a full-screen page with a leaderboard; the rest open on the author’s page. No account, no download.</p>
-<ul class="stats"><li><b>171</b> games</li><li><b>18</b> made by us</li><li><b>0</b> installs</li><li><b>No</b> sign-ups</li></ul>
+<h1>The open-source arcade.</h1>
+<p class="lead"><b>171 games</b>, free, in the tab: 152 open-source games written by other developers and 19 of ours. Every open-source card opens on the page its author publishes, shows its licence, and links to its source — credit and control stay with the people who made it. Pick a genre or search; nothing to install, no account.</p>
 </header>
 
 <div class="tools">
-<div class="search"><input id="q" type="search" placeholder="Search 171 games — snake, puzzles, racing, roguelike…" aria-label="Search the arcade"><span class="count" id="count">171 games</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search 171 games — puzzle, racing, idle, roguelike, Go…" aria-label="Search the arcade"><span class="count" id="count">171 games</span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by genre">
 <button class="chip" data-cat="all" aria-pressed="true">All <b>171</b></button>
-<button class="chip" data-cat="action">Action & reflex <b>18</b></button><button class="chip" data-cat="shooter">Shooters <b>22</b></button><button class="chip" data-cat="platformer">Platformers <b>7</b></button><button class="chip" data-cat="racing">Racing <b>5</b></button><button class="chip" data-cat="puzzle">Puzzles <b>26</b></button><button class="chip" data-cat="strategy">Strategy & simulation <b>18</b></button><button class="chip" data-cat="rpg">RPG & roguelike <b>20</b></button><button class="chip" data-cat="cards">Cards & board <b>19</b></button><button class="chip" data-cat="idle">Idle & clicker <b>18</b></button><button class="chip" data-cat="sports">Sports <b>5</b></button><button class="chip" data-cat="fighting">Fighting <b>1</b></button><button class="chip" data-cat="learn">Learning & quizzes <b>12</b></button>
+<button class="chip" data-cat="action">Action & reflex <b>19</b></button><button class="chip" data-cat="shooter">Shooters <b>22</b></button><button class="chip" data-cat="platformer">Platformers <b>7</b></button><button class="chip" data-cat="racing">Racing <b>6</b></button><button class="chip" data-cat="puzzle">Puzzles <b>27</b></button><button class="chip" data-cat="strategy">Strategy & simulation <b>19</b></button><button class="chip" data-cat="rpg">RPG & roguelike <b>20</b></button><button class="chip" data-cat="cards">Cards & board <b>17</b></button><button class="chip" data-cat="idle">Idle & clicker <b>18</b></button><button class="chip" data-cat="sports">Sports <b>5</b></button><button class="chip" data-cat="learn">Learning & quizzes <b>11</b></button>
 </div>
 </div>
 
-<section class="group studio" id="g-own">
-<div class="group-head"><h2>Made by MD Nexa</h2><span>18 games · our own code · plays right here</span></div>
+<section class="group" id="g-own">
+<div class="group-head"><h2>Built by MD Nexa</h2><span>Our own code · plays on this site</span></div>
 <div class="grid">
-<article class="card" style="--c:#38e8ff" data-name="neon dodge action &amp; reflex our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up. md nexa" data-cat="action" data-score="4.0">
+<article class="card" style="--c:#4ed5ff" data-name="neon dodge action &amp; reflex our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up. md nexa" data-cat="action" data-score="4.0">
 <div class="cover">
 <img src="/play/covers/dodge.jpg" alt="Screenshot of Neon Dodge" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">N</span>
 </div>
 <div class="body">
@@ -138,7 +122,7 @@ footer a{color:#b9b3ff}
 <article class="card" style="--c:#b79bff" data-name="2048 puzzles our build of the sliding-tile classic. works offline and keeps your best score on your device. md nexa" data-cat="puzzle" data-score="4.5">
 <div class="cover">
 <img src="/play/covers/2048.jpg" alt="Screenshot of 2048" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">2</span>
 </div>
 <div class="body">
@@ -149,237 +133,251 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="2048" data-no-label="1" aria-label="Rate 2048 from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="neon snake action &amp; reflex our snake game on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail. md nexa" data-cat="action" data-score="4.6">
+<article class="card" style="--c:#b79bff" data-name="pipeworks 3d puzzles a hex pipe network on a 3d board: turn the tiles until every amber outlet is fed from the power core, before the clock drains. md nexa" data-cat="puzzle" data-score="4.6">
 <div class="cover">
-<img src="/play/covers/neon-snake.jpg" alt="Screenshot of Neon Snake" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">N</span>
+<img src="/play/covers/hexapipes.jpg" alt="Screenshot of Pipeworks 3D" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">P</span>
 </div>
 <div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
-<h3><a href="/play/neon-snake/">Neon Snake</a></h3>
-<p class="d">Our snake game on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/neon-snake/">Play →</a></div>
-<div class="rate" data-rate="neon-snake" data-no-label="1" aria-label="Rate Neon Snake from 1 to 5"></div>
+<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
+<h3><a href="/play/hexapipes/">Pipeworks 3D</a></h3>
+<p class="d">A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/hexapipes/">Play →</a></div>
+<div class="rate" data-rate="hexapipes" data-no-label="1" aria-label="Rate Pipeworks 3D from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="brick breaker action &amp; reflex our paddle-and-ball game: bounce, break every neon brick, keep three lives and survive the faster levels. md nexa" data-cat="action" data-score="4.5">
+<article class="card" style="--c:#b79bff" data-name="memory grid 3d puzzles sixteen neon cards in a 3d vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can. md nexa" data-cat="puzzle" data-score="4.7">
 <div class="cover">
-<img src="/play/covers/brick-breaker.jpg" alt="Screenshot of Brick Breaker" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">B</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
-<h3><a href="/play/brick-breaker/">Brick Breaker</a></h3>
-<p class="d">Our paddle-and-ball game: bounce, break every neon brick, keep three lives and survive the faster levels.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><span class="src">our code</span><a class="play" href="/play/brick-breaker/">Play →</a></div>
-<div class="rate" data-rate="brick-breaker" data-no-label="1" aria-label="Rate Brick Breaker from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#38e8ff" data-name="sky hop action &amp; reflex our one-tap flyer: lift a glowing orb through the gaps in neon towers while the scroll keeps speeding up. md nexa" data-cat="action" data-score="4.4">
-<div class="cover">
-<img src="/play/covers/sky-hop.jpg" alt="Screenshot of Sky Hop" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">S</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
-<h3><a href="/play/sky-hop/">Sky Hop</a></h3>
-<p class="d">Our one-tap flyer: lift a glowing orb through the gaps in neon towers while the scroll keeps speeding up.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.4 out of 5">★★★★☆<b>4.4</b></span><span class="src">our code</span><a class="play" href="/play/sky-hop/">Play →</a></div>
-<div class="rate" data-rate="sky-hop" data-no-label="1" aria-label="Rate Sky Hop from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#b79bff" data-name="memory grid puzzles our memory game: sixteen cards, eight pairs, and a score that counts both your moves and your seconds. md nexa" data-cat="puzzle" data-score="4.3">
-<div class="cover">
-<img src="/play/covers/memory-grid.jpg" alt="Screenshot of Memory Grid" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<img src="/play/covers/memory-grid.jpg" alt="Screenshot of Memory Grid 3D" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">M</span>
 </div>
 <div class="body">
 <p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
-<h3><a href="/play/memory-grid/">Memory Grid</a></h3>
-<p class="d">Our memory game: sixteen cards, eight pairs, and a score that counts both your moves and your seconds.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.3 out of 5">★★★★☆<b>4.3</b></span><span class="src">our code</span><a class="play" href="/play/memory-grid/">Play →</a></div>
-<div class="rate" data-rate="memory-grid" data-no-label="1" aria-label="Rate Memory Grid from 1 to 5"></div>
+<h3><a href="/play/memory-grid/">Memory Grid 3D</a></h3>
+<p class="d">Sixteen neon cards in a 3D vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/memory-grid/">Play →</a></div>
+<div class="rate" data-rate="memory-grid" data-no-label="1" aria-label="Rate Memory Grid 3D from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="tic tac tactics cards &amp; board our tic-tac-toe with three difficulty levels and an ai that plays a perfect game on hard. md nexa" data-cat="cards" data-score="4.2">
-<div class="cover">
-<img src="/play/covers/tic-tac-tactics.jpg" alt="Screenshot of Tic Tac Tactics" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">T</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="lic">Our code</span></p>
-<h3><a href="/play/tic-tac-tactics/">Tic Tac Tactics</a></h3>
-<p class="d">Our tic-tac-toe with three difficulty levels and an AI that plays a perfect game on hard.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.2 out of 5">★★★★☆<b>4.2</b></span><span class="src">our code</span><a class="play" href="/play/tic-tac-tactics/">Play →</a></div>
-<div class="rate" data-rate="tic-tac-tactics" data-no-label="1" aria-label="Rate Tic Tac Tactics from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#8fb8ff" data-name="kalima learning &amp; quizzes our arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word. md nexa" data-cat="learn" data-score="4.6">
-<div class="cover">
-<img src="/play/covers/kalima.jpg" alt="Screenshot of Kalima" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">K</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Learning & quizzes</span><span class="lic">Our code</span></p>
-<h3><a href="/play/kalima/">Kalima</a></h3>
-<p class="d">Our Arabic word game: guess the hidden word letter by letter with six wrong guesses and a hint for every word.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/kalima/">Play →</a></div>
-<div class="rate" data-rate="kalima" data-no-label="1" aria-label="Rate Kalima from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#38e8ff" data-name="slice rush action &amp; reflex our slicing arcade: swipe through flying fruit, chain combos and keep the blade away from the bombs. md nexa" data-cat="action" data-score="4.8">
-<div class="cover">
-<img src="/play/covers/slice-rush.jpg" alt="Screenshot of Slice Rush" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">S</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
-<h3><a href="/play/slice-rush/">Slice Rush</a></h3>
-<p class="d">Our slicing arcade: swipe through flying fruit, chain combos and keep the blade away from the bombs.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.8 out of 5">★★★★½<b>4.8</b></span><span class="src">our code</span><a class="play" href="/play/slice-rush/">Play →</a></div>
-<div class="rate" data-rate="slice-rush" data-no-label="1" aria-label="Rate Slice Rush from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#b79bff" data-name="neon stack puzzles our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits. md nexa" data-cat="puzzle" data-score="4.7">
-<div class="cover">
-<img src="/play/covers/neon-stack.jpg" alt="Screenshot of Neon Stack" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">N</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
-<h3><a href="/play/neon-stack/">Neon Stack</a></h3>
-<p class="d">Our one-tap tower: drop each sliding block, keep the overlap and chase perfect hits.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/neon-stack/">Play →</a></div>
-<div class="rate" data-rate="neon-stack" data-no-label="1" aria-label="Rate Neon Stack from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#ffb454" data-name="turbo drift racing our night racer: steer through traffic on a winding neon highway, bank nitro coins for a boost and keep three lives. md nexa" data-cat="racing" data-score="4.7">
-<div class="cover">
-<img src="/play/covers/turbo-drift.jpg" alt="Screenshot of Turbo Drift" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">T</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="lic">Our code</span></p>
-<h3><a href="/play/turbo-drift/">Turbo Drift</a></h3>
-<p class="d">Our night racer: steer through traffic on a winding neon highway, bank nitro coins for a boost and keep three lives.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/turbo-drift/">Play →</a></div>
-<div class="rate" data-rate="turbo-drift" data-no-label="1" aria-label="Rate Turbo Drift from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#ff8a4c" data-name="neon runner platformers our one-tap platformer: jump the gaps, double jump in mid-air, dodge the spikes and collect coins as the city scrolls faster. md nexa" data-cat="platformer" data-score="4.7">
+<article class="card" style="--c:#ff8a4c" data-name="neon runner platformers a rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones. md nexa" data-cat="platformer" data-score="4.7">
 <div class="cover">
 <img src="/play/covers/neon-runner.jpg" alt="Screenshot of Neon Runner" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">N</span>
 </div>
 <div class="body">
 <p class="meta"><span class="kind">Platformers</span><span class="lic">Our code</span></p>
 <h3><a href="/play/neon-runner/">Neon Runner</a></h3>
-<p class="d">Our one-tap platformer: jump the gaps, double jump in mid-air, dodge the spikes and collect coins as the city scrolls faster.</p>
+<p class="d">A rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones.</p>
 <div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/neon-runner/">Play →</a></div>
 <div class="rate" data-rate="neon-runner" data-no-label="1" aria-label="Rate Neon Runner from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#ff5fd2" data-name="void patrol shooters our space shooter: drag to fly, the ship fires by itself, and every wave brings more enemies, triple guns and shields. md nexa" data-cat="shooter" data-score="4.7">
-<div class="cover">
-<img src="/play/covers/void-patrol.jpg" alt="Screenshot of Void Patrol" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">V</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="lic">Our code</span></p>
-<h3><a href="/play/void-patrol/">Void Patrol</a></h3>
-<p class="d">Our space shooter: drag to fly, the ship fires by itself, and every wave brings more enemies, triple guns and shields.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/void-patrol/">Play →</a></div>
-<div class="rate" data-rate="void-patrol" data-no-label="1" aria-label="Rate Void Patrol from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#ffd166" data-name="neon bowling sports our ten-pin bowling: drag to set the angle and power, hook the ball into the pocket and let the pins knock each other down over ten frames. md nexa" data-cat="sports" data-score="4.6">
-<div class="cover">
-<img src="/play/covers/neon-bowling.jpg" alt="Screenshot of Neon Bowling" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">N</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Sports</span><span class="lic">Our code</span></p>
-<h3><a href="/play/neon-bowling/">Neon Bowling</a></h3>
-<p class="d">Our ten-pin bowling: drag to set the angle and power, hook the ball into the pocket and let the pins knock each other down over ten frames.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/neon-bowling/">Play →</a></div>
-<div class="rate" data-rate="neon-bowling" data-no-label="1" aria-label="Rate Neon Bowling from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#ff5f7a" data-name="pulse fighter fighting our one-on-one fighter: punch, kick and block a rival who telegraphs every attack, and time the block for a perfect counter. md nexa" data-cat="fighting" data-score="4.7">
-<div class="cover">
-<img src="/play/covers/pulse-fighter.jpg" alt="Screenshot of Pulse Fighter" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">P</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Fighting</span><span class="lic">Our code</span></p>
-<h3><a href="/play/pulse-fighter/">Pulse Fighter</a></h3>
-<p class="d">Our one-on-one fighter: punch, kick and block a rival who telegraphs every attack, and time the block for a perfect counter.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/pulse-fighter/">Play →</a></div>
-<div class="rate" data-rate="pulse-fighter" data-no-label="1" aria-label="Rate Pulse Fighter from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#b79bff" data-name="gravity well puzzles our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries. md nexa" data-cat="puzzle" data-score="4.7">
-<div class="cover">
-<img src="/play/covers/gravity-well.jpg" alt="Screenshot of Gravity Well" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
-<span class="ph" aria-hidden="true">G</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
-<h3><a href="/play/gravity-well/">Gravity Well</a></h3>
-<p class="d">Our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/gravity-well/">Play →</a></div>
-<div class="rate" data-rate="gravity-well" data-no-label="1" aria-label="Rate Gravity Well from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#38e8ff" data-name="hole city action &amp; reflex our swallow-the-city arcade: three minutes, a hole that grows, and a whole block to eat — cars, trees and buildings included. md nexa" data-cat="action" data-score="4.8">
+<article class="card" style="--c:#4ed5ff" data-name="hole city action &amp; reflex you are the hole. swallow the street until the buildings fit, and do it before the clock runs out. md nexa" data-cat="action" data-score="4.7">
 <div class="cover">
 <img src="/play/covers/hole-city.jpg" alt="Screenshot of Hole City" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">H</span>
 </div>
 <div class="body">
 <p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
 <h3><a href="/play/hole-city/">Hole City</a></h3>
-<p class="d">Our swallow-the-city arcade: three minutes, a hole that grows, and a whole block to eat — cars, trees and buildings included.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.8 out of 5">★★★★½<b>4.8</b></span><span class="src">our code</span><a class="play" href="/play/hole-city/">Play →</a></div>
+<p class="d">You are the hole. Swallow the street until the buildings fit, and do it before the clock runs out.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.7 out of 5">★★★★½<b>4.7</b></span><span class="src">our code</span><a class="play" href="/play/hole-city/">Play →</a></div>
 <div class="rate" data-rate="hole-city" data-no-label="1" aria-label="Rate Hole City from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#ffb454" data-name="night circuit racing our perspective racer: three laps on a night road with hills, hairpins and traffic, plus drift points for the brave. md nexa" data-cat="racing" data-score="4.8">
+<article class="card" style="--c:#4ed5ff" data-name="neon snake action &amp; reflex our snake on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail. md nexa" data-cat="action" data-score="4.6">
+<div class="cover">
+<img src="/play/covers/neon-snake.jpg" alt="Screenshot of Neon Snake" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">N</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
+<h3><a href="/play/neon-snake/">Neon Snake</a></h3>
+<p class="d">Our snake on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/neon-snake/">Play →</a></div>
+<div class="rate" data-rate="neon-snake" data-no-label="1" aria-label="Rate Neon Snake from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#ffb454" data-name="night circuit racing three laps of a night road that climbs, drops and turns — thread the traffic and drift the corners. md nexa" data-cat="racing" data-score="4.6">
 <div class="cover">
 <img src="/play/covers/night-circuit.jpg" alt="Screenshot of Night Circuit" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge">Made by MD Nexa</span>
+<span class="badge">MD Nexa</span>
 <span class="ph" aria-hidden="true">N</span>
 </div>
 <div class="body">
 <p class="meta"><span class="kind">Racing</span><span class="lic">Our code</span></p>
 <h3><a href="/play/night-circuit/">Night Circuit</a></h3>
-<p class="d">Our perspective racer: three laps on a night road with hills, hairpins and traffic, plus drift points for the brave.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.8 out of 5">★★★★½<b>4.8</b></span><span class="src">our code</span><a class="play" href="/play/night-circuit/">Play →</a></div>
+<p class="d">Three laps of a night road that climbs, drops and turns — thread the traffic and drift the corners.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><span class="src">our code</span><a class="play" href="/play/night-circuit/">Play →</a></div>
 <div class="rate" data-rate="night-circuit" data-no-label="1" aria-label="Rate Night Circuit from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#4ed5ff" data-name="sky hop action &amp; reflex a paper glider over a sunset city: tap to lift, thread the towers, and ride the thermals. md nexa" data-cat="action" data-score="4.5">
+<div class="cover">
+<img src="/play/covers/sky-hop.jpg" alt="Screenshot of Sky Hop" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">S</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
+<h3><a href="/play/sky-hop/">Sky Hop</a></h3>
+<p class="d">A paper glider over a sunset city: tap to lift, thread the towers, and ride the thermals.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><span class="src">our code</span><a class="play" href="/play/sky-hop/">Play →</a></div>
+<div class="rate" data-rate="sky-hop" data-no-label="1" aria-label="Rate Sky Hop from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#4ed5ff" data-name="slice rush action &amp; reflex swipe through flying fruit, chain combos, and keep the blade away from the bombs. md nexa" data-cat="action" data-score="4.5">
+<div class="cover">
+<img src="/play/covers/slice-rush.jpg" alt="Screenshot of Slice Rush" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">S</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
+<h3><a href="/play/slice-rush/">Slice Rush</a></h3>
+<p class="d">Swipe through flying fruit, chain combos, and keep the blade away from the bombs.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><span class="src">our code</span><a class="play" href="/play/slice-rush/">Play →</a></div>
+<div class="rate" data-rate="slice-rush" data-no-label="1" aria-label="Rate Slice Rush from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#ffb454" data-name="turbo drift racing weave through traffic on a winding neon highway, bank nitro for the boost, and survive the pace. md nexa" data-cat="racing" data-score="4.5">
+<div class="cover">
+<img src="/play/covers/turbo-drift.jpg" alt="Screenshot of Turbo Drift" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">T</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Racing</span><span class="lic">Our code</span></p>
+<h3><a href="/play/turbo-drift/">Turbo Drift</a></h3>
+<p class="d">Weave through traffic on a winding neon highway, bank nitro for the boost, and survive the pace.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><span class="src">our code</span><a class="play" href="/play/turbo-drift/">Play →</a></div>
+<div class="rate" data-rate="turbo-drift" data-no-label="1" aria-label="Rate Turbo Drift from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#b79bff" data-name="gravity well puzzles slingshot the orb, let the planet bend its path, and reach the portal before your tries run out. md nexa" data-cat="puzzle" data-score="4.5">
+<div class="cover">
+<img src="/play/covers/gravity-well.jpg" alt="Screenshot of Gravity Well" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">G</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
+<h3><a href="/play/gravity-well/">Gravity Well</a></h3>
+<p class="d">Slingshot the orb, let the planet bend its path, and reach the portal before your tries run out.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><span class="src">our code</span><a class="play" href="/play/gravity-well/">Play →</a></div>
+<div class="rate" data-rate="gravity-well" data-no-label="1" aria-label="Rate Gravity Well from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#4ed5ff" data-name="brick breaker action &amp; reflex a paddle, a ball and a wall of neon. power-ups change the game; combos keep the score climbing. md nexa" data-cat="action" data-score="4.4">
+<div class="cover">
+<img src="/play/covers/brick-breaker.jpg" alt="Screenshot of Brick Breaker" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">B</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
+<h3><a href="/play/brick-breaker/">Brick Breaker</a></h3>
+<p class="d">A paddle, a ball and a wall of neon. Power-ups change the game; combos keep the score climbing.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.4 out of 5">★★★★☆<b>4.4</b></span><span class="src">our code</span><a class="play" href="/play/brick-breaker/">Play →</a></div>
+<div class="rate" data-rate="brick-breaker" data-no-label="1" aria-label="Rate Brick Breaker from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#b79bff" data-name="neon stack puzzles one tap drops a sliding block. land it clean, keep the tower thin, chase perfect hits. md nexa" data-cat="puzzle" data-score="4.4">
+<div class="cover">
+<img src="/play/covers/neon-stack.jpg" alt="Screenshot of Neon Stack" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">N</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
+<h3><a href="/play/neon-stack/">Neon Stack</a></h3>
+<p class="d">One tap drops a sliding block. Land it clean, keep the tower thin, chase perfect hits.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.4 out of 5">★★★★☆<b>4.4</b></span><span class="src">our code</span><a class="play" href="/play/neon-stack/">Play →</a></div>
+<div class="rate" data-rate="neon-stack" data-no-label="1" aria-label="Rate Neon Stack from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#b79bff" data-name="kalima puzzles حرف واحد في كل مرة، ست محاولات، وكلمات عربية من الحياة اليومية — لعبة كلمات عربية من صنعنا. md nexa" data-cat="puzzle" data-score="4.4">
+<div class="cover">
+<img src="/play/covers/kalima.jpg" alt="Screenshot of Kalima" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">K</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Puzzles</span><span class="lic">Our code</span></p>
+<h3><a href="/play/kalima/">Kalima</a></h3>
+<p class="d">حرف واحد في كل مرة، ست محاولات، وكلمات عربية من الحياة اليومية — لعبة كلمات عربية من صنعنا.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.4 out of 5">★★★★☆<b>4.4</b></span><span class="src">our code</span><a class="play" href="/play/kalima/">Play →</a></div>
+<div class="rate" data-rate="kalima" data-no-label="1" aria-label="Rate Kalima from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#ff5fd2" data-name="void patrol shooters drag to fly, let the ship fire by itself, and hold the line as the waves get meaner. md nexa" data-cat="shooter" data-score="4.4">
+<div class="cover">
+<img src="/play/covers/void-patrol.jpg" alt="Screenshot of Void Patrol" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">V</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Shooters</span><span class="lic">Our code</span></p>
+<h3><a href="/play/void-patrol/">Void Patrol</a></h3>
+<p class="d">Drag to fly, let the ship fire by itself, and hold the line as the waves get meaner.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.4 out of 5">★★★★☆<b>4.4</b></span><span class="src">our code</span><a class="play" href="/play/void-patrol/">Play →</a></div>
+<div class="rate" data-rate="void-patrol" data-no-label="1" aria-label="Rate Void Patrol from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#5be3c5" data-name="tic tac tactics strategy &amp; simulation nine squares, three difficulties, and an ai on hard that has never lost a game of tic-tac-toe. md nexa" data-cat="strategy" data-score="4.3">
+<div class="cover">
+<img src="/play/covers/tic-tac-tactics.jpg" alt="Screenshot of Tic Tac Tactics" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">T</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Strategy & simulation</span><span class="lic">Our code</span></p>
+<h3><a href="/play/tic-tac-tactics/">Tic Tac Tactics</a></h3>
+<p class="d">Nine squares, three difficulties, and an AI on hard that has never lost a game of tic-tac-toe.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.3 out of 5">★★★★☆<b>4.3</b></span><span class="src">our code</span><a class="play" href="/play/tic-tac-tactics/">Play →</a></div>
+<div class="rate" data-rate="tic-tac-tactics" data-no-label="1" aria-label="Rate Tic Tac Tactics from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#4ed5ff" data-name="pulse fighter action &amp; reflex punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy. md nexa" data-cat="action" data-score="4.3">
+<div class="cover">
+<img src="/play/covers/pulse-fighter.jpg" alt="Screenshot of Pulse Fighter" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">P</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Action & reflex</span><span class="lic">Our code</span></p>
+<h3><a href="/play/pulse-fighter/">Pulse Fighter</a></h3>
+<p class="d">Punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.3 out of 5">★★★★☆<b>4.3</b></span><span class="src">our code</span><a class="play" href="/play/pulse-fighter/">Play →</a></div>
+<div class="rate" data-rate="pulse-fighter" data-no-label="1" aria-label="Rate Pulse Fighter from 1 to 5"></div>
+</div>
+</article>
+<article class="card" style="--c:#ffd166" data-name="neon bowling sports drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest. md nexa" data-cat="sports" data-score="4.2">
+<div class="cover">
+<img src="/play/covers/neon-bowling.jpg" alt="Screenshot of Neon Bowling" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge">MD Nexa</span>
+<span class="ph" aria-hidden="true">N</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Sports</span><span class="lic">Our code</span></p>
+<h3><a href="/play/neon-bowling/">Neon Bowling</a></h3>
+<p class="d">Drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.2 out of 5">★★★★☆<b>4.2</b></span><span class="src">our code</span><a class="play" href="/play/neon-bowling/">Play →</a></div>
+<div class="rate" data-rate="neon-bowling" data-no-label="1" aria-label="Rate Neon Bowling from 1 to 5"></div>
 </div>
 </article>
 </div>
 </section>
 
 <section class="group" data-cat="action">
-<div class="group-head"><h2>Action & reflex</h2><span>18 games</span></div>
+<div class="group-head"><h2>Action & reflex</h2><span>12 games</span></div>
 <div class="grid">
-<article class="card" style="--c:#38e8ff" data-name="space miner action &amp; reflex fly a 3d mining craft, collect what you can, and stay out of trouble. mit" data-cat="action" data-score="3.0">
+<article class="card" style="--c:#4ed5ff" data-name="space miner action &amp; reflex fly a 3d mining craft, collect what you can, and stay out of trouble. mit" data-cat="action" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/space-miner.jpg" alt="Screenshot of Space Miner" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -393,7 +391,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="space-miner" data-no-label="1" aria-label="Rate Space Miner from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="block catcher action &amp; reflex a webgl reflex game: catch the falling blocks and keep the pile from winning. apache-2.0" data-cat="action" data-score="3.0">
+<article class="card" style="--c:#4ed5ff" data-name="block catcher action &amp; reflex a webgl reflex game: catch the falling blocks and keep the pile from winning. apache-2.0" data-cat="action" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/block-catcher.jpg" alt="Screenshot of Block Catcher" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -407,7 +405,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="block-catcher" data-no-label="1" aria-label="Rate Block Catcher from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="achtung, die kurve action &amp; reflex the multiplayer snake-in-a-tunnel classic, on the web: turn, trap your friends, don&#x27;t hit the wall. gpl-3.0" data-cat="action" data-score="4.0">
+<article class="card" style="--c:#4ed5ff" data-name="achtung, die kurve action &amp; reflex the multiplayer snake-in-a-tunnel classic, on the web: turn, trap your friends, don&#x27;t hit the wall. gpl-3.0" data-cat="action" data-score="4.0">
 <div class="cover">
 <img src="/play/covers/achtung-die-kurve.jpg" alt="Screenshot of Achtung, die Kurve" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -421,7 +419,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="achtung-die-kurve" data-no-label="1" aria-label="Rate Achtung, die Kurve from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="tuxocide action &amp; reflex a war between penguins in antarctica, played in the browser. mit" data-cat="action" data-score="3.0">
+<article class="card" style="--c:#4ed5ff" data-name="tuxocide action &amp; reflex a war between penguins in antarctica, played in the browser. mit" data-cat="action" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/tuxocide.jpg" alt="Screenshot of Tuxocide" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -435,7 +433,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="tuxocide" data-no-label="1" aria-label="Rate Tuxocide from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="snowball 2 action &amp; reflex a speed-run game in the spirit of a buzz-wire: guide the ball home without touching the edges. mit" data-cat="action" data-score="3.0">
+<article class="card" style="--c:#4ed5ff" data-name="snowball 2 action &amp; reflex a speed-run game in the spirit of a buzz-wire: guide the ball home without touching the edges. mit" data-cat="action" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/snowball-2.jpg" alt="Screenshot of Snowball 2" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -449,7 +447,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="snowball-2" data-no-label="1" aria-label="Rate Snowball 2 from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="snakeball action &amp; reflex a bright little arcade game about steering a growing ball without trapping yourself. mit" data-cat="action" data-score="3.0">
+<article class="card" style="--c:#4ed5ff" data-name="snakeball action &amp; reflex a bright little arcade game about steering a growing ball without trapping yourself. mit" data-cat="action" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/snakeball.jpg" alt="Screenshot of Snakeball" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -463,7 +461,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="snakeball" data-no-label="1" aria-label="Rate Snakeball from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="space huggers action &amp; reflex a roguelike platformer with destructible terrain, crammed into 13 kilobytes of javascript. gpl-3.0" data-cat="action" data-score="4.5">
+<article class="card" style="--c:#4ed5ff" data-name="space huggers action &amp; reflex a roguelike platformer with destructible terrain, crammed into 13 kilobytes of javascript. gpl-3.0" data-cat="action" data-score="4.5">
 <div class="cover">
 <img src="/play/covers/space-huggers.jpg" alt="Screenshot of Space Huggers" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -477,7 +475,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="space-huggers" data-no-label="1" aria-label="Rate Space Huggers from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="stack action &amp; reflex the tower-stacking reflex game in 3d — tap at the right moment, build the highest stack. mit" data-cat="action" data-score="3.5">
+<article class="card" style="--c:#4ed5ff" data-name="stack action &amp; reflex the tower-stacking reflex game in 3d — tap at the right moment, build the highest stack. mit" data-cat="action" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/stack.jpg" alt="Screenshot of Stack" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -491,7 +489,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="stack" data-no-label="1" aria-label="Rate Stack from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="zigzag action &amp; reflex stay on the wall as it zigzags away — a 3d twist on the one-button test of nerve. agpl-3.0" data-cat="action" data-score="3.5">
+<article class="card" style="--c:#4ed5ff" data-name="zigzag action &amp; reflex stay on the wall as it zigzags away — a 3d twist on the one-button test of nerve. agpl-3.0" data-cat="action" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/zigzag.jpg" alt="Screenshot of Zigzag" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -505,7 +503,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="zigzag" data-no-label="1" aria-label="Rate Zigzag from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="cross road action &amp; reflex a three.js take on the chicken-crossing-the-road game, with traffic and a sense of doom. mit" data-cat="action" data-score="3.5">
+<article class="card" style="--c:#4ed5ff" data-name="cross road action &amp; reflex a three.js take on the chicken-crossing-the-road game, with traffic and a sense of doom. mit" data-cat="action" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/cross-road.jpg" alt="Screenshot of Cross Road" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -519,7 +517,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="cross-road" data-no-label="1" aria-label="Rate Cross Road from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="astray action &amp; reflex a first-person webgl maze where you steer a marble out of a wooden labyrinth. no score, no timer — only the walls. unlicense" data-cat="action" data-score="4.5">
+<article class="card" style="--c:#4ed5ff" data-name="astray action &amp; reflex a first-person webgl maze where you steer a marble out of a wooden labyrinth. no score, no timer — only the walls. unlicense" data-cat="action" data-score="4.5">
 <div class="cover">
 <img src="/play/covers/astray.jpg" alt="Screenshot of Astray" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -533,7 +531,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="astray" data-no-label="1" aria-label="Rate Astray from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#38e8ff" data-name="clumsy bird action &amp; reflex the one-button flyer: tap to flap and slip between the pipes. a melonjs remake of the flappy classic. gpl-3.0" data-cat="action" data-score="3.5">
+<article class="card" style="--c:#4ed5ff" data-name="clumsy bird action &amp; reflex the one-button flyer: tap to flap and slip between the pipes. a melonjs remake of the flappy classic. gpl-3.0" data-cat="action" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/clumsy-bird.jpg" alt="Screenshot of Clumsy Bird" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -551,7 +549,7 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="shooter">
-<div class="group-head"><h2>Shooters</h2><span>22 games</span></div>
+<div class="group-head"><h2>Shooters</h2><span>21 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff5fd2" data-name="star battle shooters a polished spaceship shooter in plain canvas: dodge, fire, grab power-ups, chase the high score. mit" data-cat="shooter" data-score="4.0">
 <div class="cover">
@@ -851,7 +849,7 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="platformer">
-<div class="group-head"><h2>Platformers</h2><span>7 games</span></div>
+<div class="group-head"><h2>Platformers</h2><span>6 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff8a4c" data-name="tiny crate platformers a godot-made puzzle platformer about chucking crates — short, charming, playable in the tab. unlicense" data-cat="platformer" data-score="3.5">
 <div class="cover">
@@ -941,8 +939,22 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="racing">
-<div class="group-head"><h2>Racing</h2><span>5 games</span></div>
+<div class="group-head"><h2>Racing</h2><span>4 games</span></div>
 <div class="grid">
+<article class="card" style="--c:#ffb454" data-name="pelican coast ride racing a complete 3d game hosted here: a pelican on a bicycle down an endless coastal road, with coins, jumps, boosts, five cameras and 19 achievements. mit" data-cat="racing" data-score="4.6">
+<div class="cover">
+<img src="/play/covers/pelican-ride.jpg" alt="Screenshot of Pelican Coast Ride" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="badge os">Open source</span>
+<span class="ph" aria-hidden="true">P</span>
+</div>
+<div class="body">
+<p class="meta"><span class="kind">Racing</span><span class="lic">MIT</span></p>
+<h3><a href="/play/pelican-ride/" target="_blank" rel="noopener noreferrer">Pelican Coast Ride</a></h3>
+<p class="d">A complete 3D game hosted here: a pelican on a bicycle down an endless coastal road, with coins, jumps, boosts, five cameras and 19 achievements.</p>
+<div class="foot"><span class="stars" aria-label="MD Nexa score 4.6 out of 5">★★★★½<b>4.6</b></span><a class="src" href="https://github.com/liyue-aigc/pelican-ride" target="_blank" rel="noopener noreferrer">source</a><a class="play" href="/play/pelican-ride/" target="_blank" rel="noopener noreferrer">Play ↗</a></div>
+<div class="rate" data-rate="pelican-ride" data-no-label="1" aria-label="Rate Pelican Coast Ride from 1 to 5"></div>
+</div>
+</article>
 <article class="card" style="--c:#ffb454" data-name="drive mad racing a dependency-free arcade driving game: flat out, flip the car, try the next track. mit" data-cat="racing" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/drive-mad.jpg" alt="Screenshot of Drive Mad" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
@@ -989,7 +1001,7 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="puzzle">
-<div class="group-head"><h2>Puzzles</h2><span>26 games</span></div>
+<div class="group-head"><h2>Puzzles</h2><span>21 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#b79bff" data-name="2048 by gabriele cirulli puzzles the original open-source 2048 — merge the tiles, chase the 2048 square, restart in one tap. mit" data-cat="puzzle" data-score="4.5">
 <div class="cover">
@@ -1031,20 +1043,6 @@ footer a{color:#b9b3ff}
 <p class="d">Stack floors and windows as high as you can — a one-button canvas builder with a lovely score.</p>
 <div class="foot"><span class="stars" aria-label="MD Nexa score 4.0 out of 5">★★★★☆<b>4.0</b></span><a class="src" href="https://github.com/iamkun/tower_game" target="_blank" rel="noopener noreferrer">source</a><a class="play" href="https://iamkun.github.io/tower_game/" target="_blank" rel="noopener noreferrer">Play ↗</a></div>
 <div class="rate" data-rate="tower-game" data-no-label="1" aria-label="Rate Tower Game from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#b79bff" data-name="hexapipes puzzles rotate hexagonal pipes until every colour connects. generated boards, endless size options. mit" data-cat="puzzle" data-score="4.5">
-<div class="cover">
-<img src="/play/covers/hexapipes.jpg" alt="Screenshot of Hexapipes" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge os">Open source</span>
-<span class="ph" aria-hidden="true">H</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="lic">MIT</span></p>
-<h3><a href="https://hexapipes.vercel.app/hexagonal/5" target="_blank" rel="noopener noreferrer">Hexapipes</a></h3>
-<p class="d">Rotate hexagonal pipes until every colour connects. Generated boards, endless size options.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 4.5 out of 5">★★★★½<b>4.5</b></span><a class="src" href="https://github.com/gereleth/hexapipes" target="_blank" rel="noopener noreferrer">source</a><a class="play" href="https://hexapipes.vercel.app/hexagonal/5" target="_blank" rel="noopener noreferrer">Play ↗</a></div>
-<div class="rate" data-rate="hexapipes" data-no-label="1" aria-label="Rate Hexapipes from 1 to 5"></div>
 </div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="tessel puzzles place coloured tiles so that matching edges touch; small rules, surprisingly deep boards. gpl-3.0" data-cat="puzzle" data-score="4.0">
@@ -1847,9 +1845,9 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="cards">
-<div class="group-head"><h2>Cards & board</h2><span>19 games</span></div>
+<div class="group-head"><h2>Cards & board</h2><span>17 games</span></div>
 <div class="grid">
-<article class="card" style="--c:#7dd3fc" data-name="the royal game of ur cards &amp; board the four-thousand-year-old board game, beautifully implemented, with online play and ai. mit" data-cat="cards" data-score="4.5">
+<article class="card" style="--c:#7b8cf8" data-name="the royal game of ur cards &amp; board the four-thousand-year-old board game, beautifully implemented, with online play and ai. mit" data-cat="cards" data-score="4.5">
 <div class="cover">
 <img src="/play/covers/the-royal-game-of-ur.jpg" alt="Screenshot of The Royal Game of Ur" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1863,7 +1861,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="the-royal-game-of-ur" data-no-label="1" aria-label="Rate The Royal Game of Ur from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="connect four cards &amp; board connect four in canvas: local two-player or against the computer. mit" data-cat="cards" data-score="3.5">
+<article class="card" style="--c:#7b8cf8" data-name="connect four cards &amp; board connect four in canvas: local two-player or against the computer. mit" data-cat="cards" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/connect-four.jpg" alt="Screenshot of Connect Four" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1877,7 +1875,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="connect-four" data-no-label="1" aria-label="Rate Connect Four from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="chess cards &amp; board a complete javascript chess game — legal moves, castling, promotion, the lot. mit" data-cat="cards" data-score="3.5">
+<article class="card" style="--c:#7b8cf8" data-name="chess cards &amp; board a complete javascript chess game — legal moves, castling, promotion, the lot. mit" data-cat="cards" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/chess.jpg" alt="Screenshot of Chess" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1891,7 +1889,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="chess" data-no-label="1" aria-label="Rate Chess from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="mahjong solitaire cards &amp; board mahjong solitaire with many layouts, hints and a shuffle when you get stuck. mit" data-cat="cards" data-score="4.0">
+<article class="card" style="--c:#7b8cf8" data-name="mahjong solitaire cards &amp; board mahjong solitaire with many layouts, hints and a shuffle when you get stuck. mit" data-cat="cards" data-score="4.0">
 <div class="cover">
 <img src="/play/covers/mahjong-solitaire.jpg" alt="Screenshot of Mahjong Solitaire" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1905,7 +1903,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="mahjong-solitaire" data-no-label="1" aria-label="Rate Mahjong Solitaire from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="bugout go cards &amp; board play go in the browser against a bot or a friend, on boards from 9×9 to 19×19. mit" data-cat="cards" data-score="3.5">
+<article class="card" style="--c:#7b8cf8" data-name="bugout go cards &amp; board play go in the browser against a bot or a friend, on boards from 9×9 to 19×19. mit" data-cat="cards" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/bugout-go.jpg" alt="Screenshot of BUGOUT Go" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1919,7 +1917,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="bugout-go" data-no-label="1" aria-label="Rate BUGOUT Go from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="js igo cards &amp; board a clean go board with scoring and variations — a quiet, precise little app. bsd-2-clause" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="js igo cards &amp; board a clean go board with scoring and variations — a quiet, precise little app. bsd-2-clause" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/js-igo.jpg" alt="Screenshot of JS Igo" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1933,7 +1931,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="js-igo" data-no-label="1" aria-label="Rate JS Igo from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="othello cards &amp; board reversi/othello with a tidy interface and several difficulty levels. gpl-3.0" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="othello cards &amp; board reversi/othello with a tidy interface and several difficulty levels. gpl-3.0" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/othello.jpg" alt="Screenshot of Othello" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1947,7 +1945,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="othello" data-no-label="1" aria-label="Rate Othello from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="555 gomoku cards &amp; board first-person 3d gomoku in pure html, css and svg — five in a row, with a twist. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="555 gomoku cards &amp; board first-person 3d gomoku in pure html, css and svg — five in a row, with a twist. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/555-gomoku.jpg" alt="Screenshot of 555 Gomoku" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1961,7 +1959,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="555-gomoku" data-no-label="1" aria-label="Rate 555 Gomoku from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="hex chess cards &amp; board chess on a hexagonal board: same pieces, entirely new geometry to learn. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="hex chess cards &amp; board chess on a hexagonal board: same pieces, entirely new geometry to learn. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/hex-chess.jpg" alt="Screenshot of Hex Chess" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1975,7 +1973,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="hex-chess" data-no-label="1" aria-label="Rate Hex Chess from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="quarto cards &amp; board the elegant four-in-a-row game where you choose the piece your opponent must play. agpl-3.0" data-cat="cards" data-score="3.5">
+<article class="card" style="--c:#7b8cf8" data-name="quarto cards &amp; board the elegant four-in-a-row game where you choose the piece your opponent must play. agpl-3.0" data-cat="cards" data-score="3.5">
 <div class="cover">
 <img src="/play/covers/quarto.jpg" alt="Screenshot of Quarto" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -1989,7 +1987,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="quarto" data-no-label="1" aria-label="Rate Quarto from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="kingdomino 3d cards &amp; board kingdomino in 3d against the computer — draft tiles, grow your kingdom. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="kingdomino 3d cards &amp; board kingdomino in 3d against the computer — draft tiles, grow your kingdom. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/kingdomino-3d.jpg" alt="Screenshot of Kingdomino 3D" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2003,7 +2001,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="kingdomino-3d" data-no-label="1" aria-label="Rate Kingdomino 3D from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="baghchal cards &amp; board the nepali tiger-and-goats board game, with an ai that actually tries. bsd-3-clause" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="baghchal cards &amp; board the nepali tiger-and-goats board game, with an ai that actually tries. bsd-3-clause" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/baghchal.jpg" alt="Screenshot of Baghchal" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2017,7 +2015,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="baghchal" data-no-label="1" aria-label="Rate Baghchal from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="klondike cards &amp; board klondike solitaire, touch-friendly and playable without an account. isc" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="klondike cards &amp; board klondike solitaire, touch-friendly and playable without an account. isc" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/klondike.jpg" alt="Screenshot of Klondike" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2031,7 +2029,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="klondike" data-no-label="1" aria-label="Rate Klondike from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="solitaire cards &amp; board a phaser 3 solitaire with drag-and-drop cards and a working undo. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="solitaire cards &amp; board a phaser 3 solitaire with drag-and-drop cards and a working undo. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/solitaire.jpg" alt="Screenshot of Solitaire" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2045,7 +2043,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="solitaire" data-no-label="1" aria-label="Rate Solitaire from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="scopa cards &amp; board the italian card game scopa, with a computer opponent to learn against. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="scopa cards &amp; board the italian card game scopa, with a computer opponent to learn against. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/scopa.jpg" alt="Screenshot of Scopa" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2059,21 +2057,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="scopa" data-no-label="1" aria-label="Rate Scopa from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="memory match cards &amp; board flip the cards, remember the pairs, beat your own time. mit" data-cat="cards" data-score="3.0">
-<div class="cover">
-<img src="/play/covers/memory-match.jpg" alt="Screenshot of Memory Match" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="badge os">Open source</span>
-<span class="ph" aria-hidden="true">M</span>
-</div>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="lic">MIT</span></p>
-<h3><a href="https://flipcard.prathameshdhande.com/" target="_blank" rel="noopener noreferrer">Memory Match</a></h3>
-<p class="d">Flip the cards, remember the pairs, beat your own time.</p>
-<div class="foot"><span class="stars" aria-label="MD Nexa score 3.0 out of 5">★★★☆☆<b>3.0</b></span><a class="src" href="https://github.com/PrathameshDhande22/Flip-Card-Memory-Game" target="_blank" rel="noopener noreferrer">source</a><a class="play" href="https://flipcard.prathameshdhande.com/" target="_blank" rel="noopener noreferrer">Play ↗</a></div>
-<div class="rate" data-rate="memory-match" data-no-label="1" aria-label="Rate Memory Match from 1 to 5"></div>
-</div>
-</article>
-<article class="card" style="--c:#7dd3fc" data-name="alchemy with friends cards &amp; board an online fill-in-the-blank party game to play with friends in a room. mit" data-cat="cards" data-score="3.0">
+<article class="card" style="--c:#7b8cf8" data-name="alchemy with friends cards &amp; board an online fill-in-the-blank party game to play with friends in a room. mit" data-cat="cards" data-score="3.0">
 <div class="cover">
 <img src="/play/covers/alchemy-with-friends.jpg" alt="Screenshot of Alchemy with Friends" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2087,7 +2071,7 @@ footer a{color:#b9b3ff}
 <div class="rate" data-rate="alchemy-with-friends" data-no-label="1" aria-label="Rate Alchemy with Friends from 1 to 5"></div>
 </div>
 </article>
-<article class="card" style="--c:#7dd3fc" data-name="tic-tac-toe cards &amp; board tic-tac-toe against an unbeatable minimax opponent — good for learning the limits of a perfect game. mit" data-cat="cards" data-score="2.5">
+<article class="card" style="--c:#7b8cf8" data-name="tic-tac-toe cards &amp; board tic-tac-toe against an unbeatable minimax opponent — good for learning the limits of a perfect game. mit" data-cat="cards" data-score="2.5">
 <div class="cover">
 <img src="/play/covers/tic-tac-toe.jpg" alt="Screenshot of Tic-Tac-Toe" loading="lazy" decoding="async" width="480" height="480" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="badge os">Open source</span>
@@ -2363,7 +2347,7 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="sports">
-<div class="group-head"><h2>Sports</h2><span>5 games</span></div>
+<div class="group-head"><h2>Sports</h2><span>4 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ffd166" data-name="classic pool sports eight-ball pool with real physics, aim assist and a computer opponent. mit" data-cat="sports" data-score="4.0">
 <div class="cover">
@@ -2425,7 +2409,7 @@ footer a{color:#b9b3ff}
 </section>
 
 <section class="group" data-cat="learn">
-<div class="group-head"><h2>Learning & quizzes</h2><span>12 games</span></div>
+<div class="group-head"><h2>Learning & quizzes</h2><span>11 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#8fb8ff" data-name="k8s games learning &amp; quizzes learn kubernetes by playing: deploy pods, fix crash loops, and type real commands. apache-2.0" data-cat="learn" data-score="3.5">
 <div class="cover">
@@ -2586,12 +2570,10 @@ footer a{color:#b9b3ff}
 
 <p class="empty" id="empty" hidden>Nothing matches that — try a shorter word, or “All”.</p>
 
-<p class="note"><b>How the arcade works, and why it is legal.</b> Our own games are served from this site. Every other card is a link, not a copy: pressing play opens the author’s own page, so you always get their latest build, their credit and their licence — MIT, Apache, GPL, AGPL, MPL, BSD or public domain, as shown on the card. The thumbnails are screenshots of those same pages, kept here so the index loads fast. If a game goes offline, or you are an author and would like a card removed, write to us and we will take it down the same day.</p>
-
-<p class="note"><b>The stars are in two places, and they mean different things.</b> The gold score next to a card is our own editorial rating. The star row underneath is for players: tap it to rate the game out of five. One vote per device, re-voting replaces your old score, and the average appears as soon as people start voting.</p>
+<p class="note"><b>How the arcade works, and why it is legal.</b> Our own games are served from this site. Every other card is a link, not a copy: pressing play opens the author’s own page, so you always get their latest build, their credit and their licence — MIT, Apache, GPL, AGPL, MPL, BSD or public domain, as shown on the card. The small screenshots are thumbnails of those same pages, kept here so the index loads fast, and each card links to the project’s source code. We leave out games that can only be downloaded, and anything that reuses another company’s characters or worlds. If a game goes offline, or you are an author and would like a card removed, write to us and we will take it down the same day.</p>
 
 <footer>
-  Made by <a href="/">MD Nexa</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
+  Made by <a href="/">MD Nexa</a> · all our apps on <a href="/products/">one page</a> · the source of our own games, plus three more, is the <a href="https://nexa1.gumroad.com/l/game-kit">Game Kit</a>. Free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
 </footer>
 </main>
 <script>(function(){
@@ -2612,9 +2594,9 @@ chips.forEach(function(c){c.addEventListener('click',function(){
   cat=c.getAttribute('data-cat');
   chips.forEach(function(x){x.setAttribute('aria-pressed', x===c ? 'true':'false');});
   render();
+  window.scrollTo({top:0,behavior:'smooth'});
 });});
 render();
 })();</script>
-<script src="/play/ratings.js" defer></script>
 </body>
 </html>
