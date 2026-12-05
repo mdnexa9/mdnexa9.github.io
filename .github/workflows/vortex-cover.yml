@@ -1,0 +1,37 @@
+name: Neon Vortex cover
+
+# A cover of the tunnel actually being flown, for the arcade card and the hero
+# image on the game page.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image tools
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Capture the cover
+        run: python .github/scripts/vortex_cover.py
+      - name: Commit the cover
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers/neon-vortex.jpg
+          if git diff --cached --quiet; then echo "cover unchanged"; exit 0; fi
+          git pull --rebase --autostash
+          git commit -m "Real in-game cover for Neon Vortex [cover-bot]"
+          git push
