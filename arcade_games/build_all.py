@@ -5,10 +5,11 @@ build.py is the renderer (markup, JSON-LD, widget slots); games.py is the
 copy and configuration. Keeping them apart means adding a game touches only
 games.py and js/<slug>.js.
 
-memory3d.py and hexapipes3d.py change the game list after the batch files are
-loaded (one replaces an entry, one adds a game that was never ours before), and
-play_size.py replaces the stage sizing rule, so a rebuilt game and a layout fix
-do not need edits inside the files that hold the other games.
+memory3d.py, hexapipes3d.py and pelican3d.py change the game list after the
+batch files are loaded (one replaces an entry, one adds a game that was never
+ours before, one hosts an open-source game), and play_size.py replaces the
+stage sizing rule, so a rebuilt game and a layout fix do not need edits inside
+the files that hold the other games.
 
 Run:  python3 arcade_games/build_all.py
 """
@@ -25,6 +26,7 @@ import games_batch4  # noqa: E402
 import games_batch5  # noqa: E402
 import hexapipes3d  # noqa: E402
 import memory3d  # noqa: E402
+import pelican3d  # noqa: E402
 import play_layout  # noqa: E402
 import play_size  # noqa: E402
 import play_ui  # noqa: E402
@@ -35,6 +37,7 @@ play_layout.apply(build)
 play_ui.apply(build)
 memory3d.apply(build)
 hexapipes3d.apply(build)
+pelican3d.apply(build)
 play_size.apply(build)
 
 if __name__ == '__main__':
