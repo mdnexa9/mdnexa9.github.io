@@ -1,6 +1,6 @@
 [
  {
-  "title": "Nexa Dodge",
+  "title": "Neon Dodge",
   "slug": "dodge",
   "url": "/play/dodge/",
   "license": "MD Nexa",
@@ -595,19 +595,6 @@
   "category": "action",
   "score": 3.0,
   "blurb": "A WebGL reflex game: catch the falling blocks and keep the pile from winning.",
-  "own": false
- },
- {
-  "title": "Snack Hole",
-  "slug": "snack-hole",
-  "url": "https://samadipour.github.io/snack-hole-game/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/SamadiPour/snack-hole-game",
-  "author": "SamadiPour",
-  "category": "action",
-  "score": 4.0,
-  "blurb": "Steer a hole through a low-poly city and swallow everything smaller than you. Absurdly more-ish.",
   "own": false
  },
  {
