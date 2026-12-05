@@ -26,6 +26,19 @@
   "own": true
  },
  {
+  "title": "Pipeworks 3D",
+  "slug": "hexapipes",
+  "url": "/play/hexapipes/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.6,
+  "blurb": "A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains.",
+  "own": true
+ },
+ {
   "title": "Memory Grid 3D",
   "slug": "memory-grid",
   "url": "/play/memory-grid/",
@@ -270,19 +283,6 @@
   "category": "puzzle",
   "score": 4.0,
   "blurb": "Stack floors and windows as high as you can — a one-button canvas builder with a lovely score.",
-  "own": false
- },
- {
-  "title": "Hexapipes",
-  "slug": "hexapipes",
-  "url": "https://hexapipes.vercel.app/hexagonal/5",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/gereleth/hexapipes",
-  "author": "gereleth",
-  "category": "puzzle",
-  "score": 4.5,
-  "blurb": "Rotate hexagonal pipes until every colour connects. Generated boards, endless size options.",
   "own": false
  },
  {
