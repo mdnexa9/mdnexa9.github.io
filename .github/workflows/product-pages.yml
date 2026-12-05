@@ -1,10 +1,8 @@
 name: Product pages, covers and /where/
 
-# Builds the four product pages, the /where/ page and the five catalogue covers,
-# then patches the catalogue, the store pages, the footers and the sitemap.
-# Also fixes the share image and the search copy on the two play pages, and keeps
-# each sitemap lastmod equal to the day its page last changed.
-# Idempotent: the second run finds nothing to change.
+# Builds the product pages, /where/ and the catalogue covers, patches the
+# catalogue, store, footers and sitemap, redraws the icon set, links it, and adds
+# the homepage structured data. Idempotent: the second run changes nothing.
 
 on:
   push:
@@ -39,13 +37,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Pillow for the icon set
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+
       - name: Build
         run: python3 .github/scripts/pp_build.py
 
       - name: Play pages (share image and the unblocked answer)
         run: python3 .github/scripts/pp_play_seo.py
 
-      - name: Sitemap dates from git history
+      - name: Icons
+        run: python3 .github/scripts/pp_icons.py
+
+      - name: Brand links and structured data
+        run: python3 .github/scripts/pp_brand.py
+
+      - name: Sitemap from the files and their history
         run: python3 .github/scripts/pp_sitemap_dates.py
 
       - name: Commit the result
@@ -59,7 +66,7 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "Product pages, catalogue covers and a /where/ page"
+          git commit -m "Product pages, icons, sitemap and the /where/ page"
           git push
 
       - name: Tell the search engines
