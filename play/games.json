@@ -234,6 +234,19 @@
   "own": false
  },
  {
+  "title": "Pelican Coast Ride",
+  "slug": "pelican-ride",
+  "url": "/play/pelican-ride/",
+  "license": "MIT",
+  "license_full": "MIT",
+  "repo": "https://github.com/liyue-aigc/pelican-ride",
+  "author": "liyue-aigc",
+  "category": "racing",
+  "score": 4.6,
+  "blurb": "A complete 3D game hosted here: a pelican on a bicycle down an endless coastal road, with coins, jumps, boosts, five cameras and 19 achievements.",
+  "own": false
+ },
+ {
   "title": "Metronomicon",
   "slug": "metronomicon",
   "url": "https://marcozorn.github.io/Metronomicon/",

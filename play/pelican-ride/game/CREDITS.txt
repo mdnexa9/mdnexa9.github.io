@@ -1,0 +1,9 @@
+Pelican Ride (Pelican Coast Ride)
+Copyright (c) 2026 liyue-aigc
+MIT License — the full text is in LICENSE next to this file.
+Source: https://github.com/liyue-aigc/pelican-ride (commit 05da7be)
+
+Modifications by MD Nexa (December 2026): the user interface was translated
+from Chinese to English, and a posted run is also sent to the shared MD Nexa
+arcade leaderboard. The game code, art and audio are unchanged. Every asset is
+generated in code; the build makes no external request at run time.

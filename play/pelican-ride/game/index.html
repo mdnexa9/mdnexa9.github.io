@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#a9dcf0">
+<meta name="description" content="Pelican Coast Ride — a 3D endless coastal cycling game. Three.js + WebGL2.">
+<meta property="og:title" content="Pelican Coast Ride">
+<meta property="og:description" content="One pelican, one bicycle, and a coastal road with no end.">
+<meta property="og:image" content="./preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>Pelican Coast Ride</title>
+<style>
+  :root{
+    --ink:#16344d;
+    --ink-soft:#5b7d99;
+    --sea:#0e8fd6;
+    --sea-deep:#0b6aa8;
+    --gold:#ffb703;
+    --gold-deep:#e08600;
+    --coral:#ff6b6b;
+    --mint:#2ec4a6;
+    --paper:#fffdf6;
+    --glass:rgba(255,253,246,.88);
+    --shadow:0 10px 26px rgba(20,70,110,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#a9dcf0;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+  #app{position:relative;width:100vw;height:100dvh;overflow:hidden}
+  #game{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #game:active{cursor:grabbing}
+  .hidden{display:none!important}
+
+  #grade{position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:radial-gradient(ellipse 62% 48% at 70% 20%,rgba(255,226,164,.22),transparent 72%),
+               linear-gradient(to bottom,rgba(255,248,225,.09),transparent 38%,rgba(12,52,80,.11));
+    mix-blend-mode:soft-light}
+  #vignette{position:absolute;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(8,38,62,.30) 100%)}
+  #speedlines{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;
+    background:repeating-conic-gradient(from 0deg at 50% 52%,transparent 0deg 8deg,rgba(255,255,255,.30) 8deg 8.7deg,transparent 8.7deg 17deg);
+    -webkit-mask-image:radial-gradient(circle at 50% 52%,transparent 24%,#000 78%);
+    mask-image:radial-gradient(circle at 50% 52%,transparent 24%,#000 78%);
+    transition:opacity .18s linear}
+  #flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6;background:#ff4d4d;transition:opacity .4s ease-out}
+  #damage{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:7;
+    background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(220,45,55,.68) 100%)}
+  #float-layer{position:absolute;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+  .float-text{position:absolute;font-size:20px;font-weight:900;color:#ffb703;
+    -webkit-text-stroke:1px rgba(150,80,0,.35);
+    text-shadow:0 2px 8px rgba(8,40,60,.45);white-space:nowrap;
+    animation:floatUp .9s ease-out forwards}
+  @keyframes floatUp{from{transform:translate(-50%,0) scale(.7);opacity:1}
+    25%{transform:translate(-50%,-18px) scale(1.15)}
+    to{transform:translate(-50%,-60px) scale(1);opacity:0}}
+
+  /* 撒花 */
+  .confetti{position:absolute;top:-16px;width:10px;height:14px;border-radius:3px;pointer-events:none;
+    animation:confettiFall var(--dur,2.6s) cubic-bezier(.25,.55,.45,1) forwards}
+  @keyframes confettiFall{
+    0%{transform:translate3d(0,-10px,0) rotate(0);opacity:1}
+    80%{opacity:1}
+    100%{transform:translate3d(var(--dx,0),106vh,0) rotate(var(--spin,720deg));opacity:0}}
+
+  #intro-text{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:22;
+    pointer-events:none;opacity:0;font-size:46px;font-weight:900;color:#fff;letter-spacing:.2em;
+    text-shadow:0 3px 0 rgba(11,106,168,.5),0 10px 30px rgba(10,60,100,.5)}
+  #intro-text.show{animation:introPop 1.15s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes introPop{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-6deg)}
+    18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
+    30%{transform:translate(-50%,-50%) scale(1)}
+    70%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-60%) scale(1.05)}}
+
+  /* ---------- 成就 toast ---------- */
+  #toasts{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    z-index:26;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(370px,86vw)}
+  .toast{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;
+    background:linear-gradient(135deg,#14456e,#0f5f92);
+    border:2px solid rgba(255,183,3,.75);border-left:6px solid var(--gold);
+    border-radius:18px;color:#fff;box-shadow:0 6px 0 rgba(120,80,0,.35),0 14px 34px rgba(6,34,56,.4);
+    animation:toastIn .5s cubic-bezier(.2,1.5,.35,1)}
+  .toast.out{animation:toastOut .45s ease-in forwards}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.95)}}
+  .toast-icon{font-size:26px;line-height:1;flex:none;background:rgba(255,183,3,.2);
+    border-radius:12px;padding:6px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+  .toast-body{min-width:0}
+  .toast-title{font-size:14px;font-weight:800;letter-spacing:.02em}
+  .toast-title em{font-style:normal;color:var(--gold);margin-right:4px}
+  .toast-desc{font-size:12px;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- HUD：贴纸卡片 ---------- */
+  #hud{position:absolute;inset:0;z-index:10;pointer-events:none}
+  .hud-top{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .stats{display:flex;gap:9px;flex-wrap:wrap}
+  .stat{display:flex;align-items:center;gap:9px;background:var(--paper);border:2.5px solid #fff;
+    border-radius:18px;padding:6px 14px 6px 8px;min-width:80px;
+    box-shadow:0 5px 0 rgba(20,70,110,.10),var(--shadow)}
+  .stat:nth-child(1){transform:rotate(-1.6deg)}
+  .stat:nth-child(2){transform:rotate(1.3deg)}
+  .stat:nth-child(3){transform:rotate(-1deg)}
+  .stat svg{width:30px;height:30px;flex:none;background:#fff3d2;border:2px solid #ffe1a0;
+    border-radius:11px;padding:4px}
+  .stat:nth-child(3) svg{background:#e5f5ff;border-color:#c4e6fa}
+  .stat-label{font-size:10px;color:var(--ink-soft);letter-spacing:.1em;font-weight:700}
+  .stat-value{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--ink)}
+  .hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .hearts{display:flex;gap:4px;background:var(--paper);border:2.5px solid #fff;
+    border-radius:99px;padding:5px 12px;box-shadow:0 5px 0 rgba(20,70,110,.10),var(--shadow)}
+  .heart{font-size:19px;line-height:1;color:#f4534d;text-shadow:0 1px 2px rgba(120,20,20,.18);
+    transition:transform .18s,color .18s;animation:heartPulse 2.4s ease-in-out infinite}
+  .heart:nth-child(2){animation-delay:.25s}
+  .heart:nth-child(3){animation-delay:.5s}
+  @keyframes heartPulse{0%,100%{transform:scale(1)}10%{transform:scale(1.2)}20%{transform:scale(1)}}
+  .heart.empty{color:rgba(70,100,120,.28);text-shadow:none;transform:scale(.86);animation:none}
+  .combo{background:linear-gradient(135deg,#ffc233,#fb8500);color:#fff;border:2px solid rgba(255,255,255,.65);
+    border-radius:99px;padding:5px 15px;font-size:13px;font-weight:800;transform:rotate(-2deg);
+    box-shadow:0 4px 0 rgba(170,90,0,.4),0 8px 18px rgba(255,140,30,.35)}
+  .powerup{background:linear-gradient(135deg,#2ec4d8,#1298b8);color:#fff;border:2px solid rgba(255,255,255,.6);
+    border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;
+    box-shadow:0 4px 0 rgba(10,90,110,.4)}
+  .hud-btns{display:flex;gap:8px;pointer-events:auto}
+  .chip{background:var(--paper);border:2.5px solid #fff;border-radius:14px;
+    padding:8px 13px;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;
+    box-shadow:0 4px 0 rgba(20,70,110,.10),var(--shadow);transition:transform .1s}
+  .chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,70,110,.1)}
+  #btn-sound{padding:8px 10px;font-size:15px}
+  #hint{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 100px);left:14px;
+    max-width:min(430px,80vw);background:rgba(255,253,246,.8);border:2px solid rgba(255,255,255,.8);
+    border-radius:12px;padding:6px 12px;font-size:11px;line-height:1.7;color:var(--ink-soft)}
+  #hint b{color:var(--ink);font-weight:700}
+  .hud-bottom{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);width:min(400px,74vw)}
+  .energy-track{height:16px;border-radius:99px;background:rgba(255,253,246,.6);
+    border:2.5px solid #fff;overflow:hidden;box-shadow:0 4px 0 rgba(20,70,110,.10),var(--shadow)}
+  #energy-fill{height:100%;width:60%;border-radius:99px;
+    background:repeating-linear-gradient(-45deg,#ffd36b 0 10px,#ffb703 10px 20px);
+    transition:width .09s linear;position:relative}
+  #energy-fill.boost{background:repeating-linear-gradient(-45deg,#ff9e1f 0 10px,#ff6b35 10px 20px);
+    box-shadow:0 0 14px rgba(255,140,40,.6);animation:stripeMove .45s linear infinite}
+  @keyframes stripeMove{to{background-position:28px 0}}
+  .energy-label{margin:7px auto 0;width:max-content;text-align:center;font-size:11px;font-weight:700;color:var(--ink);
+    background:rgba(255,253,246,.92);border:2px solid #fff;border-radius:99px;padding:3px 13px;
+    box-shadow:0 3px 10px rgba(20,70,110,.14)}
+  .energy-label span{opacity:.65;font-weight:600}
+
+  /* ---------- 触控 ---------- */
+  #touch{position:absolute;inset:0;z-index:12;pointer-events:none;display:none}
+  .touch-pad{position:absolute;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;gap:12px}
+  .touch-pad.left{left:20px}
+  .touch-pad.right{right:20px}
+  .tbtn{pointer-events:auto;width:70px;height:70px;border-radius:50%;border:2.5px solid #fff;
+    background:rgba(255,253,246,.9);color:var(--ink);font-size:25px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 5px 0 rgba(20,70,110,.14),0 8px 18px rgba(10,60,90,.2)}
+  .tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,70,110,.14)}
+  .tbtn.small{font-size:14px;width:76px;height:76px}
+  .tbtn.jump{background:#ffedbe;color:#8a5a10}
+  .tbtn.active{background:#0e8fd6;color:#fff}
+  @media (pointer:coarse){#touch{display:block}}
+
+  /* ---------- 全屏面板 ---------- */
+  .screen{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(9,48,72,.34);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .panel{width:min(580px,100%);max-height:92dvh;overflow:auto;background:var(--paper);
+    border:3px solid #fff;border-radius:30px;padding:28px 32px;position:relative;
+    box-shadow:0 10px 0 rgba(255,183,3,.35),0 26px 80px rgba(8,50,80,.35);text-align:center;
+    animation:panelIn .45s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes panelIn{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+  .menu-logo{width:78px;height:78px;margin:0 auto 8px;display:block;
+    filter:drop-shadow(0 8px 14px rgba(20,70,110,.25));
+    animation:logoBob 2.6s ease-in-out infinite}
+  @keyframes logoBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+  .eyebrow{display:inline-block;background:#e6f6ff;color:var(--sea-deep);border:2px solid #c8e8f9;
+    border-radius:99px;padding:4px 15px;font-size:11px;font-weight:800;letter-spacing:.2em;margin-bottom:10px}
+  h1{margin:0 0 8px;font-size:34px;font-weight:900;letter-spacing:.03em;
+    background:linear-gradient(100deg,var(--sea-deep) 10%,var(--sea) 45%,#ff9e1f 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(255,255,255,.9))}
+  #menu h1{animation:titleWiggle 3.2s ease-in-out infinite}
+  @keyframes titleWiggle{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+  .sub{margin:0 0 18px;font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:left;margin-bottom:14px}
+  .rules div{background:#eef8ff;border:2px solid #d8ecfa;border-radius:16px;padding:9px 12px}
+  .rules div:nth-child(2){background:#fff7e3;border-color:#ffe3ab}
+  .rules div:nth-child(3){background:#eafaf2;border-color:#c4ecd9}
+  .rules div:nth-child(4){background:#ffeff0;border-color:#ffd4d6}
+  .rules div:nth-child(5){background:#f3f0ff;border-color:#ddd4fb}
+  .rules b{display:block;font-size:13px;color:var(--ink);font-weight:800}
+  .rules span{font-size:12px;color:var(--ink-soft)}
+  .tip{font-size:12px;color:var(--ink-soft);line-height:1.7;margin:0 0 18px}
+  .row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  /* 糖果按钮 */
+  .btn{border:0;border-radius:16px;padding:14px 30px;font-size:16px;font-weight:800;letter-spacing:.05em;
+    cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(150,80,0,.3);
+    background:linear-gradient(180deg,#ffc93c,#ff9e1f);
+    box-shadow:0 5px 0 #d97f06,0 12px 24px rgba(255,158,31,.35);
+    transition:transform .1s,box-shadow .1s,filter .15s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d97f06,0 6px 14px rgba(255,158,31,.3)}
+  .btn.ghost{background:#fff;color:var(--sea-deep);text-shadow:none;
+    border:2.5px solid #cfe9f7;box-shadow:0 5px 0 rgba(11,106,168,.22),0 10px 20px rgba(20,70,110,.10)}
+  .btn.ghost:hover{transform:translateY(-2px)}
+  .btn.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(11,106,168,.22)}
+  .best{font-size:13px;color:var(--ink-soft);font-weight:600}
+  .best b{font-size:18px;color:var(--gold-deep);font-weight:900}
+  .summary-line{margin-top:14px;font-size:12px;color:var(--ink-soft)}
+  .result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .result div{background:#eef8ff;border:2px solid #dcedfa;border-radius:18px;padding:14px 8px}
+  .result div:first-child{background:#fff3d1;border-color:#ffe1a0}
+  .result span{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+  .result b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+  .best-line{font-size:13px;color:var(--ink-soft);margin:0 0 14px}
+  .best-line b{color:var(--ink);font-size:16px}
+  #new-best{display:inline-block;margin-left:8px;background:linear-gradient(135deg,#ffc233,#ff8a1e);color:#fff;
+    border-radius:99px;padding:3px 11px;font-size:11px;font-weight:800;
+    box-shadow:0 3px 0 rgba(170,90,0,.4);animation:bestFlash .9s ease-in-out infinite}
+  @keyframes bestFlash{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.14) rotate(2deg)}}
+  #rotate-hint{position:absolute;z-index:20;top:calc(max(14px,env(safe-area-inset-top)) + 148px);
+    left:50%;transform:translateX(-50%);background:rgba(13,63,95,.88);color:#fff;
+    font-size:12px;border-radius:99px;padding:8px 16px;pointer-events:none;white-space:nowrap}
+  @media (orientation:landscape){#rotate-hint{display:none}}
+
+  /* ---------- 结算：成就与存名 ---------- */
+  .r-achv-title{font-size:12px;font-weight:800;color:var(--gold-deep);letter-spacing:.06em;margin:2px 0 8px}
+  .achv-chip{display:inline-block;margin:0 5px 6px 0;background:#fff3d1;
+    border:2px solid #ffd36b;color:#8a5f10;border-radius:99px;
+    padding:4px 13px;font-size:12px;font-weight:800}
+  #name-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    margin:6px 0 14px}
+  #player-name{border:2.5px solid #bfe2f5;border-radius:14px;padding:10px 14px;
+    font-size:14px;width:150px;text-align:center;outline:none;color:var(--ink);
+    background:#f2faff;font-family:inherit;font-weight:700}
+  #player-name:focus{border-color:var(--sea)}
+  #btn-save-score{padding:11px 18px;font-size:13px}
+  #r-rank{margin:0 0 14px;font-size:13px;font-weight:800;color:var(--gold-deep)}
+
+  /* ---------- 排行榜 ---------- */
+  #screen-board,#screen-achv{z-index:38}
+  #screen-board .panel,#screen-achv .panel{display:flex;flex-direction:column;overflow:hidden}
+  #screen-board .board-list,#screen-achv .achv-list{flex:1;min-height:0;overflow:auto;padding-right:4px}
+  .board-list{margin:14px 0 18px;text-align:left}
+  .board-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;
+    background:#eef8ff;border:2px solid #e2f1fb;margin-bottom:7px}
+  .board-row.top{background:linear-gradient(90deg,#ffedbe,#fff9e8);
+    border-color:#ffd36b;transform:rotate(-.5deg)}
+  .board-rank{width:34px;font-size:19px;font-weight:900;color:var(--ink-soft);text-align:center;flex:none}
+  .board-row.top .board-rank{font-size:21px}
+  .board-name{font-size:14px;font-weight:800;color:var(--ink);max-width:120px;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .board-sub{flex:1;font-size:11px;color:var(--ink-soft);text-align:left;min-width:0;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .board-score{font-size:17px;font-weight:900;color:var(--sea-deep);font-variant-numeric:tabular-nums;flex:none}
+  .board-empty{text-align:center;padding:34px 10px;color:var(--ink-soft);font-size:13px;line-height:2}
+
+  /* ---------- 成就面板 ---------- */
+  #achv-count{font-size:13px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+  .achv-list{margin:14px 0 16px;text-align:left;display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
+  .achv{display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:16px;
+    background:#f0f7fc;border:2px solid transparent;filter:grayscale(1);opacity:.62}
+  .achv.done{filter:none;opacity:1;background:linear-gradient(135deg,#fff3d1,#fffaf0);
+    border-color:#ffd36b}
+  .achv-icon{font-size:28px;line-height:1;flex:none}
+  .achv-info{flex:1;min-width:0}
+  .achv-name{font-size:14px;font-weight:800;color:var(--ink)}
+  .achv-desc{font-size:11.5px;color:var(--ink-soft);margin:2px 0 6px}
+  .achv-bar{height:6px;border-radius:99px;background:#e0edf6;overflow:hidden}
+  .achv-bar i{display:block;height:100%;border-radius:99px;
+    background:repeating-linear-gradient(-45deg,#ffd36b 0 8px,#ffb703 8px 16px);transition:width .3s}
+  .achv-stat{flex:none;font-size:11px;font-weight:800;color:var(--ink-soft);min-width:76px;text-align:right}
+  .achv.done .achv-stat{color:var(--gold-deep)}
+
+  @media (max-height:660px){
+    .panel{padding:16px 22px}h1{font-size:24px}
+    .menu-logo{width:52px;height:52px;margin-bottom:2px}
+    .rules{gap:6px;margin-bottom:9px}.rules div{padding:6px 10px}
+    .tip{margin-bottom:10px;line-height:1.5}
+    .sub{margin-bottom:10px}
+    .btn{padding:11px 22px;font-size:14px}
+  }
+  @media (max-height:560px){
+    .sub{display:none}.tip{display:none}
+    .rules{margin-bottom:8px}
+  }
+  @media (max-width:480px){
+    .stat{min-width:66px;padding:5px 10px 5px 7px}
+    .stat-value{font-size:17px}
+    .stat svg{width:26px;height:26px}
+  }
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+  <div id="grade"></div>
+  <div id="vignette"></div>
+  <div id="speedlines"></div>
+  <div id="flash"></div>
+  <div id="damage"></div>
+  <div id="float-layer"></div>
+  <div id="intro-text">GO!</div>
+  <div id="toasts"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="stats">
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9l6.1-.8z" fill="#f5b02e" stroke="#c4831a" stroke-width="1.2"/></svg>
+          <div><div class="stat-label">SCORE</div><div class="stat-value" id="score">0</div></div>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="#f5b02e" stroke="#c4831a" stroke-width="1.6"/><circle cx="12" cy="12" r="4.8" fill="none" stroke="#c4831a" stroke-width="1.5"/></svg>
+          <div><div class="stat-label">COINS</div><div class="stat-value" id="coins">0</div></div>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><path d="M5 19c1.5-5 3.5-10 7-14M12 5h6v6" fill="none" stroke="#0e7fc0" stroke-width="2" stroke-linecap="round"/><path d="M4 19h16" stroke="#0e7fc0" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><div class="stat-label">DISTANCE</div><div class="stat-value" id="dist">0m</div></div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hearts" id="hearts"></div>
+        <div class="combo" id="combo">COMBO ×1</div>
+        <div class="powerup hidden" id="powerup">MAGNET 0s</div>
+        <div class="hud-btns">
+          <button class="chip" id="btn-cam">VIEW · Follow</button>
+          <button class="chip" id="btn-sound">🔊</button>
+          <button class="chip" id="btn-pause">Pause</button>
+        </div>
+      </div>
+    </div>
+    <div id="hint"><b>Shift</b> boost &amp; smash · <b>Space</b> jump · <b>C</b> camera · <b>drag</b> look · <b>wheel</b> zoom · <b>M</b> mute</div>
+    <div class="hud-bottom">
+      <div class="energy-track"><div id="energy-fill"></div></div>
+      <div class="energy-label">BOOST ENERGY <span>· hold Shift or the boost button</span></div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="touch-pad left">
+      <button class="tbtn" id="t-left">◀</button>
+      <button class="tbtn" id="t-right">▶</button>
+    </div>
+    <div class="touch-pad right">
+      <button class="tbtn small jump" id="t-jump">Jump</button>
+      <button class="tbtn small" id="t-boost">Boost</button>
+    </div>
+  </div>
+
+  <div id="rotate-hint" class="hidden">Turn your phone sideways for the widest view</div>
+
+  <!-- 主菜单 -->
+  <div id="menu" class="screen">
+    <div class="panel">
+      <img class="menu-logo" src="./favicon.svg" alt="Pelican">
+      <div class="eyebrow">3D COASTAL ENDLESS RIDE</div>
+      <h1>Pelican Coast Ride</h1>
+      <p class="sub">One pelican, one bicycle, and a coastal road with no end.</p>
+      <div class="rules">
+        <div><b>← → / A D</b><span>Steer left and right, lean into the gaps</span></div>
+        <div><b>Shift boost</b><span>Smash straight through obstacles, double points</span></div>
+        <div><b>Space jump</b><span>Spread the wings and clear the road</span></div>
+        <div><b>Coins / hearts</b><span>Coins are magnetic, a bottle restores one heart</span></div>
+        <div><b>C / camera button</b><span>Cycle through 5 camera angles</span></div>
+        <div><b>Drag + wheel</b><span>Spin the view freely, zoom in and out</span></div>
+      </div>
+      <p class="tip">Boosting drains energy and collecting coins refills it. A magnet widens the pickup radius. Every obstacle you clip costs one of three hearts.</p>
+      <div class="row">
+        <button class="btn" id="btn-start">Start riding</button>
+        <button class="btn ghost" id="btn-board">🏆 Leaderboard</button>
+        <button class="btn ghost" id="btn-achv">🏅 Achievements</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="best">Best <b id="menu-best">0</b></div>
+      </div>
+      <p class="summary-line" id="menu-summary"></p>
+    </div>
+  </div>
+
+  <!-- 暂停 -->
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">PAUSED</div>
+      <h1>Take a breath</h1>
+      <p class="sub">The sea breeze is still there. Continue when you are ready.</p>
+      <div class="row">
+        <button class="btn" id="btn-resume">Resume</button>
+        <button class="btn ghost" id="btn-pause-board">🏆 Leaderboard</button>
+        <button class="btn ghost" id="btn-pause-achv">🏅 Achievements</button>
+        <button class="btn ghost" id="btn-quit">Main menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结算 -->
+  <div id="over" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">RUN OVER · OUT OF HEARTS</div>
+      <h1 id="over-title">Nice ride!</h1>
+      <div class="result">
+        <div><span>SCORE</span><b id="r-score">0</b></div>
+        <div><span>COINS</span><b id="r-coins">0</b></div>
+        <div><span>DISTANCE</span><b id="r-dist">0m</b></div>
+      </div>
+      <div id="r-achv"></div>
+      <p class="best-line">Best ever <b id="r-best">0</b><span id="new-best" class="hidden">NEW BEST</span></p>
+      <div id="name-row" class="hidden">
+        <input id="player-name" maxlength="8" placeholder="Your name" autocomplete="off">
+        <button class="btn" id="btn-save-score">Post to leaderboard</button>
+      </div>
+      <p id="r-rank" class="hidden"></p>
+      <div class="row">
+        <button class="btn" id="btn-restart">Ride again</button>
+        <button class="btn ghost" id="btn-menu">Main menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 排行榜 -->
+  <div id="screen-board" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">LOCAL TOP 10</div>
+      <h1>Coast board</h1>
+      <p class="sub">Top runs from everyone playing on MD Nexa. Your own best stays on this device.</p>
+      <div class="board-list" id="board-list"></div>
+      <div class="row"><button class="btn ghost" id="btn-board-back">Back</button></div>
+    </div>
+  </div>
+
+  <!-- 成就 -->
+  <div id="screen-achv" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">ACHIEVEMENTS</div>
+      <h1>Achievements</h1>
+      <div id="achv-count">Unlocked 0 / 0</div>
+      <div class="achv-list" id="achv-list"></div>
+      <div class="row"><button class="btn ghost" id="btn-achv-back">Back</button></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
