@@ -2,6 +2,7 @@ name: Product pages, covers and /where/
 
 # Builds the four product pages, the /where/ page and the five catalogue covers,
 # then patches the catalogue, the store pages, the footers and the sitemap.
+# Also fixes the share image and the search copy on the two play pages.
 # Idempotent: the second run finds nothing to change.
 
 on:
@@ -37,6 +38,9 @@ jobs:
 
       - name: Build
         run: python3 .github/scripts/pp_build.py
+
+      - name: Play pages (share image and the unblocked answer)
+        run: python3 .github/scripts/pp_play_seo.py
 
       - name: Commit the result
         run: |
