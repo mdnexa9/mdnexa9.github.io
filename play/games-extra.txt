@@ -16,3 +16,4 @@ Neon Bowling|sports|4.6|MD Nexa|/play/neon-bowling/|-|Our ten-pin bowling: drag 
 Pulse Fighter|fighting|4.7|MD Nexa|/play/pulse-fighter/|-|Our one-on-one fighter: punch, kick and block a rival who telegraphs every attack, and time the block for a perfect counter.
 Gravity Well|puzzle|4.7|MD Nexa|/play/gravity-well/|-|Our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries.
 Hole City|action|4.8|MD Nexa|/play/hole-city/|-|Our swallow-the-city arcade: three minutes, a hole that grows, and a whole block to eat — cars, trees and buildings included.
+Night Circuit|racing|4.8|MD Nexa|/play/night-circuit/|-|Our perspective racer: three laps on a night road with hills, hairpins and traffic, plus drift points for the brave.

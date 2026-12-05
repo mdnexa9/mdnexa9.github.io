@@ -34,6 +34,7 @@ POSTERS = {
     'neon-bowling': ('NEON', 'BOWLING', '#ffd166', '#ff7a3d', FONT_EN),
     'pulse-fighter': ('PULSE', 'FIGHTER', '#ff4d6d', '#7b4dff', FONT_EN),
     'gravity-well': ('GRAVITY', 'WELL', '#5ef2c0', '#38b6ff', FONT_EN),
+    'night-circuit': ('NIGHT', 'CIRCUIT', '#38e8ff', '#ff4d6d', FONT_EN),
     'hole-city': ('HOLE', 'CITY', '#a06bff', '#38e8ff', FONT_EN),
     'kalima': ('ةملك', '', '#5ef2c0', '#38b6ff', FONT_AR),
 }
