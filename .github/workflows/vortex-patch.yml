@@ -1,0 +1,31 @@
+name: Neon Vortex tuning
+
+# Applies .github/scripts/vortex_patch.py to the game file and commits it, so a
+# tuning pass does not need the whole game source in a commit message.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply the tuning pass
+        run: python .github/scripts/vortex_patch.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/neon-vortex/game/game.js
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git pull --rebase --autostash
+          git commit -m "Neon Vortex: read the tunnel as a tube, not as rings [tune-bot]"
+          git push
