@@ -780,19 +780,6 @@
   "own": false
  },
  {
-  "title": "HexGL",
-  "slug": "hexgl",
-  "url": "http://hexgl.bkcore.com",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/BKcore/HexGL",
-  "author": "BKcore",
-  "category": "racing",
-  "score": 4.5,
-  "blurb": "A futuristic anti-gravity racer in WebGL — still one of the best looking things in a browser tab.",
-  "own": false
- },
- {
   "title": "Drive Mad",
   "slug": "drive-mad",
   "url": "https://drive-mad-car-game-71486c.netlify.app/",
