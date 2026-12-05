@@ -380,7 +380,8 @@ def patch_catalogue(text, arabic):
                      ("https://nexa1.gumroad.com/l/launch-copy-pack", "/products/launch-copy-pack/"),
                      ("https://nexa1.gumroad.com/l/launch-audit", "/products/launch-audit/"),
                      ("https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist", "/products/launch-audit/#itch-io")]:
-        text = re.sub(r'(<a class="pitem"[^>]*?)href="' + re.escape(old) + '"', r'\\1href="' + new + '"', text)
+        pattern = re.compile(r'(<a class="pitem"[^>]*?)href="' + re.escape(old) + '"')
+        text = pattern.sub(lambda m, new=new: m.group(1) + 'href="' + new + '"', text)
     text = text.replace("<span>13 products</span>", "<span>14 products</span>")
     return text
 
