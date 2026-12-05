@@ -1,0 +1,56 @@
+name: Product pages, covers and /where/
+
+# Builds the four product pages, the /where/ page and the five catalogue covers,
+# then patches the catalogue, the store pages, the footers and the sitemap.
+# Idempotent: the second run finds nothing to change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/pp_*.py"
+      - ".github/workflows/product-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: product-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HOST: mdnexa.online
+      INDEXNOW_KEY: a7f3c9d21b4e6f8a5c0d9e3b7f1a2c4d
+      SITEMAP: sitemap.xml
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: python3 .github/scripts/pp_build.py
+
+      - name: Commit the result
+        run: |
+          set -euo pipefail
+          rm -rf .github/scripts/__pycache__
+          git config user.name "MD Nexa build"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Product pages, catalogue covers and a /where/ page"
+          git push
+
+      - name: Tell the search engines
+        run: bash scripts/indexnow.sh
