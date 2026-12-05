@@ -13,8 +13,10 @@ from games import EN
 
 CSS = """
 
-.pstage.pipe{background:radial-gradient(120% 90% at 50% -12%,#122a4a 0%,#0a1226 46%,#04060f 100%)}
+.pstage.pipe{background:radial-gradient(120% 90% at 50% -10%,#17395f 0%,#0b1430 44%,#04060f 100%)}
 .pipe-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pipe-wrap::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(78,213,255,.20),rgba(123,140,248,.10) 48%,transparent 70%);filter:blur(26px)}
 .pipe-floor{position:absolute;left:-30%;right:-30%;bottom:-26%;height:74%;pointer-events:none;opacity:.45;
  background-image:linear-gradient(rgba(78,213,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(78,213,255,.22) 1px,transparent 1px);
  background-size:52px 52px;transform:rotateX(76deg);transform-origin:50% 100%;
@@ -25,21 +27,21 @@ CSS = """
 .htile .spin{position:absolute;inset:0;display:block;transform-origin:50% 50%;
  transition:transform .34s cubic-bezier(.26,1.3,.38,1)}
 .htile svg{display:block;width:100%;height:100%;overflow:visible}
-.htile .hx{fill:#12102c;stroke:#262148;stroke-width:1.6;
+.htile .hx{fill:#1a1740;stroke:#3a3172;stroke-width:1.8;
  filter:drop-shadow(0 5px 0 #06050f) drop-shadow(0 12px 14px rgba(0,0,0,.5));transition:fill .15s,stroke .2s}
-.htile:hover .hx{fill:#191642;stroke:#3a3270}
+.htile:hover .hx{fill:#221e52;stroke:#4d4291}
 .htile:focus-visible{outline:2px solid #4ed5ff;outline-offset:2px;border-radius:12px}
-.htile .p{fill:none;stroke:#3d3570;stroke-width:10.5;stroke-linecap:round;transition:stroke .22s,filter .22s}
-.htile .hub{fill:#3d3570;transition:fill .22s}
-.htile .ring{fill:none;stroke:#ffc46b;stroke-width:6.5;opacity:.85}
+.htile .p{fill:none;stroke:#6d61c4;stroke-width:10.5;stroke-linecap:round;transition:stroke .22s,filter .22s}
+.htile .hub{fill:#6d61c4;transition:fill .22s}
+.htile .ring{fill:none;stroke:#ffcf7a;stroke-width:7;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,196,107,.8))}
 .htile .core{fill:#7ef0c0;opacity:.95;filter:drop-shadow(0 0 7px #7ef0c0)}
 .htile .coreln{fill:none;stroke:#7ef0c0;stroke-width:2.5;opacity:.5}
-.htile.sock .hx{stroke:#7a5a26}
+.htile.sock .hx{fill:#221a3c;stroke:#8a6a2e}
 .htile.on .p{stroke:#4ed5ff;filter:drop-shadow(0 0 5px rgba(78,213,255,.85))}
 .htile.on .hub{fill:#4ed5ff}
-.htile.on .hx{fill:#101a33;stroke:#2c5f86}
+.htile.on .hx{fill:#14284a;stroke:#3a7dab}
 .hgrid.done .p{stroke:#7ef0c0;filter:drop-shadow(0 0 7px rgba(126,240,192,.9))}
-.hgrid.done .hx{fill:#0f2a22;stroke:#3d8a6c}
+.hgrid.done .hx{fill:#10322a;stroke:#3d8a6c}
 .hgrid.done .hub{fill:#7ef0c0}
 .pipe-flash{position:absolute;left:50%;top:16%;transform:translate(-50%,-8px);pointer-events:none;
  font-weight:850;font-size:clamp(20px,3.6vmin,34px);letter-spacing:-.02em;color:#7ef0c0;
