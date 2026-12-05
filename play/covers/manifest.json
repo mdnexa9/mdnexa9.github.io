@@ -1,24 +1,8 @@
 {
  "captured": [
-  "block-drop",
-  "inkline-town"
+  "hexapipes"
  ],
- "posters": [
-  "dodge",
-  "2048",
-  "hexapipes",
-  "eviov",
-  "cross-road",
-  "aether-front",
-  "world-tycoon",
-  "erugo",
-  "alchemy-with-friends",
-  "button-clicker",
-  "point-generation",
-  "rule-over-the-universe",
-  "idle-xiuxian",
-  "quick-click"
- ],
+ "posters": [],
  "failed": [],
- "total": 171
+ "total": 170
 }
