@@ -1,9 +1,9 @@
 name: Arcade pages
 
-# Builds the pages for our own games (play/<slug>/index.html and the play page
-# play/<slug>/play/index.html) from arcade_games/. Generated pages are committed
-# back, so GitHub Pages keeps serving static files and search engines get a real
-# page per game.
+# Builds the pages for our own games (play/<slug>/index.html) from the sources
+# in arcade_games/: the metadata in games*.py and the game code in js/.
+# Generated pages are committed back, so GitHub Pages keeps serving static
+# files and search engines get a real page per game.
 
 on:
   workflow_dispatch:

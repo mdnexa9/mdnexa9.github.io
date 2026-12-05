@@ -1,0 +1,48 @@
+name: Arcade art
+
+# Rebuilds the real cover art in play/covers/ from our own sources: the painted
+# key art listed in arcade_games/covers_urls.txt and the posters drawn by
+# arcade_games/build_covers.py.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "arcade_games/build_covers.py"
+      - "arcade_games/covers_urls.txt"
+      - ".github/workflows/arcade-art.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ !contains(github.event.head_commit.message, '[art-bot]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip pillow
+
+      - name: Draw and download the covers
+        run: |
+          set -euo pipefail
+          python arcade_games/build_covers.py
+
+      - name: Commit the covers
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers
+          if git diff --cached --quiet; then echo "no new covers"; exit 0; fi
+          git commit -m "Rebuild the arcade cover art [art-bot]"
+          git push

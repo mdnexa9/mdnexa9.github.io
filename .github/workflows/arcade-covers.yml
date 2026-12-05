@@ -1,36 +1,25 @@
 name: Arcade covers
 
+# Captures a screenshot for third-party arcade games that have no cover yet.
+# Our own games get hand-made art from the Arcade art workflow, so this stays
+# manual: a run would retake every one of them.
+
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "play/games*.txt"
-      - ".github/scripts/arcade_build.py"
-      - ".github/scripts/arcade_covers.py"
-      - ".github/workflows/arcade-covers.yml"
 
 permissions:
   contents: write
 
-# Two cover runs at once used to race each other and the second push was
-# rejected, which looked like a silent failure. Queue them instead.
-concurrency:
-  group: arcade-covers
-  cancel-in-progress: false
-
 jobs:
   covers:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 240
     if: ${{ !contains(github.event.head_commit.message, '[covers-bot]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the arcade page from the data files
-        run: python .github/scripts/arcade_build.py
       - name: Install browser and image tools
         run: |
           set -euo pipefail
@@ -38,22 +27,13 @@ jobs:
           pip install playwright pillow
           python -m playwright install --with-deps chromium
       - name: Capture one screenshot per game
-        continue-on-error: true
         run: python .github/scripts/arcade_covers.py
-      - name: Commit the page and the covers
+      - name: Commit the covers
         run: |
           set -euo pipefail
           git config user.name "MD Nexa Bot"
           git config user.email "mdnexa9@gmail.com"
-          git add play
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git add play/covers
+          if git diff --cached --quiet; then echo "no new covers"; exit 0; fi
           git commit -m "Add real game screenshots for the arcade [covers-bot]"
-          for attempt in 1 2 3 4 5; do
-            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
-            echo "push rejected, rebasing on main and retrying"
-            git fetch origin main
-            git rebase --autostash origin/main || { git rebase --abort || true; git checkout -- play; git fetch origin main; git reset --hard origin/main; python .github/scripts/arcade_build.py; git add play; git commit -m "Add real game screenshots for the arcade [covers-bot]" || true; }
-            sleep 15
-          done
-          echo "could not push the covers" >&2
-          exit 1
+          git push
