@@ -1,28 +1,24 @@
 {
  "captured": [
+  "block-drop",
+  "inkline-town"
+ ],
+ "posters": [
   "dodge",
   "2048",
-  "brick-breaker",
-  "sky-hop",
-  "memory-grid",
-  "tic-tac-tactics",
-  "kalima",
-  "slice-rush",
-  "neon-stack",
-  "turbo-drift",
-  "pulse-fighter"
- ],
- "failed": [
-  "neon-snake",
-  "neon-runner",
-  "void-patrol",
-  "neon-bowling",
-  "gravity-well",
+  "hexapipes",
   "eviov",
   "cross-road",
   "aether-front",
+  "world-tycoon",
+  "erugo",
+  "alchemy-with-friends",
+  "button-clicker",
   "point-generation",
+  "rule-over-the-universe",
+  "idle-xiuxian",
   "quick-click"
  ],
+ "failed": [],
  "total": 171
 }
