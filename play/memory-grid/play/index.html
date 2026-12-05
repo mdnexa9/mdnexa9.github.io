@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Memory Grid — play | MD Nexa</title>
-<meta name="description" content="Memory Grid is a free browser memory game by MD Nexa: flip sixteen cards, find the eight matching pairs, and finish in as few moves as you can. No install, no account, works on phone and desktop.">
+<title>Memory Grid 3D — play | MD Nexa</title>
+<meta name="description" content="Memory Grid 3D is a free 3D memory matching game by MD Nexa: sixteen neon cards float in a vault in real perspective, eight pairs to find. Clear the board in as few moves and as little time as you can, and beat your best score. No install, no account, works on phone, tablet and laptop.">
 <link rel="canonical" href="https://mdnexa.online/play/memory-grid/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Memory Grid — a free matching game by MD Nexa">
-<meta property="og:description" content="Sixteen cards, eight pairs. Fewer moves and less time means a higher score.">
+<meta property="og:title" content="Memory Grid 3D — sixteen neon cards, eight pairs">
+<meta property="og:description" content="Flip two cards at a time in a glowing 3D vault. Fewer moves and less time means a higher score.">
 <meta property="og:url" content="https://mdnexa.online/play/memory-grid/play/">
 <meta property="og:image" content="https://mdnexa.online/play/covers/memory-grid.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -179,20 +179,21 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 
-.pshell{--sw:min(calc(100vw - 20px),calc((100dvh - 126px) * 0.5625))}
+.pshell{--chrome:176px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 1.0000))}
 .pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
-.pstage{aspect-ratio:9 / 16;max-height:calc(100dvh - 126px)}
+.pstage{width:var(--sw);aspect-ratio:1 / 1;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
 .prail{display:none}
 .pshell:fullscreen{background:#04030c;padding:0;gap:0}
 .pshell:fullscreen .phint{display:none}
-.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw}
-@media(max-width:900px){.pshell{--sw:calc(100vw - 14px)}.pstage{max-height:none}}
+.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw;max-height:none}
+@media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 1.0000))}}
+@media(max-height:560px){.pshell{--chrome:112px}.pshell .phint{display:none}.phud b{font-size:18px}}
 </style>
 </head>
-<body class="playbody" style="--a:#c98bff;--b:#ff77c8">
+<body class="playbody" style="--a:#7b6bff;--b:#38e8ff">
 <div class="pbar">
   <a class="pback" href="https://mdnexa.online/play/memory-grid/" aria-label="Back to the game page">←</a>
-  <div class="ptitle">Memory Grid <s>Made by MD Nexa</s></div>
+  <div class="ptitle">Memory Grid 3D <s>Made by MD Nexa</s></div>
   <div class="pactions">
     <button id="re" class="ico" type="button" title="Restart" aria-label="Restart">↺</button>
     <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
@@ -201,16 +202,64 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </div>
 
 <div class="pshell">
-  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Memory Grid</h1><p>Tap a card to turn it over · matched pairs stay open</p><a class="plink" href="/play/memory-grid/">Game page</a></aside>
+  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Memory Grid 3D</h1><p>Tap two cards to find a pair · the board is a 4×4 grid</p><a class="plink" href="/play/memory-grid/">Game page</a></aside>
   <div class="phud">
       <div>Moves<b id="score">0</b></div>
       <div class="r">Time<b id="time">0</b></div>
       <div>Best<b id="best">0</b></div>
   </div>
-  <div class="pstage dom">
-    <div id="board" class="mgrid" aria-label="Memory cards"></div>
+  <div class="pstage dom vault">
+    <style>
+
+.pstage.vault{background:radial-gradient(120% 90% at 50% -10%,#2a1d5e 0%,#140f30 45%,#07040f 100%)}
+.vault-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:hidden}
+.vault-glow{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 30%,transparent),transparent 66%);filter:blur(34px);pointer-events:none}
+.vault-floor{position:absolute;left:-25%;right:-25%;bottom:-32%;height:78%;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(124,112,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(124,112,255,.3) 1px,transparent 1px);
+ background-size:46px 46px;transform:rotateX(74deg);transform-origin:50% 100%;
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent 76%);mask-image:linear-gradient(180deg,#000,transparent 76%)}
+.mgrid3{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);
+ gap:clamp(6px,2.1vmin,12px);width:min(86%,560px);aspect-ratio:1;transform-style:preserve-3d;
+ transform:rotateX(var(--tx,13deg)) rotateY(var(--ty,0deg));transition:transform .35s ease-out;touch-action:manipulation}
+.mcard3{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:800px;transform-style:preserve-3d;
+ border-radius:16px;-webkit-tap-highlight-color:transparent;transition:transform .25s ease-out}
+.mcard3:hover{transform:translateZ(16px)}
+.mcard3:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:16px}
+.mcard3 .in{position:absolute;inset:0;border-radius:16px;transform-style:preserve-3d;
+ transition:transform .5s cubic-bezier(.25,1.35,.4,1)}
+.mcard3.open .in,.mcard3.done .in{transform:rotateY(180deg)}
+.mcard3 .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;overflow:hidden;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mcard3 .back{background:linear-gradient(155deg,#241d54,#120c2c 70%);border:1px solid #352b6b;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px -14px #000}
+.mcard3 .back::before{content:"";width:42%;aspect-ratio:1;border-radius:9px;transform:rotate(45deg);
+ background:linear-gradient(135deg,var(--a),var(--b));opacity:.8;
+ box-shadow:0 0 26px color-mix(in srgb,var(--a) 55%,transparent)}
+.mcard3 .back::after{content:"";position:absolute;inset:5px;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.mcard3 .front{transform:rotateY(180deg);
+ background:linear-gradient(165deg,color-mix(in srgb,var(--g) 28%,#171033),#0d0820 78%);
+ border:1px solid color-mix(in srgb,var(--g) 52%,transparent);
+ box-shadow:0 0 22px -6px var(--g),inset 0 0 26px -16px var(--g)}
+.mcard3 .front b{font-size:clamp(18px,4.4vmin,36px);line-height:1;color:var(--g);
+ text-shadow:0 0 18px color-mix(in srgb,var(--g) 75%,transparent)}
+.mcard3:hover .back::before{opacity:1}
+.mcard3 .back{background-image:linear-gradient(155deg,#241d54,#120c2c 70%),linear-gradient(115deg,rgba(255,255,255,.10),transparent 42%);background-blend-mode:screen}
+.mcard3.done{cursor:default}
+.mcard3.done .front{opacity:.62;box-shadow:none;border-color:color-mix(in srgb,var(--g) 26%,transparent)}
+.mcard3.wrong .in{animation:mshake .4s}
+@keyframes mshake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.mspark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+ background:var(--g);pointer-events:none;animation:mspark .55s ease-out forwards}
+@keyframes mspark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mgrid3{transform:none}.mcard3 .in{transition:none}}
+</style>
+    <div class="vault-wrap" id="vwrap">
+      <div class="vault-glow" aria-hidden="true"></div>
+      <div class="vault-floor" aria-hidden="true"></div>
+      <div id="board" class="mgrid3" role="grid" aria-label="Memory cards"></div>
+    </div>
     <div id="ov" class="ov hide">
-      <h2 id="ovTitle">Cleared</h2>
+      <h2 id="ovTitle">Vault cleared</h2>
       <div class="big" id="ovScore">0</div>
       <p id="ovNote">points</p>
       <div class="row"><button id="again" type="button">Play again</button><a class="back" href="https://mdnexa.online/play/memory-grid/">Game page</a></div>
@@ -218,7 +267,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     </div>
   </div>
   <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/tic-tac-tactics/"><img src="/play/covers/tic-tac-tactics.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Tic Tac Tactics</span></a><a href="/play/kalima/"><img src="/play/covers/kalima.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Kalima</span></a><a href="/play/slice-rush/"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Slice Rush</span></a><a href="/play/neon-stack/"><img src="/play/covers/neon-stack.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Neon Stack</span></a></div></aside>
-  <p class="phint">Tap a card to turn it over · matched pairs stay open</p>
+  <p class="phint">Tap two cards to find a pair · the board is a 4×4 grid</p>
 </div>
 
 <script src="/play/ratings.js" defer></script>
@@ -415,6 +464,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   'use strict';
 
   var board = document.getElementById('board');
+  var wrap = document.getElementById('vwrap');
   var movesEl = document.getElementById('score');
   var bestEl = document.getElementById('best');
   var timeEl = document.getElementById('time');
@@ -425,13 +475,26 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   var again = document.getElementById('again');
   var KEY = 'mdn:best:memory-grid';
 
-  var SYMBOLS = ['\ud83c\udf19', '\u26a1', '\ud83d\udd25', '\ud83c\udf0a', '\ud83c\udf3f', '\ud83d\udc8e', '\ud83d\ude80', '\ud83c\udfa7'];
+  /* Eight pairs. Every pair has its own shape and its own colour, so the board
+     is readable without relying on colour alone. */
+  var PAIRS = [
+    { g: '\u25c6', c: '#38e8ff' }, /* diamond   */
+    { g: '\u25b2', c: '#ff5fd2' }, /* triangle  */
+    { g: '\u25cf', c: '#8ef0c0' }, /* circle    */
+    { g: '\u25a0', c: '#ffd166' }, /* square    */
+    { g: '\u271a', c: '#a06bff' }, /* cross     */
+    { g: '\u2726', c: '#ff8a4c' }, /* star      */
+    { g: '\u2b22', c: '#7b8cf8' }, /* hexagon   */
+    { g: '\u25c8', c: '#f4f2ff' }  /* ring      */
+  ];
+
   var best = 0;
   try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
   bestEl.textContent = best;
 
   var first = null, second = null, lock = false;
-  var moves = 0, found = 0, started = 0, timer = null;
+  var moves = 0, found = 0, streak = 0, bestStreak = 0;
+  var started = 0, timer = null, over = false, cards = [];
 
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) {
@@ -439,6 +502,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
+  }
+
+  function sound(freq, dur, opt) {
+    if (window.Kit && window.Kit.tone) window.Kit.tone(freq, dur, opt || {});
   }
 
   function startTimer() {
@@ -451,35 +518,67 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
+  function faceDown(b) {
+    b.classList.remove('open', 'done', 'wrong');
+    b.setAttribute('aria-label', b.getAttribute('data-name') + ', face down');
+  }
+
+  function sparks(b) {
+    var colour = b.style.getPropertyValue('--g') || '#38e8ff';
+    for (var i = 0; i < 7; i++) {
+      var s = document.createElement('span');
+      var a = (Math.PI * 2 * i) / 7 + Math.random() * 0.6;
+      var r = 26 + Math.random() * 26;
+      s.className = 'mspark';
+      s.style.setProperty('--g', colour);
+      s.style.setProperty('--dx', Math.cos(a) * r + 'px');
+      s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+      b.appendChild(s);
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 600);
+      })(s);
+    }
+  }
+
   function reset() {
     board.innerHTML = '';
     first = second = null;
     lock = false;
-    moves = 0; found = 0;
+    over = false;
+    moves = 0; found = 0; streak = 0; bestStreak = 0;
     started = 0;
     stopTimer();
     movesEl.textContent = '0';
     timeEl.textContent = '0s';
     ov.classList.add('hide');
 
-    var deck = shuffle(SYMBOLS.concat(SYMBOLS));
-    deck.forEach(function (sym, i) {
+    var deck = shuffle(PAIRS.concat(PAIRS));
+    cards = [];
+    deck.forEach(function (pair, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'mcard';
-      b.setAttribute('data-sym', sym);
-      b.setAttribute('aria-label', 'Card ' + (i + 1));
-      b.innerHTML = '<span class="face">?</span>';
+      b.className = 'mcard3';
+      b.style.setProperty('--g', pair.c);
+      b.setAttribute('data-sym', pair.g);
+      b.setAttribute('data-name', 'Card ' + (i + 1));
+      b.setAttribute('role', 'gridcell');
+      b.setAttribute('aria-label', 'Card ' + (i + 1) + ', face down');
+      b.innerHTML = '<span class="in">' +
+        '<span class="face back" aria-hidden="true"></span>' +
+        '<span class="face front" aria-hidden="true"><b>' + pair.g + '</b></span>' +
+        '</span>';
       b.addEventListener('click', function () { flip(b); });
       board.appendChild(b);
+      cards.push(b);
     });
   }
 
   function flip(b) {
-    if (lock || b === first || b.classList.contains('done')) return;
+    if (lock || over || b === first || b.classList.contains('done') || b.classList.contains('open')) return;
     startTimer();
     b.classList.add('open');
-    b.querySelector('.face').textContent = b.getAttribute('data-sym');
+    b.setAttribute('aria-label', b.getAttribute('data-name') + ', ' + b.getAttribute('data-sym'));
+    sound(520 + Math.random() * 90, 0.09, { type: 'triangle', vol: 0.18 });
 
     if (!first) { first = b; return; }
 
@@ -491,31 +590,40 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       first.classList.add('done');
       second.classList.add('done');
       found += 1;
+      streak += 1;
+      if (streak > bestStreak) bestStreak = streak;
+      sparks(second);
+      sound(660 + found * 45, 0.16, { type: 'square', to: 1100, vol: 0.22 });
       first = second = null;
-      if (found === SYMBOLS.length) finish();
+      if (found === PAIRS.length) finish();
       return;
     }
 
+    streak = 0;
     lock = true;
     var a = first, c = second;
+    a.classList.add('wrong');
+    c.classList.add('wrong');
+    sound(190, 0.14, { type: 'sawtooth', to: 130, vol: 0.16 });
     setTimeout(function () {
-      a.classList.remove('open');
-      c.classList.remove('open');
-      a.querySelector('.face').textContent = '?';
-      c.querySelector('.face').textContent = '?';
+      faceDown(a);
+      faceDown(c);
       first = second = null;
       lock = false;
-    }, 620);
+    }, 640);
   }
 
   function finish() {
     stopTimer();
+    over = true;
     var secs = Math.max(1, Math.floor((Date.now() - started) / 1000));
-    var points = Math.max(60, 420 - moves * 9 - secs * 2);
-    ovTitle.textContent = 'Cleared';
+    var points = Math.max(80, 1000 - moves * 14 - secs * 4 + bestStreak * 15);
+    ovTitle.textContent = 'Vault cleared';
     ovScore.textContent = points;
-    ovNote.textContent = moves + ' moves in ' + secs + ' seconds';
+    ovNote.textContent = moves + ' moves in ' + secs + 's · best streak ' + bestStreak;
     ov.classList.remove('hide');
+    sound(523, 0.18, { type: 'square', vol: 0.25 });
+    setTimeout(function () { sound(784, 0.3, { type: 'square', to: 1200, vol: 0.25 }); }, 120);
     if (points > best) {
       best = points;
       try { localStorage.setItem(KEY, String(best)); } catch (e) {}
@@ -523,8 +631,49 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     }
   }
 
+  /* Keyboard: arrows walk the grid, Enter/Space flips (native on a button). */
+  board.addEventListener('keydown', function (e) {
+    var i = cards.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = i;
+    if (e.key === 'ArrowRight') n = i % 4 === 3 ? i - 3 : i + 1;
+    else if (e.key === 'ArrowLeft') n = i % 4 === 0 ? i + 3 : i - 1;
+    else if (e.key === 'ArrowDown') n = (i + 4) % 16;
+    else if (e.key === 'ArrowUp') n = (i + 12) % 16;
+    else return;
+    e.preventDefault();
+    cards[n].focus();
+  });
+
+  /* The board tips toward the pointer: the depth is real perspective, but it
+     is decoration, so it is off on touch screens and for reduced motion. */
+  var fine = false;
+  try { fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches; } catch (e) {}
+  var calm = false;
+  try { calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) {}
+  if (fine && !calm && wrap) {
+    wrap.addEventListener('pointermove', function (e) {
+      var r = wrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      board.style.setProperty('--ty', (x * 9).toFixed(2) + 'deg');
+      board.style.setProperty('--tx', (10 - y * 7).toFixed(2) + 'deg');
+    });
+    wrap.addEventListener('pointerleave', function () {
+      board.style.setProperty('--ty', '0deg');
+      board.style.setProperty('--tx', '10deg');
+    });
+  }
+
   again.addEventListener('click', reset);
   reset();
+
+  window.MDN = {
+    restart: reset,
+    state: function () {
+      return { moves: moves, found: found, over: over, streak: bestStreak };
+    }
+  };
 })();
 
 </script>
