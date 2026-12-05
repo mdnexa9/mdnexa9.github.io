@@ -5,6 +5,10 @@ build.py is the renderer (markup, JSON-LD, widget slots); games.py is the
 copy and configuration. Keeping them apart means adding a game touches only
 games.py and js/<slug>.js.
 
+memory3d.py replaces one game's entry after the batch files are loaded, and
+play_size.py replaces the stage sizing rule, so a rebuilt game and a layout
+fix do not need edits inside the files that hold fifteen other games.
+
 Run:  python3 arcade_games/build_all.py
 """
 import pathlib
@@ -18,13 +22,17 @@ import games_batch2  # noqa: E402
 import games_batch3  # noqa: E402
 import games_batch4  # noqa: E402
 import games_batch5  # noqa: E402
+import memory3d  # noqa: E402
 import play_layout  # noqa: E402
+import play_size  # noqa: E402
 import play_ui  # noqa: E402
 
 build.GAMES = (games.GAMES + games_batch2.GAMES + games_batch3.GAMES
                + games_batch4.GAMES + games_batch5.GAMES)
 play_layout.apply(build)
 play_ui.apply(build)
+memory3d.apply(build)
+play_size.apply(build)
 
 if __name__ == '__main__':
     build.main()
