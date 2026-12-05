@@ -2,7 +2,8 @@ name: Product pages, covers and /where/
 
 # Builds the product pages, /where/ and the catalogue covers, patches the
 # catalogue, store, footers and sitemap, redraws the icon set, links it, adds the
-# homepage structured data and the free block. Idempotent.
+# homepage structured data and the free block, and answers the price objection on
+# the Game Kit page. Idempotent.
 
 on:
   push:
@@ -45,6 +46,9 @@ jobs:
 
       - name: Play pages (share image and the unblocked answer)
         run: python3 .github/scripts/pp_play_seo.py
+
+      - name: Price comparison on the Game Kit page
+        run: python3 .github/scripts/pp_value.py
 
       - name: Icons
         run: python3 .github/scripts/pp_icons.py
