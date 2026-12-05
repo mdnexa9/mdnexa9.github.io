@@ -2,13 +2,14 @@
 """Build the 480x480 cover art in play/covers/.
 
 Two sources, both ours:
-  * the painted key art listed in covers_urls.txt — downloaded once, then kept;
+  * the painted key art listed in covers_urls.txt, downloaded and written over
+    the old screenshot covers;
   * a typographic poster for the games that have no painting yet, drawn here
     with the site palette so the arcade grid never shows a placeholder.
 
 Run from the repo root:  python3 arcade_games/build_covers.py
-Downloaded paintings are kept if they already exist; the posters are redrawn
-every run, so this is safe to repeat.
+Safe to repeat: the posters are redrawn and a failed download leaves the
+existing cover untouched.
 """
 import io
 import math
@@ -71,17 +72,13 @@ def fetch():
         if not line or line.startswith('#'):
             continue
         slug, _, url = line.partition(' ')
-        dst = OUT / (slug + '.jpg')
-        if dst.exists() and dst.stat().st_size > 4000:
-            print('%-18s kept' % slug)
-            continue
         try:
             req = urllib.request.Request(url.strip(), headers={'User-Agent': UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read()
             save(Image.open(io.BytesIO(data)), slug)
-        except Exception as e:  # network hiccup: leave it for the next run
-            print('%-18s FAILED %s' % (slug, str(e).splitlines()[0][:120]))
+        except Exception as e:  # network hiccup: keep whatever is already there
+            print('%-18s kept, download failed: %s' % (slug, str(e).splitlines()[0][:100]))
 
 
 def poster(slug):
