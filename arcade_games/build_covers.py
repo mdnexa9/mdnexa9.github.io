@@ -27,6 +27,7 @@ URLS = HERE / 'covers_urls.txt'
 UA = 'Mozilla/5.0 (X11; Linux x86_64) mdnexa-covers/1.0'
 FONT_EN = ROOT / 'fonts' / 'NotoSans-Bold.ttf'
 FONT_AR = ROOT / 'fonts' / 'NotoSansArabic-Bold.ttf'
+FALLBACK_FONT = pathlib.Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
 
 # slug: (line one, line two, accent, accent two, font)
 POSTERS = {
@@ -35,6 +36,15 @@ POSTERS = {
     'gravity-well': ('GRAVITY', 'WELL', '#5ef2c0', '#38b6ff', FONT_EN),
     'kalima': ('ةملك', '', '#5ef2c0', '#38b6ff', FONT_AR),
 }
+
+
+def load_font(path, size):
+    for candidate in (path, FALLBACK_FONT):
+        try:
+            return ImageFont.truetype(str(candidate), size)
+        except Exception:
+            pass
+    return ImageFont.load_default()
 
 
 def hex_rgb(h):
@@ -110,7 +120,7 @@ def poster(slug):
     lines = [(one, 190), (two, 150)] if two else [(one, 210)]
     y = s * 0.34 - (len(lines) - 1) * 0.06 * s
     for text, size in lines:
-        f = ImageFont.truetype(str(font_path), size)
+        f = load_font(font_path, size)
         bbox = md.textbbox((0, 0), text, font=f)
         md.text(((s - (bbox[2] - bbox[0])) / 2 - bbox[0], y - bbox[1]), text, font=f, fill=255)
         y += size * 1.02
@@ -130,4 +140,7 @@ def poster(slug):
 if __name__ == '__main__':
     fetch()
     for slug in POSTERS:
-        poster(slug)
+        try:
+            poster(slug)
+        except Exception as e:  # one bad poster must not fail the whole run
+            print('%-18s FAILED %s' % (slug, str(e).splitlines()[0][:120]))
