@@ -509,4 +509,44 @@
 <url><loc>https://mdnexa.online/play/launch-kit/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mdnexa.online/articles/browser-game-portals/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mdnexa.online/tools/app-assets/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://mdnexa.online/products/game-kit/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/game-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/landing-kit/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/landing-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/landing-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/launch-copy-pack/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-copy-pack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-copy-pack/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/launch-audit/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-audit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/where/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/where/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/where/"/>
+  </url>
 </urlset>
