@@ -1,0 +1,24 @@
+name: forge-article
+
+on:
+  push:
+    paths:
+      - '.github/scripts/forge_article.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wire the article into the site
+        run: python3 .github/scripts/forge_article.py
+      - name: Commit
+        run: |
+          git config user.name "mdnexa bot"
+          git config user.email "bot@mdnexa.online"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Link the Google Play icon-size guide from Writing and from the forge" && git push; fi

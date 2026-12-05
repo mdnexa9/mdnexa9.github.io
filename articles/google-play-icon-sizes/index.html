@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Play icon sizes: 512×512, 1024×500 and the five mipmaps — MD Nexa</title>
+<meta name="description" content="The exact Google Play asset sizes: 512×512 app icon (32-bit PNG with alpha), 1024×500 feature graphic (no alpha), the five launcher mipmap sizes, and the screenshot ratio rule that gets files rejected.">
+<link rel="canonical" href="https://mdnexa.online/articles/google-play-icon-sizes/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-icon-sizes/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-icon-sizes/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/google-play-icon-sizes/">
+<meta property="og:title" content="Every Google Play icon size, and what Play does to them">
+<meta property="og:description" content="512×512 with alpha, 1024×500 without, five mipmap folders, and the screenshot ratio rule. The numbers we check before every upload.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MD Nexa">
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · 6 min · 5 December 2026</p>
+<h1 class="display">Two numbers,<br><em>five folders.</em></h1>
+<p class="lead">The images an Android game needs before Play Console will let you publish, in the order we touch them, with the format rules that decide whether a file is accepted or quietly refused. This is the checklist we run on our own games, not a list of every asset Google allows.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>Three images, two of them required</h2>
+<p>Strip the listing down and you need an app icon, a feature graphic and at least two screenshots. The icon and the graphic have exact dimensions that cannot be guessed; the screenshots have a range and a ratio instead. Everything else — tablet shots, Chromebook shots, a promo video — is optional and only makes sense if your app actually runs there.</p>
+<ul>
+<li><strong>App icon</strong> — 512 × 512 px, 32-bit PNG with an alpha channel, sRGB, under 1024 KB. Full square, no rounded corners, no drop shadow of your own.</li>
+<li><strong>Feature graphic</strong> — 1024 × 500 px, JPEG or 24-bit PNG, <em>no</em> alpha channel. Required, and also used as the cover frame for a promo video if you add one.</li>
+<li><strong>Phone screenshots</strong> — 2 to publish, up to 8, each side between 320 and 3840 px, JPEG or 24-bit PNG with no alpha, 8 MB each at most.</li>
+</ul>
+<p>Those numbers are the current Play Console requirements. Google revises them, so the field itself is the authority — the size you read on the upload screen beats any blog, including this one.</p>
+
+<h2>The 512 icon is a square, and Play rounds it for you</h2>
+<p>This is the part people get wrong first. You upload a full square; Play applies the rounded mask (a corner radius of roughly 30% of the icon size) and its own shadow when it renders the icon on the store, in search and in the charts. So drawing rounded corners into the artwork means the corners get rounded twice and the edge looks chipped. Drawing a shadow means two shadows.</p>
+<p>Design a square, keep the marks you care about away from the extreme corners, and let the mask cut them off. The alpha channel is allowed here — the icon is the one listing image that keeps transparency — though an opaque square is simpler and always safe. Our own icon started life as a 1024 px PNG and got flattened on export; nothing on Play has complained about that.</p>
+
+<h2>1024 × 500 is not 16:9, and it is cropped in places</h2>
+<p>The feature graphic is 2.05:1 — wider than 16:9 but narrower than the 21:9 banners some listings look like. It has no alpha, so a transparent export turns into a black rectangle. And because Play uses the same file as a video cover and in wide collections, the outer edges are the least reliable part of the picture: put the thing that must be read in the middle third, and treat both ends as expendable.</p>
+<p>The graphic is also required. A listing without one cannot be published, even though on the finished page it only shows when there is a promo video or when your app is featured in a collection. That mismatch — mandatory to upload, occasionally visible — is why it is the last asset people make and the one that holds up a release.</p>
+
+<h2>Five mipmap folders, and what they are for</h2>
+<p>The store icon is not the launcher icon. A separate set of five PNGs goes inside the APK, one per screen density, and Android picks the closest match at runtime:</p>
+<ul>
+<li><code>mipmap-mdpi</code> — 48 × 48</li>
+<li><code>mipmap-hdpi</code> — 72 × 72</li>
+<li><code>mipmap-xhdpi</code> — 96 × 96</li>
+<li><code>mipmap-xxhdpi</code> — 144 × 144</li>
+<li><code>mipmap-xxxhdpi</code> — 192 × 192</li>
+</ul>
+<p>Modern Android also wants an adaptive icon (a 108 dp foreground and background layer, five densities each) for launchers that mask icons into circles, squircles and teardrops. The legacy PNG set above still has to exist because plenty of launchers and store surfaces fall back to it. If you only ship the adaptive version and the fallback is a single 512 px file, the icon is resampled at runtime and looks soft on old devices.</p>
+<p>All five come from one source image. Upscaling is the mistake here: a 512 px icon scaled up to 1024 and then down to 192 is worse than a clean 192 from a large original, because every step adds softness. Start from the largest square you have.</p>
+
+<h2>The screenshot rule that catches people</h2>
+<p>Each side must be 320 to 3840 px, and the long side cannot be more than twice the short side. A 1080 × 2400 phone capture is 2.22:1 and gets refused; the same screen cropped to 1080 × 2160 passes. This is the one rejection that has nothing to do with your art — it is arithmetic.</p>
+<p>Screenshots also take no alpha, so a capture with rounded corners and transparent padding fails. Upload the flat rectangle, let the store draw the frame. For the larger recommendation formats Play asks for at least four screenshots at 1080 px or more, in portrait 9:16 or landscape 16:9 — worth doing, because the small thumbnails are what people actually compare.</p>
+
+<h2>The order we do it in</h2>
+<p>One master square at 1024 px, exported once. The 512 store icon, the five mipmaps and the web icons all come out of that single file, so every surface shows the same artwork at the same crop. Then the feature graphic, built from the same master with the name and one line of copy — not a second illustration that has to be designed from scratch. Then screenshots last, because the build has to be finished before they can be taken.</p>
+<p>Doing it the other way round — graphic first, icon later — is how you end up with a listing whose cover and icon look like two different products.</p>
+
+<h2>Doing it without an image editor</h2>
+<p>We built <a class="link" href="/tools/app-assets/">App Asset Forge</a> for exactly this step: drop one square image and it produces the 512 store icon, the five mipmap files, the 1024 × 500 feature graphic with your app name on it, the favicon, the Apple touch icon and the two PWA icons — eleven files in one ZIP, with a README saying where each one belongs. It runs in the browser, the image never leaves your device, and it is free with nothing to sign up for.</p>
+<p>It will not draw your icon, and it will not take screenshots. Those two still need a human: one is design, the other is a running build.</p>
+
+<h2>What comes after the artwork</h2>
+<p>The files are the easy half. The other half is the wrapper, the signing key, the listing text and the data-safety form. We put the version we use for our own games into the <a class="link" href="/play/launch-kit/">Play Launch Kit</a> — the demo arcade game, the Android wrapper and build steps, the listing copy and the checklist, twelve dollars once with a commercial licence and a thirty-day refund.</p>
+<p>If you only came for the numbers, they are above: 512, 1024 × 500, 48 to 192. Write them on a sticky note and check the upload field anyway.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/md-darkflow/">MD Darkflow</a><a href="/md-boltmaster/">MD Bolt Master</a><a href="/md-corpses/">MD Corpses</a><a href="/md-work/">MD Work</a></div>
+<div><h4>Store</h4><a href="/store/">Store</a><a href="https://nexa1.gumroad.com/l/game-kit">Game Kit — $39</a><a href="https://nexa1.gumroad.com/l/landing-kit">Landing Kit — $29</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Android today, not Android forever.</span></div></div></footer>
+</body>
+</html>
