@@ -19,6 +19,9 @@ BASE = "https://mdnexa.online"
 
 # (title, slug, category, score, blurb) — our own games, newest first.
 OWN = [
+    ("Neon Vortex", "neon-vortex", "action", 4.8,
+     "Our 3D tunnel runner: spin around the inside of a neon tube, thread the "
+     "gaps, catch orbs and keep the speed climbing."),
     ("Neon Dodge", "dodge", "action", 4.0,
      "Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up."),
     ("2048", "2048", "puzzle", 4.5,
