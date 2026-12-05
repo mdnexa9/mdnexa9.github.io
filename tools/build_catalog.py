@@ -19,6 +19,9 @@ BASE = "https://mdnexa.online"
 
 # (title, slug, category, score, blurb) — our own games, newest first.
 OWN = [
+    ("TinyWorld", "tiny-world", "action", 4.5,
+     "An open-source 3D island world we build and host here: walk three islands, "
+     "use the landmarks, and collect what is hidden along the way."),
     ("Neon Vortex", "neon-vortex", "action", 4.8,
      "Our 3D tunnel runner: spin around the inside of a neon tube, thread the "
      "gaps, catch orbs and keep the speed climbing."),

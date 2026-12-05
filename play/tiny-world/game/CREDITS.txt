@@ -1,0 +1,33 @@
+TinyWorld — credits and changes
+================================
+
+The game
+--------
+TinyWorld, an open-source browser game by the TinyWorld contributors.
+Source: https://github.com/zann06/TinyWorld
+Licence: MIT (see LICENSE-tinyworld.txt in this folder, copied verbatim).
+
+The game ships no third-party 3D models, textures, images, fonts or audio
+files: every object is built at runtime from Three.js primitives, the sound is
+synthesised with the Web Audio API, and the interface uses the system font
+stack. The author's own asset notes are in ASSET_CREDITS.md.
+
+Runtime libraries inside the build
+----------------------------------
+React (MIT), react-dom (MIT), three (MIT), @react-three/fiber (MIT),
+zustand (MIT), motion (MIT), lucide-react (ISC). All are bundled into the
+JavaScript in assets/, so no request leaves mdnexa.online.
+
+What MD Nexa changed when packaging it
+--------------------------------------
+1. Built from the pinned upstream commit 9844ffda7411d9a17f6c25bdba85f8fe067c7f42
+   with `vite build --base=./` so the built game can live under
+   /play/tiny-world/game/ instead of at a domain root.
+2. Nothing else. The game code, the world, the interface and the audio are the
+   author's, unmodified. The page around it (the play page, the rating and the
+   shared leaderboard) is ours and lives outside this folder.
+
+The game stores its progress in this browser under the localStorage keys
+tinyworld:progress:v1, tinyworld:session:v1, tinyworld:settings:v1 and
+tinyworld:onboarding:v1. Nothing is sent anywhere; the play page only reads the
+discovery count, and only when you press "Post finds".

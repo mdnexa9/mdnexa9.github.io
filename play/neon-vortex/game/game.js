@@ -51,7 +51,10 @@ const ui = {
 
 /* --------------------------------------------------------------- renderer */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+// A big phone screen at 2x is four times the pixels of the same canvas at 1x,
+// and this scene is mostly overdraw; 1.5 keeps it sharp and keeps the frame
+// budget free for the game itself.
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(COL.bg);
 scene.fog = new THREE.Fog(COL.bg, 30, 155);
@@ -255,21 +258,6 @@ for (let i = 0; i < 14; i++) {
 }
 function burst(x, y, z, color, size = 1.6, count = 4) {
   let used = 0;
-  // speed streaks
-  {
-    const arr = streakGeo.attributes.position.array;
-    const rate = (state === 'playing' ? speed : 24) * dt * 1.5;
-    for (const st of streaks) {
-      st.z += rate;
-      if (st.z > 9) { st.z -= 230; st.a = Math.random() * TAU; st.len = 2 + Math.random() * 6; }
-      const x = Math.sin(st.a) * (R - 1.1), y = Math.cos(st.a) * (R - 1.1);
-      const k = st.i * 6;
-      arr[k] = x; arr[k + 1] = y; arr[k + 2] = st.z;
-      arr[k + 3] = x; arr[k + 4] = y; arr[k + 5] = st.z - st.len;
-    }
-    streakGeo.attributes.position.needsUpdate = true;
-  }
-
   for (const b of bursts) {
     if (b.life > 0) continue;
     b.s.visible = true;
@@ -602,6 +590,21 @@ function update(dt) {
     if (invuln > 0) invuln -= dt;
     if (shake > 0) shake = Math.max(0, shake - dt * 2.4);
     paintHud();
+  }
+
+  // speed streaks: short dashes racing towards the camera
+  {
+    const arr = streakGeo.attributes.position.array;
+    const rate = (state === 'playing' ? speed : 24) * dt * 1.5;
+    for (const st of streaks) {
+      st.z += rate;
+      if (st.z > 9) { st.z -= 230; st.a = Math.random() * TAU; st.len = 2 + Math.random() * 6; }
+      const sx = Math.sin(st.a) * (R - 1.1), sy = Math.cos(st.a) * (R - 1.1);
+      const k = st.i * 6;
+      arr[k] = sx; arr[k + 1] = sy; arr[k + 2] = st.z;
+      arr[k + 3] = sx; arr[k + 4] = sy; arr[k + 5] = st.z - st.len;
+    }
+    streakGeo.attributes.position.needsUpdate = true;
   }
 
   // rings always drift, so the menu has life too
