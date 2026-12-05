@@ -58,7 +58,6 @@ Jumper|platformer|3.0|MIT|https://torresjdev.github.io/TS-Phaser-Game-Jumper/|ht
 Adventures of Red|platformer|3.0|MIT|https://rededge.is-a.dev/adventures-of-red/|https://github.com/RedEdge967/adventures-of-red|A little platformer made in four hours — and it shows, in the nicest way.
 Euphrosine Wants Ten Dots|platformer|3.5|MIT|https://quinten.github.io/euphrosine-wants-ten-dots/|https://github.com/Quinten/euphrosine-wants-ten-dots|A ladybug, ten dots to collect, and a level design that keeps you hopping.
 Beachy Beachy Ball|platformer|3.5|AGPL-3.0|https://beachybeachyball.michaelkolesidis.com|https://github.com/michaelkolesidis/beachy-beachy-ball|Roll a beach ball across the sand and see if you can reach the end of the level.
-HexGL|racing|4.5|MIT|http://hexgl.bkcore.com|https://github.com/BKcore/HexGL|A futuristic anti-gravity racer in WebGL — still one of the best looking things in a browser tab.
 Drive Mad|racing|3.5|MIT|https://drive-mad-car-game-71486c.netlify.app/|https://github.com/md-abu-kayser/drive-mad|A dependency-free arcade driving game: flat out, flip the car, try the next track.
 Snowboarder|racing|3.0|MIT|https://mrbid.github.io/snowboarder/|https://github.com/mrbid/Snowboarder|A simple 3D snowboarding run — carve down the slope and stay upright.
 Cuberun|racing|3.5|MIT|https://cuberun.adamkarlsten.com|https://github.com/akarlsten/cuberun|A small 3D runner built with react-three-fiber: jump the gaps, hit the boosters.
