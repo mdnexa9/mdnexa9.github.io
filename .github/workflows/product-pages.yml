@@ -2,8 +2,8 @@ name: Product pages, covers and /where/
 
 # Builds the product pages, /where/, the catalogue covers and the buying-source
 # article, patches the catalogue, store, footers and sitemap, redraws the icon set,
-# links it, adds the homepage structured data and the free block, and answers the
-# price objection on the Game Kit page. Idempotent.
+# links it, adds the homepage structured data and the free block, answers the
+# price objection on the Game Kit page, and ships the free Play Upload Kit.
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Pillow for the icon set
+      - name: Pillow for the icon set and the templates
         run: python3 -m pip install --quiet --disable-pip-version-check pillow
 
       - name: Build
@@ -52,6 +52,9 @@ jobs:
 
       - name: Buying-source article
         run: python3 .github/scripts/pp_article_bundle.py
+
+      - name: Free downloads (Play Upload Kit, launch PDF)
+        run: python3 .github/scripts/pp_free_kit.py
 
       - name: Icons
         run: python3 .github/scripts/pp_icons.py
