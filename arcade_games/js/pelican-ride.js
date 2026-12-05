@@ -23,8 +23,11 @@
   function styleFrame() {
     try {
       var doc = frame && frame.contentDocument;
-      if (!doc || !doc.head) return false;
+      // Wait for the game's own document, not the blank one the frame starts on.
+      if (!doc || !doc.head || !doc.getElementById('game')) return false;
+      if (doc.getElementById('mdn-pel-fix')) return true;
       var st = doc.createElement('style');
+      st.id = 'mdn-pel-fix';
       st.textContent = '#rotate-hint{display:none!important}' +
         '@media (max-height:430px){#hint{display:none!important}' +
         '.stat{min-width:0;padding:4px 10px 4px 6px;gap:6px}' +
@@ -35,7 +38,13 @@
       return true;
     } catch (e) { return false; /* cross-origin: leave the game as it is */ }
   }
-  if (frame && !styleFrame()) frame.addEventListener('load', styleFrame);
+  if (frame && !styleFrame()) {
+    frame.addEventListener('load', styleFrame);
+    var waits = 0;
+    var poll = setInterval(function () {
+      if (styleFrame() || ++waits > 14) clearInterval(poll);
+    }, 400);
+  }
 
   var re = document.getElementById('re');
   if (re && frame) {
