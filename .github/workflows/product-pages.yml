@@ -2,7 +2,8 @@ name: Product pages, covers and /where/
 
 # Builds the four product pages, the /where/ page and the five catalogue covers,
 # then patches the catalogue, the store pages, the footers and the sitemap.
-# Also fixes the share image and the search copy on the two play pages.
+# Also fixes the share image and the search copy on the two play pages, and keeps
+# each sitemap lastmod equal to the day its page last changed.
 # Idempotent: the second run finds nothing to change.
 
 on:
@@ -30,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,6 +44,9 @@ jobs:
 
       - name: Play pages (share image and the unblocked answer)
         run: python3 .github/scripts/pp_play_seo.py
+
+      - name: Sitemap dates from git history
+        run: python3 .github/scripts/pp_sitemap_dates.py
 
       - name: Commit the result
         run: |
