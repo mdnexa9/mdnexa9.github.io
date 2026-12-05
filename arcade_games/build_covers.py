@@ -2,14 +2,13 @@
 """Build the 480x480 cover art in play/covers/.
 
 Two sources, both ours:
-  * the painted key art listed in covers_urls.txt, downloaded and written over
-    the old screenshot covers;
+  * the painted key art listed in covers_urls.txt — downloaded once, then kept;
   * a typographic poster for the games that have no painting yet, drawn here
     with the site palette so the arcade grid never shows a placeholder.
 
 Run from the repo root:  python3 arcade_games/build_covers.py
-Safe to repeat: the posters are redrawn and a failed download leaves the
-existing cover untouched.
+Downloaded paintings are kept if they already exist; the posters are redrawn
+every run, so this is safe to repeat.
 """
 import io
 import math
@@ -35,6 +34,7 @@ POSTERS = {
     'neon-bowling': ('NEON', 'BOWLING', '#ffd166', '#ff7a3d', FONT_EN),
     'pulse-fighter': ('PULSE', 'FIGHTER', '#ff4d6d', '#7b4dff', FONT_EN),
     'gravity-well': ('GRAVITY', 'WELL', '#5ef2c0', '#38b6ff', FONT_EN),
+    'hole-city': ('HOLE', 'CITY', '#a06bff', '#38e8ff', FONT_EN),
     'kalima': ('ةملك', '', '#5ef2c0', '#38b6ff', FONT_AR),
 }
 
