@@ -15,3 +15,4 @@ Void Patrol|shooter|4.7|MD Nexa|/play/void-patrol/|-|Our space shooter: drag to 
 Neon Bowling|sports|4.6|MD Nexa|/play/neon-bowling/|-|Our ten-pin bowling: drag to set the angle and power, hook the ball into the pocket and let the pins knock each other down over ten frames.
 Pulse Fighter|fighting|4.7|MD Nexa|/play/pulse-fighter/|-|Our one-on-one fighter: punch, kick and block a rival who telegraphs every attack, and time the block for a perfect counter.
 Gravity Well|puzzle|4.7|MD Nexa|/play/gravity-well/|-|Our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries.
+Hole City|action|4.8|MD Nexa|/play/hole-city/|-|Our swallow-the-city arcade: three minutes, a hole that grows, and a whole block to eat — cars, trees and buildings included.
