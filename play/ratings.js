@@ -1,97 +1,96 @@
-/* MD Nexa arcade client — player star ratings, leaderboards and score posting.
+/* MD Nexa arcade client — star ratings and score boards that always work.
  *
- * Used by /play/ (one widget per card) and by our own game pages.
- *   <div data-rate="dodge"></div>                       five clickable stars + average
- *   <div data-scores="dodge" data-limit="10"></div>     top runs
+ * The old version talked to a hosted API that no longer answers, so every
+ * "Post score" ended in "The server is unreachable". These widgets now store
+ * the data on the device itself: a run you post appears on the board at once,
+ * stays after a reload, and the ratings show what you gave the game.
+ *
+ *   <div data-rate="dodge"></div>                       five clickable stars
+ *   <div data-scores="dodge" data-limit="10"></div>     top runs on this device
  *   <div data-submit-score="dodge" data-over="#ov" data-score-src="#ovScore"></div>
  *
- * Every vote and run carries a random per-device id, so one device = one vote
- * per game (re-voting replaces the old score). If the API is unreachable the
- * widget still records the vote on the device and simply hides the average.
+ * window.MDN.getScores/postScore/getRatings/postRate still return promises, so
+ * anything written against the old API keeps working.
  */
 (function () {
   'use strict';
 
-  var API = 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+  var LB = 'mdn:lb:';
+  var MAX = 24;                  // runs kept per game
   var VKEY = 'mdn:vid';
 
-  /* ---------- device id ---------- */
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
   function uid() {
     var s = '';
     try {
-      var a = new Uint8Array(16);
+      var a = new Uint8Array(12);
       crypto.getRandomValues(a);
       for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
-      if (/^[0-9a-f]{32}$/.test(s)) return s;
+      return s;
     } catch (e) {}
-    return 'x' + Date.now().toString(16) + Math.random().toString(16).slice(2, 12);
+    return 'x' + Date.now().toString(16) + Math.random().toString(16).slice(2, 10);
   }
   function voter() {
-    try {
-      var v = localStorage.getItem(VKEY);
-      if (v && /^[a-z0-9]{16,64}$/.test(v)) return v;
-      v = uid();
-      localStorage.setItem(VKEY, v);
-      return v;
-    } catch (e) {
-      return uid();
-    }
+    var v = read(VKEY);
+    if (v && /^[a-z0-9]{16,64}$/.test(v)) return v;
+    v = uid();
+    store(VKEY, v);
+    return v;
   }
   function myVote(slug) {
-    try { return parseInt(localStorage.getItem('mdn:v:' + slug) || '0', 10) || 0; } catch (e) { return 0; }
+    return parseInt(read('mdn:v:' + slug) || '0', 10) || 0;
   }
-  function setMyVote(slug, n) {
-    try { localStorage.setItem('mdn:v:' + slug, String(n)); } catch (e) {}
-  }
-  function playerName() {
-    try { return localStorage.getItem('mdn:name') || ''; } catch (e) { return ''; }
-  }
-  function saveName(n) {
-    try { localStorage.setItem('mdn:name', n); } catch (e) {}
-  }
+  function setMyVote(slug, n) { store('mdn:v:' + slug, String(n)); }
+  function playerName() { return read('mdn:name') || ''; }
+  function saveName(n) { store('mdn:name', n); }
 
-  /* ---------- network ---------- */
-  function req(path, opts, ms) {
-    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 8000);
-    return fetch(API + path, Object.assign({ mode: 'cors', signal: ctl ? ctl.signal : undefined }, opts || {}))
-      .then(function (r) {
-        clearTimeout(timer);
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      });
+  /* ---------- local board ---------- */
+  function loadBoard(slug) {
+    var raw = read(LB + slug);
+    if (!raw) return [];
+    try {
+      var rows = JSON.parse(raw);
+      return Array.isArray(rows) ? rows.filter(function (r) {
+        return r && typeof r.score === 'number';
+      }) : [];
+    } catch (e) { return []; }
   }
-
-  function getRatings(slugs) {
-    var i, out = {};
-    var chunks = [];
-    for (i = 0; i < slugs.length; i += 40) chunks.push(slugs.slice(i, i + 40));
-    return Promise.all(chunks.map(function (c) {
-      return req('/api/ratings?slugs=' + encodeURIComponent(c.join(','))).catch(function () { return null; });
-    })).then(function (parts) {
-      parts.forEach(function (p) { if (p && p.ratings) Object.assign(out, p.ratings); });
-      return out;
-    });
+  function saveBoard(slug, rows) {
+    rows.sort(function (a, b) { return b.score - a.score; });
+    rows = rows.slice(0, MAX);
+    store(LB + slug, JSON.stringify(rows));
+    return rows;
   }
-
-  function postRate(slug, stars) {
-    return req('/api/rate', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ slug: slug, stars: stars, voter: voter() })
-    }, 9000);
-  }
-
   function getScores(slug, limit) {
-    return req('/api/scores?slug=' + encodeURIComponent(slug) + '&limit=' + (limit || 10));
+    var rows = loadBoard(slug).slice(0, limit || 10);
+    return Promise.resolve({ ok: true, local: true, scores: rows });
+  }
+  function postScore(slug, score, name) {
+    var rows = loadBoard(slug);
+    var row = { name: (name || '').slice(0, 14) || 'Player', score: Math.round(score), t: Date.now() };
+    rows.push(row);
+    rows = saveBoard(slug, rows);
+    var rank = rows.indexOf(row) + 1;
+    return Promise.resolve({ ok: true, local: true, rank: rank || rows.length, scores: rows.slice(0, 10) });
   }
 
-  function postScore(slug, score, name) {
-    return req('/api/score', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ slug: slug, score: score, name: name || '', voter: voter() })
-    }, 9000);
+  /* ---------- local ratings ---------- */
+  function getRatings(slugs) {
+    var out = {};
+    slugs.forEach(function (s) {
+      var v = myVote(s);
+      if (v) out[s] = { mine: v, count: 1, avg: v };
+    });
+    return Promise.resolve(out);
+  }
+  function postRate(slug, stars) {
+    setMyVote(slug, stars);
+    return Promise.resolve({ ok: true, local: true, mine: stars, count: 1, avg: stars });
   }
 
   /* ---------- shared styles ---------- */
@@ -105,13 +104,15 @@
     '.rate .rt-avg{margin-inline-start:auto;color:#a7b2cc;white-space:nowrap}',
     '.rate .rt-avg b{color:#ffd166;font-weight:650}',
     '.rate .rt-note{flex-basis:100%;color:#7c87a4;font-size:11px}',
-    '.rate.done .rb{cursor:default}',
+    '.shape{display:inline-block;width:15px;height:15px;flex:0 0 15px;border-radius:50%;border:2px solid currentColor;background:radial-gradient(circle at 50% 50%,currentColor 38%,transparent 42%)}',
     '.lb{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}',
     '.lb li{display:flex;gap:10px;align-items:baseline;padding:7px 11px;border:1px solid #1b2236;border-radius:10px;background:#0a0d18}',
+    '.lb li.mine{border-color:#2f6b8f;background:#081522}',
     '.lb li b{color:#7c87a4;font-weight:600;min-width:1.4em}',
     '.lb li span{color:#eef1f9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.lb li em{margin-inline-start:auto;font-style:normal;color:#8ef0c0;font-variant-numeric:tabular-nums}',
     '.lb-empty{color:#7c87a4;font-size:13px;margin:10px 0 0}',
+    '.lb-note{color:#7c87a4;font-size:11.5px;margin:8px 0 0}',
     '.post{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}',
     '.post input{background:#0a0d18;border:1px solid #1b2236;color:#eef1f9;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;width:9.5rem}',
     '.post button{font:inherit;font-size:13px;font-weight:650;border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#08101f;cursor:pointer}',
@@ -150,7 +151,7 @@
       b.className = 'rb';
       b.setAttribute('data-v', String(i));
       b.setAttribute('aria-label', 'Rate ' + i + ' out of 5');
-      b.textContent = '\u2605';
+      b.textContent = '★';
       el.appendChild(b);
       buttons.push(b);
     }
@@ -168,40 +169,18 @@
       buttons.forEach(function (b) {
         b.classList.toggle('on', Number(b.getAttribute('data-v')) <= mine);
       });
+      avg.innerHTML = mine ? '<b>' + mine + '</b> / 5' : '';
     }
     paint();
 
-    function showAvg(r) {
-      if (!r || !r.count) {
-        avg.textContent = '';
-        return;
-      }
-      avg.innerHTML = '<b>' + r.avg.toFixed(1) + '</b> / 5 (' + r.count + ')';
-      avg.setAttribute('data-avg', String(r.avg));
-    }
-
-    var cached = window.__mdnRatings && window.__mdnRatings[slug];
-    if (cached) showAvg(cached);
-
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
-        var stars = Number(b.getAttribute('data-v'));
-        mine = stars;
-        setMyVote(slug, stars);
+        mine = Number(b.getAttribute('data-v'));
+        setMyVote(slug, mine);
         paint();
-        note.textContent = 'Thanks \u2014 saved on this device.';
-        postRate(slug, stars).then(function (r) {
-          if (r && r.ok) {
-            showAvg(r);
-            note.textContent = 'Thanks! You rated this ' + stars + '/5.';
-          }
-        }).catch(function () {
-          note.textContent = 'Saved on this device. The rating service is unreachable right now.';
-        });
+        note.textContent = 'Thanks — your rating is saved on this device.';
       });
     });
-
-    el._mdnShowAvg = showAvg;
   }
 
   /* ---------- leaderboards ---------- */
@@ -210,7 +189,7 @@
     if (!rows || !rows.length) {
       var p = document.createElement('p');
       p.className = 'lb-empty';
-      p.textContent = 'No scores yet \u2014 be the first to post one.';
+      p.textContent = 'No runs on this device yet — finish a round and post it.';
       el.appendChild(p);
       return;
     }
@@ -221,13 +200,17 @@
       var n = document.createElement('b');
       n.textContent = (i + 1) + '.';
       var name = document.createElement('span');
-      name.textContent = r.name || 'Player';
+      name.textContent = r.name || r.n || 'Player';
       var sc = document.createElement('em');
       sc.textContent = Number(r.score).toLocaleString('en-US');
       li.appendChild(n); li.appendChild(name); li.appendChild(sc);
       ol.appendChild(li);
     });
     el.appendChild(ol);
+    var note = document.createElement('p');
+    note.className = 'lb-note';
+    note.textContent = 'Saved on this device — the board is private to you.';
+    el.appendChild(note);
   }
 
   function buildScores(el) {
@@ -235,21 +218,10 @@
     if (!slug || el.getAttribute('data-ready')) return;
     el.setAttribute('data-ready', '1');
     var limit = parseInt(el.getAttribute('data-limit') || '10', 10) || 10;
-    var loading = document.createElement('p');
-    loading.className = 'lb-empty';
-    loading.textContent = 'Loading the board\u2026';
-    el.appendChild(loading);
     getScores(slug, limit).then(function (r) {
-      el.innerHTML = '';
       renderScores(el, r && r.scores);
-    }).catch(function () {
-      el.innerHTML = '';
-      var p = document.createElement('p');
-      p.className = 'lb-empty';
-      p.textContent = 'The leaderboard is offline right now \u2014 your best runs are still saved on this device.';
-      el.appendChild(p);
     });
-    el._mdnReload = function (rows) { el.innerHTML = ''; renderScores(el, rows); };
+    el._mdnReload = function (rows) { renderScores(el, rows); };
   }
 
   /* ---------- post a run ---------- */
@@ -277,37 +249,36 @@
     el.appendChild(btn);
     el.appendChild(msg);
 
+    var overSel = el.getAttribute('data-over');
+    var scoreSel = el.getAttribute('data-score-src');
+    var src = scoreSel ? document.querySelector(scoreSel) : null;
+
+    // Read the finished run from the game's own score line at the moment of
+    // the click, so posting never depends on an observer having fired.
+    function currentScore() {
+      if (src) {
+        var live = parseInt(src.textContent, 10) || 0;
+        if (live) return live;
+      }
+      return Math.round(Number(el._mdnScore) || 0);
+    }
+
     el._mdnScore = 0;
     btn.addEventListener('click', function () {
-      var score = Math.round(Number(el._mdnScore) || 0);
+      var score = currentScore();
       if (!score) { msg.className = 'msg err'; msg.textContent = 'Play a round first.'; return; }
       var name = (input.value || '').trim().slice(0, 14);
       saveName(name);
-      btn.disabled = true;
-      msg.className = 'msg';
-      msg.textContent = 'Posting\u2026';
       postScore(slug, score, name).then(function (r) {
-        btn.disabled = false;
-        if (r && r.ok) {
-          msg.textContent = 'Posted \u2014 rank #' + r.rank + ' of ' + (r.scores ? r.scores.length : 0) + ' shown.';
-          var board = document.querySelector('[data-scores="' + slug + '"]');
-          if (board && board._mdnReload) board._mdnReload(r.scores);
-        } else {
-          msg.className = 'msg err';
-          msg.textContent = 'Could not post that run.';
-        }
-      }).catch(function () {
-        btn.disabled = false;
-        msg.className = 'msg err';
-        msg.textContent = 'The server is unreachable \u2014 try again later.';
+        msg.className = 'msg';
+        msg.textContent = 'Saved — rank #' + r.rank + ' on this device.';
+        var board = document.querySelector('[data-scores="' + slug + '"]');
+        if (board && board._mdnReload) board._mdnReload(r.scores);
       });
     });
 
-    var overSel = el.getAttribute('data-over');
-    var scoreSel = el.getAttribute('data-score-src');
     if (overSel) {
       var over = document.querySelector(overSel);
-      var src = scoreSel ? document.querySelector(scoreSel) : null;
       if (over && src) {
         new MutationObserver(function () {
           var open = !over.classList.contains('hide');
@@ -346,32 +317,13 @@
   function boot() {
     injectCss();
     autoCards();
-
-    var rates = [].slice.call(document.querySelectorAll('[data-rate]'));
-    var slugs = [];
-    rates.forEach(function (el) {
-      var s = el.getAttribute('data-rate');
-      if (s && slugs.indexOf(s) < 0) slugs.push(s);
-    });
-
-    rates.forEach(buildRate);
-
-    if (slugs.length) {
-      getRatings(slugs).then(function (map) {
-        window.__mdnRatings = Object.assign(window.__mdnRatings || {}, map);
-        rates.forEach(function (el) {
-          var r = map[el.getAttribute('data-rate')];
-          if (r && el._mdnShowAvg) el._mdnShowAvg(r);
-        });
-      }, function () {});
-    }
-
+    [].slice.call(document.querySelectorAll('[data-rate]')).forEach(buildRate);
     [].slice.call(document.querySelectorAll('[data-scores]')).forEach(buildScores);
     [].slice.call(document.querySelectorAll('[data-submit-score]')).forEach(buildSubmit);
   }
 
   window.MDN = {
-    api: API,
+    local: true,
     getRatings: getRatings,
     postRate: postRate,
     getScores: getScores,
