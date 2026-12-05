@@ -24,8 +24,20 @@ CSS = """
 .pstage.pel{background:#a9dcf0;border-radius:22px;overflow:hidden}
 .pel-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#a9dcf0}
 .pstage.pel .ov{display:none!important}
-.pel-note{margin:10px 0 0;font-size:12px;color:#7c87a4;text-align:center}
-@media(max-width:560px){.pel-note{font-size:11px}}
+.pel-turn{display:none}
+/* A landscape game on a portrait phone: the stage takes the whole screen and
+   the frame is turned sideways inside it, so the game gets a full landscape
+   viewport instead of a 200px letterbox, and the pill says which way to hold
+   the phone. Rotating the phone drops straight into the normal layout. */
+@media (orientation:portrait) and (max-width:860px){
+ .pshell{--h:calc(100dvh - 58px);gap:0;padding:0}
+ .pstage.pel{width:100vw;height:var(--h);aspect-ratio:auto;max-height:none;max-width:none;border-radius:0;box-shadow:none}
+ .pel-frame{inset:auto;top:0;left:0;width:var(--h);height:100vw;transform:translateX(100vw) rotate(90deg);transform-origin:top left}
+ .pel-turn{display:block;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;pointer-events:none;
+  background:rgba(6,5,17,.74);color:#fff;font-size:12px;line-height:1;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+ .phint{display:none}
+}
 """
 
 GAME = {
@@ -57,7 +69,8 @@ GAME = {
     'stage_class': ' pel',
     'stage': ('    <style>' + CSS + '</style>\n'
               '    <iframe class="pel-frame" src="/play/pelican-ride/game/index.html" '
-              'title="Pelican Coast Ride" allow="fullscreen; autoplay" loading="eager"></iframe>'),
+              'title="Pelican Coast Ride" allow="fullscreen; autoplay" loading="eager"></iframe>\n'
+              '    <span class="pel-turn" aria-hidden="true">↻ Turn your phone sideways for the full view</span>'),
     'ov_title': 'Ride over', 'ov_note': 'points', 'again': 'Ride again',
     'hint': ('Turn your phone sideways for the widest view. The game has its own score, hearts, sound and camera '
              'buttons; on a keyboard use ← → to steer, Shift to boost, Space to jump and C for the camera.'),

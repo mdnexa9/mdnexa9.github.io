@@ -17,6 +17,16 @@
   var hud = document.querySelector('.phud');
   if (hud && !hud.textContent.trim()) hud.style.display = 'none';
 
+  // The game prints its own rotate hint; the stage already says it in words.
+  try {
+    var doc = frame && frame.contentDocument;
+    if (doc) {
+      var st = doc.createElement('style');
+      st.textContent = '#rotate-hint{display:none!important}';
+      doc.head.appendChild(st);
+    }
+  } catch (e) { /* cross-origin: leave the game as it is */ }
+
   var re = document.getElementById('re');
   if (re && frame) {
     re.addEventListener('click', function (e) {
