@@ -19,11 +19,14 @@ import games_batch3  # noqa: E402
 import games_batch4  # noqa: E402
 import games_batch5  # noqa: E402
 import play_layout  # noqa: E402
+import play_ui  # noqa: E402
 
 build.GAMES = (games.GAMES + games_batch2.GAMES + games_batch3.GAMES
                + games_batch4.GAMES + games_batch5.GAMES)
 play_layout.apply(build)
+play_ui.apply(build)
 
 if __name__ == '__main__':
     build.main()
     play_layout.enhance(build)
+    play_ui.enhance(build)
