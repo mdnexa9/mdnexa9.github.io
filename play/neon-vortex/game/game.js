@@ -663,7 +663,8 @@ document.addEventListener('visibilitychange', () => { last = performance.now(); 
 /* Small hooks used by the cover job and the automated checks. */
 window.__vxDebug = () => ({
   state, score: Math.round(dist), shields, combo, speed: Math.round(speed),
-  angle: +shipAngle.toFixed(3), gates: gates.filter((g) => g.live).length,
+  angle: +shipAngle.toFixed(3), target: +targetAngle.toFixed(3),
+  gates: gates.filter((g) => g.live).length,
   orbs: orbsHit, best,
 });
 window.__vxTest = {
