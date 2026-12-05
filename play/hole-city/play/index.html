@@ -408,6 +408,9 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  * smaller than you falls in: people, trees, cars, kiosks, then the buildings
  * themselves. Every swallow widens the hole and feeds a combo, and the big
  * buildings only open up once you are wide enough to take them.
+ *
+ * Two endings: eat every last object and you win with the clear time, or run
+ * out of clock and the run is scored on points.
  */
 (function () {
   'use strict';
@@ -422,16 +425,19 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   var bestEl = document.getElementById('best');
   var ov = document.getElementById('ov'), ovScore = document.getElementById('ovScore');
   var ovTitle = document.getElementById('ovTitle');
+  var ovNote = document.getElementById('ovNote');
   var again = document.getElementById('again');
 
   var WORLD_W = 2100, WORLD_H = 2700;
   var RUN = 180;
 
   var hole, items, cam, target, keys, score, best, timeLeft, streak, comboT, phase;
-  var flashRim, milestone;
+  var lastEat, flashRim, milestone, elapsed, bestTime;
 
   best = 0;
   try { best = parseInt(localStorage.getItem('mdn:hole:best') || '0', 10) || 0; } catch (e) { best = 0; }
+  bestTime = 0;
+  try { bestTime = parseFloat(localStorage.getItem('mdn:hole:time') || '0') || 0; } catch (e) { bestTime = 0; }
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -542,9 +548,11 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     cam = { x: hole.x - W / 2, y: hole.y - H / 2 };
     target = { x: hole.x, y: hole.y };
     keys = {};
-    score = 0; timeLeft = RUN; streak = 0; comboT = 0;
+    score = 0; timeLeft = RUN; streak = 0; comboT = 0; lastEat = 0;
+    elapsed = 0;
     flashRim = 0; milestone = 0; phase = 'run';
     ov.classList.add('hide');
+    if (ovTitle) ovTitle.textContent = 'Time up';
     K.reset();
     hud();
   }
@@ -566,6 +574,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     hole.r = Math.min(220, Math.sqrt(hole.r * hole.r + area * grow));
     it.falling = 0;
     it.eaten = true;
+    it.gain = gain;
 
     K.fx('eat');
     if (gain >= 60) K.shake(8); else if (gain >= 20) K.shake(3);
@@ -588,6 +597,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     if (phase !== 'run') return;
 
     timeLeft -= dt;
+    elapsed += dt;
     if (timeLeft <= 0) { timeLeft = 0; finish(); return; }
     if (comboT > 0) { comboT -= dt; if (comboT <= 0) streak = 0; }
     if (flashRim > 0) flashRim = Math.max(0, flashRim - dt);
@@ -643,6 +653,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 
       var dx = hole.x - it.x, dy = hole.y - it.y;
       var d = Math.hypot(dx, dy);
+      var size = Math.max(it.w, it.h) || 14;
 
       /* pull toward the rim */
       if (d < hole.r * 1.9) {
@@ -655,7 +666,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     }
     items = items.filter(function (it) { return !it.dead; });
 
-    /* the hole gets a flash and a shout when it passes a new size */
+    /* the whole city is gone: that is a win, and the clock is the score */
+    if (!items.some(function (it) { return !it.eaten; })) { win(); return; }
+
+    /* milestone glow */
     var tiers = [50, 80, 120, 170, 220];
     if (milestone < tiers.length && hole.r > tiers[milestone]) {
       milestone += 1;
@@ -667,6 +681,31 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     hud();
   }
 
+  function win() {
+    phase = 'over';
+    var record = !bestTime || elapsed < bestTime;
+    if (record) {
+      bestTime = elapsed;
+      try { localStorage.setItem('mdn:hole:time', elapsed.toFixed(2)); } catch (e) {}
+    }
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem('mdn:hole:best', String(best)); } catch (e) {}
+    }
+    hud();
+    K.fx('perfect'); K.fx('point');
+    K.shake(10);
+    K.burst(hole.x, hole.y, 40, { color: '#ffd166', speed: 10, life: 1.1, gravity: 4 });
+    if (ovTitle) ovTitle.textContent = 'City devoured';
+    if (ovScore) ovScore.textContent = elapsed.toFixed(1) + 's';
+    if (ovNote) {
+      ovNote.textContent = record
+        ? 'new fastest clear — every street, every tower'
+        : 'fastest clear ' + bestTime.toFixed(1) + 's — beat it';
+    }
+    ov.classList.remove('hide');
+  }
+
   function finish() {
     phase = 'over';
     if (score > best) {
@@ -674,7 +713,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       try { localStorage.setItem('mdn:hole:best', String(best)); } catch (e) {}
     }
     hud();
-    ovTitle.textContent = 'Time';
+    ovTitle.textContent = 'Time up';
+    if (ovNote) ovNote.textContent = 'points — the clock beat you to the last tower';
     ovScore.textContent = String(score);
     ov.classList.remove('hide');
   }
@@ -693,6 +733,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     var ox = -cam.x, oy = -cam.y;
 
     /* blocks (pavement) */
+    x.fillStyle = '#171428';
     for (var by = 0; by < WORLD_H; by += BLOCK) {
       for (var bx = 0; bx < WORLD_W; bx += BLOCK) {
         var sx = bx + ox, sy = by + oy;
@@ -847,7 +888,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       x.fillStyle = '#39a86f';
       x.beginPath(); x.arc(-it.w * 0.16, -it.w * 0.16, it.w * 0.22, 0, 6.2832); x.fill();
     } else if (it.kind === 'person') {
-      x.fillStyle = it.color || '#ffd166';
+      x.fillStyle = pick(['#ff8fa3', '#8fd3ff', '#ffd166', '#c8b6ff']);
       x.beginPath(); x.arc(0, -4, 4, 0, 6.2832); x.fill();
       x.fillRect(-2.5, 0, 5, 8);
     } else if (it.kind === 'bench') {
@@ -877,6 +918,17 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       x.fillRect(-it.w / 2 + 3, -it.h / 2 + 2, 5, 3);
       x.fillRect(it.w / 2 - 8, -it.h / 2 + 2, 5, 3);
     }
+    x.restore();
+  }
+
+  function drawRim() {
+    var sx = hole.x - cam.x, sy = hole.y - cam.y, r = hole.r;
+    x.save();
+    x.strokeStyle = 'rgba(160,107,255,' + (0.6 + 0.4 * flashRim) + ')';
+    x.lineWidth = 5 + 6 * flashRim;
+    x.shadowColor = '#a06bff';
+    x.shadowBlur = 24 + 30 * flashRim;
+    x.beginPath(); x.ellipse(sx, sy, r, r * 0.9, 0, 0, 6.2832); x.stroke();
     x.restore();
   }
 
@@ -971,6 +1023,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   });
 
   again.addEventListener('click', reset);
+  window.MDN = { restart: reset };
   K.wireSound();
 
   var hintEl = document.querySelector('.phint');
