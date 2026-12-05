@@ -120,6 +120,18 @@ for (let i = 0; i < RING_COUNT; i++) {
   })));
 }
 
+// The vanishing point gets a faint glow so the far end of the tube is not a
+// hard little hole in the middle of the screen.
+{
+  const far = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTex, color: 0x2bb7ff, transparent: true, opacity: 0.32,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  far.scale.set(46, 46, 1);
+  far.position.z = -150;
+  scene.add(far);
+}
+
 /* ----------------------------------------------------------------- streaks */
 // Short dashes racing towards the camera: they are what actually sells speed.
 const STREAKS = 90;
@@ -145,7 +157,7 @@ const ship = new THREE.Group();
 {
   const body = new THREE.Mesh(
     new THREE.ConeGeometry(0.34, 1.25, 4),
-    new THREE.MeshBasicMaterial({ color: COL.ship })
+    new THREE.MeshBasicMaterial({ color: 0xe8ffff })
   );
   body.rotation.x = -Math.PI / 2;
   body.rotation.y = Math.PI / 4;
@@ -154,13 +166,13 @@ const ship = new THREE.Group();
     map: glowTex, color: 0x5ef2ff, transparent: true, opacity: 0.9,
     blending: THREE.AdditiveBlending, depthWrite: false,
   }));
-  glow.scale.set(3.2, 3.2, 1);
+  glow.scale.set(2.1, 2.1, 1);
   glow.position.z = 0.15;
   ship.add(glow);
   for (const s of [-1, 1]) {
     const wing = new THREE.Mesh(
       new THREE.BoxGeometry(0.9, 0.06, 0.34),
-      new THREE.MeshBasicMaterial({ color: 0x2bb7ff, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: 0x8ff6ff, transparent: true, opacity: 0.95 })
     );
     wing.position.set(s * 0.5, 0, 0.35);
     wing.rotation.z = s * 0.28;
@@ -293,7 +305,7 @@ function beep(freq, dur = 0.08, type = 'sine', gain = 0.05) {
 let state = 'menu';          // menu | playing | over
 let dist = 0, score = 0, orbsHit = 0, shields = SHIELDS;
 let speed = BASE_SPEED, topSpeed = BASE_SPEED;
-let shipAngle = 0, targetAngle = 0;
+let shipAngle = Math.PI, targetAngle = Math.PI;
 let combo = 0, comboTimer = 0;
 let invuln = 0, shake = 0, slowT = 0, elapsed = 0;
 let posted = false;
@@ -366,7 +378,7 @@ function spawnOrb(orb, z, lane) {
 function resetRun() {
   dist = 0; score = 0; orbsHit = 0; shields = SHIELDS;
   speed = BASE_SPEED; topSpeed = BASE_SPEED;
-  shipAngle = 0; targetAngle = 0;
+  shipAngle = Math.PI; targetAngle = Math.PI;
   combo = 0; comboTimer = 0; invuln = 0; shake = 0; slowT = 0; elapsed = 0;
   posted = false;
   for (const g of gates) { g.live = false; g.obj.visible = false; }
