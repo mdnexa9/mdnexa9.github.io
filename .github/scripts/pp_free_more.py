@@ -16,6 +16,7 @@ Idempotent: the file is rewritten only when its bytes change, the card is added
 once.
 """
 import os
+import re
 
 OUT = "downloads/play-submission-checklist.html"
 FREE_PAGE = "free/index.html"
@@ -41,8 +42,12 @@ about until a reviewer opens the app."""
 
 
 def page():
+    def fmt(s):
+        # Backticks in the source text become real inline code, not literal ticks.
+        return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+
     rows = "\n".join(
-        '<li><b>%d. %s</b><p>%s</p></li>' % (i + 1, t, d) for i, (t, d) in enumerate(STEPS)
+        '<li><b>%d. %s</b><p>%s</p></li>' % (i + 1, fmt(t), fmt(d)) for i, (t, d) in enumerate(STEPS)
     )
     return """<!doctype html>
 <html lang="en">
