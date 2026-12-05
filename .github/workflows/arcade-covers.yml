@@ -1,11 +1,13 @@
 name: Arcade covers
 
-# Captures a screenshot for third-party arcade games that have no cover yet.
-# Our own games get hand-made art from the Arcade art workflow, so this stays
-# manual: a run would retake every one of them.
-
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "play/games.json"
+      - ".github/scripts/arcade_covers.py"
+      - ".github/workflows/arcade-covers.yml"
 
 permissions:
   contents: write
@@ -36,4 +38,11 @@ jobs:
           git add play/covers
           if git diff --cached --quiet; then echo "no new covers"; exit 0; fi
           git commit -m "Add real game screenshots for the arcade [covers-bot]"
-          git push
+          # main moves while this runs (other bots commit too): rebase and retry
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "could not push the covers"; exit 1
