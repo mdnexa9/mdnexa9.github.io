@@ -3,9 +3,9 @@
 
 The generic cover job screenshots the play page before the game starts, so for
 a game with a menu the card ended up showing a clipped menu panel. This one
-starts a run inside the stage frame, waits for the road, and crops a square out
-of the frame — so the cover on the arcade card and the hero image on the game
-page are the game itself, in motion.
+starts a run inside the stage frame, hides the game's own HUD for one frame,
+and crops a square out of the scene — so the cover on the arcade card and the
+hero image on the game page are the world itself.
 
 Run in GitHub Actions (see .github/workflows/pelican-cover.yml).
 """
@@ -36,14 +36,23 @@ def main() -> int:
         page.wait_for_timeout(3000)
         frame = page.frame_locator(".pstage iframe")
         frame.locator("#btn-start").click()
-        page.wait_for_timeout(5000)
+        page.wait_for_timeout(4500)
+        # A cover is the world, not the HUD: hide the game's sticker overlays for
+        # this one frame so the card shows the coast and the pelican cleanly.
+        inner = page.query_selector(".pstage iframe").content_frame()
+        inner.evaluate(
+            "() => { const s = document.createElement('style');"
+            " s.textContent = '#hud,#touch,#rotate-hint{display:none!important}';"
+            " document.head.appendChild(s); }"
+        )
+        page.wait_for_timeout(900)
         shot = page.locator(".pstage").screenshot()
         browser.close()
 
     im = Image.open(io.BytesIO(shot)).convert("RGB")
     side = min(im.size)
     # Keep the pelican and the road in frame: the rider sits left of centre.
-    left = int((im.width - side) * 0.35)
+    left = int((im.width - side) * 0.28)
     top = int((im.height - side) * 0.5)
     im = im.crop((left, top, left + side, top + side)).resize((480, 480), Image.LANCZOS)
     OUT.parent.mkdir(parents=True, exist_ok=True)
