@@ -2221,5 +2221,18 @@
   "score": 4.7,
   "blurb": "Our physics puzzle: slingshot an orb past a planet, use gravity to curve the flight and reach the portal in five tries.",
   "own": true
+ },
+ {
+  "title": "Hole City",
+  "slug": "hole-city",
+  "url": "/play/hole-city/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.8,
+  "blurb": "Our swallow-the-city arcade: three minutes, a hole that grows, and a whole block to eat — cars, trees and buildings included.",
+  "own": true
  }
 ]
