@@ -3,7 +3,8 @@ name: Product pages, covers and /where/
 # Builds the product pages, /where/, the catalogue covers and the buying-source
 # article, patches the catalogue, store, footers and sitemap, redraws the icon set,
 # links it, adds the homepage structured data and the free block, answers the
-# price objection on the Game Kit page, and ships the free Play Upload Kit.
+# price objection on the Game Kit page, ships the free Play Upload Kit, and
+# writes the printable submission checklist and the WebView article.
 
 on:
   push:
@@ -53,8 +54,14 @@ jobs:
       - name: Buying-source article
         run: python3 .github/scripts/pp_article_bundle.py
 
+      - name: WebView article
+        run: python3 .github/scripts/pp_article_webview.py
+
       - name: Free downloads (Play Upload Kit, launch PDF)
         run: python3 .github/scripts/pp_free_kit.py
+
+      - name: Printable submission checklist
+        run: python3 .github/scripts/pp_free_more.py
 
       - name: Icons
         run: python3 .github/scripts/pp_icons.py
