@@ -1,0 +1,22 @@
+name: Phone pad wait
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: python3 .github/pad-wait.py
+      - name: Commit
+        run: |
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play/player.js
+          git diff --cached --quiet || git commit -m "Phone pad: wait for the game frame before deciding it has its own"
+          git push
