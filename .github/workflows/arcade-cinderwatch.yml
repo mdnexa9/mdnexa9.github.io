@@ -1,0 +1,106 @@
+name: Arcade Cinderwatch
+
+# Batch 9, one game: Cinderwatch, a 3D isometric tower defense by kevintngo,
+# MIT licensed and built as one self-contained HTML file. The import pins the
+# commit, keeps the licence and a source note in the game folder, crops the
+# cover from the author's screenshot, registers the game in the catalog and
+# rebuilds the landing page and the arcade index in a single run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-cinderwatch
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the image tool the cover crop needs
+        run: python -m pip install --quiet pillow
+
+      - name: Fetch the game at the pinned commit, with its licence and cover
+        run: python3 .github/import-cinderwatch.py
+
+      - name: Hook batch 9 into the page builder
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/build_all.py')
+          text = path.read_text(encoding='utf-8')
+          if 'import batch9' not in text:
+              text = text.replace('import batch8  # noqa: E402',
+                                  'import batch8  # noqa: E402\nimport batch9  # noqa: E402', 1)
+              text = text.replace('batch8.apply(build)',
+                                  'batch8.apply(build)\nbatch9.apply(build)', 1)
+              path.write_text(text, encoding='utf-8')
+              print('build_all.py hooked')
+          else:
+              print('build_all.py already hooked')
+          PY
+
+      - name: Register the game in the arcade catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          if not any(g.get('slug') == 'cinderwatch' for g in rows):
+              rows.append({
+                  'title': 'Cinderwatch',
+                  'slug': 'cinderwatch',
+                  'url': '/play/cinderwatch/',
+                  'license': 'MIT',
+                  'license_full': 'MIT \u2014 kevintngo/cinderwatch',
+                  'repo': 'https://github.com/kevintngo/cinderwatch',
+                  'author': 'kevintngo',
+                  'category': 'strategy',
+                  'score': 4.8,
+                  'blurb': ('A free 3D tower defense we host here: four towers, twenty kinds of '
+                            'monster and five lands, with an AI commander you can take over from.'),
+                  'own': True,
+              })
+              path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+              print('catalog row added')
+          else:
+              print('catalog row already present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/cinderwatch play/covers/cinderwatch.jpg play/index.html play/games.json \
+                  arcade_games/build_all.py arcade_games/batch9.py arcade_games/js/cinderwatch.js \
+                  .github/import-cinderwatch.py
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 9: Cinderwatch, a 3D tower defense hosted here [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
