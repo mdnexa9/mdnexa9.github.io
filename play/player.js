@@ -462,8 +462,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { strip(); frameKeys(); touchPad(); });
+    document.addEventListener('DOMContentLoaded', function () { style(); strip(); frameKeys(); touchPad(); });
   } else {
-    strip(); frameKeys(); touchPad();
+    style(); strip(); frameKeys(); touchPad();
   }
 })();
