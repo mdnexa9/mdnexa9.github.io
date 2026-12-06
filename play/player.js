@@ -41,7 +41,8 @@
     '.mdn-pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482001;display:grid;grid-template-columns:repeat(3,44px) 54px;grid-template-rows:repeat(3,44px);gap:6px;padding:8px;border-radius:18px;background:rgba(6,5,17,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);touch-action:none}',
     '.mdn-pad b{display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font:700 16px/1 system-ui,sans-serif;user-select:none;-webkit-user-select:none}',
     '.mdn-pad b.on{background:rgba(120,210,255,.85);color:#06121f}',
-    '.mdn-pad .gap{background:none}'
+    '.mdn-pad .gap{background:none}',
+    '@media(max-width:560px){.mdn-who{font-size:11.5px;gap:5px;margin-inline-end:4px}.mdn-post{padding:5px 9px!important;font-size:11.5px!important}}'
   ].join('\n');
 
   function ls(k, v) {
@@ -233,7 +234,7 @@
       edit.textContent = cur ? 'change' : 'set';
       edit.addEventListener('click', function () { ask(revision); });
       who.appendChild(edit);
-      var runBtn = postButton();
+      var runBtn = hasOwnPostButton(bar) ? null : postButton();
       if (runBtn) who.appendChild(runBtn);
     }
     function revision() {
@@ -245,10 +246,19 @@
     paint();
     bar.insertBefore(who, bar.firstChild);
 
-    // Games that never end have no game-over card, so a run is posted by hand.
-    if (!document.querySelector('[data-submit-score]')) {
-      setInterval(paint, 4000);
+    // A game with no end screen never shows its game-over card, so the strip
+    // keeps itself up to date and offers the number on screen for posting.
+    setInterval(paint, 4000);
+  }
+
+  // Some pages (the framed ones) already put their own post button in the bar.
+  function hasOwnPostButton(bar) {
+    var btns = bar.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest && btns[i].closest('.mdn-who')) continue;
+      if (/post/i.test(btns[i].textContent || '')) return true;
     }
+    return false;
   }
 
   function scoreNow() {
