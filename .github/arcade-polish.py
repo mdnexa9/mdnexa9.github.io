@@ -6,6 +6,7 @@
   the pages that exist (hexapipes, neon-runner)
 - stops Voxelcraft asking for a resourcepack.zip that was never vendored
 - drops the three s.gif watermarks Snakes shipped without
+- keeps a retired game's slug off the weekly board
 
 Every step is idempotent: running it twice changes nothing the second time.
 """
@@ -63,6 +64,12 @@ def main():
         ("    <img src='s.gif' class='watermark top'>\n", ''),
         ("    <img src='s.gif' class='watermark left'>\n", ''),
         ("    <img src='s.gif' class='watermark right'>\n", ''),
+    ])
+
+    # The weekly board may name a game that has since been retired; show the
+    # game count without a stray slug rather than a raw id.
+    swap('play/leaderboard/index.html', [
+        ("var best=titles[p.bestSlug]||p.bestSlug||'';", "var best=titles[p.bestSlug]||'';"),
     ])
 
     # Retire every cover that no listed game uses.
