@@ -1,0 +1,40 @@
+name: Outrun cover
+
+# One-off repair: the Outrun Racer cover in the index was a corrupt JPEG (a
+# truncated upload), so the card showed a broken image. This fetches the good
+# 480x480 frame and commits it in its place.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the cover into the repository
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o play/covers/outrun-racer.jpg \
+            'https://www.codebuff.com/api/v1/generate-image/18beb97b-e2aa-4847-bb6f-6fff31da4ccb.jpg'
+          file play/covers/outrun-racer.jpg
+          test "$(stat -c %s play/covers/outrun-racer.jpg)" -gt 5000
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers/outrun-racer.jpg
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Outrun Racer cover: replace the corrupt JPEG [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            sleep $((i * 3))
+          done
+          exit 1
