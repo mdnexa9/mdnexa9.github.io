@@ -131,7 +131,7 @@ function render(players){
     var nm=document.createElement('span');nm.className='nm';nm.textContent=p.name||'Player';
     var sub=document.createElement('span');sub.className='sub';
     var games=Number(p.games)||0;
-    var best=titles[p.bestSlug]||p.bestSlug||'';
+    var best=titles[p.bestSlug]||'';
     sub.textContent=games+(games===1?' game':' games')+(best?' · best: '+best+' ('+fmt(p.best)+')':'');
     box.appendChild(nm);box.appendChild(sub);
     var pts=document.createElement('span');pts.className='pts';
