@@ -24,6 +24,7 @@ import games_batch3  # noqa: E402
 import games_batch4  # noqa: E402
 import games_batch5  # noqa: E402
 import hexapipes3d  # noqa: E402
+import kilnheart  # noqa: E402
 import memory3d  # noqa: E402
 import pelican3d  # noqa: E402
 import play_layout  # noqa: E402
@@ -43,6 +44,7 @@ pelican3d.apply(build)
 vortex3d.apply(build)
 tinyworld.apply(build)
 skyisles.apply(build)
+kilnheart.apply(build)
 play_size.apply(build)
 
 if __name__ == '__main__':

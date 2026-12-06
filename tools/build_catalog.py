@@ -19,6 +19,9 @@ BASE = "https://mdnexa.online"
 
 # (title, slug, category, score, blurb) — our own games, newest first.
 OWN = [
+    ("Kilnheart", "kilnheart", "action", 4.7,
+     "An open-source clay action RPG we host here: smash the husks with a mallet, pick an "
+     "upgrade between zones and go deeper towards the Kilnwright."),
     ("Sky Isles", "sky-isles", "action", 4.6,
      "An open-source 3D sky world we build and host here: nine floating islands, "
      "rope bridges and a five-chime puzzle that opens a portal to the star isle."),
@@ -70,7 +73,7 @@ OWN = [
 
 # Imported games an own build has replaced. They are removed from the index and
 # from games.json, so nobody is sent to an older page for a game we now make.
-REPLACED = ["memory-match", "hexapipes"]
+REPLACED = ["memory-match", "hexapipes", "2048-by-gabriele-cirulli"]
 
 CATS = [
     ("action", "Action & reflex"),

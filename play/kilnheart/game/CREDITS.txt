@@ -1,0 +1,38 @@
+KILNHEART — hosted copy
+
+Upstream: https://github.com/stas4000/kilnheart
+Author:   Stanislav Sorokin (Bles Software) — https://bles-software.com
+Licence:  MIT (see LICENSE-kilnheart.txt in this folder)
+Play upstream: https://kilnheart.bles-software.com/
+
+What is in this folder
+----------------------
+These are the upstream files, copied unchanged:
+
+    index.html               the game page
+    game.js                  gameplay, waves, zones, upgrades, HUD
+    engine.js                renderer, camera rig, input (keyboard + touch), audio
+    clay.js                  world, zones and the clay models, built in code
+    three.module.min.js      the Three.js build the game imports as "three"
+    three.core.min.js        the Three.js core that three.module.min.js imports
+
+Files we added:
+
+    LICENSE-kilnheart.txt    the upstream MIT licence, kept as the author shipped it
+    CREDITS.txt              this note
+
+What we changed
+----------------
+Nothing. The game already loads its modules and its Three.js with relative
+paths, so it runs from any folder without a build step and without a network
+request to another site. The only packaging decision is where it sits:
+/play/kilnheart/game/, referenced by an iframe from the page we wrote at
+/play/kilnheart/.
+
+The game ships no third-party models, textures, fonts, music or sound files.
+Every model, material, effect and sound is generated in code at load time, so
+there is no separately licensed asset to clear. The only third-party code is
+Three.js itself, which is MIT licensed and included above.
+
+Development tooling from the upstream repository (controls.check.mjs, docs and
+capture tools) is not part of the hosted build.

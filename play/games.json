@@ -1,5 +1,18 @@
 [
  {
+  "title": "Kilnheart",
+  "slug": "kilnheart",
+  "url": "/play/kilnheart/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.7,
+  "blurb": "An open-source clay action RPG we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the Kilnwright.",
+  "own": true
+ },
+ {
   "title": "Sky Isles",
   "slug": "sky-isles",
   "url": "/play/sky-isles/",
@@ -284,19 +297,6 @@
   "score": 4.2,
   "blurb": "Drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest.",
   "own": true
- },
- {
-  "title": "2048 by Gabriele Cirulli",
-  "slug": "2048-by-gabriele-cirulli",
-  "url": "https://play2048.co",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/gabrielecirulli/2048",
-  "author": "gabrielecirulli",
-  "category": "puzzle",
-  "score": 4.5,
-  "blurb": "The original open-source 2048 — merge the tiles, chase the 2048 square, restart in one tap.",
-  "own": false
  },
  {
   "title": "Cube Composer",
