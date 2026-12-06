@@ -1,0 +1,22 @@
+name: Phone pad fit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        run: python3 .github/pad-fit.py
+      - name: Commit
+        run: |
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play/player.js play/*/game/tap-keys.js
+          git diff --cached --quiet || git commit -m "Phones: one pad per game, and a pad that fits the screen"
+          git push
