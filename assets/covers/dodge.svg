@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Nexa Dodge, one finished HTML5 game">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07070f"/><stop offset=".6" stop-color="#0d0a1c"/><stop offset="1" stop-color="#150a20"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c9e"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#b)"/>
+<g opacity=".5">
+<rect x="760" y="60" width="34" height="34" rx="6" fill="#ff5c9e" opacity=".85"/>
+<rect x="930" y="150" width="44" height="44" rx="7" fill="#7c5cff" opacity=".8"/>
+<rect x="1080" y="90" width="26" height="26" rx="5" fill="#5cffc0" opacity=".7"/>
+<rect x="820" y="300" width="30" height="30" rx="6" fill="#5cffc0" opacity=".6"/>
+<rect x="1010" y="380" width="52" height="52" rx="8" fill="#ff5c9e" opacity=".55"/>
+<rect x="1180" y="260" width="34" height="34" rx="6" fill="#7c5cff" opacity=".7"/>
+<rect x="880" y="470" width="38" height="38" rx="6" fill="#ffffff" opacity=".25"/>
+<rect x="1090" y="540" width="28" height="28" rx="5" fill="#5cffc0" opacity=".5"/>
+</g>
+<path d="M1180 180 L1195 215 L1230 230 L1195 245 L1180 280 L1165 245 L1130 230 L1165 215 Z" fill="url(#g)" opacity=".9"/>
+<g transform="translate(96 150)">
+<text x="0" y="0" fill="#ff8fc0" font-family="ui-monospace,Menlo,monospace" font-size="22" letter-spacing="6">NEXA DODGE · $12</text>
+<text x="0" y="94" fill="#f6f4ff" font-family="Georgia,serif" font-size="100">Nexa</text>
+<text x="0" y="184" fill="#f6f4ff" font-family="Georgia,serif" font-size="100">Dodge</text>
+<text x="0" y="250" fill="#a9a2c8" font-family="ui-sans-serif,system-ui" font-size="30">one finished game · two files · 9 KB</text>
+</g>
+<g transform="translate(96 470)">
+<rect x="0" y="0" width="150" height="46" rx="23" fill="#ffffff" opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+<text x="75" y="30" fill="#d9d2f2" font-family="ui-sans-serif,system-ui" font-size="17" text-anchor="middle">index.html</text>
+<rect x="166" y="0" width="140" height="46" rx="23" fill="#ffffff" opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+<text x="236" y="30" fill="#d9d2f2" font-family="ui-sans-serif,system-ui" font-size="17" text-anchor="middle">game.js</text>
+<rect x="322" y="0" width="250" height="46" rx="23" fill="#ffffff" opacity=".08" stroke="#ffffff" stroke-opacity=".18"/>
+<text x="447" y="30" fill="#d9d2f2" font-family="ui-sans-serif,system-ui" font-size="17" text-anchor="middle">commercial licence</text>
+</g>
+</svg>

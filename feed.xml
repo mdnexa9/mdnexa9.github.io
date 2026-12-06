@@ -7,6 +7,41 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Five products, five gaps</title>
+      <link>https://mdnexa.online/articles/five-products-one-store/</link>
+      <guid>https://mdnexa.online/articles/five-products-one-store/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Which file solves which problem, $71.40 for the set, why there is no bundle — and zero sales printed next to the price list.</description>
+    </item>
+    <item>
+      <title>Why $12, $5, $39 and free</title>
+      <link>https://mdnexa.online/articles/why-these-prices/</link>
+      <guid>https://mdnexa.online/articles/why-these-prices/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Each price set against the hours it replaces, the per-game comparison we lose, and why the discount code never expires.</description>
+    </item>
+    <item>
+      <title>What CrazyGames asks for before it reviews a game</title>
+      <link>https://mdnexa.online/articles/crazygames-review-checklist/</link>
+      <guid>https://mdnexa.online/articles/crazygames-review-checklist/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Four screens, five mandatory details, three cover sizes and two preview videos — 16:9 and a 2:3 portrait, not 9:16.</description>
+    </item>
+    <item>
+      <title>A twelve-second gameplay trailer, recorded without a camera</title>
+      <link>https://mdnexa.online/articles/gameplay-trailer-without-a-camera/</link>
+      <guid>https://mdnexa.online/articles/gameplay-trailer-without-a-camera/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Frames over the DevTools protocol plus ffmpeg: a 16:9 and a 2:3 MP4 of a browser game, with no footage and no editor.</description>
+    </item>
+    <item>
+      <title>174 games, one page: how the arcade is built</title>
+      <link>https://mdnexa.online/articles/arcade-174-games/</link>
+      <guid>https://mdnexa.online/articles/arcade-174-games/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>23 of ours, 151 open source, the licence on every card — and why the directory is one static file.</description>
+    </item>
+    <item>
       <title>Every Google Play icon size, and what Play does to them</title>
       <link>https://mdnexa.online/articles/google-play-icon-sizes/</link>
       <guid>https://mdnexa.online/articles/google-play-icon-sizes/</guid>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A twelve-second gameplay trailer, recorded without a camera — MD Nexa</title>
+<meta name="description" content="How to turn a running browser game into an MP4 trailer with no camera and no editor: capture frames over the DevTools protocol, assemble them with ffmpeg, and compose 16:9 and 2:3 cuts from the same source.">
+<link rel="canonical" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<meta property="og:title" content="A twelve-second gameplay trailer, recorded without a camera">
+<meta property="og:description" content="How to turn a running browser game into an MP4 trailer with no camera and no editor: capture frames over the DevTools protocol, assemble them with ffmpeg, and compose 16:9 and 2:3 cuts from the same source.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A twelve-second gameplay trailer, recorded without a camera", "description": "How to turn a running browser game into an MP4 trailer with no camera and no editor: capture frames over the DevTools protocol, assemble them with ffmpeg, and compose 16:9 and 2:3 cuts from the same source.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/gameplay-trailer-without-a-camera/"}, "image": "https://mdnexa.online/assets/og-image.jpg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mdnexa.online/articles/"}, {"@type": "ListItem", "position": 3, "name": "A twelve-second gameplay trailer, recorded without a camera", "item": "https://mdnexa.online/articles/gameplay-trailer-without-a-camera/"}]}</script>
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/products/">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · tooling</p>
+<h1 class="display">A twelve-second trailer,<br><em>recorded without a camera</em></h1>
+<p class="lead">The portal wanted two MP4s of gameplay and we had no footage, no phone stand and no editor. What
+we did have was a headless browser and a video encoder — which is enough to turn a running game into a
+1280×720 file in about two minutes, twice, at the two ratios somebody else picked.</p>
+<div class="cta"><a class="btn" href="/play/dodge/">The game in the video</a>
+<a class="btn ghost" href="/articles/crazygames-review-checklist/">Why a video was required</a></div>
+<div class="trust"><span>Seven minutes</span><span>Two files, no camera</span><span>6 Dec 2026</span></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">The requirement, in numbers</h2>
+<p class="sec">CrazyGames asks for a landscape preview at 16:9 and a portrait preview at 2:3, MP4 or MOV,
+twenty seconds maximum. Two files. Our game is portrait, so the landscape one cannot simply be the game — it
+had to be composed. That constraint decided the whole approach.</p>
+<p class="sec">The obvious route, Playwright's <code>recordVideo</code>, produced nothing. It needs a bundled
+ffmpeg binary at a specific version path, and the run failed with "Executable doesn't exist at
+<code>…/ffmpeg-1011/ffmpeg-linux</code>" while the newer download sat in <code>ffmpeg-1013</code>. That is a
+packaging mismatch, not a code bug, and it is the kind of thing that eats an hour. So we stopped trying to
+make the browser record and recorded the pixels ourselves.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">Frames out of the DevTools protocol</h2>
+<p class="sec">Chrome's DevTools protocol has a screencast: it pushes a JPEG for every frame that changes, and
+you acknowledge each one so it keeps coming. In Playwright it is three lines of setup and one event handler.</p>
+<p class="sec"><code>const cdp = await ctx.newCDPSession(page);</code><br>
+<code>cdp.on('Page.screencastFrame', e =&gt; { frames.push(e.data); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }); });</code><br>
+<code>await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 75, maxWidth: 1280, maxHeight: 720 });</code></p>
+<p class="sec">Then you play the game with synthetic input for ten seconds, stop the screencast, and write the
+frames to disk as <code>f0000.jpg</code>, <code>f0001.jpg</code> and so on. Our landscape run produced 373
+frames over about ten seconds — roughly 35 fps, more than enough for a 30 fps output — at about 20 KB each,
+because a dark game with a few neon rectangles compresses to almost nothing.</p>
+<p class="sec">The input matters more than the capture. A trailer of a game-over screen is not a trailer, so the
+loop moves the pointer across the board every 380 ms and presses Enter every fifth step, which restarts the
+game the moment the run ends. The result is twelve seconds of continuous play, death, restart, play.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">Two compositions, one encoder line each</h2>
+<p class="sec">With frames on disk, ffmpeg does the rest. Same source frames, two outputs.</p>
+<p class="sec"><b>Landscape 1280×720.</b> The game board is portrait, so it cannot fill a 16:9 frame without
+either enormous bars or a brutal crop. Instead we cropped the board out of the capture, scaled it to 660 px
+tall, and overlaid it on a designed 1280×720 background: the game's name on the left, the playfield on the
+right. That is a trailer rather than a screen recording, and it took one PIL script to make the background.</p>
+<p class="sec"><b>Portrait 1080×1620.</b> This is the 2:3 the portal actually demands. The capture was a 9:16
+rectangle, so it was scaled to 1620 px tall and centred on a 1080-pixel-wide gradient — 84 px of background on
+each side. The file is 12.6 seconds at 30 fps and 556 KB.</p>
+<p class="sec">Both encodes are the same shape: <code>-framerate 30 -i f%04d.jpg -c:v libx264 -pix_fmt yuv420p
+-movflags +faststart</code>. The <code>faststart</code> flag moves the index to the front of the file so the
+portal's player can start before the download finishes, which is the difference between a preview that plays
+and one that spins.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The mistakes, since they are the useful part</h2>
+<p class="sec"><b>We guessed 9:16.</b> It is the ratio of every phone video ever made and it is not the ratio
+this portal wants. Read the field label twice; 2:3 is 1080×1620, not 1080×1920.</p>
+<p class="sec"><b>We believed a stale error.</b> After replacing the portrait file with a correct one, the
+validation message was still on the page and the submit button stayed disabled. Reloading the page cleared it
+and the submission went through on the next click. Rule: re-read the state after a reload before debugging a
+file that is probably fine.</p>
+<p class="sec"><b>We recorded before composing.</b> The first landscape attempt was a letterboxed screen
+recording — technically valid, visually dead. Ten extra minutes on a background image produced a video that
+looks like it belongs to the game.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">What it costs</h2>
+<p class="sec">Two minutes of compute per video, no assets, no camera, no editor, and a script you keep. The
+same frames can produce a 1:1 cut for a square store slot or a silent loop for a landing page, because the
+expensive part — the capture — is already done. If you ship HTML5 games at all, this is worth having in the
+toolbox before a portal asks for it at 11pm.</p>
+<div class="cta"><a class="btn" href="/play/">Play the game</a>
+<a class="btn ghost" href="/products/game-kit/">The source of five games</a></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/game-kit/">Game Kit</a><a href="/products/landing-kit/">Landing Kit</a><a href="/products/launch-copy-pack/">Launch Copy Pack</a><a href="/products/launch-audit/">Launch Audit</a></div>
+<div><h4>Store</h4><a href="/store/">Store</a><a href="/play/">The arcade — 174 games</a><a href="/play/launch-kit/">Play Launch Kit — $12</a><a href="/where/">Where to find us</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>

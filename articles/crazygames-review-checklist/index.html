@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What CrazyGames asks for before it reviews a game — MD Nexa</title>
+<meta name="description" content="Every field CrazyGames requires before it reviews an HTML5 game: the build, the QA check, the five mandatory details, three exact cover sizes, and the two preview videos — 16:9 landscape and 2:3 portrait, not 9:16.">
+<link rel="canonical" href="https://mdnexa.online/articles/crazygames-review-checklist/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/crazygames-review-checklist/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/crazygames-review-checklist/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/crazygames-review-checklist/">
+<meta property="og:title" content="What CrazyGames asks for before it reviews a game">
+<meta property="og:description" content="Every field CrazyGames requires before it reviews an HTML5 game: the build, the QA check, the five mandatory details, three exact cover sizes, and the two preview videos — 16:9 landscape and 2:3 portrait, not 9:16.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What CrazyGames asks for before it reviews a game", "description": "Every field CrazyGames requires before it reviews an HTML5 game: the build, the QA check, the five mandatory details, three exact cover sizes, and the two preview videos \u2014 16:9 landscape and 2:3 portrait, not 9:16.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/crazygames-review-checklist/"}, "image": "https://mdnexa.online/assets/og-image.jpg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mdnexa.online/articles/"}, {"@type": "ListItem", "position": 3, "name": "What CrazyGames asks for before it reviews a game", "item": "https://mdnexa.online/articles/crazygames-review-checklist/"}]}</script>
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/products/">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · publishing</p>
+<h1 class="display">What CrazyGames asks for<br><em>before it reviews a game</em></h1>
+<p class="lead">On 6 December 2026 we sent Nexa Dodge to CrazyGames and the portal answered with a game ID and a
+queue. This is every screen it made us fill in, in order, including the two fields that stop a submission dead
+and the exact pixel sizes it refuses anything else for.</p>
+<div class="cta"><a class="btn" href="/play/dodge/">Play the game they are reviewing</a>
+<a class="btn ghost" href="/articles/browser-game-portals/">The ten smaller portals</a></div>
+<div class="trust"><span>Nine minutes</span><span>Numbers from our own submission</span>
+<span>6 Dec 2026</span></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">Four screens, and only one of them is about the game</h2>
+<p class="sec">The portal is a wizard: <b>Upload</b>, <b>QA</b>, <b>Details</b>, <b>Submit</b>. The first screen
+is the build. The second is a checklist about the build. The third is the store page. The fourth is a legal
+acknowledgement. Nothing about playtesting, marketing or a pitch deck appears anywhere, which is worth knowing
+before you write one.</p>
+<p class="sec">A basic launch needs no SDK integration. There is a Data module and a banner API if you want
+progress saving and ads, but a plain HTML build with an <code>index.html</code> and one script was accepted
+without either. That is the cheapest way in, and for a first submission it is the right one: fewer moving
+parts, fewer reasons for a rejection.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">Upload: two files and one honest answer</h2>
+<p class="sec">You give the game a name (it must match the title inside the game), pick the engine — HTML5 in
+our case — and drop the build. Ours was <code>index.html</code> plus <code>game.js</code>, zipped, 8.6 KB.
+There is a question about progress saving, and the honest answer for us was "No, the game does not need
+progress save". Choosing LocalStorage would have been true too, but it also means the portal checks that you
+actually use it.</p>
+<p class="sec">Then QA. The build loads inside the portal and a preview tool opens with a query string; if the
+game boots and the canvas takes input, the step goes green. Ours passed on the first run. If yours does not,
+the problem is almost always a path: a build that references <code>/assets/…</code> from the root of your own
+domain will 404 when it is served from a folder inside somebody else's.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">Details: the screen that takes the longest</h2>
+<p class="sec">Seven fields, five of them mandatory, and two that will hold the whole submission hostage.</p>
+<ol class="specs">
+<li><b>Category</b><span>One genre. We picked Arcade — accurate, and the least misleading option for a game
+whose only verb is "move".</span></li>
+<li><b>Tags, maximum five</b><span>Free text with a fixed vocabulary. Difficult, Avoid, 1 Player. Tags are how
+players find you inside the portal's own filters, so they are worth more thought than the category.</span></li>
+<li><b>Description</b><span>Plain text, no markdown worth relying on. Two or three sentences about what the
+player does, not what the game "is".</span></li>
+<li><b>Controls</b><span>Write the actual keys. "Use the arrow keys, A/D, or drag" — this also tells the
+reviewer the game works without a mouse.</span></li>
+<li><b>Which tools did you use?</b><span>A required multi-select: ChatGPT, Claude, Gemini, Grok, DeepSeek,
+GitHub Copilot, Cursor, Lovable, Bolt, Replit, Rosebud AI, Midjourney, Other, or None. It will not let you
+continue with this empty — the error reads "Please select at least 1 option, or None". Declaring the assistant
+used is the honest answer, and answering it costs nothing.</span></li>
+<li><b>Three cover images</b><span>Landscape 1920×1080, portrait 800×1200, square 800×800. All three are
+mandatory, all three are shown in different places, and a cropped screenshot will look wrong in at least one
+of them.</span></li>
+<li><b>Two preview videos</b><span>This is the real gate. See below.</span></li>
+</ol>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The two videos, and the ratio nobody guesses</h2>
+<p class="sec">The portal wants a <b>landscape preview video</b> at 16:9 and a <b>portrait preview video at
+2:3</b> — not 9:16. Ours was rejected with the exact sentence <em>"Incorrect video dimensions (540x960). Please
+upload a 2:3 portrait video (e.g. 1080x1620)"</em>. Both files must be MP4 or MOV and under twenty seconds.</p>
+<p class="sec">2:3 is the ratio of the portrait cover, not of a phone screen, and it is the one requirement in
+the whole flow that you cannot satisfy by cropping whatever you already had. Make the recording at the target
+ratio or compose the video on a canvas of that size. Ours ended up as 1280×720 and 1080×1620, both about
+twelve seconds, both made without a camera — the method is in
+<a class="link" href="/articles/gameplay-trailer-without-a-camera/">the next article</a>.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">Submit: two checkboxes and a queue</h2>
+<p class="sec">The last screen asks you to accept the developer terms and to confirm the game is appropriate
+for players aged 12+ and meets the PEGI 12 criteria. Both boxes, then one button. The page then stops being a
+form and becomes a status: <b>AWAITING REVIEW</b>, with a game ID and a submission date. Ours read
+<code>199427</code>, 06.12.2026, category Arcade.</p>
+<p class="sec">The build keeps its own ID from the upload step, so a later version is a new build under the
+same game, not a new game. That is worth knowing before you delete a draft in frustration: the draft is the
+submission, and the files inside it are replaceable.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">What this article cannot tell you</h2>
+<p class="sec">Whether the game gets in. It was submitted today; the review has not happened, and any article
+that promises a timeline is guessing. What is checkable is the shape of the process, the field list, the pixel
+sizes and the two ratios — those are the parts that cost us an afternoon and cost you nothing now.</p>
+<p class="sec">One more thing we learned the slow way: after you replace a rejected video, the error message
+<b>stays on the page</b> until you reload. We spent ten minutes re-encoding a file that was already correct.
+If a field still complains after a successful upload, reload before you believe it.</p>
+<div class="cta"><a class="btn" href="/play/">See the 174-game arcade</a>
+<a class="btn ghost" href="/articles/">More build notes</a></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/game-kit/">Game Kit</a><a href="/products/landing-kit/">Landing Kit</a><a href="/products/launch-copy-pack/">Launch Copy Pack</a><a href="/products/launch-audit/">Launch Audit</a></div>
+<div><h4>Store</h4><a href="/store/">Store</a><a href="/play/">The arcade — 174 games</a><a href="/play/launch-kit/">Play Launch Kit — $12</a><a href="/where/">Where to find us</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>
