@@ -72,6 +72,9 @@ jobs:
       - name: Three doors on the homepage
         run: python3 .github/scripts/pp_home_doors.py
 
+      - name: Honest copy (which code is for sale, and the ads)
+        run: python3 .github/scripts/pp_honest_copy.py
+
       - name: Free block on the homepage
         run: python3 .github/scripts/pp_home_free.py
 
