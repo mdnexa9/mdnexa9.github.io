@@ -78,6 +78,12 @@ EDITS = [
      "في صفحة واحدة.",
      "أربعة تطبيقات مجانية، و١٧٣ لعبة في المتصفح، وأربعة منتجات كود، وتدقيق مجاني — "
      "في صفحة واحدة."),
+
+    # ---- the Arabic store links to the Arabic page for the $12 kit ----
+    ("ar/store/index.html",
+     '<a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">اشترِ من Gumroad</a>',
+     '<a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">اشترِ من Gumroad</a>'
+     '<a class="btn ghost" href="/ar/play-launch-kit/">تفاصيل الحزمة بالعربية</a>'),
 ]
 
 
