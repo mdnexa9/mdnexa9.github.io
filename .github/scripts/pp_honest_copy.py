@@ -15,6 +15,9 @@ notices after paying.
    served by AdMob — our own privacy page says so. The browser arcade is a
    separate case and the sentence is dropped there rather than defended.
 
+It also stops the catalogue page from counting "two browser games" now that the
+arcade has 173.
+
 Every replacement is an exact sentence, applied once, and reported. If a sentence
 has already been rewritten (or the upstream copy changed), the script prints a
 miss instead of guessing.
@@ -60,6 +63,14 @@ EDITS = [
     ("ar/index.html",
      "بعضها يعرض إعلانات قليلة، وكلها تعمل دون إنترنت. تُثبَّت من المتجر، وتعمل دون إنترنت.",
      "بعضها يعرض إعلانات قليلة. تُثبَّت من المتجر، وتعمل دون إنترنت."),
+
+    # ---- the catalogue page that still counted two browser games ----
+    ("products/index.html",
+     "two browser games that play in the tab",
+     "173 browser games in the arcade, 22 of them ours"),
+    ("ar/products/index.html",
+     "التطبيقات الأربعة واللعبتان في المتصفح",
+     "التطبيقات الأربعة و١٧٣ لعبة في المتصفح"),
 
     # ---- the three language homepages ----
     ("fr/index.html",
