@@ -1,0 +1,103 @@
+name: Sky Isles import
+
+# One-shot import of the Sky Isles game (MIT, github.com/stas4000/sky-isles).
+#
+# Nothing is downloaded at runtime by the site: this job fetches the pinned
+# upstream commit, builds it with relative asset paths, copies the built game
+# into play/sky-isles/game/, makes the cover from the author's own screenshot
+# and lists the game in the arcade index.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the upstream source at a pinned commit
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/sk.zip "https://codeload.github.com/stas4000/sky-isles/zip/efdc8a8bc1b76a36222a22f5a211fee859fc84f7"
+          rm -rf /tmp/sk && mkdir -p /tmp/sk
+          unzip -q /tmp/sk.zip -d /tmp/sk
+          mv /tmp/sk/sky-isles-* /tmp/sk/src
+          ls /tmp/sk/src
+
+      - name: Build the game with relative asset paths
+        working-directory: /tmp/sk/src
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npx vite build --base=./ --sourcemap=false --outDir dist
+          du -sh dist && find dist -type f
+
+      - name: Copy the build into the site
+        run: |
+          set -euo pipefail
+          mkdir -p play/sky-isles
+          rm -rf play/sky-isles/game
+          cp -r /tmp/sk/src/dist play/sky-isles/game
+          cp /tmp/sk/src/LICENSE play/sky-isles/game/LICENSE-skyisles.txt
+          python - <<'PY'
+          import pathlib
+          p = pathlib.Path("play/sky-isles/game/index.html")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace('href="/LICENSE"', 'href="./LICENSE"')
+          p.write_text(s, encoding="utf-8")
+          print("local license link:", 'href="./LICENSE"' in s)
+          PY
+
+      - name: Make the cover from the author's own screenshot
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from PIL import Image
+          im = Image.open("/tmp/sk/src/shots/desktop-tree.png")
+          im.crop((360, 120, 1080, 840)).convert("RGB").resize((480, 480), Image.LANCZOS).save(
+              "play/covers/sky-isles.jpg", quality=86, optimize=True)
+          print("cover written")
+          PY
+
+      - name: List the game in the arcade index
+        run: |
+          python - <<'PY'
+          import pathlib
+          p = pathlib.Path("tools/build_catalog.py")
+          s = p.read_text(encoding="utf-8")
+          if '"sky-isles"' in s:
+              print("catalog already lists sky-isles")
+              raise SystemExit(0)
+          row = ('    ("Sky Isles", "sky-isles", "action", 4.6,\n'
+                 '     "An open-source 3D sky world we build and host here: nine floating islands, "\n'
+                 '     "rope bridges and a five-chime puzzle that opens a portal to the star isle."),\n')
+          s = s.replace("OWN = [\n", "OWN = [\n" + row, 1)
+          p.write_text(s, encoding="utf-8")
+          print("catalog row added")
+          PY
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/sky-isles play/covers/sky-isles.jpg tools/build_catalog.py
+          if git diff --cached --quiet; then echo "already up to date"; exit 0; fi
+          git commit -m "Sky Isles: build the MIT game from source and host it [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
