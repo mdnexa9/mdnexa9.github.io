@@ -513,6 +513,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/gravity-well/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/hexapipes/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/hexapipes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/hexapipes/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/hole-city/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -577,12 +585,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/neon-stack/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/neon-vortex/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/neon-vortex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/neon-vortex/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/neon-vortex/game/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/neon-vortex/game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/neon-vortex/game/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/night-circuit/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/night-circuit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/night-circuit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/pelican-ride/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/pelican-ride/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pelican-ride/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/pelican-ride/game/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/pelican-ride/game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pelican-ride/game/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/pulse-fighter/</loc>
@@ -615,6 +655,22 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tic-tac-tactics/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tic-tac-tactics/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/tiny-world/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tiny-world/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tiny-world/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/tiny-world/game/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tiny-world/game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tiny-world/game/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/turbo-drift/</loc>
