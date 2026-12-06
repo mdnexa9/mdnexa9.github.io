@@ -67,9 +67,10 @@ PAD = {
 }
 
 WHAT = {
-    'outrun-racer': """- Copied the final demo page (v4.final.html) as index.html, and hid the tutorial
-  furniture (the demo-stage menu, the resolution and lane pickers, the FPS counter)
-  with one style rule so the page is the game.
+    'outrun-racer': """- Copied the final demo page (v4.final.html) as index.html, with the library
+  files it loads (common.js, stats.js, common.css) and its images and music, and
+  hid the tutorial furniture (the demo-stage menu, the resolution and lane
+  pickers, the FPS counter) with one style rule so the page is the game.
 - Removed the OGG copy of the theme; the MP3 is kept and plays instead.""",
     'astray': """- Copied the game page and the four libraries it loads from its own folder
   (Three.js, Box2D, jQuery, keyboard.js). Nothing is fetched from a CDN.""",
@@ -95,7 +96,7 @@ WHAT = {
   its sprites and MP3 sound effects; the packaged Chrome-app copies are not here.
 - Added tap-keys.js with the four directions and Enter for the menu.""",
     'blockrain': """- Copied the demo build with its own jQuery, themes and images; nothing is loaded
-  from a CDN.""",
+  from a CDN, and the demo page's Google Fonts link is removed.""",
 }
 
 
@@ -211,7 +212,7 @@ def credit(slug, src, d):
 def build_outrun():
     slug = 'outrun-racer'
     s, d = fetch(slug, *REPOS[slug]), dest(slug)
-    for f in ('LICENSE', 'common.css', 'common.js', 'images', 'music/racer.mp3'):
+    for f in ('LICENSE', 'common.css', 'common.js', 'stats.js', 'images', 'music/racer.mp3'):
         cp(s, d, f)
     cp(s, d, 'v4.final.html', 'index.html')
     page = d / 'index.html'
@@ -318,6 +319,7 @@ def build_blockrain():
     for f in ('LICENSE.txt', 'demo.html', 'assets', 'src'):
         cp(s, d, f)
     cp(s, d, 'demo.html', 'index.html')
+    strip_fonts(d / 'index.html')
     credit(slug, s, d)
 
 

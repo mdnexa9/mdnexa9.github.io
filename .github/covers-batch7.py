@@ -5,7 +5,8 @@ The games are served from the repository itself, opened in headless Chromium,
 clicked once so the document has focus, started with the keys that get them past
 their title screen, given a few seconds to draw, and photographed. The middle
 square of the shot becomes the cover in play/covers/<slug>.jpg, so every card in
-the arcade index shows the game rather than a letter tile.
+the arcade index shows the game rather than a letter tile. A frame that came out
+nearly black is lifted, because a black card in the index tells nobody anything.
 
 Run after .github/import-batch7.py, from the repository root.
 """
@@ -72,7 +73,7 @@ def main():
     finally:
         server.terminate()
 
-    from PIL import Image
+    from PIL import Image, ImageEnhance, ImageStat
     for slug in GAMES:
         src = SHOTS / (slug + '.png')
         if not src.exists():
@@ -82,8 +83,12 @@ def main():
         side = min(w, h)
         left = (w - side) // 2
         top = max(0, (h - side) // 3)
-        im.crop((left, top, left + side, top + side)).resize(
-            (480, 480), Image.LANCZOS).save(
+        crop = im.crop((left, top, left + side, top + side))
+        if ImageStat.Stat(crop.convert('L')).mean[0] < 50:
+            # a night-time or unlit frame: lift it so the card is not a black square
+            crop = ImageEnhance.Brightness(crop).enhance(2.8)
+            crop = ImageEnhance.Contrast(crop).enhance(1.15)
+        crop.resize((480, 480), Image.LANCZOS).save(
             PLAY / 'covers' / (slug + '.jpg'), quality=86, optimize=True)
         print('cover:', slug, flush=True)
 
