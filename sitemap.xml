@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/ar/products/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -159,6 +159,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-icon-sizes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-icon-sizes/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/articles/html5-game-source-code/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/html5-game-source-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/html5-game-source-code/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/articles/html5-game-template-buyers-guide/</loc>
@@ -714,7 +722,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/products/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/"/>
