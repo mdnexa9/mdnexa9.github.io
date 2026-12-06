@@ -12,9 +12,10 @@ The game, its art, its sound and its code are theirs.
 
 What we changed
 ---------------
-- Copied the final demo page (v4.final.html) as index.html, and hid the tutorial
-  furniture (the demo-stage menu, the resolution and lane pickers, the FPS counter)
-  with one style rule so the page is the game.
+- Copied the final demo page (v4.final.html) as index.html, with the library
+  files it loads (common.js, stats.js, common.css) and its images and music, and
+  hid the tutorial furniture (the demo-stage menu, the resolution and lane
+  pickers, the FPS counter) with one style rule so the page is the game.
 - Removed the OGG copy of the theme; the MP3 is kept and plays instead.
 
 The game draws everything it needs from this folder, so nothing is fetched
