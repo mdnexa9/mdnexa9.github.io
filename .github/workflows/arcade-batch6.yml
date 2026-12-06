@@ -1,0 +1,122 @@
+name: Arcade batch 6
+
+# Ten open-source browser games imported at pinned commits, built from their own
+# sources, credited, and added to the arcade index. One dispatch run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-batch6
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the image tools the cover crop needs
+        run: python -m pip install --quiet pillow
+
+      - name: Fetch, build and credit the ten games
+        run: python3 .github/import-batch6.py
+
+      - name: Register the batch in the arcade catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          rows = [
+              ("Sunforge", "sunforge", "rpg", 4.7,
+               "An open-source isometric action RPG we build and host here: pick a class, "
+               "descend through procedural depths and fight elite packs and bosses."),
+              ("Ring Battle", "ring-battle", "shooter", 4.6,
+               "A 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun "
+               "and a scoped sniper, first to fifty kills against bots that fight back."),
+              ("Voidsea Odyssey", "voidsea", "strategy", 4.6,
+               "An open-source space game we build and host here: fly between planets, mine "
+               "the belts, land on alien worlds and dive the oceans under them."),
+              ("Tropical Island", "tropical-island", "action", 4.5,
+               "A third-person island we build and host here: palms, lagoons, a volcano and "
+               "seven shells that open a cave and a treasure."),
+              ("HexGL", "hexgl", "racing", 4.6,
+               "The anti-gravity racer the web has measured itself against, served from here: "
+               "a sky track, boost pads and a lap time worth chasing."),
+              ("Skyline Flight", "skyline", "racing", 4.4,
+               "An open-source flight simulator we build and host here: ten gates through a "
+               "mountain pass, a real flight model, and runway 27 at the end."),
+              ("Aircraft War", "air-war", "shooter", 4.4,
+               "A 5v5 air-combat game we host here: choose both squadrons, launch, and fly one "
+               "aircraft inside a battle that runs itself."),
+              ("Lumen Isles", "lumen-isles", "action", 4.5,
+               "A floating-island world at dusk we host here: gather twenty lost wisps across "
+               "the islands and wake the sky."),
+              ("Luminous Lake", "luminous-lake", "strategy", 4.3,
+               "A cinematic mountain lake we build and host here: physical water, a boat, fish "
+               "underneath, and the weather and light under your hand."),
+              ("Tower Game", "tower-game", "puzzle", 4.4,
+               "A one-tap tower builder we now host here: land each floor clean, chain the "
+               "perfects, and keep the tower standing with three hearts."),
+          ]
+
+          path = pathlib.Path('tools/build_catalog.py')
+          text = path.read_text(encoding='utf-8')
+          if '"sunforge"' not in text:
+              block = ''.join(
+                  '    ("%s", "%s", "%s", %s,\n     "%s"),\n' % row for row in rows)
+              anchor = 'OWN = [\n'
+              assert anchor in text
+              text = text.replace(anchor, anchor + block, 1)
+
+          old = 'REPLACED = ["memory-match", "hexapipes", "2048-by-gabriele-cirulli"]'
+          if old in text:
+              text = text.replace(old, (
+                  'REPLACED = [\n'
+                  '    "memory-match", "hexapipes", "2048-by-gabriele-cirulli",\n'
+                  '    # retired in batch 6: one imported card for every game we now host,\n'
+                  '    # plus the imported GPL cards the licence rule does not allow us to keep\n'
+                  '    "tower-game", "tic-tac-toe", "hangman", "quick-click", "8-puzzle",\n'
+                  '    "atom-clicker", "blorb-clicker", "othello", "erugo", "555-gomoku",\n'
+                  ']'), 1)
+          path.write_text(text, encoding='utf-8')
+          print('catalog registered')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/sunforge play/ring-battle play/voidsea play/tropical-island \
+                  play/skyline play/air-war play/lumen-isles play/luminous-lake \
+                  play/hexgl play/tower-game play/covers play/index.html play/games.json \
+                  tools/build_catalog.py arcade_games/build_all.py
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 6: ten open-source games built and hosted here [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
