@@ -1,6 +1,435 @@
-(async () => {
-  const note = document.createElement('div');
-  note.style.cssText = 'padding:40px;font:16px system-ui;color:#fff;background:#0b0f1c;min-height:100vh';
-  note.textContent = 'placeholder';
-  document.body.appendChild(note);
+/* MD Nexa play-page player: one remembered display name, the weekly board, an
+ * exit button for fullscreen, and a way to post a run from a game that never ends.
+ *
+ * Loaded after /play/ratings.js on every game page. It does not replace the
+ * ratings client; it wraps MDN.postScore so the first post asks for a name and
+ * every later post reuses the one saved in localStorage next to the anonymous
+ * device id the boards already use. Names are unique: the API refuses a name
+ * another device has claimed and offers a free alternative. No account, no
+ * e-mail, no password.
+ */
+(function () {
+  'use strict';
+  var MDN = window.MDN;
+  if (!MDN || !MDN.postScore) return;
+  if (MDN.__player) return;
+  MDN.__player = true;
+
+  var KEY = 'mdn:name';
+  var CSS = [
+    '.mdn-modal{position:fixed;inset:0;z-index:9999;background:rgba(4,5,11,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}',
+    '.mdn-modal-card{width:min(100%,410px);background:#0b0f1c;border:1px solid #26304a;border-radius:18px;padding:22px 22px 18px;box-shadow:0 30px 80px -30px #000;color:#eef1f9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}',
+    '.mdn-modal-card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}',
+    '.mdn-modal-card p{margin:0 0 14px;color:#98a3bf;font-size:13.5px}',
+    '.mdn-modal-card input{width:100%;background:#070a14;border:1px solid #26304a;color:#eef1f9;border-radius:11px;padding:11px 13px;font:inherit;font-size:15px}',
+    '.mdn-modal-card input:focus{outline:none;border-color:#4d5f8c}',
+    '.mdn-modal-card input.bad{border-color:#a3443a}',
+    '.mdn-msg{margin:10px 0 0;font-size:12.8px;line-height:1.5;color:#ffb3a7;min-height:0}',
+    '.mdn-msg.ok{color:#8ef0c0}',
+    '.mdn-msg button{font:inherit;font-size:12.8px;font-weight:700;color:#08101f;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);border:0;border-radius:999px;padding:4px 11px;margin-inline-start:6px;cursor:pointer}',
+    '.mdn-modal-row{display:flex;gap:9px;margin:14px 0 0}',
+    '.mdn-modal-row button{font:inherit;font-size:13.5px;font-weight:650;border-radius:999px;padding:9px 16px;cursor:pointer;border:0}',
+    '.mdn-modal-row .pri{background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#08101f}',
+    '.mdn-modal-row .pri[disabled]{opacity:.6;cursor:default}',
+    '.mdn-modal-row .gho{background:transparent;border:1px solid #2b3450;color:#c3cde4}',
+    '.mdn-who{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#8b96b4;margin-inline-end:8px;min-width:0}',
+    '.mdn-who b{color:#eef1f9;font-weight:650;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.mdn-who button{background:none;border:0;color:#9fb0ff;font:inherit;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:#33405e;white-space:nowrap}',
+    '.mdn-fs-exit{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:2147483000;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(6,5,17,.82);color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}',
+    '.mdn-fs-exit:hover{background:rgba(158,109,247,.85)}',
+    '.mdn-pad-btn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482000;width:46px;height:46px;border-radius:15px;border:1px solid rgba(255,255,255,.22);background:rgba(6,5,17,.78);color:#eef1f9;font:700 17px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.4);touch-action:manipulation}',
+    '.mdn-pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482001;display:grid;grid-template-columns:repeat(3,44px) 54px;grid-template-rows:repeat(3,44px);gap:6px;padding:8px;border-radius:18px;background:rgba(6,5,17,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);touch-action:none}',
+    '.mdn-pad b{display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font:700 16px/1 system-ui,sans-serif;user-select:none;-webkit-user-select:none}',
+    '.mdn-pad b.on{background:rgba(120,210,255,.85);color:#06121f}',
+    '.mdn-pad .gap{background:none}'
+  ].join('\n');
+
+  function ls(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function clean(v) {
+    return String(v == null ? '' : v).replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+  }
+  function usable(v) {
+    v = clean(v);
+    return v && !/^(player|walker|guest|you|me|tester)$/i.test(v) ? v : '';
+  }
+  function current() { return clean(ls(KEY) || ''); }
+  function suggest() { return 'Player ' + String(MDN.voter() || 'X').slice(-3).toUpperCase(); }
+  function style() {
+    if (document.getElementById('mdn-player-css')) return;
+    var st = document.createElement('style');
+    st.id = 'mdn-player-css'; st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  // The API base is a string in ratings.js (MDN.api), so ask directly: the
+  // status code and the body both matter here (409 = the name is taken).
+  function req(path, body) {
+    var base = typeof MDN.api === 'string' ? MDN.api : '';
+    if (!base) return Promise.resolve({ status: 0, json: null });
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 7000);
+    var init = { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' } };
+    if (ctrl) init.signal = ctrl.signal;
+    if (body) init.body = JSON.stringify(body);
+    return fetch(base + path, init).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json().catch(function () { return null; }).then(function (j) {
+        return { status: r.status, json: j };
+      });
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      return { status: 0, json: null };
+    });
+  }
+
+  // Ask the API to claim a name. Resolves to {ok, name} or {ok:false, suggestion}.
+  function claim(name) {
+    return req('/api/name', { voter: MDN.voter(), name: clean(name) }).then(function (r) {
+      var j = r.json || {};
+      if (r.status === 409) return { ok: false, suggestion: clean(j.suggestion || ''), name: clean(name) };
+      if (r.status >= 200 && r.status < 300 && j.ok !== false) return { ok: true, name: clean(j.name || name) };
+      if (r.status === 0) return { ok: true, name: clean(name), offline: true };
+      return { ok: false, suggestion: '', name: clean(name), error: j.error || r.status };
+    });
+  }
+
+  function save(v) {
+    v = clean(v);
+    if (!v) return '';
+    ls(KEY, v);
+    return v;
+  }
+
+  var box = null;
+  function ask(done) {
+    if (box) return;
+    style();
+    var wrap = document.createElement('div');
+    wrap.className = 'mdn-modal';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-label', 'Choose your leaderboard name');
+    wrap.innerHTML = '<div class="mdn-modal-card"><h2>Pick a name for the board</h2>' +
+      '<p>Names are unique: the first device to take one keeps it. Shown next to your scores, remembered on this device &mdash; no account, no e-mail.</p>' +
+      '<input type="text" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Display name, up to 14 characters">' +
+      '<p class="mdn-msg"></p>' +
+      '<div class="mdn-modal-row"><button type="button" class="pri">Save name</button>' +
+      '<button type="button" class="gho">Not now</button></div></div>';
+    (document.body || document.documentElement).appendChild(wrap);
+    box = wrap;
+    var input = wrap.querySelector('input');
+    var msg = wrap.querySelector('.mdn-msg');
+    var pri = wrap.querySelector('.pri');
+    input.value = current() || suggest();
+    setTimeout(function () { try { input.focus(); input.select(); } catch (e) {} }, 40);
+
+    function close(v) {
+      if (box && box.parentNode) box.parentNode.removeChild(box);
+      box = null;
+      done(v || '');
+    }
+    function note(html, ok) {
+      msg.className = 'mdn-msg' + (ok ? ' ok' : '');
+      msg.innerHTML = html;
+    }
+    function submit() {
+      var v = clean(input.value);
+      if (!v) { note('Type a name first.'); input.focus(); return; }
+      pri.disabled = true;
+      note('Checking&hellip;', true);
+      claim(v).then(function (r) {
+        pri.disabled = false;
+        if (r.ok) { close(save(r.name)); return; }
+        input.classList.add('bad');
+        var alt = clean(r.suggestion);
+        note((alt ? 'That name is taken by another player. Try <b>' + alt + '</b>.' : 'That name is taken by another player.') +
+          (alt ? '<button type="button" class="mdn-use">Use it</button>' : ''));
+        var use = msg.querySelector('.mdn-use');
+        if (use) use.addEventListener('click', function () {
+          input.value = alt;
+          input.classList.remove('bad');
+          submit();
+        });
+        input.focus();
+      });
+    }
+    pri.addEventListener('click', submit);
+    wrap.querySelector('.gho').addEventListener('click', function () { close(usable(input.value)); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(usable(input.value)); });
+    input.addEventListener('input', function () { input.classList.remove('bad'); note(''); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+      if (e.key === 'Escape') close('');
+    });
+  }
+  function ensure() {
+    var cur = current();
+    if (cur) return Promise.resolve(cur);
+    return new Promise(function (resolve) {
+      ask(function (v) { resolve(usable(v) || ''); });
+    });
+  }
+
+  // Wrap the poster: name first, then the score. A name claimed by another
+  // device sends the player back to the box with a free alternative.
+  var post = MDN.postScore;
+  MDN.postScore = function (slug, score, nameIn) {
+    var given = usable(nameIn);
+    return ensure().then(function (who) {
+      var name = usable(who) || given;
+      if (!name) throw new Error('no name');
+      return post.call(MDN, slug, score, name).catch(function (err) {
+        if (!/taken|409/i.test(String((err && err.message) || ''))) throw err;
+        ls(KEY, '');
+        return new Promise(function (resolve, reject) {
+          ask(function (v) {
+            var alt = usable(v);
+            if (!alt) return reject(err);
+            post.call(MDN, slug, score, alt).then(resolve, reject);
+          });
+        });
+      });
+    });
+  };
+
+  // The shared weekly board, when this build of ratings.js does not carry it.
+  if (!MDN.getWeek) {
+    MDN.getWeek = function (limit, days) {
+      return req('/api/week?limit=' + (limit || 25) + '&days=' + (days || 7))
+        .then(function (r) {
+          var j = r.json || {};
+          if (r.status !== 200 || !j.players) throw new Error('offline');
+          return { shared: true, players: j.players, since: j.since };
+        })
+        .catch(function () { return { shared: false, players: [] }; });
+    };
+  }
+
+  MDN.askName = ask;
+  MDN.playerName = current;
+
+  /* ---------------------------------------------------------------- *
+   * The strip in the play bar: who you are, and posting a run from a
+   * game that has no end screen (a high score, not a final score).
+   * ---------------------------------------------------------------- */
+  function strip() {
+    var bar = document.querySelector('.pbar .pactions');
+    if (!bar || bar.querySelector('.mdn-who')) return;
+    var who = document.createElement('span');
+    who.className = 'mdn-who';
+    function paint() {
+      who.innerHTML = '';
+      var cur = current();
+      who.appendChild(document.createTextNode(cur ? 'Playing as ' : 'No name yet '));
+      if (cur) { var b = document.createElement('b'); b.textContent = cur; who.appendChild(b); }
+      var edit = document.createElement('button');
+      edit.type = 'button';
+      edit.textContent = cur ? 'change' : 'set';
+      edit.addEventListener('click', function () { ask(revision); });
+      who.appendChild(edit);
+      var runBtn = postButton();
+      if (runBtn) who.appendChild(runBtn);
+    }
+    function revision() {
+      // A renamed device keeps one name on the board: push it to the API too.
+      paint();
+      var cur = current();
+      if (cur) req('/api/name', { voter: MDN.voter(), name: cur });
+    }
+    paint();
+    bar.insertBefore(who, bar.firstChild);
+
+    // Games that never end have no game-over card, so a run is posted by hand.
+    if (!document.querySelector('[data-submit-score]')) {
+      setInterval(paint, 4000);
+    }
+  }
+
+  function scoreNow() {
+    var els = document.querySelectorAll('#score, #hud .score, .phud #score, [data-score-live]');
+    for (var i = 0; i < els.length; i++) {
+      var t = String(els[i].textContent || '').replace(/[^\d.,]/g, '');
+      var n = parseInt(t.replace(/[.,](?=\d{3}\b)/g, '').replace(/,/g, ''), 10);
+      if (n > 0) return n;
+    }
+    return 0;
+  }
+
+  function postButton() {
+    var n = scoreNow();
+    if (!n) return null;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mdn-post';
+    b.style.cssText = 'font:inherit;font-size:12.5px;font-weight:650;border:1px solid rgba(255,255,255,.22);' +
+      'background:rgba(255,255,255,.08);color:#eef1f9;border-radius:999px;padding:6px 12px;cursor:pointer;' +
+      'margin-inline-start:2px;white-space:nowrap';
+    b.textContent = 'Post run \u00b7 ' + n.toLocaleString('en-US');
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      b.textContent = 'Posting\u2026';
+      MDN.postScore(location.pathname.split('/')[2] || 'arcade', n).then(function (r) {
+        b.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+      }).catch(function (e) {
+        b.disabled = false;
+        b.textContent = /taken/i.test(String(e && e.message)) ? 'Name taken \u2014 change it' : 'Try again';
+      });
+    });
+    return b;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Fullscreen: the play bar is outside the fullscreen element, so a
+   * phone has no way out. Put one on the screen itself.
+   * ---------------------------------------------------------------- */
+  function exitButton() {
+    var have = document.getElementById('mdn-exit');
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (have && have.parentNode) have.parentNode.removeChild(have);
+      return;
+    }
+    if (have) return;
+    var b = document.createElement('button');
+    b.id = 'mdn-exit'; b.type = 'button'; b.className = 'mdn-fs-exit';
+    b.setAttribute('aria-label', 'Leave fullscreen');
+    b.title = 'Leave fullscreen (Esc)';
+    b.textContent = '\u2715';
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      try {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch (err) {}
+    });
+    (document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(b);
+  }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, exitButton);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', exitButton);
+  else exitButton();
+
+  /* ---------------------------------------------------------------- *
+   * Keyboard games in a frame: the frame does not have focus until it
+   * is clicked, so arrow keys did nothing on arrival. Focus it and pass
+   * the keys through from the page.
+   */
+  function frameKeys() {
+    var frames = document.querySelectorAll('.pstage iframe');
+    [].forEach.call(frames, function (frame) {
+      var doc = null;
+      function ready() {
+        try { doc = frame.contentDocument; } catch (e) { doc = null; }
+        if (!doc) return;
+        try { frame.contentWindow.focus(); } catch (e) {}
+      }
+      frame.addEventListener('load', ready);
+      setTimeout(ready, 600);
+      setTimeout(ready, 1800);
+
+      document.addEventListener('keydown', function (e) {
+        if (!doc || box) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (document.activeElement === frame) return;
+        try { frame.contentWindow.focus(); } catch (err) {}
+        var code = e.keyCode || 0;
+        [frame.contentWindow, doc].forEach(function (target) {
+          try {
+            var ev = new KeyboardEvent('keydown', {
+              key: e.key, code: e.code, bubbles: true, cancelable: true
+            });
+            Object.defineProperty(ev, 'keyCode', { get: function () { return code; } });
+            Object.defineProperty(ev, 'which', { get: function () { return code; } });
+            target.dispatchEvent(ev);
+          } catch (err) {}
+        });
+      }, true);
+    });
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Phones: many hosted games were written for a keyboard. This is a
+   * pad that types the keys for them, folded behind one small button.
+   * ---------------------------------------------------------------- */
+  function touchPad() {
+    var coarse = ('ontouchstart' in window) ||
+      (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    if (!coarse) return;
+    var frame = document.querySelector('.pstage iframe');
+    if (!frame || document.querySelector('.mdn-pad-btn') || document.querySelector('.mdn-pad')) return;
+    var KEYS = {
+      up: [38, 'ArrowUp'], left: [37, 'ArrowLeft'], down: [40, 'ArrowDown'], right: [39, 'ArrowRight'],
+      fire: [32, ' '], enter: [13, 'Enter'], z: [90, 'z'], x: [88, 'x']
+    };
+
+    function send(name, kind) {
+      var k = KEYS[name];
+      if (!k) return;
+      var doc = null;
+      try { doc = frame.contentDocument; } catch (e) { doc = null; }
+      var targets = doc ? [frame.contentWindow, doc] : [document];
+      targets.forEach(function (t) {
+        try {
+          var ev = new KeyboardEvent(kind, {
+            key: k[1], bubbles: true, cancelable: true
+          });
+          Object.defineProperty(ev, 'keyCode', { get: function () { return k[0]; } });
+          Object.defineProperty(ev, 'which', { get: function () { return k[0]; } });
+          t.dispatchEvent(ev);
+        } catch (e) {}
+      });
+      try { frame.contentWindow.focus(); } catch (e) {}
+    }
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'mdn-pad-btn';
+    toggle.setAttribute('aria-label', 'Show game controls');
+    toggle.textContent = '\u2318';
+
+    var pad = document.createElement('div');
+    pad.className = 'mdn-pad';
+    pad.hidden = true;
+    var cells = [
+      ['gap', ''], ['up', '\u25b2'], ['gap', ''], ['x', 'X'],
+      ['left', '\u25c0'], ['down', '\u25bc'], ['right', '\u25b6'], ['z', 'Z'],
+      ['enter', '\u23ce'], ['fire', 'FIRE'], ['gap', ''], ['close', '\u2715']
+    ];
+    cells.forEach(function (c) {
+      var b = document.createElement('b');
+      if (c[0] === 'gap') { b.className = 'gap'; pad.appendChild(b); return; }
+      b.textContent = c[1];
+      b.setAttribute('role', 'button');
+      b.setAttribute('aria-label', c[0]);
+      if (c[0] === 'fire') b.style.gridColumn = 'span 2';
+      function down(e) { e.preventDefault(); b.classList.add('on'); if (c[0] !== 'close') send(c[0], 'keydown'); }
+      function up(e) {
+        if (e) e.preventDefault();
+        b.classList.remove('on');
+        if (c[0] === 'close') { pad.hidden = true; toggle.hidden = false; return; }
+        send(c[0], 'keyup');
+      }
+      b.addEventListener('touchstart', down, { passive: false });
+      b.addEventListener('touchend', up, { passive: false });
+      b.addEventListener('touchcancel', up, { passive: false });
+      b.addEventListener('mousedown', down);
+      b.addEventListener('mouseup', up);
+      pad.appendChild(b);
+    });
+    toggle.addEventListener('click', function () { pad.hidden = false; toggle.hidden = true; });
+    document.body.appendChild(toggle);
+    document.body.appendChild(pad);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { strip(); frameKeys(); touchPad(); });
+  } else {
+    strip(); frameKeys(); touchPad();
+  }
 })();
