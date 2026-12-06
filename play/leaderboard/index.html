@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly leaderboard — who is best on MD Nexa this week | MD Nexa</title>
+<meta name="description" content="The MD Nexa arcade leaderboard, reset every Monday: the players with the most points across all our browser games in the last seven days. No account needed — pick a name once and it sticks.">
+<link rel="canonical" href="https://mdnexa.online/play/leaderboard/">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The MD Nexa weekly leaderboard">
+<meta property="og:description" content="Most points across all our games in the last seven days. Play, post your run, and put your name on the board.">
+<meta property="og:url" content="https://mdnexa.online/play/leaderboard/">
+<style>
+:root{--ink:#04050b;--panel:#0a0d18;--panel2:#0e1324;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 90% -10%,rgba(158,109,247,.20),transparent 55%),radial-gradient(80% 70% at 0 0,rgba(78,213,255,.12),transparent 55%),var(--ink);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:26px 20px 64px}
+.top{display:flex;align-items:center;gap:14px;font-size:13.5px;color:#8b96b4;margin:0 0 26px}
+.top a.brand{display:inline-flex;align-items:center;gap:9px;font-weight:750;color:#eef1f9;font-size:15px;letter-spacing:-.02em}
+.top .dot{width:7px;height:7px;border-radius:50%;background:#4ed5ff;box-shadow:0 0 12px #4ed5ff}
+.top nav{margin-inline-start:auto;display:flex;gap:16px}
+.top nav a{color:#9fb0ff}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#a9b6d6;margin:0 0 12px}
+.eyebrow i{width:24px;height:1px;background:var(--grad);display:inline-block}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px;font-weight:800}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b6c1dc;margin:0;max-width:64ch;font-size:15.5px}
+.me{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 0;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.me span{font-size:13.5px;color:#8b96b4}
+.me b{color:#eef1f9;font-weight:700}
+.me button{font:inherit;font-size:12.5px;font-weight:650;border:1px solid #2b3450;background:rgba(255,255,255,.04);color:#c3cde4;border-radius:999px;padding:6px 13px;cursor:pointer}
+.me button:hover{color:#fff;border-color:#3d4d78}
+.tabs{display:flex;gap:8px;margin:26px 0 0}
+.tab{font:inherit;font-size:13.5px;font-weight:650;color:#c3cde4;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tab[aria-pressed="true"]{background:#eef1f9;color:#05060c;border-color:#eef1f9}
+.board{margin:14px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#0a0e1b,#070a13);padding:8px}
+.board-head{display:flex;align-items:baseline;gap:10px;padding:10px 12px 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7c87a4}
+.board-head span:last-child{margin-inline-start:auto}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid rgba(27,34,54,.8);min-height:54px}
+ol li:first-child{border-top:0}
+.rank{width:34px;flex:0 0 auto;font-weight:800;color:#7c87a4;font-variant-numeric:tabular-nums;text-align:center;font-size:15px}
+li.p1 .rank{color:#ffd166;font-size:20px}
+li.p2 .rank{color:#cfd8ee;font-size:18px}
+li.p3 .rank{color:#e0a878;font-size:18px}
+li.p1{background:linear-gradient(100deg,rgba(255,209,102,.08),transparent 60%)}
+.who-box{min-width:0}
+.nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.sub{color:#7c87a4;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pts{margin-inline-start:auto;text-align:right;flex:0 0 auto}
+.pts b{display:block;color:#8ef0c0;font-variant-numeric:tabular-nums;font-size:15px;font-weight:750;line-height:1.2}
+.pts em{font-style:normal;color:#7c87a4;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.state{color:#8b96b4;font-size:13.5px;padding:22px 14px;margin:0}
+.state.err{color:#ffb3a7}
+.note{margin:26px 0 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:#93a0bd;font-size:13px;line-height:1.7}
+.note b{color:#dfe6f8}
+footer{margin-top:28px;color:#6b7183;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:#9fb0ff}
+@media(max-width:560px){
+ .wrap{padding:18px 14px 50px}
+ .top{font-size:12.5px} .top nav{gap:12px}
+ ol li{gap:9px;padding:10px 8px}
+ .rank{width:26px;font-size:14px}
+ .nm{font-size:14px}
+ .pts b{font-size:14px}
+ .sub{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/play/">Arcade</a><a href="/products/">All products</a></nav></div>
+
+<p class="eyebrow"><i></i>Weekly leaderboard</p>
+<h1>Who is <span>best this week?</span></h1>
+<p class="lead">Points from every game in the arcade, added up over the last seven days: for each game only your best run counts, so a single lucky round does not decide the week. The board keeps rolling — Monday starts a fresh race.</p>
+
+<div class="me"><span>Playing as</span><b id="me-name">—</b><button type="button" id="me-edit">Change name</button></div>
+
+<div class="tabs" role="group" aria-label="Board period">
+<button class="tab" type="button" data-days="7" aria-pressed="true">This week</button>
+<button class="tab" type="button" data-days="30" aria-pressed="false">Last 30 days</button>
+<button class="tab" type="button" data-days="36500" aria-pressed="false">All time</button>
+</div>
+
+<section class="board" aria-live="polite">
+<div class="board-head"><span>#</span><span>Player</span><span>Points</span></div>
+<ol id="rows"></ol>
+<p class="state" id="state">Loading the board…</p>
+</section>
+
+<p class="note"><b>How scoring works.</b> Every time you post a run from a game page it goes into the shared board. For the weekly table we take your best score in each game from the last seven days and add those together; “points” are that total. Your name is stored on this device only — no account, no e-mail — and you can change it above at any time.</p>
+
+<footer>Made by <a href="/">MD Nexa</a> · <a href="/play/">back to the arcade</a> · <a href="/products/">all products</a></footer>
+</main>
+<script src="/play/ratings.js" defer></script>
+<script src="/play/player.js" defer></script>
+<script>
+(function(){
+var rows=document.getElementById('rows'),state=document.getElementById('state'),meName=document.getElementById('me-name'),meEdit=document.getElementById('me-edit'),tabs=[].slice.call(document.querySelectorAll('.tab'));
+var titles={},days=7,API='https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+fetch('/play/games.json').then(function(r){return r.json();}).then(function(list){
+  (list||[]).forEach(function(g){titles[g.slug]=g.title;});
+}).catch(function(){});
+
+function paintMe(){
+  var n=(window.MDN&&((MDN.playerName&&MDN.playerName())||(MDN.name&&MDN.name())))||'';
+  meName.textContent=n||'no name yet';
+  meEdit.textContent=n?'Change name':'Set a name';
+}
+function fmt(n){return Number(n||0).toLocaleString('en-US');}
+function medal(i){return i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);}
+function render(players){
+  rows.innerHTML='';
+  if(!players.length){
+    state.hidden=false;state.className='state';
+    state.textContent=days===7?'No runs posted this week yet. Open a game, play a round, post your score — the board is one click away.':'No runs posted yet in this period.';
+    return;
+  }
+  state.hidden=true;
+  players.forEach(function(p,i){
+    var li=document.createElement('li');
+    if(i<3) li.className='p'+(i+1);
+    var r=document.createElement('span');r.className='rank';r.textContent=medal(i);
+    var box=document.createElement('span');box.className='who-box';
+    var nm=document.createElement('span');nm.className='nm';nm.textContent=p.name||'Player';
+    var sub=document.createElement('span');sub.className='sub';
+    var games=Number(p.games)||0;
+    var best=titles[p.bestSlug]||p.bestSlug||'';
+    sub.textContent=games+(games===1?' game':' games')+(best?' · best: '+best+' ('+fmt(p.best)+')':'');
+    box.appendChild(nm);box.appendChild(sub);
+    var pts=document.createElement('span');pts.className='pts';
+    var b=document.createElement('b');b.textContent=fmt(p.total);
+    var em=document.createElement('em');em.textContent='points';
+    pts.appendChild(b);pts.appendChild(em);
+    li.appendChild(r);li.appendChild(box);li.appendChild(pts);
+    if(li.querySelector('.nm').textContent===(window.MDN&&((MDN.playerName&&MDN.playerName())||(MDN.name&&MDN.name())))) li.style.borderColor='#3d4d78';
+    rows.appendChild(li);
+  });
+}
+function load(){
+  state.hidden=false;state.className='state';state.textContent='Loading the board…';
+  var p=(window.MDN&&MDN.getWeek)?MDN.getWeek(50,days):fetch(API+'/api/week?limit=50&days='+days).then(function(r){return r.json();});
+  Promise.resolve(p).then(function(res){
+    if(res&&res.shared===false) throw new Error('offline');
+    render((res&&res.players)||[]);
+  }).catch(function(){
+    rows.innerHTML='';state.hidden=false;state.className='state err';
+    state.textContent='The board could not be reached just now. Check your connection and reload — your own best scores are still saved on this device.';
+  });
+}
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    days=parseInt(t.getAttribute('data-days'),10)||7;
+    tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});
+    load();
+  });
+});
+meEdit.addEventListener('click',function(){
+  if(window.MDN&&MDN.askName) MDN.askName(function(){paintMe();});
+});
+paintMe();load();
+if(window.addEventListener)window.addEventListener('load',function(){paintMe();});
+})();
+</script>
+</body>
+</html>
