@@ -1,0 +1,68 @@
+name: Arcade hero covers
+
+# The three pictures at the top of the arcade index are the first thing a
+# visitor sees, so they should be the games we would put in front of anyone.
+# This edits the one line that names them and rebuilds the index.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-hero
+  cancel-in-progress: false
+
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Point the hero at the strongest games
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('tools/index_template.py')
+          text = path.read_text(encoding='utf-8')
+          old = ('<div class="hero-art" aria-hidden="true"><img src="/play/covers/neon-vortex.jpg" '
+                 'alt="" width="132" height="172"><img src="/play/covers/hole-city.jpg" alt="" '
+                 'width="132" height="172"><img src="/play/covers/kilnheart.jpg" alt="" '
+                 'width="132" height="172"></div>')
+          new = ('<div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" '
+                 'alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" '
+                 'width="132" height="172"><img src="/play/covers/baron.jpg" alt="" '
+                 'width="132" height="172"></div>')
+          if old in text:
+              path.write_text(text.replace(old, new), encoding='utf-8')
+              print('hero covers updated')
+          elif 'covers/littlecity.jpg' in text:
+              print('hero covers already updated')
+          else:
+              raise SystemExit('hero markup not found')
+          PY
+
+      - name: Rebuild the arcade index
+        run: python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add tools/index_template.py play/index.html play/games.json
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade: the strongest games in the index hero [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
