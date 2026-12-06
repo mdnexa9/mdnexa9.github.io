@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Phone polish for the arcade index, applied to its generator.
+"""Phone polish for the arcade index, applied to its template.
 
-The desktop layout stays as it is. On a phone the hero now keeps a small cover
+The desktop layout stays as it is. On a phone the hero keeps a small cover
 strip, the four stat chips share one row evenly, and both buttons are full
-width and easy to hit. Idempotent: a second run changes nothing.
+width. Idempotent: a second run changes nothing.
 """
 import pathlib
 import subprocess
 
-p = pathlib.Path('tools/build_catalog.py')
-s = p.read_text(encoding='utf-8')
-
-extra = '''
+EXTRA = '''
 /* phone: a cover strip you can see, even stat chips, full-width buttons */
 @media(max-width:620px){{
  .hero{{display:flex;flex-direction:column}}
@@ -33,17 +30,27 @@ extra = '''
  .card h3{{font-size:13.5px}}
  footer{{margin-top:22px}}
 }}
-</style>'''
+'''
 
-if 'phone: a cover strip you can see' not in s:
+patched = False
+for name in ('tools/index_template.py', 'tools/build_catalog.py'):
+    p = pathlib.Path(name)
+    if not p.exists():
+        continue
+    s = p.read_text(encoding='utf-8')
+    if 'cover strip you can see' in s:
+        print(name, 'already carries the phone block')
+        continue
     anchor = ' .count{{display:none}}\n}}\n</style>'
-    if anchor in s:
-        s = s.replace(anchor, ' .count{{display:none}}\n}}' + extra)
-        p.write_text(s, encoding='utf-8')
-        print('builder patched')
-    else:
-        print('anchor not found, builder left alone')
-else:
-    print('builder already carries the phone block')
+    if anchor not in s:
+        print(name, 'has no phone anchor, left alone')
+        continue
+    s = s.replace(anchor, ' .count{{display:none}}\n}}' + EXTRA + '</style>')
+    p.write_text(s, encoding='utf-8')
+    patched = True
+    print(name, 'patched')
 
-subprocess.run(['python3', 'tools/build_catalog.py'], check=True)
+if patched:
+    subprocess.run(['python3', 'tools/build_catalog.py'], check=True)
+else:
+    print('nothing to rebuild')
