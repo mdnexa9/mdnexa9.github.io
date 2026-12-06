@@ -65,9 +65,15 @@ def main():
             for slug, (how, viewport, wait) in GAMES.items():
                 page = browser.new_page(viewport=viewport)
                 try:
-                    page.goto('http://127.0.0.1:%d/%s/game/index.html' % (PORT, slug),
-                              wait_until='load', timeout=45000)
-                    page.wait_for_timeout(2500)
+                    # DOMContentLoaded, not load: a few of these games keep fetching
+                    # assets after the page is up, and "load" can take forever under
+                    # a software renderer.
+                    try:
+                        page.goto('http://127.0.0.1:%d/%s/game/index.html' % (PORT, slug),
+                                  wait_until='domcontentloaded', timeout=60000)
+                    except Exception as exc:
+                        print('goto %s: %s' % (slug, exc), flush=True)
+                    page.wait_for_timeout(6000)
                     nudge(page, how)
                     page.wait_for_timeout(wait * 1000)
                     page.screenshot(path=str(SHOTS / (slug + '.png')))

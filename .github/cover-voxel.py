@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Cover for Voxel Musou, on its own: the batch run did not get a shot.
 
-The game opens on a title screen that wants a key press, and its first frame
-takes a while under a software renderer, so the batch script gave up on it.
-This one waits much longer, presses through the title screen, and only then
-takes the picture. Everything else about the shot is the same.
+The game opens on a title screen that wants a key press, and it keeps loading
+assets after the document is up, so waiting for the "load" event never returns
+under a software renderer. This waits for DOMContentLoaded instead, gives the
+game its own time, presses through the title screen, and then takes the shot.
 
 Run from the repository root.
 """
@@ -32,9 +32,12 @@ def main():
                 '--use-gl=angle', '--use-angle=swiftshader',
                 '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'])
             page = browser.new_page(viewport={'width': 900, 'height': 700})
-            page.goto('http://127.0.0.1:%d/voxel-musou/game/index.html' % PORT,
-                      wait_until='load', timeout=120000)
-            page.wait_for_timeout(12000)
+            try:
+                page.goto('http://127.0.0.1:%d/voxel-musou/game/index.html' % PORT,
+                          wait_until='domcontentloaded', timeout=60000)
+            except Exception as exc:
+                print('goto:', exc, flush=True)
+            page.wait_for_timeout(20000)
             page.screenshot(path='/tmp/voxel-title.png')
             for _ in range(3):
                 page.keyboard.press('Enter')
