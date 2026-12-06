@@ -1,0 +1,22 @@
+name: Arcade phone polish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and rebuild
+        run: python3 .github/mobile-polish.py
+      - name: Commit
+        run: |
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play/index.html tools/build_catalog.py
+          git diff --cached --quiet || git commit -m "Arcade index: phone layout with cover strip in the hero"
+          git push
