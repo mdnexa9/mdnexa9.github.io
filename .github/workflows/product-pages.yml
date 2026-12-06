@@ -69,6 +69,9 @@ jobs:
       - name: Brand links and structured data
         run: python3 .github/scripts/pp_brand.py
 
+      - name: Three doors on the homepage
+        run: python3 .github/scripts/pp_home_doors.py
+
       - name: Free block on the homepage
         run: python3 .github/scripts/pp_home_free.py
 
