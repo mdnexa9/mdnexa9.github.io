@@ -21,6 +21,7 @@ import batch6  # noqa: E402
 import batch7  # noqa: E402
 import batch8  # noqa: E402
 import batch9  # noqa: E402
+import batch10  # noqa: E402
 import build  # noqa: E402
 import games  # noqa: E402
 import games_batch2  # noqa: E402
@@ -53,6 +54,7 @@ batch6.apply(build)
 batch7.apply(build)
 batch8.apply(build)
 batch9.apply(build)
+batch10.apply(build)
 play_size.apply(build)
 
 if __name__ == '__main__':
