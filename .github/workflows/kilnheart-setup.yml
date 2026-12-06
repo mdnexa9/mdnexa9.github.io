@@ -1,0 +1,162 @@
+name: Kilnheart import
+
+# One-shot import of the Kilnheart game (MIT, github.com/stas4000/kilnheart).
+#
+# The game needs no build step: it ships its own Three.js and loads every
+# module with a relative path. This job fetches the pinned upstream commit,
+# copies the files into play/kilnheart/game/, writes the licence and a note on
+# what we changed, makes the cover from the author's own screenshot, rebuilds
+# our game pages and the arcade index, and commits the lot.
+#
+# Nothing is downloaded at runtime by the site: all of it is served from
+# mdnexa.online.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kilnheart-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the upstream files at a pinned commit
+        run: |
+          set -euo pipefail
+          SHA=27b6de5a5b113a0c34f4fe55e3bef5bcdc7a3674
+          BASE="https://raw.githubusercontent.com/stas4000/kilnheart/$SHA"
+          rm -rf play/kilnheart/game
+          mkdir -p play/kilnheart/game
+          for f in index.html game.js engine.js clay.js three.module.min.js three.core.min.js LICENSE; do
+            curl -fsSL -o "play/kilnheart/game/$f" "$BASE/$f"
+          done
+          mv play/kilnheart/game/LICENSE play/kilnheart/game/LICENSE-kilnheart.txt
+          ls -la play/kilnheart/game
+
+      - name: Write the credits note
+        run: |
+          set -euo pipefail
+          cat > play/kilnheart/game/CREDITS.txt <<'TXT'
+          KILNHEART — hosted copy
+
+          Upstream: https://github.com/stas4000/kilnheart
+          Author:   Stanislav Sorokin (Bles Software) — https://bles-software.com
+          Licence:  MIT (see LICENSE-kilnheart.txt in this folder)
+          Play upstream: https://kilnheart.bles-software.com/
+
+          What is in this folder
+          ----------------------
+          These are the upstream files, copied unchanged:
+
+              index.html               the game page
+              game.js                  gameplay, waves, zones, upgrades, HUD
+              engine.js                renderer, camera rig, input (keyboard + touch), audio
+              clay.js                  world, zones and the clay models, built in code
+              three.module.min.js      the Three.js build the game imports as "three"
+              three.core.min.js        the Three.js core that three.module.min.js imports
+
+          Files we added:
+
+              LICENSE-kilnheart.txt    the upstream MIT licence, kept as the author shipped it
+              CREDITS.txt              this note
+
+          What we changed
+          ----------------
+          Nothing. The game already loads its modules and its Three.js with relative
+          paths, so it runs from any folder without a build step and without a network
+          request to another site. The only packaging decision is where it sits:
+          /play/kilnheart/game/, referenced by an iframe from the page we wrote at
+          /play/kilnheart/.
+
+          The game ships no third-party models, textures, fonts, music or sound files.
+          Every model, material, effect and sound is generated in code at load time, so
+          there is no separately licensed asset to clear. The only third-party code is
+          Three.js itself, which is MIT licensed and included above.
+
+          Development tooling from the upstream repository (controls.check.mjs, docs and
+          capture tools) is not part of the hosted build.
+          TXT
+
+      - name: Make the cover from the author's own screenshot
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow
+          curl -fsLL -o /tmp/kiln-cover.jpg \
+            "https://raw.githubusercontent.com/stas4000/kilnheart/27b6de5a5b113a0c34f4fe55e3bef5bcdc7a3674/docs/cover.jpg"
+          python - <<'PY'
+          from PIL import Image
+          im = Image.open("/tmp/kiln-cover.jpg")
+          im.crop((240, 60, 720, 540)).convert("RGB").resize((480, 480), Image.LANCZOS).save(
+              "play/covers/kilnheart.jpg", quality=86, optimize=True)
+          print("cover written")
+          PY
+
+      - name: Register the game in the page builder and the index
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          # 1. build_all.py: import the module and apply it to the game list.
+          p = pathlib.Path("arcade_games/build_all.py")
+          s = p.read_text(encoding="utf-8")
+          if "import kilnheart" not in s:
+              anchor = "import hexapipes3d  # noqa: E402\n"
+              assert anchor in s, "build_all.py: hexapipes3d import not found"
+              s = s.replace(anchor, anchor + "import kilnheart  # noqa: E402\n", 1)
+              anchor2 = "skyisles.apply(build)\n"
+              assert anchor2 in s, "build_all.py: skyisles.apply not found"
+              s = s.replace(anchor2, anchor2 + "kilnheart.apply(build)\n", 1)
+              p.write_text(s, encoding="utf-8")
+              print("build_all.py: registered")
+
+          # 2. build_catalog.py: our own row at the top, and the imported game
+          #    this release retires (its own 2048 page already exists here).
+          c = pathlib.Path("tools/build_catalog.py")
+          t = c.read_text(encoding="utf-8")
+          if 'kilnheart' not in t:
+              head = "OWN = [\n"
+              assert head in t, "build_catalog.py: OWN table not found"
+              row = ('    ("Kilnheart", "kilnheart", "action", 4.7,\n'
+                     '     "An open-source clay action RPG we host here: smash the husks with a mallet, pick an "\n'
+                     '     "upgrade between zones and go deeper towards the Kilnwright."),\n')
+              t = t.replace(head, head + row, 1)
+              old = 'REPLACED = ["memory-match", "hexapipes"]'
+              assert old in t, "build_catalog.py: REPLACED list not found"
+              t = t.replace(old, 'REPLACED = ["memory-match", "hexapipes", '
+                                 '"2048-by-gabriele-cirulli"]', 1)
+              c.write_text(t, encoding="utf-8")
+              print("build_catalog.py: registered")
+          PY
+
+      - name: Rebuild our game pages and the arcade index
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/kilnheart play/covers/kilnheart.jpg play/index.html play/games.json \
+                  arcade_games/build_all.py tools/build_catalog.py
+          if git diff --cached --quiet; then echo "already up to date"; exit 0; fi
+          git commit -m "Kilnheart: import the MIT clay action RPG and host it [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
