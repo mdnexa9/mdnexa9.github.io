@@ -63,7 +63,9 @@ def main():
 </a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:6]))
     sections = []
     for k, label in cats:
-        group = [g for g in own if g["category"] == k]
+        # Strongest first: the best-rated game in a genre sits at the front of
+        # its row instead of wherever it happened to be imported.
+        group = sorted((g for g in own if g["category"] == k), key=lambda g: -g["score"])
         sections.append(
             f'<section class="group" data-cat="{k}">\n'
             f'<div class="group-head"><h2>{label}</h2><span>{len(group)} game{"s" if len(group) != 1 else ""}</span></div>\n'
