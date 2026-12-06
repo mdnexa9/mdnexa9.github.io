@@ -1,0 +1,23 @@
+Lumen Isles - hosted copy
+
+Upstream: stas4000/lumen-isles
+Commit:   fa667b0c40d6952e2350c92a1577a2538f9656a9
+Author:   Stas Sorokin (Bles Software) - https://bles-software.com
+Licence:  MIT (see LICENSE-lumen-isles.txt in this folder)
+
+What is in this folder
+----------------------
+The upstream files, built the way the project itself builds them. Nothing
+was rewritten: the game, its renderer, its audio and its generated art are
+the author's.
+
+What we changed
+---------------
+- Added an import map at the top of index.html so the bare `three` import
+  resolves to the copy of Three.js in this folder instead of a CDN.
+- Pointed the social preview and the share link at mdnexa.online.
+
+The game ships no third-party models, textures, fonts or music beyond the
+MIT-licensed Three.js it bundles (HexGL bundles its own Three.js build;
+Tower Game bundles its own canvas engine). Every asset it draws is in this
+folder, so nothing is fetched from another site at play time.

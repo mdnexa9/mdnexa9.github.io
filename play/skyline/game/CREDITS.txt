@@ -1,0 +1,24 @@
+Skyline - hosted copy
+
+Upstream: stas4000/skyline-flight-simulator
+Commit:   76b6df6a0dc9f019ecd5c0fcc0c8fb73f2ae0837
+Author:   Stas Sorokin (Bles Software) - https://bles-software.com
+Licence:  MIT (see LICENSE-skyline.txt in this folder)
+
+What is in this folder
+----------------------
+The upstream files, built the way the project itself builds them. Nothing
+was rewritten: the game, its renderer, its audio and its generated art are
+the author's.
+
+What we changed
+---------------
+- Built with the project's own toolchain (`npm ci && vite build`) and
+  served from /play/skyline/game/. Bundles are relative, so the game runs from
+  this folder with no server configuration.
+- Removed the <link> tags that loaded DM Mono / Manrope / Inter / Cinzel from fonts.googleapis.com, so the page makes no request to another server; the CSS font stacks fall back to the system sans and mono fonts.
+
+The game ships no third-party models, textures, fonts or music beyond the
+MIT-licensed Three.js it bundles (HexGL bundles its own Three.js build;
+Tower Game bundles its own canvas engine). Every asset it draws is in this
+folder, so nothing is fetched from another site at play time.

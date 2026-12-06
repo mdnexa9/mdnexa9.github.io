@@ -1,0 +1,24 @@
+HexGL - hosted copy
+
+Upstream: BKcore/HexGL
+Commit:   6addc95a2fce3bf05f4d751823cc054c61a16d68
+Author:   Thibaut Despoulain - https://bkcore.com
+Licence:  MIT (see LICENSE-hexgl.txt in this folder)
+
+What is in this folder
+----------------------
+The upstream files, built the way the project itself builds them. Nothing
+was rewritten: the game, its renderer, its audio and its generated art are
+the author's.
+
+What we changed
+---------------
+- Copied the public release (index.html, launch.js, libs, geometries,
+  textures, audio, css) and left out the development extras: the CoffeeScript
+  sources, the replay files, textures.full and package.zip.
+- Pointed the favicon at the copy in this folder instead of bkcore.com.
+
+The game ships no third-party models, textures, fonts or music beyond the
+MIT-licensed Three.js it bundles (HexGL bundles its own Three.js build;
+Tower Game bundles its own canvas engine). Every asset it draws is in this
+folder, so nothing is fetched from another site at play time.

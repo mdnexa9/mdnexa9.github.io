@@ -19,6 +19,26 @@ BASE = "https://mdnexa.online"
 
 # (title, slug, category, score, blurb) — our own games, newest first.
 OWN = [
+    ("Sunforge", "sunforge", "rpg", 4.7,
+     "An open-source isometric action RPG we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses."),
+    ("Ring Battle", "ring-battle", "shooter", 4.6,
+     "A 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back."),
+    ("Voidsea Odyssey", "voidsea", "strategy", 4.6,
+     "An open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them."),
+    ("Tropical Island", "tropical-island", "action", 4.5,
+     "A third-person island we build and host here: palms, lagoons, a volcano and seven shells that open a cave and a treasure."),
+    ("HexGL", "hexgl", "racing", 4.6,
+     "The anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing."),
+    ("Skyline Flight", "skyline", "racing", 4.4,
+     "An open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end."),
+    ("Aircraft War", "air-war", "shooter", 4.4,
+     "A 5v5 air-combat game we host here: choose both squadrons, launch, and fly one aircraft inside a battle that runs itself."),
+    ("Lumen Isles", "lumen-isles", "action", 4.5,
+     "A floating-island world at dusk we host here: gather twenty lost wisps across the islands and wake the sky."),
+    ("Luminous Lake", "luminous-lake", "strategy", 4.3,
+     "A cinematic mountain lake we build and host here: physical water, a boat, fish underneath, and the weather and light under your hand."),
+    ("Tower Game", "tower-game", "puzzle", 4.4,
+     "A one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts."),
     ("Kilnheart", "kilnheart", "action", 4.7,
      "An open-source clay action RPG we host here: smash the husks with a mallet, pick an "
      "upgrade between zones and go deeper towards the Kilnwright."),
@@ -73,7 +93,13 @@ OWN = [
 
 # Imported games an own build has replaced. They are removed from the index and
 # from games.json, so nobody is sent to an older page for a game we now make.
-REPLACED = ["memory-match", "hexapipes", "2048-by-gabriele-cirulli"]
+REPLACED = [
+    "memory-match", "hexapipes", "2048-by-gabriele-cirulli",
+    # retired in batch 6: one imported card for every game we now host,
+    # plus the imported GPL cards the licence rule does not allow us to keep
+    "tower-game", "tic-tac-toe", "hangman", "quick-click", "8-puzzle",
+    "atom-clicker", "blorb-clicker", "othello", "erugo", "555-gomoku",
+]
 
 CATS = [
     ("action", "Action & reflex"),

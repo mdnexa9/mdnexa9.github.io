@@ -1,5 +1,135 @@
 [
  {
+  "title": "Sunforge",
+  "slug": "sunforge",
+  "url": "/play/sunforge/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "rpg",
+  "score": 4.7,
+  "blurb": "An open-source isometric action RPG we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses.",
+  "own": true
+ },
+ {
+  "title": "Ring Battle",
+  "slug": "ring-battle",
+  "url": "/play/ring-battle/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.6,
+  "blurb": "A 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back.",
+  "own": true
+ },
+ {
+  "title": "Voidsea Odyssey",
+  "slug": "voidsea",
+  "url": "/play/voidsea/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "strategy",
+  "score": 4.6,
+  "blurb": "An open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them.",
+  "own": true
+ },
+ {
+  "title": "Tropical Island",
+  "slug": "tropical-island",
+  "url": "/play/tropical-island/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "A third-person island we build and host here: palms, lagoons, a volcano and seven shells that open a cave and a treasure.",
+  "own": true
+ },
+ {
+  "title": "HexGL",
+  "slug": "hexgl",
+  "url": "/play/hexgl/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "racing",
+  "score": 4.6,
+  "blurb": "The anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing.",
+  "own": true
+ },
+ {
+  "title": "Skyline Flight",
+  "slug": "skyline",
+  "url": "/play/skyline/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "racing",
+  "score": 4.4,
+  "blurb": "An open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end.",
+  "own": true
+ },
+ {
+  "title": "Aircraft War",
+  "slug": "air-war",
+  "url": "/play/air-war/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.4,
+  "blurb": "A 5v5 air-combat game we host here: choose both squadrons, launch, and fly one aircraft inside a battle that runs itself.",
+  "own": true
+ },
+ {
+  "title": "Lumen Isles",
+  "slug": "lumen-isles",
+  "url": "/play/lumen-isles/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "A floating-island world at dusk we host here: gather twenty lost wisps across the islands and wake the sky.",
+  "own": true
+ },
+ {
+  "title": "Luminous Lake",
+  "slug": "luminous-lake",
+  "url": "/play/luminous-lake/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "strategy",
+  "score": 4.3,
+  "blurb": "A cinematic mountain lake we build and host here: physical water, a boat, fish underneath, and the weather and light under your hand.",
+  "own": true
+ },
+ {
+  "title": "Tower Game",
+  "slug": "tower-game",
+  "url": "/play/tower-game/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.4,
+  "blurb": "A one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts.",
+  "own": true
+ },
+ {
   "title": "Kilnheart",
   "slug": "kilnheart",
   "url": "/play/kilnheart/",
@@ -312,19 +442,6 @@
   "own": false
  },
  {
-  "title": "Tower Game",
-  "slug": "tower-game",
-  "url": "https://iamkun.github.io/tower_game/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/iamkun/tower_game",
-  "author": "iamkun",
-  "category": "puzzle",
-  "score": 4.0,
-  "blurb": "Stack floors and windows as high as you can — a one-button canvas builder with a lovely score.",
-  "own": false
- },
- {
   "title": "Tessel",
   "slug": "tessel",
   "url": "https://play.tessel.at",
@@ -465,19 +582,6 @@
   "category": "puzzle",
   "score": 4.0,
   "blurb": "Fill the grid with loops that satisfy every clue; a sharp little logic puzzle by a Google engineer.",
-  "own": false
- },
- {
-  "title": "8 Puzzle",
-  "slug": "8-puzzle",
-  "url": "https://murhafsousli.github.io/8puzzle/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/MurhafSousli/8puzzle",
-  "author": "MurhafSousli",
-  "category": "puzzle",
-  "score": 3.0,
-  "blurb": "A stylish, animated version of the sliding-tile puzzle for desktop and mobile.",
   "own": false
  },
  {
@@ -1417,19 +1521,6 @@
   "own": false
  },
  {
-  "title": "Erugo",
-  "slug": "erugo",
-  "url": "https://na4n.org/erugo/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/na4n/erugo",
-  "author": "na4n",
-  "category": "rpg",
-  "score": 3.0,
-  "blurb": "A traditional ASCII-flavoured roguelike that runs entirely in the page.",
-  "own": false
- },
- {
   "title": "Roguelike Demo",
   "slug": "roguelike-demo",
   "url": "https://react-roguelike-demo.netlify.app",
@@ -1651,32 +1742,6 @@
   "own": false
  },
  {
-  "title": "Othello",
-  "slug": "othello",
-  "url": "https://w-henderson.github.io/Othello/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/w-henderson/Othello",
-  "author": "w-henderson",
-  "category": "cards",
-  "score": 3.0,
-  "blurb": "Reversi/Othello with a tidy interface and several difficulty levels.",
-  "own": false
- },
- {
-  "title": "555 Gomoku",
-  "slug": "555-gomoku",
-  "url": "https://tonnychiulab.github.io/555/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/tonnychiulab/555",
-  "author": "tonnychiulab",
-  "category": "cards",
-  "score": 3.0,
-  "blurb": "First-person 3D Gomoku in pure HTML, CSS and SVG — five in a row, with a twist.",
-  "own": false
- },
- {
   "title": "Hex Chess",
   "slug": "hex-chess",
   "url": "https://gddickinson.github.io/hexChess/",
@@ -1781,19 +1846,6 @@
   "own": false
  },
  {
-  "title": "Tic-Tac-Toe",
-  "slug": "tic-tac-toe",
-  "url": "https://williankeller.github.io/really-smart-tic-tac-toe/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/williankeller/really-smart-tic-tac-toe",
-  "author": "williankeller",
-  "category": "cards",
-  "score": 2.5,
-  "blurb": "Tic-tac-toe against an unbeatable minimax opponent — good for learning the limits of a perfect game.",
-  "own": false
- },
- {
   "title": "Idle Space",
   "slug": "idle-space",
   "url": "https://scorzy.github.io/IdleSpace/",
@@ -1872,19 +1924,6 @@
   "own": false
  },
  {
-  "title": "Atom Clicker",
-  "slug": "atom-clicker",
-  "url": "https://atom-clicker.ayfri.com",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/Ayfri/Atom-Clicker",
-  "author": "Ayfri",
-  "category": "idle",
-  "score": 3.0,
-  "blurb": "Click atoms, build an atomic empire, and prestige when the numbers stop satisfying.",
-  "own": false
- },
- {
   "title": "Button Clicker",
   "slug": "button-clicker",
   "url": "https://remarkablegames.org/button-clicker/",
@@ -1921,19 +1960,6 @@
   "category": "idle",
   "score": 3.0,
   "blurb": "A tiny CC0 idling game about clicking a code-themed button. Perfect for a coffee break.",
-  "own": false
- },
- {
-  "title": "Blorb Clicker",
-  "slug": "blorb-clicker",
-  "url": "https://sevenducks.github.io/BlorbClicker/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/SevenDucks/BlorbClicker",
-  "author": "SevenDucks",
-  "category": "idle",
-  "score": 3.0,
-  "blurb": "An incremental game about feeding a blorb. It only wants clicks.",
   "own": false
  },
  {
@@ -2012,19 +2038,6 @@
   "category": "idle",
   "score": 3.0,
   "blurb": "A slow, text-heavy idle game about programming and technological evolution.",
-  "own": false
- },
- {
-  "title": "Quick Click",
-  "slug": "quick-click",
-  "url": "https://bazzerdv.github.io/quickclick/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/BazzerDv/quickclick",
-  "author": "BazzerDv",
-  "category": "idle",
-  "score": 2.5,
-  "blurb": "A tiny ASCII-art clicker for people who like their games honest.",
   "own": false
  },
  {
@@ -2181,19 +2194,6 @@
   "category": "learn",
   "score": 3.0,
   "blurb": "A ten-second typing game: type the words, beat the clock, do it again.",
-  "own": false
- },
- {
-  "title": "Hangman",
-  "slug": "hangman",
-  "url": "http://www.hangman-js.epizy.com/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/abdoutech19/hangman-game",
-  "author": "abdoutech19",
-  "category": "learn",
-  "score": 2.5,
-  "blurb": "The word game, rebuilt in vanilla JavaScript and friendly on phones.",
   "own": false
  },
  {

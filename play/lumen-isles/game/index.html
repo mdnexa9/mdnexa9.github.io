@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lumen Isles — a tiny floating world</title>
+<meta name="description" content="Drift through floating islands at dusk, gather the lost wisps, wake the sky. A tiny explorable world that runs in your browser.">
+<meta property="og:title" content="Lumen Isles — a tiny floating world">
+<meta property="og:description" content="Drift through floating islands at dusk, gather the lost wisps, wake the sky. Playable in your browser, no install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumen-isles.bles-software.com/">
+<meta property="og:image" content="https://mdnexa.online/play/covers/lumen-isles.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lumen Isles — a tiny floating world">
+<meta name="twitter:description" content="Drift through floating islands at dusk, gather the lost wisps, wake the sky. Playable in your browser.">
+<meta name="twitter:image" content="https://mdnexa.online/play/covers/lumen-isles.jpg">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0b1026; font-family:'Segoe UI',system-ui,sans-serif; touch-action:none; }
+  canvas { display:block; }
+  #hud { position:fixed; top:16px; left:50%; transform:translateX(-50%); color:#ffe9c4;
+    font-size:18px; letter-spacing:1px; text-shadow:0 0 12px rgba(255,190,90,.8); pointer-events:none;
+    opacity:0; transition:opacity 1s; }
+  #hint { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); color:rgba(255,240,214,.55);
+    font-size:13px; text-align:center; pointer-events:none; opacity:0; transition:opacity 1s; white-space:nowrap; }
+  #title { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at 50% 60%, rgba(20,26,66,.55), rgba(5,7,22,.92)); z-index:10;
+    transition:opacity 1.4s; cursor:pointer; }
+  #title h1 { color:#ffedc9; font-weight:300; font-size:clamp(34px,8vw,64px); letter-spacing:clamp(4px,1.5vw,14px);
+    text-shadow:0 0 30px rgba(255,190,90,.55); margin-bottom:10px; }
+  #title p { color:rgba(214,224,255,.75); font-size:clamp(14px,3vw,17px); letter-spacing:2px; margin-bottom:38px; }
+  #title .go { color:#ffd98a; border:1px solid rgba(255,217,138,.5); border-radius:30px; padding:12px 34px;
+    font-size:15px; letter-spacing:3px; animation:pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 8px rgba(255,200,110,.25)} 50%{box-shadow:0 0 26px rgba(255,200,110,.7)} }
+  #fin { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+    z-index:9; pointer-events:none; }
+  #fin.show { display:flex; }
+  #fin h2 { color:#fff3d6; font-weight:300; font-size:clamp(26px,6vw,44px); letter-spacing:6px;
+    text-shadow:0 0 34px rgba(255,200,110,.9); opacity:0; transition:opacity 2s; }
+  #fin.show h2 { opacity:1; }
+  #fin a { margin-top:26px; pointer-events:auto; color:#0b1026; background:#ffd98a; text-decoration:none;
+    border-radius:26px; padding:12px 28px; font-size:14px; letter-spacing:2px; opacity:0; transition:opacity 2s 1s;
+    box-shadow:0 0 24px rgba(255,200,110,.6); }
+  #fin.show a { opacity:1; }
+  #stick { position:fixed; left:26px; bottom:26px; width:110px; height:110px; border-radius:50%;
+    border:1.5px solid rgba(255,240,214,.28); background:rgba(255,240,214,.05); display:none; z-index:5; }
+  #knob { position:absolute; left:35px; top:35px; width:40px; height:40px; border-radius:50%;
+    background:rgba(255,222,150,.45); box-shadow:0 0 14px rgba(255,200,110,.5); }
+</style>
+</head>
+<body>
+<div id="hud">✦ <span id="cnt">0</span> / 20</div>
+<div id="hint"></div>
+<div id="title">
+  <h1>LUMEN&nbsp;ISLES</h1>
+  <p>the wisps have scattered&nbsp;·&nbsp;bring back the light</p>
+  <div class="go">TAP TO DRIFT</div>
+</div>
+<div id="fin"><h2>THE SKY REMEMBERS YOU</h2>
+  <a id="share" target="_blank" rel="noopener">Share this little world on X ✦</a></div>
+<div id="stick"><div id="knob"></div></div>
+
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const isTouch = matchMedia('(pointer:coarse)').matches;
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x141a42, 0.0075);
+const camera = new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.1, 900);
+
+// ---------- sky dome ----------
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(420, 32, 24),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite:false,
+    uniforms: { warm:{value:0} },
+    vertexShader: `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      varying vec3 vP; uniform float warm;
+      void main(){
+        float h = normalize(vP).y;
+        vec3 top = mix(vec3(.02,.03,.10), vec3(.05,.07,.18), warm);
+        vec3 mid = mix(vec3(.13,.14,.36), vec3(.25,.18,.42), warm);
+        vec3 low = mix(vec3(.85,.45,.28), vec3(1.0,.62,.34), warm);
+        vec3 c = mix(mid, top, smoothstep(.06,.7,h));
+        c = mix(low, c, smoothstep(-.12,.16,h));
+        gl_FragColor = vec4(c,1.);
+      }`
+  })
+);
+scene.add(sky);
+
+// stars
+{
+  const n=900, pos=new Float32Array(n*3);
+  for(let i=0;i<n;i++){
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(400);
+    v.y = Math.abs(v.y)*0.9 + 20;
+    pos.set([v.x,v.y,v.z], i*3);
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({color:0xcfd8ff, size:1.4, sizeAttenuation:false, transparent:true, opacity:.85})));
+}
+
+// moon
+const moon = new THREE.Mesh(new THREE.SphereGeometry(14,24,24), new THREE.MeshBasicMaterial({color:0xfff2d8}));
+moon.position.set(-180, 130, -260); scene.add(moon);
+const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#fff0cf'), transparent:true, opacity:.5, blending:THREE.AdditiveBlending, depthWrite:false }));
+moonGlow.scale.set(90,90,1); moonGlow.position.copy(moon.position); scene.add(moonGlow);
+
+scene.add(new THREE.HemisphereLight(0xa8b8ff, 0x5a4668, 1.6));
+const sun = new THREE.DirectionalLight(0xffb070, 1.6); sun.position.set(-1,0.35,-0.6); scene.add(sun);
+const fill = new THREE.DirectionalLight(0x7f9dff, 0.7); fill.position.set(0.7,0.5,0.8); scene.add(fill);
+
+function glowTex(color){
+  const c=document.createElement('canvas'); c.width=c.height=64;
+  const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,color); g.addColorStop(.35,color+'99'); g.addColorStop(1,'#0000');
+  x.fillStyle=g; x.fillRect(0,0,64,64);
+  return new THREE.CanvasTexture(c);
+}
+
+// ---------- islands ----------
+const rand = (a,b)=>a+Math.random()*(b-a);
+const islands=[]; const lanternLights=[];
+const rockMat = new THREE.MeshStandardMaterial({color:0x4a4066, flatShading:true, roughness:.95});
+const grassMat = new THREE.MeshStandardMaterial({color:0x55b585, flatShading:true, roughness:.9});
+const trunkMat = new THREE.MeshStandardMaterial({color:0x6b4a3a, flatShading:true});
+const leafMats = [0x2f9e78, 0x57b088, 0xef8fb0].map(c=>new THREE.MeshStandardMaterial({color:c, flatShading:true, roughness:.85}));
+const lanternMat = new THREE.MeshStandardMaterial({color:0xffc46b, emissive:0xff9a3c, emissiveIntensity:2.2});
+
+function jitterGeo(geo, amt){
+  const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++) p.setXYZ(i, p.getX(i)+rand(-amt,amt), p.getY(i)+rand(-amt,amt)*.6, p.getZ(i)+rand(-amt,amt));
+  geo.computeVertexNormals(); return geo;
+}
+
+function makeIsland(x,y,z,r){
+  const grp = new THREE.Group();
+  const top = new THREE.Mesh(jitterGeo(new THREE.CylinderGeometry(r, r*.85, r*.35, 9, 1), r*.08), grassMat);
+  const rock = new THREE.Mesh(jitterGeo(new THREE.ConeGeometry(r*.85, r*1.5, 9, 3), r*.1), rockMat);
+  rock.rotation.x = Math.PI; rock.position.y = -r*.9;
+  grp.add(top, rock);
+  const nTree = Math.floor(r/3.2);
+  for(let i=0;i<nTree;i++){
+    const a=rand(0,Math.PI*2), d=rand(0,r*.6), h=rand(2.4,4.6);
+    const t=new THREE.Group();
+    t.add(new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,h*.45,5), trunkMat));
+    const leaf=new THREE.Mesh(jitterGeo(new THREE.ConeGeometry(h*.36,h*.75,7),.12), leafMats[Math.floor(rand(0,leafMats.length))]);
+    leaf.position.y=h*.5; t.add(leaf);
+    t.position.set(Math.cos(a)*d, r*.18+h*.2, Math.sin(a)*d);
+    grp.add(t);
+  }
+  // hanging lantern on a pole
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,3.2,5), trunkMat);
+  pole.position.set(rand(-r*.4,r*.4), r*.18+1.6, rand(-r*.4,r*.4)); grp.add(pole);
+  const lan=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8), lanternMat);
+  lan.position.copy(pole.position).y += 1.4; grp.add(lan);
+  const lg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#ffc46b'),transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+  lg.scale.set(4,4,1); lg.position.copy(lan.position); grp.add(lg);
+  if(lanternLights.length<6){ const pl=new THREE.PointLight(0xffa050,14,26,2); pl.position.copy(lan.position); grp.add(pl); lanternLights.push(pl); }
+  grp.position.set(x,y,z);
+  grp.userData={ baseY:y, phase:rand(0,Math.PI*2) };
+  scene.add(grp); islands.push(grp);
+  return grp;
+}
+
+// ring of islands around a big center one
+makeIsland(0, 0, 0, 16);
+for(let i=0;i<9;i++){
+  const a = i/9*Math.PI*2 + rand(-.2,.2);
+  makeIsland(Math.cos(a)*rand(45,80), rand(-14,20), Math.sin(a)*rand(45,80), rand(6,12));
+}
+
+// ---------- rising paper lanterns ----------
+const paper = new THREE.Group(); scene.add(paper);
+const paperMat = new THREE.SpriteMaterial({map:glowTex('#ffb163'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+for(let i=0;i<26;i++){
+  const s=new THREE.Sprite(paperMat.clone());
+  s.material.opacity = rand(.35,.8);
+  const sc=rand(1.2,2.6); s.scale.set(sc,sc*1.25,1);
+  s.position.set(rand(-90,90), rand(-20,70), rand(-90,90));
+  s.userData={ v:rand(.6,1.6), sway:rand(0,Math.PI*2) };
+  paper.add(s);
+}
+
+// fireflies
+const fireflies=[];
+{
+  const m=new THREE.SpriteMaterial({map:glowTex('#d4ffb0'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+  for(let i=0;i<60;i++){
+    const s=new THREE.Sprite(m.clone()); s.scale.set(.7,.7,1);
+    const isl=islands[Math.floor(rand(0,islands.length))];
+    s.userData={ isl, a:rand(0,Math.PI*2), r:rand(3,14), h:rand(1,7), sp:rand(.3,1.2), ph:rand(0,9) };
+    scene.add(s); fireflies.push(s);
+  }
+}
+
+// ---------- wisps (collectibles) ----------
+const WISP_N=20; const wisps=[];
+const wispMat = new THREE.SpriteMaterial({map:glowTex('#9fd8ff'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+for(let i=0;i<WISP_N;i++){
+  const s=new THREE.Sprite(wispMat.clone()); s.scale.set(3.2,3.2,1);
+  const isl = islands[i % islands.length];
+  s.position.set(isl.position.x+rand(-10,10), isl.position.y+rand(4,16), isl.position.z+rand(-10,10));
+  s.userData={ ph:rand(0,9), got:false };
+  scene.add(s); wisps.push(s);
+}
+
+// ---------- player spirit ----------
+const player = new THREE.Group();
+const core = new THREE.Mesh(new THREE.SphereGeometry(.55,16,12), new THREE.MeshBasicMaterial({color:0xfff6de}));
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#ffe9b0'),transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+halo.scale.set(6,6,1);
+const pLight = new THREE.PointLight(0xffe0a0, 30, 40, 2);
+player.add(core, halo, pLight);
+player.position.set(0, 26, 42);
+scene.add(player);
+
+// trail
+const TRAIL=90;
+const trailPos=new Float32Array(TRAIL*3); const trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos,3));
+const trail=new THREE.Points(trailGeo, new THREE.PointsMaterial({color:0xffd9a0, size:.8, map:glowTex('#ffe9b0'), transparent:true, opacity:.6, blending:THREE.AdditiveBlending, depthWrite:false}));
+scene.add(trail);
+for(let i=0;i<TRAIL;i++) trailPos.set([player.position.x,player.position.y,player.position.z], i*3);
+
+// ---------- audio ----------
+let AC=null;
+function chime(step){
+  if(!AC) return;
+  const notes=[523,587,659,784,880,1047];
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type='sine'; o.frequency.value=notes[step%notes.length];
+  g.gain.setValueAtTime(.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.1);
+  o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+1.2);
+}
+
+// ---------- input ----------
+const keys={};
+addEventListener('keydown',e=>keys[e.code]=true);
+addEventListener('keyup',e=>keys[e.code]=false);
+let yaw=0, pitch=-.12, dragging=false, lx=0, ly=0;
+const stickV={x:0,y:0};
+const cv=renderer.domElement;
+cv.addEventListener('pointerdown',e=>{ if(e.clientX<170 && e.clientY>innerHeight-170 && isTouch) return; dragging=true; lx=e.clientX; ly=e.clientY; });
+addEventListener('pointermove',e=>{ if(!dragging) return; yaw-=(e.clientX-lx)*.0032; pitch-=(e.clientY-ly)*.0028; pitch=Math.max(-1.2,Math.min(1.2,pitch)); lx=e.clientX; ly=e.clientY; });
+addEventListener('pointerup',()=>dragging=false);
+
+// virtual joystick
+if(isTouch){
+  const st=document.getElementById('stick'), kn=document.getElementById('knob');
+  st.style.display='block';
+  let id=null, cx=0, cy=0;
+  st.addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; id=t.identifier; const r=st.getBoundingClientRect(); cx=r.left+55; cy=r.top+55; e.preventDefault(); },{passive:false});
+  addEventListener('touchmove',e=>{ if(id===null) return;
+    for(const t of e.changedTouches) if(t.identifier===id){
+      let dx=t.clientX-cx, dy=t.clientY-cy; const d=Math.hypot(dx,dy)||1, m=Math.min(d,45);
+      dx=dx/d*m; dy=dy/d*m;
+      stickV.x=dx/45; stickV.y=dy/45;
+      kn.style.left=(35+dx)+'px'; kn.style.top=(35+dy)+'px';
+    } },{passive:false});
+  addEventListener('touchend',e=>{ for(const t of e.changedTouches) if(t.identifier===id){ id=null; stickV.x=stickV.y=0; kn.style.left='35px'; kn.style.top='35px'; } });
+}
+
+// ---------- start ----------
+let started=false;
+const titleEl=document.getElementById('title');
+titleEl.addEventListener('pointerdown',()=>{
+  if(started) return; started=true;
+  AC = new (window.AudioContext||window.webkitAudioContext)();
+  titleEl.style.opacity=0; setTimeout(()=>titleEl.remove(),1500);
+  document.getElementById('hud').style.opacity=1;
+  const hint=document.getElementById('hint');
+  hint.textContent = isTouch ? 'joystick to drift · drag to look around' : 'WASD / arrows to drift · Q/E up-down · drag to look';
+  hint.style.opacity=1; setTimeout(()=>hint.style.opacity=0, 9000);
+});
+
+// share link
+const shareText = encodeURIComponent('I woke the sky in Lumen Isles — a tiny floating world you can explore right in the browser ✦');
+document.getElementById('share').href = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent('https://mdnexa.online/play/lumen-isles/')}`;
+
+// finale burst
+let burst=null;
+function finale(){
+  document.getElementById('fin').classList.add('show');
+  const n=500, pos=new Float32Array(n*3), vel=[];
+  for(let i=0;i<n;i++){ pos.set([player.position.x,player.position.y,player.position.z],i*3);
+    vel.push(new THREE.Vector3().randomDirection().multiplyScalar(rand(4,26))); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  burst={ pts:new THREE.Points(g,new THREE.PointsMaterial({color:0xffe6a8,size:1.3,map:glowTex('#fff2cf'),transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false})), vel, t:0 };
+  scene.add(burst.pts);
+  if(AC) [0,2,4,5].forEach((s,i)=>setTimeout(()=>chime(s), i*260));
+  sky.material.uniforms.warm.value = 1; // dawn breaks
+}
+
+// ---------- loop ----------
+const vel=new THREE.Vector3(); let got=0; let ti=0;
+const clock=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+
+  if(started){
+    const f=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch)*-1, Math.sin(pitch), Math.cos(yaw)*Math.cos(pitch)*-1);
+    const r=new THREE.Vector3(-f.z,0,f.x).normalize();
+    const acc=new THREE.Vector3();
+    if(keys.KeyW||keys.ArrowUp) acc.add(f);
+    if(keys.KeyS||keys.ArrowDown) acc.sub(f);
+    if(keys.KeyA||keys.ArrowLeft) acc.sub(r);
+    if(keys.KeyD||keys.ArrowRight) acc.add(r);
+    if(keys.KeyQ||keys.Space) acc.y+=1;
+    if(keys.KeyE||keys.ShiftLeft) acc.y-=1;
+    acc.add(f.clone().multiplyScalar(-stickV.y)).add(r.clone().multiplyScalar(stickV.x));
+    if(acc.lengthSq()>0) vel.add(acc.normalize().multiplyScalar(46*dt));
+    vel.multiplyScalar(Math.pow(.06,dt));
+    player.position.add(vel.clone().multiplyScalar(dt));
+    // keep in world
+    const d=Math.hypot(player.position.x,player.position.z);
+    if(d>170){ const k=170/d; player.position.x*=k; player.position.z*=k; vel.multiplyScalar(.4); }
+    player.position.y=Math.max(-40,Math.min(120,player.position.y));
+  }
+  player.position.y += Math.sin(t*2)*.012;
+  halo.material.opacity = .8+Math.sin(t*3)*.15;
+
+  // camera chase
+  const camTarget=new THREE.Vector3(
+    player.position.x+Math.sin(yaw)*Math.cos(pitch)*13,
+    player.position.y-Math.sin(pitch)*13+2.4,
+    player.position.z+Math.cos(yaw)*Math.cos(pitch)*13);
+  camera.position.lerp(camTarget, 1-Math.pow(.001,dt));
+  camera.lookAt(player.position);
+  sky.position.copy(camera.position);
+
+  // trail
+  ti=(ti+1)%TRAIL;
+  trailPos.set([player.position.x+rand(-.2,.2), player.position.y+rand(-.2,.2), player.position.z+rand(-.2,.2)], ti*3);
+  trailGeo.attributes.position.needsUpdate=true;
+
+  // islands bob
+  for(const isl of islands) isl.position.y = isl.userData.baseY + Math.sin(t*.4+isl.userData.phase)*1.2;
+  // paper lanterns rise
+  for(const s of paper.children){
+    s.position.y += s.userData.v*dt;
+    s.position.x += Math.sin(t*.5+s.userData.sway)*.01;
+    if(s.position.y>85){ s.position.y=-25; s.position.x=rand(-90,90); s.position.z=rand(-90,90); }
+  }
+  // fireflies orbit their island
+  for(const s of fireflies){
+    const u=s.userData; u.a+=u.sp*dt;
+    const ip=u.isl.position;
+    s.position.set(ip.x+Math.cos(u.a)*u.r, ip.y+u.h+Math.sin(t*2+u.ph)*.8, ip.z+Math.sin(u.a)*u.r);
+    s.material.opacity=.4+.6*Math.abs(Math.sin(t*1.7+u.ph));
+  }
+  // wisps
+  for(const s of wisps){
+    if(s.userData.got) continue;
+    s.position.y += Math.sin(t*1.6+s.userData.ph)*.015;
+    const k=1+Math.sin(t*2.4+s.userData.ph)*.18; s.scale.set(3.2*k,3.2*k,1);
+    if(started && s.position.distanceTo(player.position)<3.6){
+      s.userData.got=true; s.visible=false; got++;
+      document.getElementById('cnt').textContent=got;
+      chime(got);
+      halo.scale.set(11,11,1); setTimeout(()=>halo.scale.set(6,6,1),180);
+      if(got===WISP_N) finale();
+    }
+  }
+  // lantern flicker
+  for(const pl of lanternLights) pl.intensity = 12+Math.sin(t*7+pl.position.x)*2.5;
+  // burst
+  if(burst){
+    burst.t+=dt;
+    const p=burst.pts.geometry.attributes.position;
+    for(let i=0;i<burst.vel.length;i++){
+      p.setXYZ(i, p.getX(i)+burst.vel[i].x*dt, p.getY(i)+burst.vel[i].y*dt-burst.t*1.2*dt, p.getZ(i)+burst.vel[i].z*dt);
+    }
+    p.needsUpdate=true;
+    burst.pts.material.opacity=Math.max(0,1-burst.t/6);
+  }
+
+  renderer.render(scene,camera);
+}
+loop();
+window.__lumenReady = true; // test hook
+window.__lumen = { player, wisps }; // test hook
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>

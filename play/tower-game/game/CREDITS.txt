@@ -1,0 +1,23 @@
+Tower Game - hosted copy
+
+Upstream: iamkun/tower_game
+Commit:   c6fa84afe179b661fa71cf7cc8788d0c47ca2875
+Author:   iamkun and contributors
+Licence:  MIT (see LICENSE-tower-game.txt in this folder)
+
+What is in this folder
+----------------------
+The upstream files, built the way the project itself builds them. Nothing
+was rewritten: the game, its renderer, its audio and its generated art are
+the author's.
+
+What we changed
+---------------
+- Copied the shipped game (index.html, assets, the built main.js in dist/).
+- Removed the Google Analytics tag the page loaded, so the game opens no
+  connection to another server. Nothing else in the page changed.
+
+The game ships no third-party models, textures, fonts or music beyond the
+MIT-licensed Three.js it bundles (HexGL bundles its own Three.js build;
+Tower Game bundles its own canvas engine). Every asset it draws is in this
+folder, so nothing is fetched from another site at play time.
