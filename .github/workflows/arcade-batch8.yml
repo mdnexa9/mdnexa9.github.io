@@ -4,9 +4,9 @@ name: Arcade batch 8
 # 3D - with a screenshot of each one as its cover, ten imported cards retired,
 # and the arcade index rebuilt. One dispatch run.
 #
-# The covers are committed with the batch (they were shot and cropped on a real
-# browser), so this workflow does not install Playwright; it imports the games,
-# writes the play-page glue, rebuilds the pages and the index, and commits.
+# Every card gets a screenshot of the game as its cover, so the workflow installs
+# Playwright and Pillow, shoots each game, writes the play-page glue, rebuilds the
+# pages and the index, and commits.
 
 on:
   workflow_dispatch:
@@ -29,8 +29,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install the image and browser tools the covers need
+        run: |
+          python -m pip install --quiet pillow playwright
+          python -m playwright install --with-deps chromium
+
       - name: Fetch, prune and credit the ten games
         run: python3 .github/import-batch8.py
+
+      - name: Photograph each game for its cover
+        run: python3 .github/covers-batch8.py
 
       - name: Write the play-page glue for the new games
         run: python3 .github/score-batch8.py
@@ -60,7 +68,8 @@ jobs:
                   arcade_games/js/paddle-duel.js arcade_games/js/classic-pool.js \
                   arcade_games/js/asteroid-field.js arcade_games/js/crate-climber.js \
                   arcade_games/js/brick-storm.js arcade_games/js/tap-tap-tap.js \
-                  arcade_games/tap-keys.js
+                  arcade_games/tap-keys.js arcade_games/batch8.py arcade_games/batch8b.py \
+                  tools/build_catalog.py
           if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
           git commit -m "Arcade batch 8: ten open-source games, three of them 3D [import-bot]"
           for i in 1 2 3 4 5; do
