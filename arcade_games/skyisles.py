@@ -111,7 +111,7 @@ GAME = {
     'scores_label': 'Shared leaderboard',
     'scores_note': 'Sky points, posted by players on MD Nexa. Post yours with the \u201cPost progress\u201d button on the play page.',
     'links': [('/play/tiny-world/', 'TinyWorld'), ('/play/neon-vortex/', 'Neon Vortex'),
-              ('/play/pelican-ride/', 'Pelican Coast Ride'), ('/play/pipeworks/', 'Pipeworks 3D'),
+              ('/play/pelican-ride/', 'Pelican Coast Ride'), ('/play/hexapipes/', 'Pipeworks 3D'),
               ('/play/neon-runner/', 'Neon Runner'), ('/play/sky-hop/', 'Sky Hop')],
 }
 

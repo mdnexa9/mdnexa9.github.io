@@ -4275,8 +4275,9 @@ const Menus = {
     window.addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && f.name.toLowerCase().endsWith('.zip')) loadPack(f); });
 
     // Auto-load a pack served next to index.html (needs http://, not file://): ?pack=name.zip or resourcepack.zip
-    if (location.protocol.startsWith('http')) {
-      const packUrl = new URLSearchParams(location.search).get('pack') || 'resourcepack.zip';
+    const packParam = new URLSearchParams(location.search).get('pack');
+    if (location.protocol.startsWith('http') && packParam) {
+      const packUrl = packParam;
       packStatus('Checking for ' + packUrl + ' …');
       fetch(packUrl).then(r => r.ok ? r.blob() : null).then(blob => {
         if (!blob || blob.size < 1024) { packStatus('No pack loaded — using procedural textures. Drop a .zip here to load one.'); return; }

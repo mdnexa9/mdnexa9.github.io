@@ -336,7 +336,7 @@ GAMES = [
         ],
         scores_note='Distance in metres, straight from the runner\u2019s own counter.',
         links=[('/play/neon-runner/', 'Neon Runner'), ('/play/sky-hop/', 'Sky Hop'),
-               ('/play/cross-road/', 'Cross Road'), ('/play/tower-climb/', 'Tower Climb'),
+               ('/play/neon-runner/', 'Neon Runner'), ('/play/tower-climb/', 'Tower Climb'),
                ('/play/delta-strike/', 'Delta Strike'), ('/play/snakes/', 'Snakes')],
     ),
 

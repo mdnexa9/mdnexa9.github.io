@@ -103,7 +103,7 @@ GAME = {
     'scores_label': 'Shared leaderboard',
     'scores_note': 'Landmarks found, posted by players on MD Nexa. Post yours with the \u201cPost finds\u201d button on the play page.',
     'links': [('/play/neon-vortex/', 'Neon Vortex'), ('/play/pelican-ride/', 'Pelican Coast Ride'),
-              ('/play/pipeworks/', 'Pipeworks 3D'), ('/play/neon-runner/', 'Neon Runner'),
+              ('/play/hexapipes/', 'Pipeworks 3D'), ('/play/neon-runner/', 'Neon Runner'),
               ('/play/sky-hop/', 'Sky Hop'), ('/play/night-circuit/', 'Night Circuit')],
 }
 
