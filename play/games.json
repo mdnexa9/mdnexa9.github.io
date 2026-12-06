@@ -687,5 +687,18 @@
   "score": 4.3,
   "blurb": "A one-finger reflex game we host here, built for a phone: hit the shapes as they appear, keep the pace, and do not chase a target you already missed.",
   "own": true
+ },
+ {
+  "title": "Cinderwatch",
+  "slug": "cinderwatch",
+  "url": "/play/cinderwatch/",
+  "license": "MIT",
+  "license_full": "MIT — kevintngo/cinderwatch",
+  "repo": "https://github.com/kevintngo/cinderwatch",
+  "author": "kevintngo",
+  "category": "strategy",
+  "score": 4.8,
+  "blurb": "A free 3D tower defense we host here: four towers, twenty kinds of monster and five lands, with an AI commander you can take over from.",
+  "own": true
  }
 ]
