@@ -33,9 +33,15 @@ jobs:
       - name: Fetch, prune and credit the ten games
         run: python3 .github/import-batch7.py
 
-      - name: Drop the last stylesheet that pointed at Google Fonts
+      - name: Fix the two upstream paths that only work at a site root
         run: |
           set -euo pipefail
+          # Astray asks for its three textures as /ball.png, /concrete.png, /brick.png,
+          # which 404 under /play/astray/game/ and leave the maze untextured and black.
+          sed -i "s#'/ball.png'#'ball.png'#g; s#'/concrete.png'#'concrete.png'#g; s#'/brick.png'#'brick.png'#g" \
+            play/astray/game/index.html
+          # Blockrain's demo page was the last thing that still loaded a font from
+          # Google; nothing on this site should open a connection to another server.
           sed -i '/fonts\.googleapis\.com/d' play/blockrain/game/index.html
 
       - name: Record the ten games in the catalogue and retire ten imported cards
