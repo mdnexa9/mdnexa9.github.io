@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/articles/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/articles/html5-game-source-code/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/html5-game-source-code/"/>
@@ -543,6 +543,22 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kalima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kalima/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/kilnheart/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kilnheart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kilnheart/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/kilnheart/game/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kilnheart/game/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kilnheart/game/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/launch-kit/</loc>
