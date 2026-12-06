@@ -4,12 +4,12 @@
 
 Checked on 6 December 2026 against nexa1.gumroad.com and mdnexa.itch.io:
 
-  Gumroad sells six products - Game Kit $39, Landing Kit $29, Play Launch Kit
-  $12, Nexa Dodge $12, Launch Copy Pack $5 and the free Launch Audit - and the
+  Gumroad sells six products — Game Kit $39, Landing Kit $29, Play Launch Kit
+  $12, Nexa Dodge $12, Launch Copy Pack $5 and the free Launch Audit — and the
   itch.io Game Kit is now $31.20, the same price the site quotes with LAUNCH20.
   The catalogue still said "three source products", the /where/ page still said
   "two browser games" and listed four storefront items, and the itch.io card
-  pointed at the Gumroad audit page and promised downloads itch does not offer.
+  pointed at the Gumroad audit page and promised downloads itch does not serve.
 
 Every replacement is an exact string, applied once, and reported. Run from the
 repo root after pp_build.py:  python3 .github/scripts/pp_store_sync.py
@@ -34,13 +34,13 @@ EDITS = [
      "The paid files: Game Kit ($39), Landing Kit ($29), Launch Copy Pack ($5) and the "
      "free Launch Audit. Card or PayPal, instant download, 30-day refund.",
      "The paid files: Game Kit ($39, $31.20 with LAUNCH20), Landing Kit ($29, $23.20), "
-     "Play Launch Kit ($12), Nexa Dodge ($12) and the Launch Copy Pack ($5) - plus the "
+     "Play Launch Kit ($12), Nexa Dodge ($12) and the Launch Copy Pack ($5) — plus the "
      "free Launch Audit. Card or PayPal, instant download, 30-day refund."),
     ("where/index.html",
      "The Launch Audit as a free download, and the Game Kit for anyone who keeps a "
      "library on itch.io.",
      "The Launch Audit with all 48 checks, playable in the browser, and the Game Kit at "
-     "$31.20 - the same price as the site with LAUNCH20."),
+     "$31.20 — the same price as the site with LAUNCH20."),
 
     # ---- the catalogue, English ----
     ("products/index.html",
@@ -57,14 +57,14 @@ EDITS = [
      "The four apps and the two browser games ask for no account",
      "The four apps and the 173 browser games ask for no account"),
     ("products/index.html",
-     "data-name=\"launch audit itch io free pre launch checklist\" "
-     "href=\"/products/launch-audit/#itch-io\"",
-     "data-name=\"launch audit itch io free pre launch checklist\" "
-     "href=\"https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist\""),
+     'data-name="launch audit itch io free pre launch checklist" '
+     'href="/products/launch-audit/#itch-io"',
+     'data-name="launch audit itch io free pre launch checklist" '
+     'href="https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist"'),
     ("products/index.html",
-     "The same 48 checks, served from itch.io - for anyone who prefers to keep their "
+     "The same 48 checks, served from itch.io — for anyone who prefers to keep their "
      "downloads there. Free, one file, no account needed to read it.",
-     "The same 48 checks, playable in the browser on itch.io - for anyone who already "
+     "The same 48 checks, playable in the browser on itch.io — for anyone who already "
      "keeps a library there. Free, one file, no account needed."),
 
     # ---- the catalogue, Arabic ----
@@ -84,6 +84,14 @@ EDITS = [
      '<a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">اشترِ من Gumroad</a>',
      '<a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">اشترِ من Gumroad</a>'
      '<a class="btn ghost" href="/ar/play-launch-kit/">تفاصيل الحزمة بالعربية</a>'),
+
+    # ---- older pages that were written with a hyphen instead of the site dash ----
+    ("where/index.html",
+     "($5) - plus the free Launch Audit",
+     "($5) — plus the free Launch Audit"),
+    ("where/index.html",
+     "$31.20 - the same price as the site with LAUNCH20.",
+     "$31.20 — the same price as the site with LAUNCH20."),
 ]
 
 
