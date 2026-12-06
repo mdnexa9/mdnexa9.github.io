@@ -2,9 +2,7 @@
 """Rebuild the arcade index (play/index.html) and play/games.json.
 
 The arcade is our own games only: the open-source third-party cards were retired.
-Rows are read from play/games.json, where every entry has own=true, and the page
-and the JSON are written back from that list. New games are added to games.json
-(or by arcade_games/build_all.py) and this script then refreshes the index.
+The page template lives in tools/index_template.py.
 
     python3 tools/build_catalog.py
 """
@@ -12,28 +10,19 @@ import html
 import json
 import pathlib
 
+from index_template import TEMPLATE
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
 BASE = "https://mdnexa.online"
 
-CATS = [
-    ("action", "Action & reflex"),
-    ("shooter", "Shooters"),
-    ("platformer", "Platformers"),
-    ("racing", "Racing"),
-    ("puzzle", "Puzzles"),
-    ("strategy", "Strategy & simulation"),
-    ("rpg", "RPG & roguelike"),
-    ("cards", "Cards & board"),
-    ("idle", "Idle & clicker"),
-    ("sports", "Sports"),
-    ("learn", "Learning & quizzes"),
-]
-COLORS = {
-    "action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
-    "puzzle": "#b79bff", "strategy": "#5be3c5", "rpg": "#a98bff", "cards": "#7b8cf8",
-    "idle": "#8ef0c0", "sports": "#ffd166", "learn": "#8fb8ff",
-}
+CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
+        ("racing", "Racing"), ("puzzle", "Puzzles"), ("strategy", "Strategy & simulation"),
+        ("rpg", "RPG & roguelike"), ("cards", "Cards & board"), ("idle", "Idle & clicker"),
+        ("sports", "Sports"), ("learn", "Learning & quizzes")]
+COLORS = {"action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
+          "puzzle": "#b79bff", "strategy": "#5be3c5", "rpg": "#a98bff", "cards": "#7b8cf8",
+          "idle": "#8ef0c0", "sports": "#ffd166", "learn": "#8fb8ff"}
 
 
 def card(g):
@@ -66,32 +55,32 @@ def main():
     chips = "".join(
         f'<button class="chip" data-cat="{k}" type="button">{label}<b>{chip_counts[k]}</b></button>'
         for k, label in cats)
-
     spot = "\n".join(
         f'''<a class="spot" href="{g['url']}" style="--c:{COLORS[g['category']]}">
 <span class="sn">{i + 1}</span>
 <span class="sp"><img src="/play/covers/{g['slug']}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180" onerror="this.style.display='none'"></span>
 <span class="st"><b>{html.escape(g['title'])}</b><em>{dict(CATS)[g['category']]} · ★ {g['score']:.1f}</em></span>
 </a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:6]))
-
     sections = []
     for k, label in cats:
-        rows = [g for g in own if g["category"] == k]
+        group = [g for g in own if g["category"] == k]
         sections.append(
             f'<section class="group" data-cat="{k}">\n'
-            f'<div class="group-head"><h2>{label}</h2><span>{len(rows)} game{"s" if len(rows) != 1 else ""}</span></div>\n'
-            '<div class="grid">\n' + "\n".join(card(g) for g in rows) + "\n</div>\n</section>")
-
+            f'<div class="group-head"><h2>{label}</h2><span>{len(group)} game{"s" if len(group) != 1 else ""}</span></div>\n'
+            '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
                                "url": BASE + g["url"]} for i, g in enumerate(own)]}
-    page = TEMPLATE.format(
-        total=total, cat_count=len(cats), chips=chips, sections="\n\n".join(sections),
-        spot=spot, ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")),
-    )
+    page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
+                           sections="\n\n".join(sections), spot=spot,
+                           ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
     (PLAY / "index.html").write_text(page, encoding="utf-8")
     (PLAY / "games.json").write_text(json.dumps(own, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("games:", total, "genres:", len(cats), "bytes:", len(page))
     for k, _ in cats:
         print("  ", k, chip_counts[k])
+
+
+if __name__ == "__main__":
+    main()
