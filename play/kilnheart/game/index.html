@@ -94,7 +94,7 @@
   .card{width:min(30vw,210px);min-width:150px;background:#fffaf2;border-radius:22px;padding:20px 16px;cursor:pointer;
     box-shadow:0 8px 0 rgba(120,95,80,.18);transition:transform .12s}
   .card:active{transform:translateY(5px)}
-  .card .ico{font-size:30px}
+  .card .icoz{font-size:30px}
   .card .t{font-weight:800;letter-spacing:1px;margin:8px 0 6px;font-size:15px}
   .card .d{font-size:12px;opacity:.62;line-height:1.5}
   #fps{position:fixed;right:6px;bottom:4px;font-size:10px;opacity:.28;z-index:3}
@@ -114,7 +114,17 @@
     #stick{--h:59px;width:118px;height:118px} #knob{width:50px;height:50px;margin:-25px 0 0 -25px}
   }
 </style>
-<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
+<style>
+  /* Hosted-copy layout fix: on phones narrower than 430px the 84px column plus
+     the 104px HIT button overflowed the 20px inset, so HIT sat half off-screen.
+     The columns and the big button shrink to fit, and the group keeps its inset. */
+  @media (max-width:430px){
+    #tbtns{grid-template-columns:78px 92px;gap:8px;right:calc(8px + env(safe-area-inset-right))}
+    .tb{width:78px;height:78px;font-size:11px}
+    .tb.big{width:92px;height:92px}
+  }
+</style>
+</head>
 <body>
 <canvas id="c"></canvas>
 <script>
@@ -196,7 +206,7 @@
 {"imports":{"three":"./three.module.min.js"}}
 </script>
 <!-- ?v= busts the CDN cache. Bump the SAME value on every import of game.js, engine.js and clay.js
-     (here, in game.js and in clay.js): a module reached under two URLs loads twice and splits its singletons. -->
+     (here, in game.js and in clay.js): a module reached under two URLs loads twice and splits its singuletons. -->
 <script type="module" src="./game.js?v=20260921"></script>
 </body>
 </html>

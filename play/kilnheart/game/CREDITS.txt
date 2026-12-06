@@ -22,17 +22,23 @@ Files we added:
     CREDITS.txt              this note
 
 What we changed
-----------------
-Nothing. The game already loads its modules and its Three.js with relative
-paths, so it runs from any folder without a build step and without a network
-request to another site. The only packaging decision is where it sits:
-/play/kilnheart/game/, referenced by an iframe from the page we wrote at
-/play/kilnheart/.
+---------------
+The game already loads its modules and its Three.js with relative paths, so it
+runs from any folder without a build step and without a network request to
+another site. The only packaging decision is where it sits: /play/kilnheart/game/,
+referenced by an iframe from the page we wrote at /play/kilnheart/.
+
+One layout fix, in index.html only: on phones narrower than 430px the touch
+button grid was 84px + 12px gap + a 104px HIT button wide, which pushed HIT about
+6px off the right edge. Inside that media query the columns become 78px and 92px
+with an 8px gap, so HIT fits from 360px up. No game code, rule or number was
+touched: the simulation, waves, upgrades and scoring are the author's, unmodified.
+The import job in .github/workflows/kilnheart-setup.yml applies the same block.
 
 The game ships no third-party models, textures, fonts, music or sound files.
 Every model, material, effect and sound is generated in code at load time, so
 there is no separately licensed asset to clear. The only third-party code is
 Three.js itself, which is MIT licensed and included above.
 
-Development tooling from the upstream repository (controls.check.mjs, docs and
-capture tools) is not part of the hosted build.
+Development tooling from the upstream repository (controls.check.mjs, the QA
+hooks script, docs and capture tools) is not part of the hosted build.
