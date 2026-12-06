@@ -713,5 +713,18 @@
   "score": 4.9,
   "blurb": "A free hand-drawn 3D city builder we host here: place a few blocks and they turn into a town, then people move in and live there.",
   "own": true
+ },
+ {
+  "title": "Baron",
+  "slug": "baron",
+  "url": "/play/baron/",
+  "license": "BSD-2-Clause",
+  "license_full": "BSD 2-Clause — dai-studio/ex-baron",
+  "repo": "https://github.com/dai-studio/ex-baron",
+  "author": "DAI Studio",
+  "category": "racing",
+  "score": 4.8,
+  "blurb": "A free cartoon 3D flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece.",
+  "own": true
  }
 ]
