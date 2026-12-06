@@ -8,9 +8,11 @@ Kilnwright waiting at the end. The game is copied into play/kilnheart/game/ and
 runs there in an iframe, so every byte — including Three.js — is served from
 mdnexa.online.
 
-Nothing in the game was rewritten. It already ships its own Three.js build and
-loads every module with a relative path, so hosting it is a copy: no CDN, no
-build step, no external request.
+No game code was rewritten. It already ships its own Three.js build and loads
+every module with a relative path, so hosting it is a copy: no CDN, no build
+step, no external request. The one edit is a media query in index.html so the
+HIT button fits the width of a 360px phone; CREDITS.txt in the game folder says
+exactly what it does.
 
 Files (all local):
     play/kilnheart/game/index.html
