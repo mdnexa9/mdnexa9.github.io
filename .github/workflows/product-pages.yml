@@ -78,6 +78,9 @@ jobs:
       - name: Honest copy (which code is for sale, and the ads)
         run: python3 .github/scripts/pp_honest_copy.py
 
+      - name: Catalogue and /where/ matched to the stores
+        run: python3 .github/scripts/pp_store_sync.py
+
       - name: Free block on the homepage
         run: python3 .github/scripts/pp_home_free.py
 
