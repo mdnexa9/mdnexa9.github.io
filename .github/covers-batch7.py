@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Covers for batch 7: one 480x480 crop of each game's own opening screen.
+"""Covers for batch 7: one 480x480 crop of each game actually being played.
 
 The games are served from the repository itself, opened in headless Chromium,
-given a few seconds to draw, and photographed. The middle square of the shot
-becomes the cover in play/covers/<slug>.jpg, so every card in the arcade index
-shows the game rather than a letter tile.
+started with the keys that get them past their title screen, given a few
+seconds to draw, and photographed. The middle square of the shot becomes the
+cover in play/covers/<slug>.jpg, so every card in the arcade index shows the
+game rather than a letter tile.
 
 Run after .github/import-batch7.py, from the repository root.
 """
@@ -19,6 +20,19 @@ PORT = 8099
 
 GAMES = ['outrun-racer', 'astray', 'block-out', 'voxelcraft', 'dino-run',
          'delta-strike', 'gauntlet', 'tower-climb', 'snakes', 'blockrain']
+
+# what starts each game: without this most of them photograph a title screen
+START = {
+    'outrun-racer': ['ArrowUp'],
+    'astray': ['w'],
+    'dino-run': ['Space'],
+    'delta-strike': ['Space'],
+    'gauntlet': ['1'],
+    'snakes': ['Enter'],
+}
+
+# a game that needs the pointer locked before it will look around
+CLICK_FIRST = {'astray'}
 
 
 def main():
@@ -39,7 +53,14 @@ def main():
                 try:
                     page.goto('http://127.0.0.1:%d/%s/game/index.html' % (PORT, slug),
                               wait_until='load', timeout=45000)
-                    page.wait_for_timeout(5000)
+                    page.wait_for_timeout(2500)
+                    if slug in CLICK_FIRST:
+                        page.mouse.click(450, 350)
+                        page.wait_for_timeout(500)
+                    for key in START.get(slug, []):
+                        page.keyboard.press(key)
+                        page.wait_for_timeout(600)
+                    page.wait_for_timeout(6000)
                     page.screenshot(path=str(SHOTS / (slug + '.png')))
                     print('shot:', slug, flush=True)
                 except Exception as exc:  # a shot is nice to have, not a reason to fail

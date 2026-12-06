@@ -33,6 +33,11 @@ jobs:
       - name: Fetch, prune and credit the ten games
         run: python3 .github/import-batch7.py
 
+      - name: Drop the last stylesheet that pointed at Google Fonts
+        run: |
+          set -euo pipefail
+          sed -i '/fonts\.googleapis\.com/d' play/blockrain/game/index.html
+
       - name: Record the ten games in the catalogue and retire ten imported cards
         run: python3 .github/catalog-batch7.py
 
