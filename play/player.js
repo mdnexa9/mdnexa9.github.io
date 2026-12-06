@@ -375,10 +375,17 @@
     var frame = document.querySelector('.pstage iframe');
     if (!frame || document.querySelector('.mdn-pad-btn') || document.querySelector('.mdn-pad')) return;
     // A game that already ships its own pad keeps it: one set of controls.
+    var doc0 = null;
+    try { doc0 = frame.contentDocument; } catch (e) { doc0 = null; }
+    if (!doc0 || !doc0.body) {
+      // The frame is still loading: run again once it is there.
+      frame.addEventListener('load', touchPad, { once: true });
+      return;
+    }
     var ownPad = false;
     try {
-      ownPad = !!(frame.contentDocument && frame.contentDocument.querySelector(
-        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]'));
+      ownPad = !!doc0.querySelector(
+        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]');
     } catch (e) { ownPad = false; }
     if (ownPad) return;
     var KEYS = {
