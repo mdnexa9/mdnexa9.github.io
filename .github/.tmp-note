@@ -1,0 +1,4 @@
+#Jake Gordon
+
+#javascript-racer 20261112: stats.js was missing from the copied files, so the page threw
+# before the game loop started and showed an empty canvas.
