@@ -1,0 +1,21 @@
+Classic Pool - hosted copy
+
+Upstream: henshmi/Classic-Pool-Game
+Commit:   f60e9b824648faabe1d931e9116b20333559da2a
+Author:   henshmi
+Licence:  MIT (see LICENSE-classic-pool.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the page, its scripts, sprites and sounds. Everything it loads was
+  already in the repository; nothing comes from a CDN.
+- Added a touch bridge: a finger is turned into the mouse events the game
+  already listens for, so the menus and the cue work on a phone.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

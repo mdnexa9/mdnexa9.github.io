@@ -1,0 +1,21 @@
+Asteroid Field - hosted copy
+
+Upstream: dmcinnes/HTML5-Asteroids
+Commit:   930301cbda83ed3b120f64b801d937d077ee2da0
+Author:   Doug McInnes
+Licence:  MIT (see LICENSE-asteroid-field.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the page, the game, its two sounds, jQuery and the bitmap font it
+  draws the score with.
+- Added tap-keys.js for the fire key; the game already draws its own on-screen
+  thrust and turn buttons on touch devices.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

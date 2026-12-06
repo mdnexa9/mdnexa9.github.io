@@ -1,0 +1,21 @@
+Cube Range - hosted copy
+
+Upstream: mrdoob/three.js
+Commit:   beab9e845f9e5ae11d648f55b24a0e910b56a85a
+Author:   the three.js authors
+Licence:  MIT (see LICENSE-cube-range.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the three.js first-person example, the collision world it loads and the
+  six addon modules it imports; Three.js and the addons are vendored into this
+  folder, so the page opens no connection to another server.
+- The import map now points at those local copies rather than the CDN.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

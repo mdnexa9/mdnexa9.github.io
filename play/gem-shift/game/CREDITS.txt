@@ -1,0 +1,20 @@
+Gem Shift - hosted copy
+
+Upstream: KilledByAPixel/LittleJS
+Commit:   39251f4219746fe1cd46bb34768a82a433bdc9f1
+Author:   KilledByAPixel
+Licence:  MIT (see LICENSE-gem-shift.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the LittleJS match-3 example, its high-resolution sprite sheet and
+  the engine module build it imports.
+- The game already plays with a mouse or a finger, so no key pad is added.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

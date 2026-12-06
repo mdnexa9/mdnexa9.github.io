@@ -1,0 +1,20 @@
+Orb Island - hosted copy
+
+Upstream: KilledByAPixel/LittleJS
+Commit:   39251f4219746fe1cd46bb34768a82a433bdc9f1
+Author:   KilledByAPixel
+Licence:  MIT (see LICENSE-orb-island.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the LittleJS 3D example and the engine bundle it needs; the engine is
+  served from this folder instead of the repository's dist/ directory.
+- Added tap-keys.js so the arrow keys and the jump key exist on a touch screen.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

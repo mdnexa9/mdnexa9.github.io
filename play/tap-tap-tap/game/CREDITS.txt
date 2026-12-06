@@ -1,0 +1,20 @@
+Tap Tap Tap - hosted copy
+
+Upstream: MahdiF/taptaptap
+Commit:   da4b06a051c8ad1ddeb429232e56478f02811fb7
+Author:   Mahdi F.
+Licence:  MIT (see LICENSE-tap-tap-tap.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the playable build with its icons, styles and sound effects.
+- Removed the Google Fonts link, the Google Analytics tag and the absolute
+  /favicons links, so the page opens no connection to another server.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.
