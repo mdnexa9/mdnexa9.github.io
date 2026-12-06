@@ -449,6 +449,16 @@
     toggle.addEventListener('click', function () { pad.hidden = false; toggle.hidden = true; });
     document.body.appendChild(toggle);
     document.body.appendChild(pad);
+
+    // Some games build their pad a beat after load: step aside if one appears.
+    setTimeout(function () {
+      var d = null;
+      try { d = frame.contentDocument; } catch (e) { d = null; }
+      if (d && d.querySelector('button[aria-label="up"], button[aria-label="ArrowUp"]')) {
+        if (toggle.parentNode) toggle.parentNode.removeChild(toggle);
+        if (pad.parentNode) pad.parentNode.removeChild(pad);
+      }
+    }, 2500);
   }
 
   if (document.readyState === 'loading') {
