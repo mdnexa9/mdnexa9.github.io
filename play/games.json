@@ -1,5 +1,18 @@
 [
  {
+  "title": "Sky Isles",
+  "slug": "sky-isles",
+  "url": "/play/sky-isles/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "An open-source 3D sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle.",
+  "own": true
+ },
+ {
   "title": "TinyWorld",
   "slug": "tiny-world",
   "url": "/play/tiny-world/",
