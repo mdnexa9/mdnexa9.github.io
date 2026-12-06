@@ -10,29 +10,30 @@ import pathlib
 p = pathlib.Path('play/player.js')
 s = p.read_text(encoding='utf-8')
 
-old = """    var ownPad = false;
-    try { ownPad = !!(frame.contentDocument && frame.contentDocument.querySelector(
-      'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]'));
-    } catch (e) { ownPad = false; }
-    if (ownPad) return;"""
+old = ("    var ownPad = false;\n"
+       "    try {\n"
+       "      ownPad = !!(frame.contentDocument && frame.contentDocument.querySelector(\n"
+       "        'button[aria-label=\"up\"], button[aria-label=\"ArrowUp\"], button[aria-label=\"Space\"]'));\n"
+       "    } catch (e) { ownPad = false; }\n"
+       "    if (ownPad) return;")
 
-new = """    var doc0 = null;
-    try { doc0 = frame.contentDocument; } catch (e) { doc0 = null; }
-    if (!doc0 || !doc0.body) {
-      // The frame is still loading: run again once it is there.
-      frame.addEventListener('load', touchPad, { once: true });
-      return;
-    }
-    var ownPad = false;
-    try {
-      ownPad = !!doc0.querySelector(
-        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]');
-    } catch (e) { ownPad = false; }
-    if (ownPad) return;"""
+new = ("    var doc0 = null;\n"
+       "    try { doc0 = frame.contentDocument; } catch (e) { doc0 = null; }\n"
+       "    if (!doc0 || !doc0.body) {\n"
+       "      // The frame is still loading: run again once it is there.\n"
+       "      frame.addEventListener('load', touchPad, { once: true });\n"
+       "      return;\n"
+       "    }\n"
+       "    var ownPad = false;\n"
+       "    try {\n"
+       "      ownPad = !!doc0.querySelector(\n"
+       "        'button[aria-label=\"up\"], button[aria-label=\"ArrowUp\"], button[aria-label=\"Space\"]');\n"
+       "    } catch (e) { ownPad = false; }\n"
+       "    if (ownPad) return;")
 
 if old in s:
     s = s.replace(old, new)
     p.write_text(s, encoding='utf-8')
     print('player.js: pad now waits for the frame')
 else:
-    print('player.js: nothing to do (already applied or guard missing)')
+    print('player.js: no match (already applied?)')
