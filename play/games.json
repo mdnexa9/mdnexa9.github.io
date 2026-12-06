@@ -726,5 +726,18 @@
   "score": 4.8,
   "blurb": "A free cartoon 3D flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece.",
   "own": true
+ },
+ {
+  "title": "The Lost Storm",
+  "slug": "loststorm",
+  "url": "/play/loststorm/",
+  "license": "MIT",
+  "license_full": "MIT — marginsystems/the-lost-storm",
+  "repo": "https://github.com/marginsystems/the-lost-storm",
+  "author": "Marginsystems",
+  "category": "rpg",
+  "score": 4.8,
+  "blurb": "A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.",
+  "own": true
  }
 ]
