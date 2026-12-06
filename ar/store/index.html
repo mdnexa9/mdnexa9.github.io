@@ -38,6 +38,13 @@
   .steps div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
   .steps h3{margin:0 0 7px;font-size:17px}
   .steps p{margin:0;color:var(--muted);font-size:14.5px}
+  .pick{display:grid;gap:10px;margin:20px 0 0}
+  .pick a{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;background:#0b0f1a;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+  .pick a:hover{border-color:rgba(120,150,255,.55);transform:translateY(-1px)}
+  .pick b{flex:1 1 340px;font-weight:600;font-size:15px;line-height:1.5}
+  .pick span{color:#9aa6c4;font-size:13.5px}
+  .pick em{margin-inline-start:auto;font-style:normal;font-weight:700;font-size:15px}
+  @media(max-width:520px){.pick em{margin-inline-start:0}}
   .note{border-inline-start:2px solid #4ed5ff;padding:2px 16px 2px 0;color:#aab4cf;font-size:14.5px;margin:22px 0 0}
 </style>
 <script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
@@ -60,8 +67,26 @@
   <div class="wrap">
     <p class="eyebrow"><i></i>المتجر</p>
     <h1 class="display">برمجيات صغيرة،<br><em>تُباع بصدق.</em></h1>
-    <p class="lead">منتجات رقمية من نفس الاستوديو الذي يُصدر التطبيقات. دفعة واحدة، تحميل فوري، بلا اشتراك وبلا إضافات في اللحظة الأخيرة. كل ما هنا كود مصدر تستطيع قراءته وتعديله.</p>
+    <p class="lead">منتجات رقمية من نفس الاستوديو الذي يُصدر التطبيقات. دفعة واحدة، تحميل فوري، بلا اشتراك وبلا إضافات في اللحظة الأخيرة. كل ما هنا كود مصدر تستطيع قراءته وتعديله — سبعة ملفات، أحدها مجاني بالكامل.</p>
     <div class="trust"><span>دفعة واحدة</span><span>تحميل فوري</span><span>استرجاع 30 يوماً</span><span>ترخيص تجاري</span></div>
+  </div>
+</section>
+
+<section class="blk" id="which" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>قبل أي شيء</p>
+    <h2 class="sec">أي واحد تحتاجه فعلاً؟</h2>
+    <p class="sec">سبعة ملفات، سبع مشكلات مختلفة. اختر السطر الذي يشبه أسبوعك — والسعر هو ما تدفعه اليوم.</p>
+    <div class="pick">
+      <a href="#play-launch-kit"><b>لعبتي تعمل في المتصفح وأريدها على الهاتف.</b><span>حزمة إطلاق اللعبة</span><em>١٢ دولاراً</em></a>
+      <a href="#nexa-dodge"><b>أريد لعبة واحدة جاهزة، لا خمساً، ومعها الكود.</b><span>Nexa Dodge</span><em>١٢ دولاراً</em></a>
+      <a href="#trailer-kit"><b>بوّابة رفضت فيديو لعبتي بسبب أبعاده.</b><span>حزمة الإعلان</span><em>مجاناً الآن</em></a>
+      <a href="#game-kit"><b>أريد خمس ألعاب أعدّل مظهرها وأضبط صعوبتها وأنشرها.</b><span>حزمة الألعاب</span><em>٣١٫٢٠ دولاراً</em></a>
+      <a href="#landing-kit"><b>أحتاج الصفحة التي تبيع المنتج، بالعربية والإنجليزية.</b><span>حزمة صفحات الهبوط</span><em>٢٣٫٢٠ دولاراً</em></a>
+      <a href="#launch-audit"><b>لا أعرف ما الناقص بيني وبين أول بيعة.</b><span>فحص الإطلاق ← ثم حزمة الكتابة</span><em>مجاناً و٥ دولارات</em></a>
+    </div>
+    <p class="note" style="margin-top:18px">الملفات المدفوعة الستة معاً تساوي <b>٩٠٫٤٠ دولاراً</b> — و١٠٤ بالسعر الأصلي. لا توجد باقة ولا سلة هنا، وهذا مقصود: اشترِ ما يخصّ أسبوعك، انشره، ثم عد للباقي حين يكون لك سبب. سلة بـ٩٠ دولاراً تُشترى مرة واحدة تكون عادةً ثلاثة ملفات لا يفتحها أحد.</p>
+    <p class="fineprint" style="margin-top:10px">كل منتج: دفعة واحدة، دفع عبر Gumroad، استرجاع ٣٠ يوماً، ترخيص تجاري. الترخيص واحد في الخمسة كلها: بِع ما تبنيه به، ولا تُعِد بيع الملف نفسه كقالب.</p>
   </div>
 </section>
 
@@ -93,6 +118,39 @@
           <a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">اشترِ من Gumroad</a><a class="btn ghost" href="/ar/play-launch-kit/">تفاصيل الحزمة بالعربية</a>
         </div>
         <p class="fineprint">جرّبها قبل الدفع: <a class="link" href="/play/launch-kit/">العب اللعبة التجريبية في متصفحك</a>، بلا تنزيل وبلا حساب. استرجاع ٣٠ يوماً، ردّ على الإيصال وتحتفظ بالملفات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="trailer-kit">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>٧ دولارات قريباً — آخر ما ترفضه البوّابة</p>
+    <div class="prod">
+      <div class="shot">
+        <div class="storecover">
+          <img src="/assets/covers/trailer-kit.svg" width="1280" height="720" loading="lazy" alt="حزمة الإعلان: لعبة متصفح تُسجَّل إلى إطارات ثم تُرمَّز إلى فيديو 16:9 و2:3">
+        </div>
+      </div>
+      <div>
+        <div class="appname">
+          <div>
+            <h3>حزمة الإعلان</h3>
+            <p class="tag">سكربتان · بلا أي حزم · الإصدار ١٫٠</p>
+          </div>
+        </div>
+        <p>لعبتنا عادت من بوّابة بسطر واحد: <em>أبعاد الفيديو غير صحيحة (540x960)، ارفع فيديو طولي 2:3</em>. المقطع كان سليماً، والشكل هو الخطأ. هذان السكربتان هما الحل: <code>record.mjs</code> يسجّل صفحة تعمل إلى إطارات مرقّمة بتوقيتاتها الحقيقية، و<code>encode.sh</code> يحوّلها إلى إعلان 1280×720، وفيديو طولي 1080×1620، وصورة غلاف — كلها H.264/yuv420p.</p>
+        <ul class="tags">
+          <li>مجاناً في الوقت الحالي</li>
+          <li>Node وChrome، بلا تثبيت شيء</li>
+          <li>16:9 و2:3 من تسجيل واحد</li>
+          <li>ترخيص تجاري</li>
+        </ul>
+        <div class="buyrow">
+          <div class="price"><b>٠</b><span>سيكون ٧ دولارات · دفع Gumroad غير مفتوح بعد</span></div>
+          <a class="btn" href="/downloads/trailer-kit-v1.0.zip" download>نزّل ملف ZIP — ١٤ كيلوبايت</a>
+        </div>
+        <p class="fineprint">مدفوعات هذا المتجر على Gumroad ما زالت تحت التحقق، لذلك لا يمكن لمنتج بـ٧ دولارات أن يقبض بعد. إلى أن يُفتح الدفع، ملف ZIP نفسه هنا بلا مقابل: نفس الملفات ونفس الترخيص، بلا بريد وبلا سلة. وحين يُفتح الدفع يبدأ السعر من ٧ دولارات، ولا يتغيّر شيء على من نزّله الآن.</p>
       </div>
     </div>
   </div>
@@ -159,6 +217,40 @@
           <a class="btn" href="https://nexa1.gumroad.com/l/launch-copy-pack">اشترِ من Gumroad</a>
         </div>
         <p class="fineprint">نفس الشروط: الدفع عبر Gumroad، استرجاع خلال 30 يوماً، والملفات ملكك. ابدأ بالفحص المجاني إن لم تكن متأكداً — ذاك الخريطة وهذا القلم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="nexa-dodge">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>١٢ دولاراً — لعبة واحدة، لا خمس</p>
+    <div class="prod flip">
+      <div class="shot">
+        <div class="storecover">
+          <img src="/assets/covers/dodge.svg" width="1280" height="720" loading="lazy" alt="Nexa Dodge: لعبة HTML5 منتهية، ملفان، والكود المصدري">
+        </div>
+      </div>
+      <div>
+        <div class="appname">
+          <div>
+            <h3>Nexa Dodge</h3>
+            <p class="tag">لعبة منتهية · الكود المصدري · الإصدار ١٫٠</p>
+          </div>
+        </div>
+        <p>لعبة متصفح منتهية في ملفين، نحو ٩ كيلوبايت: انزلق بين المكعبات المتساقطة، والسرعة تزيد حتى لا تكفي ردود الفعل. هي نفس النسخة التي تُلعب على هذا الموقع، مع ترخيص تجاري وملف README يسمّي الأسطر الأربعة التي تُغيّرها. وإن أردت خمساً، فالحزمة بـ٧٫٨٠ دولاراً للعبة بدل ١٢.</p>
+        <ul class="tags">
+          <li>١٢ دولاراً دفعة واحدة</li>
+          <li>ملفان، بلا محرّك</li>
+          <li>العبها مجاناً أولاً</li>
+          <li>ترخيص تجاري</li>
+        </ul>
+        <div class="buyrow">
+          <div class="price"><b>١٢ دولاراً</b><span>دفعة واحدة · تحميل فوري</span></div>
+          <a class="btn" href="https://nexa1.gumroad.com/l/nexa-dodge">اشترِ من Gumroad</a>
+          <a class="btn ghost" href="/play/dodge/">العبها في المتصفح</a>
+        </div>
+        <p class="fineprint">استرجاع ٣٠ يوماً، ردّ على الإيصال وتحتفظ بالملفات.</p>
       </div>
     </div>
   </div>
@@ -257,6 +349,36 @@
       <div><h3>ادفع</h3><p>بطاقة أو PayPal على صفحة الدفع في Gumroad. السعر بالدولار، مرة واحدة.</p></div>
       <div><h3>حمّل</h3><p>ملف ZIP يظهر في صفحة الإيصال وفي بريدك فوراً، ويبقى في مكتبتك على Gumroad.</p></div>
       <div><h3>انشر</h3><p>فُكّ الضغط، افتح <code>index.html</code>، غيّر الألوان، غلّفه، وانشر. الترخيص يغطي الاستخدام التجاري.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="free">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>مجاناً — بلا دفع إطلاقاً</p>
+    <h2 class="sec">ثلاثة ملفات لا تمرّ على Gumroad</h2>
+    <p class="sec">اثنان منها يُنزَّلان من هذا النطاق مباشرة بلا بريد وبلا حساب وبلا سلة، والثالث مجاني على Gumroad وitch.io. ليست عيّنات من المنتجات المدفوعة — بل الأشياء منتهية الصنع، لأن أسرع طريق لمعرفة هل يستحق ملف بـ٧ دولارات سبعة دولارات هو أن تأخذ شيئاً حقيقياً بلا مقابل أولاً.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">٠١</span><h3>فحص الإطلاق</h3><p>٤٨ فحصاً و٤٨ توجيهاً في ملف HTML واحد يعمل بلا إنترنت. متاح أيضاً على Gumroad (ادفع ما تريد) وعلى itch.io إن كنت تفضّل اللعب في المتصفح.</p>
+      <p><a class="link" href="/products/launch-audit/">افتح الفحص ←</a></p></div>
+      <div class="card"><span class="num">٠٢</span><h3>حزمة رفع Play</h3><p>مجلد التجهيز لإرسال تطبيق إلى Play: الرسوميات بالمقاسات المطلوبة، ونصوص الوصف، والفحوص الاثنا عشر قبل الإرسال.</p>
+      <p><a class="link" href="/downloads/play-upload-kit.zip" download>نزّل، ١٨ كيلوبايت ←</a></p></div>
+      <div class="card"><span class="num">٠٣</span><h3>ثلاثة قوالب كتابة (PDF)</h3><p>السطر الواحد، وصفحة المنتج، ومنشور الإطلاق — من حزمة الخمسة دولارات، كملف PDF للطباعة تحتفظ به بلا أن تشتري شيئاً.</p>
+      <p><a class="link" href="/downloads/launch-copy-pack-free.pdf" download>نزّل، ٧ كيلوبايت ←</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="notes">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>ملاحظات من وراء الكاونتر</p>
+    <h2 class="sec">كيف سُعّرت هذه الملفات</h2>
+    <p class="sec">المتجر شخص واحد وجدول حسابي واحد. صفحتان بالإنجليزية تشرحان الأرقام على هذه الصفحة: أي ملف يحلّ أي مشكلة، ولماذا سعر كل واحد هو ما هو.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">٠١</span><h3>خمسة منتجات، خمس فجوات</h3><p>أي ملف يحلّ أي مشكلة، وكم تكلفة المجموعة، ورقم المبيعات الذي نضعه بجانب لائحة الأسعار.</p>
+      <p><a class="link" href="/articles/five-products-one-store/" hreflang="en" lang="en">Read in English ←</a></p></div>
+      <div class="card"><span class="num">٠٢</span><h3>لماذا ١٢ و٥ و٣٩ ومجاني</h3><p>كل سعر مقابل الساعات التي يعوّضها، والمقارنة التي نخسرها، ولماذا كود الخصم لا ينتهي.</p>
+      <p><a class="link" href="/articles/why-these-prices/" hreflang="en" lang="en">Read in English ←</a></p></div>
     </div>
   </div>
 </section>
