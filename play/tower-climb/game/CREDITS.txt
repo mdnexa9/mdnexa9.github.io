@@ -1,0 +1,19 @@
+Tower Climb - hosted copy
+
+Upstream: jakesgordon/javascript-tower-platformer
+Commit:   d242450d05af9e43c5901f8797935228d5f8ee6b
+Author:   Jake Gordon
+Licence:  MIT (see LICENSE-tower-climb.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Removed the Google Fonts link from the page.
+- Added tap-keys.js for left, right and jump.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

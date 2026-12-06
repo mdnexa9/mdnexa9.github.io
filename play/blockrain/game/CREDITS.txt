@@ -1,0 +1,19 @@
+Blockrain - hosted copy
+
+Upstream: Aerolab/blockrain.js
+Commit:   ba6d4192370d2ce4f75ce31796f345eb5711b489
+Author:   Aerolab
+Licence:  MIT (see LICENSE-blockrain.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Copied the demo build with its own jQuery, themes and images; nothing is loaded
+  from a CDN.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

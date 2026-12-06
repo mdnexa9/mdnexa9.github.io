@@ -1,0 +1,20 @@
+Block Out - hosted copy
+
+Upstream: janmagura/AI_3D_BlocksGame
+Commit:   f32e423a724bc4deccc28057cbca1bc6e99814d7
+Author:   Jan Magura
+Licence:  MIT (see LICENSE-block-out.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Vendored Three.js r128 into the folder and pointed the page's script tag at
+  the local copy instead of cdnjs.
+- Removed the Google Fonts link; the page now uses the system font stack.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

@@ -89,6 +89,36 @@ OWN = [
      "Punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy."),
     ("Neon Bowling", "neon-bowling", "sports", 4.2,
      "Drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest."),
+    ("Outrun Racer", "outrun-racer", "racing", 4.5,
+     "An open-source 3D road racer we host here: hills, curves and traffic, with the fastest lap"
+     " turned into points so the only thing worth beating is yourself."),
+    ("Astray", "astray", "action", 4.5,
+     "An open-source first-person hedge maze we host here: push a ball to the exit through corners"
+     " that all look the same, with no map and no mercy."),
+    ("Block Out", "block-out", "puzzle", 4.4,
+     "An open-source 3D tetris we host here: polycubes into a 7x7x12 well, three axes of rotation,"
+     " and layers that clear when you build them whole."),
+    ("Voxelcraft", "voxelcraft", "strategy", 4.6,
+     "An open-source voxel sandbox we host here: a world that generates as you walk, mining,"
+     " crafting and a night that sends mobs after you."),
+    ("Dino Run", "dino-run", "action", 4.5,
+     "The Chrome offline dinosaur, hosted here as a full game: jump the cacti, duck the"
+     " pterodactyls, and run until the desert wins."),
+    ("Delta Strike", "delta-strike", "shooter", 4.4,
+     "An open-source C64-style shoot-em-up we host here: alien formations that move as one body,"
+     " three lives and a soundtrack doing the heavy lifting."),
+    ("Gauntlet", "gauntlet", "rpg", 4.4,
+     "An open-source dungeon crawler we host here: four classes, generators that spawn until you"
+     " break them, keys, potions and food that runs out."),
+    ("Tower Climb", "tower-climb", "platformer", 4.3,
+     "An open-source platformer we host here where the tower turns as you climb, so the floor is"
+     " never quite where you left it."),
+    ("Snakes", "snakes", "action", 4.3,
+     "An open-source arcade snake we host here: eat, grow, turn, and keep the tail off the walls"
+     " and off itself."),
+    ("Blockrain", "blockrain", "puzzle", 4.4,
+     "An open-source Tetris we host here with a clean score panel and a speed curve: seven shapes,"
+     " ten columns, and four rows at once worth the wait."),
 ]
 
 # Imported games an own build has replaced. They are removed from the index and
@@ -98,7 +128,10 @@ REPLACED = [
     # retired in batch 6: one imported card for every game we now host,
     # plus the imported GPL cards the licence rule does not allow us to keep
     "tower-game", "tic-tac-toe", "hangman", "quick-click", "8-puzzle",
-    "atom-clicker", "blorb-clicker", "othello", "erugo", "555-gomoku",
+    # retired in batch 7: the GPL and AGPL cards the licence rule does not allow,
+    # plus one duplicate fifteen-puzzle card
+    "tessel", "abalassembly", "blastar", "kessler-cascade", "achtung-die-kurve",
+    "space-huggers", "clumsy-bird", "hypersomnia", "emoji-minesweeper", "fifteen-puzzle",
 ]
 
 CATS = [

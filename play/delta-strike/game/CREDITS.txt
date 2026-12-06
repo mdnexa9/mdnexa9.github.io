@@ -1,0 +1,21 @@
+Delta Strike - hosted copy
+
+Upstream: jakesgordon/javascript-delta
+Commit:   ef19b22f9afe7f6054dae3fbf7dc8a4510725c88
+Author:   Jake Gordon
+Licence:  MIT (see LICENSE-delta-strike.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Removed the Google Fonts link and kept the MP3 copies of the music and effects
+  (the OGG duplicates are gone, so the folder is half the size).
+- Added tap-keys.js: an on-screen pad that sends the arrow and fire keys, because
+  the game only listens for a keyboard.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

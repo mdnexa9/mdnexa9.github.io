@@ -1,0 +1,20 @@
+Snakes - hosted copy
+
+Upstream: jakesgordon/javascript-snakes
+Commit:   4ed98daa36d1c219576dabd3e67bc19236ab2b0b
+Author:   Jake Gordon
+Licence:  MIT (see LICENSE-snakes.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Hosted the minified single-player build (snakes.min.js and snakes.min.css) with
+  its sprites and MP3 sound effects; the packaged Chrome-app copies are not here.
+- Added tap-keys.js with the four directions and Enter for the menu.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

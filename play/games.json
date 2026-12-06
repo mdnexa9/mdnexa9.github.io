@@ -429,6 +429,136 @@
   "own": true
  },
  {
+  "title": "Outrun Racer",
+  "slug": "outrun-racer",
+  "url": "/play/outrun-racer/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "racing",
+  "score": 4.5,
+  "blurb": "An open-source 3D road racer we host here: hills, curves and traffic, with the fastest lap turned into points so the only thing worth beating is yourself.",
+  "own": true
+ },
+ {
+  "title": "Astray",
+  "slug": "astray",
+  "url": "/play/astray/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "An open-source first-person hedge maze we host here: push a ball to the exit through corners that all look the same, with no map and no mercy.",
+  "own": true
+ },
+ {
+  "title": "Block Out",
+  "slug": "block-out",
+  "url": "/play/block-out/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.4,
+  "blurb": "An open-source 3D tetris we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole.",
+  "own": true
+ },
+ {
+  "title": "Voxelcraft",
+  "slug": "voxelcraft",
+  "url": "/play/voxelcraft/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "strategy",
+  "score": 4.6,
+  "blurb": "An open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you.",
+  "own": true
+ },
+ {
+  "title": "Dino Run",
+  "slug": "dino-run",
+  "url": "/play/dino-run/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.5,
+  "blurb": "The Chrome offline dinosaur, hosted here as a full game: jump the cacti, duck the pterodactyls, and run until the desert wins.",
+  "own": true
+ },
+ {
+  "title": "Delta Strike",
+  "slug": "delta-strike",
+  "url": "/play/delta-strike/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.4,
+  "blurb": "An open-source C64-style shoot-em-up we host here: alien formations that move as one body, three lives and a soundtrack doing the heavy lifting.",
+  "own": true
+ },
+ {
+  "title": "Gauntlet",
+  "slug": "gauntlet",
+  "url": "/play/gauntlet/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "rpg",
+  "score": 4.4,
+  "blurb": "An open-source dungeon crawler we host here: four classes, generators that spawn until you break them, keys, potions and food that runs out.",
+  "own": true
+ },
+ {
+  "title": "Tower Climb",
+  "slug": "tower-climb",
+  "url": "/play/tower-climb/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "platformer",
+  "score": 4.3,
+  "blurb": "An open-source platformer we host here where the tower turns as you climb, so the floor is never quite where you left it.",
+  "own": true
+ },
+ {
+  "title": "Snakes",
+  "slug": "snakes",
+  "url": "/play/snakes/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.3,
+  "blurb": "An open-source arcade snake we host here: eat, grow, turn, and keep the tail off the walls and off itself.",
+  "own": true
+ },
+ {
+  "title": "Blockrain",
+  "slug": "blockrain",
+  "url": "/play/blockrain/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.4,
+  "blurb": "An open-source Tetris we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait.",
+  "own": true
+ },
+ {
   "title": "Cube Composer",
   "slug": "cube-composer",
   "url": "https://david-peter.de/cube-composer/",
@@ -442,19 +572,6 @@
   "own": false
  },
  {
-  "title": "Tessel",
-  "slug": "tessel",
-  "url": "https://play.tessel.at",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/gvtulder/tessel",
-  "author": "gvtulder",
-  "category": "puzzle",
-  "score": 4.0,
-  "blurb": "Place coloured tiles so that matching edges touch; small rules, surprisingly deep boards.",
-  "own": false
- },
- {
   "title": "Jewels Back",
   "slug": "jewels-back",
   "url": "https://erickpetru.github.io/js13k-jewelsback/",
@@ -465,19 +582,6 @@
   "category": "puzzle",
   "score": 3.5,
   "blurb": "A match-three in a tiny js13k package: swap gems, clear lines, beat the clock.",
-  "own": false
- },
- {
-  "title": "Fifteen Puzzle",
-  "slug": "fifteen-puzzle",
-  "url": "https://kirilllive.github.io/Fifteen_puzzle_maker/",
-  "license": "MIT",
-  "license_full": "MIT",
-  "repo": "https://github.com/Kirilllive/Fifteen_puzzle_maker",
-  "author": "Kirilllive",
-  "category": "puzzle",
-  "score": 3.5,
-  "blurb": "The sliding-number classic, with a generator so you can build your own starting boards.",
   "own": false
  },
  {
@@ -559,19 +663,6 @@
   "own": false
  },
  {
-  "title": "Abalassembly",
-  "slug": "abalassembly",
-  "url": "https://ocj94.github.io/Abalassembly/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/ocj94/Abalassembly",
-  "author": "ocj94",
-  "category": "puzzle",
-  "score": 3.5,
-  "blurb": "Abalone in one HTML file: push your opponent's marbles off the board, 80 puzzles included.",
-  "own": false
- },
- {
   "title": "Linjat",
   "slug": "linjat",
   "url": "https://linjat.snellman.net/",
@@ -621,19 +712,6 @@
   "category": "puzzle",
   "score": 3.5,
   "blurb": "Minesweeper for every screen size, with flag mode and three difficulty levels.",
-  "own": false
- },
- {
-  "title": "Emoji Minesweeper",
-  "slug": "emoji-minesweeper",
-  "url": "https://thumbfeed.com/emoji-minesweeper/",
-  "license": "AGPL-3.0",
-  "license_full": "AGPL-3.0",
-  "repo": "https://github.com/michaelkolesidis/emoji-minesweeper",
-  "author": "michaelkolesidis",
-  "category": "puzzle",
-  "score": 3.5,
-  "blurb": "Minesweeper with emoji instead of numbers — silly, quick, and harder than it looks.",
   "own": false
  },
  {
@@ -725,19 +803,6 @@
   "category": "shooter",
   "score": 3.5,
   "blurb": "An armoured combat simulator in three.js: drive, aim and trade shells on open ground.",
-  "own": false
- },
- {
-  "title": "Hypersomnia",
-  "slug": "hypersomnia",
-  "url": "https://hypersomnia.io/",
-  "license": "AGPL-3.0",
-  "license_full": "AGPL-3.0",
-  "repo": "https://github.com/TeamHypersomnia/Hypersomnia",
-  "author": "TeamHypersomnia",
-  "category": "shooter",
-  "score": 4.0,
-  "blurb": "A top-down multiplayer shooter written from scratch; the web build plays straight in the tab.",
   "own": false
  },
  {
@@ -845,19 +910,6 @@
   "own": false
  },
  {
-  "title": "Blastar",
-  "slug": "blastar",
-  "url": "https://ojaswy.github.io/Blastar/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/Ojaswy/Blastar",
-  "author": "Ojaswy",
-  "category": "shooter",
-  "score": 3.5,
-  "blurb": "A modern remake of the 1984 space game Elon Musk wrote as a child — arrows to move, space to fire.",
-  "own": false
- },
- {
   "title": "Cube Shooter",
   "slug": "cube-shooter",
   "url": "https://mrbid.github.io/cubeshooter/",
@@ -894,19 +946,6 @@
   "category": "shooter",
   "score": 3.5,
   "blurb": "A js13k entry about dodging the reaper — tiny download, sharp arcade feel.",
-  "own": false
- },
- {
-  "title": "Kessler Cascade",
-  "slug": "kessler-cascade",
-  "url": "https://kessler.caliberda.com.br/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/cesarkali/Kessler-Cascade",
-  "author": "cesarkali",
-  "category": "shooter",
-  "score": 3.5,
-  "blurb": "An arena shooter where gravity is the weapon: pull debris into orbit and let it fall.",
   "own": false
  },
  {
@@ -962,19 +1001,6 @@
   "own": false
  },
  {
-  "title": "Achtung, die Kurve",
-  "slug": "achtung-die-kurve",
-  "url": "https://achtungkurve.com",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/maechler/kurve",
-  "author": "maechler",
-  "category": "action",
-  "score": 4.0,
-  "blurb": "The multiplayer snake-in-a-tunnel classic, on the web: turn, trap your friends, don't hit the wall.",
-  "own": false
- },
- {
   "title": "Tuxocide",
   "slug": "tuxocide",
   "url": "https://mrbid.github.io/tuxocide/",
@@ -1011,19 +1037,6 @@
   "category": "action",
   "score": 3.0,
   "blurb": "A bright little arcade game about steering a growing ball without trapping yourself.",
-  "own": false
- },
- {
-  "title": "Space Huggers",
-  "slug": "space-huggers",
-  "url": "https://killedbyapixel.github.io/SpaceHuggers/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/KilledByAPixel/SpaceHuggers",
-  "author": "KilledByAPixel",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "A roguelike platformer with destructible terrain, crammed into 13 kilobytes of JavaScript.",
   "own": false
  },
  {
@@ -2223,19 +2236,6 @@
   "own": false
  },
  {
-  "title": "Astray",
-  "slug": "astray",
-  "url": "https://wwwtyro.github.io/Astray/",
-  "license": "Unlicense",
-  "license_full": "Unlicense",
-  "repo": "https://github.com/wwwtyro/Astray",
-  "author": "wwwtyro",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "A first-person WebGL maze where you steer a marble out of a wooden labyrinth. No score, no timer — only the walls.",
-  "own": false
- },
- {
   "title": "Radius Raid",
   "slug": "radius-raid",
   "url": "https://jackrugile.com/radius-raid/",
@@ -2246,19 +2246,6 @@
   "category": "shooter",
   "score": 4.0,
   "blurb": "A small twin-stick space shooter: hold to fire, survive the ring of enemies, keep an eye on the radar.",
-  "own": false
- },
- {
-  "title": "Clumsy Bird",
-  "slug": "clumsy-bird",
-  "url": "https://ellisonleao.github.io/clumsy-bird/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0",
-  "repo": "https://github.com/ellisonleao/clumsy-bird",
-  "author": "ellisonleao",
-  "category": "action",
-  "score": 3.5,
-  "blurb": "The one-button flyer: tap to flap and slip between the pipes. A MelonJS remake of the flappy classic.",
   "own": false
  }
 ]

@@ -1,0 +1,19 @@
+Voxelcraft - hosted copy
+
+Upstream: bridge-mind/voxelcraft
+Commit:   30e8a2a2f7c8be9450983fa1d57aa197e875faf6
+Author:   bridge-mind
+Licence:  MIT (see LICENSE-voxelcraft.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Vendored Three.js r128 and JSZip into the folder and pointed the page at the
+  local copies instead of cdnjs.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.

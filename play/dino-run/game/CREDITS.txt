@@ -1,0 +1,21 @@
+Dino Run - hosted copy
+
+Upstream: wayou/t-rex-runner
+Commit:   5455bfa408ec6b707c7300ff194b7390733a766d
+Author:   the Chromium team
+Licence:  BSD 3-Clause (see LICENSE-dino-run.txt in this folder)
+
+What is in this folder
+----------------------
+The author's own files, unbuilt and unminified where they shipped that way.
+The game, its art, its sound and its code are theirs.
+
+What we changed
+---------------
+- Kept the runner, its sprite sheets and its stylesheet; dropped the README GIF
+  gallery, which is documentation rather than game art.
+- Removed the Google Fonts link for Open Sans; the stylesheet falls back to the
+  system sans font.
+
+The game draws everything it needs from this folder, so nothing is fetched
+from another server at play time.
