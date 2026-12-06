@@ -374,6 +374,13 @@
     if (!coarse) return;
     var frame = document.querySelector('.pstage iframe');
     if (!frame || document.querySelector('.mdn-pad-btn') || document.querySelector('.mdn-pad')) return;
+    // A game that already ships its own pad keeps it: one set of controls.
+    var ownPad = false;
+    try {
+      ownPad = !!(frame.contentDocument && frame.contentDocument.querySelector(
+        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]'));
+    } catch (e) { ownPad = false; }
+    if (ownPad) return;
     var KEYS = {
       up: [38, 'ArrowUp'], left: [37, 'ArrowLeft'], down: [40, 'ArrowDown'], right: [39, 'ArrowRight'],
       fire: [32, ' '], enter: [13, 'Enter'], z: [90, 'z'], x: [88, 'x']

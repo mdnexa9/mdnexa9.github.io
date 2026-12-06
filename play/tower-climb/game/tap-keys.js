@@ -108,4 +108,19 @@
   root.appendChild(pad);
   root.appendChild(act);
   document.body.appendChild(root);
+
+  // Phone fit: the pad must never be wider than the screen.
+  (function () {
+    var fit = document.createElement('style');
+    fit.textContent = [
+      '@media (max-width: 460px) {',
+      '  div[style*="z-index:99999"] { padding: 6px 8px calc(8px + env(safe-area-inset-bottom)) !important; }',
+      '  div[style*="z-index:99999"] > div:last-child { flex-wrap: wrap; justify-content: flex-end; gap: 6px !important; max-width: 100vw; }',
+      '  div[style*="z-index:99999"] button { width: 46px !important; height: 46px !important; font-size: 17px !important; }',
+      '  div[style*="z-index:99999"] button[aria-label="Space"] { width: 58px !important; }',
+      '}',
+      '@media (pointer:coarse) { canvas { max-height: calc(100dvh - 150px) !important; } }'
+    ].join('\n');
+    document.head.appendChild(fit);
+  })();
 })();
