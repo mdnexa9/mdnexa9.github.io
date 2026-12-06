@@ -19,6 +19,9 @@ BASE = "https://mdnexa.online"
 
 # (title, slug, category, score, blurb) — our own games, newest first.
 OWN = [
+    ("Sky Isles", "sky-isles", "action", 4.6,
+     "An open-source 3D sky world we build and host here: nine floating islands, "
+     "rope bridges and a five-chime puzzle that opens a portal to the star isle."),
     ("TinyWorld", "tiny-world", "action", 4.5,
      "An open-source 3D island world we build and host here: walk three islands, "
      "use the landmarks, and collect what is hidden along the way."),
