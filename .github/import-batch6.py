@@ -64,6 +64,7 @@ FONTS_NOTE = ('Removed the <link> tags that loaded DM Mono / Manrope / Inter / C
               'from fonts.googleapis.com, so the page makes no request to another '
               'server; the CSS font stacks fall back to the system sans and mono fonts.')
 
+# Each author ships a screenshot we can crop; the lake keeps its in docs/.
 COVER_SRC = {
     'sunforge': 'docs/cover.jpg',
     'ring-battle': 'docs/cover.jpg',
@@ -72,7 +73,7 @@ COVER_SRC = {
     'skyline': 'docs/cover.jpg',
     'air-war': 'docs/cover.jpg',
     'lumen-isles': 'docs/cover.jpg',
-    'luminous-lake': 'shots/lake-day.png',
+    'luminous-lake': 'docs/lake-day.png',
 }
 
 
