@@ -26,8 +26,8 @@
 .onegame{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:16px 0 0;font-size:13.4px;color:var(--muted)}
 .onegame a{color:var(--text);text-decoration:none;border-bottom:1px solid #2d3a63}
 .onegame a:hover{color:#5ee7ff;border-bottom-color:#5ee7ff}
-/* four Play apps across one row */
-.pane .pgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* four Play apps across one row — .pgrid has no display of its own */
+.pane .pgrid.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1180px){.pane .pgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.agrid{grid-template-columns:1fr 1fr;gap:9px}.agrid .agame:nth-child(n+7){display:none}.sgrid{grid-template-columns:1fr}.pane .pgrid.four{grid-template-columns:1fr}}
