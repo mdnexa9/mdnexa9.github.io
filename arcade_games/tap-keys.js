@@ -27,10 +27,12 @@
     '5': [53, '5'], '6': [54, '6'], '7': [55, '7'], '8': [56, '8'],
     '9': [57, '9'], '0': [48, '0'],
     a: [65, 'a'], d: [68, 'd'], w: [87, 'w'], s: [83, 's'],
+    p: [80, 'p'], l: [76, 'l'],
     q: [81, 'q'], e: [69, 'e'], z: [90, 'z'], x: [88, 'x']
   };
 
   var root = document.createElement('div');
+  root.setAttribute('aria-hidden', 'false');
   root.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;' +
     'display:flex;justify-content:space-between;align-items:flex-end;' +
     'padding:10px 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none';
@@ -51,28 +53,30 @@
 
     function send(kind) {
       var ev = new KeyboardEvent(kind, {
-        key: code[1], keyCode: code[0], which: code[0], bubbles: true, cancelable: true
+        key: code[1], code: key === 'Space' ? 'Space' : undefined,
+        keyCode: code[0], which: code[0], bubbles: true, cancelable: true
       });
-      // keyCode is read-only on a real KeyboardEvent and the games here read it,
-      // so it is defined on the instance as well.
+      // keyCode is read-only on a real KeyboardEvent; the games in this arcade all
+      // read it, so it is defined on the event instance as well.
       try {
         Object.defineProperty(ev, 'keyCode', { get: function () { return code[0]; } });
         Object.defineProperty(ev, 'which', { get: function () { return code[0]; } });
       } catch (e) {}
-      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      (document.activeElement && document.activeElement.blur) &&
+        document.activeElement.blur();
       window.dispatchEvent(ev);
       document.dispatchEvent(ev);
     }
 
     function down(ev) {
-      if (ev && ev.preventDefault) ev.preventDefault();
+      ev.preventDefault();
       if (held) return;
       held = true;
       b.style.background = 'rgba(140,220,255,.92)';
       send('keydown');
     }
     function up(ev) {
-      if (ev && ev.preventDefault) ev.preventDefault();
+      ev.preventDefault();
       if (!held) return;
       held = false;
       b.style.background = 'rgba(255,255,255,.82)';
@@ -84,14 +88,16 @@
     b.addEventListener('touchcancel', up, { passive: false });
     b.addEventListener('mousedown', down);
     b.addEventListener('mouseup', up);
-    b.addEventListener('mouseleave', function () { if (held) up(); });
+    b.addEventListener('mouseleave', function () { if (held) up({ preventDefault: function () {} }); });
     return b;
   }
 
   var pad = document.createElement('div');
-  pad.style.cssText = 'display:grid;grid-template-columns:repeat(3,54px);' +
-    'grid-template-rows:repeat(2,54px);gap:6px;pointer-events:none';
-  pad.appendChild(document.createElement('span'));
+  pad.style.cssText = 'display:grid;grid-template-columns:repeat(3,' +
+    'var(--tk,54px));grid-template-rows:repeat(2,var(--tk,54px));gap:6px;pointer-events:none';
+  pad.innerHTML = '';
+  var empty = document.createElement('span');
+  pad.appendChild(empty);
   pad.appendChild(button('\u25b2', 'up'));
   pad.appendChild(document.createElement('span'));
   pad.appendChild(button('\u25c0', 'left'));
@@ -108,4 +114,10 @@
   root.appendChild(pad);
   root.appendChild(act);
   document.body.appendChild(root);
+
+  // The pad sits over the bottom of the game; the game's own page gets a little
+  // space back by scrolling its frame instead of hiding the last rows of play.
+  var style = document.createElement('style');
+  style.textContent = '@media (pointer:coarse){canvas{max-height:calc(100dvh - 132px)!important}}';
+  document.head.appendChild(style);
 })();

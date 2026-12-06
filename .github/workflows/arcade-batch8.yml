@@ -1,0 +1,71 @@
+name: Arcade batch 8
+
+# Ten more open-source browser games imported at pinned commits - three of them
+# 3D - with a screenshot of each one as its cover, ten imported cards retired,
+# and the arcade index rebuilt. One dispatch run.
+#
+# The covers are committed with the batch (they were shot and cropped on a real
+# browser), so this workflow does not install Playwright; it imports the games,
+# writes the play-page glue, rebuilds the pages and the index, and commits.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-batch8
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch, prune and credit the ten games
+        run: python3 .github/import-batch8.py
+
+      - name: Write the play-page glue for the new games
+        run: python3 .github/score-batch8.py
+
+      - name: Run the catalog edit
+        run: python3 .github/catalog-batch8.py
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/voxel-musou play/cube-range play/orb-island play/gem-shift \
+                  play/paddle-duel play/classic-pool play/asteroid-field \
+                  play/crate-climber play/brick-storm play/tap-tap-tap \
+                  play/covers play/index.html play/games.json \
+                  arcade_games/js/voxel-musou.js arcade_games/js/cube-range.js \
+                  arcade_games/js/orb-island.js arcade_games/js/gem-shift.js \
+                  arcade_games/js/paddle-duel.js arcade_games/js/classic-pool.js \
+                  arcade_games/js/asteroid-field.js arcade_games/js/crate-climber.js \
+                  arcade_games/js/brick-storm.js arcade_games/js/tap-tap-tap.js \
+                  arcade_games/tap-keys.js
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 8: ten open-source games, three of them 3D [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1

@@ -19,6 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import batch6  # noqa: E402
 import batch7  # noqa: E402
+import batch8  # noqa: E402
 import build  # noqa: E402
 import games  # noqa: E402
 import games_batch2  # noqa: E402
@@ -49,6 +50,7 @@ skyisles.apply(build)
 kilnheart.apply(build)
 batch6.apply(build)
 batch7.apply(build)
+batch8.apply(build)
 play_size.apply(build)
 
 if __name__ == '__main__':
