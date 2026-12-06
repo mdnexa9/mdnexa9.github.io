@@ -9,6 +9,19 @@
 - [MD Bolt Master](https://mdnexa.online/md-boltmaster/): a colour-sorting bolt puzzle. 100+ graded boards, a daily board, 14 languages, plays offline. Arabic page: https://mdnexa.online/ar/md-boltmaster/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster
 - [MD Darkflow](https://mdnexa.online/md-darkflow/): an arrow-clearing puzzle. 100 levels, three hearts, a daily hint. In review on Google Play. Arabic page: https://mdnexa.online/ar/md-darkflow/
 
+## Store
+
+Seven files, one problem each, one payment — no subscription, no bundle, no cart. English store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/
+
+- [The Game Kit](https://mdnexa.online/products/game-kit/): five complete HTML5 games with source and a commercial licence. $39, $31.20 with code LAUNCH20. https://nexa1.gumroad.com/l/game-kit/LAUNCH20
+- [The Landing Kit](https://mdnexa.online/products/landing-kit/): the product page and copy that sell a small product, in English and Arabic. $29, $23.20 with LAUNCH20. https://nexa1.gumroad.com/l/landing-kit/LAUNCH20
+- [The Play Launch Kit](https://mdnexa.online/products/play-launch-kit/): take a browser game to Android — one activity, one view, one local game, no Capacitor, no Node, no server. $12. https://nexa1.gumroad.com/l/play-launch-kit
+- [Nexa Dodge](https://mdnexa.online/products/nexa-dodge/): one finished browser game in two files with its source and a commercial licence. $12. https://nexa1.gumroad.com/l/nexa-dodge · play it: https://mdnexa.online/play/dodge/
+- [The Trailer Kit](https://mdnexa.online/products/trailer-kit/): two scripts that turn a running browser game into a 1280x720 trailer, a 1080x1620 portrait video and a poster. Free to download while Gumroad checkout is under verification; $7 afterwards.
+- [The Launch Copy Pack](https://mdnexa.online/products/launch-copy-pack/): twelve fill-in-the-blank templates — the one-liner, the product page, the launch post. $5. https://nexa1.gumroad.com/l/launch-copy-pack
+- [The Launch Audit](https://mdnexa.online/products/launch-audit/): 48 checks and 48 copy-paste AI prompts in one offline HTML file. Free, pay what you want. https://nexa1.gumroad.com/l/launch-audit · itch.io: https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist
+- Free downloads with no checkout: https://mdnexa.online/downloads/play-upload-kit.zip · https://mdnexa.online/downloads/launch-copy-pack-free.pdf · https://mdnexa.online/downloads/trailer-kit-v1.0.zip
+
 ## Pages (English)
 
 - [Home](https://mdnexa.online/): the studio front page — products, direction, the studio rules and short answers.
