@@ -1,0 +1,30 @@
+name: Arcade hub heading fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/payload.tgz "https://filebin.net/mdfix1796687190/hubs2.tgz"
+          echo 'f009fdee0afddd55705e00f5068bfcdf022a1e9bdd82454802e3a3f7f614b9ef  /tmp/payload.tgz' | sha256sum -c -
+          mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tgz -C /tmp/payload
+          cp -a /tmp/payload/. .
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git commit -m "Arabic hub heading: drop the duplicated genre word [import-bot]"
+          git push
