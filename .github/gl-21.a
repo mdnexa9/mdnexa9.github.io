@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Batch 21: Gloam, our own top-down stealth game.
+
+Gloam is not an import: one canvas, one script, no image or audio files at all.
+Three floors of a dark house, two sigils per floor, and lantern-lit guards whose
+cones are drawn from the walls they actually hit. Shadows cut what a guard can
+see, so the whole game is about where you stand rather than how fast you move.
+
+Keyboard on a computer, one thumb as a stick on a phone.
+"""
+
+from games import EN
+
+
+def page(**kw):
+    g = dict(EN)
+    g.update({
+        'own_tag': 'New \u00b7 made by MD Nexa',
+        'stage_class': '',
+        'stage': '    <canvas id="c" aria-label="Gloam stealth game board"></canvas>',
+        'ov_title': 'House cleared', 'ov_note': 'sigils, time and a clean run', 'again': 'Play it again',
+        'howto_label': 'How to play',
+        'tips_label': 'Tips that actually help',
+        'scores_label': 'Top runs',
+        'scores_note': 'A run counts when all three floors are cleared. Post it from the play screen.',
+        'footer': ('Gloam is our own code: the floors, the guards, the light cones and every '
+                   'sound are generated in the page. No images, no audio files, no third-party '
+                   'assets.'),
+        'links': [('/play/beatline/', 'Beatline'), ('/play/node-nine/', 'Node Nine'),
+                  ('/play/emberhold/', 'Emberhold'), ('/play/night-ward/', 'Night Ward'),
+                  ('/play/kart-royale/', 'Kart Royale'), ('/play/cinderwatch/', 'Cinderwatch')],
+    })
+    g.update(kw)
+    return g
+
+
+GAMES = [
+
+    # -------------------------------------------------------------------- GLOAM
+    page(
+        slug='gloam', title='Gloam',
+        genre=['Stealth', 'Tactics', 'Puzzle'],
+        accent='#7ef0c0', accent2='#ffb347',
+        kicker='Stealth \u00b7 three floors \u00b7 lantern light',
+        meta_title='Gloam \u2014 a free stealth game in the browser | MD Nexa',
+        desc=('Gloam is a free top-down stealth game that runs in the browser: three floors of a '
+              'dark house, two sigils per floor, and guards whose lantern light is blocked by '
+              'walls and cut short by shadow. Keyboard on a computer, one thumb on a phone, no '
+              'install, no account, nothing to download.'),
+        og_title='Gloam \u2014 three floors, two sigils, and a lantern you can hide from',
+        og_desc='A stealth game where the light is real: guard cones stop at walls and shrink in shadow. Three floors, no install.',
+        h1='Gloam',
+        tagline='The lantern only sees what the walls let it. Two sigils open the door \u2014 stand in the dark and count the footsteps.',
+        meta=['1 player', 'Keyboard &amp; touch', 'Stealth \u00b7 3 floors, 2 difficulties'],
+        hero=('Gloam is a stealth game built around one honest rule: a guard can only see what is '
+              'actually in front of him. Every lantern cone in the game is traced against the '
+              'floor, so a corner, a pillar or a doorway really does break the light, and a patch '
+              'of shadow shortens the cone to a few steps. That turns each floor into a small '
+              'routing problem rather than a reflex test. You start in the dark, find two sigils, '
+              'and reach the door without ever being lit long enough for the alarm bar to fill. '
+              'The guards do not chase you: they walk their beat, pause at the ends to sweep the '
+              'lantern around, and go back. Learn the two-second gap in a patrol and the corridor '
+              'is yours. Three floors get steadily meaner \u2014 the cellars are a ring of corridors, '
+              'the gallery has a central shaft with both sigils in it, and the vault puts four '
+              'guards in a crossfire with the door on the far side. Normal gives you a forgiving '
+              'cone and a slow alarm; Expert lengthens the cone, sharpens the patrols and cuts how '
+              'fast the alarm cools. One clean run through all three floors without being spotted '
+              'is the whole target.'),
+        hud=[('Score', 'score'), ('Floor', 'time'), ('Sigils', 'best')],
+        hint=('Computer: WASD or the arrow keys to move, P to pause, R to restart. Phone: drag '
+              'anywhere on the board \u2014 the player follows your finger like a stick. Stand in the '
+              'dark patches: they cut a lantern\u2019s reach to almost nothing.'),
+        howto=[
