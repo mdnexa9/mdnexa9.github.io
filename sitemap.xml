@@ -733,12 +733,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/dodge/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/doubloon/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/doubloon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/doubloon/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/emberhold/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/emberhold/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/emberhold/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/foundry/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/foundry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/foundry/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/gauntlet/</loc>
@@ -797,6 +813,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/hole-city/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/inklands/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/inklands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/inklands/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/kalima/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -819,6 +843,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kilnheart/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kilnheart/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/kiosk/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kiosk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kiosk/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/launch-kit/</loc>
@@ -974,7 +1006,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/prismfall/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/prismfall/"/>
@@ -997,12 +1029,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/rainline/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/rampart/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/rampart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/rampart/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/regolith/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/regolith/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/regolith/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/riftjump/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/riftjump/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/riftjump/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/ring-battle/</loc>
@@ -1101,6 +1149,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-game/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/trivault/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/trivault/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/trivault/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/tropical-island/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -1118,7 +1174,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/vellum/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/vellum/"/>

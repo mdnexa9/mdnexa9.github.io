@@ -23,11 +23,23 @@ CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "
         ("rhythm", "Rhythm & music"),
         ("stealth", "Stealth & tactics"),
         ("rpg", "RPG & roguelike"), ("cards", "Cards & board"), ("idle", "Idle & clicker"),
+        ("trivia", "Trivia & quiz"),
+        ("tower", "Tower defence"),
+        ("territory", "Territory"),
+        ("merge", "Merge"),
+        ("runner", "Runners"),
+        ("tycoon", "Tycoons"),
         ("sports", "Sports"), ("learn", "Learning & quizzes")]
 COLORS = {"action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
           "horror": "#ff4d6d",
           "puzzle": "#b79bff", "strategy": "#5be3c5", "rhythm": "#ff6fb5", "stealth": "#7ef0c0", "rpg": "#a98bff", "cards": "#7b8cf8",
           "idle": "#8ef0c0", "match3": "#c2f56b",
+          "trivia": "#f0c26a",
+          "tower": "#8ef0c0",
+          "territory": "#4ef0c0",
+          "merge": "#ffdd7a",
+          "runner": "#ffb35e",
+          "tycoon": "#ff9ad0",
           "sports": "#ffd166", "learn": "#8fb8ff"}
 
 

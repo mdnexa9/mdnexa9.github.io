@@ -115,8 +115,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/doubloon/</loc>
+    <lastmod></lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/emberhold/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/foundry/</loc>
+    <lastmod></lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -163,6 +175,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/inklands/</loc>
+    <lastmod></lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/kalima/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -177,6 +195,12 @@
   <url>
     <loc>https://mdnexa.online/play/kilnheart/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/kiosk/</loc>
+    <lastmod></lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,7 +320,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/prismfall/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -313,8 +337,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/rampart/</loc>
+    <lastmod></lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/regolith/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/riftjump/</loc>
+    <lastmod></lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -391,6 +427,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/trivault/</loc>
+    <lastmod></lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/tropical-island/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -404,7 +446,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/vellum/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

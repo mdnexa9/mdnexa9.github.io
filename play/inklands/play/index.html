@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Inklands — play | MD Nexa</title>
+<meta name="description" content="Inklands is a free territory game that runs in the browser: leave a trail of ink, close the loop back into your own land and everything inside it becomes yours. Three bots play by the same rules, any line you touch bursts you, and the first to 45% of the map takes it. Touch or keyboard, no install, no account.">
+<link rel="canonical" href="https://mdnexa.online/play/inklands/">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#04030c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inklands — claim the map, cut the rest">
+<meta property="og:description" content="A free territory game: leave a line, close the loop, take the ground inside it. Three bots, two minutes, one map.">
+<meta property="og:url" content="https://mdnexa.online/play/inklands/play/">
+<meta property="og:image" content="https://mdnexa.online/play/covers/inklands.jpg">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(720px 420px at 12% -8%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),
+ radial-gradient(760px 480px at 92% 4%,color-mix(in srgb,var(--b) 24%,transparent),transparent 72%),
+ radial-gradient(900px 620px at 50% 110%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:20px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 22px 70px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#817da6;margin:6px 0 20px}
+.crumbs a:hover{color:var(--a)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:center;margin:0 0 34px}
+.art{position:relative;border-radius:26px;padding:2px;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,transparent),color-mix(in srgb,var(--b) 70%,transparent));box-shadow:0 40px 90px -50px color-mix(in srgb,var(--a) 85%,transparent)}
+.art .inner{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:
+ radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--a) 34%,#0a0a1c),#080715 72%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:rgba(244,242,255,.14)}
+.art .glare{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,4,14,.72));pointer-events:none}
+.art .tag{position:absolute;left:14px;bottom:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(6,5,17,.75);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:0 0 14px}
+.kicker i{width:26px;height:2px;background:linear-gradient(90deg,var(--a),var(--b));display:inline-block;border-radius:2px}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+.tagline{color:#cfcbe8;font-size:clamp(16px,1.9vw,19px);margin:0 0 22px;max-width:44ch}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16.5px;padding:16px 30px;border-radius:999px;color:#050311;
+ background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 18px 44px -18px color-mix(in srgb,var(--a) 80%,transparent);transition:transform .14s,box-shadow .14s}
+.btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 24px 54px -18px color-mix(in srgb,var(--b) 90%,transparent)}
+.btn span{font-size:13px;opacity:.62;font-weight:700}
+.free{color:#8b87b0;font-size:13px;line-height:1.5}
+.free b{color:#cfcbe8;font-weight:650}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 0;padding:0;list-style:none}
+.meta li{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:#c9c5e6;border:1px solid var(--line);background:rgba(12,10,30,.7);border-radius:999px;padding:6px 12px}
+.ratebox{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.66);max-width:430px}
+.ratebox .rate{font-size:13.5px}
+.ratebox .rb{font-size:24px}
+.rate-label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a86ae;margin:0 0 4px}
+
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:0 0 18px}
+.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,14,38,.86),rgba(9,8,22,.86));padding:24px 26px;margin:0 0 18px}
+.panel h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9691bd;margin:0 0 14px;font-weight:750}
+.panel h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.panel p,.panel li{color:#bdb8da}
+.panel p{margin:0 0 12px}
+.panel ul{margin:0;padding-inline-start:19px}
+.panel li{margin:0 0 9px}
+.panel li b{color:#fff}
+.panel li::marker{color:var(--a)}
+.faq{border-top:1px solid var(--line);margin:30px 0 0;padding-top:6px}
+.faq p{margin:0 0 14px;color:#b6b1d6}
+.faq b{color:#fff;display:block;margin:0 0 2px}
+.scores .lb{margin-top:4px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.relcard{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.6);transition:border-color .15s,transform .15s}
+.relcard:hover{border-color:var(--a);transform:translateY(-2px)}
+.relcard .rimg{width:54px;height:54px;flex:0 0 54px;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 30%,#0b0a1c),#080715)}
+.relcard img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard span{font-size:13.5px;font-weight:650;line-height:1.3}
+footer.site{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 46px;color:#726e94;font-size:13px;border-top:1px solid var(--line);padding-top:20px;line-height:1.9}
+footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+
+/* ---------- the game itself ---------- */
+.playbody{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#04030c}
+.playbody::before{display:none}
+.pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
+.pback:hover{border-color:var(--a);color:#fff}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
+.ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
+.ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pactions{margin-inline-start:auto;display:flex;gap:8px}
+.ico{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);color:#cfcbe8;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ico:hover{border-color:var(--a);color:#fff}
+.ico:focus-visible,.pback:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pshell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px;min-height:0}
+.phud{width:min(100%,420px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:10.5px;color:#8a86ae;letter-spacing:.13em;text-transform:uppercase}
+.phud b{display:block;font-size:22px;color:#fff;letter-spacing:-.01em;text-transform:none;font-weight:800;line-height:1.15}
+.phud .r{text-align:right}
+.pstage{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:calc(100dvh - 168px);border-radius:24px;overflow:hidden;
+ box-shadow:0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--a) 70%,transparent),0 40px 90px -40px #000}
+.pstage canvas{width:100%;height:100%;display:block;background:#04040c;touch-action:none}
+.pstage.dom{display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0a1e,#05040d)}
+.phint{margin:0;color:#7b77a0;font-size:12.5px;text-align:center;max-width:420px}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:rgba(5,4,14,.9);backdrop-filter:blur(7px);z-index:3}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.ov .big{font-size:56px;font-weight:850;line-height:1;letter-spacing:-.04em;background:linear-gradient(96deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov p{margin:0;color:var(--muted);font-size:13.5px}
+.ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.ov button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(96deg,var(--a),var(--b));color:#050311;cursor:pointer}
+.ov a.back{color:#a9a4d6;font-size:12.5px;text-decoration:underline;text-decoration-color:#332e58;align-self:center}
+.ov .postwrap{margin-top:8px;width:100%;max-width:320px}
+.ov .post{justify-content:center}
+.ov .post input{background:#0d0b22;border-color:var(--line)}
+
+/* ---------- in-game DOM boards ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;height:100%;padding:18px}
+.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b22;color:var(--a);font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard:active{transform:scale(.96)}
+.mcard .face{line-height:1;font-weight:700}
+.mcard.open,.mcard.done{background:#171345;border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.mcard.done{opacity:.5}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;aspect-ratio:1;padding:14px}
+.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0d0b22;color:#f4f2ff;font-size:clamp(30px,10vw,48px);font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.tcell.x{color:var(--a);text-shadow:0 0 24px color-mix(in srgb,var(--a) 70%,transparent)}
+.tcell.o{color:#ff5fd2;text-shadow:0 0 24px rgba(255,95,210,.6)}
+.tcell:disabled{cursor:default}
+.levels{display:flex;gap:8px;justify-content:center;padding:0 14px 12px}
+.levels button{padding:8px 14px;font-size:12.5px;background:#141130;color:#b6b1d6;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.levels button.on{background:linear-gradient(96deg,var(--a),var(--b));color:#050311;border-color:transparent;font-weight:700}
+.status{margin:0;padding:0 16px 12px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
+.kwrap{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;padding:16px 14px;direction:rtl}
+.word{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:56px;align-items:center}
+.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0d0b22;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#3c3768}
+.wcell.on{color:#fff;border-color:var(--a);box-shadow:0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.khint{text-align:center;color:#a7a3c8;font-size:14px;margin:0}
+.kmsg{text-align:center;color:#8ef0c0;font-size:13px;margin:0;min-height:36px}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.kkey{border-radius:10px;border:1px solid var(--line);background:#141130;color:#e6e2ff;font-size:16px;padding:8px 0;cursor:pointer;font-weight:650}
+.kkey.used{background:#0c2a1e;border-color:#2f7a52;color:#8ef0c0}
+.kkey.bad{background:#2a1119;border-color:#7a2f44;color:#ff9bab}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:22px}
+ .art{max-width:420px;margin:0 auto;width:100%}
+ h1{font-size:clamp(34px,9vw,48px)}
+ .grid2{grid-template-columns:1fr}
+ .rel{grid-template-columns:1fr 1fr}
+ .wrap{padding:4px 18px 56px}
+}
+@media(max-width:520px){
+ .rel{grid-template-columns:1fr}
+ .panel{padding:20px}
+ .top{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pshell{--sw:min(calc(100vw - 22px),calc((100dvh - 194px) * .6102));gap:10px;padding:8px}
+.phud{width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
+.phint{max-width:var(--sw);line-height:1.5}
+@media (min-width:1100px){
+ .pshell{--sw:min(calc(100vw - 620px),calc((100dvh - 96px) * .6102));gap:8px;padding:6px}
+ .prail{position:absolute;top:50%;transform:translateY(-50%);width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+ .prail.l{inset-inline-start:26px}
+ .prail.r{inset-inline-end:26px}
+ .prail .rk{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d78a4;margin:0 0 2px}
+ .prail h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:850}
+ .prail p{margin:0;font-size:12.5px;line-height:1.55;color:#9d98bd}
+ .prail .plink{font-size:12px;color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+ .prail .pmore{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+ .prail .pmore a{display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,24,.55);font-size:12.5px;font-weight:650;color:#cfcbe8}
+ .prail .pmore a:hover{border-color:var(--a)}
+ .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
+}
+@media (max-width:1099px){.prail{display:none}}
+
+.pshell{--chrome:176px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.5625))}
+.pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:9 / 16;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
+.prail{display:none}
+.pshell:fullscreen{background:#04030c;padding:0;gap:0}
+.pshell:fullscreen .phint{display:none}
+.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw;max-height:none}
+@media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 0.5625))}}
+@media(max-height:560px){.pshell{--chrome:112px}.pshell .phint{display:none}.phud b{font-size:18px}}
+@media(max-width:560px){.pbar{padding:8px 10px;gap:8px}.ptitle{font-size:14px;min-width:0}.ptitle s{display:none}.pactions{gap:6px}.ico,.pback{width:34px;height:34px;font-size:15px}}
+</style>
+</head>
+<body class="playbody" style="--a:#4ef0c0;--b:#a98bff">
+<div class="pbar">
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pback" href="https://mdnexa.online/play/inklands/" aria-label="Back to the game page">←</a>
+  <div class="ptitle">Inklands <s>New · made by MD Nexa</s></div>
+  <div class="pactions">
+    <button id="re" class="ico" type="button" title="Restart" aria-label="Restart">↺</button>
+    <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
+    <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+
+<div class="pshell">
+  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Inklands</h1><p>Swipe or use the arrow keys to turn. Close a loop into your own ink to claim everything inside it.</p><a class="plink" href="/play/inklands/">Game page</a></aside>
+  <div class="phud">
+      <div>Land<b id="score">0</b></div>
+      <div class="r">Time<b id="time">0</b></div>
+      <div>Best<b id="best">0</b></div>
+  </div>
+  <div class="pstage">
+  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+    <canvas id="c" aria-label="Inklands territory map"></canvas>
+    <div id="ov" class="ov hide">
+      <h2 id="ovTitle">The run ends</h2>
+      <div class="big" id="ovScore">0</div>
+      <p id="ovNote">points</p>
+      <div class="row"><button id="again" type="button">Play again</button><a class="back" href="https://mdnexa.online/play/inklands/">Game page</a></div>
+      <div class="postwrap" data-submit-score="inklands" data-over="#ov" data-score-src="#ovScore"></div>
+    </div>
+  </div>
+  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/rampart/"><img src="/play/covers/rampart.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Rampart</span></a><a href="/play/doubloon/"><img src="/play/covers/doubloon.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Doubloon</span></a><a href="/play/riftjump/"><img src="/play/covers/riftjump.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Riftjump</span></a><a href="/play/prismfall/"><img src="/play/covers/prismfall.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Prismfall</span></a></div></aside>
+  <p class="phint">Swipe or use the arrow keys to turn. Close a loop into your own ink to claim everything inside it.</p>
+</div>
+
+<script src="/play/ratings.js" defer></script>
+<script>/* MD Nexa game kit — sound, particles, screen shake and floating text.
+ * Inlined before every game. No assets, no network: the audio is synthesised
+ * with WebAudio and the effects are drawn on the game's own canvas.
+ */
+(function () {
+  'use strict';
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ac = null, master = null, muted = false;
+  try { muted = localStorage.getItem('mdn:mute') === '1'; } catch (e) {}
+
+  function audio() {
+    if (muted || !AC) return null;
+    if (!ac) {
+      try {
+        ac = new AC();
+        master = ac.createGain();
+        master.gain.value = 0.3;
+        master.connect(ac.destination);
+      } catch (e) { ac = null; return null; }
+    }
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+    return ac;
+  }
+
+  function tone(freq, dur, opt) {
+    opt = opt || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = opt.type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (opt.to) o.frequency.exponentialRampToValueAtTime(Math.max(24, opt.to), t + dur);
+    var v = opt.vol == null ? 0.5 : opt.vol;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + (opt.attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+
+  function noise(dur, opt) {
+    opt = opt || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, n = Math.floor(a.sampleRate * dur);
+    var buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = a.createBufferSource(); src.buffer = buf;
+    var f = a.createBiquadFilter(); f.type = 'bandpass';
+    f.frequency.value = opt.freq || 1400; f.Q.value = opt.q || 0.8;
+    var g = a.createGain(); g.gain.value = opt.vol == null ? 0.35 : opt.vol;
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t);
+  }
+
+  /* ---------- particles ---------- */
+  var parts = [], pops = [];
+  var shakeAmt = 0, shakeX = 0, shakeY = 0;
+
+  function spawn(x, y, o) {
+    o = o || {};
+    parts.push({
+      x: x, y: y,
+      vx: (Math.random() - 0.5) * (o.speed || 5) + (o.vx || 0),
+      vy: (Math.random() - 0.5) * (o.speed || 5) + (o.vy || 0) - (o.up || 0),
+      life: o.life || 0.6, age: 0,
+      size: o.size || (2 + Math.random() * 3),
+      color: o.color || '#4ed5ff',
+      gravity: o.gravity == null ? 14 : o.gravity,
+      glow: o.glow !== false,
+      spin: Math.random() * 6, square: !!o.square
+    });
+  }
+
+  function burst(x, y, n, o) {
+    o = o || {};
+    for (var i = 0; i < n; i++) spawn(x, y, o);
+  }
+
+  function update(dt) {
+    var i, p;
+    for (i = parts.length - 1; i >= 0; i--) {
+      p = parts[i];
+      p.age += dt;
+      if (p.age >= p.life) { parts.splice(i, 1); continue; }
+      p.vy += p.gravity * dt;
+      p.x += p.vx * dt * 60;
+      p.y += p.vy * dt * 60;
+      p.vx *= 0.985;
+    }
+    for (i = pops.length - 1; i >= 0; i--) {
+      pops[i].age += dt;
+      if (pops[i].age > pops[i].life) pops.splice(i, 1);
+    }
+    if (shakeAmt > 0) {
+      shakeAmt = Math.max(0, shakeAmt - dt * 46);
+      shakeX = (Math.random() - 0.5) * shakeAmt;
+      shakeY = (Math.random() - 0.5) * shakeAmt;
+    } else { shakeX = shakeY = 0; }
+  }
+
+  function draw(g) {
+    var i, p, a;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i];
+      a = 1 - p.age / p.life;
+      g.globalAlpha = a;
+      g.fillStyle = p.color;
+      if (p.glow) { g.shadowColor = p.color; g.shadowBlur = 14 * a; }
+      var s = p.size * (0.4 + a * 0.6);
+      if (p.square) g.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+      else { g.beginPath(); g.arc(p.x, p.y, s, 0, 6.2832); g.fill(); }
+    }
+    g.restore();
+    g.save();
+    for (i = 0; i < pops.length; i++) {
+      var t = pops[i];
+      a = 1 - t.age / t.life;
+      g.globalAlpha = a;
+      g.fillStyle = t.color;
+      g.font = '800 ' + t.size + 'px -apple-system,Segoe UI,Roboto,sans-serif';
+      g.textAlign = 'center';
+      g.shadowColor = t.color; g.shadowBlur = 16 * a;
+      g.fillText(t.text, t.x, t.y - (1 - a) * 46);
+    }
+    g.restore();
+  }
+
+  function pop(x, y, text, color, size) {
+    pops.push({ x: x, y: y, text: text, color: color || '#fff', size: size || 26, age: 0, life: 0.9 });
+  }
+
+  function shake(n) { shakeAmt = Math.min(26, shakeAmt + n); }
+
+  function haptic(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) {}
+  }
+
+  function reset() { parts.length = 0; pops.length = 0; shakeAmt = 0; }
+
+  /* ---------- sound toggle ---------- */
+  function setMuted(m) {
+    muted = !!m;
+    try { localStorage.setItem('mdn:mute', muted ? '1' : '0'); } catch (e) {}
+    var b = document.getElementById('snd');
+    if (b) {
+      b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      b.title = muted ? 'Sound off' : 'Sound on';
+      b.textContent = muted ? '🔇' : '🔊';
+    }
+  }
+  function wireSound() {
+    var b = document.getElementById('snd');
+    if (!b) return;
+    setMuted(muted);
+    b.addEventListener('click', function () { setMuted(!muted); if (!muted) tone(660, 0.08, { vol: 0.3 }); });
+  }
+
+  // Browsers only allow audio after a gesture; resume on the first one.
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { audio(); }, { once: true, passive: true });
+  });
+
+  window.Kit = {
+    tone: tone, noise: noise,
+    spawn: spawn, burst: burst, update: update, draw: draw, reset: reset,
+    pop: pop, shake: shake, haptic: haptic,
+    get shakeX() { return shakeX; },
+    get shakeY() { return shakeY; },
+    get muted() { return muted; },
+    setMuted: setMuted, wireSound: wireSound,
+    fx: function (name) {
+      if (name === 'eat') { tone(600, 0.09, { type: 'square', to: 980, vol: 0.3 }); tone(1200, 0.06, { vol: 0.12 }); }
+      else if (name === 'hit') { tone(220, 0.07, { type: 'square', to: 120, vol: 0.26 }); noise(0.05, { vol: 0.18, freq: 2200 }); }
+      else if (name === 'break') { noise(0.09, { vol: 0.3, freq: 900 }); tone(300, 0.08, { to: 160, vol: 0.2 }); }
+      else if (name === 'lose') { tone(320, 0.28, { type: 'sawtooth', to: 70, vol: 0.3 }); }
+      else if (name === 'jump') { tone(420, 0.09, { type: 'triangle', to: 760, vol: 0.25 }); }
+      else if (name === 'point') { tone(880, 0.08, { type: 'triangle', vol: 0.25 }); tone(1320, 0.1, { type: 'triangle', vol: 0.14 }); }
+      else if (name === 'slice') { noise(0.06, { vol: 0.22, freq: 3200, q: 1.4 }); }
+      else if (name === 'bomb') { noise(0.4, { vol: 0.55, freq: 260, q: 0.5 }); tone(90, 0.35, { type: 'sawtooth', to: 40, vol: 0.4 }); }
+      else if (name === 'place') { tone(200, 0.06, { type: 'square', vol: 0.22 }); }
+      else if (name === 'perfect') { tone(660, 0.07, { type: 'triangle', vol: 0.26 }); tone(990, 0.12, { type: 'triangle', vol: 0.2 }); }
+    }
+  };
+})();
+</script>
+<script>
+/* Inklands — claim ground, cut your rivals, and do not cross a line.
+ *
+ * You leave a trail of ink behind you. Close the loop back into your own
+ * territory and everything inside it becomes yours. Touch any trail — yours or
+ * a rival's — and you burst, losing a third of your land. Three bots play by
+ * the same rules, so a big lead is also a big target.
+ *
+ * Everything is drawn per frame and every sound is synthesised with WebAudio:
+ * no images, no audio files, no third-party code.
+ *
+ * Computer: arrow keys or WASD turn, Space starts.
+ * Phone: swipe anywhere, or tap the side of the board you want to go to.
+ */
+(function () {
+  'use strict';
+
+  var K = window.Kit;
+  var cv = document.getElementById('c'), g = cv.getContext('2d');
+  var W = 720, H = 1280;
+  cv.width = W; cv.height = H;
+
+  var scoreEl = document.getElementById('score'),
+      levelEl = document.getElementById('time'),
+      bestEl = document.getElementById('best'),
+      ov = document.getElementById('ov'),
+      ovTitle = document.getElementById('ovTitle'),
+      ovScore = document.getElementById('ovScore'),
+      ovNote = document.getElementById('ovNote');
+
+  var BEST = 'mdn:best:inklands';
+  var FONT = '"Sora","Segoe UI",system-ui,sans-serif';
+
+  var N = 64, CELL = 10, BX = 40, BY = 250, BOARD = N * CELL;
+  var TICK = 0.062, RUN_TIME = 120, WIN_AT = 0.45;
+
+  var COLORS = ['#4ef0c0', '#ff5b7f', '#ffb347', '#a98bff'];
+  var NAMES = ['YOU', 'CARMINE', 'SAFFRON', 'VIOLET'];
+
+  var grid, trail, players, t = 0, screen = 'menu', best = 0, last = 0;
+  var acc = 0, timeLeft = RUN_TIME, shakeT = 0, flashT = 0, buttons = [], tickNo = 0;
+  var swirl = 0;
+
+  try { best = parseInt(localStorage.getItem(BEST) || '0', 10) || 0; } catch (e) {}
+
+  function idx(c, r) { return r * N + c; }
+
+  function reset() {
+    grid = new Int8Array(N * N).fill(-1);
+    trail = new Int8Array(N * N).fill(-1);
+    players = [];
+    for (var i = 0; i < 4; i++) {
+      var start = [[5, 32], [57, 32], [32, 5], [32, 57]][i];
+      var p = {
+        i: i, c: start[0], r: start[1],
+        dc: i === 0 ? 1 : i === 2 ? 1 : i === 3 ? -1 : 0,
+        dr: i === 1 ? -1 : 0,
+        trail: [], alive: true, spawn: 0, kills: 0, deaths: 0, think: 0,
+        dir: { dc: 1, dr: 0 }, target: null
+      };
+      /* a small base so the first loop has something to close into */
+      for (var dc = -1; dc <= 1; dc++) for (var dr = -1; dr <= 1; dr++) {
+        var cc = start[0] + dc, rr = start[1] + dr;
+        if (cc >= 0 && rr >= 0 && cc < N && rr < N) grid[idx(cc, rr)] = i;
+      }
+      players.push(p);
+    }
+    timeLeft = RUN_TIME; acc = 0; screen = 'run'; shakeT = 0;
+    ov.classList.add('hide');
+  }
+
+  function owned(i) {
+    var n = 0;
+    for (var k = 0; k < grid.length; k++) if (grid[k] === i) n++;
+    return n;
+  }
+
+  function inside(c, r) { return c >= 0 && r >= 0 && c < N && r < N; }
+
+  function die(p) {
+    p.alive = false;
+    p.deaths++;
+    /* clear the trail, then lose a third of the land */
+    for (var k = 0; k < p.trail.length; k++) trail[p.trail[k]] = -1;
+    p.trail = [];
+    var mine = [];
+    for (var i = 0; i < grid.length; i++) if (grid[i] === p.i) mine.push(i);
+    var lose = Math.floor(mine.length / 3);
+    for (var i = 0; i < lose; i++) grid[mine[(Math.random() * mine.length) | 0]] = -1;
+    /* respawn on the nearest edge to the base */
+    var base = [[5, 32], [57, 32], [32, 5], [32, 57]][p.i];
+    p.c = base[0]; p.r = base[1];
+    p.dc = p.i === 0 || p.i === 2 ? 1 : p.i === 3 ? -1 : 0;
+    p.dr = p.i === 1 ? -1 : 0;
+    for (var dc = -1; dc <= 1; dc++) for (var dr = -1; dr <= 1; dr++) {
+      if (inside(p.c + dc, p.r + dr)) grid[idx(p.c + dc, p.r + dr)] = p.i;
+    }
+    p.spawn = 1.6;
+    p.alive = true;
+    if (p.i === 0) {
+      shakeT = 0.5; flashT = 0.4;
+      K.fx('lose'); K.shake(14);
+    } else {
+      K.burst(BX + p.c * CELL, BY + p.r * CELL, 20, { color: COLORS[p.i], speed: 7, life: 0.6 });
+    }
+  }
+
+  function closeLoop(p) {
+    for (var k = 0; k < p.trail.length; k++) {
+      grid[p.trail[k]] = p.i;
+      trail[p.trail[k]] = -1;
+    }
+    var gained = p.trail.length;
+    p.trail = [];
+
+    /* everything unreachable from the border becomes mine */
+    var seen = new Uint8Array(N * N);
+    var stack = [];
+    var push = function (c, r) {
+      if (!inside(c, r)) return;
+      var i = idx(c, r);
+      if (seen[i] || grid[i] === p.i) return;
+      seen[i] = 1; stack.push(i);
+    };
+    for (var c = 0; c < N; c++) { push(c, 0); push(c, N - 1); }
+    for (var r = 0; r < N; r++) { push(0, r); push(N - 1, r); }
+    while (stack.length) {
+      var i = stack.pop(), cc = i % N, rr = (i / N) | 0;
+      push(cc + 1, rr); push(cc - 1, rr); push(cc, rr + 1); push(cc, rr - 1);
+    }
+    var eaten = 0;
+    for (var i = 0; i < grid.length; i++) {
+      if (grid[i] !== p.i && !seen[i]) { grid[i] = p.i; eaten++; }
+    }
+    gained += eaten;
+    if (p.i === 0) {
+      K.fx(eaten > 60 ? 'perfect' : 'point');
+      K.pop(BX + p.c * CELL, BY + p.r * CELL, '+' + gained, '#b6ffdf', eaten > 60 ? 30 : 22);
+    }
+    if (gained > 120) K.shake(p.i === 0 ? 5 : 0);
+  }
+
+  function move(p) {
+    if (!p.alive || p.spawn > 0) return;
+    if (!p.dc && !p.dr) return;
+    var nc = p.c + p.dc, nr = p.r + p.dr;
+    if (!inside(nc, nr)) { die(p); return; }
+    var i = idx(nc, nr);
+    if (trail[i] >= 0) {
+      /* whoever owns the line that was crossed gets the credit */
+      var victim = trail[i];
+      if (victim !== p.i) players[victim].kills++;
+      if (p.i === 0 || victim === 0) { K.fx('break'); K.shake(10); }
+      die(p);
+      return;
+    }
+    if (grid[i] === p.i && p.trail.length > 2) {
+      closeLoop(p);
+    } else if (grid[i] !== p.i) {
+      trail[i] = p.i;
+      p.trail.push(i);
+    }
+    p.c = nc; p.r = nr;
+  }
+
+  function canStep(p, dc, dr) {
+    var nc = p.c + dc, nr = p.r + dr;
+    if (!inside(nc, nr)) return false;
+    if (trail[idx(nc, nr)] >= 0) return false;
+    /* look two cells ahead so a bot does not walk into a line */
+    for (var d = 2; d <= 3; d++) {
+      var ac = p.c + dc * d, ar = p.r + dr * d;
+      if (!inside(ac, ar)) break;
+      if (trail[idx(ac, ar)] >= 0) return false;
+    }
+    /* never walk along the very edge unless it is already ours */
+    if ((nc === 0 || nr === 0 || nc === N - 1 || nr === N - 1) && grid[idx(nc, nr)] !== p.i) return false;
+    return true;
+  }
+
+  function nearestOwn(p) {
+    var best = null, bd = 1e9;
+    for (var r = Math.max(0, p.r - 9); r <= Math.min(N - 1, p.r + 9); r++) {
+      for (var c = Math.max(0, p.c - 9); c <= Math.min(N - 1, p.c + 9); c++) {
+        if (grid[idx(c, r)] !== p.i) continue;
+        var d = Math.abs(c - p.c) + Math.abs(r - p.r);
+        if (d < bd) { bd = d; best = { c: c, r: r }; }
+      }
+    }
+    return best;
+  }
+
+  function botThink(p) {
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    var home = p.trail.length > 3 ? nearestOwn(p) : null;
+    var options = [];
+    for (var i = 0; i < 4; i++) {
+      var dc = dirs[i][0], dr = dirs[i][1];
+      if (!canStep(p, dc, dr)) continue;
+      var score = 0;
+      if (dc === p.dc && dr === p.dr) score += 3;
+      var nc = p.c + dc, nr = p.r + dr;
+      /* closing the loop beats exploring once the line is long enough */
+      if (home) {
+        var now = Math.abs(home.c - p.c) + Math.abs(home.r - p.r);
+        var after = Math.abs(home.c - nc) + Math.abs(home.r - nr);
+        score += (now - after) * 6;
+        if (grid[idx(nc, nr)] === p.i) score += 22;
+      } else {
+        /* a rough look for empty ground in that direction */
+        for (var d = 1; d <= 8; d++) {
+          var cc = p.c + dc * d, rr = p.r + dr * d;
+          if (!inside(cc, rr)) break;
+          if (grid[idx(cc, rr)] !== p.i) score += 1;
+        }
+      }
+      options.push([score, dirs[i]]);
+    }
+    if (!options.length) { die(p); return; }
+    options.sort(function (a, b) { return b[0] - a[0]; });
+    var luck = home ? 0.08 : 0.3;
+    var pick = Math.random() < luck && options.length > 1 ? options[1][1] : options[0][1];
+    p.dc = pick[0]; p.dr = pick[1];
+  }
+
+  function turn(dc, dr) {
+    if (!players || screen !== 'run') return;
+    var p = players[0];
+    if (!p.alive || p.spawn > 0) return;
+    if (p.dc === -dc && p.dr === -dr) return;    /* no instant reverse */
+    if (p.dc === dc && p.dr === dr) return;
+    p.dc = dc; p.dr = dr;
+  }
+
+  function stepGame(dt) {
+    acc += dt;
+    var guard = 0;
+    while (acc >= TICK && guard++ < 4) {
+      acc -= TICK;
+      tickNo++;
+      var p0 = players[0];
+      if (p0.trail.length === 0 && !p0.dc && !p0.dr) continue;
+      for (var i = 0; i < players.length; i++) {
+        if (players[i].spawn > 0) { players[i].spawn -= TICK; continue; }
+        if (!players[i].alive) continue;
+        if (i > 0) {
+          /* the bots take a step every other tick: they are rivals, not reflexes */
+          if (tickNo % 2) continue;
+          players[i].think -= TICK;
+          if (players[i].think <= 0) { players[i].think = 0.09; botThink(players[i]); }
+        }
+        move(players[i]);
+      }
+    }
+    timeLeft -= dt;
+    if (shakeT > 0) shakeT -= dt;
+    if (flashT > 0) flashT -= dt;
+
+    var me = players[0];
+    var pct = owned(0) / (N * N);
+    if (pct >= WIN_AT) finish('Inklands is yours', Math.round(pct * 100) + '% of the map');
+    else if (timeLeft <= 0) finish('Time', Math.round(pct * 100) + '% of the map');
+  }
+
+  function finish(title, note) {
+    if (screen !== 'run') return;
+    screen = 'done';
+    var pct = owned(0) / (N * N);
+    var score = Math.round(pct * 1000 + players[0].kills * 120 + players[0].deaths * -20 + Math.max(0, timeLeft) * 2);
+    if (score > best) { best = score; try { localStorage.setItem(BEST, String(best)); } catch (e) {} }
+    ovTitle.textContent = title;
+    ovScore.textContent = String(score);
+    ovNote.textContent = note + ' \u00b7 ' + players[0].kills + ' cuts';
+    ov.classList.remove('hide');
+    K.tone(660, 0.24, { type: 'triangle', vol: 0.3 });
+  }
+
+  /* --------------------------------------------------------------- drawing */
+  function rrect(x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function drawBoard() {
+    g.save();
+    g.translate(BX, BY);
+
+    /* water */
+    var grd = g.createLinearGradient(0, 0, 0, BOARD);
+    grd.addColorStop(0, '#08131a');
+    grd.addColorStop(1, '#050d12');
+    g.fillStyle = grd; g.fillRect(0, 0, BOARD, BOARD);
+
+    /* territory */
+    for (var k = 0; k < grid.length; k++) {
+      var owner = grid[k];
+      if (owner < 0) continue;
+      var c = k % N, r = (k / N) | 0;
+      g.globalAlpha = 0.55;
+      g.fillStyle = COLORS[owner];
+      g.fillRect(c * CELL, r * CELL, CELL, CELL);
+    }
+    g.globalAlpha = 1;
+
+    /* grid lines */
+    g.strokeStyle = 'rgba(255,255,255,.025)'; g.lineWidth = 1;
+    for (var i = 0; i <= N; i += 8) {
+      g.beginPath(); g.moveTo(i * CELL, 0); g.lineTo(i * CELL, BOARD); g.stroke();
+      g.beginPath(); g.moveTo(0, i * CELL); g.lineTo(BOARD, i * CELL); g.stroke();
+    }
+
+    /* trails */
+    for (var k = 0; k < trail.length; k++) {
+      var o = trail[k];
+      if (o < 0) continue;
+      var c = k % N, r = (k / N) | 0;
+      g.fillStyle = COLORS[o];
+      g.globalAlpha = 0.85;
+      g.fillRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+    }
+    g.globalAlpha = 1;
+
+    /* heads */
+    for (var i = 0; i < players.length; i++) {
+      var p = players[i];
+      if (!p.alive) continue;
+      var x = p.c * CELL + CELL / 2, y = p.r * CELL + CELL / 2;
+      g.save();
+      g.translate(x, y);
+      if (p.spawn > 0) {
+        g.globalAlpha = 0.4 + Math.abs(Math.sin(t * 12)) * 0.5;
+      }
+      g.shadowColor = COLORS[i]; g.shadowBlur = 14;
+      g.fillStyle = COLORS[i];
+      g.beginPath(); g.arc(0, 0, i === 0 ? 6.5 : 5.5, 0, 6.2832); g.fill();
+      g.shadowBlur = 0;
+      g.fillStyle = '#04120e';
+      g.beginPath(); g.arc(p.dc * 2.4, p.dr * 2.4, 2.2, 0, 6.2832); g.fill();
+      g.restore();
+    }
+    g.restore();
+  }
+
+  function iral(v) { return v; }
+  function drawHud() {
+    g.fillStyle = '#050d12';
+    g.fillRect(0, 0, W, 220);
+
+    g.textAlign = 'left';
+    g.fillStyle = '#4ef0c0'; g.font = '800 15px ' + FONT;
+    g.fillText('MD NEXA ARCADE', 40, 48);
+    g.fillStyle = '#eaf6f2'; g.font = '900 52px ' + FONT;
+    g.fillText('INKLANDS', 36, 104);
+    g.fillStyle = '#5d7a76'; g.font = '600 16px ' + FONT;
+    g.fillText('claim \u00b7 close the loop \u00b7 cut the rest', 38, 130);
+
+    /* timer */
+    g.textAlign = 'right';
+    g.fillStyle = timeLeft < 20 ? '#ff5b7f' : '#eaf6f2';
+    g.font = '900 40px ' + FONT;
+    g.fillText(Math.max(0, Math.ceil(timeLeft)) + 's', W - 40, 96);
+    g.fillStyle = '#5d7a76'; g.font = '600 14px ' + FONT;
+    g.fillText('TIME LEFT', W - 40, 118);
+
+    /* scoreboard */
+    var me = players ? owned(0) / (N * N) : 0;
+    g.textAlign = 'left';
+    for (var i = 0; i < 4; i++) {
+      var x = 40 + i * 162, y = 154;
+      var pct = players ? owned(i) / (N * N) : 0;
+      g.fillStyle = COLORS[i] + (i === 0 ? '' : 'bb');
+      g.fillRect(x, y, 10, 34);
+      g.fillStyle = i === 0 ? '#eaf6f2' : '#8aa7a2';
+      g.font = '800 20px ' + FONT;
+      g.fillText(Math.round(pct * 100) + '%', x + 18, y + 20);
+      g.fillStyle = '#5d7a76'; g.font = '700 11px ' + FONT;
+      g.fillText(NAMES[i], x + 18, y + 36);
+    }
+
+    /* progress to the win */
+    g.fillStyle = 'rgba(255,255,255,.06)';
+    rrect(40, 206, W - 80, 4, 2); g.fill();
+    g.fillStyle = '#4ef0c0';
+    rrect(40, 206, Math.min(1, me / WIN_AT) * (W - 80), 4, 2); g.fill();
+  }
+
+  function drawPanel() {
+    g.fillStyle = '#050d12';
+    g.fillRect(0, BY + BOARD + 14, W, H - BY - BOARD - 14);
+    var y = BY + BOARD + 26;
+
+    g.textAlign = 'left';
+    var tips = [
+      ['1', 'Close a loop into your own ink and everything inside it is yours.'],
+      ['2', 'Touch any trail \u2014 even your own \u2014 and you burst, losing a third of your land.'],
+      ['3', 'The bots play by the same rules. A cut on their line is a third of their map.']
+    ];
+    for (var i = 0; i < tips.length; i++) {
+      g.fillStyle = '#4ef0c0'; g.font = '800 16px ' + FONT;
+      g.fillText(tips[i][0], 44, y + i * 52 + 16);
+      g.fillStyle = '#7f9a96'; g.font = '600 16px ' + FONT;
+      g.fillText(tips[i][1], 68, y + i * 52 + 16);
+    }
+
+    /* the tale of the round so far */
+    var y2 = y + 3 * 52 + 22;
+    g.fillStyle = 'rgba(255,255,255,.035)';
+    rrect(40, y2, W - 80, 66, 14); g.fill();
+    var stats = [
+      ['CUTS', String(players ? players[0].kills : 0), '#ffd166'],
+      ['BURSTS', String(players ? players[0].deaths : 0), '#ff5b7f'],
+      ['BEST', String(best), '#4ef0c0']
+    ];
+    for (var i = 0; i < 3; i++) {
+      var x = 40 + 20 + i * 212;
+      g.fillStyle = '#5d7a76'; g.font = '700 12px ' + FONT;
+      g.fillText(stats[i][0], x, y2 + 24);
+      g.fillStyle = stats[i][2]; g.font = '900 24px ' + FONT;
+      g.fillText(stats[i][1], x, y2 + 50);
+    }
+
+    /* who is who */
+    g.textAlign = 'center';
+    for (var i = 0; i < 4; i++) {
+      var x = 96 + i * 176;
+      g.fillStyle = COLORS[i];
+      g.beginPath(); g.arc(x, H - 82, 7, 0, 6.2832); g.fill();
+      g.fillStyle = i === 0 ? '#c9e6e0' : '#6f8b87';
+      g.font = '700 14px ' + FONT;
+      g.fillText(NAMES[i], x + 26, H - 77);
+    }
+    g.fillStyle = '#3f5754'; g.font = '600 15px ' + FONT;
+    g.fillText('Arrows or WASD turn \u00b7 swipe on a phone \u00b7 one turn per cell', W / 2, H - 44);
+    g.textAlign = 'left';
+  }
+
+  function drawMenu() {
+    buttons = [];
+    g.textAlign = 'center';
+    g.fillStyle = '#4ef0c0'; g.font = '800 16px ' + FONT;
+    g.fillText('MD NEXA ARCADE', W / 2, 138);
+    g.fillStyle = '#eaf6f2'; g.font = '900 92px ' + FONT;
+    g.fillText('INKLANDS', W / 2, 250);
+    g.fillStyle = '#4ef0c0'; g.font = '700 20px ' + FONT;
+    g.fillText('FOUR PLAYERS \u00b7 ONE MAP \u00b7 TWO MINUTES', W / 2, 292);
+
+    /* a little map made of squares */
+    var bx = 130, by = 380, cs = 26;
+    for (var r = 0; r < 12; r++) {
+      for (var c = 0; c < 16; c++) {
+        var d = Math.hypot(c - 8, r - 6);
+        var owner = d < 3.2 ? 0 : d < 4.4 ? 3 : d > 8.2 ? 1 : -1;
+        if (owner < 0) continue;
+        g.globalAlpha = 0.5;
+        g.fillStyle = COLORS[owner];
+        g.fillRect(bx + c * cs, by + r * cs, cs - 2, cs - 2);
+      }
+    }
+    g.globalAlpha = 1;
+    /* trail */
+    g.strokeStyle = COLORS[0]; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(bx + 8 * cs, by + 6 * cs);
+    g.lineTo(bx + 8 * cs, by + 1 * cs);
+    g.lineTo(bx + 12 * cs, by + 1 * cs);
+    g.lineTo(bx + 12 * cs, by + 6 * cs);
+    g.stroke();
+
+    g.fillStyle = '#9fb8b3'; g.font = '600 23px ' + FONT;
+    g.fillText('Leave a line. Come back to your own ink.', W / 2, 800);
+    g.fillText('Everything you closed in is yours.', W / 2, 836);
+    g.fillText('Any line you touch is the end of you.', W / 2, 872);
+
+    g.fillStyle = 'rgba(78,240,192,.15)'; g.strokeStyle = '#4ef0c0'; g.lineWidth = 2;
+    rrect(150, 960, 420, 92, 16); g.fill(); g.stroke();
+    g.fillStyle = '#b6ffdf'; g.font = '800 28px ' + FONT;
+    g.fillText('TAKE THE MAP', W / 2, 1016);
+    buttons.push({ x: 150, y: 960, w: 420, h: 92, fn: reset });
+
+    g.fillStyle = '#55706c'; g.font = '600 19px ' + FONT;
+    g.fillText('Best: ' + best, W / 2, 1100);
+    g.textAlign = 'left';
+  }
+
+  /* ------------------------------------------------------------------ input */
+  function pos(ev) {
+    var r = cv.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height };
+  }
+
+  var down = null;
+  cv.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    var p = pos(ev);
+    if (screen === 'menu') {
+      for (var i = 0; i < buttons.length; i++) {
+        var b = buttons[i];
+        if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) { b.fn(); return; }
+      }
+      return;
+    }
+    down = { x: p.x, y: p.y, t: Date.now() };
+  }, { passive: false });
+
+  cv.addEventListener('pointermove', function (ev) {
+    if (!down || screen !== 'run') return;
+    var p = pos(ev);
+    var dx = p.x - down.x, dy = p.y - down.y;
+    if (Math.abs(dx) + Math.abs(dy) < 34) return;
+    if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0);
+    else turn(0, dy > 0 ? 1 : -1);
+    down = { x: p.x, y: p.y, t: Date.now() };
+  });
+
+  cv.addEventListener('pointerup', function (ev) {
+    if (down && screen === 'run' && Date.now() - down.t < 220) {
+      var p = pos(ev);
+      var dx = p.x - BX - BOARD / 2, dy = p.y - BY - BOARD / 2;
+      if (Math.abs(dx) > Math.abs(dy)) turn(dx > 0 ? 1 : -1, 0);
+      else turn(0, dy > 0 ? 1 : -1);
+    }
+    down = null;
+  });
+
+  window.addEventListener('keydown', function (ev) {
+    if (screen === 'menu') { if (ev.key === 'Enter' || ev.key === ' ') reset(); return; }
+    var k = ev.key.toLowerCase();
+    if (k === 'arrowleft' || k === 'a') turn(-1, 0);
+    if (k === 'arrowright' || k === 'd') turn(1, 0);
+    if (k === 'arrowup' || k === 'w') turn(0, -1);
+    if (k === 'arrowdown' || k === 's') turn(0, 1);
+    if (k === 'r') reset();
+  });
+
+  document.getElementById('again').addEventListener('click', function () { reset(); });
+
+  /* ------------------------------------------------------------------- loop */
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now; t += dt; swirl += dt;
+
+    if (screen === 'run') stepGame(dt);
+
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#050d12'; g.fillRect(0, 0, W, H);
+
+    if (screen === 'menu') drawMenu();
+    else {
+      g.save();
+      if (shakeT > 0) g.translate((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12);
+      drawBoard();
+      g.restore();
+      drawHud();
+      drawPanel();
+      if (flashT > 0) {
+        g.fillStyle = 'rgba(255,60,90,' + (flashT * 0.3) + ')';
+        g.fillRect(0, 0, W, H);
+      }
+      if (screen === 'done') {
+        g.fillStyle = 'rgba(5,13,18,.55)';
+        g.fillRect(0, 0, W, H);
+      }
+    }
+
+    var me = players ? Math.round(owned(0) / (N * N) * 100) : 0;
+    scoreEl.textContent = players ? String(me) + '%' : '0%';
+    levelEl.textContent = Math.max(0, Math.ceil(timeLeft)) + 's';
+    bestEl.textContent = String(best);
+
+    if (K) { K.update(dt); K.draw(g); }
+    requestAnimationFrame(frame);
+  }
+
+  K.wireSound();
+  requestAnimationFrame(frame);
+
+  window.MDN = {
+    start: reset,
+    turn: turn,
+    state: function () {
+      if (!players) return { screen: screen };
+      return {
+        screen: screen, time: round(timeLeft),
+        mine: round(owned(0) / (N * N) * 100),
+        rivals: [1, 2, 3].map(function (i) { return round(owned(i) / (N * N) * 100); }),
+        kills: players[0].kills, deaths: players[0].deaths,
+        pos: { c: players[0].c, r: players[0].r },
+        trail: players[0].trail.length
+      };
+    },
+    tick: function (n) { for (var i = 0; i < (n || 30); i++) stepGame(TICK); },
+    owner: function (c, r) { return grid ? grid[idx(c, r)] : -2; },
+    paint: function (c0, r0, c1, r1, who) {
+      for (var r = r0; r <= r1; r++) for (var c = c0; c <= c1; c++) if (inside(c, r)) grid[idx(c, r)] = who || 0;
+    }
+  };
+
+  function round(v) { return Math.round(v * 10) / 10; }
+})();
+
+</script>
+<script>
+(function(){
+  var b=document.getElementById('fs'),s=document.querySelector('.pshell');
+  if(b&&s&&s.requestFullscreen){b.addEventListener('click',function(){
+    if(document.fullscreenElement){document.exitFullscreen()}else{s.requestFullscreen().catch(function(){})}
+  })}
+  else if(b){b.style.display='none'}
+})();
+</script>
+<script>
+/* One restart path for every game: the ↺ button in the bar, and the button on
+   the game-over card. A game that exposes window.MDN.restart handles it in
+   place; any other game reloads the page, so there is never a dead end. */
+(function(){
+  function again(){
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') { m.restart(); return true; }
+    location.reload();
+    return false;
+  }
+  var re = document.getElementById('re');
+  if (re) re.addEventListener('click', function (e) { e.preventDefault(); again(); });
+  var ag = document.getElementById('again');
+  if (ag) ag.addEventListener('click', function (e) {
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') return;
+    e.preventDefault();
+    setTimeout(function () { location.reload(); }, 20);
+  }, true);
+})();
+</script>
+</body>
+</html>

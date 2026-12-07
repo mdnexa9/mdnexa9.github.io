@@ -33,6 +33,7 @@ import batch18  # noqa: E402
 import batch19  # noqa: E402
 import batch20  # noqa: E402
 import batch21  # noqa: E402
+import batch24  # noqa: E402
 import batch23  # noqa: E402
 import batch22  # noqa: E402
 import build  # noqa: E402
@@ -80,6 +81,7 @@ batch18.apply(build)
 batch19.apply(build)
 batch20.apply(build)
 batch21.apply(build)
+batch24.apply(build)
 batch23.apply(build)
 batch22.apply(build)
 play_size.apply(build)
