@@ -1,0 +1,45 @@
+# Loads the Google tag on every page on mdnexa.online.
+# The container GTM-T6RJDZLR holds the GA4 tag (G-NDWQ5X5407); it was only on a
+# handful of pages, so Analytics barely saw the site. The script is idempotent.
+name: Google tag on every page
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/google-tag.yml"
+      - ".github/scripts/google_tag.py"
+      - "**/*.html"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-tag
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Add the Google tag
+        run: python .github/scripts/google_tag.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Analytics: load the Google tag on every page [google-tag-bot]"
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase --autostash origin/main || { git rebase --abort || true; }
+            sleep 10
+          done
+          exit 1
