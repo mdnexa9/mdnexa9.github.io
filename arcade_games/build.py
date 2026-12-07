@@ -17,6 +17,7 @@ Run:  python3 arcade_games/build.py
 import json
 import os
 import pathlib
+import re
 
 from games import GAMES  # noqa: E402  (build_all.py may override this)
 
@@ -102,6 +103,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
 .ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
 .ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pactions{margin-inline-start:auto;display:flex;gap:8px}
@@ -221,11 +230,34 @@ def common_head(g):
             for q, a in g['faq']
         ]
     }, ensure_ascii=False)
+    crumb_json = json.dumps({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'MD Nexa', 'item': ORIGIN + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': g['arcade'], 'item': ORIGIN + '/play/'},
+            {'@type': 'ListItem', 'position': 3, 'name': g['title'],
+             'item': BASE + g['slug'] + '/'},
+        ]
+    }, ensure_ascii=False)
+    steps = []
+    for i, s in enumerate(g['howto']):
+        text = re.sub(r'<[^>]+>', '', s)
+        steps.append({'@type': 'HowToStep', 'position': i + 1,
+                      'name': 'Step %d' % (i + 1), 'text': text.strip()})
+    howto_json = json.dumps({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        'name': 'How to play ' + g['title'],
+        'totalTime': 'PT5M',
+        'step': steps,
+    }, ensure_ascii=False)
+
     hit = ('<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",'
            'b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){'
            'navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,'
            'keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>')
-    return game_json, faq_json, hit
+    return game_json, faq_json, crumb_json, howto_json, hit
 
 
 def render(g):
@@ -238,7 +270,7 @@ def render(g):
     kit = kit_path.read_text(encoding='utf-8') if kit_path.exists() else ''
     lang_attr = ' lang="%s"' % g['lang'] + (' dir="rtl"' if g.get('rtl') else '')
     body_style = '--a:%s;--b:%s' % (g['accent'], g['accent2'])
-    game_json, faq_json, hit = common_head(g)
+    game_json, faq_json, crumb_json, howto_json, hit = common_head(g)
 
     howto = '\n        '.join('<li>%s</li>' % i for i in g['howto'])
     tips = '\n        '.join('<li>%s</li>' % i for i in g['tips'])
@@ -260,6 +292,9 @@ def render(g):
 <meta property="og:description" content="{g['og_desc']}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{COVER % slug}">
+<meta property="og:image:alt" content="{name} gameplay screenshot">
+<meta name="twitter:description" content="{g['og_desc']}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image:width" content="480">
 <meta property="og:image:height" content="480">
 <meta name="twitter:card" content="summary_large_image">
@@ -270,6 +305,8 @@ def render(g):
 <style>{CSS}</style>
 <script type="application/ld+json">{game_json}</script>
 <script type="application/ld+json">{faq_json}</script>
+<script type="application/ld+json">{crumb_json}</script>
+<script type="application/ld+json">{howto_json}</script>
 {hit}
 </head>
 <body style="{body_style}">
@@ -378,6 +415,7 @@ def render(g):
 </head>
 <body class="playbody" style="{body_style}">
 <div class="pbar">
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
   <a class="pback" href="{url}" aria-label="{g['back_label']}">←</a>
   <div class="ptitle">{name} <s>{g['own_tag']}</s></div>
   <div class="pactions">
@@ -391,6 +429,7 @@ def render(g):
       {hud_html(g['hud'])}
   </div>
   <div class="pstage{g['stage_class']}">
+  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
 {g['stage']}
     <div id="ov" class="ov hide">
       <h2 id="ovTitle">{g['ov_title']}</h2>

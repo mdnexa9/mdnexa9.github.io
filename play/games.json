@@ -761,7 +761,7 @@
   "license_full": "MIT — baysaI/almost-there",
   "repo": "https://github.com/baysaI/almost-there",
   "author": "Mehmet Baysal",
-  "category": "action",
+  "category": "horror",
   "score": 4.8,
   "blurb": "A free PS1-style psychological horror story we host here: five days in a house that keeps rearranging itself, and notes that never agree.",
   "own": true
@@ -803,6 +803,19 @@
   "category": "racing",
   "score": 4.8,
   "blurb": "A free 3D kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals.",
+  "own": true
+ },
+ {
+  "title": "Night Ward",
+  "slug": "night-ward",
+  "url": "/play/night-ward/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "horror",
+  "score": 4.7,
+  "blurb": "Our first-person horror ward: four fuses in the dark, a lift that needs them all, and a Matron who hears you run.",
   "own": true
  }
 ]

@@ -678,7 +678,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/classic-pool/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/classic-pool/"/>
@@ -781,6 +781,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kalima/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/kart-royale/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kart-royale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kart-royale/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/kilnheart/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -798,7 +806,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/leaderboard/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/leaderboard/"/>
@@ -893,6 +901,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/night-circuit/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/night-ward/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/night-ward/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/night-ward/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/orb-island/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -939,6 +955,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/rainline/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/rainline/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/regolith/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/regolith/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/regolith/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/ring-battle/</loc>

@@ -287,11 +287,11 @@
     loadAvg();
   }
 
-  window.MDN = {
+  window.MDN = Object.assign(window.MDN || {}, {
     shared: true, api: API, voter: voter,
     getRatings: getRatings, postRate: postRate,
     getScores: getScores, postScore: postScore
-  };
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
