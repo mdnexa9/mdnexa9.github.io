@@ -1,0 +1,30 @@
+name: ar-products-cards
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the two cards
+        run: python3 .sync/ar_products_cards.py
+      - name: Commit
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add ar/products/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Arabic products page: add the Nexa Dodge and Trailer Kit cards, correct the count"
+          git push
+      - name: Remove the payload
+        run: |
+          git rm -r --quiet .sync
+          rm -f .github/workflows/ar-products-cards.yml
+          git add -A
+          git commit -m "chore: drop cards payload"
+          git push
