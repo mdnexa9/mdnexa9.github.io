@@ -752,5 +752,18 @@
   "score": 4.9,
   "blurb": "A free 3D drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways.",
   "own": true
+ },
+ {
+  "title": "Almost There",
+  "slug": "almost-there",
+  "url": "/play/almost-there/",
+  "license": "MIT",
+  "license_full": "MIT — baysaI/almost-there",
+  "repo": "https://github.com/baysaI/almost-there",
+  "author": "Mehmet Baysal",
+  "category": "action",
+  "score": 4.8,
+  "blurb": "A free PS1-style psychological horror story we host here: five days in a house that keeps rearranging itself, and notes that never agree.",
+  "own": true
  }
 ]
