@@ -1,0 +1,148 @@
+ 1.6);
+    } else if (T.shape === 'diamond') {
+      x.beginPath(); x.moveTo(e.r, 0); x.lineTo(0, -e.r); x.lineTo(-e.r, 0); x.lineTo(0, e.r);
+      x.closePath(); x.fill();
+    } else {
+      x.beginPath();
+      for (i = 0; i < 8; i++) {
+        a = i / 8 * Math.PI * 2;
+        var rr2 = i % 2 ? e.r * 0.62 : e.r;
+        x.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2);
+      }
+      x.closePath(); x.stroke();
+      x.globalAlpha = 0.3; x.fill(); x.globalAlpha = 1;
+    }
+    x.restore();
+
+    if (e.slowT > 0) {
+      x.strokeStyle = 'rgba(143,184,255,.75)'; x.lineWidth = 2;
+      x.beginPath(); x.arc(p.x, p.y, e.r + 4, 0, Math.PI * 2); x.stroke();
+    }
+    if (e.hp < e.max) {
+      var w = e.r * 2.2, hb = p.y - e.r - 12;
+      x.fillStyle = 'rgba(4,8,18,.85)';
+      x.fillRect(p.x - w / 2, hb, w, 5);
+      x.fillStyle = e.hp / e.max > 0.4 ? '#7ef0c0' : '#ff5f6d';
+      x.fillRect(p.x - w / 2, hb, w * Math.max(0, e.hp / e.max), 5);
+    }
+  }
+
+  function drawBoard() {
+    x.save();
+    x.fillStyle = '#050a14';
+    x.fillRect(0, 0, W, BOARD_B + 6);
+    var grd = x.createRadialGradient(360, 420, 60, 360, 420, 700);
+    grd.addColorStop(0, 'rgba(24,50,92,.55)');
+    grd.addColorStop(1, 'rgba(4,7,16,0)');
+    x.fillStyle = grd;
+    x.fillRect(0, 0, W, BOARD_B + 6);
+    x.fillStyle = 'rgba(90,130,220,.13)';
+    for (var gy = BY; gy < BOARD_B; gy += 36) {
+      for (var gx = BX; gx < BX + COLS * CELL; gx += 36) {
+        x.fillRect(gx, gy, 2, 2);
+      }
+    }
+    drawCellMarks();
+    drawTrace();
+    drawCore();
+    x.restore();
+  }
+
+  function drawFX() {
+    var i;
+    for (i = 0; i < rings.length; i++) {
+      var rg = rings[i];
+      x.save();
+      x.strokeStyle = rg.col;
+      x.globalAlpha = Math.max(0, rg.life / 0.45) * 0.7;
+      x.lineWidth = 4;
+      x.beginPath(); x.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); x.stroke();
+      x.restore();
+    }
+    for (i = 0; i < beams.length; i++) {
+      var b = beams[i];
+      x.save();
+      x.globalAlpha = Math.max(0, b.life / b.max);
+      x.strokeStyle = b.col; x.shadowColor = b.col; x.shadowBlur = 14;
+      x.lineWidth = b.w; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(b.x1, b.y1); x.lineTo(b.x2, b.y2); x.stroke();
+      x.restore();
+    }
+    for (i = 0; i < bolts.length; i++) {
+      var bo = bolts[i];
+      x.save();
+      x.fillStyle = bo.col; x.shadowColor = bo.col; x.shadowBlur = 12;
+      x.beginPath(); x.arc(bo.x, bo.y, 4.5, 0, Math.PI * 2); x.fill();
+      x.restore();
+    }
+  }
+
+  function drawRange(px, py, rad, col) {
+    x.save();
+    x.fillStyle = 'rgba(120,200,255,.06)';
+    x.strokeStyle = col || 'rgba(120,200,255,.4)';
+    x.lineWidth = 2;
+    x.beginPath(); x.arc(px, py, rad, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.restore();
+  }
+
+  function drawHUD() {
+    x.save();
+    x.fillStyle = 'rgba(5,10,20,.92)';
+    x.fillRect(0, 0, W, BY - 4);
+    x.textBaseline = 'middle';
+
+    x.fillStyle = '#6f86b8';
+    x.font = '700 16px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.textAlign = 'left';
+    x.fillText('INTEGRITY', 30, 28);
+    x.fillStyle = 'rgba(20,32,58,.9)';
+    round(x, 30, 42, 190, 20, 10); x.fill();
+    var frac = Math.max(0, integrity / 20);
+    x.fillStyle = frac > 0.3 ? '#7ef0c0' : '#ff4d6d';
+    x.shadowColor = x.fillStyle; x.shadowBlur = 12;
+    round(x, 30, 42, Math.max(6, 190 * frac), 20, 10); x.fill();
+    x.shadowBlur = 0;
+    x.fillStyle = '#e9f2ff';
+    x.font = '800 20px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(integrity + '/20', 232, 52);
+
+    x.fillStyle = '#6f86b8';
+    x.font = '700 16px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText('CREDITS', 340, 28);
+    x.fillStyle = '#ffb347';
+    x.font = '800 30px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(String(credits), 340, 56);
+
+    x.fillStyle = '#6f86b8';
+    x.font = '700 16px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText('WAVE', 470, 28);
+    x.fillStyle = '#e9f2ff';
+    x.font = '800 30px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(String(wave), 470, 56);
+    x.fillStyle = '#6f86b8';
+    x.font = '700 18px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(wave > 20 ? 'endless' : '/ 20', 500, 58);
+
+    x.textAlign = 'right';
+    x.fillStyle = '#6f86b8';
+    x.font = '700 16px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText('SCORE', 690, 28);
+    x.fillStyle = '#e9f2ff';
+    x.font = '800 26px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(String(score), 690, 58);
+    x.restore();
+  }
+
+  function drawBar() {
+    x.save();
+    x.fillStyle = 'rgba(10,18,34,.92)';
+    x.strokeStyle = 'rgba(90,130,220,.3)';
+    x.lineWidth = 2;
+    round(x, BAR.x, BAR.y, BAR.w, BAR.h, 16); x.fill(); x.stroke();
+
+    x.textBaseline = 'middle'; x.textAlign = 'center';
+    if (phase === 'prep') {
+      var bonus = Math.ceil(prepLeft) * 4;
+      x.fillStyle = '#7ef0c0';
+      x.shadowColor = '#7
