@@ -110,7 +110,8 @@ def cover():
     The game ships no screenshot to crop and a real-GPU capture is not something
     CI can make, so the card is drawn instead: the title in VT323 (the font the
     game itself uses), the same off-white on near-black, and the thin diagonal
-    rain the title screen is covered in.
+    rain the title screen is covered in. The lower part of the card is left empty
+    for the page's own tag.
     """
     import random
     from PIL import Image, ImageDraw, ImageFont
@@ -129,7 +130,6 @@ def cover():
     d.rectangle([1, 1, W - 2, H - 2], outline=(28, 27, 24))
 
     big = ImageFont.truetype(str(font_file), 86)
-    small = ImageFont.truetype(str(font_file), 26)
     tiny = ImageFont.truetype(str(font_file), 20)
 
     def spaced(text, font, y, fill, track):
@@ -144,8 +144,7 @@ def cover():
     spaced("THERE", big, 150, (217, 212, 197), 10)
     spaced("A PS1-STYLE HORROR STORY", tiny, 252, (125, 120, 108), 3)
     spaced("FIVE DAYS - ONE HOUSE", tiny, 278, (125, 120, 108), 3)
-    d.line([(W // 2 - 44, 306), (W // 2 + 44, 306)], fill=(53, 50, 43))
-    spaced("FREE - IN THE BROWSER", small, 318, (140, 134, 120), 2)
+    d.line([(W // 2 - 44, 300), (W // 2 + 44, 300)], fill=(53, 50, 43))
     im.save(COVERS / "almost-there.jpg", quality=90, optimize=True)
     print("cover play/covers/almost-there.jpg 480x360")
 
