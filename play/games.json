@@ -791,5 +791,18 @@
   "score": 4.7,
   "blurb": "A free 3D lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent.",
   "own": true
+ },
+ {
+  "title": "Kart Royale",
+  "slug": "kart-royale",
+  "url": "/play/kart-royale/",
+  "license": "MIT",
+  "license_full": "MIT — ryancampbell/kart-royale",
+  "repo": "https://github.com/ryancampbell/kart-royale",
+  "author": "Ryan Campbell",
+  "category": "racing",
+  "score": 4.8,
+  "blurb": "A free 3D kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals.",
+  "own": true
  }
 ]

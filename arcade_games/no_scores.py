@@ -12,7 +12,7 @@ Run from build_all.py, right after build.main().
 import re
 
 # Games with no score at all.
-SLUGS = {'almost-there', 'regolith'}
+SLUGS = {'almost-there', 'regolith', 'kart-royale'}
 
 PANEL = re.compile(r'\n *<section class="panel scores">.*?</section>', re.S)
 
