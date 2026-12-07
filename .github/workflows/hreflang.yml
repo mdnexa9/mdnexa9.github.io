@@ -1,0 +1,35 @@
+name: hreflang twins
+on:
+  push:
+    paths:
+      - '.github/workflows/hreflang.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the missing Arabic alternates
+        run: |
+          python3 - <<'PY'
+          prods=['game-kit','landing-kit','launch-audit','launch-copy-pack','nexa-dodge','trailer-kit']
+          for p in prods:
+              f='products/%s/index.html' % p
+              s=open(f,encoding='utf-8').read()
+              en='<link rel="alternate" hreflang="en" href="https://mdnexa.online/products/%s/">' % p
+              ar='<link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/%s/">' % p
+              if en in s and ar not in s:
+                  open(f,'w',encoding='utf-8').write(s.replace(en,en+'\n'+ar,1))
+          f='ar/play-launch-kit/index.html'
+          s=open(f,encoding='utf-8').read()
+          s=s.replace('hreflang="en" href="https://mdnexa.online/store/#play-launch-kit"','hreflang="en" href="https://mdnexa.online/products/play-launch-kit/"')
+          s=s.replace('hreflang="x-default" href="https://mdnexa.online/store/#play-launch-kit"','hreflang="x-default" href="https://mdnexa.online/products/play-launch-kit/"')
+          open(f,'w',encoding='utf-8').write(s)
+          PY
+          git rm -q .github/workflows/hreflang.yml
+          git config user.name "MD Nexa build"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "hreflang: النسخة العربية في صفحات المنتجات الإنجليزية، وتصحيح بديل صفحة Play Launch Kit"
+          git push
