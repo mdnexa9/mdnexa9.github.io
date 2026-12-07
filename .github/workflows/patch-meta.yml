@@ -1,0 +1,30 @@
+name: patch-meta
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the remaining stale titles
+        run: python3 .sync/apply_meta.py
+      - name: Commit them
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add feed.xml articles/index.html products/trailer-kit/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Feed, article index and Trailer Kit metadata: seven files, $90.40"
+          git push
+      - name: Remove the payload
+        run: |
+          git rm -r --quiet .sync
+          rm -f .github/workflows/patch-meta.yml
+          git add -A
+          git commit -m "chore: drop meta patch payload"
+          git push
