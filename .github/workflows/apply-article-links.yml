@@ -1,0 +1,30 @@
+name: apply-article-links
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the copy and sitemap edits
+        run: python3 .sync/apply_article_links.py
+      - name: Commit them
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add store/index.html ar/store/index.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Store: seven-file catalogue wording, Arabic article links, sitemap"
+          git push
+      - name: Remove the payload
+        run: |
+          git rm -r --quiet .sync
+          rm -f .github/workflows/apply-article-links.yml
+          git add -A
+          git commit -m "chore: drop article-links payload"
+          git push
