@@ -1,0 +1,25 @@
+name: fix-llms-wording
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .sync/fix_llms_wording.py
+      - name: Commit and clean up
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add llms.txt
+          git diff --cached --quiet || git commit -m "llms.txt: describe the Arabic/English cross-links accurately"
+          git rm -r --quiet .sync
+          rm -f .github/workflows/fix-llms-wording.yml
+          git add -A
+          git commit -m "chore: drop llms payload"
+          git push
