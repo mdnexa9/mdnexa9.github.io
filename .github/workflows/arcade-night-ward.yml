@@ -31,9 +31,11 @@ jobs:
       - name: Restore the game source
         run: |
           set -euo pipefail
-          cat .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac \
-            | base64 -d | gunzip > arcade_games/js/night-ward.js
-          rm -f .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac
+          if [ -f .github/nw.js.gz.b64.aa ]; then
+            cat .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac \
+              | base64 -d | gunzip > arcade_games/js/night-ward.js
+            rm -f .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac
+          fi
           wc -c arcade_games/js/night-ward.js
 
       - name: Wire the new batch, the Horror genre and the Arcade button into the builders
@@ -95,34 +97,37 @@ jobs:
       - name: Make the cover
         run: |
           set -uo pipefail
-          python -m pip install --quiet pillow
-          python3 - <<'PY'
-          import io, urllib.request
-          from PIL import Image, ImageDraw
+          if [ ! -s play/covers/night-ward.jpg ]; then
+            python -m pip install --quiet pillow
+            python3 - <<'PY'
+            import io, urllib.request
+            from PIL import Image, ImageDraw
 
-          URL = ('https://www.codebuff.com/api/v1/generate-image/'
-                 'aa6f81b0-e8ee-4688-b63d-48ab0c460540.jpg')
-          try:
-              raw = urllib.request.urlopen(URL, timeout=60).read()
-              im = Image.open(io.BytesIO(raw)).convert('RGB')
-              print('cover: downloaded', im.size)
-          except Exception as exc:
-              print('cover: download failed, drawing one:', exc)
-              im = Image.new('RGB', (1184, 880), (6, 8, 12))
-              d = ImageDraw.Draw(im)
-              for i in range(60, 0, -1):
-                  k = i / 60
-                  w = int(1184 * k * 0.55)
-                  shade = int(14 + 60 * (1 - k))
-                  d.rectangle([592 - w // 2, 300 - 120 * (1 - k),
-                               592 + w // 2, 300 + 260 * k],
-                              fill=(shade, shade + 3, shade + 5))
-              d.rectangle([520, 120, 664, 560], fill=(30, 34, 38))
-              d.ellipse([572, 470, 612, 510], fill=(170, 20, 30))
-          im = im.resize((480, 360), Image.LANCZOS)
-          im.save('play/covers/night-ward.jpg', quality=86, optimize=True)
-          print('cover written')
-          PY
+            URL = ('https://www.codebuff.com/api/v1/generate-image/'
+                   'aa6f81b0-e8ee-4688-b63d-48ab0c460540.jpg')
+            try:
+                raw = urllib.request.urlopen(URL, timeout=60).read()
+                im = Image.open(io.BytesIO(raw)).convert('RGB')
+                print('cover: downloaded', im.size)
+            except Exception as exc:
+                print('cover: download failed, drawing one:', exc)
+                im = Image.new('RGB', (1184, 880), (6, 8, 12))
+                d = ImageDraw.Draw(im)
+                for i in range(60, 0, -1):
+                    k = i / 60
+                    w = int(1184 * k * 0.55)
+                    shade = int(14 + 60 * (1 - k))
+                    d.rectangle([592 - w // 2, 300 - 120 * (1 - k),
+                                 592 + w // 2, 300 + 260 * k],
+                                fill=(shade, shade + 3, shade + 5))
+                d.rectangle([520, 120, 664, 560], fill=(30, 34, 38))
+                d.ellipse([572, 470, 612, 510], fill=(170, 20, 30))
+            im = im.resize((480, 360), Image.LANCZOS)
+            im.save('play/covers/night-ward.jpg', quality=86, optimize=True)
+            print('cover written')
+            PY
+          fi
+          ls -l play/covers/night-ward.jpg
 
       - name: Keep both sitemaps complete and honestly dated
         run: python3 .github/scripts/pp_sitemap_dates.py
@@ -132,8 +137,7 @@ jobs:
           set -euo pipefail
           git config user.name "MD Nexa Bot"
           git config user.email "mdnexa9@gmail.com"
-          git add -A play/night-ward play/covers/night-ward.jpg play/index.html play/games.json \
-                  play/ratings.js sitemap.xml sitemap-games.xml arcade_games tools/build_catalog.py .github
+          git add -A play sitemap.xml sitemap-games.xml arcade_games tools .github
           if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
           git commit -m "Arcade batch 17: Night Ward, our own first-person horror game, plus a Horror genre [import-bot]"
           for i in 1 2 3 4 5; do
