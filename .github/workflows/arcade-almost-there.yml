@@ -1,0 +1,120 @@
+name: Arcade Almost There
+
+# Batch 14, one game: Almost There, a PS1-style psychological horror story by
+# Mehmet Baysal, MIT licensed and written as a single HTML file on three.js.
+# The run builds the author's own offline copy (three.js and the four fonts
+# vendored into the folder), installs it with its licence and a source note,
+# registers the game in the catalog and rebuilds the landing page and the arcade
+# index in a single run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-almost-there
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the source at the pinned commit and make the offline copy
+        run: python3 .github/import-almost-there.py
+
+      - name: Hook batch 14 into the page builder
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/build_all.py')
+          text = path.read_text(encoding='utf-8')
+          if 'import batch14' not in text:
+              text = text.replace('import batch13  # noqa: E402',
+                                  'import batch13  # noqa: E402\nimport batch14  # noqa: E402', 1)
+              text = text.replace('batch13.apply(build)',
+                                  'batch13.apply(build)\nbatch14.apply(build)', 1)
+              path.write_text(text, encoding='utf-8')
+              print('build_all.py hooked')
+          else:
+              print('build_all.py already hooked')
+          PY
+
+      - name: Register the game in the arcade catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          row = {
+              'title': 'Almost There',
+              'slug': 'almost-there',
+              'url': '/play/almost-there/',
+              'license': 'MIT',
+              'license_full': 'MIT \u2014 baysaI/almost-there',
+              'repo': 'https://github.com/baysaI/almost-there',
+              'author': 'Mehmet Baysal',
+              'category': 'action',
+              'score': 4.8,
+              'blurb': ('A free PS1-style psychological horror story we host here: five days in '
+                        'a house that keeps rearranging itself, and notes that never agree.'),
+              'own': True,
+          }
+          found = False
+          for i, g in enumerate(rows):
+              if g.get('slug') == 'almost-there':
+                  rows[i] = row
+                  found = True
+                  break
+          if not found:
+              rows.append(row)
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + chr(10), encoding='utf-8')
+          print('catalog row present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -3 /tmp/build_catalog.log
+          echo "pages rebuilt"
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/almost-there play/covers/almost-there.jpg play/index.html play/games.json \
+                  arcade_games/build_all.py arcade_games/batch14.py arcade_games/js/almost-there.js \
+                  .github/import-almost-there.py
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 14: Almost There, a PS1-style horror story hosted here [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
