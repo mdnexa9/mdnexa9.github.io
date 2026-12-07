@@ -1,1 +1,137 @@
-PLACEHOLDER_WF
+name: Arcade REGOLITH
+
+# Batch 15, one game: REGOLITH - The Silence at Anaxagoras by winch
+# (winchxyz/moon-rover), a lunar rover survey game in plain ES modules on a
+# vendored three.js, MIT licensed. The run copies the game exactly as shipped,
+# crops the card from the author's own screenshot, registers the game in the
+# catalog and rebuilds the landing page and the arcade index in a single run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-regolith
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the image tool the cover needs
+        run: python -m pip install --quiet pillow
+
+      - name: Fetch the source at the pinned commit
+        run: python3 .github/import-regolith.py
+
+      - name: Hook batch 15 into the page builder
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/build_all.py')
+          text = path.read_text(encoding='utf-8')
+          if 'import batch15' not in text:
+              text = text.replace('import batch14  # noqa: E402',
+                                  'import batch14  # noqa: E402\nimport batch15  # noqa: E402', 1)
+              text = text.replace('batch14.apply(build)',
+                                  'batch14.apply(build)\nbatch15.apply(build)', 1)
+              path.write_text(text, encoding='utf-8')
+              print('build_all.py hooked')
+          else:
+              print('build_all.py already hooked')
+          PY
+
+      - name: Teach the no-score list about regolith
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/no_scores.py')
+          text = path.read_text(encoding='utf-8')
+          old = "SLUGS = {'almost-there'}"
+          new = "SLUGS = {'almost-there', 'regolith'}"
+          if new in text:
+              print('no_scores.py already lists regolith')
+          elif old in text:
+              path.write_text(text.replace(old, new, 1), encoding='utf-8')
+              print('no_scores.py updated')
+          else:
+              raise SystemExit('no_scores.py: could not find the SLUGS line')
+          PY
+
+      - name: Register the game in the arcade catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          row = {
+              'title': 'REGOLITH',
+              'slug': 'regolith',
+              'url': '/play/regolith/',
+              'license': 'MIT',
+              'license_full': 'MIT \u2014 winchxyz/moon-rover',
+              'repo': 'https://github.com/winchxyz/moon-rover',
+              'author': 'winch',
+              'category': 'action',
+              'score': 4.7,
+              'blurb': ('A free 3D lunar rover survey game we host here: radar the ground, '
+                        'drill what it finds, and work out why the outpost went silent.'),
+              'own': True,
+          }
+          found = False
+          for i, g in enumerate(rows):
+              if g.get('slug') == 'regolith':
+                  rows[i] = row
+                  found = True
+                  break
+          if not found:
+              rows.append(row)
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + chr(10), encoding='utf-8')
+          print('catalog row present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -3 /tmp/build_catalog.log
+          echo "pages rebuilt"
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/regolith play/covers/regolith.jpg play/index.html play/games.json \
+                  arcade_games/build_all.py arcade_games/batch15.py arcade_games/js/regolith.js \
+                  arcade_games/no_scores.py .github/import-regolith.py
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 15: REGOLITH, a lunar rover survey game hosted here [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
