@@ -4,8 +4,8 @@
 Emberhold is not an import: one canvas, one script, and nothing to download. You
 stand in a ring of floor around the last burning reactor while husks, runners,
 spitters, brutes and weavers come at it in waves, and every fifth wave puts a
-Harrow on the field. Crates rotate the gun, the dash buys a way out, and the run
-ends when either you or the Ember stops burning.
+Harrow on the field. The crates rotate the gun, the dash buys a way out, and the
+run ends when either you or the Ember stops burning.
 
 Twin-stick on a computer (WASD plus the mouse), two thumbs on a phone (move left,
 aim and fire right) with a dash button, and every sound is synthesised in the
@@ -47,11 +47,11 @@ GAMES = [
         kicker='Action \u00b7 twin stick \u00b7 wave after wave',
         meta_title='Emberhold \u2014 a free twin-stick wave action game in the browser | MD Nexa',
         desc=('Emberhold is a free twin-stick action game that runs in the browser: hold the last '
-              'burning reactor through waves of husks, runners, spitters and brutes, rotate three '
+              'burning reactor through waves of husks, runners, spitters and brutes, swap four '
               'weapons from crates, dash out of a corner and take down the Harrow every fifth '
               'wave. WASD and mouse on a computer, two thumbs on a phone, no install, no account.'),
         og_title='Emberhold \u2014 hold the last light, wave after wave',
-        og_desc='A twin-stick wave action game around a burning reactor. Three weapons, a dash, and something big every fifth wave.',
+        og_desc='A twin-stick wave action game around a burning reactor. Four weapons, a dash, and something big every fifth wave.',
         h1='Emberhold',
         tagline='The reactor is the last warm thing left. Everything in the dark has decided it should stop burning.',
         meta=['1 player', 'WASD &amp; mouse or two thumbs', 'Action \u00b7 endless waves'],
