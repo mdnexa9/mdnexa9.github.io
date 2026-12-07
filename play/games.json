@@ -778,5 +778,18 @@
   "score": 4.6,
   "blurb": "A free 3D endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras.",
   "own": true
+ },
+ {
+  "title": "REGOLITH",
+  "slug": "regolith",
+  "url": "/play/regolith/",
+  "license": "MIT",
+  "license_full": "MIT — winchxyz/moon-rover",
+  "repo": "https://github.com/winchxyz/moon-rover",
+  "author": "winch",
+  "category": "action",
+  "score": 4.7,
+  "blurb": "A free 3D lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent.",
+  "own": true
  }
 ]
