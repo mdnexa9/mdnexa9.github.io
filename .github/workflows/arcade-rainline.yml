@@ -1,0 +1,116 @@
+name: Arcade Rainline
+
+# Batch 13, one game: Rainline, a drift racer in the rain by Marginsystems,
+# MIT licensed and written in TypeScript on three.js. The run installs the locked
+# dependencies, runs the author's own portal build (relative paths, one page),
+# keeps the models, textures, skies, music and fonts the game asks for, crops the
+# cover from the author's screenshot, registers the game in the catalog and
+# rebuilds the landing page and the arcade index in a single run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-rainline
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the image tool the cover crop needs
+        run: python -m pip install --quiet pillow
+
+      - name: Fetch the sources at the pinned commit, build and install the game
+        run: python3 .github/import-rainline.py
+
+      - name: Hook batch 13 into the page builder
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/build_all.py')
+          text = path.read_text(encoding='utf-8')
+          if 'import batch13' not in text:
+              text = text.replace('import batch12  # noqa: E402',
+                                  'import batch12  # noqa: E402\nimport batch13  # noqa: E402', 1)
+              text = text.replace('batch12.apply(build)',
+                                  'batch12.apply(build)\nbatch13.apply(build)', 1)
+              path.write_text(text, encoding='utf-8')
+              print('build_all.py hooked')
+          else:
+              print('build_all.py already hooked')
+          PY
+
+      - name: Register the game in the arcade catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          row = {
+              'title': 'Rainline',
+              'slug': 'rainline',
+              'url': '/play/rainline/',
+              'license': 'MIT',
+              'license_full': 'MIT \\u2014 marginsystems/rainline',
+              'repo': 'https://github.com/marginsystems/rainline',
+              'author': 'Marginsystems',
+              'category': 'racing',
+              'score': 4.9,
+              'blurb': ('A free 3D drift racer we host here: a wet coast road, night traffic, '
+                        'a handbrake that slides, and points for every second you hold it sideways.'),
+              'own': True,
+          }
+          found = False
+          for i, g in enumerate(rows):
+              if g.get('slug') == 'rainline':
+                  rows[i] = row
+                  found = True
+                  break
+          if not found:
+              rows.append(row)
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + '\\n', encoding='utf-8')
+          print('catalog row present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/rainline play/covers/rainline.jpg play/index.html play/games.json \
+                  arcade_games/build_all.py arcade_games/batch13.py arcade_games/js/rainline.js \
+                  .github/import-rainline.py
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 13: Rainline, a drift racer in the rain hosted here [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
