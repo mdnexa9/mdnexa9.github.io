@@ -1,0 +1,117 @@
+ef0c0'; x.shadowBlur = 14;
+      x.font = '800 26px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('SEND WAVE ' + wave, 360, BAR.y + 24);
+      x.shadowBlur = 0;
+      x.fillStyle = '#9fb4d8';
+      x.font = '600 19px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('auto in ' + Math.ceil(prepLeft) + 's   ·   +' + bonus + ' credits for sending now', 360, BAR.y + 46);
+    } else if (phase === 'wave') {
+      var left = enemies.length + spawnList.length;
+      x.fillStyle = '#ffb347';
+      x.font = '800 24px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('WAVE ' + wave + ' INCOMING', 360, BAR.y + 22);
+      x.fillStyle = '#9fb4d8';
+      x.font = '600 19px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText(left + ' process' + (left === 1 ? '' : 'es') + ' still on the trace', 360, BAR.y + 44);
+    } else {
+      x.fillStyle = '#ff5f6d';
+      x.font = '800 24px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('NODE DOWN', 360, BAR.y + 30);
+    }
+    x.restore();
+  }
+
+  function drawCards() {
+    for (var i = 0; i < ORDER.length; i++) {
+      var key = ORDER[i], b = TOWERS[key];
+      var r = { x: CARD_X0 + i * (CARD_W + CARD_GAP), y: CARD_Y, w: CARD_W, h: CARD_H };
+      var on = build === key;
+      var afford = credits >= b.cost;
+      x.save();
+      x.globalAlpha = afford ? 1 : 0.42;
+      x.fillStyle = on ? 'rgba(30,50,90,.95)' : 'rgba(12,20,38,.92)';
+      x.strokeStyle = on ? b.col : 'rgba(90,130,220,.3)';
+      x.lineWidth = on ? 3 : 2;
+      if (on) { x.shadowColor = b.col; x.shadowBlur = 18; }
+      round(x, r.x, r.y, r.w, r.h, 16); x.fill(); x.stroke();
+      x.shadowBlur = 0;
+
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = b.col;
+      x.font = '800 20px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText(b.name, r.x + r.w / 2, r.y + 26);
+
+      // little icon
+      x.save();
+      x.translate(r.x + r.w / 2, r.y + 66);
+      x.strokeStyle = b.col; x.fillStyle = b.col; x.lineWidth = 2.5;
+      if (key === 'pulse') {
+        x.beginPath(); x.arc(0, 0, 12, 0, Math.PI * 2); x.fill();
+        x.fillRect(10, -4, 20, 8);
+      } else if (key === 'arc') {
+        x.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var a = k / 6 * Math.PI * 2 - Math.PI / 2;
+          x.lineTo(Math.cos(a) * 13, Math.sin(a) * 13);
+        }
+        x.closePath(); x.fill();
+      } else if (key === 'frost') {
+        for (k = 0; k < 3; k++) { x.rotate(Math.PI / 3); x.fillRect(-3, -14, 6, 28); }
+      } else {
+        x.fillRect(-22, -3, 44, 6);
+        x.fillRect(16, -8, 6, 16);
+      }
+      x.restore();
+
+      x.fillStyle = afford ? '#e9f2ff' : '#8b98b8';
+      x.font = '800 19px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText(b.cost + ' cr', r.x + r.w / 2, r.y + 104);
+      x.fillStyle = '#7d8db0';
+      x.font = '600 15px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText(b.role, r.x + r.w / 2, r.y + 130);
+      x.fillStyle = 'rgba(120,160,240,.18)';
+      x.font = '700 13px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('KEY ' + (i + 1), r.x + r.w / 2, r.y + 154);
+      x.restore();
+    }
+  }
+
+  function drawPanel() {
+    var tw = gridTowers[sel.r][sel.c];
+    if (!tw) { sel = null; return; }
+    var b = TOWERS[tw.type], st = stats(tw);
+    x.save();
+    x.fillStyle = 'rgba(12,20,38,.96)';
+    x.strokeStyle = b.col; x.lineWidth = 2;
+    x.shadowColor = b.col; x.shadowBlur = 16;
+    round(x, 36, CARD_Y, 648, CARD_H, 18); x.fill(); x.stroke();
+    x.shadowBlur = 0;
+
+    x.textBaseline = 'middle'; x.textAlign = 'left';
+    x.fillStyle = b.col;
+    x.font = '800 24px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(b.name + '  ·  LEVEL ' + tw.lv + (tw.lv === 3 ? '  (MAX)' : ''), 62, CARD_Y + 34);
+    x.fillStyle = '#9fb4d8';
+    x.font = '600 17px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText('damage ' + Math.round(st.dmg) + '   ·   ' + (st.rate).toFixed(2) + ' shots/s   ·   range ' +
+               Math.round(st.range / CELL * 10) / 10 + ' cells', 62, CARD_Y + 66);
+
+    var uc = upCost(tw), canUp = tw.lv < 3 && credits >= uc;
+    x.globalAlpha = canUp ? 1 : 0.45;
+    x.fillStyle = canUp ? b.col : '#26324c';
+    round(x, 62, CARD_Y + 92, 276, 60, 14); x.fill();
+    x.fillStyle = canUp ? '#04101a' : '#8b98b8';
+    x.textAlign = 'center';
+    x.font = '800 21px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText(tw.lv === 3 ? 'FULLY UPGRADED' : 'UPGRADE  ' + uc + ' cr', 200, CARD_Y + 123);
+    x.globalAlpha = 1;
+
+    x.fillStyle = '#26324c';
+    round(x, 352, CARD_Y + 92, 180, 60, 14); x.fill();
+    x.fillStyle = '#c9d6f0';
+    x.font = '800 20px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.fillText('SELL  ' + sellValue(tw) + ' cr', 442, CARD_Y + 123);
+
+    x.fillStyle = '#26324c';
+    round(x, 546, CARD_Y + 92, 112, 60, 14); x.fill();
+    x.fillStyle = '#c
