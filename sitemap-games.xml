@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/emberhold/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -249,6 +249,12 @@
   <url>
     <loc>https://mdnexa.online/play/night-ward/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/node-nine/</loc>
+    <lastmod></lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

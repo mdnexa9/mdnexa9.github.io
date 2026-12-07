@@ -830,5 +830,18 @@
   "score": 4.7,
   "blurb": "Hold the last burning reactor through endless waves: three weapons, a dash, and a Harrow every fifth wave.",
   "own": true
+ },
+ {
+  "title": "Node Nine",
+  "slug": "node-nine",
+  "url": "/play/node-nine/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "strategy",
+  "score": 4.7,
+  "blurb": "A neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming.",
+  "own": true
  }
 ]

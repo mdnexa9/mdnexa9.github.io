@@ -726,7 +726,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/emberhold/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/emberhold/"/>
@@ -915,6 +915,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/night-ward/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/night-ward/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/node-nine/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/node-nine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/node-nine/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/orb-island/</loc>
