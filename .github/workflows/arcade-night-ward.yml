@@ -1,0 +1,143 @@
+name: Arcade Night Ward
+
+# Batch 17, one game: Night Ward, our own first-person horror game (a raycast
+# ward generated per run, four fuses, a Matron who hunts by sound), plus the
+# Horror genre on the arcade index and a small always-visible Arcade button on
+# every play screen. The run restores the game source, patches the builder,
+# rebuilds every page, regenerates both sitemaps and commits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-night-ward
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore the game source
+        run: |
+          set -euo pipefail
+          base64 -d .github/nw.js.gz.b64 | gunzip > arcade_games/js/night-ward.js
+          rm .github/nw.js.gz.b64
+          wc -c arcade_games/js/night-ward.js
+
+      - name: Wire the new batch, the Horror genre and the Arcade button into the builders
+        run: python3 .github/patch-night-ward.py
+
+      - name: Register Night Ward in the catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          for g in rows:
+              if g.get('slug') == 'almost-there':
+                  g['category'] = 'horror'
+          row = {
+              'title': 'Night Ward',
+              'slug': 'night-ward',
+              'url': '/play/night-ward/',
+              'license': 'MD Nexa',
+              'license_full': 'Our own code',
+              'repo': '',
+              'author': 'MD Nexa',
+              'category': 'horror',
+              'score': 4.7,
+              'blurb': ('Our first-person horror ward: four fuses in the dark, a lift that '
+                        'needs them all, and a Matron who hears you run.'),
+              'own': True,
+          }
+          found = False
+          for i, g in enumerate(rows):
+              if g.get('slug') == 'night-ward':
+                  rows[i] = row
+                  found = True
+                  break
+          if not found:
+              rows.append(row)
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + chr(10),
+                          encoding='utf-8')
+          print('catalog row present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -12 /tmp/build_catalog.log
+          echo "pages rebuilt"
+
+      - name: Make the cover
+        run: |
+          set -uo pipefail
+          python -m pip install --quiet pillow
+          python3 - <<'PY'
+          import io, urllib.request
+          from PIL import Image, ImageDraw
+
+          URL = ('https://www.codebuff.com/api/v1/generate-image/'
+                 'aa6f81b0-e8ee-4688-b63d-48ab0c460540.jpg')
+          try:
+              raw = urllib.request.urlopen(URL, timeout=60).read()
+              im = Image.open(io.BytesIO(raw)).convert('RGB')
+              print('cover: downloaded', im.size)
+          except Exception as exc:
+              print('cover: download failed, drawing one:', exc)
+              im = Image.new('RGB', (1184, 880), (6, 8, 12))
+              d = ImageDraw.Draw(im)
+              for i in range(60, 0, -1):
+                  k = i / 60
+                  w = int(1184 * k * 0.55)
+                  shade = int(14 + 60 * (1 - k))
+                  d.rectangle([592 - w // 2, 300 - 120 * (1 - k),
+                               592 + w // 2, 300 + 260 * k],
+                              fill=(shade, shade + 3, shade + 5))
+              d.rectangle([520, 120, 664, 560], fill=(30, 34, 38))
+              d.ellipse([572, 470, 612, 510], fill=(170, 20, 30))
+          im = im.resize((480, 360), Image.LANCZOS)
+          im.save('play/covers/night-ward.jpg', quality=86, optimize=True)
+          print('cover written')
+          PY
+
+      - name: Keep both sitemaps complete and honestly dated
+        run: python3 .github/scripts/pp_sitemap_dates.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play/night-ward play/covers/night-ward.jpg play/index.html play/games.json \
+                  play/ratings.js sitemap.xml sitemap-games.xml arcade_games tools/build_catalog.py .github
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 17: Night Ward, our own first-person horror game, plus a Horror genre [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
