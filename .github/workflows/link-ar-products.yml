@@ -1,0 +1,30 @@
+name: link-ar-products
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wire the Arabic pages in
+        run: python3 .sync/link_ar_products.py
+      - name: Commit
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add sitemap.xml ar/store/index.html ar/products/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Sitemap, Arabic store list and Arabic products page: link the three new product pages"
+          git push
+      - name: Remove the payload
+        run: |
+          git rm -r --quiet .sync
+          rm -f .github/workflows/link-ar-products.yml
+          git add -A
+          git commit -m "chore: drop link payload"
+          git push
