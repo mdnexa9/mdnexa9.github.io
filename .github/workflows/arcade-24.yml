@@ -1,0 +1,27 @@
+name: Arcade batch 24
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch batch sources
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/b24.tgz "https://filebin.net/b24x1796683638/b24.tgz"
+          echo "09bfb146834fa96b28bf3db39da1aea7f987c9eec2d07876541c39e11e0da45b  /tmp/b24.tgz" | sha256sum -c -
+          tar -xzf /tmp/b24.tgz -C .
+          ls -l arcade_games/js .github/b24.sh
+      - name: Build, verify and publish
+        run: bash .github/b24.sh
