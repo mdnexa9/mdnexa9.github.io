@@ -90,6 +90,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
 .ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
 .ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pactions{margin-inline-start:auto;display:flex;gap:8px}
@@ -193,6 +201,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body class="playbody wide" style="--a:#7fd7ff;--b:#c58bff">
 <div class="pbar">
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
   <a class="pback" href="https://mdnexa.online/play/voidsea/" aria-label="Back to the game page">←</a>
   <div class="ptitle">Voidsea Odyssey <s>Open source · MIT · hosted here</s></div>
   <div class="pactions">
@@ -208,6 +217,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       <div>Credits<b id="score">0</b></div>
   </div>
   <div class="pstage bx">
+  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
     <style>
 .pstage.bx{background:#05040c;border-radius:22px;overflow:hidden}
 .bx-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#05040c}

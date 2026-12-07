@@ -13,6 +13,9 @@
 <meta property="og:description" content="Drop the block, keep the overlap, chase perfect hits. One tap is all it takes.">
 <meta property="og:url" content="https://mdnexa.online/play/neon-stack/">
 <meta property="og:image" content="https://mdnexa.online/play/covers/neon-stack.jpg">
+<meta property="og:image:alt" content="Neon Stack gameplay screenshot">
+<meta name="twitter:description" content="Drop the block, keep the overlap, chase perfect hits. One tap is all it takes.">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image:width" content="480">
 <meta property="og:image:height" content="480">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,6 +98,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
 .ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
 .ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pactions{margin-inline-start:auto;display:flex;gap:8px}
@@ -186,6 +197,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Neon Stack", "url": "https://mdnexa.online/play/neon-stack/", "description": "Neon Stack is a free one-tap tower game by MD Nexa: drop each sliding block on the one below, keep as much overlap as you can, and land perfect hits for a combo. No install, no account, phone and desktop.", "genre": ["Arcade", "Puzzle"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/neon-stack.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Neon Stack free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no account, no install, and it plays in any modern browser on the phone or the desktop."}}, {"@type": "Question", "name": "Why does the tower get thinner?", "acceptedAnswer": {"@type": "Answer", "text": "The part of a block that hangs over the edge is cut away, so a mistimed drop permanently narrows the tower and makes the next one harder."}}, {"@type": "Question", "name": "Can I play with the keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Space or the down arrow drops the block, and Enter starts a new tower."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Arcade", "item": "https://mdnexa.online/play/"}, {"@type": "ListItem", "position": 3, "name": "Neon Stack", "item": "https://mdnexa.online/play/neon-stack/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to play Neon Stack", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Step 1", "text": "Drop: tap anywhere on the board, click, or press Space. The block falls where it is."}, {"@type": "HowToStep", "position": 2, "name": "Step 2", "text": "Overlap: the part that lands on the tower stays; anything past the edge is cut off for good."}, {"@type": "HowToStep", "position": 3, "name": "Step 3", "text": "Perfect: land within a hair of the block below and the tower keeps its full width, plus a combo."}]}</script>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
 </head>
 <body style="--a:#4ade80;--b:#38bdf8">

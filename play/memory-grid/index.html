@@ -13,6 +13,9 @@
 <meta property="og:description" content="Flip two cards at a time in a glowing 3D vault. Fewer moves and less time means a higher score.">
 <meta property="og:url" content="https://mdnexa.online/play/memory-grid/">
 <meta property="og:image" content="https://mdnexa.online/play/covers/memory-grid.jpg">
+<meta property="og:image:alt" content="Memory Grid 3D gameplay screenshot">
+<meta name="twitter:description" content="Flip two cards at a time in a glowing 3D vault. Fewer moves and less time means a higher score.">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image:width" content="480">
 <meta property="og:image:height" content="480">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,6 +98,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
 .ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
 .ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pactions{margin-inline-start:auto;display:flex;gap:8px}
@@ -186,6 +197,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Memory Grid 3D", "url": "https://mdnexa.online/play/memory-grid/", "description": "Memory Grid 3D is a free 3D memory matching game by MD Nexa: sixteen neon cards float in a vault in real perspective, eight pairs to find. Clear the board in as few moves and as little time as you can, and beat your best score. No install, no account, works on phone, tablet and laptop.", "genre": ["Puzzle", "Memory"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/memory-grid.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Memory Grid 3D free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free, no account, no install. It runs in the browser on phone, tablet and laptop, and the board fits the screen you are on."}}, {"@type": "Question", "name": "Is the 3D board just decoration?", "acceptedAnswer": {"@type": "Answer", "text": "It is real perspective: the grid tips toward your pointer or finger, and the cards turn in depth. The game itself is a fair four-by-four memory grid, and the tilt is switched off for touch screens and reduced-motion settings."}}, {"@type": "Question", "name": "How is the score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "You start at 1000 points; each move costs 14, each second costs 4, and your longest run of pairs without a miss adds 15 per pair. The floor is 80, so a fast, clean round scores highest."}}, {"@type": "Question", "name": "Does it keep my best score?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The best score is stored on your own device, so it survives a reload without an account."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Arcade", "item": "https://mdnexa.online/play/"}, {"@type": "ListItem", "position": 3, "name": "Memory Grid 3D", "item": "https://mdnexa.online/play/memory-grid/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to play Memory Grid 3D", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Step 1", "text": "Flip: tap or click a card, or move the focus with the arrow keys and press Enter. Two cards are open at a time."}, {"@type": "HowToStep", "position": 2, "name": "Step 2", "text": "Match: a pair stays face up with a burst of colour. A miss shakes both cards and turns them back after a moment."}, {"@type": "HowToStep", "position": 3, "name": "Step 3", "text": "Score: the round ends when all eight pairs are found. Every move, every second and your longest streak decide the points."}]}</script>
 <script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
 </head>
 <body style="--a:#7b6bff;--b:#38e8ff">
