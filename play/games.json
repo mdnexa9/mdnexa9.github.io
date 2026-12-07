@@ -739,5 +739,18 @@
   "score": 4.8,
   "blurb": "A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.",
   "own": true
+ },
+ {
+  "title": "Rainline",
+  "slug": "rainline",
+  "url": "/play/rainline/",
+  "license": "MIT",
+  "license_full": "MIT — marginsystems/rainline",
+  "repo": "https://github.com/marginsystems/rainline",
+  "author": "Marginsystems",
+  "category": "racing",
+  "score": 4.9,
+  "blurb": "A free 3D drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways.",
+  "own": true
  }
 ]
