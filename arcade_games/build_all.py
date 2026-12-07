@@ -35,6 +35,7 @@ import games_batch5  # noqa: E402
 import hexapipes3d  # noqa: E402
 import kilnheart  # noqa: E402
 import memory3d  # noqa: E402
+import no_scores  # noqa: E402
 import pelican3d  # noqa: E402
 import play_layout  # noqa: E402
 import play_size  # noqa: E402
@@ -67,5 +68,6 @@ play_size.apply(build)
 
 if __name__ == '__main__':
     build.main()
+    no_scores.apply(build)
     play_layout.enhance(build)
     play_ui.enhance(build)
