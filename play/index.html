@@ -87,6 +87,10 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .chip:hover{border-color:#33405e;color:#fff}
 .chip[aria-pressed="true"]{background:#eef1f9;color:#05060c;border-color:#eef1f9}
 .chip[aria-pressed="true"] b{color:#4a536b}
+.gl{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0;font-size:12.5px}
+.gl a{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}
+.gl a:hover{border-color:#3d4d78;color:#fff}
+.gl b{color:#6f7a96;font-weight:600;margin-inline-start:4px}
 .group{margin:30px 0 0;content-visibility:auto;contain-intrinsic-size:auto 720px}
 .group[hidden]{display:none}
 .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}
@@ -202,10 +206,11 @@ footer a{color:#9fb0ff}
 <button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>75</b></button>
 <button class="chip" data-cat="action" type="button">Action & reflex<b>22</b></button><button class="chip" data-cat="shooter" type="button">Shooters<b>6</b></button><button class="chip" data-cat="platformer" type="button">Platformers<b>3</b></button><button class="chip" data-cat="racing" type="button">Racing<b>9</b></button><button class="chip" data-cat="horror" type="button">Horror<b>1</b></button><button class="chip" data-cat="puzzle" type="button">Puzzles<b>10</b></button><button class="chip" data-cat="strategy" type="button">Strategy & simulation<b>7</b></button><button class="chip" data-cat="match3" type="button">Match-3<b>1</b></button><button class="chip" data-cat="rhythm" type="button">Rhythm & music<b>1</b></button><button class="chip" data-cat="stealth" type="button">Stealth & tactics<b>1</b></button><button class="chip" data-cat="rpg" type="button">RPG & roguelike<b>3</b></button><button class="chip" data-cat="cards" type="button">Cards & board<b>1</b></button><button class="chip" data-cat="idle" type="button">Idle & clicker<b>1</b></button><button class="chip" data-cat="trivia" type="button">Trivia & quiz<b>1</b></button><button class="chip" data-cat="tower" type="button">Tower defence<b>1</b></button><button class="chip" data-cat="territory" type="button">Territory<b>1</b></button><button class="chip" data-cat="merge" type="button">Merge<b>1</b></button><button class="chip" data-cat="runner" type="button">Runners<b>1</b></button><button class="chip" data-cat="tycoon" type="button">Tycoons<b>1</b></button><button class="chip" data-cat="sports" type="button">Sports<b>3</b></button>
 </div>
+<div class="gl" aria-label="Browse by genre"><a href="/play/action-games/">Action & reflex <b>22</b></a><a href="/play/shooting-games/">Shooters <b>6</b></a><a href="/play/platform-games/">Platformers <b>3</b></a><a href="/play/racing-games/">Racing <b>9</b></a><a href="/play/horror-games/">Horror <b>1</b></a><a href="/play/puzzle-games/">Puzzles <b>10</b></a><a href="/play/strategy-games/">Strategy & simulation <b>7</b></a><a href="/play/match-3-games/">Match-3 <b>1</b></a><a href="/play/music-games/">Rhythm & music <b>1</b></a><a href="/play/stealth-games/">Stealth & tactics <b>1</b></a><a href="/play/rpg-games/">RPG & roguelike <b>3</b></a><a href="/play/card-games/">Cards & board <b>1</b></a><a href="/play/idle-games/">Idle & clicker <b>1</b></a><a href="/play/trivia-games/">Trivia & quiz <b>1</b></a><a href="/play/tower-defence-games/">Tower defence <b>1</b></a><a href="/play/territory-games/">Territory <b>1</b></a><a href="/play/merge-games/">Merge <b>1</b></a><a href="/play/runner-games/">Runners <b>1</b></a><a href="/play/tycoon-games/">Tycoons <b>1</b></a><a href="/play/sports-games/">Sports <b>3</b></a></div>
 </div>
 
 <div id="games"><section class="group" data-cat="action">
-<div class="group-head"><h2>Action & reflex</h2><span>22 games</span></div>
+<div class="group-head"><h2><a href="/play/action-games/">Action & reflex</a></h2><span>22 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#4ed5ff" data-name="neon vortex action &amp; reflex our 3d tunnel runner: spin around the inside of a neon tube, thread the gaps, catch orbs and keep the speed climbing." data-cat="action" data-score="4.8">
 <a class="cover" href="/play/neon-vortex/" aria-label="Play Neon Vortex">
@@ -519,7 +524,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="shooter">
-<div class="group-head"><h2>Shooters</h2><span>6 games</span></div>
+<div class="group-head"><h2><a href="/play/shooting-games/">Shooters</a></h2><span>6 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff5fd2" data-name="ring battle shooters a 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back." data-cat="shooter" data-score="4.6">
 <a class="cover" href="/play/ring-battle/" aria-label="Play Ring Battle">
@@ -609,7 +614,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="platformer">
-<div class="group-head"><h2>Platformers</h2><span>3 games</span></div>
+<div class="group-head"><h2><a href="/play/platform-games/">Platformers</a></h2><span>3 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff8a4c" data-name="neon runner platformers a rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones." data-cat="platformer" data-score="4.7">
 <a class="cover" href="/play/neon-runner/" aria-label="Play Neon Runner">
@@ -657,7 +662,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="racing">
-<div class="group-head"><h2>Racing</h2><span>9 games</span></div>
+<div class="group-head"><h2><a href="/play/racing-games/">Racing</a></h2><span>9 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ffb454" data-name="rainline racing a free 3d drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways." data-cat="racing" data-score="4.9">
 <a class="cover" href="/play/rainline/" aria-label="Play Rainline">
@@ -789,7 +794,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="horror">
-<div class="group-head"><h2>Horror</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/horror-games/">Horror</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff4d6d" data-name="night ward horror our first-person horror ward: four fuses in the dark, a lift that needs them all, and a matron who hears you run." data-cat="horror" data-score="4.7">
 <a class="cover" href="/play/night-ward/" aria-label="Play Night Ward">
@@ -809,7 +814,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="puzzle">
-<div class="group-head"><h2>Puzzles</h2><span>10 games</span></div>
+<div class="group-head"><h2><a href="/play/puzzle-games/">Puzzles</a></h2><span>10 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#b79bff" data-name="memory grid 3d puzzles sixteen neon cards in a 3d vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can." data-cat="puzzle" data-score="4.7">
 <a class="cover" href="/play/memory-grid/" aria-label="Play Memory Grid 3D">
@@ -955,7 +960,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="strategy">
-<div class="group-head"><h2>Strategy & simulation</h2><span>7 games</span></div>
+<div class="group-head"><h2><a href="/play/strategy-games/">Strategy & simulation</a></h2><span>7 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#5be3c5" data-name="little city strategy &amp; simulation a free hand-drawn 3d city builder we host here: place a few blocks and they turn into a town, then people move in and live there." data-cat="strategy" data-score="4.9">
 <a class="cover" href="/play/littlecity/" aria-label="Play Little City">
@@ -1059,7 +1064,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="match3">
-<div class="group-head"><h2>Match-3</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/match-3-games/">Match-3</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#c2f56b" data-name="prismfall match-3 a match-3 game with real cascades: six levels, burst gems, prisms that clear a colour, and a move limit that bites." data-cat="match3" data-score="4.8">
 <a class="cover" href="/play/prismfall/" aria-label="Play Prismfall">
@@ -1079,7 +1084,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="rhythm">
-<div class="group-head"><h2>Rhythm & music</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/music-games/">Rhythm & music</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff6fb5" data-name="beatline rhythm &amp; music a four-lane rhythm game where the chart is the melody: three tracks, two difficulties, and music synthesised as you play." data-cat="rhythm" data-score="4.8">
 <a class="cover" href="/play/beatline/" aria-label="Play Beatline">
@@ -1099,7 +1104,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="stealth">
-<div class="group-head"><h2>Stealth & tactics</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/stealth-games/">Stealth & tactics</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#7ef0c0" data-name="gloam stealth &amp; tactics a top-down stealth game where lantern light stops at walls and shrinks in shadow: three floors, two sigils, one door." data-cat="stealth" data-score="4.8">
 <a class="cover" href="/play/gloam/" aria-label="Play Gloam">
@@ -1119,7 +1124,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="rpg">
-<div class="group-head"><h2>RPG & roguelike</h2><span>3 games</span></div>
+<div class="group-head"><h2><a href="/play/rpg-games/">RPG & roguelike</a></h2><span>3 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#a98bff" data-name="the lost storm rpg &amp; roguelike a free isometric 3d action rpg we host here: click to move and fight, spend a skill point, and walk into a world with its own weather." data-cat="rpg" data-score="4.8">
 <a class="cover" href="/play/loststorm/" aria-label="Play The Lost Storm">
@@ -1167,7 +1172,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="cards">
-<div class="group-head"><h2>Cards & board</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/card-games/">Cards & board</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#7b8cf8" data-name="vellum cards &amp; board a deckbuilding card duel: nine fights against ink, three energy a turn, and one new card after every win." data-cat="cards" data-score="4.8">
 <a class="cover" href="/play/vellum/" aria-label="Play Vellum">
@@ -1187,7 +1192,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="idle">
-<div class="group-head"><h2>Idle & clicker</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/idle-games/">Idle & clicker</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#8ef0c0" data-name="foundry idle &amp; clicker an idle game with eight machines, a tap upgrade and ore that keeps arriving while the page is closed." data-cat="idle" data-score="4.7">
 <a class="cover" href="/play/foundry/" aria-label="Play Foundry">
@@ -1207,7 +1212,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="trivia">
-<div class="group-head"><h2>Trivia & quiz</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/trivia-games/">Trivia & quiz</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#f0c26a" data-name="trivault trivia &amp; quiz a daily trivia run: five questions, the same five for everyone, twenty seconds each and a result you can paste into a group chat." data-cat="trivia" data-score="4.9">
 <a class="cover" href="/play/trivault/" aria-label="Play Trivault">
@@ -1227,7 +1232,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="tower">
-<div class="group-head"><h2>Tower defence</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/tower-defence-games/">Tower defence</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#8ef0c0" data-name="rampart tower defence tower defence on one fixed road: twelve waves, three towers, two upgrades each and a boss with four thousand hit points." data-cat="tower" data-score="4.8">
 <a class="cover" href="/play/rampart/" aria-label="Play Rampart">
@@ -1247,7 +1252,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="territory">
-<div class="group-head"><h2>Territory</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/territory-games/">Territory</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#4ef0c0" data-name="inklands territory claim the map against three bots: close a loop of ink and the ground inside it is yours, but any line you touch bursts you." data-cat="territory" data-score="4.8">
 <a class="cover" href="/play/inklands/" aria-label="Play Inklands">
@@ -1267,7 +1272,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="merge">
-<div class="group-head"><h2>Merge</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/merge-games/">Merge</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#ffdd7a" data-name="doubloon merge a merge puzzle with twelve ranks of coin, a board that fills as you climb and a multiplier for merging fast." data-cat="merge" data-score="4.7">
 <a class="cover" href="/play/doubloon/" aria-label="Play Doubloon">
@@ -1287,7 +1292,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="runner">
-<div class="group-head"><h2>Runners</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/runner-games/">Runners</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#ffb35e" data-name="riftjump runners a one-button runner: hold for a higher jump, tap again in the air, and clear broken islands while the speed climbs." data-cat="runner" data-score="4.7">
 <a class="cover" href="/play/riftjump/" aria-label="Play Riftjump">
@@ -1307,7 +1312,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="tycoon">
-<div class="group-head"><h2>Tycoons</h2><span>1 game</span></div>
+<div class="group-head"><h2><a href="/play/tycoon-games/">Tycoons</a></h2><span>1 game</span></div>
 <div class="grid">
 <article class="card" style="--c:#ff9ad0" data-name="kiosk tycoons a three-minute shop tycoon: serve the queue before it loses patience, then spend the tips on tills, a menu, a barista and a sign." data-cat="tycoon" data-score="4.7">
 <a class="cover" href="/play/kiosk/" aria-label="Play Kiosk">
@@ -1327,7 +1332,7 @@ footer a{color:#9fb0ff}
 </section>
 
 <section class="group" data-cat="sports">
-<div class="group-head"><h2>Sports</h2><span>3 games</span></div>
+<div class="group-head"><h2><a href="/play/sports-games/">Sports</a></h2><span>3 games</span></div>
 <div class="grid">
 <article class="card" style="--c:#ffd166" data-name="classic pool sports an open-source eight-ball table we host here: real cue physics, spin you can put on the ball, and a computer opponent that clears a table if you leave it one." data-cat="sports" data-score="4.5">
 <a class="cover" href="/play/classic-pool/" aria-label="Play Classic Pool">

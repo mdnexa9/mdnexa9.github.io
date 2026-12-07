@@ -27,6 +27,7 @@ PLAY = ROOT / "play"
 AR = ROOT / "ar" / "play"
 BASE = "https://mdnexa.online"
 sys.path.insert(0, str(ROOT / "arcade_games"))
+from genres import CATS as GENRE_CATS  # noqa: E402
 from i18n_ar import GAMES as AR_GAMES, GENRES  # noqa: E402
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
@@ -69,6 +70,10 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .chip b{color:#7c87a4;font-weight:600;font-size:11.5px;margin-inline-start:5px}
 .chip[aria-pressed="true"]{background:#eef1f9;color:#05060c;border-color:#eef1f9}
 .chip[aria-pressed="true"] b{color:#4a536b}
+.gl{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0;font-size:12.5px}
+.gl a{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}
+.gl a:hover{border-color:#3d4d78;color:#fff}
+.gl b{color:#6f7a96;font-weight:600;margin-inline-start:4px}
 .group{margin:28px 0 0}
 .group[hidden]{display:none}
 .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 14px}
@@ -119,6 +124,14 @@ footer a{color:#9fb0ff}
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def ar_count(n):
+    if n == 1:
+        return "لعبة واحدة"
+    if 2 <= n <= 10:
+        return "%d ألعاب" % n
+    return "%d لعبة" % n
 
 
 def head(*, title, desc, keywords, canonical, alts, ld, image):
@@ -174,9 +187,13 @@ def index_page(rows):
     for k in cats:
         group = sorted((g for g in rows if g["category"] == k), key=lambda g: -g["score"])
         sections.append(
-            '<section class="group" data-cat="%s"><div class="group-head"><h2>%s</h2>'
-            '<span>%d لعبة</span></div><div class="grid">%s</div></section>'
-            % (k, GENRES[k], len(group), "".join(card(g) for g in group)))
+            '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
+            '<span>%s</span></div><div class="grid">%s</div></section>'
+            % (k, GENRE_CATS[k][0], GENRES[k], ar_count(len(group)), "".join(card(g) for g in group)))
+    genre_row = "".join(
+        '<a href="/ar/play/%s/">%s <b>%d</b></a>'
+        % (GENRE_CATS[k][0], GENRES[k], sum(1 for g in rows if g["category"] == k))
+        for k in cats if k in GENRE_CATS)
 
     ld = [{
         "@context": "https://schema.org", "@type": "CollectionPage",
@@ -228,7 +245,7 @@ def index_page(rows):
 <div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
 <button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
-</div></div>
+</div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
 
 <div id="list">{''.join(sections)}</div>
 <p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل».</p>
@@ -311,7 +328,7 @@ def game_page(g, rows):
 <section class="hero-game">
 <div class="art"><div class="inner"><img src="/play/covers/{slug}.jpg" alt="{esc(name)} — لقطة من اللعبة" width="480" height="480" fetchpriority="high"></div></div>
 <div>
-<p class="eyebrow"><i></i>{esc(genre)} · مجانية بالكامل</p>
+<p class="eyebrow"><i></i><a href="/ar/play/{GENRE_CATS[g['category']][0]}/" style="color:inherit">{esc(genre)}</a> · مجانية بالكامل</p>
 <h1>{esc(name)}</h1>
 <p class="tagline">{esc(blurb)}</p>
 <div class="cta"><a class="btn" href="{play}">العب الآن <span>▶</span></a></div>

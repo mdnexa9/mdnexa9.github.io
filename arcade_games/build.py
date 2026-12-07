@@ -280,6 +280,14 @@ def render(g):
     tips = '\n        '.join('<li>%s</li>' % i for i in g['tips'])
     faq_html = '\n        '.join('<p><b>%s</b>%s</p>' % (q, a) for q, a in g['faq'])
     meta_li = '\n        '.join('<li>%s</li>' % m for m in g['meta'])
+    genre_li = ''
+    genre_foot = ''
+    if g.get('category'):
+        import genres
+        _slug, _label, _ = genres.CATS[g['category']]
+        genre_li = ('<li><a href="/play/%s/" style="color:var(--a)">%s</a></li>'
+                    % (_slug, _label))
+        genre_foot = ' · <a href="/play/%s/">%s</a>' % (_slug, _label)
 
     cat_words = ' '.join(g['genre'] if isinstance(g['genre'], list) else [g['genre']])
     keywords = ', '.join([
@@ -349,6 +357,7 @@ def render(g):
         <p class="free"><b>Free</b> · no install<br>no account · phone &amp; desktop</p>
       </div>
       <ul class="meta">
+        {genre_li}
         {meta_li}
       </ul>
       <div class="ratebox">
@@ -400,7 +409,7 @@ def render(g):
 
 <footer class="site">
   {g['footer']}<br>
-  <a href="/play/">{g['all_games']}</a> · <a href="/play/{slug}/play/">{g['play_label']}</a>
+  <a href="/play/">{g['all_games']}</a> · <a href="/play/{slug}/play/">{g['play_label']}</a>{genre_foot}
   · <a href="/ar/play/{slug}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 

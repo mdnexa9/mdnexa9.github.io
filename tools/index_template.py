@@ -94,6 +94,10 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .chip:hover{{border-color:#33405e;color:#fff}}
 .chip[aria-pressed="true"]{{background:#eef1f9;color:#05060c;border-color:#eef1f9}}
 .chip[aria-pressed="true"] b{{color:#4a536b}}
+.gl{{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0;font-size:12.5px}}
+.gl a{{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}}
+.gl a:hover{{border-color:#3d4d78;color:#fff}}
+.gl b{{color:#6f7a96;font-weight:600;margin-inline-start:4px}}
 .group{{margin:30px 0 0;content-visibility:auto;contain-intrinsic-size:auto 720px}}
 .group[hidden]{{display:none}}
 .group-head{{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}}
@@ -180,6 +184,7 @@ footer a{{color:#9fb0ff}}
 <button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>{total}</b></button>
 {chips}
 </div>
+<div class="gl" aria-label="Browse by genre">{genres}</div>
 </div>
 
 <div id="games">{sections}</div>

@@ -9,10 +9,13 @@ The page template lives in tools/index_template.py.
 import html
 import json
 import pathlib
+import sys
 
 from index_template import TEMPLATE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "arcade_games"))
+from genres import CATS as GENRE_CATS  # noqa: E402
 PLAY = ROOT / "play"
 BASE = "https://mdnexa.online"
 # Games retired from the arcade (see arcade_games/retire.py). They are dropped
@@ -77,6 +80,11 @@ def main():
     chips = "".join(
         f'<button class="chip" data-cat="{k}" type="button">{label}<b>{chip_counts[k]}</b></button>'
         for k, label in cats)
+    # Genre hubs: real landing pages for "free puzzle games" style searches,
+    # linked from here so crawlers reach them from the catalogue as well.
+    genre_row = "".join(
+        f'<a href="/play/{GENRE_CATS[k][0]}/">{label} <b>{chip_counts[k]}</b></a>'
+        for k, label in cats if k in GENRE_CATS)
     spot = "\n".join(
         f'''<a class="spot" href="{g['url']}" style="--c:{COLORS[g['category']]}">
 <span class="sn">{i + 1}</span>
@@ -90,13 +98,14 @@ def main():
         group = sorted((g for g in own if g["category"] == k), key=lambda g: -g["score"])
         sections.append(
             f'<section class="group" data-cat="{k}">\n'
-            f'<div class="group-head"><h2>{label}</h2><span>{len(group)} game{"s" if len(group) != 1 else ""}</span></div>\n'
+            f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2><span>{len(group)} game{"s" if len(group) != 1 else ""}</span></div>\n'
             '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
                                "url": BASE + g["url"]} for i, g in enumerate(own)]}
     page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
+                           genres=genre_row,
                            sections="\n\n".join(sections), spot=spot,
                            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
     (PLAY / "index.html").write_text(page, encoding="utf-8")

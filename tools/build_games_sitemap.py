@@ -59,6 +59,22 @@ def main():
         if (AR / slug / "index.html").exists():
             entry(ar, 0.7, [("ar", ar), ("en", en), ("x-default", en)])
 
+    # Genre hubs. A genre with one or two games is built but noindex, so it is
+    # deliberately absent here (see tools/build_genres.py).
+    import sys
+    sys.path.insert(0, str(ROOT / "arcade_games"))
+    from genres import CATS, MIN_INDEXABLE
+    seen = {}
+    for g in rows:
+        seen[g["category"]] = seen.get(g["category"], 0) + 1
+    for cat, (slug, _en, _ar) in CATS.items():
+        if seen.get(cat, 0) < MIN_INDEXABLE:
+            continue
+        en = BASE + "/play/" + slug + "/"
+        ar = BASE + "/ar/play/" + slug + "/"
+        entry(en, 0.9, [("en", en), ("ar", ar), ("x-default", en)])
+        entry(ar, 0.9, [("ar", ar), ("en", en), ("x-default", en)])
+
     out.append("</urlset>")
     text = "\n".join(out) + "\n"
     xml.dom.minidom.parseString(text)

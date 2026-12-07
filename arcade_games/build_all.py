@@ -88,6 +88,16 @@ batch22.apply(build)
 play_size.apply(build)
 retire.apply(build)
 
+# The genre of each game lives in play/games.json (written by the catalog
+# build); copying it onto the game dicts lets the landing pages link to their
+# genre hub without every batch file carrying the category twice.
+import json as _json  # noqa: E402
+_cat = {g['slug']: g['category'] for g in
+        _json.loads((build.SITE / 'play' / 'games.json').read_text(encoding='utf-8'))}
+for _g in build.GAMES:
+    if _g['slug'] in _cat:
+        _g['category'] = _cat[_g['slug']]
+
 if __name__ == '__main__':
     build.main()
     retire.enhance(build)
