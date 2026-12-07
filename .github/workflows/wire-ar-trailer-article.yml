@@ -1,0 +1,30 @@
+name: wire-ar-trailer-article
+on:
+  push:
+    paths:
+      - '.sync/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wire the article in
+        run: python3 .sync/wire_ar_trailer_article.py
+      - name: Commit
+        run: |
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add llms.txt sitemap.xml ar/store/index.html articles/gameplay-trailer-without-a-camera/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Arabic store notes, sitemap and llms.txt: add the trailer article"
+          git push
+      - name: Remove the payload
+        run: |
+          git rm -r --quiet .sync
+          rm -f .github/workflows/wire-ar-trailer-article.yml
+          git add -A
+          git commit -m "chore: drop article payload"
+          git push
