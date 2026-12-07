@@ -19,11 +19,12 @@ BASE = "https://mdnexa.online"
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),
         ("strategy", "Strategy & simulation"),
+        ("rhythm", "Rhythm & music"),
         ("rpg", "RPG & roguelike"), ("cards", "Cards & board"), ("idle", "Idle & clicker"),
         ("sports", "Sports"), ("learn", "Learning & quizzes")]
 COLORS = {"action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
           "horror": "#ff4d6d",
-          "puzzle": "#b79bff", "strategy": "#5be3c5", "rpg": "#a98bff", "cards": "#7b8cf8",
+          "puzzle": "#b79bff", "strategy": "#5be3c5", "rhythm": "#ff6fb5", "rpg": "#a98bff", "cards": "#7b8cf8",
           "idle": "#8ef0c0", "sports": "#ffd166", "learn": "#8fb8ff"}
 
 

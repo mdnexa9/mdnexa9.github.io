@@ -637,6 +637,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/baron/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/beatline/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/beatline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/beatline/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/block-out/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -918,7 +926,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/node-nine/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/node-nine/"/>

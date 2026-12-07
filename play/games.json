@@ -843,5 +843,18 @@
   "score": 4.7,
   "blurb": "A neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming.",
   "own": true
+ },
+ {
+  "title": "Beatline",
+  "slug": "beatline",
+  "url": "/play/beatline/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "rhythm",
+  "score": 4.8,
+  "blurb": "A four-lane rhythm game where the chart is the melody: three tracks, two difficulties, and music synthesised as you play.",
+  "own": true
  }
 ]
