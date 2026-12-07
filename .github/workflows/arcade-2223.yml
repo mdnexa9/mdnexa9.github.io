@@ -1,0 +1,112 @@
+name: Arcade 22 and 23
+
+# Batch 22: Vellum, our own deckbuilding card duel (nine duels, one new card
+# after every win). Batch 23: Prismfall, our own match-3 game (six levels, real
+# cascades, burst gems and prisms). Neither imports anything: one canvas, one
+# script each, no images and no audio files.
+#
+# The run restores both game sources from the .github/vl.* and .github/pf.*
+# parts (gzip split because a single large upload is refused), unpacks the two
+# batch files, the cover script and the build wiring from .pack files, rebuilds
+# every page, draws both covers, regenerates the sitemaps and commits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-2223
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore the sources, batches, cover script and wiring
+        run: |
+          set -euo pipefail
+          cat .github/vl.a .github/vl.b .github/vl.c > /tmp/vl.gz
+          gunzip -c /tmp/vl.gz > arcade_games/js/vellum.js
+          cat .github/pf.a .github/pf.b .github/pf.c > /tmp/pf.gz
+          gunzip -c /tmp/pf.gz > arcade_games/js/prismfall.js
+          gunzip -c .github/b22.pack > arcade_games/batch22.py
+          gunzip -c .github/b23.pack > arcade_games/batch23.py
+          gunzip -c .github/cv22.pack > .github/covers2223.py
+          gunzip -c .github/pt22.pack > .github/patch2223.py
+          rm -f .github/vl.a .github/vl.b .github/vl.c \
+                .github/pf.a .github/pf.b .github/pf.c \
+                .github/b22.pack .github/b23.pack .github/cv22.pack .github/pt22.pack \
+                /tmp/vl.gz /tmp/pf.gz
+          wc -c arcade_games/js/vellum.js arcade_games/js/prismfall.js \
+                arcade_games/batch22.py arcade_games/batch23.py
+          python3 - <<'PY'
+          import ast, hashlib, pathlib
+          for slug, floor in (('vellum', 25000), ('prismfall', 25000)):
+              p = pathlib.Path('arcade_games/js/%s.js' % slug)
+              s = p.read_text(encoding='utf-8')
+              assert s.rstrip().endswith('})();'), slug + ' looks truncated'
+              assert len(s.encode('utf-8')) > floor, slug + ' is too short'
+              print(slug, 'sha256', hashlib.sha256(p.read_bytes()).hexdigest())
+          for name in ('batch22', 'batch23'):
+              ast.parse(pathlib.Path('arcade_games/%s.py' % name).read_text(encoding='utf-8'))
+          ast.parse(pathlib.Path('.github/patch2223.py').read_text(encoding='utf-8'))
+          ast.parse(pathlib.Path('.github/covers2223.py').read_text(encoding='utf-8'))
+          print('all sources parse')
+          PY
+
+      - name: Wire the two batches into the builders
+        run: python3 .github/patch2223.py
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -18 /tmp/build_catalog.log
+          ls -l play/vellum/index.html play/vellum/play/index.html \
+                play/prismfall/index.html play/prismfall/play/index.html
+          grep -c 'data-cat="cards"' play/index.html
+          grep -c 'data-cat="match3"' play/index.html
+          echo "pages rebuilt"
+
+      - name: Draw both covers
+        run: |
+          set -uo pipefail
+          python -m pip install --quiet pillow
+          python3 .github/covers2223.py play/covers/vellum.jpg play/covers/prismfall.jpg
+          ls -l play/covers/vellum.jpg play/covers/prismfall.jpg
+
+      - name: Keep both sitemaps complete and honestly dated
+        run: python3 .github/scripts/pp_sitemap_dates.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play sitemap.xml sitemap-games.xml arcade_games tools .github
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batches 22 and 23: Vellum card duels and Prismfall match-3 [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
