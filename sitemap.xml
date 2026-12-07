@@ -942,4 +942,31 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-copy-pack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-copy-pack/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/game-kit/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/game-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/nexa-dodge/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/nexa-dodge/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/trailer-kit/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/trailer-kit/"/>
+  </url>
 </urlset>
