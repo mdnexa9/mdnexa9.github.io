@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو اثنتي عشرة ثانية، مسجَّل بلا كاميرا — MD Nexa</title>
+<meta name="description" content="كيف تحوّل لعبة تعمل في المتصفح إلى فيديو MP4 بلا كاميرا وبلا محرّر: تسجيل الإطارات عبر بروتوكول DevTools، ثم تركيبها بـffmpeg، ثم تكوين نسختي 16:9 و2:3 من المصدر نفسه.">
+<link rel="canonical" href="https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/">
+<link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/">
+<meta property="og:title" content="فيديو اثنتي عشرة ثانية، مسجَّل بلا كاميرا">
+<meta property="og:description" content="تسجيل إطارات عبر بروتوكول DevTools ثم تركيبها بـffmpeg: نسختا 16:9 و2:3 من المصدر نفسه، بلا كاميرا وبلا محرّر.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<style>body{font-family:'Cairo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.display,h1,h2,h3,h4{font-family:'Cairo',sans-serif}.mono{direction:ltr;unicode-bidi:isolate;display:inline-block}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "فيديو اثنتي عشرة ثانية، مسجَّل بلا كاميرا", "description": "كيف تحوّل لعبة تعمل في المتصفح إلى فيديو MP4 بلا كاميرا وبلا محرّر: تسجيل الإطارات عبر بروتوكول DevTools، ثم تركيبها بـffmpeg، ثم تكوين نسختي 16:9 و2:3 من المصدر نفسه.", "datePublished": "2026-12-06", "dateModified": "2026-12-07", "inLanguage": "ar", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/"}, "image": "https://mdnexa.online/assets/og-image.jpg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "ملاحظات", "item": "https://mdnexa.online/ar/store/"}, {"@type": "ListItem", "position": 3, "name": "فيديو بلا كاميرا", "item": "https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/"}]}]</script>
+<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/ar/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main" aria-label="أقسام الموقع"><a href="/ar/products/">المنتجات</a><a href="/play/">الألعاب أونلاين</a><a href="/ar/store/">المتجر</a><a href="/company/">الاستوديو</a><a href="/support/">الدعم</a><a href="/articles/gameplay-trailer-without-a-camera/" hreflang="en" lang="en">English</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>ملاحظات بناء · أدوات</p>
+<h1 class="display">فيديو اثنتي عشرة ثانية،<br><em>مسجَّل بلا كاميرا</em></h1>
+<p class="lead">أرادت البوابة ملفَّي MP4 للعبة، ولم يكن لدينا تصوير، ولا حامل هاتف، ولا محرّر فيديو. كان لدينا متصفح بلا واجهة وبرنامج ترميز — وهذا يكفي لتحويل لعبة تعمل إلى ملف 1280×720 في نحو دقيقتين، مرتين، وبالمقاسين اللذين اختارهما غيرنا.</p>
+<div class="cta"><a class="btn" href="/play/dodge/">اللعبة في الفيديو</a>
+<a class="btn ghost" href="/ar/store/#which">أي ملف أحتاج؟</a></div>
+<div class="trust"><span>سبع دقائق قراءة</span><span>ملفان، بلا كاميرا</span><span>٦ ديسمبر ٢٠٢٦</span></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">المطلب، بالأرقام</h2>
+<p class="sec">تطلب CrazyGames معاينة أفقية بنسبة 16:9 ومعاينة رأسية بنسبة 2:3، بصيغة MP4 أو MOV، وبحد أقصى عشرين ثانية. ملفان. لعبتنا رأسية، فالأفقية لا يمكن أن تكون اللعبة كما هي — كان لا بد من تركيبها. هذا القيد وحده حدّد المقاربة كلها.</p>
+<p class="sec">الطريق البديهي، تسجيل Playwright عبر <code class="mono">recordVideo</code>، لم ينتج شيئاً. يحتاج ملف ffmpeg مرفقاً في مسار إصدار محدّد، ففشل التشغيل برسالة «Executable doesn't exist at <code class="mono">…/ffmpeg-1011/ffmpeg-linux</code>» بينما التنزيل الأحدث جالس في <code class="mono">ffmpeg-1013</code>. هذا خلل حزم لا خلل كود، وهو من النوع الذي يأكل ساعة كاملة. فتوقفنا عن محاولة جعل المتصفح يسجّل، وسجّلنا البكسلات بأنفسنا.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">إطارات من بروتوكول DevTools</h2>
+<p class="sec">في بروتوكول DevTools في Chrome تسجيل شاشة: يدفع صورة JPEG لكل إطار يتغيّر، وأنت تُقرّ كل واحدة كي يستمر. في Playwright هذا ثلاثة أسطر إعداد ومعالج حدث واحد.</p>
+<p class="sec mono"><code>const cdp = await ctx.newCDPSession(page);</code><br>
+<code>cdp.on('Page.screencastFrame', e =&gt; { frames.push(e.data); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }); });</code><br>
+<code>await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 75, maxWidth: 1280, maxHeight: 720 });</code></p>
+<p class="sec">ثم تلعب اللعبة بإدخال اصطناعي عشر ثوانٍ، توقف التسجيل، وتكتب الإطارات على القرص <code class="mono">f0000.jpg</code> و<code class="mono">f0001.jpg</code> وهكذا. أنتج تشغيلنا الأفقي ٣٧٣ إطاراً في نحو عشر ثوانٍ — أي نحو ٣٥ إطاراً في الثانية، أكثر من كافٍ لخرج ٣٠ إطاراً — بحجم ٢٠ كيلوبايت للإطار تقريباً، لأن لعبة داكنة فيها مستطيلات نيون قليلة تُضغط إلى ما يقارب لا شيء.</p>
+<p class="sec">الإدخال أهم من التسجيل. فيديو لشاشة «انتهت اللعبة» ليس فيديو، فالحلقة تحرّك المؤشر على اللوحة كل ٣٨٠ مللي ثانية وتضغط Enter كل خامس خطوة، فيُعاد تشغيل اللعبة لحظة انتهاء المحاولة. الحصيلة اثنتا عشرة ثانية من لعب متصل: موت، وإعادة، ولعب.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">تكوينان، وسطر ترميز لكل واحد</h2>
+<p class="sec">بعد أن صارت الإطارات على القرص، يتولّى ffmpeg الباقي. الإطارات نفسها، وخرجان.</p>
+<p class="sec"><b>أفقي 1280×720.</b> لوحة اللعبة رأسية، فلا تملأ إطار 16:9 إلا بأشرطة ضخمة أو اقتصاص قاسٍ. فاقتصصنا اللوحة من التسجيل، وكبّرناها إلى ارتفاع 660 بكسل، ووضعناها فوق خلفية مصمَّمة 1280×720: اسم اللعبة على اليسار، وساحة اللعب على اليمين. هذا فيديو تعريفي لا تسجيل شاشة، وصنع الخلفية تطلّب سكربت PIL واحداً.</p>
+<p class="sec"><b>رأسي 1080×1620.</b> هذا هو 2:3 الذي تطلبه البوابة فعلاً. كان التسجيل مستطيلاً 9:16، فكبّرناه إلى ارتفاع ١٦٢٠ ووسّطناه على تدرّج بعرض ١٠٨٠ بكسلاً — ٨٤ بكسلاً من الخلفية على كل جانب. الملف ١٢.٦ ثانية بـ٣٠ إطاراً وبحجم 556 كيلوبايت.</p>
+<p class="sec mono"><code>-framerate 30 -i f%04d.jpg -c:v libx264 -pix_fmt yuv420p -movflags +faststart</code></p>
+<p class="sec">الخطان بالشكل نفسه. وعلامة <code class="mono">faststart</code> تنقل الفهرس إلى مقدمة الملف كي يبدأ مشغّل البوابة قبل انتهاء التنزيل، وهذا هو الفرق بين معاينة تعمل ومعاينة تدور بلا نهاية.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">الأخطاء، لأنها الجزء المفيد</h2>
+<p class="sec"><b>خمّنّا 9:16.</b> إنها نسبة كل فيديو هاتف صُنع يوماً، وليست النسبة التي تريدها هذه البوابة. اقرأ تسمية الحقل مرتين؛ 2:3 هي 1080×1620، لا 1080×1920.</p>
+<p class="sec"><b>صدّقنا رسالة خطأ قديمة.</b> بعد استبدال الملف الرأسي بآخر صحيح، بقيت رسالة التحقق على الصفحة وبقي زر الإرسال معطّلاً. إعادة تحميل الصفحة مسحتها ومرّ الإرسال بالنقرة التالية. القاعدة: أعد قراءة الحالة بعد إعادة تحميل قبل أن تصلح ملفاً سليماً على الأرجح.</p>
+<p class="sec"><b>سجّلنا قبل أن نركّب.</b> أول محاولة أفقية كانت تسجيل شاشة بأشرطة سوداء — صالحة تقنياً، ميتة بصرياً. عشر دقائق إضافية على صورة خلفية أنتجت فيديو يبدو أنه يخصّ اللعبة.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">كم يكلّف</h2>
+<p class="sec">دقيقتان من المعالجة لكل فيديو، بلا أصول، وبلا كاميرا، وبلا محرّر، وسكربت يبقى لك. الإطارات نفسها تنتج نسخة 1:1 لمكان مربّع في متجر، أو حلقة صامتة لصفحة هبوط، لأن الجزء المكلف — التسجيل — صار جاهزاً. إن كنت تنشر ألعاب HTML5 أصلاً، فهذا يستحق أن يكون في عدّتك قبل أن تطلبه بوابة في الحادية عشرة ليلاً.</p>
+<div class="cta"><a class="btn" href="/play/">العب اللعبة</a>
+<a class="btn ghost" href="/ar/products/trailer-kit/">حزمة الفيديو — مجاناً الآن</a></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>الاستوديو</h4><a href="/company/">عن الاستوديو</a><a href="/brand/">الهوية</a><a href="/support/">الدعم</a><a href="/ar/privacy/">الخصوصية</a></div>
+<div><h4>المنتجات</h4><a href="/ar/products/">كل المنتجات</a><a href="/ar/products/game-kit/">حزمة الألعاب</a><a href="/ar/products/landing-kit/">حزمة الصفحات</a><a href="/ar/products/launch-copy-pack/">حزمة النصوص</a><a href="/ar/products/launch-audit/">تدقيق الإطلاق</a></div>
+<div><h4>المتجر</h4><a href="/ar/store/">المتجر</a><a href="/ar/store/#which">أي ملف أحتاج؟</a><a href="/ar/products/trailer-kit/">حزمة الفيديو — مجاناً الآن</a><a href="/ar/play-launch-kit/">حزمة النشر على Play — $12</a></div>
+<div><h4>في مكان آخر</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/articles/gameplay-trailer-without-a-camera/" hreflang="en" lang="en">Read in English</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — استوديو برمجيات مستقل.</span><span>أندرويد اليوم، وليس أندرويد للأبد.</span></div></div></footer>
+</body>
+</html>
