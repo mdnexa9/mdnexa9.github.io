@@ -31,8 +31,9 @@ jobs:
       - name: Restore the game source
         run: |
           set -euo pipefail
-          base64 -d .github/nw.js.gz.b64 | gunzip > arcade_games/js/night-ward.js
-          rm .github/nw.js.gz.b64
+          cat .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac \
+            | base64 -d | gunzip > arcade_games/js/night-ward.js
+          rm -f .github/nw.js.gz.b64.aa .github/nw.js.gz.b64.ab .github/nw.js.gz.b64.ac
           wc -c arcade_games/js/night-ward.js
 
       - name: Wire the new batch, the Horror genre and the Arcade button into the builders
