@@ -1,0 +1,140 @@
+name: Arcade Emberhold
+
+# Batch 18, one game: Emberhold, our own top-down wave action game (a reactor to
+# hold, four weapons from crates, a dash, and a Harrow every fifth wave). The run
+# restores the game source, wires batch 18 into the builders, rebuilds every
+# page, regenerates both sitemaps and commits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-emberhold
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore the game source
+        run: |
+          set -euo pipefail
+          if [ -f .github/eh.js.gz.b64.aa ]; then
+            cat .github/eh.js.gz.b64.aa .github/eh.js.gz.b64.ab .github/eh.js.gz.b64.ac .github/eh.js.gz.b64.ad \
+              | base64 -d | gunzip > arcade_games/js/emberhold.js
+            rm -f .github/eh.js.gz.b64.aa .github/eh.js.gz.b64.ab .github/eh.js.gz.b64.ac .github/eh.js.gz.b64.ad
+          fi
+          wc -c arcade_games/js/emberhold.js
+
+      - name: Wire batch 18 into the builders
+        run: python3 .github/patch-emberhold.py
+
+      - name: Register Emberhold in the catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+
+          path = pathlib.Path('play/games.json')
+          rows = json.loads(path.read_text(encoding='utf-8'))
+          row = {
+              'title': 'Emberhold',
+              'slug': 'emberhold',
+              'url': '/play/emberhold/',
+              'license': 'MD Nexa',
+              'license_full': 'Our own code',
+              'repo': '',
+              'author': 'MD Nexa',
+              'category': 'action',
+              'score': 4.7,
+              'blurb': ('Hold the last burning reactor through endless waves: three weapons, '
+                        'a dash, and a Harrow every fifth wave.'),
+              'own': True,
+          }
+          found = False
+          for i, g in enumerate(rows):
+              if g.get('slug') == 'emberhold':
+                  rows[i] = row
+                  found = True
+                  break
+          if not found:
+              rows.append(row)
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + chr(10),
+                          encoding='utf-8')
+          print('catalog row present')
+          PY
+
+      - name: Rebuild the game pages and the arcade index
+        env:
+          SITE_ROOT: .
+        run: |
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -12 /tmp/build_catalog.log
+          echo "pages rebuilt"
+
+      - name: Make the cover
+        run: |
+          set -uo pipefail
+          python -m pip install --quiet pillow
+          python3 - <<'PY'
+          import io, urllib.request
+          from PIL import Image, ImageDraw
+
+          URL = ('https://www.codebuff.com/api/v1/generate-image/'
+                 '65d86ee9-df1a-4c49-ac96-46065ed1918f.jpg')
+          try:
+              raw = urllib.request.urlopen(URL, timeout=60).read()
+              im = Image.open(io.BytesIO(raw)).convert('RGB')
+              print('cover: downloaded', im.size)
+          except Exception as exc:
+              print('cover: download failed, drawing one:', exc)
+              im = Image.new('RGB', (1184, 880), (5, 8, 14))
+              d = ImageDraw.Draw(im)
+              for i in range(40, 0, -1):
+                  k = i / 40
+                  r = int(300 * k)
+                  d.ellipse([592 - r, 440 - r, 592 + r, 440 + r],
+                            fill=(int(120 + 100 * (1 - k)), int(50 + 70 * (1 - k)), 20))
+              d.polygon([(592, 380), (620, 470), (592, 455), (564, 470)],
+                        fill=(20, 26, 34))
+          im = im.resize((480, 360), Image.LANCZOS)
+          im.save('play/covers/emberhold.jpg', quality=86, optimize=True)
+          print('cover written')
+          PY
+          ls -l play/covers/emberhold.jpg
+
+      - name: Keep both sitemaps complete and honestly dated
+        run: python3 .github/scripts/pp_sitemap_dates.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play sitemap.xml sitemap-games.xml arcade_games tools .github
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "Arcade batch 18: Emberhold, our own twin-stick wave action game [import-bot]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo pushed; exit 0; fi
+            echo "push attempt $i failed"; sleep $((i * 3))
+          done
+          echo "could not push" >&2; exit 1
