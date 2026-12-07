@@ -10,8 +10,8 @@ TEMPLATE = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MD Nexa Arcade — {total} free browser games, made by us | MD Nexa</title>
-<meta name="description" content="{total} free browser games we build and host ourselves. No installs, no account, no ads inside the game: racing, puzzles, shooters, an Arabic word game and more. Jump in and post your best run to the weekly board.">
+<title>MD Nexa Arcade — {total} free browser games, no installs | MD Nexa</title>
+<meta name="description" content="{total} free browser games hosted here: most are ours, the rest are open-source games we host with their authors credited. No installs, no account, no ads inside the game: racing, puzzles, shooters, an Arabic word game and more. Jump in and post your best run to the weekly board.">
 <link rel="canonical" href="https://mdnexa.online/play/">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@ TEMPLATE = r'''<!doctype html>
 <meta name="theme-color" content="#05060c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The MD Nexa arcade — {total} free browser games">
-<meta property="og:description" content="{total} games we build ourselves. No installs, no account. Pick one and play in the tab.">
+<meta property="og:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
 <meta property="og:url" content="https://mdnexa.online/play/">
 <meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
 <style>

@@ -37,6 +37,7 @@ POSTERS = {
     'night-circuit': ('NIGHT', 'CIRCUIT', '#38e8ff', '#ff4d6d', FONT_EN),
     'hole-city': ('HOLE', 'CITY', '#a06bff', '#38e8ff', FONT_EN),
     'kalima': ('ةملك', '', '#5ef2c0', '#38b6ff', FONT_AR),
+    'pelican-ride': ('PELICAN', 'COAST RIDE', '#38b6ff', '#ffb703', FONT_EN),
 }
 
 

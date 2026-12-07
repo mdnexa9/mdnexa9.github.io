@@ -34,7 +34,7 @@ def card(g):
 <a class="cover" href="{g['url']}" aria-label="Play {title}">
 <img src="/play/covers/{g['slug']}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">{html.escape(g['title'][:1].upper())}</span>
-<span class="badge">MD Nexa</span>
+<span class="badge">{html.escape(g["license"] if g["license"] != "MD Nexa" else "MD Nexa")}</span>
 <span class="pill">★ {g['score']:.1f}</span>
 <span class="playbtn">▶ Play</span>
 </a>

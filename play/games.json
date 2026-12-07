@@ -765,5 +765,18 @@
   "score": 4.8,
   "blurb": "A free PS1-style psychological horror story we host here: five days in a house that keeps rearranging itself, and notes that never agree.",
   "own": true
+ },
+ {
+  "title": "Pelican Coast Ride",
+  "slug": "pelican-ride",
+  "url": "/play/pelican-ride/",
+  "license": "MIT",
+  "license_full": "MIT — liyue-aigc/pelican-ride",
+  "repo": "https://github.com/liyue-aigc/pelican-ride",
+  "author": "liyue-aigc",
+  "category": "racing",
+  "score": 4.6,
+  "blurb": "A free 3D endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras.",
+  "own": true
  }
 ]
