@@ -1,34 +1,14 @@
-name: Arcade overhaul
+name: Arcade overhaul (applied)
+
+# The overhaul payload was applied on 2026-12-07 (commit after 9832062).
+# This stub stays only as a record of how it landed; it no longer fetches or
+# rewrites anything, so a stray manual run cannot replay an expired payload.
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  apply:
+  done:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Fetch the payload
-        run: |
-          set -euo pipefail
-          curl -sSL -o /tmp/payload.tgz "https://filebin.net/mdrv1796685975/overhaul.tgz"
-          echo '0bff0c193e039009de5e96ea1f044dcfa5b77891474c0059b2d2a025c20d078c  /tmp/payload.tgz' | sha256sum -c -
-          mkdir -p /tmp/payload
-          tar -xzf /tmp/payload.tgz -C /tmp/payload
-          cp -a /tmp/payload/. .
-      - name: Apply the changes
-        run: |
-          set -euo pipefail
-          rm -rf play/almost-there play/covers/almost-there.jpg
-          git config user.name "MD Nexa Bot"
-          git config user.email "mdnexa9@gmail.com"
-          git add -A
-          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
-          git commit -m "Arcade overhaul: Arabic arcade, exit button, unified points, SEO, Baron cleanup [import-bot]"
-          git push
+      - run: echo "Applied: Arabic arcade, exit button, unified points, SEO, Baron cleanup."
