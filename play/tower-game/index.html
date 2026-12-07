@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tower Game — a free one-tap tower builder | MD Nexa</title>
 <meta name="description" content="Tower Game is a free one-tap tower builder that runs in the browser: drop each floor at the right moment, land it perfectly for double points, and keep the tower standing. Open source under the MIT licence, hosted here with a shared leaderboard. No install, no account, nothing loaded from another site.">
+<meta name="keywords" content="Tower Game, tower-game, Puzzle Action, Arcade, free browser game, play Tower Game online, no download, mobile game, HTML5 game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/tower-game/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tower-game/">
+<link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/tower-game/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-game/">
 <meta name="theme-color" content="#060511">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
@@ -98,6 +102,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pexit{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 13px;font-size:12.5px;font-weight:750;letter-spacing:.01em;white-space:nowrap}
+.pexit:hover{border-color:#ff8a9b;color:#fff;background:rgba(255,77,109,.14)}
+@media(max-width:560px){.pexit{padding:0 10px;font-size:11.5px;gap:5px}.ptitle s{display:none}
+.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pbar{gap:7px}.ptitle{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
 .pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
 .pbrand:hover{border-color:var(--a);color:#fff}
@@ -204,7 +212,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <body style="--a:#ff735c;--b:#ffd166">
 <header class="top">
   <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <nav><a href="/play/">Arcade</a><a href="/ar/play/tower-game/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
 </header>
 
 <main class="wrap">
@@ -236,6 +244,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
         <span class="rate-label">Rate this game</span>
         <div class="rate" data-rate="tower-game"></div>
       </div>
+      <div data-xp style="margin:14px 0 0;max-width:430px"></div>
     </div>
   </section>
 
@@ -295,8 +304,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <footer class="site">
   Tower Game is an open-source game by iamkun and contributors, MIT licensed, built from its source at https://github.com/iamkun/tower_game and hosted here. Its licence text and a note on the changes we made are in play/tower-game/game/.<br>
   <a href="/play/">All games</a> · <a href="/play/tower-game/play/">Play now</a>
+  · <a href="/ar/play/tower-game/" hreflang="ar" lang="ar">العب Tower Game بالعربية</a>
 </footer>
 
+<script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 </body>
 </html>

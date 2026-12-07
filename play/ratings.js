@@ -74,6 +74,9 @@
   }
   function postScore(slug, score, nameIn) {
     var row = { name: (nameIn || '').slice(0, 14) || 'Player', score: Math.round(score) };
+    /* One points currency for the whole arcade: the raw score is only ever
+       compared with your own best in the same game (play/points.js). */
+    try { if (window.MDNPoints) window.MDNPoints.award(slug, row.score); } catch (e) {}
     var rows = board(slug); rows.push(row); saveBoard(slug, rows);
     var local = rows.indexOf(row) + 1;
     return api('/api/score', { slug: slug, voter: voter(), score: row.score, name: row.name })

@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aircraft War — a free 5v5 browser air-combat game | MD Nexa</title>
 <meta name="description" content="Aircraft War is a free air-combat game that runs in the browser: pick the aircraft class for both squadrons, launch into a fully autonomous five-versus-five battle and take your own plane into the middle of it. Open source under the MIT licence, hosted here. No install, no account, nothing loaded from another site.">
+<meta name="keywords" content="Aircraft War, air-war, Simulation Action, Arcade, free browser game, play Aircraft War online, no download, mobile game, HTML5 game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/air-war/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/play/air-war/">
+<link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/air-war/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/air-war/">
 <meta name="theme-color" content="#060511">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
@@ -98,6 +102,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pexit{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 13px;font-size:12.5px;font-weight:750;letter-spacing:.01em;white-space:nowrap}
+.pexit:hover{border-color:#ff8a9b;color:#fff;background:rgba(255,77,109,.14)}
+@media(max-width:560px){.pexit{padding:0 10px;font-size:11.5px;gap:5px}.ptitle s{display:none}
+.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pbar{gap:7px}.ptitle{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
 .pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
 .pbrand:hover{border-color:var(--a);color:#fff}
@@ -204,7 +212,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <body style="--a:#8fd3ff;--b:#ffa46b">
 <header class="top">
   <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <nav><a href="/play/">Arcade</a><a href="/ar/play/air-war/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
 </header>
 
 <main class="wrap">
@@ -236,6 +244,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
         <span class="rate-label">Rate this game</span>
         <div class="rate" data-rate="air-war"></div>
       </div>
+      <div data-xp style="margin:14px 0 0;max-width:430px"></div>
     </div>
   </section>
 
@@ -295,8 +304,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <footer class="site">
   Aircraft War is an open-source game by Stas Sorokin (Bles Software), MIT licensed, built from its source at https://github.com/stas4000/aircraft-war-simulation and hosted here. Its licence text and a note on the changes we made are in play/air-war/game/.<br>
   <a href="/play/">All games</a> · <a href="/play/air-war/play/">Play now</a>
+  · <a href="/ar/play/air-war/" hreflang="ar" lang="ar">العب Aircraft War بالعربية</a>
 </footer>
 
+<script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 </body>
 </html>

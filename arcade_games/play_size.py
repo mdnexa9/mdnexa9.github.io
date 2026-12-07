@@ -27,9 +27,12 @@ def stage_css(ratio):
         '--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * R4))}}'
         '\n@media(max-height:560px){.pshell{--chrome:112px}'
         '.pshell .phint{display:none}.phud b{font-size:18px}}'
-        '\n@media(max-width:560px){.pbar{padding:8px 10px;gap:8px}'
-        '.ptitle{font-size:14px;min-width:0}.ptitle s{display:none}'
-        '.pactions{gap:6px}.ico,.pback{width:34px;height:34px;font-size:15px}}'
+        '\n@media(max-width:560px){.pbar{padding:8px 10px;gap:7px}'
+        '.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+        '.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}'
+        '.pbrand b{display:none}'
+        '.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}'
+        '.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}'
     ).replace('R4', '%.4f' % r).replace('RATIO', ratio.replace('/', ' / '))
 
 

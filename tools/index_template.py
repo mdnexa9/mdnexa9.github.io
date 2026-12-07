@@ -10,9 +10,13 @@ TEMPLATE = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MD Nexa Arcade — {total} free browser games, no installs | MD Nexa</title>
-<meta name="description" content="{total} free browser games hosted here: most are ours, the rest are open-source games we host with their authors credited. No installs, no account, no ads inside the game: racing, puzzles, shooters, an Arabic word game and more. Jump in and post your best run to the weekly board.">
+<title>{total} Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
+<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
+<meta name="keywords" content="free browser games, play games online, no download games, HTML5 games, mobile browser games, arcade games, racing games, puzzle games, shooting games, tower defence, tycoon games, Arabic word game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/play/">
+<link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -56,6 +60,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .hero .cta a{{font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px}}
 .hero .cta .go{{background:var(--grad);color:#071021}}
 .hero .cta .alt{{border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03)}}
+.xp{{margin:18px 0 0}}
 .week{{margin:18px 0 0;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0a0e1b,#080b14);padding:16px 18px}}
 .week-head{{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}}
 .week-head h2{{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;font-weight:750}}
@@ -89,7 +94,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .chip:hover{{border-color:#33405e;color:#fff}}
 .chip[aria-pressed="true"]{{background:#eef1f9;color:#05060c;border-color:#eef1f9}}
 .chip[aria-pressed="true"] b{{color:#4a536b}}
-.group{{margin:30px 0 0}}
+.group{{margin:30px 0 0;content-visibility:auto;contain-intrinsic-size:auto 720px}}
 .group[hidden]{{display:none}}
 .group-head{{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}}
 .group-head h2{{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;font-weight:750}}
@@ -145,7 +150,7 @@ footer a{{color:#9fb0ff}}
 </head>
 <body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
+<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
 
 <header class="hero">
 <div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" width="132" height="172"><img src="/play/covers/rainline.jpg" alt="" width="132" height="172"></div>
@@ -159,6 +164,7 @@ footer a{{color:#9fb0ff}}
 <div class="stat"><b>1</b><span>tap to play</span></div>
 </div>
 <div class="cta"><a class="go" href="#games">Play something now</a><a class="alt" href="/play/leaderboard/">This week's champions</a></div>
+<div class="xp" data-xp></div>
 </header>
 
 <section class="week" id="week" aria-labelledby="week-h">
@@ -186,6 +192,7 @@ footer a{{color:#9fb0ff}}
   Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
 </footer>
 </main>
+<script src="/play/points.js" defer></script>
 <script>
 (function(){{
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';

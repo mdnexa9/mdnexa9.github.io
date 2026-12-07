@@ -4,6 +4,19 @@
   "x_default": "ar",
   "groups": [
     {
+      "key": "arcade",
+      "lastmod": "2026-12-07",
+      "changefreq": "daily",
+      "priority": {
+        "ar": "1.0",
+        "en": "0.9"
+      },
+      "alternates": {
+        "ar": "/ar/play/",
+        "en": "/play/"
+      }
+    },
+    {
       "key": "home",
       "lastmod": "2026-11-23",
       "changefreq": "weekly",

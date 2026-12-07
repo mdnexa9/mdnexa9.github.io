@@ -103,6 +103,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
 .pback:hover{border-color:var(--a);color:#fff}
+.pexit{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 13px;font-size:12.5px;font-weight:750;letter-spacing:.01em;white-space:nowrap}
+.pexit:hover{border-color:#ff8a9b;color:#fff;background:rgba(255,77,109,.14)}
+@media(max-width:560px){.pexit{padding:0 10px;font-size:11.5px;gap:5px}.ptitle s{display:none}
+.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pbar{gap:7px}.ptitle{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
 .pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
 .pbrand:hover{border-color:var(--a);color:#fff}
@@ -277,6 +281,11 @@ def render(g):
     faq_html = '\n        '.join('<p><b>%s</b>%s</p>' % (q, a) for q, a in g['faq'])
     meta_li = '\n        '.join('<li>%s</li>' % m for m in g['meta'])
 
+    cat_words = ' '.join(g['genre'] if isinstance(g['genre'], list) else [g['genre']])
+    keywords = ', '.join([
+        name, g['slug'], cat_words, g['arcade'], 'free browser game',
+        'play ' + name + ' online', 'no download', 'mobile game', 'HTML5 game', 'MD Nexa'])
+
     landing = f'''<!doctype html>
 <html{lang_attr}>
 <head>
@@ -284,7 +293,11 @@ def render(g):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{g['meta_title']}</title>
 <meta name="description" content="{g['desc']}">
+<meta name="keywords" content="{keywords}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{url}">
+<link rel="alternate" hreflang="ar" href="{ORIGIN}/ar/play/{slug}/">
+<link rel="alternate" hreflang="x-default" href="{url}">
 <meta name="theme-color" content="#060511">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
@@ -312,7 +325,7 @@ def render(g):
 <body style="{body_style}">
 <header class="top">
   <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">{g['arcade']}</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <nav><a href="/play/">{g['arcade']}</a><a href="/ar/play/{slug}/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
 </header>
 
 <main class="wrap">
@@ -342,6 +355,7 @@ def render(g):
         <span class="rate-label">{g['rate_label']}</span>
         <div class="rate" data-rate="{slug}"></div>
       </div>
+      <div data-xp style="margin:14px 0 0;max-width:430px"></div>
     </div>
   </section>
 
@@ -387,8 +401,10 @@ def render(g):
 <footer class="site">
   {g['footer']}<br>
   <a href="/play/">{g['all_games']}</a> · <a href="/play/{slug}/play/">{g['play_label']}</a>
+  · <a href="/ar/play/{slug}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 
+<script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 </body>
 </html>
@@ -416,7 +432,7 @@ def render(g):
 <body class="playbody" style="{body_style}">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
-  <a class="pback" href="{url}" aria-label="{g['back_label']}">←</a>
+  <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
   <div class="ptitle">{name} <s>{g['own_tag']}</s></div>
   <div class="pactions">
     <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
@@ -442,6 +458,7 @@ def render(g):
   <p class="phint">{g['hint']}</p>
 </div>
 
+<script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script>{kit}</script>
 <script>
@@ -454,6 +471,33 @@ def render(g):
     if(document.fullscreenElement){{document.exitFullscreen()}}else{{s.requestFullscreen().catch(function(){{}})}}
   }})}}
   else if(b){{b.style.display='none'}}
+}})();
+(function(){{
+  var q=new URLSearchParams(location.search),ar=q.get('lang')==='ar';
+  var exit=document.querySelector('.pexit'),back=q.get('from')==='ar'?'/ar/play/{slug}/':'{url}';
+  if(exit)exit.href='/play/';
+  if(ar){{
+    document.documentElement.lang='ar';
+    var lbl=document.querySelector('.pexit b');if(lbl)lbl.textContent='خروج';
+    var re=document.getElementById('re');if(re)re.title='إعادة';
+    if(exit){{exit.href='/ar/play/';exit.title='الخروج إلى الأركيد (Esc)';exit.setAttribute('aria-label','الخروج إلى الأركيد');}}
+    var home=document.querySelector('.pbrand b');if(home)home.textContent='الأركيد';
+  }}
+  document.addEventListener('keydown',function(e){{
+    if(e.key==='Escape'&&!document.fullscreenElement)location.href=ar?'/ar/play/':'/play/';
+  }});
+  var ov=document.getElementById('ov'),sc=document.getElementById('ovScore'),busy=false;
+  if(ov&&sc&&window.MDNPoints){{
+    var grant=function(){{
+      if(busy||ov.classList.contains('hide'))return;
+      busy=true;
+      var v=parseInt(String(sc.textContent).replace(/[^0-9]/g,''),10)||0;
+      MDNPoints.award('{slug}',v);
+      setTimeout(function(){{busy=false;}},2000);
+    }};
+    new MutationObserver(grant).observe(ov,{{attributes:true,attributeFilter:['class']}});
+    setTimeout(function(){{if(window.MDNPoints)MDNPoints.play('{slug}');}},90000);
+  }}
 }})();
 </script>
 </body>

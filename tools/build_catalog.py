@@ -15,6 +15,10 @@ from index_template import TEMPLATE
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
 BASE = "https://mdnexa.online"
+# Games retired from the arcade (see arcade_games/retire.py). They are dropped
+# here as well so play/games.json — which the index and the Arabic build read —
+# never lists a game that has no page any more.
+RETIRED = {"almost-there"}
 
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),
@@ -66,7 +70,7 @@ def card(g):
 
 def main():
     rows = json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
-    own = [g for g in rows if g.get("own")]
+    own = [g for g in rows if g.get("own") and g["slug"] not in RETIRED]
     cats = [(k, label) for k, label in CATS if any(g["category"] == k for g in own)]
     chip_counts = {k: len([g for g in own if g["category"] == k]) for k, _ in cats}
     total = len(own)
