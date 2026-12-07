@@ -27,7 +27,7 @@ OUT = pathlib.Path("play/rainline")
 COVERS = pathlib.Path("play/covers")
 TARBALL = "https://codeload.github.com/marginsystems/rainline/tar.gz/" + SHA
 SRC = pathlib.Path("/tmp/rainline-src")
-DIST = pathlib.Path("/tmp/rainline-dist")
+DIST = None  # set to <repo>/dist-portal after the sources are fetched
 
 NOTE = """# Rainline - source note
 
@@ -37,7 +37,7 @@ NOTE = """# Rainline - source note
 - Licence: MIT for the code and the files made for the game (see LICENSE);
   the models, textures, sounds and fonts keep the licences listed in ASSETS.md
   (CC0 1.0, CC BY 4.0, SIL OFL 1.1), and those credits are kept here.
-- Built with: node 22, `npm ci`, `tsc`, `vite build --mode portal`
+- Built with: node 22, `npm ci`, `vite build --mode portal`
 
 ## What we changed
 
@@ -73,12 +73,18 @@ def fetch_sources():
 
 
 def build(root):
+    global DIST
     run(["npm", "ci", "--no-audit", "--no-fund"], cwd=root)
+    # The portal build writes the project's own dist-portal, the same folder the
+    # author's `npm run build:portal` uses: vite only copies `public/` into its
+    # default output folder, so building somewhere else would leave the models,
+    # textures and music behind.
+    DIST = root / "dist-portal"
     if DIST.exists():
         shutil.rmtree(DIST)
     # tsc is not run: the build here is vite's, and the sources at this commit
     # are the author's release commit.
-    run(["npx", "vite", "build", "--mode", "portal", "--outDir", str(DIST)], cwd=root)
+    run(["npx", "vite", "build", "--mode", "portal"], cwd=root)
 
 
 def copy_dist():

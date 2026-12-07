@@ -94,9 +94,16 @@ jobs:
         env:
           SITE_ROOT: .
         run: |
-          set -euo pipefail
-          python3 arcade_games/build_all.py
-          python3 tools/build_catalog.py
+          set -uo pipefail
+          if ! python3 arcade_games/build_all.py > /tmp/build_all.log 2>&1; then
+            echo "BUILD_ALL FAILED"; tail -40 /tmp/build_all.log; exit 1
+          fi
+          if ! python3 tools/build_catalog.py > /tmp/build_catalog.log 2>&1; then
+            echo "BUILD_CATALOG FAILED"; tail -40 /tmp/build_catalog.log; exit 1
+          fi
+          tail -3 /tmp/build_all.log
+          tail -3 /tmp/build_catalog.log
+          echo "pages rebuilt"
 
       - name: Commit
         run: |
