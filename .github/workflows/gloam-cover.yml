@@ -1,0 +1,31 @@
+name: Gloam cover refresh
+
+# Regenerates play/covers/gloam.jpg from the cover script, so the arcade card
+# shows the title instead of hiding half of it behind the badge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild the cover
+        run: |
+          set -euo pipefail
+          cat .github/gc2.a .github/gc2.b > /tmp/cover-gloam.py
+          rm -f .github/gc2.a .github/gc2.b
+          python -m pip install --quiet pillow
+          python3 /tmp/cover-gloam.py play/covers/gloam.jpg
+          ls -l play/covers/gloam.jpg
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play/covers/gloam.jpg .github
+          git commit -m "Gloam: centre the cover title so the card badge does not cover it [import-bot]"
+          git push
