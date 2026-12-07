@@ -969,4 +969,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/trailer-kit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/trailer-kit/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/gameplay-trailer-without-a-camera/"/>
+  </url>
 </urlset>
