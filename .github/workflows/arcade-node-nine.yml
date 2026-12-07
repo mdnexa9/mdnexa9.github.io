@@ -30,12 +30,16 @@ jobs:
       - name: Restore the game source
         run: |
           set -euo pipefail
-          if [ -f .github/nn.js.b64.aa ]; then
-            cat .github/nn.js.b64.aa .github/nn.js.b64.ab .github/nn.js.b64.ac \
-              | base64 -d | gunzip > arcade_games/js/node-nine.js
-            rm -f .github/nn.js.b64.aa .github/nn.js.b64.ab .github/nn.js.b64.ac
+          if [ -f .github/nn.xa ]; then
+            cat .github/nn.xa .github/nn.xb .github/nn.xc .github/nn.xd \
+                .github/nn.xe .github/nn.xf .github/nn.xg .github/nn.xh \
+              > arcade_games/js/node-nine.js
+            rm -f .github/nn.xa .github/nn.xb .github/nn.xc .github/nn.xd \
+                  .github/nn.xe .github/nn.xf .github/nn.xg .github/nn.xh
+            rm -f .github/nn.js.b64.aa .github/nn.src.01
           fi
           wc -c arcade_games/js/node-nine.js
+          python3 -c "import hashlib,sys;print(hashlib.sha256(open('arcade_games/js/node-nine.js','rb').read()).hexdigest())"
 
       - name: Wire batch 19 into the builders
         run: python3 .github/patch-node-nine.py
