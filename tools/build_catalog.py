@@ -19,6 +19,7 @@ BASE = "https://mdnexa.online"
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),
         ("strategy", "Strategy & simulation"),
+        ("match3", "Match-3"),
         ("rhythm", "Rhythm & music"),
         ("stealth", "Stealth & tactics"),
         ("rpg", "RPG & roguelike"), ("cards", "Cards & board"), ("idle", "Idle & clicker"),
@@ -26,7 +27,8 @@ CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "
 COLORS = {"action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "racing": "#ffb454",
           "horror": "#ff4d6d",
           "puzzle": "#b79bff", "strategy": "#5be3c5", "rhythm": "#ff6fb5", "stealth": "#7ef0c0", "rpg": "#a98bff", "cards": "#7b8cf8",
-          "idle": "#8ef0c0", "sports": "#ffd166", "learn": "#8fb8ff"}
+          "idle": "#8ef0c0", "match3": "#c2f56b",
+          "sports": "#ffd166", "learn": "#8fb8ff"}
 
 
 def card(g):

@@ -869,5 +869,31 @@
   "score": 4.8,
   "blurb": "A top-down stealth game where lantern light stops at walls and shrinks in shadow: three floors, two sigils, one door.",
   "own": true
+ },
+ {
+  "title": "Vellum",
+  "slug": "vellum",
+  "url": "/play/vellum/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "cards",
+  "score": 4.8,
+  "blurb": "A deckbuilding card duel: nine fights against ink, three energy a turn, and one new card after every win.",
+  "own": true
+ },
+ {
+  "title": "Prismfall",
+  "slug": "prismfall",
+  "url": "/play/prismfall/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "match3",
+  "score": 4.8,
+  "blurb": "A match-3 game with real cascades: six levels, burst gems, prisms that clear a colour, and a move limit that bites.",
+  "own": true
  }
 ]

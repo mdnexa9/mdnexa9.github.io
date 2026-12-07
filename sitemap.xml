@@ -758,7 +758,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/gloam/</loc>
-    <lastmod></lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/gloam/"/>
@@ -973,6 +973,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pelican-ride/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/prismfall/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/prismfall/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/prismfall/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/pulse-fighter/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -1107,6 +1115,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/turbo-drift/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/turbo-drift/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/vellum/</loc>
+    <lastmod></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/vellum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/vellum/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/void-patrol/</loc>
