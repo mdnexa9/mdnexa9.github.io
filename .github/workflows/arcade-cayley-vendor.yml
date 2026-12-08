@@ -1,29 +1,10 @@
-name: Cayley vendor fix
+name: Cayley vendor fix (applied)
 
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  apply:
+  done:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Apply
-        run: |
-          set -euo pipefail
-          curl -sSL -o /tmp/m.tgz "https://filebin.net/md3m1796689308/threemod.tgz"
-          echo 'e0170a8574892e45421d5a182a0826aa336319add6b62b63da8c16a6fd695714  /tmp/m.tgz' | sha256sum -c -
-          mkdir -p /tmp/m
-          tar -xzf /tmp/m.tgz -C /tmp/m
-          cp -a /tmp/m/. .
-          git config user.name "MD Nexa Bot"
-          git config user.email "mdnexa9@gmail.com"
-          git add -A
-          git commit -m "Cayley: add the missing three.module.js the simulator imports [import-bot]"
-          git push
+      - run: echo "Applied: three.module.js is in the Cayley folder."
