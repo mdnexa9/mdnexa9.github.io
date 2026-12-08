@@ -383,7 +383,7 @@ def game_page(g, rows):
 
 def main():
     rows = [g for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
-            if g.get("own") and g["slug"] in AR_GAMES]
+            if g["slug"] in AR_GAMES]
     AR.mkdir(parents=True, exist_ok=True)
     (AR / "index.html").write_text(index_page(rows), encoding="utf-8")
     for g in rows:
@@ -392,7 +392,7 @@ def main():
         (d / "index.html").write_text(game_page(g, rows), encoding="utf-8")
     print("arabic arcade:", len(rows), "games + index")
     missing = [g["slug"] for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
-               if g.get("own") and g["slug"] not in AR_GAMES]
+               if g["slug"] not in AR_GAMES]
     if missing:
         print("missing Arabic copy:", " ".join(missing))
 

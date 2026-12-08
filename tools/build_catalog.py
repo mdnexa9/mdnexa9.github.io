@@ -73,7 +73,7 @@ def card(g):
 
 def main():
     rows = json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
-    own = [g for g in rows if g.get("own") and g["slug"] not in RETIRED]
+    own = [g for g in rows if g["slug"] not in RETIRED]
     cats = [(k, label) for k, label in CATS if any(g["category"] == k for g in own)]
     chip_counts = {k: len([g for g in own if g["category"] == k]) for k, _ in cats}
     total = len(own)

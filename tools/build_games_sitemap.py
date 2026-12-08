@@ -16,14 +16,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
 OUT = ROOT / "sitemap-games.xml"
 BASE = "https://mdnexa.online"
-RETIRED = {"almost-there"}
+RETIRED = set()
 
 AR = ROOT / "ar" / "play"
 
 
 def main():
     rows = [g for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
-            if g.get("own") and g["slug"] not in RETIRED]
+            if g["slug"] not in RETIRED]
     day = datetime.date.today().isoformat()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',

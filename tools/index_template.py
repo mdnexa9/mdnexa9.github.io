@@ -149,7 +149,7 @@ footer a{{color:#9fb0ff}}
  .week-rows{{grid-template-columns:1fr}}
  .count{{display:none}}
 }}
-@media(max-width:900px){{.gl{{{display:none}}.tools{{{padding-top:4px}}}}
+ @media(max-width:900px){{.gl{{display:none}}.tools{{padding-top:4px}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -192,7 +192,7 @@ footer a{{color:#9fb0ff}}
 
 <p class="empty" id="empty" hidden>Nothing matches that — try a shorter word, or “All”.</p>
 
-<p class="note"><b>How this arcade works.</b> Every game here is built by MD Nexa and served from this site, so there is nothing to install and nothing that can go offline under you. Your best score is kept on your device, and when you post it, it joins a shared weekly board — a display name is asked once and remembered after that. The 119 open-source games that used to be listed here have been retired; what is left is our own work.</p>
+<p class="note"><b>How this arcade works.</b> Every game here is served from this site — our own studio games and open-source games, each one credited with its licence — so there is nothing to install, no account, and nothing that can lead you off the site. Your best score is kept on your device, and when you post it, it joins a shared weekly board: a display name is asked once, must be unique, and is remembered after that.</p>
 
 <footer>
   Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.

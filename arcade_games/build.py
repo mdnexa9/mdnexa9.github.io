@@ -412,6 +412,7 @@ def render(g):
 
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
+<script src="/play/player.js" defer></script>
 </body>
 </html>
 '''
@@ -466,6 +467,7 @@ def render(g):
 
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
+<script src="/play/player.js" defer></script>
 <script>{kit}</script>
 <script>
 {js}
