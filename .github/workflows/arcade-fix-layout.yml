@@ -1,0 +1,53 @@
+name: Arcade layout and playability fixes
+
+# Fullscreen now fills the screen, stage sizing is limited by width and height
+# on phones, the filter bar no longer sticks to the top, and five broken games
+# are repaired (Space Huggers crashed on load, Solitaire's jQuery was blocked
+# by a stale SRI hash, Word Pluck ran before its canvas existed, A Dark Room
+# sent phones to a file that was never uploaded, and 2048 / Neon Dodge had no
+# play page at all).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-fix-layout
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/fix.tgz \
+            "https://filebin.net/mdn-arcade-fix-qa02/arcade-fix.tgz"
+          echo "603c7052df8709394b24fb0cbdc6669820f8a6bb83626848991c517830398c68  /tmp/fix.tgz" | sha256sum -c -
+          tar xzf /tmp/fix.tgz -C .
+          test -f play/pad.js
+          test -f play/2048/play/index.html
+          test -f play/dodge/play/index.html
+
+      - name: Rebuild every play page
+        run: python3 arcade_games/build_all.py
+
+      - name: Commit
+        run: |
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play arcade_games tools ar/play/index.html
+          git diff --cached --quiet || git commit -m "Arcade: fullscreen that fills the screen, phone-safe stages, five games repaired"
+          git push
