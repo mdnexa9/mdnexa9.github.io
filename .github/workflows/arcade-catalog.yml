@@ -1,16 +1,11 @@
 name: Arcade catalog
 
-# Rebuilds the arcade index from play/games.json and the own-games table in
-# tools/build_catalog.py, so the catalogue never drifts from the games that
-# actually exist. Generated files are committed back for GitHub Pages.
+# Rebuilds the arcade index from play/games.json and the genre table in
+# tools/build_catalog.py. Manual only: an automatic run raced the Arabic build
+# and the restore, so a push must not rewrite the index.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "tools/build_catalog.py"
-      - ".github/workflows/arcade-catalog.yml"
 
 permissions:
   contents: write
