@@ -1,0 +1,62 @@
+name: Arcade batch 27
+
+# Ten more open-source games, imported from a bundle and rebuilt in place:
+# chess, flappy, skifree, tower defence, doodle jump, solitaire, a dark room,
+# hextris, city builder, space company. The bundle carries the game folders,
+# the page definitions (arcade_games/batch27.py), the glue scripts and the ten
+# covers; the build steps regenerate every page around them.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-batch27
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/batch27.tgz \
+            "https://filebin.net/mdn-arcade-b27-18449/batch27.tgz"
+          echo "9abba2630c51aae7342ee6b86dc3dc25eca8f754b8df7b2fddf7c50c26d6baae  /tmp/batch27.tgz" | sha256sum -c -
+          tar xzf /tmp/batch27.tgz -C .
+          test -f play/chess/game/index.html
+          test -f play/city-builder/game/index.html
+          test -f play/hextris/game/LICENSE
+          test -f arcade_games/batch27.py
+
+      - name: Rebuild the english pages, the catalog, the arabic arcade and the sitemap
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+          python3 tools/build_arabic.py
+          python3 tools/build_games_sitemap.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "bot@mdnexa.online"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"; exit 0
+          fi
+          git commit -m "Arcade batch 27: ten open-source classics, English and Arabic pages"
+          git push
