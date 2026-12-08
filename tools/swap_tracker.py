@@ -25,7 +25,10 @@ SKIP_DIRS = {".git", "node_modules", "worker"}
 TAG = '<script src="/assets/track.js" defer></script>'
 GTM = "GTM-T6RJDZLR"
 INLINE = re.compile(
-    r"<script>\(function\(\)\{try\{var u=\"https?://[^\"]*/api/hit\".*?\}\)\(\);</script>",
+    r"<script>\s*"
+    r"(?:if \(location\.protocol !== 'file:'\) \{\s*)?"  # the launch-kit page guards its copy
+    r"\(function\(\)\{try\{var u=\"https?://[^\"]*/api/hit\".*?\}\)\(\);\s*"
+    r"(?:\}\s*)?</script>",
     re.S,
 )
 

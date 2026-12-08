@@ -18,11 +18,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<script>
-if (location.protocol !== 'file:') {
-  (function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();
-}
-</script>
+<script src="/assets/track.js" defer></script>
 <style>
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:#04050a;color:#e9ecf7;
@@ -129,7 +125,7 @@ if (location.protocol !== 'file:') {
   body.standalone .links{display:none}
   @media (prefers-reduced-motion: reduce){.blink{animation:none}}
 </style>
-</head>
+<script src="/assets/track.js" defer></script></head>
 <body>
 <div id="app">
   <div class="stage" id="board">
@@ -159,13 +155,13 @@ if (location.protocol !== 'file:') {
       <div class="record" id="record">NEW HI-SCORE</div>
       <div class="table" id="overTable"></div>
       <button class="btn" id="again">PLAY AGAIN</button>
-      <a class="btn ghost" id="buyBtn" href="https://nexa1.gumroad.com/l/play-launch-kit">This sample ships inside the kit — $12</a>
+      <a class="btn ghost" id="buyBtn" href="https://nexa1.gumroad.com/l/play-launch-kit?utm_source=mdnexa&utm_medium=arcade&utm_campaign=play-launch-kit&utm_content=launch-kit">This sample ships inside the kit — $19</a>
     </div>
   </div>
 
   <div class="links">
     <a href="/products/">&larr; ALL PRODUCTS</a>
-    <a class="buy" href="https://nexa1.gumroad.com/l/play-launch-kit">PLAY LAUNCH KIT — $12</a>
+    <a class="buy" href="https://nexa1.gumroad.com/l/play-launch-kit?utm_source=mdnexa&utm_medium=arcade&utm_campaign=play-launch-kit&utm_content=launch-kit">PLAY LAUNCH KIT — $19</a>
   </div>
 </div>
 

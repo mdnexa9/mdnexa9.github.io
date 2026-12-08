@@ -52,7 +52,7 @@ The WhatsApp number and email live in the `CONTACT` object at the top of `app.js
 
 ## Measurement
 
-`assets/track.js` is the only tracker the site loads. 267 pages include it with
+`assets/track.js` is the only tracker the site loads. 266 pages include it with
 `<script src="/assets/track.js" defer></script>`; nothing else should paste a counter inline —
 `.github/scripts/counter_host.py` fails if one does.
 

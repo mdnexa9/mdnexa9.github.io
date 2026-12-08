@@ -55,7 +55,7 @@ GAMES = [
         scores_note='Minutes at the table on this visit. A frame has a winner rather than a score, so the board counts length of stay and is labelled as one.',
         links=[('/play/neon-bowling/', 'Neon Bowling'), ('/play/chess/', 'Chess'),
                ('/play/block-out/', 'Block Out'), ('/play/chess/', 'Chess'),
-               ('/play/connect-four/', 'Connect Four'), ('/play/2048/', '2048')],
+               ('/play/tic-tac-tactics/', 'Tic-Tac-Tactics'), ('/play/2048/', '2048')],
     ),
 
     # --------------------------------------------------------- Asteroid Field

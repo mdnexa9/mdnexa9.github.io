@@ -234,7 +234,7 @@ footer a{{color:#b9b3ff}}
 @media(max-width:620px){{.grid{{grid-template-columns:1fr}}.wrap{{padding:22px 18px 52px}}.tools{{margin-inline:-18px;padding-inline:18px}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
-<script>(function(){{try{{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({{p:location.pathname,r:document.referrer}});if(navigator.sendBeacon){{navigator.sendBeacon(u,new Blob([b],{{type:"text/plain"}}))}}else{{fetch(u,{{method:"POST",body:b,keepalive:true,headers:{{"content-type":"text/plain"}}}})}}}}catch(e){{}}}})();</script>
+<script src="/assets/track.js" defer></script>
 </head>
 <body>
 <main class="wrap">
