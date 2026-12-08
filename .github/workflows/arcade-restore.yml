@@ -1,0 +1,72 @@
+name: Arcade restore
+
+# Puts the real 106-game catalogue back (the index was rewritten with 171 rows,
+# 144 of which had no page, no cover and no game folder), restores the weekly
+# points board and the unique display name on every play page, and rebuilds the
+# Arabic arcade so both languages list the same games.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-restore
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/restore.tgz \
+            "https://filebin.net/mdn-arcade-restore-1208/arcade-restore.tgz"
+          echo "56ffa66b775ef183d4d33b1aacd85aa817014c2fd04511ba7d3099de374038b0  /tmp/restore.tgz" | sha256sum -c -
+          tar xzf /tmp/restore.tgz -C .
+
+      - name: Check the catalogue before committing
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          assert len(cat) == 106, len(cat)
+          for g in cat:
+              s = g['slug']
+              for p in (f'play/{s}/index.html', f'play/{s}/play/index.html', f'ar/play/{s}/index.html', f'play/covers/{s}.jpg'):
+                  assert pathlib.Path(p).exists(), p
+          index = pathlib.Path('play/index.html').read_text(encoding='utf-8')
+          assert index.count('class="card"') == 106, index.count('class="card"')
+          ar = pathlib.Path('ar/play/index.html').read_text(encoding='utf-8')
+          assert ar.count('class="card"') == 106, ar.count('class="card"')
+          assert 'player.js' in pathlib.Path('play/dodge/play/index.html').read_text(encoding='utf-8')
+          sm = pathlib.Path('sitemap-games.xml').read_text(encoding='utf-8')
+          assert sm.count('<loc>') >= 210, sm.count('<loc>')
+          print('catalogue ok', len(cat))
+          PY
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Restore the 106-game arcade, Arabic parity, weekly board and unique names"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 4))
+          done
+          exit 1
