@@ -1,61 +1,15 @@
-name: Arcade batch 26
+name: Arcade batch 26 (applied)
 
-# One-shot, owner-triggered import of ten MIT-licensed games. The payload holds
-# only source files (the games, their covers, the batch module and the Arabic
-# strings); the site's own build is run here so the index, hubs, sitemaps and
-# Arabic pages are regenerated from whatever main contains at the time.
+# Applied on 2026-12-08 in commit 4dca118b: ten MIT-licensed games imported
+# (Pac-Man, Invaders, Star Battle, Word Pluck, Brickfall, Mahjong Solitaire,
+# Kaboom, Draughts, Sokoban, Bubble Shooter). The payload link has expired, so
+# this stub only records how the batch landed and cannot replay it.
+
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  publish:
+  done:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Fetch batch sources
-        run: |
-          set -euo pipefail
-          curl -fsSL -o /tmp/b26.tgz "https://filebin.net/b261796692306/b26.tgz"
-          echo "a4ee1e16b333363a1fc84f43285132a6965ccdc16a236ca950366e2c3da453ae  /tmp/b26.tgz" | sha256sum -c -
-          tar -xzf /tmp/b26.tgz -C .
-          ls -l arcade_games/batch26.py .github/scripts/apply_batch26.py
-      - name: Wire the batch and rebuild the arcade
-        run: |
-          set -euo pipefail
-          python3 .github/scripts/apply_batch26.py
-          python3 arcade_games/build_all.py
-          python3 tools/build_catalog.py
-          python3 tools/build_arabic.py
-          python3 tools/build_genres.py
-          python3 tools/build_games_sitemap.py
-          python3 tools/build_sitemap.py
-      - name: Check the result before committing
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json, pathlib
-          rows = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
-          assert len(rows) == 87, len(rows)
-          for slug in ('pacman','invaders','star-battle','wordpluck','brickfall',
-                       'mahjong-solitaire','kaboom','draughts','sokoban','bubble-shooter'):
-              for p in ('play/%s/index.html' % slug, 'play/%s/play/index.html' % slug,
-                        'ar/play/%s/index.html' % slug, 'play/covers/%s.jpg' % slug):
-                  assert pathlib.Path(p).exists(), p
-          print('87 games, all ten pages present')
-          PY
-      - name: Commit and push
-        run: |
-          set -euo pipefail
-          git config user.name "MD Nexa Bot"
-          git config user.email "mdnexa9@gmail.com"
-          git add -A
-          if git diff --cached --quiet; then echo "already up to date"; exit 0; fi
-          git commit -m "Add ten MIT-licensed games: Pac-Man, Invaders, Star Battle, Word Pluck, Brickfall, Mahjong Solitaire, Kaboom, Draughts, Sokoban, Bubble Shooter [import-bot]"
-          git push
+      - run: echo "Applied: 10 games, 87 in the arcade, English and Arabic pages rebuilt."
