@@ -1,13 +1,10 @@
 name: Arcade covers
 
+# Manual only: the covers are generated once and then curated (eight blank ones
+# were replaced with real gameplay shots); a push must not overwrite them.
+
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "play/games.json"
-      - ".github/scripts/arcade_covers.py"
-      - ".github/workflows/arcade-covers.yml"
 
 permissions:
   contents: write
@@ -38,7 +35,6 @@ jobs:
           git add play/covers
           if git diff --cached --quiet; then echo "no new covers"; exit 0; fi
           git commit -m "Add real game screenshots for the arcade [covers-bot]"
-          # main moves while this runs (other bots commit too): rebase and retry
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main || git rebase --abort || true
