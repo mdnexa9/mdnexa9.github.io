@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import sys
 import xml.dom.minidom
 
@@ -71,24 +72,47 @@ def render(data: dict) -> str:
     return "".join(out)
 
 
+def blocks(text: str) -> list[str]:
+    return re.findall(r"  <url>.*?  </url>\n", text, re.S)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if sitemap.xml is out of date")
     args = parser.parse_args()
 
-    text = render(load())
+    # sitemap.xml also carries the pages the build bots generate and the games
+    # listed in sitemap-games.xml, so this only ever adds the manifest's own
+    # clusters: it must never delete a URL somebody else put there.
+    current = SITEMAP.read_text(encoding="utf-8") if SITEMAP.exists() else ""
+    have = set(re.findall(r"<loc>([^<]+)</loc>", current))
+    missing = [
+        block
+        for block in blocks(render(load()))
+        if re.search(r"<loc>([^<]+)</loc>", block).group(1) not in have
+    ]
+
+    text = current
+    if missing and current:
+        text = current.replace("</urlset>", "".join(missing) + "</urlset>")
+    elif missing:
+        text = render(load())
+
     xml.dom.minidom.parseString(text)  # fail loudly on malformed output
 
-    current = SITEMAP.read_text(encoding="utf-8") if SITEMAP.exists() else ""
     if args.check:
-        if current != text:
-            print("sitemap.xml is stale: run python3 tools/build_sitemap.py", file=sys.stderr)
+        if missing:
+            print(
+                f"sitemap.xml is missing {len(missing)} manifest urls: "
+                f"{re.search(r'<loc>([^<]+)</loc>', missing[0]).group(1)}",
+                file=sys.stderr,
+            )
             return 1
-        print(f"sitemap.xml up to date ({text.count('<loc>')} urls)")
+        print(f"sitemap.xml carries every manifest url ({text.count('<loc>')} urls)")
         return 0
 
     SITEMAP.write_text(text, encoding="utf-8")
-    print(f"wrote sitemap.xml with {text.count('<loc>')} urls")
+    print(f"sitemap.xml: added {len(missing)} urls, {text.count('<loc>')} in total")
     return 0
 
 

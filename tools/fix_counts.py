@@ -82,13 +82,28 @@ def main() -> int:
     changed = 0
     stale: list[str] = []
 
+    # The licence section talks about the games we own, not the size of the
+    # arcade, so it keeps its own numbers.
+    licence = re.compile(r'(<section[^>]*id="arcade-licence".*?</section>)', re.S)
+
     for scope, pattern, template in TERMS:
         replacement = None if template is None else template.format(
             n=n, ar=str(n).translate(ARABIC), pages=pages
         )
         for path in targets(scope):
             text, crlf = read_text(path)
-            new, count = re.subn(pattern, replacement or "", text)
+            kept = []
+
+            def hide(m: re.Match) -> str:
+                kept.append(m.group(1))
+                return f"\x00LICENCE{len(kept) - 1}\x00"
+
+            shielded = licence.sub(hide, text)
+            new, count = re.subn(pattern, replacement or "", shielded)
+            for i, block in enumerate(kept):
+                new = new.replace(f"\x00LICENCE{i}\x00", block)
+            if not count:
+                continue
             if not count or new == text:
                 continue
             changed += count
