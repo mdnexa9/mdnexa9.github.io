@@ -5,7 +5,7 @@
   "groups": [
     {
       "key": "arcade",
-      "lastmod": "2026-12-07",
+      "lastmod": "2026-12-08",
       "changefreq": "daily",
       "priority": {
         "ar": "1.0",
@@ -18,16 +18,17 @@
     },
     {
       "key": "home",
-      "lastmod": "2026-11-23",
+      "lastmod": "2026-12-08",
       "changefreq": "weekly",
       "priority": {
         "ar": "1.0",
         "en": "0.9"
       },
       "alternates": {
-        "ar": "/",
-        "en": "/en/"
-      }
+        "en": "/",
+        "ar": "/ar/"
+      },
+      "x_default": "en"
     },
     {
       "key": "md-work",
@@ -38,9 +39,10 @@
         "en": "0.8"
       },
       "alternates": {
-        "ar": "/md-work/",
-        "en": "/en/md-work/"
-      }
+        "en": "/md-work/",
+        "ar": "/ar/md-work/"
+      },
+      "x_default": "en"
     },
     {
       "key": "md-corpses",
@@ -51,9 +53,10 @@
         "en": "0.8"
       },
       "alternates": {
-        "ar": "/md-corpses/",
-        "en": "/en/md-corpses/"
-      }
+        "en": "/md-corpses/",
+        "ar": "/ar/md-corpses/"
+      },
+      "x_default": "en"
     },
     {
       "key": "pay-guide",
@@ -245,7 +248,7 @@
     },
     {
       "key": "services",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-12-08",
       "changefreq": "monthly",
       "priority": {
         "ar": "0.8",
@@ -292,10 +295,11 @@
         "it": "0.3"
       },
       "alternates": {
-        "ar": "/privacy/",
-        "en": "/en/privacy/",
+        "en": "/privacy/",
+        "ar": "/ar/privacy/",
         "it": "/it/privacy/"
-      }
+      },
+      "x_default": "en"
     },
     {
       "key": "md-corpses-privacy",
@@ -307,6 +311,132 @@
       "alternates": {
         "ar": "/md-corpses/privacy/"
       }
+    },
+    {
+      "key": "store",
+      "lastmod": "2026-12-08",
+      "changefreq": "weekly",
+      "priority": {
+        "en": "0.9",
+        "ar": "0.8"
+      },
+      "alternates": {
+        "en": "/store/",
+        "ar": "/ar/store/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "products-hub",
+      "lastmod": "2026-12-08",
+      "changefreq": "weekly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/",
+        "ar": "/ar/products/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-play-launch-kit",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/play-launch-kit/",
+        "ar": "/ar/play-launch-kit/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-game-kit",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/game-kit/",
+        "ar": "/ar/products/game-kit/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-landing-kit",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/landing-kit/",
+        "ar": "/ar/products/landing-kit/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-nexa-dodge",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/nexa-dodge/",
+        "ar": "/ar/products/nexa-dodge/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-launch-audit",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/launch-audit/",
+        "ar": "/ar/products/launch-audit/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-launch-copy-pack",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/launch-copy-pack/",
+        "ar": "/ar/products/launch-copy-pack/"
+      },
+      "x_default": "en"
+    },
+    {
+      "key": "product-trailer-kit",
+      "lastmod": "2026-12-08",
+      "changefreq": "monthly",
+      "priority": {
+        "en": "0.8",
+        "ar": "0.7"
+      },
+      "alternates": {
+        "en": "/products/trailer-kit/",
+        "ar": "/ar/products/trailer-kit/"
+      },
+      "x_default": "en"
     }
   ]
 }

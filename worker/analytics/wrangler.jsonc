@@ -1,0 +1,18 @@
+{
+  // MD Nexa first-party counter. Not part of the Pages site: deploy it once,
+  // then point assets/track.js at it (see README.md).
+  "name": "mdnexa-hits",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mdnexa-hits",
+      "database_id": "<output of: npx wrangler d1 create mdnexa-hits>"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://mdnexa.online,https://www.mdnexa.online,http://localhost:8080"
+  }
+}

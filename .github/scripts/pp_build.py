@@ -39,7 +39,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{schema}</script>
-<script>(function(){{try{{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({{p:location.pathname,r:document.referrer}});if(navigator.sendBeacon){{navigator.sendBeacon(u,new Blob([b]),{{type:"text/plain"}})}}else{{fetch(u,{{method:"POST",body:b,keepalive:true,headers:{{"content-type":"text/plain"}}}})}}}}catch(e){{}}}})();</script>
+<script src="/assets/track.js" defer></script>
 </head><body>
 <header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/products/" aria-current="page">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
 """

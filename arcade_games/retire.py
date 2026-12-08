@@ -16,7 +16,7 @@ no longer reaches for files that are not in the repository.
 import pathlib
 import shutil
 
-RETIRED = {'q1k3'}
+RETIRED = set()
 
 
 def apply(build):

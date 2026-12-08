@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mdnexa.online/ar/play/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/play/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/"/>
@@ -20,56 +20,56 @@
   </url>
   <url>
     <loc>https://mdnexa.online/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/en/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://mdnexa.online/ar/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/"/>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/md-work/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/md-work/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/md-work/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/md-work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/md-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-work/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/en/md-work/</loc>
+    <loc>https://mdnexa.online/ar/md-work/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/md-work/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/md-work/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/md-work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/md-work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-work/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/md-corpses/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/md-corpses/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/md-corpses/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/md-corpses/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/md-corpses/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-corpses/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/en/md-corpses/</loc>
+    <loc>https://mdnexa.online/ar/md-corpses/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/md-corpses/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/md-corpses/"/>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/md-corpses/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/md-corpses/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-corpses/"/>
   </url>
   <url>
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/services/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/services/"/>
@@ -277,7 +277,7 @@
   </url>
   <url>
     <loc>https://mdnexa.online/en/services/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/services/"/>
@@ -325,18 +325,18 @@
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://mdnexa.online/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/privacy/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/en/privacy/</loc>
+    <loc>https://mdnexa.online/ar/privacy/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://mdnexa.online/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/privacy/"/>
   </url>
@@ -345,8 +345,8 @@
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://mdnexa.online/it/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/privacy/"/>
   </url>
@@ -357,5 +357,167 @@
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/md-corpses/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-corpses/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/store/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/store/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/store/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/store/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/store/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/store/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/store/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/store/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/play-launch-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/play-launch-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play-launch-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/play-launch-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play-launch-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/play-launch-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play-launch-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/play-launch-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/game-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/game-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/game-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/game-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/game-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/landing-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/landing-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/landing-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/landing-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/landing-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/landing-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/landing-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/landing-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/nexa-dodge/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/nexa-dodge/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/nexa-dodge/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/nexa-dodge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/nexa-dodge/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/launch-audit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-audit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/launch-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-audit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/launch-audit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-audit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/launch-audit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-audit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/launch-copy-pack/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-copy-pack/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/launch-copy-pack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-copy-pack/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/launch-copy-pack/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/launch-copy-pack/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/launch-copy-pack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/launch-copy-pack/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/trailer-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/trailer-kit/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/products/trailer-kit/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/trailer-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/trailer-kit/"/>
   </url>
 </urlset>

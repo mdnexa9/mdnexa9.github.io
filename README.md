@@ -50,6 +50,39 @@ When you add or move a page, update its canonical URL, its alternate block, the 
 
 The WhatsApp number and email live in the `CONTACT` object at the top of `app.js`, used by the older-shell pages. The new pages carry the number inline in their contact links.
 
+## Measurement
+
+`assets/track.js` is the only tracker the site loads. 267 pages include it with
+`<script src="/assets/track.js" defer></script>`; nothing else should paste a counter inline —
+`.github/scripts/counter_host.py` fails if one does.
+
+It does four things: keeps first-touch attribution (`utm_*`, `gclid`, `fbclid`, referrer) in
+`localStorage`, stamps every Gumroad link with `utm_source/medium/campaign/content`, pushes
+`buy_click`, `outbound_click` and `quote_request` into the `GTM-T6RJDZLR` dataLayer, and sends
+one page hit to the first-party counter. Inside a frame it sends nothing: the game stage is a
+frame on a page that already counted the visit, so counting both would double every game page.
+
+The counter endpoint is `window.MDNEXA_HIT_URL`, else `<meta name="mdnexa-hit">`, else the
+legacy preview host. Deploy the repository's own Worker (`worker/analytics/`) and add the meta
+tag to move it in-house — the code and the deploy steps are both in that folder.
+
+GA4 itself lives inside the GTM container: it needs a configuration tag plus three custom-event
+triggers (`buy_click`, `outbound_click`, `quote_request`). The dataLayer contract is in
+`assets/track.js` and nothing else.
+
+## Scripts
+
+Each one is idempotent and has a `--check` mode for CI:
+
+| Script | Keeps |
+| --- | --- |
+| `tools/build_sitemap.py` | `sitemap.xml` in step with `content/pages.json` |
+| `tools/fix_hreflang.py` | every page's alternate block identical to its cluster in `content/pages.json` |
+| `tools/add_utm.py` | every Gumroad link carrying `utm_*` |
+| `tools/swap_tracker.py` | every measured page loading `assets/track.js` and no inline counter |
+| `.github/scripts/counter_host.py` | no page pasting a beacon of its own |
+| `tools/fix_counts.py` | the published game count equal to `play/*/index.html` minus `play/launch-kit` |
+
 ## Outbound webhooks
 
 Key site events reach customer endpoints through [Svix](https://docs.svix.com/quickstart): Svix signs each delivery to the Standard Webhooks spec and handles retries and delivery logs, so the site only sends the event.

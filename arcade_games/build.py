@@ -257,10 +257,7 @@ def common_head(g):
         'step': steps,
     }, ensure_ascii=False)
 
-    hit = ('<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",'
-           'b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){'
-           'navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,'
-           'keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>')
+    hit = '<script src="/assets/track.js" defer></script>'
     return game_json, faq_json, crumb_json, howto_json, hit
 
 

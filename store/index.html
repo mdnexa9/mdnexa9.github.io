@@ -37,7 +37,17 @@
   .steps p{margin:0;color:var(--muted);font-size:14.5px}
   .note{border-left:2px solid #4ed5ff;padding:2px 0 2px 16px;color:#aab4cf;font-size:14.5px;margin:22px 0 0}
 </style>
-<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script><style>
+<script src="/assets/track.js" defer></script><style>
+  /* The shop reads warmer than the studio: amber instead of cyan, so a page that
+     asks for money does not look like the page that describes the company. */
+  body.store .btn{background:linear-gradient(135deg,#ffc857,#e08c2a);color:#1a1200;box-shadow:0 18px 40px -22px rgba(255,168,60,.75)}
+  body.store .btn:hover{filter:brightness(1.06)}
+  body.store .btn.ghost{background:transparent;color:#ffd79a;border-color:rgba(255,200,87,.45);box-shadow:none}
+  body.store .eyebrow i{background:#ffc857}
+  body.store .link{color:#ffd79a}
+  body.store .pick a:hover{border-color:rgba(255,200,87,.55)}
+  body.store .pick em{color:#ffd79a}
+  body.store .price b{color:#ffe6b8}
 .pick{display:grid;gap:10px;margin:20px 0 0}
 .pick a{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;background:#0b0f1a;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .pick a:hover{border-color:rgba(120,150,255,.55);transform:translateY(-1px)}
@@ -46,10 +56,10 @@
 .pick em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px}
 @media(max-width:520px){.pick em{margin-left:0}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Store — seven digital products", "numberOfItems": 7, "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Play Launch Kit", "url": "https://mdnexa.online/products/play-launch-kit/"}, {"@type": "ListItem", "position": 2, "name": "MD Nexa Game Kit", "url": "https://mdnexa.online/products/game-kit/"}, {"@type": "ListItem", "position": 3, "name": "MD Nexa Landing Kit", "url": "https://mdnexa.online/products/landing-kit/"}, {"@type": "ListItem", "position": 4, "name": "Nexa Dodge", "url": "https://mdnexa.online/products/nexa-dodge/"}, {"@type": "ListItem", "position": 5, "name": "The Trailer Kit", "url": "https://mdnexa.online/products/trailer-kit/"}, {"@type": "ListItem", "position": 6, "name": "The Launch Audit", "url": "https://mdnexa.online/products/launch-audit/"}, {"@type": "ListItem", "position": 7, "name": "The Launch Copy Pack", "url": "https://mdnexa.online/products/launch-copy-pack/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Store — seven digital products", "numberOfItems": 8, "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Play Launch Kit", "url": "https://mdnexa.online/products/play-launch-kit/"}, {"@type": "ListItem", "position": 2, "name": "MD Nexa Game Kit", "url": "https://mdnexa.online/products/game-kit/"}, {"@type": "ListItem", "position": 3, "name": "MD Nexa Landing Kit", "url": "https://mdnexa.online/products/landing-kit/"}, {"@type": "ListItem", "position": 4, "name": "Nexa Dodge", "url": "https://mdnexa.online/products/nexa-dodge/"}, {"@type": "ListItem", "position": 5, "name": "The Trailer Kit", "url": "https://mdnexa.online/products/trailer-kit/"}, {"@type": "ListItem", "position": 6, "name": "The Launch Audit", "url": "https://mdnexa.online/products/launch-audit/"}, {"@type": "ListItem", "position": 7, "name": "The Launch Copy Pack", "url": "https://mdnexa.online/products/launch-copy-pack/"}, {"@type": "ListItem", "position": 8, "name": "Arcade licence — 107 games, white-label", "url": "https://mdnexa.online/store/#arcade-licence"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Store", "item": "https://mdnexa.online/store/"}]}</script>
 </head>
-<body>
+<body class="store">
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt="MD Nexa">MD NEXA</a>
@@ -77,21 +87,40 @@
   <div class="wrap">
     <p class="eyebrow"><i></i>Before anything else</p>
     <h2 class="sec">Which one do you actually need?</h2>
-    <p class="sec">Seven files, seven different problems. Pick the row that sounds like your week &mdash; the price
+    <p class="sec">Seven files and one licence, eight different problems. Pick the row that sounds like your week &mdash; the price
     is what you pay today, with the 20% code already applied.</p>
     <div class="pick">
-      <a href="#play-launch-kit"><b>My game already runs in a browser and I want it on a phone.</b><span>Play Launch Kit</span><em>$12</em></a>
+      <a href="#play-launch-kit"><b>My game already runs in a browser and I want it on a phone.</b><span>Play Launch Kit</span><em>$19</em></a>
       <a href="#game-kit"><b>I want five games I can reskin, retune and publish as apps.</b><span>Game Kit</span><em>$31.20</em></a>
       <a href="#landing-kit"><b>I need the page that sells the thing, in Arabic and English.</b><span>Landing Kit</span><em>$23.20</em></a>
-      <a href="#nexa-dodge"><b>I want one game, not five, and I want the source.</b><span>Nexa Dodge</span><em>$12</em></a>
-      <a href="#trailer-kit"><b>A portal rejected my video for its dimensions.</b><span>Trailer Kit</span><em>Free for now</em></a>
+      <a href="#nexa-dodge"><b>I want one game, not five, and I want the source.</b><span>Nexa Dodge</span><em>$19</em></a>
+      <a href="#arcade-licence"><b>I run a brand, a portal or a school and want the whole arcade under my logo.</b><span>Arcade licence</span><em>from $900</em></a>
+      <a href="#trailer-kit"><b>A portal rejected my video for its dimensions.</b><span>Trailer Kit</span><em>$7 · not public yet</em></a>
       <a href="#launch-audit"><b>I do not know what is missing between me and a first sale.</b><span>Launch Audit &rarr; then Copy Pack</span><em>Free &amp; $5</em></a>
     </div>
-    <p class="note" style="margin-top:18px">The six paid files together come to <b>$90.40</b> &mdash; $104 at list price. There is no bundle
+    <p class="note" style="margin-top:18px">The six paid files together come to <b>$94.40</b> &mdash; $108 at list price. There is no bundle
     and no cart here on purpose: buy the one that matches your week, ship it, and come back for the next one when
-    you have a reason. A $71.40 basket bought in one go is usually three files nobody opens.</p>
+    you have a reason. A $54.40 basket bought in one go is usually three files nobody opens.</p>
     <p class="fineprint" style="margin-top:10px">Every product: one-time price, Gumroad checkout, 30-day refund, commercial licence. What each licence
     allows is the same across all six &mdash; sell what you build with it, do not resell the file itself as a template.</p>
+  </div>
+</section>
+
+<section class="blk alt" id="arcade-licence">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>New — the whole arcade, licensed</p>
+    <h2 class="sec">107 games, under your name.</h2>
+    <p class="sec">The arcade on this site is 107 games we wrote ourselves: plain JavaScript, no engine, no
+    server, no ad network of ours. A licence puts it on your domain with your logo and colours, Arabic and English,
+    and it is the one thing here priced for a company instead of an individual.</p>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card"><span class="num">Starter</span><h3>$900 once</h3><p>40 games of your choosing, your branding, one page, deployed on your domain, 30 days of fixes.</p><p><a class="link" href="/services/#brief">Ask about the Starter licence &rarr;</a></p></div>
+      <div class="card"><span class="num">Full</span><h3>$2,400 once</h3><p>All 107 games, categories and search, Arabic with full RTL, your branding, the hit counter, deploy and handover, 60 days of fixes.</p><p><a class="link" href="/services/#brief">Ask about the Full licence &rarr;</a></p></div>
+      <div class="card"><span class="num">Care</span><h3>$300 / month</h3><p>Hosting support, one new game a month, fixes, and a monthly traffic note. Optional, after launch.</p><p><a class="link" href="/services/#brief">Add Care &rarr;</a></p></div>
+    </div>
+    <p class="fineprint" style="margin-top:14px">One brand per market. The ~21 games in the arcade written by other
+    authors are excluded from every tier &mdash; they are theirs, not ours. You run the games and brand them; you do
+    not resell them as a kit.</p>
   </div>
 </section>
 
@@ -113,14 +142,14 @@
         </div>
         <p>Your game already runs in a browser. This puts it on the phone: one activity, one WebView, one local game, built into the APK itself with no Capacitor, no Node and no server to keep alive. The demo game it ships with is playable on this site before you pay anything.</p>
         <ul class="tags">
-          <li>$12 one time</li>
+          <li>$19 one time</li>
           <li>Android Studio project</li>
           <li>Play the demo first</li>
           <li>Commercial licence</li>
         </ul>
         <div class="buyrow">
-          <div class="price"><b>$12</b><span>one time · instant download</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit">Buy on Gumroad</a>
+          <div class="price"><b>$19</b><span>one time · instant download</span></div>
+          <a class="btn" href="https://nexa1.gumroad.com/l/play-launch-kit?utm_source=mdnexa&utm_medium=store&utm_campaign=play-launch-kit&utm_content=store">Buy on Gumroad</a>
         </div>
         <p class="fineprint">Try it before you pay: <a class="link" href="/play/launch-kit/">play the demo game in your browser</a>, no download and no account. 30-day refund, reply to the receipt and you keep the files.</p>
       </div>
@@ -130,7 +159,7 @@
 
 <section class="blk" id="trailer-kit">
   <div class="wrap">
-    <p class="eyebrow"><i></i>$7 soon — the last thing a portal rejects</p>
+    <p class="eyebrow"><i></i>$7 — written, not public yet</p>
     <div class="prod">
       <div class="shot">
         <div class="storecover">
@@ -152,10 +181,13 @@
           <li>Commercial licence</li>
         </ul>
         <div class="buyrow">
-          <div class="price"><b>$0</b><span>will be $7 · Gumroad checkout not open yet</span></div>
+          <div class="price"><b>$0</b><span>until the $7 listing goes public</span></div>
           <a class="btn" href="/downloads/trailer-kit-v1.0.zip" download>Download the ZIP — 14 KB</a>
         </div>
-        <p class="fineprint">Gumroad's payouts for this shop are still being verified, so the $7 listing cannot take money yet. Until it can, the exact ZIP is here for nothing: same files, same licence, no email, no cart. When the checkout opens, the price starts at $7 and nothing you have already downloaded changes. Built and tested on the two videos in the <a class="link" href="/articles/gameplay-trailer-without-a-camera/">trailer build note</a>.</p>
+        <p class="fineprint">The $7 listing exists on Gumroad and is not public yet &mdash; that is a switch on our side,
+        not a missing file. Until it flips, this exact ZIP is here for nothing: same scripts, same licence, no email, no
+        cart. When it opens, the price is $7 and nothing you have already downloaded changes. Built and tested on the
+        two videos in the <a class="link" href="/articles/gameplay-trailer-without-a-camera/">trailer build note</a>.</p>
       </div>
     </div>
   </div>
@@ -186,9 +218,9 @@
         </ul>
         <div class="buyrow">
           <div class="price"><b>Free</b><span>pay what you want · suggested $5</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/launch-audit">Download on Gumroad</a>
+          <a class="btn" href="https://nexa1.gumroad.com/l/launch-audit?utm_source=mdnexa&utm_medium=store&utm_campaign=launch-audit&utm_content=store">Download on Gumroad</a>
         </div>
-        <p class="fineprint">One file, no account, no email required. If it earns it, pay what you want. When the audit tells you what to write, the <a class="link" href="https://nexa1.gumroad.com/l/launch-copy-pack">$5 Launch Copy Pack</a> is the file that writes it with you.</p>
+        <p class="fineprint">One file, no account, no email required. If it earns it, pay what you want. When the audit tells you what to write, the <a class="link" href="https://nexa1.gumroad.com/l/launch-copy-pack?utm_source=mdnexa&utm_medium=store&utm_campaign=launch-copy-pack&utm_content=store">$5 Launch Copy Pack</a> is the file that writes it with you.</p>
       </div>
     </div>
   </div>
@@ -219,7 +251,7 @@
         </ul>
         <div class="buyrow">
           <div class="price"><b>$5</b><span>one-time price · instant download</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/launch-copy-pack">Buy on Gumroad</a>
+          <a class="btn" href="https://nexa1.gumroad.com/l/launch-copy-pack?utm_source=mdnexa&utm_medium=store&utm_campaign=launch-copy-pack&utm_content=store">Buy on Gumroad</a>
         </div>
         <p class="fineprint">Same terms as everything else here: Gumroad checkout, 30-day refund, files are yours. Start with the free audit if you are not sure &mdash; it is the map, this is the pen.</p>
       </div>
@@ -229,7 +261,7 @@
 
 <section class="blk alt" id="nexa-dodge">
   <div class="wrap">
-    <p class="eyebrow"><i></i>$12 — one game, not five</p>
+    <p class="eyebrow"><i></i>$9 — one game, not five</p>
     <div class="prod flip">
       <div class="shot">
         <div class="storecover">
@@ -243,16 +275,16 @@
             <p class="tag">One finished game · source included · v1.0</p>
           </div>
         </div>
-        <p>One finished browser game in two files, about 9 KB: slide between falling blocks and the speed climbs until reflexes stop being enough. The same build that plays on this site, with the commercial licence and a README naming the four lines to change. If you want five, the kit is $7.80 a game instead of $12.</p>
+        <p>One finished browser game in two files, about 9 KB: slide between falling blocks and the speed climbs until reflexes stop being enough. The same build that plays on this site, with the commercial licence and a README naming the four lines to change. If you want five, the kit is $7.80 a game instead of $9.</p>
         <ul class="tags">
-          <li>$12 one time</li>
+          <li>$9 one time</li>
           <li>Two files, no engine</li>
           <li>Play it free first</li>
           <li>Commercial licence</li>
         </ul>
         <div class="buyrow">
-          <div class="price"><b>$12</b><span>one time · instant download</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/nexa-dodge">Buy on Gumroad</a>
+          <div class="price"><b>$9</b><span>one time · instant download</span></div>
+          <a class="btn" href="https://nexa1.gumroad.com/l/nexa-dodge?utm_source=mdnexa&utm_medium=store&utm_campaign=nexa-dodge&utm_content=store">Buy on Gumroad</a>
         </div>
         <p class="fineprint"><a class="link" href="/play/dodge/">Play Nexa Dodge in your browser</a> — no download, no signup. 30-day refund, reply to the receipt and you keep the files.</p>
       </div>
@@ -285,7 +317,7 @@
         </ul>
         <div class="buyrow">
           <div class="price"><b>$31.20</b><span><s>$39</s> · with code LAUNCH20 at checkout</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20">Buy on Gumroad</a>
+          <a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20?utm_source=mdnexa&utm_medium=store&utm_campaign=game-kit&utm_content=store">Buy on Gumroad</a>
         </div>
         <p class="fineprint" style="margin-top:12px"><a class="link" href="/demo/">Play Nexa Dodge in the browser first — no download, no signup →</a></p>
         <p class="fineprint">Secure checkout and file delivery are handled by Gumroad. 30-day refund, and you keep the files.</p>
@@ -320,7 +352,7 @@
         </ul>
         <div class="buyrow">
           <div class="price"><b>$23.20</b><span><s>$29</s> · with code LAUNCH20 at checkout</span></div>
-          <a class="btn" href="https://nexa1.gumroad.com/l/landing-kit/LAUNCH20">Buy on Gumroad</a>
+          <a class="btn" href="https://nexa1.gumroad.com/l/landing-kit/LAUNCH20?utm_source=mdnexa&utm_medium=store&utm_campaign=landing-kit&utm_content=store">Buy on Gumroad</a>
         </div>
         <p class="fineprint">Same terms as the Game Kit: Gumroad checkout, 30-day refund, and the files are yours.</p>
       </div>
@@ -391,7 +423,7 @@
       <div class="card"><span class="num">01</span><h3>Seven files, seven gaps</h3><p>Which file solves which
       problem, what the set costs, and the sales number we have to print next to it.</p>
       <p><a class="link" href="/articles/five-products-one-store/">Read it &rarr;</a></p></div>
-      <div class="card"><span class="num">02</span><h3>Why $5, $7, $12, $29, $39 and free</h3><p>How each price was set
+      <div class="card"><span class="num">02</span><h3>Why $5, $7, $9, $19, $29, $39 and free</h3><p>How each price was set
       against what it replaces, and why the discount code never expires.</p>
       <p><a class="link" href="/articles/why-these-prices/">Read it &rarr;</a></p></div>
       <div class="card"><span class="num">03</span><h3>388 visits, zero sales</h3><p>Our own counter, five days in:
@@ -415,7 +447,7 @@
       <details><summary>What if it is not what I expected?</summary><p>Reply to your receipt within 30 days and you get a refund. You keep the files — arguing about a 30 KB ZIP is not a good use of anyone's day.</p></details>
       <details><summary>Is there a discount right now?</summary><p>Yes. <code>LAUNCH20</code> takes 20% off either kit at checkout: the Game Kit goes from $39 to $31.20 and the Landing Kit from $29 to $23.20. The buy buttons on this page already apply it, so you do not have to type anything — and it does not expire.</p></details>
     </div>
-    <div class="cta"><a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20">Buy the Game Kit — $31.20</a><a class="btn ghost" href="/contact/">Ask a question first</a></div>
+    <div class="cta"><a class="btn" href="https://nexa1.gumroad.com/l/game-kit/LAUNCH20?utm_source=mdnexa&utm_medium=store&utm_campaign=game-kit&utm_content=store">Buy the Game Kit — $31.20</a><a class="btn ghost" href="/contact/">Ask a question first</a></div>
   </div>
 </section>
 </main>
@@ -424,7 +456,7 @@
     <div class="cols">
       <div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
       <div><h4>Products</h4><a href="/md-boltmaster/">MD Bolt Master</a><a href="/md-darkflow/">MD Darkflow</a><a href="/md-corpses/">MD Corpses</a><a href="/md-work/">MD Work</a></div>
-      <div><h4>Store</h4><a href="/store/">Game Kit</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="/ar/store/" hreflang="ar" lang="ar">المتجر بالعربية</a></div>
+      <div><h4>Store</h4><a href="/store/">Game Kit</a><a href="https://nexa1.gumroad.com?utm_source=mdnexa&utm_medium=store&utm_campaign=storefront&utm_content=store">Gumroad</a><a href="/ar/store/" hreflang="ar" lang="ar">المتجر بالعربية</a></div>
       <div><h4>Elsewhere</h4><a href="/where/">Where to find us</a><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a></div>
     </div>
     <div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Android today, not Android forever.</span></div>
