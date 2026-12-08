@@ -1,0 +1,115 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+  position: absolute;
+}
+
+#main {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	height: 100%;
+}
+
+#area {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	flex: 1;
+	display: flex;
+	justify-content: space-around;
+	overflow: auto;
+}
+
+#tools {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	overflow: auto;
+	width: 580px;
+	height: 100%;
+	transition: width .8s;
+}
+@media only screen and (max-width: 1700px) {
+	#tools {
+		width: 440px;
+	}
+}
+
+@media only screen and (max-width: 1540px) {
+	#tools {
+		width: 300px;
+	}
+}
+@media only screen and (max-width: 1380px) {
+	#tools {
+		width: 160px;
+	}
+}
+
+#tools > div {
+	display: block;
+	background-image: url('../textures/01_130x66_130x230.png');
+	background-repeat: no-repeat;
+	background-size: auto;
+	width: 130px;
+	height: 230px;
+	border: 2px dashed transparent;
+	box-sizing: border-box;
+}
+
+#tools > div.selected {
+	border-color: #b05355;
+}
+
+@media only screen and (max-width: 966px) {
+
+	#main {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	
+	#tools {
+		display: flex;
+		align-items: center;
+		overflow: auto;
+		width: 100%;
+		height: 240px;
+	}
+	#area {
+		justify-content: flex-start;
+	}
+	
+}
+
+html,body{overflow:hidden;background:#eae6da}
+#area{overflow:hidden!important}
+#tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#tools::-webkit-scrollbar{display:none}
+@media only screen and (max-width: 966px){
+  #tools{height:250px;justify-content:flex-start;padding:0 6px}
+  #area{height:calc(100% - 250px)}
+}
+
+/* fit the fixed 910x666 board into the frame instead of clipping it */
+#bg, #fg{max-width:100%;height:auto}
+#area{align-items:flex-start;justify-content:center}
+/* the game's layout media queries assume a full browser window; inside the
+   frame the width is the frame's, so pin the palette column and let the board
+   shrink instead of the palette collapsing */
+#tools{width:420px!important;flex-wrap:wrap!important;overflow-y:auto!important;overflow-x:hidden!important}
+#area{min-width:0;align-items:flex-start!important;justify-content:center!important;overflow:auto!important}
+#bg,#fg{margin-inline:auto}
+@media only screen and (max-width:966px){
+  #tools{width:100%!important;height:220px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important}
+}
