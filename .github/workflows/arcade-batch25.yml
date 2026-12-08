@@ -1,0 +1,33 @@
+name: Arcade batch 25
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and verify the payload
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/payload.tgz "https://filebin.net/mdarc1796688682/batch25.tgz"
+          echo '2d933fbe3635b7ab5ca4cfcab8770ee1b9b431a1ad7b490fe7de7d2c844e0890  /tmp/payload.tgz' | sha256sum -c -
+          mkdir -p /tmp/payload
+          tar -xzf /tmp/payload.tgz -C /tmp/payload
+          cp -a /tmp/payload/. .
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git commit -m "Arcade batch 25: bring back Almost There, add Cayley, Arabic weekly board, lighter audio [import-bot]"
+          git push
