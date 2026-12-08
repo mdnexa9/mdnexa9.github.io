@@ -13,6 +13,32 @@
   "own": true
  },
  {
+  "title": "Almost There",
+  "slug": "almost-there",
+  "url": "/play/almost-there/",
+  "license": "MIT",
+  "license_full": "MIT — baysaI/almost-there",
+  "repo": "https://github.com/baysaI/almost-there",
+  "author": "Mehmet Baysal",
+  "category": "horror",
+  "score": 4.7,
+  "blurb": "A free PS1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree.",
+  "own": true
+ },
+ {
+  "title": "Cayley",
+  "slug": "cayley",
+  "url": "/play/cayley/",
+  "license": "MIT",
+  "license_full": "MIT — lauramionel/cayley-flight-simulator",
+  "repo": "https://github.com/lauramionel/cayley-flight-simulator",
+  "author": "Lionel Mora",
+  "category": "strategy",
+  "score": 4.6,
+  "blurb": "A free flight simulator we host here: nine aircraft flown against their handbooks, real airports, live weather and the whole planet as terrain.",
+  "own": true
+ },
+ {
   "title": "Ring Battle",
   "slug": "ring-battle",
   "url": "/play/ring-battle/",

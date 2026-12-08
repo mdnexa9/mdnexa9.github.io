@@ -21,7 +21,7 @@ BASE = "https://mdnexa.online"
 # Games retired from the arcade (see arcade_games/retire.py). They are dropped
 # here as well so play/games.json — which the index and the Arabic build read —
 # never lists a game that has no page any more.
-RETIRED = {"almost-there"}
+RETIRED = set()
 
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),

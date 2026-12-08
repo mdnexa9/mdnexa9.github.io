@@ -9,14 +9,14 @@ A slug listed here is dropped from build.GAMES before anything renders, its
 folder is removed from play/, and tools/build_catalog.py skips it when it
 writes play/games.json. Nothing is archived: the game stays in git history.
 
-Why almost-there went: its page loads web/vendor/three.min.js and
-web/vendor/fonts.css, and neither file has been in the repository for a long
-time, so the background renderer died and the story could not be played.
+Nothing is retired at the moment: Almost There came back once its bundled
+vendor folder (three.min.js and fonts) was restored with the game, so the page
+no longer reaches for files that are not in the repository.
 """
 import pathlib
 import shutil
 
-RETIRED = {'almost-there'}
+RETIRED = set()
 
 
 def apply(build):

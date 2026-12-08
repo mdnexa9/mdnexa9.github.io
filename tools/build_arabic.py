@@ -98,6 +98,16 @@ footer a{color:#9fb0ff}
 /* game page */
 .crumbs{display:flex;gap:9px;flex-wrap:wrap;font-size:12.5px;color:#817da6;margin:0 0 18px}
 .crumbs a:hover{color:var(--a)}
+.week{margin:18px 0 6px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#0a0e1b,#080b14);padding:14px 16px}
+.week-head{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.week-head h2{margin:0;font-size:12px;letter-spacing:.1em;color:#9aa6c4;font-weight:750}
+.week-head a{margin-inline-start:auto;font-size:12.5px;color:#9fb0ff}
+.week-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.wrow{display:flex;align-items:center;gap:10px;border:1px solid rgba(27,34,54,.9);border-radius:12px;padding:8px 11px;background:#0b0f1c;font-size:13.5px}
+.wrow .m{font-size:15px;width:20px;text-align:center}
+.wrow .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .pt{margin-inline-start:auto;color:#8ef0c0;font-variant-numeric:tabular-nums;font-weight:650}
+.week .empty{margin:0;color:#7c87a4;font-size:13px}
 .hero-game{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,38px);align-items:center;margin:0 0 26px}
 .art{border-radius:24px;padding:2px;background:linear-gradient(150deg,rgba(78,213,255,.7),rgba(158,109,247,.7))}
 .art .inner{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#080715}
@@ -216,6 +226,12 @@ def index_page(rows):
             "والكمبيوتر، وكل لعبة صفحة عربية خاصة بها." % total)
     keywords = ("ألعاب مجانية, ألعاب أونلاين, ألعاب بدون تحميل, ألعاب جوال, ألعاب عربية, "
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
+    week_script = '''
+<script>
+(function(){var box=document.getElementById('week-rows'),API='https://md-nexa-arcade-api-ogvayp-preview.freebuff.site',medals=['🥇','🥈','🥉'];
+fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function(j){var rows=(j&&j.players)||[];if(!rows.length)throw new Error('empty');box.innerHTML='';rows.forEach(function(p,i){var a=document.createElement('a');a.className='wrow';a.href='/play/leaderboard/';a.innerHTML='<span class="m">'+(medals[i]||(i+1))+'</span><span class="nm"></span><span class="pt"></span>';a.querySelector('.nm').textContent=p.name||'لاعب';a.querySelector('.pt').textContent=Number(p.total).toLocaleString('en-US');box.appendChild(a);});}).catch(function(){box.innerHTML='<p class="empty">لا توجد نتائج هذا الأسبوع بعد — كن أول اسم على اللوحة.</p>';});})();
+</script>
+'''
     return head(title=title, desc=desc, keywords=keywords,
                 canonical=BASE + "/ar/play/",
                 image=BASE + "/assets/og-image.jpg",
@@ -241,6 +257,11 @@ def index_page(rows):
 <div class="xp" data-xp></div>
 </header>
 
+
+<section class="week" id="week" aria-labelledby="week-h">
+<div class="week-head"><h2 id="week-h">متصدرو الأسبوع</h2><a href="/play/leaderboard/">اللوحة كاملة ←</a></div>
+<div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
+</section>
 <div class="tools" id="games">
 <div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
@@ -261,6 +282,7 @@ def index_page(rows):
 function render(){{var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(el){{var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').toLowerCase().indexOf(t)>-1);el.hidden=!ok;if(ok)n++;}});groups.forEach(function(g){{g.hidden=g.querySelectorAll('.card:not([hidden])').length===0;}});empty.hidden=n>0;}};
 q.addEventListener('input',render);chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});render();}})();
 </script>
+{week_script}
 <script src="/play/points.js" defer></script>
 </body>
 </html>"""
