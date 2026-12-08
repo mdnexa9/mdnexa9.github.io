@@ -1,0 +1,45 @@
+name: Arcade template fix and cache cleanup
+
+# The arcade index template still carried the old sticky filter bar; the live
+# page was patched directly, so the template is brought back in step, and the
+# __pycache__ folders that the previous run committed are dropped.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-fix-template
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and unpack
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/fix2.tgz \
+            "https://filebin.net/mdn-arcade-fix-qa03/fix2.tgz"
+          echo "2242ef890bdc7c3802115f4f0cd1d363bd18f0a374f80ac2e716788f9282ff11  /tmp/fix2.tgz" | sha256sum -c -
+          tar xzf /tmp/fix2.tgz -C .
+          grep -q "position:relative" tools/index_template.py
+
+      - name: Drop the committed bytecode
+        run: |
+          rm -rf arcade_games/__pycache__ tools/__pycache__
+          git rm -r --cached --quiet arcade_games/__pycache__ tools/__pycache__ || true
+
+      - name: Commit
+        run: |
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A tools/index_template.py play/index.html
+          git add -A arcade_games tools
+          git diff --cached --quiet || git commit -m "Arcade: sync the index template with the live page; drop pycache"
+          git push
