@@ -1,0 +1,55 @@
+name: Retire Q1K3
+
+# Q1K3 shipped without its level file, so "click to start" does nothing and the
+# console throws. It is retired everywhere: the game list, the catalog, the
+# Arabic build and both sitemaps, then every arcade page is rebuilt (106 games).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-retire-q1k3
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and unpack
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/fix3.tgz \
+            "https://filebin.net/mdn-arcade-fix-qa04/fix3.tgz"
+          echo "c1b1b218e83b34870e68566339d4700f96a7e090dc76d2b1b76214310c062c26  /tmp/fix3.tgz" | sha256sum -c -
+          tar xzf /tmp/fix3.tgz -C .
+          grep -q "RETIRED = {'q1k3'}" arcade_games/retire.py
+
+      - name: Rebuild the arcade
+        run: |
+          set -euo pipefail
+          python3 tools/build_catalog.py
+          python3 arcade_games/build_all.py
+          python3 tools/build_arabic.py
+          python3 tools/build_genres.py
+          python3 tools/build_games_sitemap.py
+          test ! -d play/q1k3
+          grep -q "Search 106 games" play/index.html
+
+      - name: Commit
+        run: |
+          rm -rf arcade_games/__pycache__ tools/__pycache__
+          git config user.name "mdn-arcade-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A play ar/play arcade_games tools sitemap-games.xml
+          git diff --cached --quiet || git commit -m "Arcade: retire Q1K3, which shipped without its level file; 106 games"
+          git push
