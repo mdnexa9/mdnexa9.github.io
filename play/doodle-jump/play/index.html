@@ -191,21 +191,21 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 
-.pshell{--chrome:150px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.5625))}
+.pshell{--chrome:150px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.6250))}
 .pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
-.pstage{width:var(--sw);aspect-ratio:9 / 16;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
+.pstage{width:var(--sw);aspect-ratio:5 / 8;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
 .prail{display:none}
 .pshell:fullscreen{background:#000;padding:0;gap:0;overflow:hidden}
 .pshell:fullscreen .pbar,.pshell:fullscreen .phud,.pshell:fullscreen .phint,.pshell:fullscreen .prail{display:none}
-.pshell:fullscreen .pstage{width:min(100vw,calc(100dvh * 0.5625));height:min(100dvh,calc(100vw / 0.5625));aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+.pshell:fullscreen .pstage{width:min(100vw,calc(100dvh * 0.6250));height:min(100dvh,calc(100vw / 0.6250));aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
 .pshell:fullscreen .pfsx{display:inline-flex}
 .pfsx{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:70;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,7,20,.72);color:#eef1f9;font:700 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .pfsx:hover{background:rgba(20,18,40,.9);border-color:rgba(255,255,255,.4)}
-@media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 0.5625))}}
+@media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 0.6250))}}
 @media(max-height:820px){.pshell{--chrome:104px}.pshell .phint{display:none}}
 @media(max-height:560px){.pshell{--chrome:84px}.pshell .phud{display:none}}
 @media(max-width:900px){
- .pshell{--chrome:56px;--sw:min(calc(100vw - 10px),calc((100dvh - var(--chrome)) * 0.5625));padding:0;gap:6px}
+ .pshell{--chrome:56px;--sw:min(calc(100vw - 10px),calc((100dvh - var(--chrome)) * 0.6250));padding:0;gap:6px}
  .pshell .phint{display:none}
  .pstage{width:var(--sw);max-width:calc(100vw - 10px);max-height:calc(100dvh - var(--chrome))}
  .phud{width:min(100% - 10px,var(--sw))}
@@ -239,7 +239,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   </div>
   <div class="pstage bx">
   <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
-    <style>.bx-frame{display:block;width:100%;height:100%;border:0;background:#05060c}.bx .stage,.bx .frame{height:min(80vh,760px)}.pstage.bx{width:min(1040px,calc(100vw - 24px));margin-inline:auto}.pstage.bx{aspect-ratio:auto;height:min(84dvh,820px);max-height:none}.pstage.bx .bx-frame{height:100%}</style>
+    <style>.bx-frame{display:block;width:100%;height:100%;border:0;background:#05060c}.bx .stage,.bx .frame{height:min(80vh,760px)}.pstage.bx{max-width:calc(100vw - 24px);margin-inline:auto}</style>
     <iframe class="bx-frame" src="/play/doodle-jump/game/index.html" title="Doodle Jump" allow="fullscreen; autoplay" loading="eager"></iframe>
     <div id="ov" class="ov hide">
       <h2 id="ovTitle">Session over</h2>

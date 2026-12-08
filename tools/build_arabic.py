@@ -61,7 +61,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .cta .go{background:var(--grad);color:#071021}
 .cta .alt{border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03)}
 .xp{margin:16px 0 0}
-.tools{position:sticky;top:0;z-index:6;margin:24px -22px 8px;padding:12px 22px;background:linear-gradient(to bottom,rgba(5,6,15,.97),rgba(5,6,15,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tools{position:relative;z-index:1;margin:24px -22px 8px;padding:12px 22px;background:linear-gradient(to bottom,rgba(5,6,15,.97),rgba(5,6,15,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px 16px;font:inherit;font-size:15px}
 .search input:focus{outline:none;border-color:#3d4d78}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 1px;scrollbar-width:none}
@@ -128,7 +128,7 @@ footer a{color:#9fb0ff}
 .relcard span{font-size:13.5px;font-weight:650;line-height:1.4}
 .faq p{margin:0 0 12px;color:#b6b1d6}
 .faq b{color:#fff;display:block}
-@media(max-width:760px){.hero-game{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.d{display:none}.wrap{padding:18px 14px 54px}}
+@media(max-width:760px){.hero-game{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.d{display:none}.wrap{padding:18px 14px 54px}.tools{margin-inline:-14px;padding-inline:14px}}
 """.replace("__FONT__", FONT)
 
 

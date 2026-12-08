@@ -55,10 +55,15 @@ def page(**kw):
 
 CSS = ('.bx-frame{display:block;width:100%;height:100%;border:0;background:#05060c}'
        '.bx .stage,.bx .frame{height:min(80vh,760px)}'
-       '.pstage.bx{width:min(1040px,calc(100vw - 24px));margin-inline:auto}')
+       '.pstage.bx{max-width:calc(100vw - 24px);margin-inline:auto}')
 
+# Games whose own layout is a responsive app, not a fixed-size canvas: they get
+# the free height of the window, and in fullscreen they fill the whole screen
+# instead of being letterboxed into the canvas ratio.
 TALL = ('.pstage.bx{aspect-ratio:auto;height:min(84dvh,820px);max-height:none}'
-        '.pstage.bx .bx-frame{height:100%}')
+        '.pstage.bx .bx-frame{height:100%}'
+        '.pshell:fullscreen .pstage.bx{width:100vw;height:100dvh;max-width:none;'
+        'max-height:none;aspect-ratio:auto;border-radius:0}')
 
 
 GAMES = [
@@ -260,7 +265,7 @@ GAMES = [
 
     # --------------------------------------------------------------- DOODLE JUMP
     page(
-        slug='doodle-jump', title='Doodle Jump', ratio='9/16', tall=True,
+        slug='doodle-jump', title='Doodle Jump', ratio='5/8',
         genre=['Runner', 'Platformer'], accent='#9ee37d', accent2='#f7f4e9',
         kicker='Runner \u00b7 climb forever \u00b7 one screen, no floor',
         meta_title='Doodle Jump \u2014 climb the endless platforms | MD Nexa',

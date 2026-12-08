@@ -55,17 +55,21 @@ def page(**kw):
 
 CSS = ('.bx-frame{display:block;width:100%;height:100%;border:0;background:#05060c}'
        '.bx .stage,.bx .frame{height:min(80vh,760px)}'
-       '.pstage.bx{width:min(1040px,calc(100vw - 24px));margin-inline:auto}')
+       '.pstage.bx{max-width:calc(100vw - 24px);margin-inline:auto}')
 
+# These are responsive JS13k apps: give them the window height, and let them
+# fill the whole screen in fullscreen instead of a letterboxed 4:3 pane.
 TALL = ('.pstage.bx{aspect-ratio:auto;height:min(84dvh,820px);max-height:none}'
-        '.pstage.bx .bx-frame{height:100%}')
+        '.pstage.bx .bx-frame{height:100%}'
+        '.pshell:fullscreen .pstage.bx{width:100vw;height:100dvh;max-width:none;'
+        'max-height:none;aspect-ratio:auto;border-radius:0}')
 
 
 GAMES = [
 
     # --------------------------------------------------------------------- Q1K3
     page(
-        slug='q1k3', title='Q1K3', tall=True,
+        slug='q1k3', title='Q1K3', tall=True, ratio='16/9',
         genre=['Shooter', 'Action'], accent='#e8442c', accent2='#f3d9a4',
         kicker='Shooter \u00b7 a real FPS in 13 kB \u00b7 mouse + keyboard',
         meta_title='Q1K3 \u2014 a full first-person shooter in the browser | MD Nexa',

@@ -175,7 +175,7 @@ h1{{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.045em;margin
 .stats{{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}}
 .stats li{{border:1px solid var(--line);background:rgba(16,14,38,.7);border-radius:999px;padding:7px 14px;font-size:12.5px;color:#cfcbe8}}
 .stats b{{color:#fff}}
-.tools{{position:sticky;top:0;z-index:5;margin:30px -22px 0;padding:14px 22px;background:linear-gradient(to bottom,rgba(6,5,17,.97),rgba(6,5,17,.9));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
+.tools{{position:relative;z-index:1;margin:30px -22px 0;padding:14px 22px;background:linear-gradient(to bottom,rgba(6,5,17,.97),rgba(6,5,17,.9));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
 .search{{display:flex;align-items:center;gap:14px}}
 .search input{{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 17px;font:inherit;font-size:15px}}
 .search input::placeholder{{color:#7c78a4}}

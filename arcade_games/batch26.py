@@ -65,7 +65,9 @@ CSS = ('.bx-frame{display:block;width:100%;height:100%;border:0;background:#0506
 # landscape canvas: they get the whole screen height instead of a 4:3 pane, so
 # the board is not cut off on a phone.
 TALL = ('.pstage.bx{aspect-ratio:auto;height:min(84dvh,820px);max-height:none}'
-        '.pstage.bx .bx-frame{height:100%}')
+        '.pstage.bx .bx-frame{height:100%}'
+        '.pshell:fullscreen .pstage.bx{width:100vw;height:100dvh;max-width:none;'
+        'max-height:none;aspect-ratio:auto;border-radius:0}')
 
 
 GAMES = [
