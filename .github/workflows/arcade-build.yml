@@ -1,17 +1,11 @@
 # Regenerates play/index.html and play/games.json from play/games*.txt
 name: Arcade build
 
+# Manual only: this bot rewrote the catalogue from a stale list and dropped 144
+# real games out of the index. The index is built by tools/build_catalog.py now.
+
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "play/games.txt"
-      - "play/games-extra*.txt"
-      - "play/ratings.js"
-      - ".github/scripts/arcade_build.py"
-      - ".github/scripts/arcade_widgets.py"
-      - ".github/workflows/arcade-build.yml"
 
 permissions:
   contents: write
