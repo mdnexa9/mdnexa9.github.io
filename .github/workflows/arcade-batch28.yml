@@ -1,0 +1,64 @@
+name: Arcade batch 28
+
+# Ten open-source games added from a bundle: Q1K3, Underrun, MINIPUNK,
+# Six and Seven, Highway 404, Complicit, Dead Again, Space Huggers,
+# Submersible Warship 2063 and Antimatter Dimensions. The bundle carries the
+# game folders, the page definitions (arcade_games/batch28.py), the glue
+# scripts, the Arabic copy and the ten covers; the build steps regenerate
+# every page around them.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-batch28
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/batch28.tgz \
+            "https://filebin.net/mdn-arcade-b28-88231/b28.tgz"
+          echo "a9941d43e3f9fcfb621cc742e3a07dc90c6523131312ce5200e22641f8af36cb  /tmp/batch28.tgz" | sha256sum -c -
+          tar xzf /tmp/batch28.tgz -C .
+          test -f play/q1k3/game/index.html
+          test -f play/antimatter-dimensions/game/index.html
+          test -f play/space-huggers/game/LICENSE
+          test -f arcade_games/batch28.py
+          test -f play/covers/q1k3.jpg
+
+      - name: Rebuild the english pages, the catalog, the arabic arcade and the sitemap
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_all.py
+          python3 tools/build_catalog.py
+          python3 tools/build_arabic.py
+          python3 tools/build_games_sitemap.py
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "bot@mdnexa.online"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"; exit 0
+          fi
+          git commit -m "Arcade batch 28: ten open-source games, English and Arabic pages"
+          git push
