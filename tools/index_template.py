@@ -81,7 +81,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .spot .st{{min-width:0}}
 .spot b{{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .spot em{{font-style:normal;font-size:11.5px;color:#8b96b4;white-space:nowrap}}
-.tools{{position:sticky;top:0;z-index:6;margin:26px -22px 6px;padding:12px 22px;background:linear-gradient(to bottom,rgba(4,5,11,.97),rgba(4,5,11,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
+.tools{{position:relative;margin:26px -22px 6px;padding:12px 22px;background:linear-gradient(to bottom,rgba(4,5,11,.97),rgba(4,5,11,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
 .search{{display:flex;align-items:center;gap:12px}}
 .search input{{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px 16px;font:inherit;font-size:15px}}
 .search input::placeholder{{color:#7c87a4}}
@@ -94,7 +94,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .chip:hover{{border-color:#33405e;color:#fff}}
 .chip[aria-pressed="true"]{{background:#eef1f9;color:#05060c;border-color:#eef1f9}}
 .chip[aria-pressed="true"] b{{color:#4a536b}}
-.gl{{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 0;font-size:12.5px}}
+.gl{{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 0 0;font-size:12.5px}}
 .gl a{{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}}
 .gl a:hover{{border-color:#3d4d78;color:#fff}}
 .gl b{{color:#6f7a96;font-weight:600;margin-inline-start:4px}}
@@ -149,7 +149,7 @@ footer a{{color:#9fb0ff}}
  .week-rows{{grid-template-columns:1fr}}
  .count{{display:none}}
 }}
-@media(max-width:900px){{.gl{{{display:none}}.tools{{{padding-top:4px}}}}
+@media(max-width:900px){{.gl{{display:none}}.tools{{padding-top:4px}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>
