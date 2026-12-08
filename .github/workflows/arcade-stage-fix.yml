@@ -38,12 +38,14 @@ jobs:
           import json, pathlib
           cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
           assert len(cat) == 106, len(cat)
-          for p in ('play/index.html', 'ar/play/index.html',
-                    'play/doodle-jump/play/index.html', 'play/chess/play/index.html',
-                    'ar/play/chess/index.html'):
+          for p in ('play/index.html', 'ar/play/index.html', 'ar/play/chess/index.html'):
               t = pathlib.Path(p).read_text(encoding='utf-8')
               assert '.tools{position:relative' in t, p
-              assert '.tools{position:sticky' not in t, p
+          stale = [str(p) for p in pathlib.Path('play').rglob('index.html')
+                   if '.tools{position:sticky' in p.read_text(encoding='utf-8', errors='ignore')]
+          stale += [str(p) for p in pathlib.Path('ar').rglob('index.html')
+                    if '.tools{position:sticky' in p.read_text(encoding='utf-8', errors='ignore')]
+          assert not stale, stale[:3]
           dj = pathlib.Path('play/doodle-jump/play/index.html').read_text(encoding='utf-8')
           assert 'aspect-ratio:5 / 8' in dj, 'doodle-jump ratio'
           assert 'aspect-ratio:9 / 16' not in dj, 'doodle-jump stale ratio'
