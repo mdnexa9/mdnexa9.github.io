@@ -1261,19 +1261,6 @@
   "own": true
  },
  {
-  "title": "Q1K3",
-  "slug": "q1k3",
-  "url": "/play/q1k3/",
-  "license": "MIT",
-  "license_full": "MIT — Q1K3",
-  "repo": "https://github.com/phoboslab/q1k3",
-  "author": "Dominic Szablewski",
-  "category": "shooter",
-  "score": 4.8,
-  "blurb": "A complete first-person shooter in 13 kilobytes: two levels, three weapons, a torch and enemies that come at you out of the dark.",
-  "own": true
- },
- {
   "title": "Underrun",
   "slug": "underrun",
   "url": "/play/underrun/",
