@@ -1,0 +1,29 @@
+name: Almost There file fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/a.tgz "https://filebin.net/mdat1796689119/atfix.tgz"
+          echo '8f0218533434f7aa484240ec9b7a58e4f6d2867478f7213f62e4ea3003d5e16b  /tmp/a.tgz' | sha256sum -c -
+          mkdir -p /tmp/a
+          tar -xzf /tmp/a.tgz -C /tmp/a
+          cp -a /tmp/a/. .
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Almost There: restore the game script instead of a 17 KB shell [import-bot]"
+          git push
