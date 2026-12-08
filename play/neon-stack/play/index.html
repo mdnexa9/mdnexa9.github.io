@@ -191,16 +191,32 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 
-.pshell{--chrome:176px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.5625))}
+.pshell{--chrome:150px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.5625))}
 .pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
 .pstage{width:var(--sw);aspect-ratio:9 / 16;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
 .prail{display:none}
-.pshell:fullscreen{background:#04030c;padding:0;gap:0}
-.pshell:fullscreen .phint{display:none}
-.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw;max-height:none}
+.pshell:fullscreen{background:#000;padding:0;gap:0;overflow:hidden}
+.pshell:fullscreen .pbar,.pshell:fullscreen .phud,.pshell:fullscreen .phint,.pshell:fullscreen .prail{display:none}
+.pshell:fullscreen .pstage{width:min(100vw,calc(100dvh * 0.5625));height:min(100dvh,calc(100vw / 0.5625));aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+.pshell:fullscreen .pfsx{display:inline-flex}
+.pfsx{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:70;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,7,20,.72);color:#eef1f9;font:700 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.pfsx:hover{background:rgba(20,18,40,.9);border-color:rgba(255,255,255,.4)}
 @media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 0.5625))}}
-@media(max-height:560px){.pshell{--chrome:112px}.pshell .phint{display:none}.phud b{font-size:18px}}
-@media(max-width:560px){.pbar{padding:8px 10px;gap:7px}.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+@media(max-height:820px){.pshell{--chrome:104px}.pshell .phint{display:none}}
+@media(max-height:560px){.pshell{--chrome:84px}.pshell .phud{display:none}}
+@media(max-width:900px){
+ .pshell{--chrome:56px;--sw:min(calc(100vw - 10px),calc((100dvh - var(--chrome)) * 0.5625));padding:0;gap:6px}
+ .pshell .phint{display:none}
+ .pstage{width:var(--sw);max-width:calc(100vw - 10px);max-height:calc(100dvh - var(--chrome))}
+ .phud{width:min(100% - 10px,var(--sw))}
+}
+@media(max-width:560px){.pbar{padding:7px 9px;gap:6px}
+.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}
+.pbrand b{display:none}
+.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
+.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+
 </style>
 </head>
 <body class="playbody" style="--a:#4ade80;--b:#38bdf8">
@@ -216,6 +232,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </div>
 
 <div class="pshell">
+  <button class="pfsx" type="button" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">✕</button>
   <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Neon Stack</h1><p>Tap or press Space to drop the block · dead centre is a perfect</p><a class="plink" href="/play/neon-stack/">Game page</a></aside>
   <div class="phud">
       <div>Blocks<b id="score">0</b></div>
@@ -701,6 +718,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     new MutationObserver(grant).observe(ov,{attributes:true,attributeFilter:['class']});
     setTimeout(function(){if(window.MDNPoints)MDNPoints.play('neon-stack');},90000);
   }
+})();
+</script>
+<script>
+(function(){
+  var p=document.getElementById('prot'),g=document.getElementById('prot-go');
+  if(p&&g) g.addEventListener('click',function(){ p.classList.add('off'); });
+  var x=document.querySelector('.pfsx');
+  if(x) x.addEventListener('click',function(){ if(document.fullscreenElement) document.exitFullscreen(); });
 })();
 </script>
 <script>

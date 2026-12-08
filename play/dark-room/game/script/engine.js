@@ -91,10 +91,7 @@
         window.location = 'browserWarning.html';
       }
 
-      // Check for mobile
-      if(Engine.isMobile()) {
-        window.location = 'mobileWarning.html';
-      }
+      // Mobile is supported: the game is point-and-click, so a touch works.
 
       Engine.disableSelection();
 

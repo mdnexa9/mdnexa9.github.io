@@ -104,6 +104,45 @@ RESTART_BUTTON = ('<div class="pactions">\n'
                   '    <button id="re" class="ico" type="button" title="Restart" '
                   'aria-label="Restart">↺</button>')
 
+# Fullscreen leaves no browser chrome, so a touch screen has no Esc key: this
+# floating ✕ is the only way out, and it is hidden outside fullscreen.
+FULLSCREEN_X = ('<button class="pfsx" type="button" aria-label="Exit fullscreen" '
+                'title="Exit fullscreen (Esc)">✕</button>')
+
+# A landscape game on a portrait phone is a strip a few hundred pixels tall.
+# Rather than pretend it is playable, ask for the rotation and offer a way out.
+ROTATE = (
+    '<div class="prot" id="prot"><div class="card">'
+    '<span class="ic" aria-hidden="true">▭</span>'
+    '<b>Turn your phone sideways</b>'
+    '<p>This game is played in landscape. Rotate the phone and it fills the screen.'
+    '<span lang="ar" dir="rtl">هذه اللعبة تُلعب بالوضع الأفقي. أدر هاتفك لتلعب على الشاشة كاملة.</span></p>'
+    '<button type="button" id="prot-go">Play anyway · العب على أي حال</button>'
+    '</div></div>'
+)
+
+# Games whose only controls are the keyboard get the shared on-screen pad on
+# touch screens (play/pad.js sends the same key events the game already reads).
+TOUCH = {
+    'dino-run': 'Space,ArrowUp',
+    'brickfall': 'ArrowLeft,ArrowRight',
+    'sokoban': 'ArrowUp,ArrowDown,ArrowLeft,ArrowRight',
+    'voxelcraft': 'w,a,s,d,Space',
+    'cube-range': 'w,a,s,d,Space',
+}
+
+PLAY_JS = """<script>
+(function(){
+  var p=document.getElementById('prot'),g=document.getElementById('prot-go');
+  if(p&&g) g.addEventListener('click',function(){ p.classList.add('off'); });
+  var x=document.querySelector('.pfsx');
+  if(x) x.addEventListener('click',function(){ if(document.fullscreenElement) document.exitFullscreen(); });
+})();
+</script>
+"""
+
+PAD = '<script src="/play/pad.js" data-keys="%s"></script>\n'
+
 
 def apply(build):
     """Fold the tweaks into the game dicts before the pages are rendered."""
@@ -146,6 +185,12 @@ def enhance(build):
                                 '<body class="playbody wide"', 1)
         html = html.replace('</style>', stage_css(ratio) + '\n</style>', 1)
 
+        if rw > rh:
+            html = html.replace('<div class="pstage', ROTATE + '\n  <div class="pstage', 1)
+        html = html.replace('<div class="pshell">',
+                            '<div class="pshell">\n  ' + FULLSCREEN_X, 1)
         html = html.replace('<div class="pactions">', RESTART_BUTTON, 1)
-        html = html.replace('</body>', RESTART_JS + '</body>', 1)
+        if game['slug'] in TOUCH:
+            html = html.replace('</body>', PAD % TOUCH[game['slug']] + '</body>', 1)
+        html = html.replace('</body>', PLAY_JS + RESTART_JS + '</body>', 1)
         page.write_text(html, encoding='utf-8')

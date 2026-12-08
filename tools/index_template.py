@@ -149,6 +149,7 @@ footer a{{color:#9fb0ff}}
  .week-rows{{grid-template-columns:1fr}}
  .count{{display:none}}
 }}
+@media(max-width:900px){{.gl{{{display:none}}.tools{{{padding-top:4px}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>

@@ -191,16 +191,44 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 
-.pshell{--chrome:176px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 1.3333))}
+.pshell{--chrome:150px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 1.3333))}
 .pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
 .pstage{width:var(--sw);aspect-ratio:4 / 3;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
 .prail{display:none}
-.pshell:fullscreen{background:#04030c;padding:0;gap:0}
-.pshell:fullscreen .phint{display:none}
-.pshell:fullscreen .pstage{height:calc(100dvh - 74px);width:auto;max-width:100vw;max-height:none}
+.pshell:fullscreen{background:#000;padding:0;gap:0;overflow:hidden}
+.pshell:fullscreen .pbar,.pshell:fullscreen .phud,.pshell:fullscreen .phint,.pshell:fullscreen .prail{display:none}
+.pshell:fullscreen .pstage{width:min(100vw,calc(100dvh * 1.3333));height:min(100dvh,calc(100vw / 1.3333));aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+.pshell:fullscreen .pfsx{display:inline-flex}
+.pfsx{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:70;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,7,20,.72);color:#eef1f9;font:700 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.pfsx:hover{background:rgba(20,18,40,.9);border-color:rgba(255,255,255,.4)}
 @media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 1.3333))}}
-@media(max-height:560px){.pshell{--chrome:112px}.pshell .phint{display:none}.phud b{font-size:18px}}
-@media(max-width:560px){.pbar{padding:8px 10px;gap:7px}.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+@media(max-height:820px){.pshell{--chrome:104px}.pshell .phint{display:none}}
+@media(max-height:560px){.pshell{--chrome:84px}.pshell .phud{display:none}}
+@media(max-width:900px){
+ .pshell{--chrome:56px;--sw:min(calc(100vw - 10px),calc((100dvh - var(--chrome)) * 1.3333));padding:0;gap:6px}
+ .pshell .phint{display:none}
+ .pstage{width:var(--sw);max-width:calc(100vw - 10px);max-height:calc(100dvh - var(--chrome))}
+ .phud{width:min(100% - 10px,var(--sw))}
+}
+@media(max-width:560px){.pbar{padding:7px 9px;gap:6px}
+.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}
+.pbrand b{display:none}
+.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
+.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+
+.prot{display:none}
+@media(max-width:900px) and (orientation:portrait){
+ .prot{display:flex;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:24px;background:rgba(3,3,11,.97);backdrop-filter:blur(4px)}
+ .prot .card{max-width:330px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+ .prot .ic{font-size:44px;line-height:1;transform:rotate(90deg);color:#9fb0ff}
+ .prot b{font-size:17px}
+ .prot p{margin:0;font-size:13.5px;line-height:1.55;color:#a9b6d6}
+ .prot p span{display:block;direction:rtl;margin-top:6px;color:#c6cdea}
+ .prot button{margin-top:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eef1f9;border-radius:999px;padding:10px 18px;font:inherit;font-size:13.5px;cursor:pointer}
+}
+.prot.off{display:none!important}
+
 </style>
 </head>
 <body class="playbody wide" style="--a:#ff3d81;--b:#39d5ff">
@@ -216,10 +244,12 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </div>
 
 <div class="pshell">
+  <button class="pfsx" type="button" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">✕</button>
   <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>MINIPUNK</h1><p>Click to start. WASD to move, mouse to look and fire, Space to jump, Shift to run.</p><a class="plink" href="/play/minipunk/">Game page</a></aside>
   <div class="phud">
       
   </div>
+  <div class="prot" id="prot"><div class="card"><span class="ic" aria-hidden="true">▭</span><b>Turn your phone sideways</b><p>This game is played in landscape. Rotate the phone and it fills the screen.<span lang="ar" dir="rtl">هذه اللعبة تُلعب بالوضع الأفقي. أدر هاتفك لتلعب على الشاشة كاملة.</span></p><button type="button" id="prot-go">Play anyway · العب على أي حال</button></div></div>
   <div class="pstage bx">
   <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
     <style>.bx-frame{display:block;width:100%;height:100%;border:0;background:#05060c}.bx .stage,.bx .frame{height:min(80vh,760px)}.pstage.bx{width:min(1040px,calc(100vw - 24px));margin-inline:auto}.pstage.bx{aspect-ratio:auto;height:min(84dvh,820px);max-height:none}.pstage.bx .bx-frame{height:100%}</style>
@@ -547,6 +577,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     new MutationObserver(grant).observe(ov,{attributes:true,attributeFilter:['class']});
     setTimeout(function(){if(window.MDNPoints)MDNPoints.play('minipunk');},90000);
   }
+})();
+</script>
+<script>
+(function(){
+  var p=document.getElementById('prot'),g=document.getElementById('prot-go');
+  if(p&&g) g.addEventListener('click',function(){ p.classList.add('off'); });
+  var x=document.querySelector('.pfsx');
+  if(x) x.addEventListener('click',function(){ if(document.fullscreenElement) document.exitFullscreen(); });
 })();
 </script>
 <script>

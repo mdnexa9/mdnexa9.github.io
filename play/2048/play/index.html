@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2048 — free sliding tile puzzle in your browser | MD Nexa</title>
+<meta name="description" content="Play the 2048 sliding tile puzzle free in your browser. Swipe or use the arrow keys, merge matching tiles, and climb to 2048 without an install or an account.">
+<link rel="canonical" href="https://mdnexa.online/play/2048/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2048 — a free browser game by MD Nexa">
+<meta property="og:description" content="The sliding tile classic, one board, no install, no account.">
+<meta property="og:url" content="https://mdnexa.online/play/2048/">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05060c;color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100vh;min-height:100dvh;padding:12px;touch-action:none}
+.hud{width:min(100%,400px);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hud b{display:block;font-size:20px;color:var(--text);letter-spacing:0;text-transform:none}
+.stage{position:relative;width:min(100%,400px);touch-action:none}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#0d1120;border:1px solid var(--line);border-radius:20px;padding:9px}
+.cell{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:clamp(18px,5.6vw,28px);letter-spacing:-.02em;transition:background .12s ease,color .12s ease}
+.t2{background:#2b3554;color:#dfe6ff}
+.t4{background:#33406b;color:#eef1f9}
+.t8{background:#3f5bb8;color:#fff}
+.t16{background:#4a6bd6;color:#fff}
+.t32{background:#5b7ef0;color:#fff}
+.t64{background:#7b8cf8;color:#fff}
+.t128{background:#9e6df7;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t256{background:#b45fe8;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t512{background:#d156d6;color:#fff;font-size:clamp(16px,5vw,25px)}
+.t1024{background:#f06fc0;color:#1b0a16;font-size:clamp(14px,4.4vw,21px)}
+.t2048{background:#4ed5ff;color:#04202c;font-size:clamp(14px,4.4vw,21px);box-shadow:0 0 26px -4px #4ed5ff}
+.pop{animation:pop .16s ease}
+@keyframes pop{from{transform:scale(.82)}to{transform:scale(1)}}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(5,6,12,.92);border-radius:20px;text-align:center;padding:20px}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:24px}
+.ov .big{font-size:42px;font-weight:750;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.ov p{margin:0;color:var(--muted)}
+button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:11px 22px;background:var(--grad);color:#08101f;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+a.back{color:#9fb0ff;font-size:13px;text-decoration:none}
+.hint{margin:0;color:#6f7a96;font-size:12.5px;text-align:center}
+.about{max-width:760px;margin:0 auto;padding:30px 20px 70px;-webkit-user-select:text;user-select:text}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#7c87a4;margin:0 0 18px}
+.crumbs a{color:#9fb0ff;text-decoration:none}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+h2{font-size:18px;letter-spacing:-.01em;margin:30px 0 10px}
+p{color:#b7c1d8;margin:0 0 13px}
+ul{color:#b7c1d8;margin:0 0 14px;padding-inline-start:20px}
+li{margin:0 0 5px}
+a{color:#9fb0ff}
+.card{background:#0a0d18;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0}
+.card h2{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6c4}
+.rate{font-size:13.5px}
+.rate .rb{font-size:24px}
+.faq{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#6f7a96;line-height:1.9}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"2048","url":"https://mdnexa.online/play/2048/","description":"The 2048 sliding tile puzzle: merge matching numbers on a 4x4 board and reach the 2048 tile.","genre":["Puzzle","Numbers"],"gamePlatform":["Web browser","Mobile browser"],"applicationCategory":"Game","operatingSystem":"Any","playMode":"SinglePlayer","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this 2048 free?","acceptedAnswer":{"@type":"Answer","text":"Yes, free with no account and no install. Your best score is kept on your device."}},{"@type":"Question","name":"How do you play 2048?","acceptedAnswer":{"@type":"Answer","text":"Swipe or press the arrow keys to slide every tile in that direction. Two tiles with the same number merge into one and the score goes up."}},{"@type":"Question","name":"Is there a winning square?","acceptedAnswer":{"@type":"Answer","text":"Building the 2048 tile is the classic goal; the board keeps going after that if there is still a move available."}}]}</script>
+<script>(function(){try{var u="https://md-nexa-media-1i6jj1-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script>
+</head>
+<body>
+<a href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)" style="position:fixed;z-index:99;top:12px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;background:rgba(8,10,20,.86);border:1px solid #2a3450;color:#eef1f9;font:700 13px system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;backdrop-filter:blur(8px)">← Exit</a>
+<script>document.addEventListener("keydown",function(e){if(e.key==="Escape")location.href="/play/";});</script>
+
+
+<div class="app">
+  <div class="hud">
+    <div>Score<b id="score">0</b></div>
+    <div style="text-align:right">Best<b id="best">0</b></div>
+  </div>
+  <div class="stage">
+    <div id="board"></div>
+    <div id="ov" class="ov hide">
+      <h2>No moves left</h2>
+      <div class="big" id="ovScore">0</div>
+      <p>score</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button id="again">Play again</button>
+        <a class="back" href="/play/">All games</a>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px"><button class="ghost" id="restart">Restart</button></div>
+  <p class="hint">Swipe or use the arrow keys to slide the tiles.</p>
+</div>
+
+
+
+<script data-goatcounter="https://mdnexa9.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/play/ratings.js" defer></script>
+<script src="../game.js"></script>
+<script src="/play/player.js" defer></script>
+</body>
+</html>
