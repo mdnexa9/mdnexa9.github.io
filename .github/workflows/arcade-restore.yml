@@ -1,9 +1,9 @@
 name: Arcade restore
 
-# Puts the real 106-game catalogue back (the index was rewritten with 171 rows,
-# 144 of which had no page, no cover and no game folder), restores the weekly
-# points board and the unique display name on every play page, and rebuilds the
-# Arabic arcade so both languages list the same games.
+# Puts the real 106-game catalogue back (the index had been rewritten with 171
+# rows, 144 of which had no page, no cover and no game folder), restores the
+# weekly points board and the unique display name on every play page, and
+# rebuilds the Arabic arcade so both languages list the same games.
 
 on:
   workflow_dispatch:
@@ -32,14 +32,14 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSL --retry 3 -o /tmp/restore.tgz \
-            "https://filebin.net/mdn-arcade-restore-1208/arcade-restore.tgz"
-          echo "56ffa66b775ef183d4d33b1aacd85aa817014c2fd04511ba7d3099de374038b0  /tmp/restore.tgz" | sha256sum -c -
+            "https://filebin.net/mdn-arcade-restore2-1208/arcade-restore2.tgz"
+          echo "2d519cc15bc2e6675fd2b0d3297f11e6e95817bf38ccd9e90ab6faa338bb2793  /tmp/restore.tgz" | sha256sum -c -
           tar xzf /tmp/restore.tgz -C .
 
       - name: Check the catalogue before committing
         run: |
           python3 - <<'PY'
-          import json, pathlib, sys
+          import json, pathlib
           cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
           assert len(cat) == 106, len(cat)
           for g in cat:
