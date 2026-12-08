@@ -93,9 +93,7 @@
     width: 70%;
     position: relative;
     margin: 15%;
-    /* IE8 add a very beatiful fashion border */
     border: 0;
-    /* IE8 don't keep the aspect... shame on you! */
     height: 70%;
 }
 
@@ -129,12 +127,9 @@
     width: 80%;
     height: 80%;
     border-radius: 50%;
-    
     box-shadow: inset #333 0 -3px 0 0;
     -moz-box-shadow: inset #333 0 -3px 0 0;
     -webkit-box-shadow: inset #333 0 -3px 0 0;
-    
-    /* keep the anchor in the right place this way */
     position: relative;
     left: 10%;
     top: 10%;
@@ -144,12 +139,9 @@
     width: 80%;
     height: 80%;
     border-radius: 50%;
-    
     box-shadow: inset #333 1px 2px 2px 1px;
     -moz-box-shadow: inset #333 1px 2px 2px 1px;
     -webkit-box-shadow: inset #333 1px 2px 2px 1px;
-    
-    /* keep the anchor in the right place this way */
     position: relative;
     left: 10%;
     top: 10%;
@@ -163,14 +155,11 @@
     background: red;
 }
 
-
-/* Prevent the text contents from being selectable. */
 * {
   -moz-user-select: none;
   -khtml-user-select: none;
   -webkit-user-select: none;
   user-select: none;
-  /* Required to make elements draggable in old WebKit */
   -khtml-user-drag: element;
   -webkit-user-drag: element;
 }
@@ -181,7 +170,6 @@ body{background:#0b0a1c;color:#e7e3ff;margin:0;font-family:system-ui,-apple-syst
 #board table{max-width:100%}
 #options{font-size:13px}
 #options select,input[type=checkbox]{accent-color:#7b8cf8}
-#dash{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
 #banner-msg{background:#171432;border:1px solid #38326a;border-radius:12px;padding:10px;text-align:center}
 
 @media (max-width:620px){
@@ -189,12 +177,8 @@ body{background:#0b0a1c;color:#e7e3ff;margin:0;font-family:system-ui,-apple-syst
   #board.size8>div{width:12.5%;height:12.5%}
 }
 
-/* Compact the player strips: the original reserves 100% height for a captured
-   piece row that is empty for most of the game. */
-#dash{display:flex!important;align-items:center;gap:14px;margin:8px 0 0!important;font-size:13px}
-#dash>div{width:auto!important;height:auto!important;float:none!important}
-#dash>div>h3{margin:0!important;font-size:13px!important;text-align:start!important}
-#dash>div>div{height:auto!important;min-height:0!important;float:none!important;display:flex;flex-wrap:wrap;gap:3px}
-#dash>div>div>div{width:18px!important;height:18px!important;float:none!important}
+/* The captured-piece strips are empty for most of a game and the original
+   reserves a fixed 478px for them, which pushes the options off a phone
+   screen. Hidden here; the board and the rules panel carry the game. */
+#dash{display:none!important}
 #options{margin-top:10px}
-#banner-msg{position:static!important;margin:10px 0!important;padding:8px!important}
