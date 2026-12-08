@@ -1,0 +1,200 @@
+* {
+    font-family: monospace;
+}
+
+#draughts > div {
+  float: left;
+}
+
+#dash {
+  margin-left: 10px;
+  border: outset 10px gray;
+  height: 478px;
+}
+
+#dash > div {
+  float: left;
+  width: 100px;
+  height: 100%;
+}
+
+#dash > div > h3 {
+  text-align: center;
+}
+
+#dash > .player0 > h3 {
+  color: blue;
+}
+
+#dash > .player1 > h3 {
+  color: red;
+}
+
+#dash > div > div {
+  width: 100%;
+  height: 100%;
+  float: left;
+}
+
+#banner-msg {
+  position: absolute;
+  margin-left: 22%;
+  margin-top: 15%;
+  background-color: white;
+  border: solid green 2px;
+  padding: 10px;
+}
+
+#dash > div > div > div {
+  width: 50px;
+  height: 50px;
+  float: left;
+}
+
+#board {
+    width: 478px;
+    height: 478px;
+    border: outset 10px gray;
+}
+
+#board > div {
+    float: left;
+    background-color: darkgray;
+}
+
+#board.size8 > div {
+    width: 12.5%;
+    height: 12.5%;
+}
+
+#board.size10 > div {
+    width: 10%;
+    height: 10%;
+}
+
+#board > div.disabled,
+#board > div.white{
+    background-color: #fafafa;
+}
+
+#draughts a {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#draughts #board a.startdrag {
+    position: relative;
+    background-color: initial;
+    z-index: 100000;
+}
+
+#draughts a.queen div > div > img {
+    width: 70%;
+    position: relative;
+    margin: 15%;
+    /* IE8 add a very beatiful fashion border */
+    border: 0;
+    /* IE8 don't keep the aspect... shame on you! */
+    height: 70%;
+}
+
+#draughts a.move {
+    background-color: chocolate;
+    opacity: 0.40;
+}
+
+#draughts a.move:hover,
+#draughts a.move:focus {
+    background-color: chocolate;
+    opacity: 0.60;
+    box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+    -webkit-box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+    -moz-box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+}
+
+#draughts a:focus,
+#draughts a.focus {
+    background-color: #666;
+}
+
+#draughts a[href]:hover > div,
+#draughts a.selected > div {
+    box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+    -webkit-box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+    -moz-box-shadow: 0 0 15px 5px rgba(255, 255, 0, 1);
+}
+
+#draughts a > div {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    
+    box-shadow: inset #333 0 -3px 0 0;
+    -moz-box-shadow: inset #333 0 -3px 0 0;
+    -webkit-box-shadow: inset #333 0 -3px 0 0;
+    
+    /* keep the anchor in the right place this way */
+    position: relative;
+    left: 10%;
+    top: 10%;
+}
+
+#draughts a > div > div {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    
+    box-shadow: inset #333 1px 2px 2px 1px;
+    -moz-box-shadow: inset #333 1px 2px 2px 1px;
+    -webkit-box-shadow: inset #333 1px 2px 2px 1px;
+    
+    /* keep the anchor in the right place this way */
+    position: relative;
+    left: 10%;
+    top: 10%;
+}
+
+#draughts a.player0 > div {
+    background: blue;
+}
+
+#draughts a.player1 > div {
+    background: red;
+}
+
+
+/* Prevent the text contents from being selectable. */
+* {
+  -moz-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Required to make elements draggable in old WebKit */
+  -khtml-user-drag: element;
+  -webkit-user-drag: element;
+}
+
+body{background:#0b0a1c;color:#e7e3ff;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#draughts{max-width:560px;margin:0 auto;padding:10px 8px 24px}
+#board{margin:0 auto;max-width:100%}
+#board table{max-width:100%}
+#options{font-size:13px}
+#options select,input[type=checkbox]{accent-color:#7b8cf8}
+#dash{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
+#banner-msg{background:#171432;border:1px solid #38326a;border-radius:12px;padding:10px;text-align:center}
+
+@media (max-width:620px){
+  #board{width:calc(100vw - 26px);height:calc(100vw - 26px);max-width:478px;max-height:478px}
+  #board.size8>div{width:12.5%;height:12.5%}
+}
+
+/* Compact the player strips: the original reserves 100% height for a captured
+   piece row that is empty for most of the game. */
+#dash{display:flex!important;align-items:center;gap:14px;margin:8px 0 0!important;font-size:13px}
+#dash>div{width:auto!important;height:auto!important;float:none!important}
+#dash>div>h3{margin:0!important;font-size:13px!important;text-align:start!important}
+#dash>div>div{height:auto!important;min-height:0!important;float:none!important;display:flex;flex-wrap:wrap;gap:3px}
+#dash>div>div>div{width:18px!important;height:18px!important;float:none!important}
+#options{margin-top:10px}
+#banner-msg{position:static!important;margin:10px 0!important;padding:8px!important}
