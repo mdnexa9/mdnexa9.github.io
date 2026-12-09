@@ -1,0 +1,103 @@
+name: Arcade strong games
+
+# Three strong open-source games, hosted here: Shattered Pixel Dungeon,
+# Bitburner and Unciv. The bundle carries the game files, the English and
+# Arabic pages, the covers and the catalogue.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-strong-games
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --max-time 1800 -o /tmp/strong.tgz \
+            "https://filebin.net/mdn-strong-games-1209/strong.tgz"
+          echo "421b5f7830830908ed72d32a62a4b3889670d58af9df5e9e6c23e7df13599483  /tmp/strong.tgz" | sha256sum -c -
+          tar xzf /tmp/strong.tgz -C .
+
+      - name: Check the result before committing
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          assert len(cat) == 117, len(cat)
+          slugs = {g['slug'] for g in cat}
+          for s in ('shattered-pixel-dungeon', 'bitburner', 'unciv'):
+              assert s in slugs, s
+          need = [
+              'play/shattered-pixel-dungeon/game/index.html',
+              'play/shattered-pixel-dungeon/game/app.js',
+              'play/shattered-pixel-dungeon/game/assets/sprites/avatars.png',
+              'play/shattered-pixel-dungeon/game/assets/messages/ui/ui.properties',
+              'play/shattered-pixel-dungeon/game/scripts/gdx.wasm.js',
+              'play/shattered-pixel-dungeon/game/LICENSE.txt',
+              'play/shattered-pixel-dungeon/index.html',
+              'play/shattered-pixel-dungeon/play/index.html',
+              'ar/play/shattered-pixel-dungeon/index.html',
+              'play/bitburner/game/index.html',
+              'play/bitburner/game/dist/main.bundle.js',
+              'play/bitburner/game/dist/vendor.bundle.js',
+              'play/bitburner/game/dist/assets/64eb76e2a28c4048bfeb.wasm',
+              'play/bitburner/game/LICENSE.txt',
+              'play/bitburner/index.html',
+              'play/bitburner/play/index.html',
+              'ar/play/bitburner/index.html',
+              'play/unciv/game/index.html',
+              'play/unciv/game/app.js',
+              'play/unciv/game/assets/Tilesets.png',
+              'play/unciv/game/LICENSE.txt',
+              'play/unciv/index.html',
+              'play/unciv/play/index.html',
+              'ar/play/unciv/index.html',
+              'play/covers/shattered-pixel-dungeon.jpg',
+              'play/covers/bitburner.jpg',
+              'play/covers/unciv.jpg',
+          ]
+          for p in need:
+              f = pathlib.Path(p)
+              assert f.exists() and f.stat().st_size > 100, p
+          for s in ('shattered-pixel-dungeon', 'bitburner', 'unciv'):
+              html = pathlib.Path('play/%s/play/index.html' % s).read_text(encoding='utf-8')
+              assert '/play/%s/game/index.html' % s in html, s
+              ar = pathlib.Path('ar/play/%s/index.html' % s).read_text(encoding='utf-8')
+              assert '/play/%s/play/' % s in ar, s
+          sm = pathlib.Path('sitemap-games.xml').read_text(encoding='utf-8')
+          for u in ('/play/shattered-pixel-dungeon/', '/play/bitburner/', '/play/unciv/'):
+              assert 'https://mdnexa.online' + u in sm, u
+          n = pathlib.Path('play/index.html').read_text(encoding='utf-8').count('class="card"')
+          assert n == 117, n
+          big = pathlib.Path('play/unciv/game/app.js').stat().st_size
+          assert 50_000_000 < big < 100_000_000, big
+          print('strong games checks ok')
+          PY
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Add Shattered Pixel Dungeon, Bitburner and Unciv"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 5))
+          done
+          exit 1
