@@ -2,8 +2,8 @@ name: Arcade batch 29
 
 # Five more open-source games (a 13 kB Doom clone, xx142-b2.exe, Radius Raid,
 # Elematter and Stolen Sword) plus their landing pages, Arabic pages, covers
-# and sitemap entries. The bundle is uploaded from the editor machine; this job
-# only verifies and commits it.
+# and sitemap entries. The retired q1k3 slug is now listed in retire.py so the
+# build cannot recreate its pages by accident.
 
 on:
   workflow_dispatch:
@@ -28,14 +28,14 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSL --retry 3 -o /tmp/batch29.tgz \
-            "https://filebin.net/mdn-arcade-batch29-1209/batch29.tgz"
-          echo "54abb5476a5aecdedf7510bb51b9a042e3b32b8b7ee6386f2f12c27a593af177  /tmp/batch29.tgz" | sha256sum -c -
+            "https://filebin.net/mdn-arcade-batch29b-1209/batch29b.tgz"
+          echo "c5559120c1afc146a5f82fbe2ae55a11c226b31371ccf80ddc528315f40b151f  /tmp/batch29.tgz" | sha256sum -c -
           tar xzf /tmp/batch29.tgz -C .
 
       - name: Check the result before committing
         run: |
           python3 - <<'PY'
-          import json, pathlib
+          import json, pathlib, re
           slugs = ('doom-clone', 'xx142-b2', 'radius-raid', 'elematter', 'stolen-sword')
           cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
           assert len(cat) == 111, len(cat)
@@ -54,6 +54,8 @@ jobs:
           cards = pathlib.Path('play/index.html').read_text(encoding='utf-8').count('class="card"')
           assert cards == 111, cards
           assert not pathlib.Path('play/q1k3').exists(), 'retired game came back'
+          retired = pathlib.Path('arcade_games/retire.py').read_text(encoding='utf-8')
+          assert re.search(r"RETIRED = \{'q1k3'\}", retired), 'q1k3 is not in retire.py'
           for s in slugs:
               t = pathlib.Path('play/%s/play/index.html' % s).read_text(encoding='utf-8')
               assert 'scrolling="no"' in t, s
