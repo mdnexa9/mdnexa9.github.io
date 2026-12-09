@@ -51,6 +51,7 @@ POSTERS = {
     'skifree': ('SKI', 'FREE', '#8ef2ff', '#2b5876', FONT_EN),
     'dino-run': ('DINO', 'RUN', '#9ae66e', '#1b1b1b', FONT_EN),
     'micropolis': ('MICRO', 'POLIS', '#5fd0a8', '#2b5876', FONT_EN),
+    'slay-the-web': ('SLAY', 'THE WEB', '#f2c14e', '#1d3b2f', FONT_EN),
 }
 
 

@@ -1454,5 +1454,18 @@
   "score": 4.7,
   "blurb": "The 1989 SimCity rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.",
   "own": true
+ },
+ {
+  "title": "Slay the Web",
+  "slug": "slay-the-web",
+  "url": "/play/slay-the-web/",
+  "license": "AGPL-3.0",
+  "license_full": "GNU Affero General Public License v3.0",
+  "repo": "https://github.com/oskarrough/slaytheweb",
+  "author": "Oskar Rough and contributors",
+  "category": "cards",
+  "score": 4.8,
+  "blurb": "A deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run.",
+  "own": true
  }
 ]

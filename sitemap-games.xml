@@ -2027,6 +2027,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/micropolis/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/slay-the-web/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/slay-the-web/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/slay-the-web/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/slay-the-web/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/slay-the-web/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/slay-the-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/slay-the-web/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/slay-the-web/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/action-games/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
