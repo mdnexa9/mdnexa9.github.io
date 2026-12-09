@@ -50,6 +50,7 @@ POSTERS = {
     'space-company': ('SPACE', 'COMPANY', '#38b6ff', '#8ef2c5', FONT_EN),
     'skifree': ('SKI', 'FREE', '#8ef2ff', '#2b5876', FONT_EN),
     'dino-run': ('DINO', 'RUN', '#9ae66e', '#1b1b1b', FONT_EN),
+    'micropolis': ('MICRO', 'POLIS', '#5fd0a8', '#2b5876', FONT_EN),
 }
 
 
