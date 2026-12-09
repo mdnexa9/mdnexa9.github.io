@@ -1467,5 +1467,18 @@
   "score": 4.8,
   "blurb": "A deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run.",
   "own": true
+ },
+ {
+  "title": "shapez",
+  "slug": "shapez",
+  "url": "/play/shapez/",
+  "license": "GPL-3.0",
+  "license_full": "GNU General Public License v3.0",
+  "repo": "https://github.com/tobspr-games/shapez.io",
+  "author": "tobspr Games and contributors",
+  "category": "strategy",
+  "score": 4.9,
+  "blurb": "The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.",
+  "own": true
  }
 ]
