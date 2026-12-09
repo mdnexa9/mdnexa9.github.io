@@ -43,6 +43,13 @@ POSTERS = {
     'radius-raid': ('RADIUS', 'RAID', '#c8f56a', '#38b6ff', FONT_EN),
     'elematter': ('ELE', 'MATTER', '#f4f43d', '#f43d3d', FONT_EN),
     'stolen-sword': ('STOLEN', 'SWORD', '#ffd166', '#a06bff', FONT_EN),
+    'asteroid-field': ('ASTEROID', 'FIELD', '#7ce38b', '#123a22', FONT_EN),
+    'underrun': ('UNDER', 'RUN', '#ffb000', '#4de1c1', FONT_EN),
+    'block-out': ('BLOCK', 'OUT', '#39d5ff', '#ff3d81', FONT_EN),
+    'dark-room': ('A DARK', 'ROOM', '#ff9f43', '#3b2f2f', FONT_EN),
+    'space-company': ('SPACE', 'COMPANY', '#38b6ff', '#8ef2c5', FONT_EN),
+    'skifree': ('SKI', 'FREE', '#8ef2ff', '#2b5876', FONT_EN),
+    'dino-run': ('DINO', 'RUN', '#9ae66e', '#1b1b1b', FONT_EN),
 }
 
 
