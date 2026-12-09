@@ -1,0 +1,79 @@
+name: Arcade cover fix
+
+# One-off: delta-strike, invaders and ring-battle shipped covers that read as
+# empty cards (two near-black screenshots, one photo with no title). Redraw them
+# with the same poster code the other arcade covers use.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List the three posters in the cover script
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib
+
+          path = pathlib.Path('arcade_games/build_covers.py')
+          text = path.read_text(encoding='utf-8')
+          anchor = "    'asteroid-field': ('ASTEROID', 'FIELD', '#7ce38b', '#123a22', FONT_EN),\n"
+          added = (
+              "    'delta-strike': ('DELTA', 'STRIKE', '#38b6ff', '#ff4d6d', FONT_EN),\n"
+              "    'invaders': ('SPACE', 'INVADERS', '#7ce38b', '#1b3a6b', FONT_EN),\n"
+              "    'ring-battle': ('RING', 'BATTLE', '#38e8ff', '#ff4d6d', FONT_EN),\n"
+          )
+          if "'delta-strike':" not in text:
+              text = text.replace(anchor, anchor + added, 1)
+              path.write_text(text, encoding='utf-8')
+              print('poster list updated')
+          else:
+              print('poster list already lists the three')
+          PY
+      - name: Redraw the three covers
+        run: |
+          set -euo pipefail
+          pip install --quiet pillow
+          mkdir -p /tmp/fonts
+          curl -sSL -o /tmp/fonts/NotoSans-Bold.ttf \
+            https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSans/NotoSans-Bold.ttf
+          python - <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, 'arcade_games')
+          from PIL import Image
+          import build_covers as bc
+          font = pathlib.Path('/tmp/fonts/NotoSans-Bold.ttf')
+          bc.FONT_EN = font
+          bc.FALLBACK_FONT = font
+          for slug in ('delta-strike', 'invaders', 'ring-battle'):
+              bc.poster(slug)
+              path = pathlib.Path('play/covers') / (slug + '.jpg')
+              Image.open(path).convert('RGB').resize((360, 360), Image.LANCZOS).save(
+                  path, 'JPEG', quality=70, optimize=True, progressive=True)
+              print(slug, path.stat().st_size)
+          PY
+      - name: Commit the covers
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers arcade_games/build_covers.py
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Redraw the near-black arcade covers"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "could not push the covers"; exit 1
