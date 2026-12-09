@@ -42,7 +42,8 @@ def stage_css(ratio):
 .ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}
 .pbrand b{display:none}
 .pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
-.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}
+.pactions>button:not(.ico){display:none}}
 '''
     if wide:
         css += '''

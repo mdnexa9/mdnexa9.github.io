@@ -1376,5 +1376,70 @@
   "score": 4.9,
   "blurb": "One of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets.",
   "own": true
+ },
+ {
+  "title": "Yet Another Doom Clone",
+  "slug": "doom-clone",
+  "url": "/play/doom-clone/",
+  "license": "GPL-3.0",
+  "license_full": "GNU General Public License v3.0",
+  "repo": "https://github.com/carlini/js13k2019-yet-another-doom-clone",
+  "author": "Nicholas Carlini",
+  "category": "shooter",
+  "score": 4.7,
+  "blurb": "A real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, written by the author of the 13 kB Doom clone that started the trend.",
+  "own": true
+ },
+ {
+  "title": "xx142-b2.exe",
+  "slug": "xx142-b2",
+  "url": "/play/xx142-b2/",
+  "license": "MIT",
+  "license_full": "MIT License",
+  "repo": "https://github.com/bencoder/js13k-2019",
+  "author": "Ben Clark and Salvatore Previti",
+  "category": "puzzle",
+  "score": 4.6,
+  "blurb": "A first-person infiltration puzzle inside an alien network: thirteen seconds per attempt, and the trail of every failed run stays on the map.",
+  "own": true
+ },
+ {
+  "title": "Radius Raid",
+  "slug": "radius-raid",
+  "url": "/play/radius-raid/",
+  "license": "MIT",
+  "license_full": "MIT License",
+  "repo": "https://github.com/jackrugile/radius-raid-js13k",
+  "author": "Jack Rugile",
+  "category": "shooter",
+  "score": 4.5,
+  "blurb": "A top-down space shooter with waves, drops and a shop between them: the upgrade you buy decides how the next wave goes.",
+  "own": true
+ },
+ {
+  "title": "Elematter",
+  "slug": "elematter",
+  "url": "/play/elematter/",
+  "license": "MIT",
+  "license_full": "MIT License",
+  "repo": "https://github.com/jackrugile/elematter-js13k",
+  "author": "Jack Rugile",
+  "category": "tower",
+  "score": 4.5,
+  "blurb": "A tower defence with four elemental towers and twenty waves: every enemy resists three elements, so the board has to mix them.",
+  "own": true
+ },
+ {
+  "title": "Stolen Sword",
+  "slug": "stolen-sword",
+  "url": "/play/stolen-sword/",
+  "license": "MIT",
+  "license_full": "MIT License",
+  "repo": "https://github.com/chiaogu/stolen-sword",
+  "author": "Ian Chiao",
+  "category": "platformer",
+  "score": 4.6,
+  "blurb": "A one-button action platformer: the same press jumps, swings the sword and grabs a wall, up a tower of hand-drawn rooms.",
+  "own": true
  }
 ]

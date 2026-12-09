@@ -38,6 +38,11 @@ POSTERS = {
     'hole-city': ('HOLE', 'CITY', '#a06bff', '#38e8ff', FONT_EN),
     'kalima': ('ةملك', '', '#5ef2c0', '#38b6ff', FONT_AR),
     'pelican-ride': ('PELICAN', 'COAST RIDE', '#38b6ff', '#ffb703', FONT_EN),
+    'doom-clone': ('DOOM', 'CLONE', '#e8442c', '#f3d9a4', FONT_EN),
+    'xx142-b2': ('XX142', 'B2.EXE', '#3df43d', '#0f7a3a', FONT_EN),
+    'radius-raid': ('RADIUS', 'RAID', '#c8f56a', '#38b6ff', FONT_EN),
+    'elematter': ('ELE', 'MATTER', '#f4f43d', '#f43d3d', FONT_EN),
+    'stolen-sword': ('STOLEN', 'SWORD', '#ffd166', '#a06bff', FONT_EN),
 }
 
 
