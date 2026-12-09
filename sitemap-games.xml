@@ -2063,6 +2063,60 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/shapez/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/play/shattered-pixel-dungeon/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/shattered-pixel-dungeon/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/shattered-pixel-dungeon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/shattered-pixel-dungeon/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/shattered-pixel-dungeon/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/shattered-pixel-dungeon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/shattered-pixel-dungeon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/shattered-pixel-dungeon/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/bitburner/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bitburner/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bitburner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bitburner/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/bitburner/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bitburner/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bitburner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bitburner/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/unciv/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/unciv/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/unciv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/unciv/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/unciv/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/unciv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/unciv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/unciv/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/play/action-games/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>

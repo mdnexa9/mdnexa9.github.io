@@ -55,6 +55,9 @@ POSTERS = {
     'dino-run': ('DINO', 'RUN', '#9ae66e', '#1b1b1b', FONT_EN),
     'micropolis': ('MICRO', 'POLIS', '#5fd0a8', '#2b5876', FONT_EN),
     'slay-the-web': ('SLAY', 'THE WEB', '#f2c14e', '#1d3b2f', FONT_EN),
+    'shattered-pixel-dungeon': ('SHATTERED', 'PIXEL DUNGEON', '#e0b060', '#7a1f2b', FONT_EN),
+    'bitburner': ('BIT', 'BURNER', '#4ade80', '#1e3a5f', FONT_EN),
+    'unciv': ('UNCIV', '', '#f0c26a', '#2b5876', FONT_EN),
 }
 
 

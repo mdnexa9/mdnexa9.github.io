@@ -1480,5 +1480,44 @@
   "score": 4.9,
   "blurb": "The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.",
   "own": true
+ },
+ {
+  "title": "Shattered Pixel Dungeon",
+  "slug": "shattered-pixel-dungeon",
+  "url": "/play/shattered-pixel-dungeon/",
+  "license": "GPL-3.0",
+  "license_full": "GNU General Public License v3.0",
+  "repo": "https://github.com/00-Evan/shattered-pixel-dungeon",
+  "author": "Evan Debenham (00-Evan), web port by glassesmonkey",
+  "category": "rpg",
+  "score": 4.8,
+  "blurb": "The open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser.",
+  "own": true
+ },
+ {
+  "title": "Bitburner",
+  "slug": "bitburner",
+  "url": "/play/bitburner/",
+  "license": "Apache-2.0",
+  "license_full": "Apache License 2.0 with Commons Clause",
+  "repo": "https://github.com/bitburner-official/bitburner-src",
+  "author": "Daniel Y Xie and contributors",
+  "category": "idle",
+  "score": 4.8,
+  "blurb": "An idle hacking game where the weapon is JavaScript: write scripts, root servers and climb the net.",
+  "own": true
+ },
+ {
+  "title": "Unciv",
+  "slug": "unciv",
+  "url": "/play/unciv/",
+  "license": "MPL-2.0",
+  "license_full": "Mozilla Public License 2.0",
+  "repo": "https://github.com/yairm210/Unciv",
+  "author": "Yair Morgenstern and contributors",
+  "category": "strategy",
+  "score": 4.7,
+  "blurb": "The open-source 4X game: found cities, research, build wonders and win by science, culture or conquest.",
+  "own": true
  }
 ]
