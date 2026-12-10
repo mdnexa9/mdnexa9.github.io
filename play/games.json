@@ -1480,5 +1480,31 @@
   "score": 4.8,
   "blurb": "The open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back.",
   "own": true
+ },
+ {
+  "title": "Prism Reaper",
+  "slug": "prism-reaper",
+  "url": "/play/prism-reaper/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.9,
+  "blurb": "A 2026 auto-aim arena shooter: steer, dash and fill the prism to wipe a wave. Endless, one thumb, no install.",
+  "own": true
+ },
+ {
+  "title": "Orbit Hook",
+  "slug": "orbit-hook",
+  "url": "/play/orbit-hook/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.8,
+  "blurb": "A 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge.",
+  "own": true
  }
 ]

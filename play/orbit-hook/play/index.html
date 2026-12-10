@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Orbit Hook — play | MD Nexa</title>
+<meta name="description" content="Orbit Hook is a free 2026 one-tap game by MD Nexa: hold to swing around a planet, release to fly straight, and catch the gold rings between them. No install, no account, phone and desktop.">
+<link rel="canonical" href="https://mdnexa.online/play/orbit-hook/">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#04030c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orbit Hook — hold, swing, let go">
+<meta property="og:description" content="One finger, six planets, and a run that ends the moment you let go at the wrong time.">
+<meta property="og:url" content="https://mdnexa.online/play/orbit-hook/play/">
+<meta property="og:image" content="https://mdnexa.online/play/covers/orbit-hook.jpg">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.62 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(720px 420px at 12% -8%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),
+ radial-gradient(760px 480px at 92% 4%,color-mix(in srgb,var(--b) 24%,transparent),transparent 72%),
+ radial-gradient(900px 620px at 50% 110%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:20px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent)}
+.top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.top nav a:hover{color:var(--text)}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 22px 70px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#817da6;margin:6px 0 20px}
+.crumbs a:hover{color:var(--a)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:center;margin:0 0 34px}
+.art{position:relative;border-radius:26px;padding:2px;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,transparent),color-mix(in srgb,var(--b) 70%,transparent));box-shadow:0 40px 90px -50px color-mix(in srgb,var(--a) 85%,transparent)}
+.art .inner{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:
+ radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--a) 34%,#0a0a1c),#080715 72%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:rgba(244,242,255,.14)}
+.art .glare{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,4,14,.72));pointer-events:none}
+.art .tag{position:absolute;left:14px;bottom:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(6,5,17,.75);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin:0 0 14px}
+.kicker i{width:26px;height:2px;background:linear-gradient(90deg,var(--a),var(--b));display:inline-block;border-radius:2px}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:.98;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+.tagline{color:#cfcbe8;font-size:clamp(16px,1.9vw,19px);margin:0 0 22px;max-width:44ch}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16.5px;padding:16px 30px;border-radius:999px;color:#050311;
+ background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 18px 44px -18px color-mix(in srgb,var(--a) 80%,transparent);transition:transform .14s,box-shadow .14s}
+.btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 24px 54px -18px color-mix(in srgb,var(--b) 90%,transparent)}
+.btn span{font-size:13px;opacity:.62;font-weight:700}
+.free{color:#8b87b0;font-size:13px;line-height:1.5}
+.free b{color:#cfcbe8;font-weight:650}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 0;padding:0;list-style:none}
+.meta li{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:#c9c5e6;border:1px solid var(--line);background:rgba(12,10,30,.7);border-radius:999px;padding:6px 12px}
+.ratebox{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.66);max-width:430px}
+.ratebox .rate{font-size:13.5px}
+.ratebox .rb{font-size:24px}
+.rate-label{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a86ae;margin:0 0 4px}
+
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin:0 0 18px}
+.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,14,38,.86),rgba(9,8,22,.86));padding:24px 26px;margin:0 0 18px}
+.panel h2{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9691bd;margin:0 0 14px;font-weight:750}
+.panel h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.panel p,.panel li{color:#bdb8da}
+.panel p{margin:0 0 12px}
+.panel ul{margin:0;padding-inline-start:19px}
+.panel li{margin:0 0 9px}
+.panel li b{color:#fff}
+.panel li::marker{color:var(--a)}
+.faq{border-top:1px solid var(--line);margin:30px 0 0;padding-top:6px}
+.faq p{margin:0 0 14px;color:#b6b1d6}
+.faq b{color:#fff;display:block;margin:0 0 2px}
+.scores .lb{margin-top:4px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.relcard{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.6);transition:border-color .15s,transform .15s}
+.relcard:hover{border-color:var(--a);transform:translateY(-2px)}
+.relcard .rimg{width:54px;height:54px;flex:0 0 54px;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 30%,#0b0a1c),#080715)}
+.relcard img{width:100%;height:100%;object-fit:cover;display:block}
+.relcard span{font-size:13.5px;font-weight:650;line-height:1.3}
+footer.site{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 46px;color:#726e94;font-size:13px;border-top:1px solid var(--line);padding-top:20px;line-height:1.9}
+footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+
+/* ---------- the game itself ---------- */
+.playbody{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#04030c}
+.playbody::before{display:none}
+.pbar{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(6,5,17,.8);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.pback{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);font-size:17px;color:#cfcbe8}
+.pback:hover{border-color:var(--a);color:#fff}
+.pexit{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 13px;font-size:12.5px;font-weight:750;letter-spacing:.01em;white-space:nowrap}
+.pexit:hover{border-color:#ff8a9b;color:#fff;background:rgba(255,77,109,.14)}
+@media(max-width:560px){.pexit{padding:0 10px;font-size:11.5px;gap:5px}.ptitle s{display:none}
+.pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pbar{gap:7px}.ptitle{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
+.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand:hover{border-color:var(--a);color:#fff}
+@media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
+.pfloat{display:none}
+.pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
+.pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
+.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
+.ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
+.ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pactions{margin-inline-start:auto;display:flex;gap:8px}
+.ico{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(16,14,38,.8);color:#cfcbe8;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.ico:hover{border-color:var(--a);color:#fff}
+.ico:focus-visible,.pback:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pshell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px;min-height:0}
+.phud{width:min(100%,420px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:10.5px;color:#8a86ae;letter-spacing:.13em;text-transform:uppercase}
+.phud b{display:block;font-size:22px;color:#fff;letter-spacing:-.01em;text-transform:none;font-weight:800;line-height:1.15}
+.phud .r{text-align:right}
+.pstage{position:relative;width:min(100%,420px);aspect-ratio:9/16;max-height:calc(100dvh - 168px);border-radius:24px;overflow:hidden;
+ box-shadow:0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--a) 70%,transparent),0 40px 90px -40px #000}
+.pstage canvas{width:100%;height:100%;display:block;background:#04040c;touch-action:none}
+.pstage.dom{display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0a1e,#05040d)}
+.pstage .pload{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#05060c;color:#8d88b4;font:600 13px/1.5 system-ui,sans-serif;letter-spacing:.02em;transition:opacity .3s}
+.pstage .pload.off{opacity:0;pointer-events:none}
+.phint{margin:0;color:#7b77a0;font-size:12.5px;text-align:center;max-width:420px}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:rgba(5,4,14,.9);backdrop-filter:blur(7px);z-index:3}
+.ov.hide{display:none}
+.ov h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.ov .big{font-size:56px;font-weight:850;line-height:1;letter-spacing:-.04em;background:linear-gradient(96deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov p{margin:0;color:var(--muted);font-size:13.5px}
+.ov .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.ov button{font:inherit;font-weight:750;border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(96deg,var(--a),var(--b));color:#050311;cursor:pointer}
+.ov a.back{color:#a9a4d6;font-size:12.5px;text-decoration:underline;text-decoration-color:#332e58;align-self:center}
+.ov .postwrap{margin-top:8px;width:100%;max-width:320px}
+.ov .post{justify-content:center}
+.ov .post input{background:#0d0b22;border-color:var(--line)}
+
+/* ---------- in-game DOM boards ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;height:100%;padding:18px}
+.mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0d0b22;color:var(--a);font-size:clamp(22px,7vw,34px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .12s,background .12s,border-color .12s}
+.mcard:active{transform:scale(.96)}
+.mcard .face{line-height:1;font-weight:700}
+.mcard.open,.mcard.done{background:#171345;border-color:var(--a);box-shadow:0 0 24px color-mix(in srgb,var(--a) 40%,transparent)}
+.mcard.done{opacity:.5}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;aspect-ratio:1;padding:14px}
+.tcell{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0d0b22;color:#f4f2ff;font-size:clamp(30px,10vw,48px);font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.tcell.x{color:var(--a);text-shadow:0 0 24px color-mix(in srgb,var(--a) 70%,transparent)}
+.tcell.o{color:#ff5fd2;text-shadow:0 0 24px rgba(255,95,210,.6)}
+.tcell:disabled{cursor:default}
+.levels{display:flex;gap:8px;justify-content:center;padding:0 14px 12px}
+.levels button{padding:8px 14px;font-size:12.5px;background:#141130;color:#b6b1d6;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.levels button.on{background:linear-gradient(96deg,var(--a),var(--b));color:#050311;border-color:transparent;font-weight:700}
+.status{margin:0;padding:0 16px 12px;text-align:center;color:var(--muted);font-size:13.5px;min-height:22px}
+.kwrap{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;height:100%;padding:16px 14px;direction:rtl}
+.word{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:56px;align-items:center}
+.wcell{width:42px;height:52px;border-radius:12px;border:1px solid var(--line);background:#0d0b22;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#3c3768}
+.wcell.on{color:#fff;border-color:var(--a);box-shadow:0 0 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.khint{text-align:center;color:#a7a3c8;font-size:14px;margin:0}
+.kmsg{text-align:center;color:#8ef0c0;font-size:13px;margin:0;min-height:36px}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.kkey{border-radius:10px;border:1px solid var(--line);background:#141130;color:#e6e2ff;font-size:16px;padding:8px 0;cursor:pointer;font-weight:650}
+.kkey.used{background:#0c2a1e;border-color:#2f7a52;color:#8ef0c0}
+.kkey.bad{background:#2a1119;border-color:#7a2f44;color:#ff9bab}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:22px}
+ .art{max-width:420px;margin:0 auto;width:100%}
+ h1{font-size:clamp(34px,9vw,48px)}
+ .grid2{grid-template-columns:1fr}
+ .rel{grid-template-columns:1fr 1fr}
+ .wrap{padding:4px 18px 56px}
+}
+@media(max-width:520px){
+ .rel{grid-template-columns:1fr}
+ .panel{padding:20px}
+ .top{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pshell{--sw:min(calc(100vw - 22px),calc((100dvh - 194px) * .6102));gap:10px;padding:8px}
+.phud{width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:720/1180;max-height:none}
+.phint{max-width:var(--sw);line-height:1.5}
+@media (min-width:1100px){
+ .pshell{--sw:min(calc(100vw - 620px),calc((100dvh - 96px) * .6102));gap:8px;padding:6px}
+ .prail{position:absolute;top:50%;transform:translateY(-50%);width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+ .prail.l{inset-inline-start:26px}
+ .prail.r{inset-inline-end:26px}
+ .prail .rk{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d78a4;margin:0 0 2px}
+ .prail h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:850}
+ .prail p{margin:0;font-size:12.5px;line-height:1.55;color:#9d98bd}
+ .prail .plink{font-size:12px;color:#a9a4d6;text-decoration:underline;text-decoration-color:#332e58}
+ .prail .pmore{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+ .prail .pmore a{display:flex;align-items:center;gap:10px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(10,9,24,.55);font-size:12.5px;font-weight:650;color:#cfcbe8}
+ .prail .pmore a:hover{border-color:var(--a)}
+ .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
+}
+@media (max-width:1099px){.prail{display:none}}
+
+.pshell{--chrome:150px;--sw:min(calc(100vw - 24px),calc((100dvh - var(--chrome)) * 0.5625))}
+.pshell .phud,.pshell .phint{width:min(100%,var(--sw));max-width:var(--sw)}
+.pstage{width:var(--sw);aspect-ratio:9 / 16;max-height:calc(100dvh - var(--chrome));max-width:calc(100vw - 24px)}
+.prail{display:none}
+.pshell:fullscreen{background:#000;padding:0;gap:0;overflow:hidden}
+.pshell:fullscreen .pbar,.pshell:fullscreen .phud,.pshell:fullscreen .phint,.pshell:fullscreen .prail{display:none}
+.pshell:fullscreen .pstage{width:min(100vw,calc(100dvh * 0.5625));height:min(100dvh,calc(100vw / 0.5625));aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+.pshell:fullscreen .pfsx{display:inline-flex}
+.pfsx{display:none;position:fixed;top:12px;inset-inline-end:12px;z-index:70;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,7,20,.72);color:#eef1f9;font:700 16px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.pfsx:hover{background:rgba(20,18,40,.9);border-color:rgba(255,255,255,.4)}
+@media(min-width:1100px){.pshell{--chrome:150px;--sw:min(calc(100vw - 650px),calc((100dvh - var(--chrome)) * 0.5625))}}
+@media(max-height:820px){.pshell{--chrome:104px}.pshell .phint{display:none}}
+@media(max-height:560px){.pshell{--chrome:84px}.pshell .phud{display:none}}
+@media(max-width:900px){
+ .pshell{--chrome:56px;--sw:min(calc(100vw - 10px),calc((100dvh - var(--chrome)) * 0.5625));padding:0;gap:6px}
+ .pshell .phint{display:none}
+ .pstage{width:var(--sw);max-width:calc(100vw - 10px);max-height:calc(100dvh - var(--chrome))}
+ .phud{width:min(100% - 10px,var(--sw))}
+}
+@media(max-width:560px){.pbar{padding:7px 9px;gap:6px}
+.ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}
+.pbrand b{display:none}
+.pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
+.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}
+.pactions>button:not(.ico){display:none}}
+
+</style>
+<script src="/assets/track.js" defer></script></head>
+<body class="playbody" style="--a:#ffb703;--b:#7b61ff">
+<div class="pbar">
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
+  <div class="ptitle">Orbit Hook <s>New for 2026 · made by MD Nexa</s></div>
+  <div class="pactions">
+    <button id="re" class="ico" type="button" title="Restart" aria-label="Restart">↺</button>
+    <button id="snd" class="ico" type="button" aria-pressed="false" title="Sound">🔊</button>
+    <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+  </div>
+</div>
+
+<div class="pshell">
+  <button class="pfsx" type="button" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">✕</button>
+  <aside class="prail l" aria-hidden="true"><p class="rk">Now playing</p><h1>Orbit Hook</h1><p>Hold anywhere to hook the nearest planet · release to fly · catch the rings</p><a class="plink" href="/play/orbit-hook/">Game page</a></aside>
+  <div class="phud">
+      <div>Score<b id="score">0</b></div>
+      <div class="r">Rings<b id="rings">0</b></div>
+      <div>Best<b id="best">0</b></div>
+  </div>
+  <div class="pstage">
+  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+    <canvas id="c" aria-label="Orbit Hook game board"></canvas>
+    <div id="ov" class="ov hide">
+      <h2 id="ovTitle">Adrift</h2>
+      <div class="big" id="ovScore">0</div>
+      <p id="ovNote">rings caught</p>
+      <div class="row"><button id="again" type="button">Swing again</button><a class="back" href="https://mdnexa.online/play/orbit-hook/">Game page</a></div>
+      <div class="postwrap" data-submit-score="orbit-hook" data-over="#ov" data-score-src="#ovScore"></div>
+    </div>
+  </div>
+  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/prism-reaper/"><img src="/play/covers/prism-reaper.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Prism Reaper</span></a><a href="/play/sky-hop/"><img src="/play/covers/sky-hop.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Sky Hop</span></a><a href="/play/gravity-well/"><img src="/play/covers/gravity-well.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Gravity Well</span></a><a href="/play/asteroid-field/"><img src="/play/covers/asteroid-field.jpg" alt="" loading="lazy" onerror="this.remove()"><span>Asteroid Field</span></a></div></aside>
+  <p class="phint">Hold anywhere to hook the nearest planet · release to fly · catch the rings</p>
+</div>
+
+<script src="/play/points.js" defer></script>
+<script src="/play/ratings.js" defer></script>
+<script src="/play/player.js" defer></script>
+<script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
+var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
+var off=function(){v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
+f.addEventListener('load',function(){setTimeout(off,400)});
+var doc=null;try{doc=f.contentDocument}catch(e){}
+if(doc&&doc.readyState==='complete'){setTimeout(off,900)}
+setTimeout(off,25000);})();</script>
+<script>/* MD Nexa game kit — sound, particles, screen shake and floating text.
+ * Inlined before every game. No assets, no network: the audio is synthesised
+ * with WebAudio and the effects are drawn on the game's own canvas.
+ */
+(function () {
+  'use strict';
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ac = null, master = null, muted = false;
+  try { muted = localStorage.getItem('mdn:mute') === '1'; } catch (e) {}
+
+  function audio() {
+    if (muted || !AC) return null;
+    if (!ac) {
+      try {
+        ac = new AC();
+        master = ac.createGain();
+        master.gain.value = 0.3;
+        master.connect(ac.destination);
+      } catch (e) { ac = null; return null; }
+    }
+    if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+    return ac;
+  }
+
+  function tone(freq, dur, opt) {
+    opt = opt || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = opt.type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (opt.to) o.frequency.exponentialRampToValueAtTime(Math.max(24, opt.to), t + dur);
+    var v = opt.vol == null ? 0.5 : opt.vol;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + (opt.attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+
+  function noise(dur, opt) {
+    opt = opt || {};
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, n = Math.floor(a.sampleRate * dur);
+    var buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = a.createBufferSource(); src.buffer = buf;
+    var f = a.createBiquadFilter(); f.type = 'bandpass';
+    f.frequency.value = opt.freq || 1400; f.Q.value = opt.q || 0.8;
+    var g = a.createGain(); g.gain.value = opt.vol == null ? 0.35 : opt.vol;
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t);
+  }
+
+  /* ---------- particles ---------- */
+  var parts = [], pops = [];
+  var shakeAmt = 0, shakeX = 0, shakeY = 0;
+
+  function spawn(x, y, o) {
+    o = o || {};
+    parts.push({
+      x: x, y: y,
+      vx: (Math.random() - 0.5) * (o.speed || 5) + (o.vx || 0),
+      vy: (Math.random() - 0.5) * (o.speed || 5) + (o.vy || 0) - (o.up || 0),
+      life: o.life || 0.6, age: 0,
+      size: o.size || (2 + Math.random() * 3),
+      color: o.color || '#4ed5ff',
+      gravity: o.gravity == null ? 14 : o.gravity,
+      glow: o.glow !== false,
+      spin: Math.random() * 6, square: !!o.square
+    });
+  }
+
+  function burst(x, y, n, o) {
+    o = o || {};
+    for (var i = 0; i < n; i++) spawn(x, y, o);
+  }
+
+  function update(dt) {
+    var i, p;
+    for (i = parts.length - 1; i >= 0; i--) {
+      p = parts[i];
+      p.age += dt;
+      if (p.age >= p.life) { parts.splice(i, 1); continue; }
+      p.vy += p.gravity * dt;
+      p.x += p.vx * dt * 60;
+      p.y += p.vy * dt * 60;
+      p.vx *= 0.985;
+    }
+    for (i = pops.length - 1; i >= 0; i--) {
+      pops[i].age += dt;
+      if (pops[i].age > pops[i].life) pops.splice(i, 1);
+    }
+    if (shakeAmt > 0) {
+      shakeAmt = Math.max(0, shakeAmt - dt * 46);
+      shakeX = (Math.random() - 0.5) * shakeAmt;
+      shakeY = (Math.random() - 0.5) * shakeAmt;
+    } else { shakeX = shakeY = 0; }
+  }
+
+  function draw(g) {
+    var i, p, a;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i];
+      a = 1 - p.age / p.life;
+      g.globalAlpha = a;
+      g.fillStyle = p.color;
+      if (p.glow) { g.shadowColor = p.color; g.shadowBlur = 14 * a; }
+      var s = p.size * (0.4 + a * 0.6);
+      if (p.square) g.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+      else { g.beginPath(); g.arc(p.x, p.y, s, 0, 6.2832); g.fill(); }
+    }
+    g.restore();
+    g.save();
+    for (i = 0; i < pops.length; i++) {
+      var t = pops[i];
+      a = 1 - t.age / t.life;
+      g.globalAlpha = a;
+      g.fillStyle = t.color;
+      g.font = '800 ' + t.size + 'px -apple-system,Segoe UI,Roboto,sans-serif';
+      g.textAlign = 'center';
+      g.shadowColor = t.color; g.shadowBlur = 16 * a;
+      g.fillText(t.text, t.x, t.y - (1 - a) * 46);
+    }
+    g.restore();
+  }
+
+  function pop(x, y, text, color, size) {
+    pops.push({ x: x, y: y, text: text, color: color || '#fff', size: size || 26, age: 0, life: 0.9 });
+  }
+
+  function shake(n) { shakeAmt = Math.min(26, shakeAmt + n); }
+
+  function haptic(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) {}
+  }
+
+  function reset() { parts.length = 0; pops.length = 0; shakeAmt = 0; }
+
+  /* ---------- sound toggle ---------- */
+  function setMuted(m) {
+    muted = !!m;
+    try { localStorage.setItem('mdn:mute', muted ? '1' : '0'); } catch (e) {}
+    var b = document.getElementById('snd');
+    if (b) {
+      b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      b.title = muted ? 'Sound off' : 'Sound on';
+      b.textContent = muted ? '🔇' : '🔊';
+    }
+  }
+  function wireSound() {
+    var b = document.getElementById('snd');
+    if (!b) return;
+    setMuted(muted);
+    b.addEventListener('click', function () { setMuted(!muted); if (!muted) tone(660, 0.08, { vol: 0.3 }); });
+  }
+
+  // Browsers only allow audio after a gesture; resume on the first one.
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { audio(); }, { once: true, passive: true });
+  });
+
+  window.Kit = {
+    tone: tone, noise: noise,
+    spawn: spawn, burst: burst, update: update, draw: draw, reset: reset,
+    pop: pop, shake: shake, haptic: haptic,
+    get shakeX() { return shakeX; },
+    get shakeY() { return shakeY; },
+    get muted() { return muted; },
+    setMuted: setMuted, wireSound: wireSound,
+    fx: function (name) {
+      if (name === 'eat') { tone(600, 0.09, { type: 'square', to: 980, vol: 0.3 }); tone(1200, 0.06, { vol: 0.12 }); }
+      else if (name === 'hit') { tone(220, 0.07, { type: 'square', to: 120, vol: 0.26 }); noise(0.05, { vol: 0.18, freq: 2200 }); }
+      else if (name === 'break') { noise(0.09, { vol: 0.3, freq: 900 }); tone(300, 0.08, { to: 160, vol: 0.2 }); }
+      else if (name === 'lose') { tone(320, 0.28, { type: 'sawtooth', to: 70, vol: 0.3 }); }
+      else if (name === 'jump') { tone(420, 0.09, { type: 'triangle', to: 760, vol: 0.25 }); }
+      else if (name === 'point') { tone(880, 0.08, { type: 'triangle', vol: 0.25 }); tone(1320, 0.1, { type: 'triangle', vol: 0.14 }); }
+      else if (name === 'slice') { noise(0.06, { vol: 0.22, freq: 3200, q: 1.4 }); }
+      else if (name === 'bomb') { noise(0.4, { vol: 0.55, freq: 260, q: 0.5 }); tone(90, 0.35, { type: 'sawtooth', to: 40, vol: 0.4 }); }
+      else if (name === 'place') { tone(200, 0.06, { type: 'square', vol: 0.22 }); }
+      else if (name === 'perfect') { tone(660, 0.07, { type: 'triangle', vol: 0.26 }); tone(990, 0.12, { type: 'triangle', vol: 0.2 }); }
+    }
+  };
+})();
+</script>
+<script>
+/* Orbit Hook — a 2026 one-tap space swing game from MD Nexa.
+ *
+ * Hold to hook the nearest planet and swing around it; let go to fly off in a
+ * straight line. Catch the gold rings that hang between the planets and stay
+ * clear of the rock belt. One finger, one rule: hold, swing, release.
+ */
+(function () {
+  'use strict';
+
+  var K = window.Kit || { reset: function () {}, update: function () {}, draw: function () {},
+    burst: function () {}, spawn: function () {}, pop: function () {}, fx: function () {},
+    shake: function () {}, haptic: function () {}, tone: function () {} };
+
+  var cv = document.getElementById('c');
+  var x = cv.getContext('2d');
+  var W = 1600, H = 900;
+  cv.width = W; cv.height = H;
+
+  /* Keep the 16:9 world and letterbox it inside the stage, so the arc is not
+     squashed on a tall phone. */
+  var view = { s: 1, ox: 0, oy: 0 };
+  function resize() {
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.max(1, Math.round(rect.width * dpr));
+    var h = Math.max(1, Math.round(rect.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    view.s = Math.min(w / W, h / H);
+    view.ox = (w - W * view.s) / 2;
+    view.oy = (h - H * view.s) / 2;
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+
+  var scoreEl = document.getElementById('score');
+  var ringsEl = document.getElementById('rings');
+  var bestEl = document.getElementById('best');
+  var ov = document.getElementById('ov');
+  var ovScore = document.getElementById('ovScore');
+  var ovTitle = document.getElementById('ovTitle');
+  var ovNote = document.getElementById('ovNote');
+  var again = document.getElementById('again');
+  var KEY = 'mdn:best:orbit-hook';
+
+  var best = 0;
+  try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+  if (bestEl) bestEl.textContent = best;
+
+  var planets, rocks, rings, trail, ship, score, got, alive, held, anchor, orbitDir,
+      orbitSpeed, time, spawnT, hintT, last, nextPlanetAt, bestChase, grace;
+
+  function reset() {
+    planets = []; rocks = []; rings = []; trail = [];
+    ship = { x: W * 0.30 + 150, y: H * 0.45 - 60, vx: 180, vy: -220, r: 13 };
+    score = 0; got = 0; alive = true; held = false; anchor = null;
+    orbitDir = 1; orbitSpeed = 3.1; time = 0; spawnT = 0.5; hintT = 5; nextPlanetAt = 0; bestChase = 0; grace = 0;
+    K.reset();
+    planets.push(makePlanet(W * 0.30, H * 0.45, 74));
+    /* The run opens already swinging on the first planet: nothing moves until the
+       player lets go, so the first tap always does what it says it does. */
+    var first = planets[0];
+    ship.x = first.x + Math.cos(-0.55) * (first.r + 110);
+    ship.y = first.y + Math.sin(-0.55) * (first.r + 110);
+    anchor = first; held = true; orbitDir = 1; orbitSpeed = 2.5;
+    addPlanet(W * 0.62, H * 0.30);
+    addPlanet(W * 0.62, H * 0.72);
+    syncHud();
+    if (ov) ov.classList.add('hide');
+  }
+
+  function makePlanet(px, py, r) {
+    return {
+      x: px, y: py, r: r, h: 120 + Math.random() * 60,
+      spin: Math.random() * 6.28,
+      rock: Math.random() < 0.32 ? { a: Math.random() * 6.28, s: 1.1 + Math.random() * 0.8, len: 0.7 } : null
+    };
+  }
+
+  function addPlanet(px, py) {
+    var r = 58 + Math.random() * 34;
+    planets.push(makePlanet(px, py, r));
+    var n = 2 + Math.floor(Math.random() * 2);
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.28;
+      var d = r + 90 + Math.random() * 160;
+      rings.push({ x: px + Math.cos(a) * d, y: py + Math.sin(a) * d, r: 16, got: false, spin: Math.random() * 6.28 });
+    }
+    if (time > 6 && rocks.length < 2 && Math.random() < 0.4) {
+      /* rocks sit outside the swing radius, so a spawn can never kill a run */
+      var ra = Math.random() * 6.28, rd = 320 + Math.random() * 220;
+      rocks.push({
+        x: px + Math.cos(ra) * rd, y: py + Math.sin(ra) * rd,
+        vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 90,
+        r: 14 + Math.random() * 16, spin: Math.random() * 6.28
+      });
+    }
+  }
+
+  function syncHud() {
+    if (scoreEl) scoreEl.textContent = String(score);
+    if (ringsEl) ringsEl.textContent = String(got);
+    if (bestEl) bestEl.textContent = String(best);
+  }
+
+  function nearest() {
+    var p = null, bd = 1e9;
+    for (var i = 0; i < planets.length; i++) {
+      var d = Math.hypot(planets[i].x - ship.x, planets[i].y - ship.y);
+      if (d < bd) { bd = d; p = planets[i]; }
+    }
+    return { planet: p, dist: bd };
+  }
+
+  function grab() {
+    if (!alive) return;
+    var n = nearest();
+    /* the hook reaches any planet on the board: a bad release costs you time and
+       position, never the run, so the player always has a way back. */
+    if (!n.planet) return;
+    anchor = n.planet;
+    orbitDir = Math.random() < 0.5 ? -1 : 1;
+    var ang = Math.atan2(ship.y - anchor.y, ship.x - anchor.x);
+    var tang = ship.vx * -Math.sin(ang) + ship.vy * Math.cos(ang);
+    orbitDir = tang >= 0 ? 1 : -1;
+    orbitSpeed = Math.max(3.0, Math.min(5.6, Math.hypot(ship.vx, ship.vy) / Math.max(1, n.dist) * 1.35));
+    held = true;
+    K.fx('jump');
+    K.haptic(10);
+  }
+
+  function release() {
+    if (!held || !anchor) { held = false; return; }
+    var ang = Math.atan2(ship.y - anchor.y, ship.x - anchor.x);
+    var d = Math.hypot(ship.x - anchor.x, ship.y - anchor.y);
+    var sp = orbitSpeed * d * 1.06;
+    ship.vx = -Math.sin(ang) * sp * orbitDir;
+    ship.vy = Math.cos(ang) * sp * orbitDir;
+    anchor = null;
+    held = false;
+    grace = 0.45;
+    K.fx('slice');
+    K.haptic(8);
+  }
+
+  function over() {
+    alive = false;
+    held = false;
+    anchor = null;
+    K.fx('lose');
+    K.shake(20);
+    K.burst(ship.x, ship.y, 36, { color: '#ffb066', speed: 540, life: 0.9, gravity: 5 });
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem(KEY, String(best)); } catch (e) {}
+    }
+    if (ovTitle) ovTitle.textContent = 'Adrift';
+    if (ovScore) ovScore.textContent = String(score);
+    if (ovNote) ovNote.textContent = got === 1 ? 'ring caught' : 'rings caught';
+    if (ov) ov.classList.remove('hide');
+    syncHud();
+  }
+
+  /* input: hold anywhere to hook, release to fly */
+  ['pointerdown'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (e.target.closest && e.target.closest('a,button')) return;
+      grab();
+    }, { passive: true });
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+    document.addEventListener(ev, function () { release(); }, { passive: true });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); grab(); }
+    else if ((e.key === 'Enter' || e.key === 'r' || e.key === 'R') && !alive) reset();
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.key === ' ' || e.key === 'ArrowDown') release();
+  });
+
+  function loop(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(ts - last, 46) / 1000;
+    last = ts;
+    step(dt);
+    draw();
+    K.update(dt);
+    requestAnimationFrame(loop);
+  }
+
+  function step(dt) {
+    if (hintT > 0) hintT -= dt;
+    if (grace > 0) grace = Math.max(0, grace - dt);
+    time += dt;
+
+    if (alive) {
+      if (held && anchor) {
+        var ang = Math.atan2(ship.y - anchor.y, ship.x - anchor.x);
+        var d = Math.hypot(ship.x - anchor.x, ship.y - anchor.y);
+        orbitSpeed = Math.min(6.2, orbitSpeed + dt * 0.55);
+        ang += orbitDir * orbitSpeed * dt;
+        d -= dt * 14;
+        d = Math.max(anchor.r + 62, d);
+        ship.x = anchor.x + Math.cos(ang) * d;
+        ship.y = anchor.y + Math.sin(ang) * d;
+        ship.vx = -Math.sin(ang) * orbitSpeed * d * orbitDir;
+        ship.vy = Math.cos(ang) * orbitSpeed * d * orbitDir;
+      } else {
+        var n = nearest();
+        if (n.planet) {
+          var gx = n.planet.x - ship.x, gy = n.planet.y - ship.y;
+          var gm = Math.hypot(gx, gy) || 1;
+          var pull = 110000 / (gm * gm);
+          ship.vx += gx / gm * pull * dt * 60;
+          ship.vy += gy / gm * pull * dt * 60;
+        }
+        ship.x += ship.vx * dt;
+        ship.y += ship.vy * dt;
+        var sp = Math.hypot(ship.vx, ship.vy);
+        if (sp > 980) { ship.vx = ship.vx / sp * 980; ship.vy = ship.vy / sp * 980; }
+
+        /* the sky has a soft wall: you bounce back instead of losing the run to
+           an empty corner, so only a crash can end it. */
+        var edge = 46;
+        if (ship.x < edge) { ship.x = edge; ship.vx = Math.abs(ship.vx) * 0.72; K.haptic(6); }
+        if (ship.x > W - edge) { ship.x = W - edge; ship.vx = -Math.abs(ship.vx) * 0.72; K.haptic(6); }
+        if (ship.y < edge) { ship.y = edge; ship.vy = Math.abs(ship.vy) * 0.72; K.haptic(6); }
+        if (ship.y > H - edge) { ship.y = H - edge; ship.vy = -Math.abs(ship.vy) * 0.72; K.haptic(6); }
+
+        /* a planet is a wall, not a mine: bounce off it and keep the run */
+        for (var i = 0; i < planets.length; i++) {
+          var p = planets[i];
+          var pdx = ship.x - p.x, pdy = ship.y - p.y;
+          var pd = Math.hypot(pdx, pdy) || 1;
+          if (pd < p.r + ship.r) {
+            var nx = pdx / pd, ny = pdy / pd;
+            ship.x = p.x + nx * (p.r + ship.r);
+            ship.y = p.y + ny * (p.r + ship.r);
+            var dot = ship.vx * nx + ship.vy * ny;
+            ship.vx = (ship.vx - 2 * dot * nx) * 0.62;
+            ship.vy = (ship.vy - 2 * dot * ny) * 0.62;
+            /* never come to rest on a surface: slide along it instead */
+            if (Math.hypot(ship.vx, ship.vy) < 220) {
+              var tx = -ny, ty = nx;
+              var sgn = (ship.vx * tx + ship.vy * ty) >= 0 ? 1 : -1;
+              ship.vx = tx * 270 * sgn;
+              ship.vy = ty * 270 * sgn;
+            }
+            K.fx('hit');
+            K.haptic(10);
+            K.burst(ship.x, ship.y, 8, { color: '#9fd8ff', speed: 220, life: 0.35 });
+          }
+        }
+      }
+
+      /* rocks */
+      for (var j = rocks.length - 1; j >= 0; j--) {
+        var rk = rocks[j];
+        rk.x += rk.vx * dt; rk.y += rk.vy * dt; rk.spin += dt;
+        if (rk.x < -80 || rk.x > W + 80 || rk.y < -80 || rk.y > H + 80) { rocks.splice(j, 1); continue; }
+        if (time > 2 && grace <= 0 && Math.hypot(rk.x - ship.x, rk.y - ship.y) < rk.r + ship.r) { over(); }
+      }
+
+      /* rings */
+      for (var k = rings.length - 1; k >= 0; k--) {
+        var rg = rings[k];
+        rg.spin += dt * 2;
+        if (Math.hypot(rg.x - ship.x, rg.y - ship.y) < rg.r + ship.r + 12) {
+          rings.splice(k, 1);
+          got += 1;
+          score += 25 + Math.round(Math.hypot(ship.vx, ship.vy) / 40);
+          K.fx('eat');
+          K.haptic(10);
+          K.pop(rg.x, rg.y - 10, '+' + (25 + Math.round(Math.hypot(ship.vx, ship.vy) / 40)), '#ffd166', 26);
+          K.burst(rg.x, rg.y, 12, { color: '#ffd166', speed: 300, life: 0.5 });
+          syncHud();
+        }
+      }
+
+      /* keep the sky populated */
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        spawnT = 1.6;
+        var wantRocks = Math.min(9, 2 + Math.floor(time / 14));
+        if (rocks.length < wantRocks) {
+          var side = Math.floor(Math.random() * 4);
+          rocks.push({
+            x: side === 0 ? 60 : side === 1 ? W - 60 : 120 + Math.random() * (W - 240),
+            y: side === 2 ? 60 : side === 3 ? H - 60 : 120 + Math.random() * (H - 240),
+            vx: (Math.random() - 0.5) * 110, vy: (Math.random() - 0.5) * 110,
+            r: 14 + Math.random() * 16, spin: Math.random() * 6.28
+          });
+        }
+        var want = 4;
+        while (planets.length < want) {
+          var tries = 0, px, py;
+          do {
+            px = 180 + Math.random() * (W - 360);
+            py = 140 + Math.random() * (H - 280);
+            tries++;
+          } while (tries < 40 && planets.some(function (p) { return Math.hypot(p.x - px, p.y - py) < 300; }));
+          addPlanet(px, py);
+        }
+      }
+    }
+
+    trail.push({ x: ship.x, y: ship.y, a: 1 });
+    if (trail.length > 40) trail.shift();
+    for (var t = 0; t < trail.length; t++) trail[t].a -= dt * 1.6;
+  }
+
+  function draw() {
+    x.save();
+    resize();
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, cv.width, cv.height);
+    x.fillStyle = '#04040f';
+    x.fillRect(0, 0, cv.width, cv.height);
+    x.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
+    var g = x.createRadialGradient(W * 0.4, H * 0.4, 60, W * 0.5, H * 0.5, W * 0.8);
+    g.addColorStop(0, '#0b1030');
+    g.addColorStop(0.55, '#070a1c');
+    g.addColorStop(1, '#04040f');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+
+    for (var i = 0; i < 110; i++) {
+      var sx = (i * 137.5) % W, sy = (i * 71.3) % H;
+      var tw = 0.2 + 0.6 * Math.abs(Math.sin(i + time * 0.8));
+      x.fillStyle = 'rgba(200,220,255,' + tw.toFixed(2) + ')';
+      x.fillRect(sx, sy, 2, 2);
+    }
+
+    /* trail */
+    for (i = 0; i < trail.length; i++) {
+      var p = trail[i];
+      if (p.a <= 0) continue;
+      x.globalAlpha = Math.max(0, p.a) * 0.5;
+      x.fillStyle = held ? '#ffd166' : '#38e8ff';
+      x.beginPath(); x.arc(p.x, p.y, 3.4 + p.a * 3, 0, 6.2832); x.fill();
+    }
+    x.globalAlpha = 1;
+
+    /* planets */
+    for (i = 0; i < planets.length; i++) {
+      var pl = planets[i];
+      var pg = x.createRadialGradient(pl.x - pl.r * 0.35, pl.y - pl.r * 0.4, pl.r * 0.15, pl.x, pl.y, pl.r);
+      pg.addColorStop(0, 'hsl(' + pl.h + ',72%,62%)');
+      pg.addColorStop(1, 'hsl(' + pl.h + ',70%,26%)');
+      x.fillStyle = pg;
+      x.shadowColor = 'hsl(' + pl.h + ',80%,55%)';
+      x.shadowBlur = 34;
+      x.beginPath(); x.arc(pl.x, pl.y, pl.r, 0, 6.2832); x.fill();
+      x.shadowBlur = 0;
+      x.strokeStyle = 'rgba(255,255,255,.18)';
+      x.lineWidth = 3;
+      x.beginPath(); x.arc(pl.x, pl.y, pl.r + 12, 0, 6.2832); x.stroke();
+
+      if (pl.rock) {
+        var a = pl.rock.a + time * pl.rock.s;
+        x.strokeStyle = 'rgba(255,255,255,.25)';
+        x.lineWidth = 2;
+        x.beginPath();
+        x.moveTo(pl.x + Math.cos(a) * pl.r, pl.y + Math.sin(a) * pl.r);
+        x.lineTo(pl.x + Math.cos(a) * (pl.r + pl.rock.len * 40), pl.y + Math.sin(a) * (pl.r + pl.rock.len * 40));
+        x.stroke();
+      }
+    }
+
+    /* rocks */
+    for (i = 0; i < rocks.length; i++) {
+      var rk = rocks[i];
+      x.save();
+      x.translate(rk.x, rk.y);
+      x.rotate(rk.spin);
+      x.fillStyle = '#5b5270';
+      x.strokeStyle = '#8b7fa8';
+      x.lineWidth = 2;
+      x.beginPath();
+      for (var h = 0; h < 7; h++) {
+        var an = h / 7 * 6.2832;
+        var rr = rk.r * (0.72 + ((h * 37) % 10) / 28);
+        x[h ? 'lineTo' : 'moveTo'](Math.cos(an) * rr, Math.sin(an) * rr);
+      }
+      x.closePath(); x.fill(); x.stroke();
+      x.restore();
+    }
+
+    /* rings */
+    for (i = 0; i < rings.length; i++) {
+      var rg = rings[i];
+      var pulse = 1 + Math.sin(time * 4 + rg.spin) * 0.08;
+      x.save();
+      x.translate(rg.x, rg.y);
+      x.rotate(rg.spin * 0.4);
+      x.scale(pulse, pulse);
+      x.strokeStyle = '#ffd166';
+      x.lineWidth = 5;
+      x.shadowColor = '#ffb703';
+      x.shadowBlur = 20;
+      x.beginPath(); x.arc(0, 0, rg.r, 0, 6.2832); x.stroke();
+      x.restore();
+    }
+
+    /* ship */
+    if (alive) {
+      x.save();
+      x.translate(ship.x, ship.y);
+      x.rotate(Math.atan2(ship.vy, ship.vx));
+      x.shadowColor = held ? '#ffd166' : '#7ff3ff';
+      x.shadowBlur = 26;
+      x.fillStyle = '#ffffff';
+      x.beginPath();
+      x.moveTo(16, 0); x.lineTo(-10, 10); x.lineTo(-4, 0); x.lineTo(-10, -10);
+      x.closePath(); x.fill();
+      x.restore();
+    }
+
+    K.draw(x);
+
+    /* soft wall */
+    x.strokeStyle = 'rgba(120,150,255,.18)';
+    x.lineWidth = 6;
+    x.strokeRect(3, 3, W - 6, H - 6);
+
+    /* hook line */
+    if (held && anchor) {
+      x.strokeStyle = 'rgba(255,209,102,.7)';
+      x.lineWidth = 2.5;
+      x.setLineDash([10, 12]);
+      x.beginPath();
+      x.moveTo(anchor.x, anchor.y);
+      x.lineTo(ship.x, ship.y);
+      x.stroke();
+      x.setLineDash([]);
+    }
+
+    x.fillStyle = 'rgba(255,255,255,.55)';
+    x.font = '600 16px -apple-system,Segoe UI,Roboto,sans-serif';
+    x.textAlign = 'center';
+    x.fillText(held ? 'Swinging — release to fly' : 'Hold to hook the nearest planet', W / 2, H - 30);
+
+    if (hintT > 0) {
+      x.save();
+      x.globalAlpha = Math.min(1, hintT);
+      x.fillStyle = 'rgba(8,8,24,.72)';
+      x.beginPath();
+      if (x.roundRect) x.roundRect(W / 2 - 330, H * 0.14, 660, 92, 46); else x.rect(W / 2 - 330, H * 0.14, 660, 92);
+      x.fill();
+      x.fillStyle = '#eaf6ff';
+      x.textAlign = 'center';
+      x.font = '700 26px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillText('Let go to fly, then hold again to hook.', W / 2, H * 0.14 + 40);
+      x.font = '500 20px -apple-system,Segoe UI,Roboto,sans-serif';
+      x.fillStyle = '#9fd8ff';
+      x.fillText('Catch the gold rings. Only a crash ends the run.', W / 2, H * 0.14 + 72);
+      x.restore();
+    }
+    x.restore();
+  }
+
+  if (again) again.addEventListener('click', reset);
+  window.MDN = {
+    restart: reset,
+    state: function () {
+      return {
+        score: score, rings: got, alive: alive, held: held,
+        x: Math.round(ship.x), y: Math.round(ship.y),
+        planets: planets.length, rocks: rocks.length,
+        nearest: (function () { var n = nearest(); return n.planet ? { x: Math.round(n.planet.x), y: Math.round(n.planet.y), r: Math.round(n.planet.r), d: Math.round(n.dist) } : null; })()
+      };
+    }
+  };
+  reset();
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+(function(){
+  var b=document.getElementById('fs'),s=document.querySelector('.pshell');
+  if(b&&s&&s.requestFullscreen){b.addEventListener('click',function(){
+    if(document.fullscreenElement){document.exitFullscreen()}else{s.requestFullscreen().catch(function(){})}
+  })}
+  else if(b){b.style.display='none'}
+})();
+(function(){
+  var q=new URLSearchParams(location.search),ar=q.get('lang')==='ar';
+  var exit=document.querySelector('.pexit'),back=q.get('from')==='ar'?'/ar/play/orbit-hook/':'https://mdnexa.online/play/orbit-hook/';
+  if(exit)exit.href='/play/';
+  if(ar){
+    document.documentElement.lang='ar';
+    var lbl=document.querySelector('.pexit b');if(lbl)lbl.textContent='خروج';
+    var re=document.getElementById('re');if(re)re.title='إعادة';
+    if(exit){exit.href='/ar/play/';exit.title='الخروج إلى الأركيد (Esc)';exit.setAttribute('aria-label','الخروج إلى الأركيد');}
+    var home=document.querySelector('.pbrand b');if(home)home.textContent='الأركيد';
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!document.fullscreenElement)location.href=ar?'/ar/play/':'/play/';
+  });
+  var ov=document.getElementById('ov'),sc=document.getElementById('ovScore'),busy=false;
+  if(ov&&sc&&window.MDNPoints){
+    var grant=function(){
+      if(busy||ov.classList.contains('hide'))return;
+      busy=true;
+      var v=parseInt(String(sc.textContent).replace(/[^0-9]/g,''),10)||0;
+      MDNPoints.award('orbit-hook',v);
+      setTimeout(function(){busy=false;},2000);
+    };
+    new MutationObserver(grant).observe(ov,{attributes:true,attributeFilter:['class']});
+    setTimeout(function(){if(window.MDNPoints)MDNPoints.play('orbit-hook');},90000);
+  }
+})();
+</script>
+<script>
+(function(){
+  var p=document.getElementById('prot'),g=document.getElementById('prot-go');
+  if(p&&g) g.addEventListener('click',function(){ p.classList.add('off'); });
+  var x=document.querySelector('.pfsx');
+  if(x) x.addEventListener('click',function(){ if(document.fullscreenElement) document.exitFullscreen(); });
+})();
+</script>
+<script>
+/* One restart path for every game: the ↺ button in the bar, and the button on
+   the game-over card. A game that exposes window.MDN.restart handles it in
+   place; any other game reloads the page, so there is never a dead end. */
+(function(){
+  function again(){
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') { m.restart(); return true; }
+    location.reload();
+    return false;
+  }
+  var re = document.getElementById('re');
+  if (re) re.addEventListener('click', function (e) { e.preventDefault(); again(); });
+  var ag = document.getElementById('again');
+  if (ag) ag.addEventListener('click', function (e) {
+    var m = window.MDN;
+    if (m && typeof m.restart === 'function') return;
+    e.preventDefault();
+    setTimeout(function () { location.reload(); }, 20);
+  }, true);
+})();
+</script>
+</body>
+</html>
