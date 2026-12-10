@@ -2315,6 +2315,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/play-rejections/"/>
   </url>
   <url>
+    <loc>https://mdnexa.online/products/press-kit/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/press-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/press-kit/"/>
+  </url>
+  <url>
     <loc>https://mdnexa.online/products/play-launch-kit/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

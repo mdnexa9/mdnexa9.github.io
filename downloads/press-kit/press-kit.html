@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Press kit — sample page (edit the text in brackets)</title>
+<meta name="description" content="A press kit page in one HTML file. English and Arabic, right to left, works offline. Replace the sample text with your game.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    color-scheme:light dark;
+    --ink:#0c1120; --muted:#5a6478; --line:#dde2ec; --panel:#fff;
+    --bg:#f6f7fb; --accent:#0b6f8f; --accent-ink:#fff; --chip:#eef3f8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  .bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;
+       background:rgba(246,247,251,.92);border-bottom:1px solid var(--line);padding:10px 18px;backdrop-filter:blur(8px)}
+  .bar .who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .lang{display:flex;gap:6px}
+  .lang button{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px 70px}
+  header.hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:34px;align-items:center;padding:52px 0 34px}
+  .kicker{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+       font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+  h1{font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.025em;margin:16px 0 10px}
+  .oneliner{color:var(--muted);font-size:18px;margin:0;max-width:52ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+  .facts li{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:650}
+  .logo{width:100%;aspect-ratio:1;border-radius:18px;border:1px solid var(--line);background:
+       repeating-linear-gradient(45deg,#e8ecf4,#e8ecf4 10px,#f1f4fa 10px,#f1f4fa 20px);
+       display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:12px}
+  h2{font-size:clamp(20px,3.2vw,25px);letter-spacing:-.01em;margin:0 0 6px}
+  .sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px;margin:18px 0}
+  .sec > p.help{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .copy{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;margin:0 0 12px}
+  .copy small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+  th,td{text-align:start;vertical-align:top;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  th{width:34%;color:var(--muted);font-weight:600}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .shot{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:var(--chip);
+        display:grid;place-items:center;color:var(--muted);font-size:12.5px;text-align:center;padding:12px}
+  .shot figcaption{display:block;font-size:12.5px;color:var(--muted);margin-top:8px}
+  figure{margin:0}
+  .feat{margin:0;padding-inline-start:20px}
+  .feat li{margin:7px 0}
+  .box{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:14px}
+  .quote{border-inline-start:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 14px;font-size:15.5px}
+  .quote span{display:block;color:var(--muted);font-size:13.5px;margin-top:6px}
+  .foot{color:var(--muted);font-size:13px;margin:30px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+  code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:13px}
+  .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  [dir="rtl"] .feat{padding-inline-start:20px}
+  @media(max-width:720px){header.hero{grid-template-columns:1fr;gap:22px}.logo{max-width:180px}}
+  @media print{
+    .bar,.lang{display:none}
+    body{background:#fff}
+    .sec{break-inside:avoid;border-color:#ccc}
+    .wrap{max-width:none;padding:0}
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e9ecf7;--muted:#9aa5bf;--line:#242c3e;--panel:#0e1421;--bg:#080c15;--chip:#151d2c;--accent:#5ee7ff;--accent-ink:#04202a}
+    .bar{background:rgba(8,12,21,.9)}
+    .logo{background:repeating-linear-gradient(45deg,#151d2c,#151d2c 10px,#1b2434 10px,#1b2434 20px)}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="who">Press kit · sample</span>
+  <div class="lang">
+    <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="kicker" data-en="Press kit · template" data-ar="كيت صحفي · قالب">Press kit · template</span>
+      <h1 data-en="Nexa Dodge" data-ar="نيكسا دودج">Nexa Dodge</h1>
+      <p class="oneliner" data-en="Slide between falling blocks. The longer you live, the faster they fall."
+         data-ar="انزلق بين المكعبات المتساقطة. كلما عشت أطول، سقطت أسرع.">Slide between falling blocks. The longer you live, the faster they fall.</p>
+      <ul class="facts">
+        <li><b data-en="Genre" data-ar="النوع">Genre</b> · <span data-en="Arcade / reflex" data-ar="أركيد / رد فعل">Arcade / reflex</span></li>
+        <li><b data-en="Platforms" data-ar="المنصات">Platforms</b> · <span data-en="Browser, Android" data-ar="المتصفح، أندرويد">Browser, Android</span></li>
+        <li><b data-en="Release" data-ar="الإصدار">Release</b> · <span data-en="Q1 2027" data-ar="الربع الأول ٢٠٢٧">Q1 2027</span></li>
+        <li><b data-en="Price" data-ar="السعر">Price</b> · <span data-en="Free with ads" data-ar="مجاني مع إعلانات">Free with ads</span></li>
+        <li><b data-en="Studio" data-ar="الاستوديو">Studio</b> · <span data-en="MD Nexa" data-ar="MD Nexa">MD Nexa</span></li>
+      </ul>
+    </div>
+    <div class="logo" data-en="Logo 1024×1024 (replace this box)" data-ar="الشعار ١٠٢٤×١٠٢٤ (استبدل هذا الصندوق)">Logo 1024×1024</div>
+  </header>
+
+  <section class="sec">
+    <h2 data-en="Fact sheet" data-ar="ورقة الحقائق">Fact sheet</h2>
+    <p class="help" data-en="Every line a journalist copies. Keep the dates and the price exact; change them the day they change."
+       data-ar="كل سطر ينسخه الصحفي. اجعل التواريخ والسعر دقيقين، وحدّثهما في يوم التغيير.">Every line a journalist copies.</p>
+    <table>
+      <tr><th data-en="Game" data-ar="اللعبة">Game</th><td data-en="Nexa Dodge" data-ar="نيكسا دودج">Nexa Dodge</td></tr>
+      <tr><th data-en="Developer" data-ar="المطوّر">Developer</th><td data-en="MD Nexa, independent studio" data-ar="MD Nexa، استوديو مستقل">MD Nexa, independent studio</td></tr>
+      <tr><th data-en="Publisher" data-ar="الناشر">Publisher</th><td data-en="Self-published" data-ar="نشر ذاتي">Self-published</td></tr>
+      <tr><th data-en="Release date" data-ar="تاريخ الإصدار">Release date</th><td data-en="March 2027 (browser), April 2027 (Android)" data-ar="مارس ٢٠٢٧ (متصفح)، أبريل ٢٠٢٧ (أندرويد)">March 2027 (browser), April 2027 (Android)</td></tr>
+      <tr><th data-en="Platforms" data-ar="المنصات">Platforms</th><td data-en="Any modern browser, Android 8 and up" data-ar="أي متصفح حديث، أندرويد ٨ وأحدث">Any modern browser, Android 8 and up</td></tr>
+      <tr><th data-en="Price" data-ar="السعر">Price</th><td data-en="Free, no in-app purchases" data-ar="مجاني، بلا مشتريات داخلية">Free, no in-app purchases</td></tr>
+      <tr><th data-en="Languages" data-ar="اللغات">Languages</th><td data-en="English, Arabic" data-ar="الإنجليزية، العربية">English, Arabic</td></tr>
+      <tr><th data-en="Engine" data-ar="المحرك">Engine</th><td data-en="Plain JavaScript, canvas, no engine" data-ar="جافاسكربت عادي، كانفس، بلا محرك">Plain JavaScript, canvas, no engine</td></tr>
+      <tr><th data-en="Size" data-ar="الحجم">Size</th><td data-en="2 files, about 9 KB" data-ar="ملفان، نحو ٩ كيلوبايت">2 files, about 9 KB</td></tr>
+      <tr><th data-en="Website" data-ar="الموقع">Website</th><td>mdnexa.online/play/dodge/</td></tr>
+      <tr><th data-en="Contact" data-ar="التواصل">Contact</th><td>mdnexa9@gmail.com</td></tr>
+      <tr><th data-en="Socials" data-ar="الحسابات">Socials</th><td data-en="@mdnexa (replace with yours)" data-ar="@mdnexa (استبدل بحسابك)">@mdnexa</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Description" data-ar="الوصف">Description</h2>
+    <p class="help" data-en="Two lengths. One sentence for a listing, one paragraph for an article. Copy them as they are."
+       data-ar="طولان. جملة واحدة لقائمة المتجر، وفقرة لمقال. انسخهما كما هما.">Two lengths. Copy them as they are.</p>
+    <div class="copy"><small data-en="One sentence" data-ar="جملة واحدة">One sentence</small>
+      <span data-en="A one-touch arcade game about staying alive for four more seconds."
+            data-ar="لعبة أركيد بلمسة واحدة، هدفها أن تبقى حياً أربع ثوانٍ أخرى.">A one-touch arcade game about staying alive for four more seconds.</span></div>
+    <div class="copy"><small data-en="Short paragraph (55 words)" data-ar="فقرة قصيرة (٥٥ كلمة)">Short paragraph</small>
+      <span data-en="Nexa Dodge is a browser game in two files. You slide a small block between falling ones, and the speed climbs with every second you survive. There are no levels and no story: one run, one score, one more try. It runs offline on a low-end phone."
+            data-ar="نيكسا دودج لعبة متصفح في ملفين. تنزلق بمكعب صغير بين مكعبات متساقطة، وترتفع السرعة مع كل ثانية تنجو فيها. لا مراحل ولا قصة: محاولة واحدة، نتيجة واحدة، ومحاولة أخرى. تعمل دون إنترنت على هاتف بسيط.">Nexa Dodge is a browser game in two files.</span></div>
+    <div class="copy"><small data-en="Long (170 words)" data-ar="طويل (١٧٠ كلمة)">Long</small>
+      <span data-en="Nexa Dodge started as a test: can a game that weighs 9 KB still feel fair? The rule is one line — if a block touches you, the run ends — so the difficulty has to come from the fall itself. Blocks fall faster as the clock climbs, they fall in patterns you can read after three runs, and the gap you slip through gets narrower, never random. There is no level select and no currency. The score is seconds. It ships as two plain files with no engine, no network call and no account, which means it plays on a phone in flight mode and loads in under a second on a slow connection. The same build runs on this site, inside the Android app and inside the $9 source kit, so what a player sees is what a buyer gets. The full source is readable in one sitting."
+            data-ar="بدأت نيكسا دودج كاختبار: هل تبقى اللعبة التي تزن ٩ كيلوبايت عادلة؟ القاعدة سطر واحد، إذا لمسك مكعب انتهت المحاولة، لذا يجب أن تأتي الصعوبة من السقوط نفسه. تتساقط المكعبات أسرع مع الوقت، وبأنماط يمكن قراءتها بعد ثلاث محاولات، وتضيق الفجوة التي تمر منها، لكنها لا تصبح عشوائية. لا اختيار مراحل ولا عملة. النتيجة هي الثواني. تُسلَّم في ملفين عاديين بلا محرك ولا اتصال شبكي ولا حساب، لذا تعمل على الهاتف في وضع الطيران وتُفتح في أقل من ثانية على اتصال بطيء. نفس النسخة تعمل على الموقع وداخل تطبيق أندرويد وداخل حزمة المصدر بـ٩ دولارات، فما يراه اللاعب هو ما يشتريه المطوّر. الكود كله يُقرأ في جلسة واحدة.">Nexa Dodge started as a test.</span></div>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Features" data-ar="الميزات">Features</h2>
+    <ul class="feat">
+      <li data-en="One touch or the arrow keys; nothing to learn." data-ar="لمسة واحدة أو أزرار الأسهم، لا شيء تتعلمه.">One touch or the arrow keys.</li>
+      <li data-en="Difficulty climbs with time, not with levels." data-ar="الصعوبة ترتفع بالوقت لا بالمراحل.">Difficulty climbs with time.</li>
+      <li data-en="Runs offline, 9 KB, no account." data-ar="تعمل دون إنترنت، ٩ كيلوبايت، بلا حساب.">Runs offline, 9 KB.</li>
+      <li data-en="Best score stays on the device." data-ar="أفضل نتيجة تبقى على الجهاز.">Best score stays on the device.</li>
+      <li data-en="Arabic and English, right to left included." data-ar="العربية والإنجليزية، مع الاتجاه من اليمين.">Arabic and English.</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Screenshots" data-ar="الصور">Screenshots</h2>
+    <p class="help" data-en="Three or more, 1920×1080, taken from the running build. Name them game-01.png and so on, and write one caption each."
+       data-ar="ثلاث أو أكثر، ١٩٢٠×١٠٨٠، من النسخة العاملة. سمّها game-01.png وهكذا، واكتب تعليقاً لكل صورة.">Three or more, 1920×1080.</p>
+    <div class="grid">
+      <figure><div class="shot" data-en="Screenshot 1 · 1920×1080" data-ar="صورة ١ · ١٩٢٠×١٠٨٠">Screenshot 1</div><figcaption data-en="First thirty seconds: only two blocks on screen." data-ar="أول ثلاثين ثانية: مكعبان فقط على الشاشة.">First thirty seconds.</figcaption></figure>
+      <figure><div class="shot" data-en="Screenshot 2 · 1920×1080" data-ar="صورة ٢ · ١٩٢٠×١٠٨٠">Screenshot 2</div><figcaption data-en="One minute in: the gap is narrow." data-ar="بعد دقيقة: الفجوة ضيقة.">One minute in.</figcaption></figure>
+      <figure><div class="shot" data-en="Screenshot 3 · 1920×1080" data-ar="صورة ٣ · ١٩٢٠×١٠٨٠">Screenshot 3</div><figcaption data-en="The end screen and the best score." data-ar="شاشة النهاية وأفضل نتيجة.">The end screen.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Logo and key art" data-ar="الشعار والصورة الرئيسية">Logo and key art</h2>
+    <p class="help" data-en="Give a transparent PNG at 1024×1024, a square icon, and one 1920×1080 key art. No crop, no background colour."
+       data-ar="أعطِ PNG شفافاً بمقاس ١٠٢٤×١٠٢٤، وأيقونة مربعة، وصورة رئيسية ١٩٢٠×١٠٨٠. بلا قص وبلا لون خلفية.">Give a transparent PNG at 1024×1024.</p>
+    <div class="grid">
+      <div class="box" data-en="logo.png · 1024×1024 · transparent" data-ar="logo.png · ١٠٢٤×١٠٢٤ · شفاف">logo.png · 1024×1024</div>
+      <div class="box" data-en="icon.png · 512×512 · no alpha" data-ar="icon.png · ٥١٢×٥١٢ · بلا شفافية">icon.png · 512×512</div>
+      <div class="box" data-en="key-art.png · 1920×1080" data-ar="key-art.png · ١٩٢٠×١٠٨٠">key-art.png · 1920×1080</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Video" data-ar="الفيديو">Video</h2>
+    <p class="help" data-en="One trailer link and one gameplay clip. Portals usually want 2:3 portrait as well as 16:9; record both from the same run."
+       data-ar="رابط إعلان ورابط مقطع لعب. المواقع تطلب عادة ٢:٣ طولياً مع ١٦:٩؛ سجّل الاثنين من نفس الجولة.">One trailer link and one gameplay clip.</p>
+    <table>
+      <tr><th data-en="Trailer (16:9)" data-ar="الإعلان (١٦:٩)">Trailer (16:9)</th><td><code>https://youtu.be/REPLACE</code></td></tr>
+      <tr><th data-en="Portrait (2:3)" data-ar="طولي (٢:٣)">Portrait (2:3)</th><td><code>https://youtu.be/REPLACE</code></td></tr>
+      <tr><th data-en="Gameplay, no cuts" data-ar="لعب بلا قطع">Gameplay, no cuts</th><td><code>https://youtu.be/REPLACE</code></td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Quotes and awards" data-ar="الاقتباسات والجوائز">Quotes and awards</h2>
+    <p class="help" data-en="Only real ones, with the outlet and a link. If you have none yet, delete this section — an empty box reads worse than no box."
+       data-ar="الحقيقية فقط، مع اسم الجهة ورابط. إن لم يكن لديك شيء فاحذف هذا القسم، الصندوق الفارغ أسوأ من غيابه.">Only real quotes, with the outlet.</p>
+    <blockquote class="quote" data-en="“Four seconds in, you stop thinking and start moving.”" data-ar="«بعد أربع ثوانٍ تتوقف عن التفكير وتبدأ الحركة.»">“Four seconds in, you stop thinking.”<span data-en="— replace with a real quote" data-ar="— استبدله باقتباس حقيقي">— replace</span></blockquote>
+    <div class="box" data-en="No awards yet. Delete this line when you win one." data-ar="لا جوائز بعد. احذف هذا السطر عند الفوز بواحدة.">No awards yet.</div>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Who made it" data-ar="من صنعها">Who made it</h2>
+    <table>
+      <tr><th data-en="Studio" data-ar="الاستوديو">Studio</th><td data-en="MD Nexa — one person, four apps on Google Play, 171 browser games." data-ar="MD Nexa — شخص واحد، أربعة تطبيقات على جوجل بلاي، و١٧١ لعبة متصفح.">MD Nexa — one person.</td></tr>
+      <tr><th data-en="Based in" data-ar="المقر">Based in</th><td data-en="Replace with your city" data-ar="استبدل بمدينتك">Replace with your city</td></tr>
+      <tr><th data-en="Founded" data-ar="التأسيس">Founded</th><td data-en="2024" data-ar="٢٠٢٤">2024</td></tr>
+      <tr><th data-en="Previous work" data-ar="أعمال سابقة">Previous work</th><td data-en="MD Darkflow, MD Bolt Master, MD Corpses, MD Work" data-ar="MD Darkflow، MD Bolt Master، MD Corpses، MD Work">MD Darkflow, MD Bolt Master</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2 data-en="Contact and press copy" data-ar="التواصل ونسخة الصحافة">Contact and press copy</h2>
+    <table>
+      <tr><th data-en="Email" data-ar="البريد">Email</th><td>mdnexa9@gmail.com</td></tr>
+      <tr><th data-en="Review code" data-ar="نسخة للمراجعة">Review code</th><td data-en="Ask by email; a free build goes out the same day." data-ar="اطلبها بالبريد؛ تُرسل نسخة مجانية في نفس اليوم.">Ask by email.</td></tr>
+      <tr><th data-en="Steam / store page" data-ar="صفحة المتجر">Store page</th><td><code>https://play.google.com/store/apps/details?id=REPLACE</code></td></tr>
+      <tr><th data-en="Full asset pack" data-ar="حزمة الملفات الكاملة">Asset pack</th><td><code>https://yoursite.com/press.zip</code></td></tr>
+    </table>
+    <p class="note" data-en="One ZIP with every file on this page saves a writer twenty minutes and gets you the article. Put it behind this link and keep it current."
+       data-ar="ملف ZIP واحد بكل ما في هذه الصفحة يوفر على الكاتب عشرين دقيقة ويجلب لك المقال. ضعه خلف هذا الرابط وحدّثه.">One ZIP with every file saves a writer twenty minutes.</p>
+  </section>
+
+  <p class="foot" data-en="Sample page from The Press Kit by MD Nexa — one HTML file, English and Arabic, works offline. Replace the sample text with your game. mdnexa.online/products/press-kit/"
+     data-ar="صفحة نموذجية من كيت الصحافة من MD Nexa — ملف HTML واحد، إنجليزي وعربي، يعمل دون إنترنت. استبدل نص النموذج بلعبتك. mdnexa.online/products/press-kit/">Sample page from The Press Kit by MD Nexa.</p>
+</div>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var buttons = [].slice.call(document.querySelectorAll('[data-set-lang]'));
+  function setLang(lang){
+    html.lang = lang;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    [].forEach.call(document.querySelectorAll('[data-en]'), function(el){
+      var value = el.getAttribute('data-' + lang);
+      if (value !== null) el.innerHTML = value;
+    });
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+    });
+    try { localStorage.setItem('pk-lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); });
+  });
+  var saved = 'en';
+  try { saved = localStorage.getItem('pk-lang') || 'en'; } catch (e) {}
+  if (saved === 'ar') setLang('ar');
+})();
+</script>
+</body>
+</html>
