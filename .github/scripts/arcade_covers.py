@@ -18,6 +18,9 @@ SITE = "https://mdnexa.online"
 SIDE = 512
 FORCE = os.environ.get("FORCE") == "1"
 
+# These six captured a blank page or a 404; their current art is better.
+KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder", "hextris"}
+
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
@@ -63,11 +66,11 @@ def label(im, title):
         size -= 1
         f = font_at(size)
     tw = int(draw.textlength(text, font=f))
-    box = (26, 26, 26 + tw + 28, 26 + size + 18)
+    box = (26, 70, 26 + tw + 28, 70 + size + 18)
     chip = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
     ImageDraw.Draw(chip).rounded_rectangle(box, radius=12, fill=(6, 6, 14, 200))
     im = Image.alpha_composite(im.convert("RGBA"), chip).convert("RGB")
-    ImageDraw.Draw(im).text((26 + 14, 26 + 7), text, font=f, fill=(244, 242, 255))
+    ImageDraw.Draw(im).text((26 + 14, 70 + 7), text, font=f, fill=(244, 242, 255))
     return im
 
 
@@ -90,13 +93,13 @@ def cover(raw, dst, title):
         im = ImageEnhance.Brightness(crop.filter(ImageFilter.GaussianBlur(24))).enhance(0.42)
         inner_w = int(SIDE * 0.80)
         inner_h = int(inner_w * h / w)
-        if inner_h > SIDE * 0.66:
-            inner_h = int(SIDE * 0.66)
+        if inner_h > SIDE * 0.60:
+            inner_h = int(SIDE * 0.60)
             inner_w = int(inner_h * w / h)
         fg = polish(shot.resize((inner_w, inner_h), Image.LANCZOS))
         mask = Image.new("L", (inner_w, inner_h), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, inner_w - 1, inner_h - 1), radius=16, fill=255)
-        x, y = (SIDE - inner_w) // 2, (SIDE - inner_h) // 2 + 8
+        x, y = (SIDE - inner_w) // 2, (SIDE - inner_h) // 2 + 34
         shadow = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rounded_rectangle(
             (x - 6, y + 6, x + inner_w + 6, y + inner_h + 14), radius=20, fill=(0, 0, 0, 170))
@@ -137,6 +140,8 @@ def capture(page, url, raw):
 def main():
     todo = []
     for g in GAMES:
+        if g["slug"] in KEEP:
+            continue
         dst = OUT / (g["slug"] + ".jpg")
         if not FORCE and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
             continue
