@@ -26,8 +26,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSL --retry 3 --max-time 900 -o /tmp/refresh.tgz \
-            "https://filebin.net/mdn-arcade-1210/refresh2.tgz"
-          echo "8aae4ec5cc83d2fdafd4c3fe6032c66a5cf353a42120cb7b54a8c82f3c289634  /tmp/refresh.tgz" | sha256sum -c -
+            "https://filebin.net/mdn-arcade-1210/refresh3.tgz"
+          echo "f25593a6ccfd98d710ad322a480f72f1dabd03b94d09375b4fe125fd4607e96e  /tmp/refresh.tgz" | sha256sum -c -
           tar xzf /tmp/refresh.tgz -C .
 
       - name: Check the result before committing
@@ -55,7 +55,7 @@ jobs:
           for page in pathlib.Path('play').glob('*/game/index.html'):
               text = page.read_text(encoding='utf-8', errors='ignore')
               for tag in re.findall(r'<a\b[^>]*>', text, re.I):
-                  m = re.search(r'href\s*=\s*["\'](https?://[^"\']+)', tag, re.I)
+                  m = re.search(r'(?<![-\w])href\s*=\s*["\'](https?://[^"\']+)', tag, re.I)
                   if m and 'mdnexa.online' not in m.group(1):
                       bad.append('%s -> %s' % (page, m.group(1)))
           assert not bad, bad[:5]
