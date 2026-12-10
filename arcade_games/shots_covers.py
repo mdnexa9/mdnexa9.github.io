@@ -70,9 +70,10 @@ def cover(slug):
         return ImageFont.load_default()
 
     if one or two:
-        # The arcade cards crop a square cover to 4:3, so the label sits at 80%
-        # of the height: inside the visible part of both the square and the card.
-        bottom = int(SIZE * 0.80)
+        # The arcade cards crop a square cover to 4:3 and put a Play button at
+        # the bottom left, so the label sits at 70% of the height: inside the
+        # visible part of both the square and the card, and above the button.
+        bottom = int(SIZE * 0.70)
         if two:
             d.text((44, bottom - 54), two, font=font(44), fill=(226, 232, 246), anchor='ls',
                    stroke_width=3, stroke_fill=(6, 7, 14))
