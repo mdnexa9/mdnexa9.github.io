@@ -11,7 +11,7 @@
 
 ## Store
 
-Seven files, one problem each, one payment — no subscription, no bundle, no cart. English store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/
+Nine files, one problem each, one payment — no subscription, no bundle, no cart. English store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/
 
 - [The Game Kit](https://mdnexa.online/products/game-kit/): five complete HTML5 games with source and a commercial licence. $39, $31.20 with code LAUNCH20. https://nexa1.gumroad.com/l/game-kit/LAUNCH20
 - [The Landing Kit](https://mdnexa.online/products/landing-kit/): the product page and copy that sell a small product, in English and Arabic. $29, $23.20 with LAUNCH20. https://nexa1.gumroad.com/l/landing-kit/LAUNCH20
@@ -20,7 +20,9 @@ Seven files, one problem each, one payment — no subscription, no bundle, no ca
 - [The Trailer Kit](https://mdnexa.online/products/trailer-kit/): two scripts that turn a running browser game into a 1280x720 trailer, a 1080x1620 portrait video and a poster. Free to download while Gumroad checkout is under verification; $7 afterwards.
 - [The Launch Copy Pack](https://mdnexa.online/products/launch-copy-pack/): twelve fill-in-the-blank templates — the one-liner, the product page, the launch post. $5. https://nexa1.gumroad.com/l/launch-copy-pack
 - [The Launch Audit](https://mdnexa.online/products/launch-audit/): 48 checks and 48 copy-paste AI prompts in one offline HTML file. Free, pay what you want. https://nexa1.gumroad.com/l/launch-audit · itch.io: https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist
-- Arabic product pages (all seven): https://mdnexa.online/ar/products/ — game-kit, landing-kit, play-launch-kit, nexa-dodge, trailer-kit, launch-copy-pack, launch-audit. Every Arabic page links to its English twin, and each English product page links to the Arabic catalogue.
+- [The Press Kit](https://mdnexa.online/products/press-kit/): a game press page in one HTML file — fact sheet, three descriptions, image slots with sizes, 16:9 and 2:3 video, English and Arabic with right-to-left, plus a printable 42-item checklist. $6. https://nexa1.gumroad.com/l/press-kit · sample: https://mdnexa.online/downloads/press-kit/press-kit.html
+- [The Play Rejection List](https://mdnexa.online/products/play-rejections/): the four reasons Google Play review sends a wrapped HTML5 game back, the wording, the fix and a ten-minute pass. $3. https://nexa1.gumroad.com/l/play-rejections
+- Arabic product pages (all nine): https://mdnexa.online/ar/products/ — game-kit, landing-kit, play-launch-kit, nexa-dodge, trailer-kit, launch-copy-pack, launch-audit, press-kit, play-rejections. Every Arabic page links to its English twin, and each English product page links to the Arabic catalogue.
 - Free downloads with no checkout: https://mdnexa.online/downloads/play-upload-kit.zip · https://mdnexa.online/downloads/launch-copy-pack-free.pdf · https://mdnexa.online/downloads/trailer-kit-v1.0.zip
 
 ## Pages (English)
