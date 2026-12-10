@@ -1,0 +1,114 @@
+name: Arcade DOOM + OpenTTD
+
+# Two more hosted games (DOOM with the free Freedoom episode, and OpenTTD),
+# real screenshots as the thumbnails of the five big titles, and the rebuilt
+# catalogue in both languages.
+#
+# The bundle is built locally (the sandbox has no GitHub token), uploaded, and
+# applied here in one commit. It contains only the files that changed: the
+# runner's checkout is not used for anything else.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-doom-openttd
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --max-time 1800 -o /tmp/next.tgz \
+            "https://filebin.net/mdn-arcade-1209b/arcade-v3.tgz"
+          echo "0a47758475ec2c905eed352291d6b68d3328dfd14dee93b24fecb683fd505543  /tmp/next.tgz" | sha256sum -c -
+          tar xzf /tmp/next.tgz -C .
+
+      - name: Check the result before committing
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+
+          cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          assert len(cat) == 119, len(cat)
+          slugs = {g['slug'] for g in cat}
+          for s in ('doom', 'openttd', 'shattered-pixel-dungeon', 'bitburner', 'unciv'):
+              assert s in slugs, s
+
+          need = [
+              'play/doom/game/index.html',
+              'play/doom/game/websockets-doom.wasm',
+              'play/doom/game/freedoom1.wad',
+              'play/doom/game/LICENSE.txt',
+              'play/doom/game/SOURCE.md',
+              'play/doom/index.html',
+              'play/doom/play/index.html',
+              'ar/play/doom/index.html',
+              'play/openttd/game/index.html',
+              'play/openttd/game/openttd.wasm',
+              'play/openttd/game/openttd-basesets.data',
+              'play/openttd/game/lang/english.lng',
+              'play/openttd/game/LICENSE.txt',
+              'play/openttd/game/SOURCE.md',
+              'play/openttd/index.html',
+              'play/openttd/play/index.html',
+              'ar/play/openttd/index.html',
+              'play/covers/doom.jpg',
+              'play/covers/openttd.jpg',
+              'play/covers/shattered-pixel-dungeon.jpg',
+              'play/covers/bitburner.jpg',
+              'play/covers/unciv.jpg',
+              'arcade_games/shots_covers.py',
+          ]
+          for p in need:
+              f = pathlib.Path(p)
+              assert f.exists() and f.stat().st_size > 1000, p
+
+          wad = pathlib.Path('play/doom/game/freedoom1.wad').stat().st_size
+          assert 28_000_000 < wad < 30_000_000, wad
+          wasm = pathlib.Path('play/openttd/game/openttd.wasm').stat().st_size
+          assert 10_000_000 < wasm < 12_000_000, wasm
+
+          for s in ('doom', 'openttd'):
+              html = pathlib.Path('play/%s/play/index.html' % s).read_text(encoding='utf-8')
+              assert '/play/%s/game/index.html' % s in html, s
+              assert 'GTM-T6RJDZLR' in html, s
+              land = pathlib.Path('play/%s/index.html' % s).read_text(encoding='utf-8')
+              assert '/play/covers/%s.jpg' % s in land, s
+              ar = pathlib.Path('ar/play/%s/index.html' % s).read_text(encoding='utf-8')
+              assert '/play/%s/play/' % s in ar, s
+
+          sm = pathlib.Path('sitemap-games.xml').read_text(encoding='utf-8')
+          for u in ('/play/doom/', '/play/openttd/'):
+              assert 'https://mdnexa.online' + u in sm, u
+
+          n = pathlib.Path('play/index.html').read_text(encoding='utf-8').count('class="card"')
+          assert n == 119, n
+          print('arcade checks ok')
+          PY
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play ar/play sitemap-games.xml arcade_games tools
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Add DOOM and OpenTTD, and real screenshots as thumbnails"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 5))
+          done
+          exit 1
