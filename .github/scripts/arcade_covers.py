@@ -54,23 +54,25 @@ def looks_blank(path):
 
 
 def label(im, title):
+    """Small name chip in the top-left, inside the safe area of a 4:3 card."""
     draw = ImageDraw.Draw(im)
     text = " ".join(title.replace("&amp;", "&").split()).upper()
-    size = 40
+    size = 26
     f = font_at(size)
-    while size > 18 and draw.textlength(text, font=f) > SIDE - 56:
-        size -= 2
+    while size > 14 and draw.textlength(text, font=f) > SIDE - 100:
+        size -= 1
         f = font_at(size)
-    x, y = 28, SIDE - 46 - size
-    draw.text((x + 2, y + 2), text, font=f, fill=(0, 0, 0))
-    draw.text((x, y), text, font=f, fill=(246, 244, 255))
-    draw.rectangle((x, y - 12, x + min(46, int(draw.textlength(text, font=f))), y - 8),
-                   fill=(120, 200, 255))
+    tw = int(draw.textlength(text, font=f))
+    box = (26, 26, 26 + tw + 28, 26 + size + 18)
+    chip = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
+    ImageDraw.Draw(chip).rounded_rectangle(box, radius=12, fill=(6, 6, 14, 200))
+    im = Image.alpha_composite(im.convert("RGBA"), chip).convert("RGB")
+    ImageDraw.Draw(im).text((26 + 14, 26 + 7), text, font=f, fill=(244, 242, 255))
     return im
 
 
 def polish(im):
-    im = ImageEnhance.Color(im).enhance(1.12)
+    im = ImageEnhance.Color(im).enhance(1.14)
     im = ImageEnhance.Contrast(im).enhance(1.06)
     return im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=90, threshold=2))
 
@@ -85,33 +87,28 @@ def cover(raw, dst, title):
     if 0.9 <= w / h <= 1.15:
         im = polish(crop)
     else:
-        im = ImageEnhance.Brightness(crop.filter(ImageFilter.GaussianBlur(22))).enhance(0.5)
-        inner_w = int(SIDE * 0.84)
+        im = ImageEnhance.Brightness(crop.filter(ImageFilter.GaussianBlur(24))).enhance(0.42)
+        inner_w = int(SIDE * 0.80)
         inner_h = int(inner_w * h / w)
-        if inner_h > SIDE * 0.78:
-            inner_h = int(SIDE * 0.78)
+        if inner_h > SIDE * 0.66:
+            inner_h = int(SIDE * 0.66)
             inner_w = int(inner_h * w / h)
         fg = polish(shot.resize((inner_w, inner_h), Image.LANCZOS))
         mask = Image.new("L", (inner_w, inner_h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, inner_w - 1, inner_h - 1), radius=18, fill=255)
-        x, y = (SIDE - inner_w) // 2, int(SIDE * 0.5 - inner_h / 2 - 12)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, inner_w - 1, inner_h - 1), radius=16, fill=255)
+        x, y = (SIDE - inner_w) // 2, (SIDE - inner_h) // 2 + 8
         shadow = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rounded_rectangle(
-            (x - 6, y + 6, x + inner_w + 6, y + inner_h + 14), radius=22, fill=(0, 0, 0, 170))
+            (x - 6, y + 6, x + inner_w + 6, y + inner_h + 14), radius=20, fill=(0, 0, 0, 170))
         im = Image.alpha_composite(im.convert("RGBA"), shadow.filter(ImageFilter.GaussianBlur(14))).convert("RGB")
         im.paste(fg, (x, y), mask)
         ImageDraw.Draw(im).rounded_rectangle((x, y, x + inner_w - 1, y + inner_h - 1),
-                                             radius=18, outline=(255, 255, 255), width=2)
+                                             radius=16, outline=(255, 255, 255), width=2)
 
     mask = Image.new("L", (SIDE, SIDE), 0)
     ImageDraw.Draw(mask).ellipse((-SIDE * 0.25, -SIDE * 0.25, SIDE * 1.25, SIDE * 1.25), fill=255)
     mask = mask.filter(ImageFilter.GaussianBlur(90))
-    im = Image.composite(im, Image.blend(im, Image.new("RGB", (SIDE, SIDE)), 0.45), mask)
-    grad = Image.new("L", (1, SIDE), 0)
-    for y in range(SIDE):
-        t = max(0.0, (y - SIDE * 0.58) / (SIDE * 0.42))
-        grad.putpixel((0, y), int(min(1.0, t ** 1.6) * 205))
-    im = Image.composite(Image.new("RGB", (SIDE, SIDE), (4, 4, 12)), im, grad.resize((SIDE, SIDE)))
+    im = Image.composite(im, Image.blend(im, Image.new("RGB", (SIDE, SIDE)), 0.38), mask)
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
