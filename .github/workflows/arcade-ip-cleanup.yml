@@ -29,8 +29,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSL --retry 3 --max-time 900 -o /tmp/ipfix.tgz \
-            "https://filebin.net/mdn-arcade-1210/ipfix.tgz"
-          echo "5de05b32ea0a837c262930a0ae19f7bfa4128f21d6b1c2cbb35573c50c46ae0b  /tmp/ipfix.tgz" | sha256sum -c -
+            "https://filebin.net/mdn-arcade-1210/ipfix2.tgz"
+          echo "06f6f5f55b9585ad90bb2e533107c1349174705e5f683b900a956f0689e8f107  /tmp/ipfix.tgz" | sha256sum -c -
           tar xzf /tmp/ipfix.tgz -C .
 
       - name: Delete the retired games
