@@ -1,0 +1,52 @@
+name: Arcade in-game covers 2026
+
+# Manual only. Opens every arcade game on the live site in headless Chromium,
+# screenshots the running game and builds a store-style cover from it.
+# Games that cannot be captured keep their current cover.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-covers-2026
+  cancel-in-progress: false
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image tools
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Capture every game and build its cover
+        env:
+          FORCE: "1"
+        run: python .github/scripts/arcade_covers.py
+      - name: Commit the covers
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "In-game screenshots as the arcade thumbnails"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "could not push"; exit 1
