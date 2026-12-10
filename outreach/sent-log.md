@@ -5,9 +5,14 @@ follow-up is due. The addresses below are the ones each organisation publishes o
 site (or on its developer guidelines page) — none were guessed, because a bounced cold
 email costs more than no email.
 
-Offer in every message: the white-label arcade. `$900` for 40 games under the buyer's
-brand, `$2,400` for all 107, `$300/month` Care after launch. Landing page:
-`/store/#arcade-licence`, playable proof: `/play/`.
+Offer in every message: the white-label arcade. `$900` Starter — 8 of our games under the
+buyer's brand, one page, deployed on their domain. `$2,400` Full — all 18 studio games,
+Arabic with RTL, the hit counter, deploy and handover. `$300/month` Care after launch.
+Landing page: `/store/#arcade-licence`, playable proof: `/play/`.
+
+The site shows 106 games. 18 of them are ours and can be licensed. The other 88 are
+by other authors and stay on `/play/` only. Never quote a number above 18 in a licence
+message; the store page says "18 of ours / 88 by other authors".
 
 | # | Recipient | Who they are | Angle used | Sent | Follow up |
 | --- | --- | --- | --- | --- | --- |
@@ -36,6 +41,21 @@ Gmail message ids: `1a255ace2dd8e5b2`, `1a255ace3aa6ab2b`, `1a255acf180dff53`,
   "later", nine days out, then nothing.
 - **Silence** — one follow-up per message, on the date above, three lines long: the demo
   link, the price, and "قل لا وأحذف" / "say no and I close the file".
+
+## Store fronts that are live
+
+| Place | Page | Price | State 2026-12-09 |
+| --- | --- | --- | --- |
+| Gumroad | `nexa1.gumroad.com` | $7 Trailer Kit, $5 Copy Pack | 7 products, covers fixed |
+| itch.io | `mdnexa.itch.io/trailer-kit` | $7 | Buy Now shows, file downloadable |
+| itch.io | `mdnexa.itch.io/launch-copy-pack` | $5 | Buy Now shows, 6 KB ZIP |
+| itch.io | `mdnexa.itch.io/md-nexa-game-kit` | $31.20 | oldest page, live |
+| itch.io | `mdnexa.itch.io/the-launch-audit...` | free | lead magnet |
+| Game Jolt | `gamejolt.com` | — | account not activated, code expired |
+
+itch.io lesson: a paid page shows no Buy Now button when its only upload is ticked
+"Hide this file and prevent it from being downloaded". Untick it and save; the price
+reappears at once. Nothing to do with review.
 
 ## Rules for the next ten
 
