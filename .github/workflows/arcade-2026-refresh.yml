@@ -1,0 +1,75 @@
+name: Arcade 2026 refresh
+
+# Applies a bundle built locally: painted covers for the games that had blank or
+# text-only art, a seal that stops every hosted game from linking off-site, and
+# two new 2026 games (Prism Reaper, Orbit Hook) with their pages, Arabic copy
+# and sitemap entries.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade-2026-refresh
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --max-time 900 -o /tmp/refresh.tgz \
+            "https://filebin.net/mdn-arcade-1210/refresh2.tgz"
+          echo "8aae4ec5cc83d2fdafd4c3fe6032c66a5cf353a42120cb7b54a8c82f3c289634  /tmp/refresh.tgz" | sha256sum -c -
+          tar xzf /tmp/refresh.tgz -C .
+
+      - name: Check the result before committing
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+
+          cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          assert len(cat) == 116, len(cat)
+          slugs = [g['slug'] for g in cat]
+          for slug in ('prism-reaper', 'orbit-hook'):
+              assert slug in slugs, slug
+              assert pathlib.Path('play/%s/index.html' % slug).exists(), slug
+              assert pathlib.Path('play/%s/play/index.html' % slug).exists(), slug
+              assert pathlib.Path('ar/play/%s/index.html' % slug).exists(), slug
+              assert pathlib.Path('play/covers/%s.jpg' % slug).exists(), slug
+
+          missing = [g['slug'] for g in cat
+                     if not pathlib.Path('play/covers/%s.jpg' % g['slug']).exists()]
+          assert not missing, missing
+
+          assert pathlib.Path('play/_seal.js').exists()
+
+          bad = []
+          for page in pathlib.Path('play').glob('*/game/index.html'):
+              text = page.read_text(encoding='utf-8', errors='ignore')
+              for tag in re.findall(r'<a\b[^>]*>', text, re.I):
+                  m = re.search(r'href\s*=\s*["\'](https?://[^"\']+)', tag, re.I)
+                  if m and 'mdnexa.online' not in m.group(1):
+                      bad.append('%s -> %s' % (page, m.group(1)))
+          assert not bad, bad[:5]
+
+          sm = pathlib.Path('sitemap-games.xml').read_text(encoding='utf-8')
+          assert sm.count('<loc>') == 257, sm.count('<loc>')
+          print('checks ok:', len(cat), 'games')
+          PY
+
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Arcade 2026 refresh: painted covers, sealed outbound links, Prism Reaper and Orbit Hook" || echo "nothing to commit"
+          git push
