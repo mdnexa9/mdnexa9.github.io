@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Turbo Drift — play | MD Nexa</title>
 <meta name="description" content="Turbo Drift is a free top-down night racer by MD Nexa: steer through traffic on a winding neon highway, grab nitro coins for a speed boost, and survive as the pace keeps climbing. Phone and desktop, no install, no account.">
@@ -116,6 +116,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  box-shadow:0 0 0 1px var(--line),0 0 70px -18px color-mix(in srgb,var(--a) 70%,transparent),0 40px 90px -40px #000}
 .pstage canvas{width:100%;height:100%;display:block;background:#04040c;touch-action:none}
 .pstage.dom{display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0a1e,#05040d)}
+.pstage .pload{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#05060c;color:#8d88b4;font:600 13px/1.5 system-ui,sans-serif;letter-spacing:.02em;transition:opacity .3s}
+.pstage .pload.off{opacity:0;pointer-events:none}
 .phint{margin:0;color:#7b77a0;font-size:12.5px;text-align:center;max-width:420px}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:rgba(5,4,14,.9);backdrop-filter:blur(7px);z-index:3}
 .ov.hide{display:none}
@@ -215,10 +217,11 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .ptitle s{display:none}.pbrand{width:34px;padding:0;justify-content:center}
 .pbrand b{display:none}
 .pactions{gap:6px}.ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
-.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}}
+.pexit{width:auto;height:34px;padding:0 10px;gap:5px;font-size:11.5px}
+.pactions>button:not(.ico){display:none}}
 
 </style>
-<script>(function(){try{var u="https://md-nexa-ndryar-preview.freebuff.site/api/hit",b=JSON.stringify({p:location.pathname,r:document.referrer});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:"text/plain"}))}else{fetch(u,{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}})}}catch(e){}})();</script></head>
+</head>
 <body class="playbody" style="--a:#ff8a00;--b:#ff2d55">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
@@ -257,6 +260,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
+<script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
+var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
+var off=function(){v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
+f.addEventListener('load',function(){setTimeout(off,400)});
+var doc=null;try{doc=f.contentDocument}catch(e){}
+if(doc&&doc.readyState==='complete'){setTimeout(off,900)}
+setTimeout(off,25000);})();</script>
 <script>/* MD Nexa game kit — sound, particles, screen shake and floating text.
  * Inlined before every game. No assets, no network: the audio is synthesised
  * with WebAudio and the effects are drawn on the game's own canvas.

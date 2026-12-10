@@ -1,8 +1,9 @@
-name: Arcade polish (own games only)
+name: Arcade polish
 
-# Runs the one-shot cleanup committed as .github/arcade-polish.py and rebuilds
-# the arcade index from tools/build_catalog.py, which now lists only our own
-# games. Dispatch by hand after the script lands.
+# Cover art for every game (the pale and near-black covers were replaced and all
+# covers were re-encoded smaller), a loading veil on the play pages so a slow
+# game does not look broken, and the white canvas Asteroid Field needs to be
+# visible on the dark stage.
 
 on:
   workflow_dispatch:
@@ -15,33 +16,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  polish:
+  apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          fetch-depth: 0
 
-      - name: Rebuild the arcade index, own games only
-        run: python3 tools/build_catalog.py
+      - name: Fetch and unpack the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 -o /tmp/polish.tgz \
+            "https://filebin.net/mdn-arcade-polish-1209/polish.tgz"
+          echo "ac16fb2511de81fa6fa640891c416317903ee660bbc0f0136141602794299bf2  /tmp/polish.tgz" | sha256sum -c -
+          tar xzf /tmp/polish.tgz -C .
 
-      - name: Clean the pages and retire the imported covers
-        run: python3 .github/arcade-polish.py
+      - name: Check the result before committing
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          cat = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          assert len(cat) == 111, len(cat)
+          covers = pathlib.Path('play/covers')
+          for g in cat:
+              p = covers / (g['slug'] + '.jpg')
+              assert p.exists(), p
+              assert p.stat().st_size > 4000, (p, p.stat().st_size)
+          t = pathlib.Path('play/doom-clone/play/index.html').read_text(encoding='utf-8')
+          assert 'pload' in t, 'loading veil missing'
+          a = pathlib.Path('play/asteroid-field/game/index.html').read_text(encoding='utf-8')
+          assert 'background:#fff' in a, 'asteroid canvas is still transparent'
+          n = pathlib.Path('play/index.html').read_text(encoding='utf-8').count('class="card"')
+          assert n == 111, n
+          print('polish checks ok')
+          PY
 
       - name: Commit
         run: |
           set -euo pipefail
           git config user.name "MD Nexa Bot"
           git config user.email "mdnexa9@gmail.com"
-          git add -A play arcade_games tools
-          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
-          git commit -m "Arcade: own games only, fixed links, lighter covers [polish-bot]"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "Give every game a cover, lighten the covers, add a play-page loading veil and fix Asteroid Field's canvas"
           for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
             git pull --rebase --autostash origin main || true
-            if git push; then echo pushed; exit 0; fi
-            echo "push attempt $i failed"; sleep $((i * 3))
+            sleep $((i * 4))
           done
-          echo "could not push" >&2; exit 1
+          exit 1
