@@ -41,6 +41,7 @@ PLAY_EXTRA = """
 GAMES = [
     {
         'slug': 'shattered-pixel-dungeon',
+        'ld_genre': ['Roguelike'],
         'title': 'Shattered Pixel Dungeon',
         'meta_title': 'Shattered Pixel Dungeon — free roguelike in the browser | MD Nexa',
         'desc': ('Shattered Pixel Dungeon is the open-source roguelike: six heroes, twenty-six floors, '
@@ -97,6 +98,7 @@ GAMES = [
     },
     {
         'slug': 'bitburner',
+        'ld_genre': ['Idle', 'Programming'],
         'title': 'Bitburner',
         'meta_title': 'Bitburner — free hacking game in the browser | MD Nexa',
         'desc': ('Bitburner is the open-source programming game: write JavaScript, root servers, earn '
@@ -153,6 +155,7 @@ GAMES = [
     },
     {
         'slug': 'unciv',
+        'ld_genre': ['Strategy', '4X'],
         'title': 'Unciv',
         'meta_title': 'Unciv — free civilization strategy game in the browser | MD Nexa',
         'desc': ('Unciv is the open-source remake of the classic civilization game: found cities, research '
@@ -206,6 +209,126 @@ GAMES = [
         'blurb': ('The open-source 4X game: found cities, research, build wonders and win by science, '
                   'culture or conquest.'),
     },
+    {
+        'slug': 'doom',
+        'ld_genre': ['Shooter', 'First-person'],
+        'title': 'DOOM',
+        'meta_title': 'DOOM — play the 1993 classic free in the browser | MD Nexa',
+        'desc': ('DOOM, the shooter that started first-person games, running in the browser at full '
+                 'speed: one marine, one shotgun, one base full of demons. Free, no install, no '
+                 'account, and it works on a phone.'),
+        'og_title': 'DOOM — the 1993 classic, free in a browser tab',
+        'og_desc': 'Chocolate Doom compiled to WebAssembly with the free Freedoom art. Full episode, no install.',
+        'kicker': 'Shooter · 3D · keyboard, mouse or touch',
+        'tagline': ('Open a door, hear the growl, and keep moving. Doom is still the fastest way to learn '
+                    'a level: run, strafe, fire, and take the health pack when the number drops.'),
+        'about': ('You are the last marine on a research base on Phobos, and the base is full of demons. '
+                  'Each level is a maze of corridors and rooms with keys, secret doors, a working shotgun '
+                  'and a very small armoury at the start. There is no aim assist and no cover: you move, '
+                  'you shoot, you keep the trigger down, and you find the exit.\n\n'
+                  'This is the real Doom engine, Chocolate Doom built for the browser with WebAssembly, '
+                  'playing the free Freedoom episode. Freedoom is a complete, freely licensed set of '
+                  'levels, monsters and sounds made to run on the Doom engine, so the whole game loads '
+                  'from this site with no id Software files and no download on your side. Controls are '
+                  'drawn on the screen for a phone, and the keyboard and mouse work on a computer.'),
+        'meta': ['Shooter', '1 player', '3D', 'Full episode'],
+        'accent': '#c8342a',
+        'accent2': '#1b0708',
+        'howto': [
+            '<b>Move.</b> Arrow keys or W A S D to walk, and hold Shift to run. Running is how you avoid a fireball.',
+            '<b>Look and fire.</b> Turn with the left and right arrows or with the mouse, then press Ctrl or the mouse button to shoot.',
+            '<b>Open doors.</b> Press Space at a door or a switch. The automap on Tab shows where you have not been.',
+            '<b>Read the bar.</b> The face at the bottom tells you how hurt you are. Health is the number in the middle, and armour soaks up the hits.',
+        ],
+        'tips': [
+            'Strafe with the arrow keys and keep moving sideways. A moving target takes fewer hits, and the imps aim where you were.',
+            'The shotgun is the best weapon in the first levels. Save the pistol for barrels.',
+            'Do not open a door and stand in it. Open it, step back, and let the room come to you.',
+            'Secrets are marked by a different wall texture. Press Space on walls that look wrong.',
+        ],
+        'faq': [
+            ('Is this the real Doom?',
+             'It is the real Doom engine. The levels and art come from Freedoom, a free replacement for the commercial Doom game files, so this page can host the whole thing legally.'),
+            ('Do I need to own Doom to play?',
+             'No. Freedoom ships its own art, levels, monsters and sound, and the engine is open source. Nothing is loaded from id Software or from another site.'),
+            ('Can I play on a phone?',
+             'Yes. The game draws a pad under the screen: turn, walk, fire, use, run and the weapon keys. On a computer the keyboard and mouse are better.'),
+            ('Does it save?',
+             'The level restarts when you reload the page. Doom saves in the game menu, in this browser only, and nothing is sent to us.'),
+            ('Who made it?',
+             'id Software made Doom in 1993. Chocolate Doom is the open-source engine, the Freedoom team made the free game data, and this browser build is by danborden1. Licences and source links are in the game folder.'),
+        ],
+        'hint': 'Shoot the barrels when a demon stands next to one. Press Space to open doors.',
+        'own_tag': 'Open source · GPL-2.0 · hosted here',
+        'repo': 'https://github.com/danborden1/doom-web',
+        'license': 'GPL-2.0',
+        'license_full': 'GNU General Public License v2.0 (engine), Freedoom art under BSD-3-Clause',
+        'author': 'id Software and Chocolate Doom, Freedoom art, browser build by danborden1',
+        'category': 'shooter',
+        'score': 4.7,
+        'blurb': ('The 1993 shooter that started the genre, at full speed in the browser with the free '
+                  'Freedoom levels: one marine, one shotgun, one base full of demons.'),
+    },
+    {
+        'slug': 'openttd',
+        'ld_genre': ['Strategy', 'Business simulation'],
+        'title': 'OpenTTD',
+        'meta_title': 'OpenTTD — free transport tycoon in the browser | MD Nexa',
+        'desc': ('OpenTTD is the open-source transport tycoon: lay rail, roads, docks and airports, buy '
+                 'trains, trucks, ships and planes, and grow a map of towns into a network that pays. '
+                 'Free, no install, saves in your browser.'),
+        'og_title': 'OpenTTD — build a transport empire in a browser tab',
+        'og_desc': 'The full open-source transport tycoon, with free graphics and sound, on a map that runs for a century.',
+        'kicker': 'Tycoon · transport · mouse, keys or touch',
+        'tagline': ('Start with one coal line and a loan. Ten in-game years later you own the map, the '
+                    'towns have grown around your stations, and the trains still need a better signal.'),
+        'about': ('OpenTTD is a business game about moving things. You build the tracks, roads, docks and '
+                  'airports, buy the vehicles, and set the routes; the towns and industries grow or die by '
+                  'how well the network works. Money comes from delivered cargo, and the loan is a real '
+                  'trap when a line loses money.\n\n'
+                  'The game has more than a hundred years of play, computer rivals that build their own '
+                  'companies, a terrain and town generator, and a signal system deep enough to keep you '
+                  'busy for hours. This build is the complete game with the free OpenGFX graphics, '
+                  'OpenSFX sound and OpenMSX music, so no Transport Tycoon Deluxe files are needed. '
+                  'It saves in this browser.'),
+        'meta': ['Tycoon', '1 player', '100+ years', 'Free graphics'],
+        'accent': '#ffb454',
+        'accent2': '#123a1c',
+        'howto': [
+            '<b>Start a game.</b> Pick New Game, then Generate. Terrain and climate change how hard the map is; the default random map is a good first run.',
+            '<b>Build one line.</b> Open the rail toolbar, lay track between an industry and a town, then place a station at each end.',
+            '<b>Buy a train.</b> Open the depot at one station, buy a train, then click the depot and give it orders: go to the other station, then back.',
+            '<b>Watch the money.</b> The bar at the bottom shows your balance. Pause the game while you build, and unpause to let the income arrive.',
+        ],
+        'tips': [
+            'Coal and wood earn fast in the first year. A single coal train pays back its cost in a few months.',
+            'Signals are the whole game later. A line with two trains and one signal will jam; put signals on both sides of a passing loop.',
+            'Build stations where the town covers more houses. A station far from the houses collects almost nothing.',
+            'The loan costs interest every year. Repay part of it before you buy the next train.',
+        ],
+        'faq': [
+            ('Do I need Transport Tycoon Deluxe?',
+             'No. This build includes OpenGFX graphics, OpenSFX sound and OpenMSX music, all free. Nothing is asked from your computer.'),
+            ('Can I save?',
+             'Yes. Saves go in this browser only, so they stay on this device and are never uploaded.'),
+            ('Does it work on a phone?',
+             'It runs and the touch controls work, but a mouse is much better: this game is built around small buttons and right-click menus.'),
+            ('How long does a game last?',
+             'As long as you want. The map runs from 1950 to 2050 by default, and you can keep playing after the last year.'),
+            ('Who made it?',
+             'OpenTTD is an open-source project by its contributors, based on Transport Tycoon by Chris Sawyer. The browser build comes from the public WebAssembly port. Licences and source links are in the game folder.'),
+        ],
+        'hint': 'Pause the game while you build. Click a toolbar button, then drag on the map.',
+        'own_tag': 'Open source · GPL-2.0 · hosted here',
+        'repo': 'https://github.com/OpenTTD/OpenTTD',
+        'license': 'GPL-2.0',
+        'license_full': 'GNU General Public License v2.0 (game, OpenGFX, OpenMSX), sound under CC BY-SA 3.0',
+        'author': 'OpenTTD contributors, browser build by swords02',
+        'category': 'tycoon',
+        'score': 4.8,
+        'blurb': ('The open-source transport tycoon: rail, roads, docks and airports, a map that runs for '
+                  'a century, and computer rivals that build back.'),
+    },
 ]
 
 RELATED = {
@@ -221,6 +344,23 @@ RELATED = {
               ('/play/micropolis/', 'MicropolisJS'),
               ('/play/hexapipes/', 'HexaPipes'),
               ('/play/chess/', 'Chess')],
+    'doom': [('/play/shooting-games/', 'Shooting games'),
+             ('/play/doom-clone/', 'DOOM clone'),
+             ('/play/delta-strike/', 'Delta Strike'),
+             ('/play/invaders/', 'Space Invaders')],
+    'openttd': [('/play/tycoon-games/', 'Tycoon games'),
+                ('/play/micropolis/', 'MicropolisJS'),
+                ('/play/strategy-games/', 'Strategy games'),
+                ('/play/shapez/', 'shapez')],
+}
+
+# Category page and its label, for the links on a landing page.
+CAT = {
+    'rpg': ('rpg-games', 'RPG & roguelike'),
+    'idle': ('idle-games', 'Idle games'),
+    'strategy': ('strategy-games', 'Strategy games'),
+    'shooter': ('shooting-games', 'Shooting games'),
+    'tycoon': ('tycoon-games', 'Tycoon games'),
 }
 
 
@@ -228,8 +368,7 @@ def ld_json(g):
     game = {
         '@context': 'https://schema.org', '@type': 'VideoGame', 'name': g['title'],
         'url': '%s/play/%s/' % (BASE, g['slug']), 'description': g['desc'],
-        'genre': ['Roguelike'] if g['slug'] == 'shattered-pixel-dungeon' else
-                 (['Idle', 'Programming'] if g['slug'] == 'bitburner' else ['Strategy', '4X']),
+        'genre': g['ld_genre'],
         'gamePlatform': ['Web browser', 'Mobile browser'], 'applicationCategory': 'Game',
         'operatingSystem': 'Any', 'playMode': 'SinglePlayer',
         'author': {'@type': 'Organization', 'name': g['author']},
@@ -322,7 +461,7 @@ def landing(g):
         <p class="free"><b>Free</b> · no install<br>no account · saves in your browser</p>
       </div>
       <ul class="meta">
-        <li><a href="/play/{ {'rpg': 'rpg-games', 'idle': 'idle-games', 'strategy': 'strategy-games'}[g['category']] }/" style="color:var(--a)">{ {'rpg': 'RPG & roguelike', 'idle': 'Idle games', 'strategy': 'Strategy games'}[g['category']] }</a></li>
+        <li><a href="/play/{CAT[g['category']][0]}/" style="color:var(--a)">{CAT[g['category']][1]}</a></li>
         {meta}
       </ul>
       <div class="ratebox">
@@ -375,7 +514,7 @@ def landing(g):
 <footer class="site">
   {g['title']} is {g['author']}'s open-source game, {g['license']} licensed, served from this site. The licence text and the source link are in play/{g['slug']}/game/.
   <br>
-  <a href="/play/">All games</a> · <a href="/play/{g['slug']}/play/">Play now</a> · <a href="/play/{ {'rpg': 'rpg-games', 'idle': 'idle-games', 'strategy': 'strategy-games'}[g['category']] }/">{ {'rpg': 'RPG & roguelike', 'idle': 'Idle games', 'strategy': 'Strategy games'}[g['category']] }</a>
+  <a href="/play/">All games</a> · <a href="/play/{g['slug']}/play/">Play now</a> · <a href="/play/{CAT[g['category']][0]}/">{CAT[g['category']][1]}</a>
   · <a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 

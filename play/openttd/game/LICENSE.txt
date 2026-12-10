@@ -1,0 +1,33 @@
+# Licences for this build
+
+This folder holds the game engine and the free base sets it needs. Each part
+keeps its own licence.
+
+## Engine — OpenTTD (GPL-2.0)
+
+`openttd.js`, `openttd.wasm`, `openttd.data` and `openttd-basesets.js` are the
+unmodified WebAssembly build of OpenTTD from
+<https://github.com/swords02/openttd-online>, which builds
+<https://github.com/OpenTTD/OpenTTD>.
+
+OpenTTD is free software under the GNU General Public License version 2. The
+full text is in `GPL-2.0.txt` and `ENGINE-COPYING.txt`. The corresponding
+source is the two repositories above; if you redistribute this build, keep this
+licence and the source links with it.
+
+## Base graphics — OpenGFX 8.0 (GPL-2.0)
+
+<https://github.com/OpenTTD/OpenGFX>. Full text in `OPENGFX-LICENSE.txt`.
+
+## Sound — OpenSFX 1.0.3 (CC BY-SA 3.0)
+
+<https://github.com/OpenTTD/OpenSFX>. Full text in `OPENSFX-LICENSE.txt`.
+
+## Music — OpenMSX 0.4.2 (GPL-2.0)
+
+<https://github.com/OpenTTD/OpenMSX>. Full text in `OPENMSX-LICENSE.txt`.
+
+## Not included
+
+No Transport Tycoon Deluxe game files are included or requested. Transport
+Tycoon is a trademark of its owner; this page is not endorsed by them.

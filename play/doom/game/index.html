@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0507">
+<title>DOOM — Freedoom</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#07050a;color:#e9e4df;overflow:hidden;
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    -webkit-user-select:none;user-select:none;touch-action:none}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #screen{position:relative;flex:1 1 auto;min-height:0;background:#000}
+  canvas{display:block;width:100%;height:100%;object-fit:contain;outline:0;background:#000;
+    image-rendering:pixelated}
+
+  #boot{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:26px;
+    background:radial-gradient(100% 80% at 50% 0%,#2a0b0e,#07050a 62%)}
+  #boot.hidden{display:none}
+  #boot h1{margin:0;font-size:clamp(34px,9vw,58px);letter-spacing:.22em;font-weight:900;
+    color:#e8402c;text-shadow:0 0 34px rgba(232,64,44,.45);line-height:1}
+  #boot p{margin:10px 0 0;color:#a89f9a;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+  #bootBtn{margin:26px 0 0;border:0;border-radius:12px;padding:15px 40px;background:#c8342a;color:#fff;
+    font:700 15px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    box-shadow:0 18px 40px -18px #c8342a;transition:transform .12s,background .12s}
+  #bootBtn:hover{background:#e0402c}
+  #bootBtn:active{transform:translateY(1px)}
+  #bootBtn[disabled]{background:#2a1b1c;color:#7d6f6c;box-shadow:none;cursor:progress}
+  #err{margin:16px 0 0;max-width:560px;color:#ff9b8f;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;
+    white-space:pre-wrap;word-break:break-word}
+  #tips{margin:22px 0 0;max-width:520px;color:#8f8681;font-size:12.5px;line-height:1.7}
+
+  #pad{flex:0 0 auto;padding:10px 10px 14px;background:#0b0709;display:none}
+  #pad.on{display:block}
+  /* a mouse and a keyboard do not need the pad; it only takes screen space */
+  @media (hover:hover) and (pointer:fine){#pad.on{display:none}}
+  .row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+  .btn{border:0;border-radius:11px;background:#1b1417;color:#e2dad4;height:52px;
+    font:600 15px/1 inherit;flex:1;min-width:50px;display:flex;align-items:center;justify-content:center}
+  .btn.on,.btn:active{background:#c8342a;color:#fff}
+  .btn.small{font-size:11.5px;letter-spacing:.06em}
+  .btn.wide{flex:1.7}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="screen">
+    <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+    <div id="boot">
+      <h1>DOOM</h1>
+      <p>Freedoom · Chocolate Doom</p>
+      <button id="bootBtn" type="button" disabled>Loading…</button>
+      <div id="err" role="status"></div>
+      <div id="tips">Computer: arrows or WASD to move, Shift to run, Ctrl to fire, Space to open doors.<br>
+        Phone: the buttons appear under the screen after you start.</div>
+    </div>
+  </div>
+
+  <div id="pad">
+    <div class="row">
+      <button class="btn" data-key="ArrowLeft" type="button">&#8630;</button>
+      <button class="btn" data-key="ArrowUp" type="button">&#9650;</button>
+      <button class="btn" data-key="ArrowRight" type="button">&#8631;</button>
+      <button class="btn small" data-key="KeyQ" type="button">&lt; STR</button>
+      <button class="btn small" data-key="KeyE" type="button">STR &gt;</button>
+    </div>
+    <div class="row">
+      <button class="btn wide" data-key="Control" type="button">FIRE</button>
+      <button class="btn" data-key="ArrowDown" type="button">&#9660;</button>
+      <button class="btn wide" data-key="Space" type="button">USE</button>
+    </div>
+    <div class="row">
+      <button class="btn small" id="runToggle" type="button">RUN</button>
+      <button class="btn small" data-key="Digit1" type="button">1</button>
+      <button class="btn small" data-key="Digit2" type="button">2</button>
+      <button class="btn small" data-key="Digit3" type="button">3</button>
+      <button class="btn small" data-key="Enter" type="button">ENT</button>
+      <button class="btn small" data-key="Escape" type="button">ESC</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('canvas');
+  var boot = document.getElementById('boot');
+  var bootBtn = document.getElementById('bootBtn');
+  var pad = document.getElementById('pad');
+  var errEl = document.getElementById('err');
+
+  function fail(msg) {
+    errEl.textContent = String(msg).slice(0, 400);
+  }
+
+  window.onerror = function (message, src, line) { fail(message + ' @' + line); return false; };
+  window.addEventListener('unhandledrejection', function (e) {
+    fail(e.reason && e.reason.message ? e.reason.message : e.reason);
+  });
+
+  // ---- touch controls -------------------------------------------------
+  // Chocolate Doom reads key events through SDL2; a synthesized event with no
+  // keyCode is dropped, so key, code, keyCode and which are all set.
+  var KEYS = {
+    ArrowUp:    { key: 'ArrowUp',    code: 'ArrowUp',     keyCode: 38 },
+    ArrowDown:  { key: 'ArrowDown',  code: 'ArrowDown',   keyCode: 40 },
+    ArrowLeft:  { key: 'ArrowLeft',  code: 'ArrowLeft',   keyCode: 37 },
+    ArrowRight: { key: 'ArrowRight', code: 'ArrowRight',  keyCode: 39 },
+    Control:    { key: 'Control',    code: 'ControlLeft', keyCode: 17 },
+    Space:      { key: ' ',          code: 'Space',       keyCode: 32 },
+    Shift:      { key: 'Shift',      code: 'ShiftLeft',   keyCode: 16 },
+    Escape:     { key: 'Escape',     code: 'Escape',      keyCode: 27 },
+    Enter:      { key: 'Enter',      code: 'Enter',       keyCode: 13 },
+    KeyQ:       { key: 'q',          code: 'KeyQ',        keyCode: 81 },
+    KeyE:       { key: 'e',          code: 'KeyE',        keyCode: 69 },
+    Digit1:     { key: '1',          code: 'Digit1',      keyCode: 49 },
+    Digit2:     { key: '2',          code: 'Digit2',      keyCode: 50 },
+    Digit3:     { key: '3',          code: 'Digit3',      keyCode: 51 }
+  };
+
+  function send(type, name) {
+    var k = KEYS[name];
+    if (!k) { return; }
+    var ev = new KeyboardEvent(type, {
+      key: k.key, code: k.code, keyCode: k.keyCode, which: k.keyCode,
+      bubbles: true, cancelable: true
+    });
+    try {
+      Object.defineProperty(ev, 'keyCode', { get: function () { return k.keyCode; } });
+      Object.defineProperty(ev, 'which',   { get: function () { return k.keyCode; } });
+    } catch (e) { /* the engine sees the real values anyway */ }
+    document.dispatchEvent(ev);
+    canvas.dispatchEvent(ev);
+  }
+
+  function bindHold(el, name) {
+    var down = false;
+    function press(ev) {
+      ev.preventDefault();
+      if (down) { return; }
+      down = true; el.classList.add('on'); send('keydown', name);
+    }
+    function release(ev) {
+      if (ev && ev.preventDefault) { ev.preventDefault(); }
+      if (!down) { return; }
+      down = false; el.classList.remove('on'); send('keyup', name);
+    }
+    el.addEventListener('touchstart', press, { passive: false });
+    el.addEventListener('touchend', release, { passive: false });
+    el.addEventListener('touchcancel', release, { passive: false });
+    el.addEventListener('mousedown', press);
+    el.addEventListener('mouseup', release);
+    el.addEventListener('mouseleave', release);
+    window.addEventListener('blur', function () { release(null); });
+  }
+
+  var btns = document.querySelectorAll('.btn[data-key]');
+  for (var i = 0; i < btns.length; i++) {
+    bindHold(btns[i], btns[i].getAttribute('data-key'));
+  }
+
+  var runOn = false;
+  var runToggle = document.getElementById('runToggle');
+  runToggle.addEventListener('click', function () {
+    runOn = !runOn;
+    runToggle.classList.toggle('on', runOn);
+    send(runOn ? 'keydown' : 'keyup', 'Shift');
+  });
+
+  // ---- emscripten module ----------------------------------------------
+  var PRELOAD = ['freedoom1.wad', 'default.cfg'];
+  var started = false;
+
+  window.Module = {
+    canvas: canvas,
+    noInitialRun: true,
+    noExitRuntime: true,
+
+    print: function (t) { console.log('[doom]', String(t)); },
+    printErr: function (t) { console.warn('[doom]', String(t)); },
+    setStatus: function (t) { if (t) { bootBtn.textContent = 'Loading…'; } },
+
+    monitorRunDependencies: function (left) {
+      if (left) { bootBtn.textContent = 'Loading…'; }
+    },
+
+    preRun: function () {
+      try { window.Module.FS.mkdir('/savefiles'); } catch (e) { /* exists */ }
+      PRELOAD.forEach(function (f) {
+        window.Module.FS.createPreloadedFile('', f, f, true, true);
+      });
+    },
+
+    onRuntimeInitialized: function () {
+      bootBtn.disabled = false;
+      bootBtn.textContent = 'Play';
+    },
+
+    onExit: function (status) { fail('The engine stopped (code ' + status + ').'); }
+  };
+
+  bootBtn.addEventListener('click', function () {
+    if (started) { return; }
+    started = true;
+    bootBtn.disabled = true;
+    bootBtn.textContent = 'Starting…';
+    canvas.focus();
+
+    var args = [
+      '-iwad', 'freedoom1.wad',
+      '-window',
+      '-nogui',
+      '-nomusic',
+      '-config', 'default.cfg',
+      '-savedir', '/savefiles'
+    ];
+
+    try {
+      callMain(args);
+      boot.classList.add('hidden');
+      pad.classList.add('on');
+    } catch (e) {
+      fail(e && e.message ? e.message : e);
+      bootBtn.disabled = false;
+      bootBtn.textContent = 'Try again';
+      started = false;
+    }
+  });
+
+  var s = document.createElement('script');
+  s.src = 'websockets-doom.js';
+  s.onerror = function () { fail('The engine file did not load.'); };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

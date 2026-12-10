@@ -161,7 +161,7 @@ footer a{{color:#9fb0ff}}
 <div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" width="132" height="172"><img src="/play/covers/rainline.jpg" alt="" width="132" height="172"></div>
 <p class="eyebrow"><i></i>Browser games · made here</p>
 <h1>{total} games.<br><span>Zero installs.</span></h1>
-<p class="lead">Every game below is ours: no third-party embeds, no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
+<p class="lead">Every game below is ours or served from this site: no third-party embeds, no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
 <div class="stats">
 <div class="stat"><b>{total}</b><span>games</span></div>
 <div class="stat"><b>{cat_count}</b><span>genres</span></div>

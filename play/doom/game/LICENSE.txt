@@ -1,0 +1,29 @@
+# Licences for this build
+
+This folder hosts two separate works, each under its own licence.
+
+## Engine — Chocolate Doom (GPL-2.0)
+
+`websockets-doom.js` and `websockets-doom.wasm` are the unmodified Emscripten
+build of Chocolate Doom from <https://github.com/danborden1/doom-web>, which
+builds <https://github.com/chocolate-doom/chocolate-doom>.
+
+Chocolate Doom is free software under the GNU General Public License version 2.
+The full text is in `COPYING` and `GPL-2.0.txt`. The corresponding source is
+the repository above; if you redistribute this build, keep this licence and the
+source link with it.
+
+## Game data — Freedoom: Phase 1 (BSD 3-Clause)
+
+`freedoom1.wad` is Freedoom: Phase 1 version 0.13.0 from
+<https://github.com/freedoom/freedoom>, unmodified.
+
+Copyright (c) 2001-2024, the Freedoom project contributors. All rights
+reserved. Redistribution and use in source and binary forms, with or without
+modification, are permitted under the BSD 3-Clause licence. The full text is in
+`FREEDOOM-COPYING.txt`, and the credits are in `FREEDOOM-CREDITS.txt`.
+
+## Not included
+
+No commercial Doom or Doom II game files (WADs) are included or fetched. Doom
+is a trademark of id Software LLC; this page is not endorsed by id Software.

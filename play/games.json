@@ -1519,5 +1519,31 @@
   "score": 4.7,
   "blurb": "The open-source 4X game: found cities, research, build wonders and win by science, culture or conquest.",
   "own": true
+ },
+ {
+  "title": "DOOM",
+  "slug": "doom",
+  "url": "/play/doom/",
+  "license": "GPL-2.0",
+  "license_full": "GNU General Public License v2.0 (engine), Freedoom art under BSD-3-Clause",
+  "repo": "https://github.com/danborden1/doom-web",
+  "author": "id Software and Chocolate Doom, Freedoom art, browser build by danborden1",
+  "category": "shooter",
+  "score": 4.7,
+  "blurb": "The 1993 shooter that started the genre, at full speed in the browser with the free Freedoom levels: one marine, one shotgun, one base full of demons.",
+  "own": true
+ },
+ {
+  "title": "OpenTTD",
+  "slug": "openttd",
+  "url": "/play/openttd/",
+  "license": "GPL-2.0",
+  "license_full": "GNU General Public License v2.0 (game, OpenGFX, OpenMSX), sound under CC BY-SA 3.0",
+  "repo": "https://github.com/OpenTTD/OpenTTD",
+  "author": "OpenTTD contributors, browser build by swords02",
+  "category": "tycoon",
+  "score": 4.8,
+  "blurb": "The open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back.",
+  "own": true
  }
 ]
