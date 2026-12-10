@@ -50,9 +50,9 @@ def page(**kw):
         'scores_note': ('Minutes played on this visit. %s keeps its own score inside the '
                         'game, so this board counts time and says so.' % kw['title']),
         'hud': [], 'hint': '',
-        'links': [('/play/pacman/', 'Pac-Man'), ('/play/invaders/', 'Invaders'),
+        'links': [('/play/pacman/', 'Pac-Man'), ('/play/invaders/', 'Alien Waves'),
                   ('/play/star-battle/', 'Star Battle'), ('/play/wordpluck/', 'Word Pluck'),
-                  ('/play/brickfall/', 'Brickfall'), ('/play/bubble-shooter/', 'Bubble Shooter')],
+                  ('/play/brickfall/', 'Brickfall'), ('/play/bubble-shooter/', 'Bubble Pop')],
     })
     g.update(kw)
     return g
@@ -121,27 +121,27 @@ GAMES = [
             ('Does it work on a phone?', 'Yes. The game scales to the screen and responds to swipes as well as arrow keys.'),
             ('What changed from the original repository?', 'The publisher\u2019s header, footer, analytics and the script that redirected visitors away from copies on other domains were removed, and the page around the game was rebuilt. The game code itself is unchanged; SOURCE.md next to the game lists the commit.'),
         ],
-        links=[('/play/invaders/', 'Invaders'), ('/play/star-battle/', 'Star Battle'),
-               ('/play/bubble-shooter/', 'Bubble Shooter'), ('/play/brickfall/', 'Brickfall'),
+        links=[('/play/invaders/', 'Alien Waves'), ('/play/star-battle/', 'Star Battle'),
+               ('/play/bubble-shooter/', 'Bubble Pop'), ('/play/brickfall/', 'Brickfall'),
                ('/play/kaboom/', 'Kaboom'), ('/play/draughts/', 'Draughts')],
     ),
 
     # ----------------------------------------------------------------- INVADERS
     page(
-        slug='invaders', title='Invaders', ratio='4/3',
+        slug='invaders', title='Alien Waves', ratio='4/3',
         genre=['Shooter', 'Arcade'], accent='#7dff6b', accent2='#38e8ff',
         kicker='Shooter \u00b7 one file \u00b7 waves that never stop',
-        meta_title='Invaders \u2014 a free space shooter in one HTML file | MD Nexa',
-        desc=('Invaders is a free browser space shooter: waves of aliens descend, you slide a '
+        meta_title='Alien Waves \u2014 a free space shooter in one HTML file | MD Nexa',
+        desc=('Alien Waves is a free browser space shooter: waves of aliens descend, you slide a '
               'ship along the bottom and shoot, with a shield, particle explosions and a local '
               'high-score list. The whole game is a single self-contained HTML file \u2014 no '
               'assets, no install, no account.'),
-        og_title='Invaders \u2014 one ship, endless waves',
+        og_title='Alien Waves \u2014 one ship, endless waves',
         og_desc='A single-file HTML5 space shooter with a shield, particle explosions and a high-score list that stays on your device.',
-        h1='Invaders',
+        h1='Alien Waves',
         tagline='One ship, one shield, and rows of aliens that speed up as their numbers fall.',
         meta=['1 player', 'Arrow keys &amp; Space', 'Shooter \u00b7 local high score'],
-        hero=('Invaders is small in the way a good arcade game is small: one screen, one ship, '
+        hero=('Alien Waves is small in the way a good arcade game is small: one screen, one ship, '
               'one shield and a grid of aliens that walks sideways, steps down at the edge, and '
               'gets faster every time you thin it out. The tension comes from arithmetic. You '
               'can see exactly how many are left, you can see how low they have come, and you '
@@ -165,13 +165,13 @@ GAMES = [
             'The last alien in a wave moves fastest. Save a clear lane to dodge when only a few are left.',
         ],
         faq=[
-            ('Is Invaders free?', 'Yes \u2014 free, no account, no install. The entire game is one HTML file served from this site, so it also works offline once loaded.'),
-            ('Who made it?', 'Invaders is Susam Pal\u2019s single-file HTML5 shooter, MIT licensed. We renamed the file to index.html and host it unchanged.'),
+            ('Is Alien Waves free?', 'Yes \u2014 free, no account, no install. The entire game is one HTML file served from this site, so it also works offline once loaded.'),
+            ('Who made it?', 'Alien Waves is Susam Pal\u2019s single-file HTML5 shooter, MIT licensed. We renamed the file to index.html and host it unchanged.'),
             ('Where are the high scores kept?', 'In your browser, on your device. Nothing is uploaded, and clearing site data clears the scores.'),
             ('Does it work with touch?', 'The game is keyboard-first; on a phone it shows on-screen arrow and fire buttons instead.'),
         ],
         links=[('/play/pacman/', 'Pac-Man'), ('/play/star-battle/', 'Star Battle'),
-               ('/play/asteroid-field/', 'Asteroid Field'), ('/play/bubble-shooter/', 'Bubble Shooter'),
+               ('/play/asteroid-field/', 'Asteroid Field'), ('/play/bubble-shooter/', 'Bubble Pop'),
                ('/play/brickfall/', 'Brickfall'), ('/play/kaboom/', 'Kaboom')],
     ),
 
@@ -222,9 +222,9 @@ GAMES = [
             ('Is there a leaderboard?', 'The game keeps a local high-score table on your own device and asks for a name at the end of a run. Nothing is sent anywhere.'),
             ('Why did the game end so quickly?', 'Fuel runs out in seconds if you do not refuel. Fifteen fuel is a fifteen-second run before any canister you catch, so early kills have to pay for themselves.'),
         ],
-        links=[('/play/invaders/', 'Invaders'), ('/play/pacman/', 'Pac-Man'),
+        links=[('/play/invaders/', 'Alien Waves'), ('/play/pacman/', 'Pac-Man'),
                ('/play/delta-strike/', 'Delta Strike'), ('/play/air-war/', 'Air War'),
-               ('/play/bubble-shooter/', 'Bubble Shooter'), ('/play/kaboom/', 'Kaboom')],
+               ('/play/bubble-shooter/', 'Bubble Pop'), ('/play/kaboom/', 'Kaboom')],
     ),
 
     # --------------------------------------------------------------- WORDPLUCK
@@ -325,7 +325,7 @@ GAMES = [
             ('Where is the high score kept?', 'In your browser, on your device \u2014 nothing is uploaded.'),
             ('Can I play with touch?', 'The game is built around a keyboard. On a phone it loads but the controls are the desktop ones.'),
         ],
-        links=[('/play/kaboom/', 'Kaboom'), ('/play/bubble-shooter/', 'Bubble Shooter'),
+        links=[('/play/kaboom/', 'Kaboom'), ('/play/bubble-shooter/', 'Bubble Pop'),
                ('/play/hexapipes/', 'Pipeworks 3D'), ('/play/2048/', '2048'),
                ('/play/mahjong-solitaire/', 'Mahjong Solitaire'), ('/play/pacman/', 'Pac-Man')],
     ),
@@ -536,20 +536,20 @@ GAMES = [
 
     # ---------------------------------------------------------- BUBBLE SHOOTER
     page(
-        slug='bubble-shooter', title='Bubble Shooter', ratio='1/1',
+        slug='bubble-shooter', title='Bubble Pop', ratio='1/1',
         genre=['Puzzle', 'Arcade'], accent='#ff5fd2', accent2='#38e8ff',
         kicker='Match three \u00b7 aim \u00b7 clear the board',
-        meta_title='Bubble Shooter \u2014 free match-three bubble game in the browser | MD Nexa',
-        desc=('Bubble Shooter is a free browser match-three game: aim, fire and join three or '
+        meta_title='Bubble Pop \u2014 free match-three bubble game in the browser | MD Nexa',
+        desc=('Bubble Pop is a free browser match-three game: aim, fire and join three or '
               'more bubbles of the same colour to pop them before the board reaches the bottom. '
               'Mouse and touch, no install, no account, and it is as good in a two-minute break '
               'as it is on a desktop.'),
-        og_title='Bubble Shooter \u2014 aim, match three, clear the board',
+        og_title='Bubble Pop \u2014 aim, match three, clear the board',
         og_desc='Aim with the sight line, fire, and clear clusters of three or more before the bubbles reach the bottom.',
-        h1='Bubble Shooter',
+        h1='Bubble Pop',
         tagline='Aim, fire, and make three of a colour touch \u2014 the whole game is in the angle.',
         meta=['1 player', 'Mouse &amp; touch', 'Match-3 \u00b7 endless'],
-        hero=('Bubble Shooter is one of the last great arcade designs: a wall of bubbles '
+        hero=('Bubble Pop is one of the last great arcade designs: a wall of bubbles '
               'descends a row at a time, you have a launcher at the bottom, and a shot that '
               'lands next to two of the same colour removes all three. The skill is not in the '
               'colours, it is in the geometry \u2014 the shot bounces off the side walls, so the '
@@ -575,14 +575,14 @@ GAMES = [
             'Keep the board low. A flat ceiling of few colours is easier to clear than a jagged one with every colour in it.',
         ],
         faq=[
-            ('Is Bubble Shooter free?', 'Yes \u2014 free, no account and no install, on a phone or a desktop.'),
-            ('Who made it?', 'Rembound wrote this HTML5 Bubble Shooter and published it under the MIT licence. We added touch controls, a responsive canvas and removed the demo watermark; the game code is otherwise as published.'),
+            ('Is Bubble Pop free?', 'Yes \u2014 free, no account and no install, on a phone or a desktop.'),
+            ('Who made it?', 'Rembound wrote this HTML5 Bubble Pop and published it under the MIT licence. We added touch controls, a responsive canvas and removed the demo watermark; the game code is otherwise as published.'),
             ('Does it work on a phone?', 'Yes. Tap to aim and fire; the canvas scales to the screen.'),
             ('Is there an end?', 'No \u2014 it is endless. The board drops a row closer every few shots, and runs end when the bubbles reach the launcher.'),
         ],
         links=[('/play/brickfall/', 'Brickfall'), ('/play/pacman/', 'Pac-Man'),
                ('/play/mahjong-solitaire/', 'Mahjong Solitaire'), ('/play/kaboom/', 'Kaboom'),
-               ('/play/invaders/', 'Invaders'), ('/play/star-battle/', 'Star Battle')],
+               ('/play/invaders/', 'Alien Waves'), ('/play/star-battle/', 'Star Battle')],
     ),
 
 ]

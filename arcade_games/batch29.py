@@ -67,16 +67,16 @@ GAMES = [
 
     # -------------------------------------------------------- DOOM CLONE (13 kB)
     page(
-        slug='doom-clone', title='Yet Another Doom Clone', tall=True, ratio='16/9',
+        slug='doom-clone', title='Hell Corridor', tall=True, ratio='16/9',
         genre=['Shooter', 'Action'], accent='#e8442c', accent2='#f3d9a4',
         kicker='First-person shooter \u00b7 13 kB \u00b7 mouse + keyboard',
-        meta_title='Yet Another Doom Clone \u2014 a Doom-style FPS in 13 kB | MD Nexa',
-        desc=('Yet Another Doom Clone is a real first-person shooter in thirteen kilobytes: '
+        meta_title='Hell Corridor \u2014 a first-person shooter in 13 kB | MD Nexa',
+        desc=('Hell Corridor is a real first-person shooter in thirteen kilobytes: '
               'corridors, doors, imps and a shotgun, rendered with its own software-style renderer '
               'in WebGL. Free in the browser, no install, no account.'),
-        og_title='Yet Another Doom Clone \u2014 thirteen kilobytes of FPS',
-        og_desc='A Doom-style shooter that fits in less space than one screenshot. Doors, imps, shotgun.',
-        h1='Yet Another Doom Clone',
+        og_title='Hell Corridor \u2014 thirteen kilobytes of FPS',
+        og_desc='A first-person shooter that fits in less space than one screenshot. Doors, imps, shotgun.',
+        h1='Hell Corridor',
         tagline='A first-person shooter with doors, imps and a shotgun, in thirteen kilobytes of JavaScript.',
         meta=['1 player', 'Mouse + keyboard', 'Classic FPS'],
         hero=('Nicholas Carlini wrote this for js13kGames 2019 and then wrote a long article about how '
@@ -151,7 +151,7 @@ GAMES = [
             ('Does it work on a phone?', 'No. It needs a keyboard and a mouse to look around.'),
             ('Who made it?', 'Ben Clark (bencoder) and Salvatore Previti made it for js13kGames 2019 and published the source under the MIT licence. We serve the src/ folder from their repository unchanged.'),
         ],
-        links=[('/play/doom-clone/', 'Yet Another Doom Clone'), ('/play/underrun/', 'Underrun'),
+        links=[('/play/doom-clone/', 'Hell Corridor'), ('/play/underrun/', 'Underrun'),
                ('/play/space-huggers/', 'Space Huggers'), ('/play/minipunk/', 'MINIPUNK'),
                ('/play/six-and-seven/', 'Six and Seven'), ('/play/submersible/', 'Submersible Warship')],
     ),
@@ -195,7 +195,7 @@ GAMES = [
             ('Does it work on a phone?', 'It is made for a mouse and a keyboard. The stage scales down to fit, but the controls are desktop controls.'),
             ('Who made it?', 'Jack Rugile made it for js13kGames 2013 and published the source under the MIT licence. We serve his repository unchanged, with one small wrapper added so the fixed-size stage scales to fit the frame.'),
         ],
-        links=[('/play/doom-clone/', 'Yet Another Doom Clone'), ('/play/elematter/', 'Elematter'),
+        links=[('/play/doom-clone/', 'Hell Corridor'), ('/play/elematter/', 'Elematter'),
                ('/play/underrun/', 'Underrun'), ('/play/star-battle/', 'Star Battle'),
                ('/play/asteroid-field/', 'Asteroid Field'), ('/play/delta-strike/', 'Delta Strike')],
     ),
@@ -286,7 +286,7 @@ GAMES = [
         ],
         links=[('/play/xx142-b2/', 'xx142-b2.exe'), ('/play/radius-raid/', 'Radius Raid'),
                ('/play/space-huggers/', 'Space Huggers'), ('/play/riftjump/', 'Rift Jump'),
-               ('/play/crate-climber/', 'Crate Climber'), ('/play/doom-clone/', 'Yet Another Doom Clone')],
+               ('/play/crate-climber/', 'Crate Climber'), ('/play/doom-clone/', 'Hell Corridor')],
     ),
 ]
 

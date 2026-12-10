@@ -10,8 +10,8 @@ side column.
 This rewrites the body of index.html and ar/index.html around what is actually
 free and immediate:
 
-  hero        three buttons: Play now (173 games) · The store · Google Play
-  #play       ten covers from the arcade, twenty-two of the 173 games are ours
+  hero        three buttons: Play now (114 games) · The store · Google Play
+  #play       ten covers from the arcade, every one of the 114 games is ours
   #store      the four things we sell, with prices on the card
   #products   the free Play apps, kept but no longer first
   #studio     unchanged
@@ -245,8 +245,8 @@ def main_html(ar):
 <p class="eyebrow"><i></i>Studio and store</p>
 <h1 class="display">Apps and games.<br><em>Yours to keep.</em></h1>
 <p class="lead">173 browser games open in the tab you already have, four apps are free on Google Play, and the source behind all of it is sold once on Gumroad. No account, no subscription, and no advert before the first move.</p>
-<div class="cta three"><a class="btn" href="/play/">Play now · 173 games</a><a class="btn" href="/store/">The store · from $5</a><a class="btn ghost" href="https://play.google.com/store/apps/developer?id=MD+Nexa" rel="noopener">Google Play · free apps</a></div>
-<div class="trust"><span>No account</span><span>173 browser games</span><span>Kits from $5</span><span>Commercial licence</span></div>
+<div class="cta three"><a class="btn" href="/play/">Play now · 114 games</a><a class="btn" href="/store/">The store · from $5</a><a class="btn ghost" href="https://play.google.com/store/apps/developer?id=MD+Nexa" rel="noopener">Google Play · free apps</a></div>
+<div class="trust"><span>No account</span><span>114 browser games</span><span>Kits from $5</span><span>Commercial licence</span></div>
 </div>
 <div class="hmosaic">
 %s
@@ -262,7 +262,7 @@ def main_html(ar):
 <div class="agrid">
 %s
 </div>
-<div class="blk-foot"><a class="btn" href="/play/">Open the arcade</a><span>Search 173 games by name or by mood — the arcade filters as you type.</span></div>
+<div class="blk-foot"><a class="btn" href="/play/">Open the arcade</a><span>Search 114 games by name or by mood — the arcade filters as you type.</span></div>
 </div>
 
 <div class="pane span2" id="store">
@@ -304,7 +304,7 @@ def main_html(ar):
 
 DESC = {
     "index.html": ('content="MD Nexa ships free apps and games on Google Play, and sells complete source kits on Gumroad. Free browser games, one-time prices, no account."',
-                   'content="MD Nexa: 173 free browser games, four free apps on Google Play, and the source kits behind them on Gumroad. One-time prices, no account."'),
+                   'content="MD Nexa: 114 free browser games, four free apps on Google Play, and the source kits behind them on Gumroad. One-time prices, no account."'),
 }
 
 

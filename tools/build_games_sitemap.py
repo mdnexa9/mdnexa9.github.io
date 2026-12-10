@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
 OUT = ROOT / "sitemap-games.xml"
 BASE = "https://mdnexa.online"
-RETIRED = set()
+RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree'}
 
 AR = ROOT / "ar" / "play"
 

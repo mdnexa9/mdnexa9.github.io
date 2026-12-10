@@ -1,442 +1,442 @@
 {
-  "note": "Single source of truth for sitemap.xml. Add one group per piece of content; every language in `alternates` becomes its own <url> entry with the full hreflang set. Run tools/build_sitemap.py after editing.",
-  "base": "https://mdnexa.online",
-  "x_default": "ar",
-  "groups": [
-    {
-      "key": "arcade",
-      "lastmod": "2026-12-08",
-      "changefreq": "daily",
-      "priority": {
-        "ar": "1.0",
-        "en": "0.9"
-      },
-      "alternates": {
-        "ar": "/ar/play/",
-        "en": "/play/"
-      }
-    },
-    {
-      "key": "home",
-      "lastmod": "2026-12-08",
-      "changefreq": "weekly",
-      "priority": {
-        "ar": "1.0",
-        "en": "0.9"
-      },
-      "alternates": {
-        "en": "/",
-        "ar": "/ar/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "md-work",
-      "lastmod": "2026-11-23",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.9",
-        "en": "0.8"
-      },
-      "alternates": {
-        "en": "/md-work/",
-        "ar": "/ar/md-work/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "md-corpses",
-      "lastmod": "2026-11-23",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.9",
-        "en": "0.8"
-      },
-      "alternates": {
-        "en": "/md-corpses/",
-        "ar": "/ar/md-corpses/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "pay-guide",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.8",
-        "en": "0.8",
-        "it": "0.8"
-      },
-      "alternates": {
-        "ar": "/guide/",
-        "en": "/en/guide/",
-        "it": "/it/"
-      }
-    },
-    {
-      "key": "unpaid-hours",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "it": "0.7"
-      },
-      "alternates": {
-        "it": "/it/ore-non-pagate/"
-      }
-    },
-    {
-      "key": "work-hours",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.9",
-        "en": "0.8",
-        "it": "0.8"
-      },
-      "alternates": {
-        "ar": "/work-hours/",
-        "en": "/en/work-hours/",
-        "it": "/it/registro-ore-lavorate/"
-      }
-    },
-    {
-      "key": "articles-hub",
-      "lastmod": "2026-11-27",
-      "changefreq": "weekly",
-      "priority": {
-        "ar": "0.8",
-        "en": "0.7",
-        "it": "0.7"
-      },
-      "alternates": {
-        "ar": "/articles/",
-        "en": "/en/articles/",
-        "it": "/it/articoli/"
-      }
-    },
-    {
-      "key": "work-hours-tracker",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/work-hours-tracker/"
-      }
-    },
-    {
-      "key": "hourly-wage-calculator",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/hourly-wage-calculator/"
-      }
-    },
-    {
-      "key": "unpaid-wages",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/unpaid-wages/"
-      }
-    },
-    {
-      "key": "overtime-pay-calculator",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/overtime-pay-calculator/"
-      }
-    },
-    {
-      "key": "day-rate-vs-hourly-rate",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/day-rate-vs-hourly-rate/"
-      }
-    },
-    {
-      "key": "hourly-pay-italian",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "it": "0.7"
-      },
-      "alternates": {
-        "it": "/it/paga-oraria/"
-      }
-    },
-    {
-      "key": "work-time-record",
-      "lastmod": "2026-11-26",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.7"
-      },
-      "alternates": {
-        "en": "/en/work-time-record/"
-      }
-    },
-    {
-      "key": "work-hours-calculation",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7"
-      },
-      "alternates": {
-        "ar": "/hisab-saat-al-amal/"
-      }
-    },
-    {
-      "key": "hourly-rate-ar",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7"
-      },
-      "alternates": {
-        "ar": "/ajr-al-sa-a/"
-      }
-    },
-    {
-      "key": "monthly-hours-ar",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7"
-      },
-      "alternates": {
-        "ar": "/saat-al-amal-fi-al-shahr/"
-      }
-    },
-    {
-      "key": "overtime-ar",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7"
-      },
-      "alternates": {
-        "ar": "/saat-idafiya/"
-      }
-    },
-    {
-      "key": "late-pay-ar",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7"
-      },
-      "alternates": {
-        "ar": "/ajr-mutaakhkhir/"
-      }
-    },
-    {
-      "key": "services",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.8",
-        "en": "0.8"
-      },
-      "alternates": {
-        "ar": "/services/",
-        "en": "/en/services/"
-      }
-    },
-    {
-      "key": "company",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.7",
-        "en": "0.7"
-      },
-      "alternates": {
-        "ar": "/company/",
-        "en": "/en/company/"
-      }
-    },
-    {
-      "key": "support",
-      "lastmod": "2026-11-27",
-      "changefreq": "monthly",
-      "priority": {
-        "ar": "0.6",
-        "en": "0.6"
-      },
-      "alternates": {
-        "ar": "/support/",
-        "en": "/en/support/"
-      }
-    },
-    {
-      "key": "privacy",
-      "lastmod": "2026-11-27",
-      "changefreq": "yearly",
-      "priority": {
-        "ar": "0.3",
-        "en": "0.3",
-        "it": "0.3"
-      },
-      "alternates": {
-        "en": "/privacy/",
-        "ar": "/ar/privacy/",
-        "it": "/it/privacy/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "md-corpses-privacy",
-      "lastmod": "2026-11-27",
-      "changefreq": "yearly",
-      "priority": {
-        "ar": "0.3"
-      },
-      "alternates": {
-        "ar": "/md-corpses/privacy/"
-      }
-    },
-    {
-      "key": "store",
-      "lastmod": "2026-12-08",
-      "changefreq": "weekly",
-      "priority": {
-        "en": "0.9",
-        "ar": "0.8"
-      },
-      "alternates": {
-        "en": "/store/",
-        "ar": "/ar/store/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "products-hub",
-      "lastmod": "2026-12-08",
-      "changefreq": "weekly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/",
-        "ar": "/ar/products/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-play-launch-kit",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/play-launch-kit/",
-        "ar": "/ar/play-launch-kit/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-game-kit",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/game-kit/",
-        "ar": "/ar/products/game-kit/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-landing-kit",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/landing-kit/",
-        "ar": "/ar/products/landing-kit/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-nexa-dodge",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/nexa-dodge/",
-        "ar": "/ar/products/nexa-dodge/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-launch-audit",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/launch-audit/",
-        "ar": "/ar/products/launch-audit/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-launch-copy-pack",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/launch-copy-pack/",
-        "ar": "/ar/products/launch-copy-pack/"
-      },
-      "x_default": "en"
-    },
-    {
-      "key": "product-trailer-kit",
-      "lastmod": "2026-12-08",
-      "changefreq": "monthly",
-      "priority": {
-        "en": "0.8",
-        "ar": "0.7"
-      },
-      "alternates": {
-        "en": "/products/trailer-kit/",
-        "ar": "/ar/products/trailer-kit/"
-      },
-      "x_default": "en"
-    }
-  ]
+ "note": "Single source of truth for sitemap.xml. Add one group per piece of content; every language in `alternates` becomes its own <url> entry with the full hreflang set. Run tools/build_sitemap.py after editing.",
+ "base": "https://mdnexa.online",
+ "x_default": "ar",
+ "groups": [
+  {
+   "key": "arcade",
+   "lastmod": "2026-12-08",
+   "changefreq": "daily",
+   "priority": {
+    "ar": "1.0",
+    "en": "0.9"
+   },
+   "alternates": {
+    "ar": "/ar/play/",
+    "en": "/play/"
+   }
+  },
+  {
+   "key": "home",
+   "lastmod": "2026-12-08",
+   "changefreq": "weekly",
+   "priority": {
+    "ar": "1.0",
+    "en": "0.9"
+   },
+   "alternates": {
+    "en": "/",
+    "ar": "/ar/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "md-work",
+   "lastmod": "2026-11-23",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.9",
+    "en": "0.8"
+   },
+   "alternates": {
+    "en": "/md-work/",
+    "ar": "/ar/md-work/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "md-corpses",
+   "lastmod": "2026-11-23",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.9",
+    "en": "0.8"
+   },
+   "alternates": {
+    "en": "/md-corpses/",
+    "ar": "/ar/md-corpses/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "pay-guide",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.8",
+    "en": "0.8",
+    "it": "0.8"
+   },
+   "alternates": {
+    "ar": "/guide/",
+    "en": "/en/guide/",
+    "it": "/it/"
+   }
+  },
+  {
+   "key": "unpaid-hours",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "it": "0.7"
+   },
+   "alternates": {
+    "it": "/it/ore-non-pagate/"
+   }
+  },
+  {
+   "key": "work-hours",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.9",
+    "en": "0.8",
+    "it": "0.8"
+   },
+   "alternates": {
+    "ar": "/work-hours/",
+    "en": "/en/work-hours/",
+    "it": "/it/registro-ore-lavorate/"
+   }
+  },
+  {
+   "key": "articles-hub",
+   "lastmod": "2026-11-27",
+   "changefreq": "weekly",
+   "priority": {
+    "ar": "0.8",
+    "en": "0.7",
+    "it": "0.7"
+   },
+   "alternates": {
+    "ar": "/articles/",
+    "en": "/en/articles/",
+    "it": "/it/articoli/"
+   }
+  },
+  {
+   "key": "work-hours-tracker",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/work-hours-tracker/"
+   }
+  },
+  {
+   "key": "hourly-wage-calculator",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/hourly-wage-calculator/"
+   }
+  },
+  {
+   "key": "unpaid-wages",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/unpaid-wages/"
+   }
+  },
+  {
+   "key": "overtime-pay-calculator",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/overtime-pay-calculator/"
+   }
+  },
+  {
+   "key": "day-rate-vs-hourly-rate",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/day-rate-vs-hourly-rate/"
+   }
+  },
+  {
+   "key": "hourly-pay-italian",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "it": "0.7"
+   },
+   "alternates": {
+    "it": "/it/paga-oraria/"
+   }
+  },
+  {
+   "key": "work-time-record",
+   "lastmod": "2026-11-26",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.7"
+   },
+   "alternates": {
+    "en": "/en/work-time-record/"
+   }
+  },
+  {
+   "key": "work-hours-calculation",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7"
+   },
+   "alternates": {
+    "ar": "/hisab-saat-al-amal/"
+   }
+  },
+  {
+   "key": "hourly-rate-ar",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7"
+   },
+   "alternates": {
+    "ar": "/ajr-al-sa-a/"
+   }
+  },
+  {
+   "key": "monthly-hours-ar",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7"
+   },
+   "alternates": {
+    "ar": "/saat-al-amal-fi-al-shahr/"
+   }
+  },
+  {
+   "key": "overtime-ar",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7"
+   },
+   "alternates": {
+    "ar": "/saat-idafiya/"
+   }
+  },
+  {
+   "key": "late-pay-ar",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7"
+   },
+   "alternates": {
+    "ar": "/ajr-mutaakhkhir/"
+   }
+  },
+  {
+   "key": "services",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.8",
+    "en": "0.8"
+   },
+   "alternates": {
+    "ar": "/services/",
+    "en": "/en/services/"
+   }
+  },
+  {
+   "key": "company",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.7",
+    "en": "0.7"
+   },
+   "alternates": {
+    "ar": "/company/",
+    "en": "/en/company/"
+   }
+  },
+  {
+   "key": "support",
+   "lastmod": "2026-11-27",
+   "changefreq": "monthly",
+   "priority": {
+    "ar": "0.6",
+    "en": "0.6"
+   },
+   "alternates": {
+    "ar": "/support/",
+    "en": "/en/support/"
+   }
+  },
+  {
+   "key": "privacy",
+   "lastmod": "2026-11-27",
+   "changefreq": "yearly",
+   "priority": {
+    "ar": "0.3",
+    "en": "0.3",
+    "it": "0.3"
+   },
+   "alternates": {
+    "en": "/privacy/",
+    "ar": "/ar/privacy/",
+    "it": "/it/privacy/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "md-corpses-privacy",
+   "lastmod": "2026-11-27",
+   "changefreq": "yearly",
+   "priority": {
+    "ar": "0.3"
+   },
+   "alternates": {
+    "ar": "/md-corpses/privacy/"
+   }
+  },
+  {
+   "key": "store",
+   "lastmod": "2026-12-08",
+   "changefreq": "weekly",
+   "priority": {
+    "en": "0.9",
+    "ar": "0.8"
+   },
+   "alternates": {
+    "en": "/store/",
+    "ar": "/ar/store/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "products-hub",
+   "lastmod": "2026-12-08",
+   "changefreq": "weekly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/",
+    "ar": "/ar/products/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-play-launch-kit",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/play-launch-kit/",
+    "ar": "/ar/play-launch-kit/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-game-kit",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/game-kit/",
+    "ar": "/ar/products/game-kit/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-landing-kit",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/landing-kit/",
+    "ar": "/ar/products/landing-kit/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-nexa-dodge",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/nexa-dodge/",
+    "ar": "/ar/products/nexa-dodge/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-launch-audit",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/launch-audit/",
+    "ar": "/ar/products/launch-audit/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-launch-copy-pack",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/launch-copy-pack/",
+    "ar": "/ar/products/launch-copy-pack/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "product-trailer-kit",
+   "lastmod": "2026-12-08",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8",
+    "ar": "0.7"
+   },
+   "alternates": {
+    "en": "/products/trailer-kit/",
+    "ar": "/ar/products/trailer-kit/"
+   },
+   "x_default": "en"
+  }
+ ]
 }

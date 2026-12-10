@@ -713,24 +713,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/voxelcraft/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/dino-run/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/dino-run/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/dino-run/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/dino-run/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/dino-run/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/dino-run/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/dino-run/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/dino-run/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/delta-strike/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -1397,24 +1379,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kiosk/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/pacman/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/pacman/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/pacman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pacman/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/pacman/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/pacman/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/pacman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pacman/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/invaders/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -1595,42 +1559,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/chess/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/flappy/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/flappy/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/flappy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/flappy/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/flappy/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/flappy/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/flappy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/flappy/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/skifree/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/skifree/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/skifree/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skifree/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/skifree/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/skifree/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/skifree/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skifree/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/tower-defense/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -1647,24 +1575,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/tower-defense/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tower-defense/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-defense/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/doodle-jump/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/doodle-jump/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/doodle-jump/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/doodle-jump/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/doodle-jump/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/doodle-jump/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/doodle-jump/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/doodle-jump/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/solitaire/</loc>

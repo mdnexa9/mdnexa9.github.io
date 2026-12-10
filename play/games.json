@@ -490,7 +490,7 @@
   "author": "MD Nexa",
   "category": "puzzle",
   "score": 4.4,
-  "blurb": "An open-source 3D tetris we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole.",
+  "blurb": "An open-source 3D block puzzle we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole.",
   "own": true
  },
  {
@@ -504,19 +504,6 @@
   "category": "strategy",
   "score": 4.6,
   "blurb": "An open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you.",
-  "own": true
- },
- {
-  "title": "Dino Run",
-  "slug": "dino-run",
-  "url": "/play/dino-run/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "The Chrome offline dinosaur, hosted here as a full game: jump the cacti, duck the pterodactyls, and run until the desert wins.",
   "own": true
  },
  {
@@ -581,7 +568,7 @@
   "author": "MD Nexa",
   "category": "puzzle",
   "score": 4.4,
-  "blurb": "An open-source Tetris we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait.",
+  "blurb": "An open-source falling-block puzzle we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait.",
   "own": true
  },
  {
@@ -1001,20 +988,7 @@
   "own": true
  },
  {
-  "title": "Pac-Man",
-  "slug": "pacman",
-  "url": "/play/pacman/",
-  "license": "MIT",
-  "license_full": "MIT — mumuy/pacman",
-  "repo": "https://github.com/mumuy/pacman",
-  "author": "Haole Zheng (mumuy)",
-  "category": "action",
-  "score": 4.8,
-  "blurb": "The 1980 arcade classic in HTML5: the original maze, four ghosts with their own hunting rules, power pellets, fruit and levels that never stop.",
-  "own": true
- },
- {
-  "title": "Invaders",
+  "title": "Alien Waves",
   "slug": "invaders",
   "url": "/play/invaders/",
   "license": "MIT",
@@ -1118,7 +1092,7 @@
   "own": true
  },
  {
-  "title": "Bubble Shooter",
+  "title": "Bubble Pop",
   "slug": "bubble-shooter",
   "url": "/play/bubble-shooter/",
   "license": "MIT",
@@ -1144,32 +1118,6 @@
   "own": true
  },
  {
-  "title": "Flappy Bird",
-  "slug": "flappy",
-  "url": "/play/flappy/",
-  "license": "Apache-2.0",
-  "license_full": "Apache-2.0 — floppybird",
-  "repo": "https://github.com/nebez/floppybird",
-  "author": "Nebez Briefkani",
-  "category": "action",
-  "score": 4.6,
-  "blurb": "The tap-to-flap classic with the original art and sounds, four medal tiers, and a best score that stays on your device.",
-  "own": true
- },
- {
-  "title": "SkiFree",
-  "slug": "skifree",
-  "url": "/play/skifree/",
-  "license": "MIT",
-  "license_full": "MIT — skifree.js",
-  "repo": "https://github.com/basicallydan/skifree.js",
-  "author": "Dan Hough",
-  "category": "sports",
-  "score": 4.4,
-  "blurb": "The 1991 Windows classic: an endless slope, five skiers, jumps, trees, and a yeti who catches anyone who slows down.",
-  "own": true
- },
- {
   "title": "Tower Defense",
   "slug": "tower-defense",
   "url": "/play/tower-defense/",
@@ -1180,19 +1128,6 @@
   "category": "tower",
   "score": 4.6,
   "blurb": "The 2011 canvas classic: spend gold, build beside the road, upgrade the towers that work and sell the ones that do not.",
-  "own": true
- },
- {
-  "title": "Doodle Jump",
-  "slug": "doodle-jump",
-  "url": "/play/doodle-jump/",
-  "license": "MIT",
-  "license_full": "MIT — Doodle-Jump-in-JS",
-  "repo": "https://github.com/omackenzie/Doodle-Jump-in-JS",
-  "author": "Oliver MacKenzie",
-  "category": "runner",
-  "score": 4.2,
-  "blurb": "Steer the doodler left and right, bounce up an endless stack of platforms, dodge the monsters and never fall off the bottom.",
   "own": true
  },
  {
@@ -1378,7 +1313,7 @@
   "own": true
  },
  {
-  "title": "Yet Another Doom Clone",
+  "title": "Hell Corridor",
   "slug": "doom-clone",
   "url": "/play/doom-clone/",
   "license": "GPL-3.0",
@@ -1387,7 +1322,7 @@
   "author": "Nicholas Carlini",
   "category": "shooter",
   "score": 4.7,
-  "blurb": "A real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, written by the author of the 13 kB Doom clone that started the trend.",
+  "blurb": "A real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, from the 13 kB game jam that started the trend.",
   "own": true
  },
  {
@@ -1452,7 +1387,7 @@
   "author": "Graeme McCutcheon, from Micropolis",
   "category": "strategy",
   "score": 4.7,
-  "blurb": "The 1989 SimCity rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.",
+  "blurb": "The open-source city simulator EA released in 2009, rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.",
   "own": true
  },
  {
@@ -1521,16 +1456,16 @@
   "own": true
  },
  {
-  "title": "DOOM",
+  "title": "Freedoom",
   "slug": "doom",
   "url": "/play/doom/",
   "license": "GPL-2.0",
   "license_full": "GNU General Public License v2.0 (engine), Freedoom art under BSD-3-Clause",
   "repo": "https://github.com/danborden1/doom-web",
-  "author": "id Software and Chocolate Doom, Freedoom art, browser build by danborden1",
+  "author": "Freedoom Project and the Chocolate Doom team, browser build by danborden1",
   "category": "shooter",
   "score": 4.7,
-  "blurb": "The 1993 shooter that started the genre, at full speed in the browser with the free Freedoom levels: one marine, one shotgun, one base full of demons.",
+  "blurb": "The free, open-source shooter we host here: Freedoom's own levels and art on a GPL source port, at full speed in the browser. One marine, one shotgun, and a base full of demons.",
   "own": true
  },
  {

@@ -212,24 +212,24 @@ GAMES = [
     {
         'slug': 'doom',
         'ld_genre': ['Shooter', 'First-person'],
-        'title': 'DOOM',
-        'meta_title': 'DOOM — play the 1993 classic free in the browser | MD Nexa',
-        'desc': ('DOOM, the shooter that started first-person games, running in the browser at full '
-                 'speed: one marine, one shotgun, one base full of demons. Free, no install, no '
-                 'account, and it works on a phone.'),
-        'og_title': 'DOOM — the 1993 classic, free in a browser tab',
-        'og_desc': 'Chocolate Doom compiled to WebAssembly with the free Freedoom art. Full episode, no install.',
+        'title': 'Freedoom',
+        'meta_title': 'Freedoom — the free, open-source shooter in your browser | MD Nexa',
+        'desc': ('Freedoom, the free and open-source first-person shooter, running in the browser at '
+                 'full speed: one marine, one shotgun, one base full of demons, with its own levels '
+                 'and art. No install, no account, and it works on a phone.'),
+        'og_title': 'Freedoom — a full free shooter in a browser tab',
+        'og_desc': 'A GPL source port compiled to WebAssembly, playing the free Freedoom episode. Full game, no install.',
         'kicker': 'Shooter · 3D · keyboard, mouse or touch',
-        'tagline': ('Open a door, hear the growl, and keep moving. Doom is still the fastest way to learn '
-                    'a level: run, strafe, fire, and take the health pack when the number drops.'),
+        'tagline': ('Open a door, hear the growl, and keep moving. A full episode, free levels and art, '
+                    'and no download on your side.'),
         'about': ('You are the last marine on a research base on Phobos, and the base is full of demons. '
                   'Each level is a maze of corridors and rooms with keys, secret doors, a working shotgun '
                   'and a very small armoury at the start. There is no aim assist and no cover: you move, '
                   'you shoot, you keep the trigger down, and you find the exit.\n\n'
-                  'This is the real Doom engine, Chocolate Doom built for the browser with WebAssembly, '
+                  'This is a real source port, Chocolate Doom built for the browser with WebAssembly, '
                   'playing the free Freedoom episode. Freedoom is a complete, freely licensed set of '
-                  'levels, monsters and sounds made to run on the Doom engine, so the whole game loads '
-                  'from this site with no id Software files and no download on your side. Controls are '
+                  'levels, monsters and sounds made for it, so the whole game loads '
+                  'from this site with no proprietary game files and no download on your side. Controls are '
                   'drawn on the screen for a phone, and the keyboard and mouse work on a computer.'),
         'meta': ['Shooter', '1 player', '3D', 'Full episode'],
         'accent': '#c8342a',
@@ -247,23 +247,23 @@ GAMES = [
             'Secrets are marked by a different wall texture. Press Space on walls that look wrong.',
         ],
         'faq': [
-            ('Is this the real Doom?',
-             'It is the real Doom engine. The levels and art come from Freedoom, a free replacement for the commercial Doom game files, so this page can host the whole thing legally.'),
-            ('Do I need to own Doom to play?',
+            ('Is this the original game?',
+             'The engine is the open-source Chocolate Doom port. The levels and art come from Freedoom, a free replacement for the commercial game files, so this page can host the whole thing legally.'),
+            ('Do I need to own the commercial game to play?',
              'No. Freedoom ships its own art, levels, monsters and sound, and the engine is open source. Nothing is loaded from id Software or from another site.'),
             ('Can I play on a phone?',
              'Yes. The game draws a pad under the screen: turn, walk, fire, use, run and the weapon keys. On a computer the keyboard and mouse are better.'),
             ('Does it save?',
-             'The level restarts when you reload the page. Doom saves in the game menu, in this browser only, and nothing is sent to us.'),
+             'The level restarts when you reload the page. The game saves in its own menu, in this browser only, and nothing is sent to us.'),
             ('Who made it?',
-             'id Software made Doom in 1993. Chocolate Doom is the open-source engine, the Freedoom team made the free game data, and this browser build is by danborden1. Licences and source links are in the game folder.'),
+             'Chocolate Doom is the open-source engine, the Freedoom team made the free game data, and this browser build is by danborden1. Licences and source links are in the game folder.'),
         ],
         'hint': 'Shoot the barrels when a demon stands next to one. Press Space to open doors.',
         'own_tag': 'Open source · GPL-2.0 · hosted here',
         'repo': 'https://github.com/danborden1/doom-web',
         'license': 'GPL-2.0',
         'license_full': 'GNU General Public License v2.0 (engine), Freedoom art under BSD-3-Clause',
-        'author': 'id Software and Chocolate Doom, Freedoom art, browser build by danborden1',
+        'author': 'Freedoom team and Chocolate Doom, browser build by danborden1',
         'category': 'shooter',
         'score': 4.7,
         'blurb': ('The 1993 shooter that started the genre, at full speed in the browser with the free '
@@ -334,7 +334,7 @@ GAMES = [
 RELATED = {
     'shattered-pixel-dungeon': [('/play/slay-the-web/', 'Slay the Web'),
                                 ('/play/rpg-games/', 'RPG & roguelike games'),
-                                ('/play/doom-clone/', 'DOOM clone'),
+                                ('/play/doom-clone/', 'Hell Corridor'),
                                 ('/play/micropolis/', 'MicropolisJS')],
     'bitburner': [('/play/idle-games/', 'Idle games'),
                   ('/play/space-company/', 'Space Company'),
@@ -345,9 +345,9 @@ RELATED = {
               ('/play/hexapipes/', 'HexaPipes'),
               ('/play/chess/', 'Chess')],
     'doom': [('/play/shooting-games/', 'Shooting games'),
-             ('/play/doom-clone/', 'DOOM clone'),
+             ('/play/doom-clone/', 'Hell Corridor'),
              ('/play/delta-strike/', 'Delta Strike'),
-             ('/play/invaders/', 'Space Invaders')],
+             ('/play/invaders/', 'Alien Waves')],
     'openttd': [('/play/tycoon-games/', 'Tycoon games'),
                 ('/play/micropolis/', 'MicropolisJS'),
                 ('/play/strategy-games/', 'Strategy games'),

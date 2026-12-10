@@ -255,19 +255,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mdnexa.online/ar/play/dino-run/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mdnexa.online/ar/play/dodge/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/doodle-jump/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -286,12 +274,6 @@
   </url>
   <url>
     <loc>https://mdnexa.online/ar/play/emberhold/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/flappy/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -507,12 +489,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mdnexa.online/ar/play/pacman/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mdnexa.online/ar/play/paddle-duel/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -598,12 +574,6 @@
   </url>
   <url>
     <loc>https://mdnexa.online/ar/play/six-and-seven/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/skifree/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -835,22 +805,6 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/products/press-kit/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/press-kit/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/press-kit/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/products/play-rejections/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/play-rejections/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/play-rejections/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/ar/store/</loc>
@@ -1539,28 +1493,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/delta-strike/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/dino-run/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/dino-run/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/dino-run/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/dodge/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/dodge/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/dodge/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/doodle-jump/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/doodle-jump/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/doodle-jump/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/doubloon/</loc>
@@ -1585,14 +1523,6 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/emberhold/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/emberhold/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/flappy/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/flappy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/flappy/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/foundry/</loc>
@@ -1891,14 +1821,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/outrun-racer/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/pacman/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/pacman/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/pacman/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/paddle-duel/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2017,14 +1939,6 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/six-and-seven/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/six-and-seven/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/skifree/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/skifree/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skifree/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/sky-hop/</loc>
@@ -2323,24 +2237,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/nexa-dodge/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/products/play-rejections/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/play-rejections/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/play-rejections/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/play-rejections/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/products/press-kit/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/press-kit/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/products/press-kit/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/press-kit/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/products/play-launch-kit/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2427,38 +2323,5 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/work-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/work-hours/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/articles/game-press-kit-template/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/game-press-kit-template/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/articles/press-kit/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/game-press-kit-template/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/articles/google-play-webview-rejection/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-webview-rejection/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-webview-rejection/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/articles/cost-to-publish-html5-game/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/cost-to-publish-html5-game/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/cost-to-publish-html5-game/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/articles/press-kit/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/articles/press-kit/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/game-press-kit-template/"/>
   </url>
 </urlset>
