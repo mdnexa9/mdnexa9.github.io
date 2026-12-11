@@ -1,78 +1,63 @@
-clip failed https://mdnexa.online/play/neon-runner/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep neon-runner                    Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/hole-city/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep hole-city                      Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/night-circuit/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep night-circuit                  Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/sky-hop/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep sky-hop                        Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/turbo-drift/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep turbo-drift                    Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/gravity-well/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep gravity-well                   Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/neon-stack/play/: Page.screenshot: Timeout 15000ms exceeded.
-ok   neon-stack                      60.0s  17643B
-clip failed https://mdnexa.online/play/void-patrol/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep void-patrol                    Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/neon-bowling/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep neon-bowling                   Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/outrun-racer/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep outrun-racer                   Page.screenshot: Timeout 15000ms exceeded.
-ok   block-out                      124.7s  12484B
-clip failed https://mdnexa.online/play/voxel-musou/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep voxel-musou                    Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/littlecity/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep littlecity                     Page.screenshot: Timeout 15000ms exceeded.
-clip failed https://mdnexa.online/play/rainline/play/: Page.screenshot: Timeout 15000ms exceeded.
-keep rainline                       Page.screenshot: Timeout 15000ms exceeded.
-keep pelican-ride                   Page.goto: Timeout 45000ms exceeded.
-keep regolith                       Page.goto: Navigation to "https://mdnexa.online/play/regolith/play/" is interrupted by ano
-keep kart-royale                    Page.goto: Navigation to "https://mdnexa.online/play/kart-royale/play/" is interrupted by 
-keep night-ward                     Page.goto: Navigation to "https://mdnexa.online/play/night-ward/play/" is interrupted by a
-keep emberhold                      Page.goto: Navigation to "https://mdnexa.online/play/emberhold/play/" is interrupted by an
-keep node-nine                      Page.goto: Navigation to "https://mdnexa.online/play/node-nine/play/" is interrupted by an
-keep beatline                       Page.goto: Navigation to "https://mdnexa.online/play/beatline/play/" is interrupted by ano
-keep gloam                          Page.goto: Navigation to "https://mdnexa.online/play/gloam/play/" is interrupted by anothe
-keep vellum                         Page.goto: Navigation to "https://mdnexa.online/play/vellum/play/" is interrupted by anoth
-keep prismfall                      Page.goto: Navigation to "https://mdnexa.online/play/prismfall/play/" is interrupted by an
-keep trivault                       Page.goto: Navigation to "https://mdnexa.online/play/trivault/play/" is interrupted by ano
-keep foundry                        Page.goto: Navigation to "https://mdnexa.online/play/foundry/play/" is interrupted by anot
-keep rampart                        Page.goto: Navigation to "https://mdnexa.online/play/rampart/play/" is interrupted by anot
-keep inklands                       Page.goto: Navigation to "https://mdnexa.online/play/inklands/play/" is interrupted by ano
-keep doubloon                       Page.goto: Navigation to "https://mdnexa.online/play/doubloon/play/" is interrupted by ano
-keep riftjump                       Page.goto: Navigation to "https://mdnexa.online/play/riftjump/play/" is interrupted by ano
-keep kiosk                          Page.goto: Navigation to "https://mdnexa.online/play/kiosk/play/" is interrupted by anothe
-keep invaders                       Page.goto: Navigation to "https://mdnexa.online/play/invaders/play/" is interrupted by ano
-keep star-battle                    Page.goto: Navigation to "https://mdnexa.online/play/star-battle/play/" is interrupted by 
-keep brickfall                      Page.goto: Navigation to "https://mdnexa.online/play/brickfall/play/" is interrupted by an
-keep mahjong-solitaire              Page.goto: Navigation to "https://mdnexa.online/play/mahjong-solitaire/play/" is interrupt
-keep kaboom                         Page.goto: Navigation to "https://mdnexa.online/play/kaboom/play/" is interrupted by anoth
-keep draughts                       Page.goto: Navigation to "https://mdnexa.online/play/draughts/play/" is interrupted by ano
-keep sokoban                        Page.goto: Navigation to "https://mdnexa.online/play/sokoban/play/" is interrupted by anot
-keep bubble-shooter                 Page.goto: Navigation to "https://mdnexa.online/play/bubble-shooter/play/" is interrupted 
-keep chess                          Page.goto: Navigation to "https://mdnexa.online/play/chess/play/" is interrupted by anothe
-keep tower-defense                  Page.goto: Navigation to "https://mdnexa.online/play/tower-defense/play/" is interrupted b
-keep solitaire                      Page.goto: Navigation to "https://mdnexa.online/play/solitaire/play/" is interrupted by an
-keep underrun                       Page.goto: Navigation to "https://mdnexa.online/play/underrun/play/" is interrupted by ano
-keep minipunk                       Page.goto: Navigation to "https://mdnexa.online/play/minipunk/play/" is interrupted by ano
-keep six-and-seven                  Page.goto: Navigation to "https://mdnexa.online/play/six-and-seven/play/" is interrupted b
-keep highway-404                    Page.goto: Navigation to "https://mdnexa.online/play/highway-404/play/" is interrupted by 
-keep complicit                      Page.goto: Navigation to "https://mdnexa.online/play/complicit/play/" is interrupted by an
-keep dead-again                     Page.goto: Navigation to "https://mdnexa.online/play/dead-again/play/" is interrupted by a
-keep space-huggers                  Page.goto: Navigation to "https://mdnexa.online/play/space-huggers/play/" is interrupted b
-keep submersible                    Page.goto: Navigation to "https://mdnexa.online/play/submersible/play/" is interrupted by 
-keep antimatter-dimensions          Page.goto: Navigation to "https://mdnexa.online/play/antimatter-dimensions/play/" is inter
-keep doom-clone                     Page.goto: Navigation to "https://mdnexa.online/play/doom-clone/play/" is interrupted by a
-keep xx142-b2                       Page.goto: Navigation to "https://mdnexa.online/play/xx142-b2/play/" is interrupted by ano
-keep radius-raid                    Page.goto: Navigation to "https://mdnexa.online/play/radius-raid/play/" is interrupted by 
-keep elematter                      Page.goto: Navigation to "https://mdnexa.online/play/elematter/play/" is interrupted by an
-keep stolen-sword                   Page.goto: Navigation to "https://mdnexa.online/play/stolen-sword/play/" is interrupted by
-keep micropolis                     Page.goto: Navigation to "https://mdnexa.online/play/micropolis/play/" is interrupted by a
-keep shapez                         Page.goto: Navigation to "https://mdnexa.online/play/shapez/play/" is interrupted by anoth
-keep shattered-pixel-dungeon        Page.goto: Navigation to "https://mdnexa.online/play/shattered-pixel-dungeon/play/" is int
-keep bitburner                      Page.goto: Navigation to "https://mdnexa.online/play/bitburner/play/" is interrupted by an
-keep unciv                          Page.goto: Navigation to "https://mdnexa.online/play/unciv/play/" is interrupted by anothe
-keep doom                           Page.goto: Navigation to "https://mdnexa.online/play/doom/play/" is interrupted by another
-keep openttd                        Page.goto: Navigation to "https://mdnexa.online/play/openttd/play/" is interrupted by anot
-keep prism-reaper                   Page.goto: Navigation to "https://mdnexa.online/play/prism-reaper/play/" is interrupted by
-keep orbit-hook                     Page.goto: Navigation to "https://mdnexa.online/play/orbit-hook/play/" is interrupted by a
+ok   neon-runner                     61.9s  26948B
+ok   hole-city                       48.4s  30506B
+ok   night-circuit                   36.9s  20860B
+ok   sky-hop                         56.9s  32521B
+ok   turbo-drift                     51.3s  22144B
+ok   gravity-well                    33.0s  14933B
+ok   void-patrol                     26.6s  14532B
+ok   neon-bowling                    38.1s  18477B
+ok   outrun-racer                    61.0s  59651B
+ok   voxel-musou                     92.3s  54652B
+ok   littlecity                      55.0s  54876B
+ok   rainline                       100.0s  36120B
+ok   pelican-ride                    42.3s  39856B
+ok   regolith                        25.1s  29892B
+ok   kart-royale                     83.8s  35323B
+ok   night-ward                      38.1s  18987B
+ok   emberhold                       16.1s  22924B
+ok   node-nine                       28.4s  23337B
+ok   beatline                        33.5s  19031B
+ok   gloam                           25.7s  22989B
+ok   vellum                          40.2s  23357B
+ok   prismfall                       30.8s  34188B
+ok   trivault                        42.2s  29321B
+ok   foundry                         24.7s  21310B
+ok   rampart                         17.1s  21082B
+ok   inklands                        10.1s  20080B
+ok   doubloon                        22.6s  28792B
+ok   riftjump                        32.6s  17463B
+ok   kiosk                           44.6s  20208B
+keep invaders                       blank capture 4456B
+ok   star-battle                      9.4s  32242B
+ok   brickfall                        9.4s  30883B
+ok   mahjong-solitaire                9.5s  85892B
+ok   kaboom                           9.5s  51181B
+ok   draughts                         9.3s  49984B
+ok   sokoban                          9.3s  72231B
+ok   bubble-shooter                   9.7s  60833B
+ok   chess                            9.3s  55753B
+ok   tower-defense                    9.6s  34895B
+ok   solitaire                        9.4s  60610B
+keep underrun                       blank capture 18541B
+ok   minipunk                        16.1s  49918B
+keep six-and-seven                  blank capture 4431B
+keep highway-404                    blank capture 4128B
+ok   complicit                        9.4s  46214B
+ok   dead-again                       9.8s  46085B
+ok   space-huggers                    9.9s  63908B
+ok   submersible                     10.1s  23001B
+ok   antimatter-dimensions            9.4s  58745B
+ok   doom-clone                      14.9s  46323B
+ok   xx142-b2                        12.3s  24604B
+ok   radius-raid                     17.4s  29283B
+ok   elematter                       14.2s  18455B
+ok   stolen-sword                    10.2s  23387B
+ok   micropolis                       9.4s  49270B
+ok   shapez                           9.4s  15059B
+ok   shattered-pixel-dungeon         10.5s  43048B
+ok   bitburner                       10.4s  26952B
+ok   unciv                           10.2s  21502B
+ok   doom                             9.4s  12402B
+ok   openttd                          9.6s  60141B
+keep prism-reaper                   blank capture 41131B
+ok   orbit-hook                      17.4s  14086B
