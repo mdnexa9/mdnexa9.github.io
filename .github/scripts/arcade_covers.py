@@ -19,6 +19,7 @@ SITE = "https://mdnexa.online"
 SIDE = 512
 FORCE = os.environ.get("FORCE") == "1"
 NEW_STYLE = os.environ.get("NEW_STYLE") == "1"
+RETRY = [s for s in os.environ.get("RETRY", "").split(",") if s]
 
 KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder", "hextris"}
 
@@ -127,26 +128,31 @@ def cover(raw, dst, title):
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
-def capture(page, url, raw):
+def stage_box(page):
+    return page.evaluate(
+        "() => { const e = document.querySelector('.pstage,.stage') || document.body;"
+        " const q = e.getBoundingClientRect();"
+        " return {x:q.x, y:q.y, w:q.width, h:q.height}; }")
+
+
+def capture(page, url, raw, wait_ms=5200):
     """Screenshot through CDP: page.screenshot waits for a still frame, and a
     running game never gives one."""
     resp = page.goto(url, wait_until="commit", timeout=45000)
     if resp is not None and resp.status >= 400:
         raise RuntimeError("http %d" % resp.status)
-    page.wait_for_timeout(5200)
+    page.wait_for_timeout(wait_ms)
     page.add_style_tag(content=HIDE_GATE)
     page.wait_for_timeout(700)
+    box = stage_box(page)
     try:
-        page.mouse.click(640, 420)
-        page.wait_for_timeout(800)
+        page.mouse.click(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)
+        page.wait_for_timeout(900)
         page.keyboard.press("Space")
     except Exception:
         pass
-    page.wait_for_timeout(2500)
-    box = page.evaluate(
-        "() => { const e = document.querySelector('.pstage,.stage') || document.body;"
-        " const q = e.getBoundingClientRect();"
-        " return {x:q.x, y:q.y, w:q.width, h:q.height}; }")
+    page.wait_for_timeout(2600)
+    box = stage_box(page)
     cdp = page.context.new_cdp_session(page)
     shot = cdp.send("Page.captureScreenshot", {
         "format": "png", "fromSurface": True,
@@ -166,9 +172,11 @@ def old_style_slugs():
 
 def main():
     wanted = None
-    if NEW_STYLE:
+    if RETRY:
+        wanted = set(RETRY)
+    elif NEW_STYLE:
         wanted = old_style_slugs()
-        print("old design:", len(wanted))
+    print("targets:", len(wanted) if wanted is not None else "all")
 
     todo = []
     for g in GAMES:
@@ -176,9 +184,10 @@ def main():
         if wanted is not None and slug not in wanted:
             continue
         dst = OUT / (slug + ".jpg")
-        if slug in KEEP:
+        if slug in KEEP and not RETRY:
             continue
-        if not NEW_STYLE and not FORCE and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
+        if not NEW_STYLE and not FORCE and not RETRY and dst.exists() and dst.stat().st_size > 4000 \
+                and not looks_blank(dst):
             continue
         url = g["url"]
         if url.startswith("/"):
@@ -195,39 +204,48 @@ def main():
                                                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
             page = ctx.new_page()
             page.set_default_timeout(15000)
-            for i, (slug, title, url) in enumerate(todo, 1):
+            for slug, title, url in todo:
                 raw = OUT / (slug + ".raw.png")
                 dst = OUT / (slug + ".jpg")
                 t0 = time.time()
-                try:
-                    capture(page, url, raw)
-                    size = raw.stat().st_size if raw.exists() else 0
-                    if size < 6000 or looks_blank(raw):
-                        raise RuntimeError("blank capture %dB" % size)
-                    cover(raw, dst, title)
-                    ok.append(slug)
-                    REPORT.append("ok   %-30s %5.1fs %6dB" % (slug, time.time() - t0, dst.stat().st_size))
-                except Exception as e:
+                tries = 3 if RETRY else 1
+                last = ""
+                for attempt in range(tries):
+                    try:
+                        capture(page, url, raw, wait_ms=5200 + attempt * 4000)
+                        size = raw.stat().st_size if raw.exists() else 0
+                        if size < 6000 or looks_blank(raw):
+                            raise RuntimeError("blank capture %dB" % size)
+                        cover(raw, dst, title)
+                        ok.append(slug)
+                        REPORT.append("ok   %-30s try%d %5.1fs %6dB" % (
+                            slug, attempt + 1, time.time() - t0, dst.stat().st_size))
+                        break
+                    except Exception as e:
+                        last = str(e).splitlines()[0][:90]
+                        REPORT.append("try%d %-30s %s" % (attempt + 1, slug, last))
+                    finally:
+                        raw.unlink(missing_ok=True)
+                else:
                     kept.append(slug)
-                    REPORT.append("keep %-30s %s" % (slug, str(e).splitlines()[0][:90]))
-                finally:
-                    raw.unlink(missing_ok=True)
+                    REPORT.append("keep %-30s %s" % (slug, last))
             browser.close()
 
-    if NEW_STYLE:
+    if NEW_STYLE and not RETRY:
         for slug in sorted(set(KEEP) | set(kept)):
             title = next(g["title"] for g in GAMES if g["slug"] == slug)
             badge(OUT / (slug + ".jpg"), title)
 
-    prev = []
-    mf = OUT / "manifest.json"
-    if mf.exists():
-        prev = json.loads(mf.read_text(encoding="utf-8")).get("screenshots", [])
-    shots = sorted(set(prev) | set(ok)) if NEW_STYLE else ok
-    (OUT / "manifest.json").write_text(json.dumps(
-        {"screenshots": shots, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
+    if not RETRY:
+        prev = []
+        mf = OUT / "manifest.json"
+        if mf.exists():
+            prev = json.loads(mf.read_text(encoding="utf-8")).get("screenshots", [])
+        shots = sorted(set(prev) | set(ok)) if NEW_STYLE else ok
+        (OUT / "manifest.json").write_text(json.dumps(
+            {"screenshots": shots, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
     (OUT / "last-run.txt").write_text("\n".join(REPORT) + "\n", encoding="utf-8")
-    print("captured %d, kept %d, new style total %d" % (len(ok), len(kept), len(shots)))
+    print("captured %d, kept %d" % (len(ok), len(kept)))
     return 0
 
 
