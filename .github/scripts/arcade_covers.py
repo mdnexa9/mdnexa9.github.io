@@ -17,11 +17,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 SITE = "https://mdnexa.online"
 SIDE = 512
 FORCE = os.environ.get("FORCE") == "1"
-# NEW_STYLE: recapture only the games still on the old cover design, then give
-# the rest the same name chip so every tile looks the same.
 NEW_STYLE = os.environ.get("NEW_STYLE") == "1"
 
-# These captured a blank page or a 404; their art is kept, with the new chip.
 KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder", "hextris"}
 
 FONT_CANDIDATES = [
@@ -39,6 +36,7 @@ LAUNCH_ARGS = [
 ]
 
 HIDE_GATE = "#prot{display:none!important}"
+REPORT = []
 
 
 def font_at(size):
@@ -60,7 +58,6 @@ def looks_blank(path):
 
 
 def label(im, title):
-    """Small name chip in the top-left, inside the safe area of a square tile."""
     draw = ImageDraw.Draw(im)
     text = " ".join(title.replace("&amp;", "&").split()).upper()
     size = 26
@@ -84,14 +81,11 @@ def polish(im):
 
 
 def badge(dst, title):
-    """Chip on an existing square cover, for games we cannot screenshot."""
     if not dst.exists():
         return
     im = Image.open(dst).convert("RGB").resize((SIDE, SIDE), Image.LANCZOS)
-    strip_h = 190
-    strip = im.crop((0, 0, SIDE, strip_h))
-    scrim = Image.new("RGB", (SIDE, strip_h), (4, 4, 12))
-    im.paste(Image.blend(strip, scrim, 0.45), (0, 0))
+    strip = im.crop((0, 0, SIDE, 190))
+    im.paste(Image.blend(strip, Image.new("RGB", (SIDE, 190), (4, 4, 12)), 0.45), (0, 0))
     foot = im.crop((0, SIDE - 130, SIDE, SIDE))
     im.paste(Image.blend(foot, Image.new("RGB", (SIDE, 130), (4, 4, 12)), 0.55), (0, SIDE - 130))
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
@@ -150,12 +144,15 @@ def capture(page, url, raw):
         "() => { const e = document.querySelector('.pstage,.stage') || document.body;"
         " const q = e.getBoundingClientRect();"
         " return {x:q.x, y:q.y, w:q.width, h:q.height}; }")
-    page.screenshot(path=str(raw), clip={"x": max(0, box["x"]), "y": max(0, box["y"]),
-                                        "width": box["w"], "height": box["h"]})
+    try:
+        page.screenshot(path=str(raw), clip={"x": max(0, box["x"]), "y": max(0, box["y"]),
+                                            "width": box["w"], "height": box["h"]})
+    except Exception as exc:
+        REPORT.append("clip failed %s: %s" % (url, str(exc).splitlines()[0][:80]))
+        page.screenshot(path=str(raw))
 
 
 def old_style_slugs():
-    """Games still on the old cover design, from the last capture manifest."""
     mf = OUT / "manifest.json"
     if not mf.exists():
         return set()
@@ -200,20 +197,19 @@ def main():
                 t0 = time.time()
                 try:
                     capture(page, url, raw)
-                    if not raw.exists() or raw.stat().st_size < 6000 or looks_blank(raw):
-                        raise RuntimeError("blank capture")
+                    size = raw.stat().st_size if raw.exists() else 0
+                    if size < 6000 or looks_blank(raw):
+                        raise RuntimeError("blank capture %dB" % size)
                     cover(raw, dst, title)
                     ok.append(slug)
-                    print("%3d/%d ok   %-32s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0,
-                                                             dst.stat().st_size), flush=True)
+                    REPORT.append("ok   %-30s %5.1fs %6dB" % (slug, time.time() - t0, dst.stat().st_size))
                 except Exception as e:
                     kept.append(slug)
-                    print("%3d/%d keep %-32s %s" % (i, len(todo), slug, str(e).splitlines()[0][:70]), flush=True)
+                    REPORT.append("keep %-30s %s" % (slug, str(e).splitlines()[0][:90]))
                 finally:
                     raw.unlink(missing_ok=True)
             browser.close()
 
-    # Every tile must carry the same chip: the kept art and the six we skip.
     if NEW_STYLE:
         for slug in sorted(set(KEEP) | set(kept)):
             title = next(g["title"] for g in GAMES if g["slug"] == slug)
@@ -226,6 +222,7 @@ def main():
     shots = sorted(set(prev) | set(ok)) if NEW_STYLE else ok
     (OUT / "manifest.json").write_text(json.dumps(
         {"screenshots": shots, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
+    (OUT / "last-run.txt").write_text("\n".join(REPORT) + "\n", encoding="utf-8")
     print("captured %d, kept %d, new style total %d" % (len(ok), len(kept), len(shots)))
     return 0
 
