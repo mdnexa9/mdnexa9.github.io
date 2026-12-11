@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Capture an in-game screenshot for every arcade game and build its cover."""
+import base64
 import json
 import os
 import pathlib
@@ -127,29 +128,32 @@ def cover(raw, dst, title):
 
 
 def capture(page, url, raw):
-    resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    """Screenshot through CDP: page.screenshot waits for a still frame, and a
+    running game never gives one."""
+    resp = page.goto(url, wait_until="commit", timeout=45000)
     if resp is not None and resp.status >= 400:
         raise RuntimeError("http %d" % resp.status)
-    page.wait_for_timeout(4500)
+    page.wait_for_timeout(5200)
     page.add_style_tag(content=HIDE_GATE)
-    page.wait_for_timeout(800)
+    page.wait_for_timeout(700)
     try:
         page.mouse.click(640, 420)
-        page.wait_for_timeout(900)
+        page.wait_for_timeout(800)
         page.keyboard.press("Space")
     except Exception:
         pass
-    page.wait_for_timeout(2600)
+    page.wait_for_timeout(2500)
     box = page.evaluate(
         "() => { const e = document.querySelector('.pstage,.stage') || document.body;"
         " const q = e.getBoundingClientRect();"
         " return {x:q.x, y:q.y, w:q.width, h:q.height}; }")
-    try:
-        page.screenshot(path=str(raw), clip={"x": max(0, box["x"]), "y": max(0, box["y"]),
-                                            "width": box["w"], "height": box["h"]})
-    except Exception as exc:
-        REPORT.append("clip failed %s: %s" % (url, str(exc).splitlines()[0][:80]))
-        page.screenshot(path=str(raw))
+    cdp = page.context.new_cdp_session(page)
+    shot = cdp.send("Page.captureScreenshot", {
+        "format": "png", "fromSurface": True,
+        "clip": {"x": max(0, box["x"]), "y": max(0, box["y"]),
+                 "width": max(1, box["w"]), "height": max(1, box["h"]), "scale": 1}})
+    raw.write_bytes(base64.b64decode(shot["data"]))
+    cdp.detach()
 
 
 def old_style_slugs():
