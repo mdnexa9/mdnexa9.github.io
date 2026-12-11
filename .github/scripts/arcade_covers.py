@@ -92,6 +92,8 @@ def badge(dst, title):
     strip = im.crop((0, 0, SIDE, strip_h))
     scrim = Image.new("RGB", (SIDE, strip_h), (4, 4, 12))
     im.paste(Image.blend(strip, scrim, 0.45), (0, 0))
+    foot = im.crop((0, SIDE - 130, SIDE, SIDE))
+    im.paste(Image.blend(foot, Image.new("RGB", (SIDE, 130), (4, 4, 12)), 0.55), (0, SIDE - 130))
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
