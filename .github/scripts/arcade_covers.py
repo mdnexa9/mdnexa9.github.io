@@ -88,8 +88,10 @@ def badge(dst, title):
     if not dst.exists():
         return
     im = Image.open(dst).convert("RGB").resize((SIDE, SIDE), Image.LANCZOS)
-    band = Image.new("RGB", (SIDE, int(SIDE * 0.22)), (4, 4, 12))
-    im.paste(Image.blend(im.crop((0, 0, SIDE, band.height)), band, 0.35), (0, 0))
+    strip_h = 190
+    strip = im.crop((0, 0, SIDE, strip_h))
+    scrim = Image.new("RGB", (SIDE, strip_h), (4, 4, 12))
+    im.paste(Image.blend(strip, scrim, 0.45), (0, 0))
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
@@ -209,14 +211,13 @@ def main():
                     raw.unlink(missing_ok=True)
             browser.close()
 
-    # Every tile must carry the same chip, including the ones we keep.
+    # Every tile must carry the same chip: the kept art and the six we skip.
     if NEW_STYLE:
-        for g in GAMES:
-            if g["slug"] in ok:
-                continue
-            badge(OUT / (g["slug"] + ".jpg"), g["title"])
+        for slug in sorted(set(KEEP) | set(kept)):
+            title = next(g["title"] for g in GAMES if g["slug"] == slug)
+            badge(OUT / (slug + ".jpg"), title)
 
-    prev = {}
+    prev = []
     mf = OUT / "manifest.json"
     if mf.exists():
         prev = json.loads(mf.read_text(encoding="utf-8")).get("screenshots", [])
