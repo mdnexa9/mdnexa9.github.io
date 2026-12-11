@@ -1,11 +1,17 @@
 name: Arcade in-game covers 2026
 
-# Manual only. Opens every arcade game on the live site in headless Chromium,
+# Manual only. Opens the arcade games on the live site in headless Chromium,
 # screenshots the running game and builds a store-style cover from it.
-# Games that cannot be captured keep their current cover.
+# NEW_STYLE=1 recaptures only the games still on the old cover design and then
+# puts the same name chip on every remaining tile.
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "all or old-design"
+        required: false
+        default: "old-design"
 
 permissions:
   contents: write
@@ -31,9 +37,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Capture every game and build its cover
+      - name: Capture games and build covers
         env:
-          FORCE: "1"
+          NEW_STYLE: ${{ github.event.inputs.mode != 'all' && '1' || '' }}
+          FORCE: ${{ github.event.inputs.mode == 'all' && '1' || '' }}
         run: python .github/scripts/arcade_covers.py
       - name: Commit the covers
         run: |
@@ -42,7 +49,7 @@ jobs:
           git config user.email "mdnexa9@gmail.com"
           git add play/covers
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "In-game screenshots as the arcade thumbnails"
+          git commit -m "One cover style for the whole arcade"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase --autostash origin/main || git rebase --abort || true
