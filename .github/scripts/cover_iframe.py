@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Capture the four games that still come back blank.
+"""Last attempt at the eight covers that keep their old artwork.
 
-Three of them run inside an iframe that stays black, so this script opens the
-game page itself (/play/<slug>/game/index.html) and clips the whole viewport.
+No Space key (it pauses some games). Two clicks at different spots, then a
+long wait, so a start screen has been left before the frame is taken.
 """
 import base64
 import pathlib
@@ -12,28 +12,27 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import arcade_covers as ac  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-SLUGS = ["invaders", "six-and-seven", "highway-404", "prism-reaper"]
+SLUGS = ["slay-the-web", "dark-room", "underrun", "hextris", "invaders",
+         "six-and-seven", "highway-404", "prism-reaper"]
 TITLES = {g["slug"]: g["title"] for g in ac.GAMES}
 
 BOX_JS = """() => {
-  const c = document.querySelector('canvas');
-  const e = c || document.body;
+  const f = document.querySelector('iframe.bx-frame');
+  const e = f || document.querySelector('.pstage,.stage') || document.body;
   const q = e.getBoundingClientRect();
   return {x: q.x, y: q.y, w: q.width, h: q.height};
 }"""
 
 
 def shoot(page, slug, raw, wait_ms):
-    url = "%s/play/%s/game/index.html" % (ac.SITE, slug)
-    resp = page.goto(url, wait_until="commit", timeout=45000)
-    if resp is None or resp.status >= 400:
-        page.goto("%s/play/%s/play/" % (ac.SITE, slug), wait_until="commit", timeout=45000)
+    page.goto("%s/play/%s/play/" % (ac.SITE, slug), wait_until="commit", timeout=45000)
     page.wait_for_timeout(wait_ms)
-    box = page.evaluate(BOX_JS)
-    page.mouse.click(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)
-    page.wait_for_timeout(1500)
-    page.keyboard.press("Space")
-    page.wait_for_timeout(5000)
+    page.add_style_tag(content=ac.HIDE_GATE)
+    for fx, fy in ((0.5, 0.5), (0.5, 0.62)):
+        box = page.evaluate(BOX_JS)
+        page.mouse.click(box["x"] + box["w"] * fx, box["y"] + box["h"] * fy)
+        page.wait_for_timeout(2500)
+    page.wait_for_timeout(6000)
     box = page.evaluate(BOX_JS)
     cdp = page.context.new_cdp_session(page)
     data = cdp.send("Page.captureScreenshot", {
@@ -55,9 +54,9 @@ def main():
             raw = ac.OUT / (slug + ".raw.png")
             dst = ac.OUT / (slug + ".jpg")
             last = ""
-            for attempt in range(3):
+            for attempt in range(2):
                 try:
-                    shoot(page, slug, raw, 7000 + attempt * 5000)
+                    shoot(page, slug, raw, 7000 + attempt * 6000)
                     size = raw.stat().st_size if raw.exists() else 0
                     if size < 6000 or ac.looks_blank(raw):
                         raise RuntimeError("blank capture %dB" % size)
