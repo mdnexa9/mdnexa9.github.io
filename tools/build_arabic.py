@@ -83,7 +83,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .16s,transform .16s}
 .card:hover{border-color:#3d4d78;transform:translateY(-3px)}
 .card[hidden]{display:none}
-.cover{position:relative;display:block;aspect-ratio:4/3;background:#080b14;overflow:hidden}
+.cover{position:relative;display:block;aspect-ratio:1/1;background:#080b14;overflow:hidden}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover .rate{position:absolute;z-index:3;top:9px;inset-inline-end:9px;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(4,6,14,.72);border:1px solid rgba(255,255,255,.12);color:#ffd166}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
