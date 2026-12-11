@@ -1,63 +1,24 @@
-ok   neon-runner                     61.9s  26948B
-ok   hole-city                       48.4s  30506B
-ok   night-circuit                   36.9s  20860B
-ok   sky-hop                         56.9s  32521B
-ok   turbo-drift                     51.3s  22144B
-ok   gravity-well                    33.0s  14933B
-ok   void-patrol                     26.6s  14532B
-ok   neon-bowling                    38.1s  18477B
-ok   outrun-racer                    61.0s  59651B
-ok   voxel-musou                     92.3s  54652B
-ok   littlecity                      55.0s  54876B
-ok   rainline                       100.0s  36120B
-ok   pelican-ride                    42.3s  39856B
-ok   regolith                        25.1s  29892B
-ok   kart-royale                     83.8s  35323B
-ok   night-ward                      38.1s  18987B
-ok   emberhold                       16.1s  22924B
-ok   node-nine                       28.4s  23337B
-ok   beatline                        33.5s  19031B
-ok   gloam                           25.7s  22989B
-ok   vellum                          40.2s  23357B
-ok   prismfall                       30.8s  34188B
-ok   trivault                        42.2s  29321B
-ok   foundry                         24.7s  21310B
-ok   rampart                         17.1s  21082B
-ok   inklands                        10.1s  20080B
-ok   doubloon                        22.6s  28792B
-ok   riftjump                        32.6s  17463B
-ok   kiosk                           44.6s  20208B
-keep invaders                       blank capture 4456B
-ok   star-battle                      9.4s  32242B
-ok   brickfall                        9.4s  30883B
-ok   mahjong-solitaire                9.5s  85892B
-ok   kaboom                           9.5s  51181B
-ok   draughts                         9.3s  49984B
-ok   sokoban                          9.3s  72231B
-ok   bubble-shooter                   9.7s  60833B
-ok   chess                            9.3s  55753B
-ok   tower-defense                    9.6s  34895B
-ok   solitaire                        9.4s  60610B
-keep underrun                       blank capture 18541B
-ok   minipunk                        16.1s  49918B
+try1 invaders                       blank capture 4446B
+try2 invaders                       blank capture 4441B
+try3 invaders                       blank capture 4397B
+keep invaders                       blank capture 4397B
+ok   wordpluck                      try1   9.6s  32934B
+ok   dark-room                      try1   9.6s  16877B
+ok   hextris                        try1  10.2s  14399B
+ok   city-builder                   try1   9.6s  20364B
+ok   space-company                  try1   9.7s  34641B
+try1 underrun                       blank capture 18492B
+ok   underrun                       try2  23.1s  11603B
+try1 six-and-seven                  blank capture 4431B
+try2 six-and-seven                  blank capture 4431B
+try3 six-and-seven                  blank capture 4431B
 keep six-and-seven                  blank capture 4431B
+try1 highway-404                    blank capture 4128B
+try2 highway-404                    blank capture 4128B
+try3 highway-404                    blank capture 4128B
 keep highway-404                    blank capture 4128B
-ok   complicit                        9.4s  46214B
-ok   dead-again                       9.8s  46085B
-ok   space-huggers                    9.9s  63908B
-ok   submersible                     10.1s  23001B
-ok   antimatter-dimensions            9.4s  58745B
-ok   doom-clone                      14.9s  46323B
-ok   xx142-b2                        12.3s  24604B
-ok   radius-raid                     17.4s  29283B
-ok   elematter                       14.2s  18455B
-ok   stolen-sword                    10.2s  23387B
-ok   micropolis                       9.4s  49270B
-ok   shapez                           9.4s  15059B
-ok   shattered-pixel-dungeon         10.5s  43048B
-ok   bitburner                       10.4s  26952B
-ok   unciv                           10.2s  21502B
-ok   doom                             9.4s  12402B
-ok   openttd                          9.6s  60141B
-keep prism-reaper                   blank capture 41131B
-ok   orbit-hook                      17.4s  14086B
+ok   slay-the-web                   try1   9.7s  21030B
+try1 prism-reaper                   blank capture 41940B
+try2 prism-reaper                   blank capture 41430B
+try3 prism-reaper                   blank capture 39714B
+keep prism-reaper                   blank capture 39714B
