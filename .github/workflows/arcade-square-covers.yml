@@ -1,0 +1,33 @@
+name: Square cover tiles
+
+# The arcade covers are square screenshots (512x512). The cards cropped them
+# to 4:3, which cut the bottom of every shot. Show them square instead.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  square:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the cover boxes square
+        run: |
+          set -euo pipefail
+          grep -rl 'aspect-ratio:4/3' play ar/play tools | while read -r f; do
+            sed -i 's/aspect-ratio:4\/3/aspect-ratio:1\/1/g' "$f"
+          done
+          git diff --stat | tail -3
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play ar/play tools
+          git diff --cached --quiet && { echo "nothing to change"; exit 0; }
+          git commit -m "Show the square arcade covers without cropping them"
+          git push origin HEAD:main
