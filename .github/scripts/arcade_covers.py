@@ -17,8 +17,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 SITE = "https://mdnexa.online"
 SIDE = 512
 FORCE = os.environ.get("FORCE") == "1"
+# NEW_STYLE: recapture only the games still on the old cover design, then give
+# the rest the same name chip so every tile looks the same.
+NEW_STYLE = os.environ.get("NEW_STYLE") == "1"
 
-# These six captured a blank page or a 404; their current art is better.
+# These captured a blank page or a 404; their art is kept, with the new chip.
 KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder", "hextris"}
 
 FONT_CANDIDATES = [
@@ -57,7 +60,7 @@ def looks_blank(path):
 
 
 def label(im, title):
-    """Small name chip in the top-left, inside the safe area of a 4:3 card."""
+    """Small name chip in the top-left, inside the safe area of a square tile."""
     draw = ImageDraw.Draw(im)
     text = " ".join(title.replace("&amp;", "&").split()).upper()
     size = 26
@@ -78,6 +81,16 @@ def polish(im):
     im = ImageEnhance.Color(im).enhance(1.14)
     im = ImageEnhance.Contrast(im).enhance(1.06)
     return im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=90, threshold=2))
+
+
+def badge(dst, title):
+    """Chip on an existing square cover, for games we cannot screenshot."""
+    if not dst.exists():
+        return
+    im = Image.open(dst).convert("RGB").resize((SIDE, SIDE), Image.LANCZOS)
+    band = Image.new("RGB", (SIDE, int(SIDE * 0.22)), (4, 4, 12))
+    im.paste(Image.blend(im.crop((0, 0, SIDE, band.height)), band, 0.35), (0, 0))
+    label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
 def cover(raw, dst, title):
@@ -137,52 +150,80 @@ def capture(page, url, raw):
                                         "width": box["w"], "height": box["h"]})
 
 
+def old_style_slugs():
+    """Games still on the old cover design, from the last capture manifest."""
+    mf = OUT / "manifest.json"
+    if not mf.exists():
+        return set()
+    data = json.loads(mf.read_text(encoding="utf-8"))
+    return set(data.get("kept", []))
+
+
 def main():
+    wanted = None
+    if NEW_STYLE:
+        wanted = old_style_slugs()
+        print("old design:", len(wanted))
+
     todo = []
     for g in GAMES:
-        if g["slug"] in KEEP:
+        slug = g["slug"]
+        if wanted is not None and slug not in wanted:
             continue
-        dst = OUT / (g["slug"] + ".jpg")
-        if not FORCE and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
+        dst = OUT / (slug + ".jpg")
+        if slug in KEEP:
+            continue
+        if not NEW_STYLE and not FORCE and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
             continue
         url = g["url"]
         if url.startswith("/"):
             url = SITE + url.rstrip("/") + "/play/"
-        todo.append((g["slug"], g["title"], url))
+        todo.append((slug, g["title"], url))
     print("to capture:", len(todo))
-    if not todo:
-        return 0
 
     ok, kept = [], []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(args=LAUNCH_ARGS)
-        ctx = browser.new_context(viewport={"width": 1280, "height": 820}, device_scale_factor=1,
-                                  user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                                             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-        page = ctx.new_page()
-        page.set_default_timeout(15000)
-        for i, (slug, title, url) in enumerate(todo, 1):
-            raw = OUT / (slug + ".raw.png")
-            dst = OUT / (slug + ".jpg")
-            t0 = time.time()
-            try:
-                capture(page, url, raw)
-                if not raw.exists() or raw.stat().st_size < 6000 or looks_blank(raw):
-                    raise RuntimeError("blank capture")
-                cover(raw, dst, title)
-                ok.append(slug)
-                print("%3d/%d ok   %-32s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0,
-                                                         dst.stat().st_size), flush=True)
-            except Exception as e:
-                kept.append(slug)
-                print("%3d/%d keep %-32s %s" % (i, len(todo), slug, str(e).splitlines()[0][:70]), flush=True)
-            finally:
-                raw.unlink(missing_ok=True)
-        browser.close()
+    if todo:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=LAUNCH_ARGS)
+            ctx = browser.new_context(viewport={"width": 1280, "height": 820}, device_scale_factor=1,
+                                      user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            for i, (slug, title, url) in enumerate(todo, 1):
+                raw = OUT / (slug + ".raw.png")
+                dst = OUT / (slug + ".jpg")
+                t0 = time.time()
+                try:
+                    capture(page, url, raw)
+                    if not raw.exists() or raw.stat().st_size < 6000 or looks_blank(raw):
+                        raise RuntimeError("blank capture")
+                    cover(raw, dst, title)
+                    ok.append(slug)
+                    print("%3d/%d ok   %-32s %5.1fs %6dB" % (i, len(todo), slug, time.time() - t0,
+                                                             dst.stat().st_size), flush=True)
+                except Exception as e:
+                    kept.append(slug)
+                    print("%3d/%d keep %-32s %s" % (i, len(todo), slug, str(e).splitlines()[0][:70]), flush=True)
+                finally:
+                    raw.unlink(missing_ok=True)
+            browser.close()
 
+    # Every tile must carry the same chip, including the ones we keep.
+    if NEW_STYLE:
+        for g in GAMES:
+            if g["slug"] in ok:
+                continue
+            badge(OUT / (g["slug"] + ".jpg"), g["title"])
+
+    prev = {}
+    mf = OUT / "manifest.json"
+    if mf.exists():
+        prev = json.loads(mf.read_text(encoding="utf-8")).get("screenshots", [])
+    shots = sorted(set(prev) | set(ok)) if NEW_STYLE else ok
     (OUT / "manifest.json").write_text(json.dumps(
-        {"screenshots": ok, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
-    print("captured %d, kept %d" % (len(ok), len(kept)))
+        {"screenshots": shots, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
+    print("captured %d, kept %d, new style total %d" % (len(ok), len(kept), len(shots)))
     return 0
 
 
