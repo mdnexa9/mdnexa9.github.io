@@ -27,9 +27,9 @@
 <p class="eyebrow"><i></i>$3 · one offline file · Gumroad</p>
 <h1 class="display">The Play<br><em>Rejection List</em></h1>
 <p class="lead">Play review sends a WebView game back for one of four reasons, and the message names it in a sentence. This is the four, the wording, why a wrapped browser game hits each one, and the fix — plus the closed test that holds a new account back for two weeks before review even looks. One file you keep open next to Play Console.</p>
-<div class="cta"><a class="btn" href="https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&amp;utm_source=mdnexa&amp;utm_medium=product&amp;utm_campaign=play-rejections&amp;utm_content=page">Buy on Gumroad — $1.50</a><a class="btn ghost" href="/downloads/play-submission-checklist.html">The free 12-check list first</a></div>
-<p class="launch-note">Launch price: $1.50 instead of $3 for the first 10 buyers. The code <code>FIRST10</code> stops working after that, and the price goes back to $3.</p>
-<div class="trust"><span>$3 one time, $1.50 for the first 10</span><span>Works offline</span><span>Prints on two pages</span><span>30-day refund</span></div>
+<div class="cta"><a class="btn" id="buy" href="https://nexa1.gumroad.com/l/play-rejections?utm_source=mdnexa&amp;utm_medium=product&amp;utm_campaign=play-rejections&amp;utm_content=page">Buy on Gumroad — $3</a><a class="btn ghost" href="/downloads/play-submission-checklist.html">The free 12-check list first</a></div>
+<p class="launch-note" data-launch hidden>Launch price: $1.50 instead of $3 for the first 10 buyers. The code <code>FIRST10</code> stops working after that, and the price goes back to $3.</p>
+<div class="trust"><span id="trust-price">$3 one time</span><span>Works offline</span><span>Prints on two pages</span><span>30-day refund</span></div>
 </div></section>
 <section class="blk" style="padding-top:0"><div class="wrap"><div class="shot"><img src="/assets/covers/play-rejections.jpg" width="1280" height="720" alt="The Play Rejection List cover"></div><p style="color:#6f7a96;font-size:13px;margin:14px 0 0">One HTML file, three files in the ZIP with the licence and the README.</p></div></section>
 <section class="blk alt"><div class="wrap">
@@ -47,7 +47,7 @@
 <h2 class="sec">What you get</h2><p class="sec">Small on purpose. You read the one card that matches your message and go back to Play Console.</p><ul class="specs">
 <li><b>Format</b><span>One HTML file, any browser, offline, plus README and licence</span></li>
 <li><b>Length</b><span>Two printed pages: five entries and a ten-minute pass</span></li>
-<li><b>Store</b><span>Gumroad, $3, instant download — $1.50 with <code>FIRST10</code> for the first 10 buyers</span></li>
+<li><b>Store</b><span>Gumroad, $3, instant download<span data-launch hidden> — $1.50 with <code>FIRST10</code> for the first 10 buyers</span></span></li>
 <li><b>Account</b><span>None with us — the checkout happens on Gumroad</span></li>
 <li><b>Licence</b><span>Use it on any number of apps, including client work</span></li>
 <li><b>Refund</b><span>30 days, reply to the receipt, you keep the file</span></li>
@@ -59,7 +59,7 @@
 <details><summary>Is this the $19 Play Launch Kit again?</summary><p>No. The kit is the Android project and the demo game. This is one file about rejections. If you already bought the kit, the list is inside it, and this page is the same list on its own.</p></details>
 <details><summary>Will my app pass if I do all four?</summary><p>No one can promise that. Play also rejects for content and policy reasons that have nothing to do with a wrapper. This clears the four that a WebView game usually hits.</p></details>
 <details><summary>Why $3?</summary><p>Because it is two pages and because a price stops a list from becoming a mailing list. Same 30-day refund as everything else here.</p></details>
-<details><summary>What is the $1.50 launch price?</summary><p>The first 10 buyers pay half, with the code <code>FIRST10</code> on the Gumroad checkout. The code has a limit of 10 uses, so the price returns to $3 by itself. Nothing else changes: same file, same 30-day refund.</p></details>
+<details data-launch hidden><summary>What is the $1.50 launch price?</summary><p>The first 10 buyers pay half, with the code <code>FIRST10</code> on the Gumroad checkout. The code has a limit of 10 uses, so the price returns to $3 by itself. Nothing else changes: same file, same 30-day refund.</p></details>
 </div>
 </div></section>
 <section class="blk"><div class="wrap">
@@ -71,11 +71,27 @@
 <link rel="stylesheet" href="/assets/products.css">
 </div></section>
 </main>
-<style>.launch-note{margin:14px 0 0;color:var(--muted);font-size:14px;max-width:60ch}.launch-note code,.specs code,.faq code{color:var(--text);background:rgba(126,140,255,.16);padding:1px 5px;border-radius:4px;font-weight:650}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:650;font-size:16.5px}.faq p{color:var(--muted);margin:10px 0 0;max-width:70ch}</style>
+<style>[hidden]{display:none!important}.launch-note{margin:14px 0 0;color:var(--muted);font-size:14px;max-width:60ch}.launch-note code,.specs code,.faq code{color:var(--text);background:rgba(126,140,255,.16);padding:1px 5px;border-radius:4px;font-weight:650}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:650;font-size:16.5px}.faq p{color:var(--muted);margin:10px 0 0;max-width:70ch}</style>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
 <div><h4>Products</h4><a href="/products/">All products</a><a href="/products/play-launch-kit/">Play Launch Kit</a><a href="/products/game-kit/">Game Kit</a><a href="/products/trailer-kit/">Trailer Kit</a><a href="/products/play-rejections/">Play Rejection List</a></div>
 <div><h4>Store</h4><a href="/store/">Store</a><a href="/play/launch-kit/">Play the demo</a><a href="/tools/app-assets/">App Asset Forge — free</a><a href="/where/">Where to find us</a></div>
 <div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com?utm_source=mdnexa&amp;utm_medium=product&amp;utm_campaign=storefront&amp;utm_content=play-rejections">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></div>
 </div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Android today, not Android forever.</span></div></div></footer>
+<script>
+/* Launch price. Shown only while the FIRST10 code is live: it ends 18 Dec 2026, 23:59 PST. */
+(function () {
+  var END = Date.parse('2026-12-19T07:59:00Z');
+  if (!END || Date.now() >= END) return;
+  var buy = document.getElementById('buy');
+  if (buy) {
+    buy.href = 'https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&utm_source=mdnexa&utm_medium=product&utm_campaign=play-rejections&utm_content=page';
+    buy.textContent = 'Buy on Gumroad \u2014 $1.50';
+  }
+  var trust = document.getElementById('trust-price');
+  if (trust) trust.textContent = '$3 one time, $1.50 for the first 10';
+  var nodes = document.querySelectorAll('[data-launch]');
+  for (var i = 0; i < nodes.length; i++) nodes[i].removeAttribute('hidden');
+})();
+</script>
 </body></html>

@@ -59,7 +59,7 @@
 <h2 class="sec">What we sell about this</h2>
 <p class="sec">The <a class="link" href="/products/play-rejections/">Play Rejection List</a> is $3: the four messages, the policy page each one points at, the fix, and the ten-minute pass, in one HTML file that opens offline next to Play Console. Two printed pages, no account.</p>
 <p class="sec">If the problem is earlier — the game is not on the phone yet — the <a class="link" href="/products/play-launch-kit/">Play Launch Kit</a> is $19: one Android Studio project, one activity, one WebView, the game inside the APK with no server, and a demo you can play on this site before paying. The rejection list is inside that kit too. If you are not sure which one you need, the free <a class="link" href="/downloads/play-submission-checklist.html">12 checks</a> tell you what is missing first.</p>
-<div class="cta"><a class="btn" href="https://nexa1.gumroad.com/l/play-rejections?utm_source=mdnexa&utm_medium=article&utm_campaign=play-rejections&utm_content=google-play-webview-rejection">Buy the list — $3</a>
+<div class="cta"><a class="btn" id="buy" href="https://nexa1.gumroad.com/l/play-rejections?utm_source=mdnexa&utm_medium=article&utm_campaign=play-rejections&utm_content=google-play-webview-rejection">Buy the list — $3</a>
 <a class="btn ghost" href="/products/play-launch-kit/">The Android project — $19</a>
 <a class="btn ghost" href="/play/launch-kit/">Play the demo</a></div>
 </div></section>
@@ -86,4 +86,15 @@
 <div><h4>Store</h4><a href="/store/">Store</a><a href="/downloads/play-submission-checklist.html">The free 12 checks</a><a href="/products/launch-audit/">Free Launch Audit</a><a href="/where/">Where to find us</a></div>
 <div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com?utm_source=mdnexa&utm_medium=article&utm_campaign=storefront&utm_content=google-play-webview-rejection">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></div>
 </div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+<script>
+/* Launch price. Shown only while the FIRST10 code is live: it ends 18 Dec 2026, 23:59 PST. */
+(function () {
+  var END = Date.parse('2026-12-19T07:59:00Z');
+  if (!END || Date.now() >= END) return;
+  var buy = document.getElementById('buy');
+  if (!buy) return;
+  buy.href = buy.href.replace('/play-rejections?', '/play-rejections?code=FIRST10&');
+  buy.textContent = 'Buy the list \u2014 $1.50';
+})();
+</script>
 </body></html>
