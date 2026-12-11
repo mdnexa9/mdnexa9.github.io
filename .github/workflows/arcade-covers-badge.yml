@@ -1,0 +1,31 @@
+name: Unify the last eleven covers
+
+# Manual only. The eleven games that cannot be screenshotted keep their art;
+# this hides their old bottom title and adds the same name chip.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python .github/scripts/cover_badge.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers
+          git diff --cached --quiet && { echo "nothing to change"; exit 0; }
+          git commit -m "One cover style for the last eleven tiles"
+          git push origin HEAD:main
