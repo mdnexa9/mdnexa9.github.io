@@ -1,0 +1,49 @@
+name: Boot arcade changes
+# One run: apply the source edits, import the four games, rebuild every page,
+# take the five covers, then commit. The workflow removes itself.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image tools
+        run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
+      - name: Apply the source edits
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib
+          for src, dst in ((".boot/edits.b64", "tools/apply_arcade_edits.py"),
+                           (".boot/extra.b64", "arcade_games/hosted_extra.json")):
+              raw = gzip.decompress(base64.b64decode(pathlib.Path(src).read_text()))
+              pathlib.Path(dst).write_bytes(raw)
+          PY
+          python3 tools/apply_arcade_edits.py
+      - name: Import the four games
+        run: python3 .github/scripts/add_four.py
+      - name: Build the English pages
+        run: cd arcade_games && python3 build_hosted.py
+      - name: Build the catalogue and the Arabic pages
+        run: cd tools && python3 build_catalog.py && python3 build_arabic.py
+      - name: Covers
+        run: SLUGS=sunset-drive,tower-ascent,particle-lab,watchtower,clumsy-bird python3 .github/scripts/cover_new.py
+      - name: Commit
+        run: |
+          rm -rf .boot
+          rm -f .github/workflows/arcade-boot.yml
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Add Tower Ascent, Particle Lab, Watchtower and Clumsy Bird; game page fills the window; clean tiles" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
+          rm -f tools/apply_arcade_edits.py

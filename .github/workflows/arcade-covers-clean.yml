@@ -1,0 +1,38 @@
+name: Clean covers
+# Recapture covers as the game screen alone: no printed title, no badge.
+# Pass a comma list in slugs, or "all" for every game.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Game slugs, comma separated, or all"
+        required: true
+        default: "all"
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image tools
+        run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
+      - name: Capture
+        env:
+          SLUGS: ${{ inputs.slugs }}
+          SKIP: slay-the-web,dark-room,wordpluck,space-company,city-builder,hextris,invaders,six-and-seven,highway-404,prism-reaper
+        run: python3 .github/scripts/cover_new.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/covers
+          git commit -m "Covers: the game screen alone, no printed title" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
