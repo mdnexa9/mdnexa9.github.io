@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bitburner — free hacking game in the browser | MD Nexa</title>
 <meta name="description" content="Bitburner is the open-source programming game: write JavaScript, root servers, earn money and climb from script kiddie to the top of the net. Free in the browser, no install, saves on your device.">
@@ -208,8 +208,6 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Arcade", "item": "https://mdnexa.online/play/"}, {"@type": "ListItem", "position": 3, "name": "Bitburner", "item": "https://mdnexa.online/play/bitburner/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to play Bitburner", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Step 1", "text": "Open the terminal. The tutorial asks you to run hack on a neighbour server. Follow it, it teaches the rest."}, {"@type": "HowToStep", "position": 2, "name": "Step 2", "text": "Write a script. Open the script editor, write a few lines that call hack() in a loop, and run it with run."}, {"@type": "HowToStep", "position": 3, "name": "Step 3", "text": "Buy the small things first. Home RAM and more script slots pay back faster than anything else at the start."}, {"@type": "HowToStep", "position": 4, "name": "Step 4", "text": "Read the docs in the game. The help tab lists every function. The game rewards players who read it."}]}</script>
 <script src="/assets/track.js" defer></script>
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 </head>
 <body style="--a:#4ade80;--b:#1e3a5f">
 <header class="top">
@@ -224,7 +222,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">B</span>
-        <img src="/play/covers/bitburner.jpg" alt="Bitburner cover" width="480" height="480" fetchpriority="high" onerror="this.remove()" decoding="async">
+        <img src="/play/covers/bitburner.jpg" alt="Bitburner cover" width="480" height="480" fetchpriority="high" onerror="this.remove()">
         <span class="glare"></span>
         <span class="tag">Open source · Apache-2.0 · hosted here</span>
       </div>
@@ -258,13 +256,24 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       <p>Bitburner is an incremental game about hacking, and the tool is code. You connect to servers, run scripts on them, and those scripts earn money and experience while you think about the next move. The interface is a terminal, a script editor and a set of panels for servers, factions and upgrades.
 
 The game ships with a tutorial that teaches its own scripting API, so you do not need to know the game first. Later you buy augmentations that reset your progress and make the next run faster, which is the real loop. This is the full open-source build, with its documentation, served from this site.</p>
-      <h2 style="margin-top:22px">How to play</h2>
+      <h2 style="margin-top:22px">How to play Bitburner?</h2>
       <ul>
         <li><b>Open the terminal.</b> The tutorial asks you to run <code>hack</code> on a neighbour server. Follow it, it teaches the rest.</li>
         <li><b>Write a script.</b> Open the script editor, write a few lines that call <code>hack()</code> in a loop, and run it with <code>run</code>.</li>
         <li><b>Buy the small things first.</b> Home RAM and more script slots pay back faster than anything else at the start.</li>
         <li><b>Read the docs in the game.</b> The help tab lists every function. The game rewards players who read it.</li>
       </ul>
+      <h2 style="margin-top:22px">Who created Bitburner?</h2>
+      <p>Bitburner is Daniel Y Xie and contributors's work, published under the Apache-2.0 licence. We build it
+      from that source and serve every file from this site; the licence text and the source link are in
+      <code>play/bitburner/game/</code>. Nothing is loaded from another server when you play.</p>
+      <table class="facts" style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px">
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Controls</th><td style="padding:6px 10px">Hacking · programming · idle · keyboard</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Devices</th><td style="padding:6px 10px">Phone, tablet and desktop</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Genre</th><td style="padding:6px 10px">Idle games</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Made by</th><td style="padding:6px 10px">Daniel Y Xie and contributors</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Licence</th><td style="padding:6px 10px">Apache-2.0 - <a href="https://github.com/bitburner-official/bitburner-src">source</a></td></tr>
+      </table>
     </section>
     <aside>
       <section class="panel scores">
@@ -285,7 +294,7 @@ The game ships with a tutorial that teaches its own scripting API, so you do not
   </div>
 
   <section class="panel">
-    <h2>Questions</h2>
+    <h2>Questions about Bitburner</h2>
     <div class="faq">
       <p><b>Do I need to know JavaScript?</b>No. The tutorial starts from zero and the in-game documentation explains every function. Knowing a little code makes it faster.</p>
       <p><b>Does the game save?</b>Yes. The save lives in this browser, and you can export it to a file from the options.</p>
@@ -297,10 +306,10 @@ The game ships with a tutorial that teaches its own scripting API, so you do not
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/idle-games/"><span class="rimg"><img src="/play/covers/idle-games.jpg" alt="" loading="lazy" onerror="this.remove()" decoding="async"></span><span>Idle games</span></a>
-      <a class="relcard" href="/play/space-company/"><span class="rimg"><img src="/play/covers/space-company.jpg" alt="" loading="lazy" onerror="this.remove()" decoding="async"></span><span>Space Company</span></a>
-      <a class="relcard" href="/play/antimatter-dimensions/"><span class="rimg"><img src="/play/covers/antimatter-dimensions.jpg" alt="" loading="lazy" onerror="this.remove()" decoding="async"></span><span>Antimatter Dimensions</span></a>
-      <a class="relcard" href="/play/strategy-games/"><span class="rimg"><img src="/play/covers/strategy-games.jpg" alt="" loading="lazy" onerror="this.remove()" decoding="async"></span><span>Strategy games</span></a>
+      <a class="relcard" href="/play/idle-games/"><span class="rimg"><img src="/play/covers/idle-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Idle games</span></a>
+      <a class="relcard" href="/play/space-company/"><span class="rimg"><img src="/play/covers/space-company.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Space Company</span></a>
+      <a class="relcard" href="/play/antimatter-dimensions/"><span class="rimg"><img src="/play/covers/antimatter-dimensions.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Antimatter Dimensions</span></a>
+      <a class="relcard" href="/play/strategy-games/"><span class="rimg"><img src="/play/covers/strategy-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Strategy games</span></a>
     </div>
   </section>
 </main>
