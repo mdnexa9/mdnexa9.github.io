@@ -99,6 +99,21 @@ p.sec{color:var(--muted);max-width:var(--measure);margin:0 0 var(--s6);font-size
 .specs span{color:#8b96b4;font-size:13.5px}
 
 article.prose{max-width:74ch}
+/* the one-sentence answer, before the table: this is the shape that gets quoted */
+.answer{margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-left:3px solid #7b8cf8;border-radius:10px;background:rgba(123,140,248,.06);max-width:70ch}
+.answer b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b96b4;margin-bottom:6px}
+.answer p{margin:0;color:#c3cbe0;font-size:15px;line-height:1.6}
+
+/* who wrote it and when it was last checked: the thing a reader looks for before trusting a table */
+.byline{margin:var(--s4) 0 0;font-size:13.5px;color:#8b96b4}
+.byline a{color:#b9c3dc;text-decoration:none;border-bottom:1px solid rgba(185,195,220,.3)}
+.related{margin:var(--s6) 0 0;padding:var(--s4) var(--s4) var(--s4);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.related b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#727d9a;margin-bottom:var(--s2)}
+.related ul{margin:0;padding-left:18px}
+.related li{margin:0 0 8px}
+.related a{color:#9fb0ff;text-decoration:none}
+.related a:hover{color:#c8d3ff}
+
 article.prose h2{font-size:clamp(22px,3vw,30px);margin:var(--s6) 0 var(--s3);letter-spacing:-.01em;line-height:1.2}
 article.prose p,article.prose li{color:#aab4cf;line-height:1.72}
 article.prose p{margin:0 0 var(--s4)}
