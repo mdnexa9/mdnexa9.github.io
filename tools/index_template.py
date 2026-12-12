@@ -194,6 +194,11 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
  .hero{{padding:14px 14px}}
  h1{{font-size:20px!important}}
 }}
+
+.gl{{font-size:11.5px;padding-top:6px;gap:10px;opacity:.72}}
+.gl a{{border:0;background:none;padding:0;color:#9fb0ff}}
+.gl b{{color:#6f7a96}}
+.stats{{margin:26px 0 0;justify-content:center}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>

@@ -159,6 +159,12 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
  h1{font-size:20px!important}
 }
 
+
+.gl{font-size:11.5px;padding-top:6px;gap:10px;opacity:.72}
+.gl a{border:0;background:none;padding:0;color:#9fb0ff}
+.gl b{color:#6f7a96}
+.stats{margin:26px 0 0;justify-content:center}
+
 /* game page */
 .crumbs{display:flex;gap:9px;flex-wrap:wrap;font-size:12.5px;color:#817da6;margin:0 0 18px}
 .crumbs a:hover{color:var(--a)}
@@ -271,7 +277,7 @@ def index_page(rows):
             '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
             '<span>%s</span></div><div class="grid">%s</div></section>'
             % (k, GENRE_CATS[k][0], GENRES[k], ar_count(len(group)), "".join(card(g) for g in group)))
-    body = sections[0] + stats + "".join(sections[1:])
+    body = "".join(sections) + stats
     genre_row = "".join(
         '<a href="/ar/play/%s/">%s <b>%d</b></a>'
         % (GENRE_CATS[k][0], GENRES[k], sum(1 for g in rows if g["category"] == k))
