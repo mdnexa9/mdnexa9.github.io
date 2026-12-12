@@ -1,0 +1,23 @@
+name: Arabic arcade parity
+# One run: rebuild the Arabic arcade with the English search and phone order.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch the Arabic builder and rebuild
+        run: python3 .github/scripts/ar_play.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Arabic arcade: same phone order, aliases and suggest link as English"
+          git push
