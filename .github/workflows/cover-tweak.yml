@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           python3 .github/scripts/_patch.py
           python3 -m py_compile .github/scripts/arcade_covers.py
-          grep -n "canvas\\").first.click" .github/scripts/arcade_covers.py
+          grep -c "pstage canvas" .github/scripts/arcade_covers.py
       - name: Commit and clean up
         run: |
           set -euo pipefail
