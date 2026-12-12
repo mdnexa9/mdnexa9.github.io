@@ -50,12 +50,45 @@ COLORS = {"action": "#4ed5ff", "shooter": "#ff5fd2", "platformer": "#ff8a4c", "r
           "sports": "#ffd166", "learn": "#8fb8ff"}
 
 
+# Words people type when they mean this game: the classic it copies, the usual
+# misspelling, or another name for the same thing. "tetris" or "solitare" must
+# land on a game, not on an empty page.
+ALIASES = {
+    "block-out": "tetris tetromino tetrises falling blocks block drop stacker",
+    "blockrain": "tetris tetromino falling blocks block drop line clear",
+    "solitaire": "solitare solitair patience klondike cards deck",
+    "mahjong-solitaire": "mahjong solitare solitair tiles mah-jong",
+    "snakes": "snake neon worm nibbles",
+    "voxelcraft": "minecraft voxel block world sandbox crafting",
+    "classic-pool": "pool billiards 8 ball eight ball snooker",
+    "chess": "chessboard chess board checkers",
+    "draughts": "checkers draughts dama",
+    "2048": "2048 tiles merge numbers threes double",
+    "wordpluck": "wordle words spelling letters anagram",
+    "kalima": "arabic word game kalima letters",
+    "bubble-shooter": "bubble shooter bubbles puzzle bobble",
+    "brick-breaker": "breakout arkanoid brick breaker paddle ball",
+    "asteroid-field": "asteroids space shooter vector",
+    "invaders": "space invaders arcade shooter",
+    "doom": "doom fps shooter",
+    "doom-clone": "doom fps shooter raycast",
+    "sokoban": "sokoban box push crates puzzle",
+    "hextris": "hexagon tetris hextris blocks",
+    "shapez": "factory conveyor automation shapez",
+    "bitburner": "hacking coding idle hacker",
+    "openttd": "transport tycoon trains transport openttd",
+    "unciv": "civilization civ strategy turn based",
+}
+
+
 def card(g):
     c = COLORS[g["category"]]
     cat_label = dict(CATS)[g["category"]]
     title = html.escape(g["title"])
-    name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"]).lower(), quote=True)
-    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-cat="{g['category']}" data-score="{g['score']}">
+    name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " "
+                        + ALIASES.get(g["slug"], "")).lower(), quote=True)
+    plain = html.escape(g["title"], quote=True)
+    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g['category']}" data-score="{g['score']}">
 <a class="cover" href="{g['url']}" aria-label="Play {title}">
 <img src="/play/covers/{g['slug']}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">{html.escape(g['title'][:1].upper())}</span>
@@ -104,9 +137,19 @@ def main():
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
                                "url": BASE + g["url"]} for i, g in enumerate(own)]}
+    # The counters sit after the first row of games, not in the hero: on a phone
+    # the first Play button then lands in the first screen, not a screen and a
+    # half down.
+    stats = (f'<div class="stats">\n'
+             f'<div class="stat"><b>{total}</b><span>games</span></div>\n'
+             f'<div class="stat"><b>{len(cats)}</b><span>genres</span></div>\n'
+             f'<div class="stat"><b>0</b><span>installs</span></div>\n'
+             f'<div class="stat"><b>1</b><span>tap to play</span></div>\n'
+             f'</div>')
+    body_sections = sections[0] + "\n\n" + stats + "\n\n" + "\n\n".join(sections[1:])
     page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
                            genres=genre_row,
-                           sections="\n\n".join(sections), spot=spot,
+                           sections=body_sections, spot=spot,
                            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
     (PLAY / "index.html").write_text(page, encoding="utf-8")
     (PLAY / "games.json").write_text(json.dumps(own, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

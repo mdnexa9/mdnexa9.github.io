@@ -124,10 +124,15 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .meta .rate{{margin-inline-start:auto;color:#ffd166;letter-spacing:0;font-weight:700;font-size:11.5px}}
 .card h3{{margin:0;font-size:16px;letter-spacing:-.01em;line-height:1.3;font-weight:700}}
 .card h3 a:hover{{color:var(--c)}}
+.card{{position:relative}}
+.card h3 a::after{{content:"";position:absolute;inset:0;z-index:4}}
+.card .cover,.card .body{{position:relative}}
+.card .rate{{position:relative;z-index:6}}
 .d{{margin:0;color:var(--muted);font-size:12.8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .empty{{color:var(--muted);font-size:15px;margin:26px 0 0}}
 .note{{margin:40px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);color:#93a0bd;font-size:13.4px;line-height:1.7}}
 .note b{{color:#dfe6f8;font-weight:650}}
+.empty a{{color:#9fb0ff;text-decoration:underline;text-decoration-color:#33405e}}
 .note a{{color:#9fb0ff;text-decoration:underline;text-decoration-color:#33405e}}
 footer{{margin-top:32px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}}
 footer a{{color:#9fb0ff}}
@@ -148,6 +153,13 @@ footer a{{color:#9fb0ff}}
  .meta{{font-size:9px}} .meta .rate{{font-size:10.5px}}
  .week-rows{{grid-template-columns:1fr}}
  .count{{display:none}}
+ .wrap{{display:flex;flex-direction:column}}
+ .top{{order:1}} .hero{{order:2}} .tools{{order:3}} #games{{order:4}} .week{{order:5}} .spot-row{{order:6}} .note{{order:7}} footer{{order:8}}
+ .hero{{padding:20px 16px 18px;border-radius:18px}}
+ h1{{font-size:32px!important}}
+ .hero .lead{{font-size:14px;margin-top:4px}}
+ .hero .xp{{display:none}}
+ .hero .cta{{margin-top:14px}} .hero .cta a{{padding:10px 16px;font-size:13px}}
 }}
  @media(max-width:900px){{.gl{{display:none}}.tools{{padding-top:4px}}}}
 </style>
@@ -162,12 +174,6 @@ footer a{{color:#9fb0ff}}
 <p class="eyebrow"><i></i>Browser games · made here</p>
 <h1>{total} games.<br><span>Zero installs.</span></h1>
 <p class="lead">Every game below is ours or served from this site: no third-party embeds, no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
-<div class="stats">
-<div class="stat"><b>{total}</b><span>games</span></div>
-<div class="stat"><b>{cat_count}</b><span>genres</span></div>
-<div class="stat"><b>0</b><span>installs</span></div>
-<div class="stat"><b>1</b><span>tap to play</span></div>
-</div>
 <div class="cta"><a class="go" href="#games">Play something now</a><a class="alt" href="/play/leaderboard/">This week's champions</a></div>
 <div class="xp" data-xp></div>
 </header>
@@ -190,7 +196,7 @@ footer a{{color:#9fb0ff}}
 
 <div id="games">{sections}</div>
 
-<p class="empty" id="empty" hidden>Nothing matches that — try a shorter word, or “All”.</p>
+<p class="empty" id="empty" hidden>Nothing matches that — try a shorter word, or “All”. <a href="mailto:mdnexa9@gmail.com?subject=Missing%20game%20in%20the%20arcade">Missing a game? Suggest it →</a></p>
 
 <p class="note"><b>How this arcade works.</b> Every game here is served from this site — our own studio games and open-source games, each one credited with its licence — so there is nothing to install, no account, and nothing that can lead you off the site. Your best score is kept on your device, and when you post it, it joins a shared weekly board: a display name is asked once, must be unique, and is remembered after that.</p>
 
@@ -202,14 +208,37 @@ footer a{{color:#9fb0ff}}
 <script>
 (function(){{
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
+function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
+function close(t,hay){{
+  if(hay.indexOf(t)>-1)return 1;
+  if(t.length>=3&&hay.indexOf(t.substr(0,3))>-1)return .7;
+  var g=grams(t),h=grams(hay),hit=0,k,n=0;
+  for(k in g){{n++;if(h[k])hit++;}}
+  return n?hit/n:0;
+}}
 function render(){{
-  var t=q.value.trim().toLowerCase(),n=0;
+  var t=q.value.trim().toLowerCase(),n=0,near=[];
   cards.forEach(function(el){{
     var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').indexOf(t)>-1);
     el.hidden=!ok; if(ok)n++;
   }});
+  if(!n&&t){{
+    cards.forEach(function(el){{
+      if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
+      if(close(t,el.getAttribute('data-name')||'')>=.45)near.push([close(t,el.getAttribute('data-name')||''),el]);
+    }});
+    near.sort(function(a,b){{return b[0]-a[0];}});
+    near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
+  }}
   groups.forEach(function(g){{ g.hidden=g.querySelectorAll('.card:not([hidden])').length===0; }});
-  empty.hidden=n>0; count.textContent=n+(n===1?' game':' games');
+  if(near.length){{
+    empty.hidden=false;
+    empty.firstChild.nodeValue='No exact match for “'+t+'” — the closest games:';
+  }}else{{
+    empty.hidden=n>0;
+    empty.firstChild.nodeValue='Nothing matches that — try a shorter word, or “All”.';
+  }}
+  count.textContent=n+(n===1?' game':' games');
 }}
 q.addEventListener('input',render);
 chips.forEach(function(c){{c.addEventListener('click',function(){{

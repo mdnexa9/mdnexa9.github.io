@@ -133,31 +133,18 @@ def cover(raw, dst, title):
     left, top = (w - side) // 2, int((h - side) * 0.42)
     crop = shot.crop((left, top, left + side, top + side)).resize((SIDE, SIDE), Image.LANCZOS)
 
-    if 0.9 <= w / h <= 1.15:
-        im = polish(crop)
-    else:
-        im = ImageEnhance.Brightness(crop.filter(ImageFilter.GaussianBlur(24))).enhance(0.42)
-        inner_w = int(SIDE * 0.80)
-        inner_h = int(inner_w * h / w)
-        if inner_h > SIDE * 0.60:
-            inner_h = int(SIDE * 0.60)
-            inner_w = int(inner_h * w / h)
-        fg = polish(shot.resize((inner_w, inner_h), Image.LANCZOS))
-        mask = Image.new("L", (inner_w, inner_h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, inner_w - 1, inner_h - 1), radius=16, fill=255)
-        x, y = (SIDE - inner_w) // 2, (SIDE - inner_h) // 2 + 34
-        shadow = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
-        ImageDraw.Draw(shadow).rounded_rectangle(
-            (x - 6, y + 6, x + inner_w + 6, y + inner_h + 14), radius=20, fill=(0, 0, 0, 170))
-        im = Image.alpha_composite(im.convert("RGBA"), shadow.filter(ImageFilter.GaussianBlur(14))).convert("RGB")
-        im.paste(fg, (x, y), mask)
-        ImageDraw.Draw(im).rounded_rectangle((x, y, x + inner_w - 1, y + inner_h - 1),
-                                             radius=16, outline=(255, 255, 255), width=2)
+    # Full-bleed: the game art fills the whole square, never a small frame
+    # inside a dark box. A wide capture is cropped to its square middle.
+    im = polish(crop)
 
-    mask = Image.new("L", (SIDE, SIDE), 0)
-    ImageDraw.Draw(mask).ellipse((-SIDE * 0.25, -SIDE * 0.25, SIDE * 1.25, SIDE * 1.25), fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(90))
-    im = Image.composite(im, Image.blend(im, Image.new("RGB", (SIDE, SIDE)), 0.38), mask)
+    # Soft scrim at the top and the bottom so the name stays readable on
+    # bright art, and the tile keeps an edge next to its neighbours.
+    scrim = Image.new("L", (SIDE, SIDE), 0)
+    d = ImageDraw.Draw(scrim)
+    d.rectangle((0, 0, SIDE, 132), fill=104)
+    d.rectangle((0, SIDE - 116, SIDE, SIDE), fill=84)
+    scrim = scrim.filter(ImageFilter.GaussianBlur(54))
+    im = Image.composite(Image.blend(im, Image.new("RGB", (SIDE, SIDE), (4, 4, 12)), 0.52), im, scrim)
     label(im, title).save(dst, "JPEG", quality=90, optimize=True, progressive=True)
 
 
@@ -333,7 +320,7 @@ def capture_mode():
         dst = OUT / (slug + ".jpg")
         if slug in KEEP:
             continue
-        if not new_style and not weak and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
+        if MODE != "all" and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
             continue
         url = g["url"]
         if url.startswith("/"):

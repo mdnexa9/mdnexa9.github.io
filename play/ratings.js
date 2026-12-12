@@ -113,6 +113,7 @@
     '.lb li em{margin-inline-start:auto;font-style:normal;color:#8ef0c0;font-variant-numeric:tabular-nums}',
     '.lb-empty{color:#7c87a4;font-size:13px;margin:10px 0 0}',
     '.lb-note{color:#7c87a4;font-size:11.5px;margin:8px 0 0}',
+    '.postwrap{margin:12px 0 0}',
     '.post{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}',
     '.post input{background:#0a0d18;border:1px solid #1b2236;color:#eef1f9;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;width:9.5rem}',
     '.post button{font:inherit;font-size:13px;font-weight:650;border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#08101f;cursor:pointer}',
@@ -214,6 +215,9 @@
 
     var src = document.querySelector(box.getAttribute('data-score-src') || '');
     var over = document.querySelector(box.getAttribute('data-over') || '');
+    /* The form ships hidden on some pages. Show it as soon as the page has a
+       score to read, or the board invites a run nobody can post. */
+    if (src) box.style.display = '';
     box._mdnScore = 0;
     function score() {
       if (src) {
@@ -240,6 +244,7 @@
       new MutationObserver(function () {
         if (!over.classList.contains('hide')) {
           box._mdnScore = parseInt(src.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+          box.style.display = '';
         }
       }).observe(over, { attributes: true, attributeFilter: ['class'] });
     }
