@@ -1,0 +1,23 @@
+name: Cover full bleed
+# One run: rewrite the cover composition, then delete this job.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch the cover builder
+        run: python3 .github/scripts/cover_fullbleed.py && python3 -m py_compile .github/scripts/arcade_covers.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Covers: full-bleed game art"
+          git push
