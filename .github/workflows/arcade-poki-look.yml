@@ -1,0 +1,23 @@
+name: Arcade Poki look
+# One run: rebuild both arcade pages with rows of big tiles.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch and rebuild
+        run: python3 .github/scripts/poki_look.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Arcade look: rows of big tiles instead of walls of text"
+          git push
