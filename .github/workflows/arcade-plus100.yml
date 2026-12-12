@@ -1,0 +1,23 @@
+name: Arcade plus100
+# One run: both arcade pages say +100 games.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch and rebuild
+        run: python3 .github/scripts/p100.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "+100 games on both arcade pages instead of an exact count"
+          git push
