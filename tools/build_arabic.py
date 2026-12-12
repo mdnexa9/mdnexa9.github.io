@@ -253,8 +253,8 @@ def index_page(rows):
     total = len(rows)
     cats = [k for k in GENRES if any(g["category"] == k for g in rows)]
     chips = "".join(
-        '<button class="chip" data-cat="%s" type="button">%s<b>%d</b></button>'
-        % (k, GENRES[k], sum(1 for g in rows if g["category"] == k)) for k in cats)
+        '<button class="chip" data-cat="%s" type="button">%s<b>+100</b></button>'
+        % (k, GENRES[k]) for k in cats)
 
     def card(g):
         ar = AR_GAMES[g["slug"]]
@@ -265,22 +265,22 @@ def index_page(rows):
 <div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3><p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
 
     stats = ('<div class="stats">'
-             '<div class="stat"><b>%d</b><span>لعبة</span></div>'
+             '<div class="stat"><b>+100</b><span>لعبة</span></div>'
              '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
              '<div class="stat"><b>0</b><span>تحميل</span></div>'
              '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
-             '</div>') % (total, len(cats))
+             '</div>') % (len(cats),)
     sections = []
     for k in cats:
         group = sorted((g for g in rows if g["category"] == k), key=lambda g: -g["score"])
         sections.append(
             '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
-            '<span>%s</span></div><div class="grid">%s</div></section>'
-            % (k, GENRE_CATS[k][0], GENRES[k], ar_count(len(group)), "".join(card(g) for g in group)))
+            '</div><div class="grid">%s</div></section>'
+            % (k, GENRE_CATS[k][0], GENRES[k], "".join(card(g) for g in group)))
     body = "".join(sections) + stats
     genre_row = "".join(
-        '<a href="/ar/play/%s/">%s <b>%d</b></a>'
-        % (GENRE_CATS[k][0], GENRES[k], sum(1 for g in rows if g["category"] == k))
+        '<a href="/ar/play/%s/">%s</a>'
+        % (GENRE_CATS[k][0], GENRES[k])
         for k in cats if k in GENRE_CATS)
 
     ld = [{
@@ -298,10 +298,10 @@ def index_page(rows):
                             "url": BASE + "/ar/play/" + g["slug"] + "/"}
                            for i, g in enumerate(rows)]},
     }]
-    title = ("ألعاب مجانية في المتصفح — %d لعبة بدون تحميل | MD Nexa" % total)
-    desc = ("%d لعبة مجانية تعمل في المتصفح مباشرة: ألغاز، سباقات، أكشن، دفاع عن أبراج، "
+    title = "ألعاب مجانية في المتصفح — +100 لعبة بدون تحميل | MD Nexa"
+    desc = ("+100 لعبة مجانية تعمل في المتصفح مباشرة: ألغاز، سباقات، أكشن، دفاع عن أبراج، "
             "ألعاب كلمات عربية وألعاب هادئة. بدون تحميل وبدون تسجيل، تعمل على الجوال "
-            "والكمبيوتر، وكل لعبة صفحة عربية خاصة بها." % total)
+            "والكمبيوتر، وكل لعبة صفحة عربية خاصة بها.")
     keywords = ("ألعاب مجانية, ألعاب أونلاين, ألعاب بدون تحميل, ألعاب جوال, ألعاب عربية, "
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
     week_script = '''
@@ -322,7 +322,7 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 
 <header class="hero">
 <p class="eyebrow"><i></i>ألعاب متصفح · من صنعنا</p>
-<h1>{total} لعبة.<br><span>بدون أي تحميل.</span></h1>
+<h1>+100 لعبة.<br><span>بدون أي تحميل.</span></h1>
 <p class="lead">كل لعبة هنا مبنية عندنا وتعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
 افتح أي لعبة وتلعب في ثانية — على الجوال أو الكمبيوتر. الصفحات كلها بالعربية، وكل لعبة لها شرحها وطريقة لعبها.</p>
 <div class="cta"><a class="go" href="#games">ابدأ اللعب الآن</a><a class="alt" href="/ar/play/kalima/">جرّب لعبة الكلمات العربية</a></div>
@@ -335,9 +335,9 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
 <div class="tools" id="games">
-<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
+<div class="search"><input id="q" type="search" placeholder="ابحث في +100 لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
+<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>+100</b></button>{chips}
 </div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
 
 <div id="list">{body}</div>
@@ -474,7 +474,7 @@ def game_page(g, rows):
 <section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
 
 <section class="panel"><h2>ألعاب مشابهة</h2><div class="rel">{rel}</div>
-<p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية ({len(rows)}) →</a></p>
+<p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية (+100) →</a></p>
 </section>
 
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/">الأركيد بالعربية</a> · <a href="/play/{slug}/">Read this page in English</a></footer>

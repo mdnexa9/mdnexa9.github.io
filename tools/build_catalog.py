@@ -131,7 +131,7 @@ def main():
         group = sorted((g for g in own if g["category"] == k), key=lambda g: -g["score"])
         sections.append(
             f'<section class="group" data-cat="{k}">\n'
-            f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2><span>{len(group)} game{"s" if len(group) != 1 else ""}</span></div>\n'
+            f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2></div>\n'
             '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
@@ -141,7 +141,7 @@ def main():
     # the first Play button then lands in the first screen, not a screen and a
     # half down.
     stats = (f'<div class="stats">\n'
-             f'<div class="stat"><b>{total}</b><span>games</span></div>\n'
+             f'<div class="stat"><b>100+</b><span>games</span></div>\n'
              f'<div class="stat"><b>{len(cats)}</b><span>genres</span></div>\n'
              f'<div class="stat"><b>0</b><span>installs</span></div>\n'
              f'<div class="stat"><b>1</b><span>tap to play</span></div>\n'

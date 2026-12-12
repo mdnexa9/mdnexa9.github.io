@@ -10,8 +10,8 @@ TEMPLATE = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{total} Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
-<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
+<title>+100 Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
+<meta name="description" content="+100 free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
 <meta name="keywords" content="free browser games, play games online, no download games, HTML5 games, mobile browser games, arcade games, racing games, puzzle games, shooting games, tower defence, tycoon games, Arabic word game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/">
 <link rel="alternate" hreflang="en" href="https://mdnexa.online/play/">
@@ -22,8 +22,8 @@ TEMPLATE = r'''<!doctype html>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="theme-color" content="#05060c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The MD Nexa arcade — {total} free browser games">
-<meta property="og:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
+<meta property="og:title" content="The MD Nexa arcade — +100 free browser games">
+<meta property="og:description" content="+100 games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
 <meta property="og:url" content="https://mdnexa.online/play/">
 <meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
 <style>
@@ -209,7 +209,7 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 <header class="hero">
 <div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" width="132" height="172"><img src="/play/covers/rainline.jpg" alt="" width="132" height="172"></div>
 <p class="eyebrow"><i></i>Browser games · made here</p>
-<h1>{total} games.<br><span>Zero installs.</span></h1>
+<h1>+100 games.<br><span>Zero installs.</span></h1>
 <p class="lead">Every game below is ours or served from this site: no third-party embeds, no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
 <div class="cta"><a class="go" href="#games">Play something now</a><a class="alt" href="/play/leaderboard/">This week's champions</a></div>
 <div class="xp" data-xp></div>
@@ -223,9 +223,9 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 <div class="spot-row" aria-label="Top rated games">{spot}</div>
 
 <div class="tools">
-<div class="search"><input id="q" type="search" placeholder="Search {total} games — racing, puzzle, shooter, Arabic words…" aria-label="Search the arcade"><span class="count" id="count">{total} games</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search 100+ games — racing, puzzle, shooter, Arabic words…" aria-label="Search the arcade"><span class="count" id="count">100+ games</span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by genre">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>{total}</b></button>
+<button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>100+</b></button>
 {chips}
 </div>
 <div class="gl" aria-label="Browse by genre">{genres}</div>
