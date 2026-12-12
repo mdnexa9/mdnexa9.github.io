@@ -207,36 +207,52 @@ def pick_frame(frames):
     return best, best_score
 
 
+def start_game(page, box):
+    """Press the start button of the game inside its frame. A canvas game has no
+    button: click the canvas, then the middle of the stage."""
+    target = page.frame_locator(".pstage iframe")
+    for sel in ("#startBtn", "#playBtn", "#againBtn", "text=Explore",
+                "text=Start exploring", "text=PLAY", "text=Play",
+                "text=TRY AGAIN", "text=Try again", "text=CLICK TO START",
+                "text=Start", "text=START"):
+        try:
+            target.locator(sel).first.click(timeout=1200)
+            page.wait_for_timeout(800)
+            print("   started with", sel)
+            return True
+        except Exception:
+            continue
+    try:
+        target.locator("canvas").first.click(force=True, timeout=2000)
+    except Exception:
+        pass
+    page.mouse.click(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)
+    page.wait_for_timeout(800)
+    return False
+
+
 def capture(page, url, raw):
     resp = page.goto(url, wait_until="commit", timeout=45000)
     if resp is not None and resp.status >= 400:
         raise RuntimeError("http %d" % resp.status)
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(4500)
     page.add_style_tag(content=HIDE_GATE)
     try:
-        page.wait_for_selector(".pload.off", timeout=20000)
+        page.wait_for_selector(".pstage iframe", timeout=20000)
     except Exception:
         pass
-    page.wait_for_timeout(800)
+    page.wait_for_timeout(2500)
     box = stage_box(page)
-    cx, cy = box["x"] + box["w"] / 2, box["y"] + box["h"] / 2
     frames = [grab(page)]
-    for i in range(8):
-        if i % 2 == 0:
-            page.mouse.click(cx, cy)
-            page.wait_for_timeout(400)
-            try:
-                page.locator(".pstage canvas").first.click(force=True, timeout=2000)
-            except Exception:
-                pass
-            page.wait_for_timeout(300)
+    start_game(page, box)
+    for i in range(6):
         fx, fy = PLAY_PATH[i % len(PLAY_PATH)]
         page.mouse.move(box["x"] + box["w"] * fx, box["y"] + box["h"] * fy, steps=12)
         key = PLAY_KEYS[i % len(PLAY_KEYS)]
         page.keyboard.down(key)
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(220)
         page.keyboard.up(key)
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(480)
         frames.append(grab(page))
     shot, score = pick_frame(frames)
     print("   looks like play %.1f" % score)
