@@ -4,17 +4,18 @@
 MODE=old-design  recapture only the games that still have the old cover
 MODE=all         recapture every game
 MODE=art         rebuild the six games with no usable game screen from their
-                 own artwork, cropped above the old big title
+                 own artwork, cut above and below the old big title
 """
 import base64
 import json
 import os
 import pathlib
+import re
 import statistics
 import sys
 import time
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat
 
 try:
     from playwright.sync_api import sync_playwright
@@ -31,17 +32,18 @@ MODE = os.environ.get("MODE", "old-design")
 ART_DIR = pathlib.Path(os.environ.get("ART_DIR", ""))
 
 # Games with no usable game screen: their page is blank, a 404 or a paused frame.
+# highway-404 and prism-reaper keep their art as it is: it holds no title.
 KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder",
         "hextris", "invaders", "six-and-seven", "highway-404", "prism-reaper"}
 
-# Artwork rows that hold no old title, top and bottom.
+# Rows of the old artwork that hold no big title, top and bottom.
 CROPS = {
-    "dark-room": (0, 108),
-    "hextris": (185, 430),
-    "invaders": (0, 96),
-    "six-and-seven": (0, 195),
-    "slay-the-web": (0, 162),
-    "underrun": (0, 165),
+    "dark-room": (305, 470),
+    "hextris": (180, 330),
+    "invaders": (222, 360),
+    "six-and-seven": (0, 118),
+    "slay-the-web": (312, 470),
+    "underrun": (315, 470),
 }
 
 FONT_CANDIDATES = [
@@ -183,6 +185,30 @@ def capture(page, url, raw):
     cdp.detach()
 
 
+def accent_of(slug):
+    """The card colour of a game, taken from the catalog page."""
+    page = ROOT / "play" / "index.html"
+    if not page.exists():
+        return (123, 140, 248)
+    html = page.read_text(encoding="utf-8", errors="ignore")
+    i = html.find("covers/%s.jpg" % slug)
+    found = re.findall(r"--c:(#[0-9a-fA-F]{6})", html[max(0, i - 1200):max(i, 0)])
+    if not found:
+        return (123, 140, 248)
+    h = found[-1][1:]
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def accent_tile(rgb):
+    """Fallback cover for art that is almost all black."""
+    im = Image.new("RGB", (SIDE, SIDE), (8, 9, 17))
+    glow = Image.new("RGB", (SIDE, SIDE), rgb)
+    mask = Image.new("L", (SIDE, SIDE), 0)
+    ImageDraw.Draw(mask).ellipse((-140, 20, 652, 700), fill=150)
+    im = Image.composite(glow, im, mask.filter(ImageFilter.GaussianBlur(120)))
+    return Image.blend(im, Image.new("RGB", (SIDE, SIDE)), 0.35)
+
+
 def art_mode():
     done = []
     for slug, (y0, y1) in CROPS.items():
@@ -191,8 +217,14 @@ def art_mode():
             print("missing", src)
             continue
         art = Image.open(src).convert("RGB")
+        side = min(y1 - y0, art.width)
+        cx, cy = art.width // 2, (y0 + y1) // 2
+        piece = art.crop((cx - side // 2, cy - side // 2, cx + side // 2, cy + side // 2))
+        if ImageStat.Stat(piece.convert("L")).mean[0] < 10:
+            print(slug, "art is black, using its card colour")
+            piece = accent_tile(accent_of(slug))
         tmp = OUT / (slug + ".raw.png")
-        art.crop((0, y0, art.width, y1)).save(tmp)
+        piece.save(tmp)
         title = next(g["title"] for g in GAMES if g["slug"] == slug)
         cover(tmp, OUT / (slug + ".jpg"), title)
         tmp.unlink(missing_ok=True)
