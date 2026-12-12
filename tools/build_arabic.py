@@ -114,6 +114,8 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .note a{color:#9fb0ff;text-decoration:underline}
 footer{margin-top:30px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:2}
 footer a{color:#9fb0ff}
+/* the genre row is a second menu: hide it on a phone */
+@media(max-width:900px){.gl{display:none}}
 @media(max-width:620px){
  .wrap{display:flex;flex-direction:column}
  .top{order:1}.hero{order:2}.tools{order:3}#list{order:4}.week{order:5}.note{order:6}footer{order:7}
