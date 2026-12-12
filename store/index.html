@@ -36,6 +36,18 @@
   .steps h3{margin:0 0 7px;font-size:17px}
   .steps p{margin:0;color:var(--muted);font-size:14.5px}
   .note{border-left:2px solid #4ed5ff;padding:2px 0 2px 16px;color:#aab4cf;font-size:14.5px;margin:22px 0 0}
+  /* first screen: one real product, so the store opens on an object and not on air */
+  .hero-store .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .heroart{display:block;text-decoration:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 34px 80px -46px rgba(90,80,220,.75);transition:transform .18s,border-color .18s}
+  .heroart:hover{transform:translateY(-2px);border-color:#2c3550}
+  .heroart img{width:100%;height:auto}
+  .heroart .cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;font-size:13px;color:#9aa6c4;border-top:1px solid var(--line)}
+  .heroart .cap b{color:#ffe6b8;font-weight:700;font-size:14px}
+  .promo-a{background:linear-gradient(90deg,#0d2b23,#0a1a2a);border-bottom:1px solid rgba(80,255,190,.22);color:#d8fff0}
+  .promo-b{background:linear-gradient(90deg,#2b1206,#1b0f2b);border-bottom:1px solid rgba(255,170,90,.28);color:#ffe9d2}
+  .promo-in{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;text-align:center}
+  @media(max-width:980px){.hero-store .wrap{grid-template-columns:1fr;gap:34px}.heroart{max-width:520px}}
+  @media(max-width:760px){.promo-in{padding:10px 0;font-size:13px;gap:8px}.hero.hero-store{padding:44px 0 38px}}
 </style>
 <script src="/assets/track.js" defer></script><style>
   /* The shop reads warmer than the studio: amber instead of cyan, so a page that
@@ -78,14 +90,20 @@
   </div>
 </header>
 <main>
-<div style="background:linear-gradient(90deg,#0d2b23,#0a1a2a);border-bottom:1px solid rgba(80,255,190,.22)"><div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;color:#d8fff0;text-align:center"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#5cffc0">Save 20%</b><span>on both kits with code <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(92,255,192,.15);padding:2px 8px;border-radius:6px;color:#a9ffdd">LAUNCH20</b> — Game Kit <s style="opacity:.55">$39</s> <b>$31.20</b> · Landing Kit <s style="opacity:.55">$29</s> <b>$23.20</b></span></div></div>
-<div data-launch hidden style="background:linear-gradient(90deg,#2b1206,#1b0f2b);border-bottom:1px solid rgba(255,170,90,.28)"><div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;color:#ffe9d2;text-align:center"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#ffb073">Launch price</b><span>Play Rejection List, $1.50 instead of $3, with code <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(255,176,115,.16);padding:2px 8px;border-radius:6px;color:#ffd0a3">FIRST10</b> — first 10 buyers, until 18 December.</span><a href="https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&amp;utm_source=mdnexa&amp;utm_medium=store&amp;utm_campaign=first10&amp;utm_content=store" style="color:#ffd0a3;font-weight:700">Buy it for $1.50 &rarr;</a></div></div>
-<section class="hero">
+<div class="promo-a"><div class="wrap promo-in"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#5cffc0">Save 20%</b><span>on both kits with code <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(92,255,192,.15);padding:2px 8px;border-radius:6px;color:#a9ffdd">LAUNCH20</b> — Game Kit <s style="opacity:.55">$39</s> <b>$31.20</b> · Landing Kit <s style="opacity:.55">$29</s> <b>$23.20</b></span></div></div>
+<div class="promo-b" data-launch hidden><div class="wrap promo-in"><b style="letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:#ffb073">Launch price</b><span>Play Rejection List, $1.50 instead of $3, with code <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(255,176,115,.16);padding:2px 8px;border-radius:6px;color:#ffd0a3">FIRST10</b> — first 10 buyers, until 18 December.</span><a href="https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&amp;utm_source=mdnexa&amp;utm_medium=store&amp;utm_campaign=first10&amp;utm_content=store" style="color:#ffd0a3;font-weight:700">Buy it for $1.50 &rarr;</a></div></div>
+<section class="hero hero-store">
   <div class="wrap">
-    <p class="eyebrow"><i></i>Store</p>
-    <h1 class="display">Small software,<br><em>sold honestly.</em></h1>
-    <p class="lead">Digital products from the same studio that ships the apps. One-time price, instant download, no subscription, no upsell on the way out. Everything here is source code you can read and change.</p>
-    <div class="trust"><span>One-time price</span><span>Instant download</span><span>30-day refund</span><span>Commercial licence</span></div>
+    <div>
+      <p class="eyebrow"><i></i>Store</p>
+      <h1 class="display">Small software,<br><em>sold honestly.</em></h1>
+      <p class="lead">Digital products from the same studio that ships the apps. One-time price, instant download, no subscription, no upsell on the way out. Everything here is source code you can read and change.</p>
+      <div class="trust"><span>One-time price</span><span>Instant download</span><span>30-day refund</span><span>Commercial licence</span></div>
+    </div>
+    <a class="heroart" href="#play-launch-kit" aria-label="Play Launch Kit, $19 — jump to the product">
+      <img src="/assets/covers/play-launch-kit.png" width="1280" height="720" alt="Play Launch Kit cover: a phone running an HTML5 lane game" decoding="async" fetchpriority="high">
+      <span class="cap"><span>Play Launch Kit &mdash; browser game to Android app</span><b>$19</b></span>
+    </a>
   </div>
 </section>
 
