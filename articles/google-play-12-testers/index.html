@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 testers, 14 days: the Play closed test that blocks new accounts</title>
+<meta name="description" content="A new personal Play account cannot publish until 12 testers stay opted in for 14 days. How the counter starts, what pauses it, and the order that saves two weeks.">
+<link rel="canonical" href="https://mdnexa.online/articles/google-play-12-testers/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-12-testers/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-12-testers/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/google-play-12-testers/">
+<meta property="og:title" content="12 testers, 14 days: the Play closed test that blocks new accounts">
+<meta property="og:description" content="How the 12-tester rule counts, what pauses it, and the order that saves two weeks.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script><script src="/assets/first10.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"12 testers, 14 days: the Play closed test that blocks new accounts","description":"A new personal Play account cannot publish until 12 testers stay opted in for 14 days. How the counter starts, what pauses it, and the order that saves two weeks.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","logo":{"@type":"ImageObject","url":"https://mdnexa.online/assets/icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mdnexa.online/articles/google-play-12-testers/"},"image":"https://mdnexa.online/assets/og-image.jpg"}</script>
+
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Android · 6 min · 12 December 2026</p>
+<h1 class="display">Twelve people,<br><em>fourteen days.</em></h1>
+<p class="lead">A new personal Play developer account cannot publish to production on the first day, however good the build is. Twelve testers have to stay opted in for fourteen days first. The rule is short, the counting is not, and most of the two weeks is lost before anyone notices the counter never started.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>The rule, in one paragraph</h2>
+<p>On a personal account created recently, a closed test with at least twelve testers, opted in continuously for at least fourteen days, is a requirement before you can apply for production access. The numbers are Google's, they have changed twice, and the screen in Play Console is the only authority — but the shape of the rule has been stable: twelve testers, fourteen days, continuous.</p>
+<p>Organisation accounts do not have the same gate. If you are publishing for a company with a verified organisation account, read the Play Console screen instead of this page; the fourteen-day wait is the personal-account path.</p>
+
+<h2>“Continuous” is the word that costs a week</h2>
+<p>The counter is not “twelve people ever installed it”. It is testers who are opted in on the day you apply, and they have to have been opted in for the whole window. Three ways it breaks, all of them silent:</p>
+<ul>
+<li><b>A tester opts out.</b> Someone taps the opt-out link in the email to tidy their inbox, and the count drops to eleven. The window does not pause; it restarts at the point where twelve are again continuously opted in.</li>
+<li><b>You add a thirteenth tester on day ten.</b> The new tester's day one is day ten, so the fourteen-day clock is now counted from the last of the twelve, not from your first install.</li>
+<li><b>The track changes.</b> A new closed track, or a new app, starts a new count.</li>
+</ul>
+<p>The practical version: get twelve opted in on day one, then do not touch the list until the counter is done. Every addition after that pushes the date out.</p>
+
+<h2>Start it before the build is ready</h2>
+<p>The test does not need the final build. It needs twelve people opted in and the app installable. So the order that saves two weeks is: create the app, upload a build that runs, open the closed track, collect twelve emails, and let the clock run while you finish the listing, the screenshots and the data-safety form. Those are exactly the things that take ten days anyway.</p>
+<p>Our own mistake was the other way round: we waited for a finished build, then started the test, then discovered the listing needed a week of its own. The two tasks do not depend on each other; only the calendar does.</p>
+
+<h2>Where the twelve come from</h2>
+<p>Twelve real people with a Google account, who will open an email and tap a link. Not twelve emails you own. In order of how quickly they answered for us:</p>
+<ul>
+<li>People who already asked you for the app.</li>
+<li>One post in a community where the app is on topic, with the plain sentence “I need twelve testers for a Play closed test, it takes one tap”.</li>
+<li>Other indie developers in the same position, trading a tester for a tester.</li>
+</ul>
+<p>Ask for the Google account email, add it to the tester list, and tell them one thing: do not opt out, even if they never open the app again. That sentence is the whole risk.</p>
+
+<h2>What “apply for production access” actually asks</h2>
+<p>When the counter is done, the console unlocks a short form: what the app does, who it is for, how the testers used it, and a few questions about the track. Answer it in plain sentences. The answers are read by a person, and a vague answer is the most common reason the application comes back.</p>
+<p>If your app is a wrapped browser game, read <a class="link" href="/articles/google-play-webview-rejection/">the four rejection reasons</a> before you apply, because the minimum-functionality question and the production-access form are reviewed by the same person in the same pass.</p>
+
+<h2>The fourteen days are a gift, not a delay</h2>
+<p>Once you stop resenting the wait, it is the only free fortnight you get with a real build in real hands. Twelve people who agreed to keep the app installed will tell you what breaks, if you ask them one question instead of ten. We asked “what did you try to do and could not?” — one answer changed the first screen.</p>
+<p>Use the time on the parts that are refused most often: the images, the listing text, and the data-safety form. The free <a class="link" href="/free/play-graphics/">Play Graphics Pack</a> covers the images at the exact sizes, and <a class="link" href="/products/play-rejections/">the Play Rejection List</a> covers the four messages a wrapped game gets back — $3, or $1.50 with code FIRST10 until 18 December.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/store/">Store</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/free/play-graphics/">Play Graphics Pack</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · kits on Gumroad.</span></div></div></footer>
+</body>
+</html>

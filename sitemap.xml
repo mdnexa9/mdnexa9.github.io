@@ -2364,4 +2364,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-feature-graphic-rejected/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-feature-graphic-rejected/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/articles/play-image-errors/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-image-errors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-image-errors/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/articles/google-play-12-testers/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-12-testers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-12-testers/"/>
+  </url>
 </urlset>

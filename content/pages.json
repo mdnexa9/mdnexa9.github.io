@@ -451,6 +451,30 @@
    "x_default": "en"
   },
   {
+   "key": "article-play-image-errors",
+   "lastmod": "2026-12-12",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8"
+   },
+   "alternates": {
+    "en": "/articles/play-image-errors/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "article-play-12-testers",
+   "lastmod": "2026-12-12",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8"
+   },
+   "alternates": {
+    "en": "/articles/google-play-12-testers/"
+   },
+   "x_default": "en"
+  },
+  {
    "key": "article-play-feature-graphic",
    "lastmod": "2026-12-12",
    "changefreq": "monthly",

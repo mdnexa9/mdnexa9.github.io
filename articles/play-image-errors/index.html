@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play upload errors: wrong dimensions, alpha channel, file too large</title>
+<meta name="description" content="The exact Play Console image errors: incorrect dimensions, alpha channel not allowed, image too large, screenshots refused. What each one means and the size that fixes it.">
+<link rel="canonical" href="https://mdnexa.online/articles/play-image-errors/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-image-errors/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-image-errors/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/play-image-errors/">
+<meta property="og:title" content="Play upload errors and the size that fixes each one">
+<meta property="og:description" content="Wrong dimensions, alpha channel, file too large: the error, the cause, the exact fix.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script><script src="/assets/first10.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Play upload errors and the size that fixes each one","description":"The exact Play Console image errors: incorrect dimensions, alpha channel not allowed, image too large, screenshots refused. What each one means and the size that fixes it.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","logo":{"@type":"ImageObject","url":"https://mdnexa.online/assets/icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mdnexa.online/articles/play-image-errors/"},"image":"https://mdnexa.online/assets/og-image.jpg"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Android · 5 min · 12 December 2026</p>
+<h1 class="display">The upload said<br><em>“incorrect dimensions”.</em></h1>
+<p class="lead">Play Console names the problem in four words and then stops. These are the six image errors we have hit, the cause behind each, and the exact numbers that fix them. If your file fails, the answer is in this table.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>The six errors, one by one</h2>
+<table>
+<tr><th>What you see</th><th>Why</th><th>The fix</th></tr>
+<tr><td>“Incorrect dimensions” on the app icon</td><td>The file is not exactly square, or not 512 px</td><td>Export 512 × 512, nothing else. A 1024 icon scaled down in the browser still carries its own rounding.</td></tr>
+<tr><td>“Incorrect dimensions” on the feature graphic</td><td>You made a 16:9 (1280 × 720) or a 1200 × 630</td><td>1024 × 500 exactly. It is 2.05:1, not 16:9.</td></tr>
+<tr><td>“Alpha channel not allowed”</td><td>The PNG has transparency, often after an editor export</td><td>Flatten onto a solid colour and export a 24-bit PNG or a JPEG. Transparent corners count as alpha.</td></tr>
+<tr><td>“Image is too large”</td><td>Over the size cap for that slot</td><td>Keep the store icon under 1 MB and screenshots under 8 MB each; a flat PNG at the correct size is normally 200–900 KB.</td></tr>
+<tr><td>Screenshot refused with no reason you can read</td><td>Ratio, not resolution: the long side is more than twice the short one</td><td>1080 × 2160 passes; 1080 × 2400 fails. Each side between 320 and 3840 px, and no alpha.</td></tr>
+<tr><td>Upload works, but the image looks cropped later</td><td>The feature graphic is reused as a video cover and in wide collections</td><td>Keep the words in the middle third and treat the left and right edges as expendable.</td></tr>
+</table>
+<p>The console message is short because the field only validates one thing at a time. When two things are wrong — say, the ratio and the alpha — you fix the first, upload again, and meet the second. That is why the same file appears to fail twice.</p>
+
+<h2>Screenshots: the arithmetic that saves an hour</h2>
+<p>A phone capture from a modern Android is often 1080 × 2400, which is 2.22:1 and outside the rule. Two ways out: crop the status bar and the navigation bar to reach 1080 × 2160, or re-capture in a viewport you control. Cropping is faster and loses nothing a buyer needs.</p>
+<p>Do not pad with transparency to reach a ratio. Padding adds an alpha channel and turns one clear error into a different, less clear one.</p>
+
+<h2>Why the icon is the exception</h2>
+<p>The 512 store icon is the only listing image that may keep transparency, and the only one where you should not draw your own rounded corners. Play masks it with its own radius and draws its own shadow. Two rounded corners read as a chipped edge, and two shadows read as a mistake at small sizes.</p>
+
+<h2>The icon inside the app is a different file</h2>
+<p>Five mipmap PNGs (48, 72, 96, 144, 192) go inside the APK, plus the adaptive icon at 108 dp with a 72 dp safe zone. None of them are uploaded to the console, and none of them can be the same 512 file: Android resamples at runtime, and every launcher shows a slightly different crop.</p>
+
+<h2>Fix all of it in one pass</h2>
+<p>The free <a class="link" href="/free/play-graphics/">Play Graphics Pack</a> is thirteen empty templates at exactly these sizes — icon, feature graphic, the five mipmaps, the adaptive icon with the safe zone drawn, and the web icons — so the first upload is the correct one. Free: the price box on Gumroad takes 0.</p>
+<p>If you already have the art, <a class="link" href="/tools/app-assets/">App Asset Forge</a> cuts every size from one square image in the browser, with nothing uploaded anywhere.</p>
+
+<h2>When the file is fine and the app is not</h2>
+<p>Images fail loudly. Apps fail quietly: a wrapped website with nothing of its own, a listing that describes something else, a data-safety form that disagrees with the code. The four messages we received, and the change that cleared each, are in <a class="link" href="/products/play-rejections/">the Play Rejection List</a> — $3, or $1.50 with code FIRST10 until 18 December. There is also a <a class="link" href="https://nexa1.gumroad.com/l/play-rejections-sample">free sample with the four sentences</a>, if you want to read them before paying.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/store/">Store</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/free/play-graphics/">Play Graphics Pack</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · kits on Gumroad.</span></div></div></footer>
+</body>
+</html>
