@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bitburner — play | MD Nexa</title>
 <meta name="description" content="Bitburner is the open-source programming game: write JavaScript, root servers, earn money and climb from script kiddie to the top of the net. Free in the browser, no install, saves on your device.">
@@ -233,13 +233,24 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .prot.off{display:none!important}
 
 
-.pshell{padding:0;gap:0;--chrome:0px}
-.pstage.bx{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none}
-.pstage.bx .bx-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#05060c}
-.pstage.bx{flex:1 1 auto}
-.pshell{flex:1 1 auto;min-height:0}
+/* arcade-full: the game owns the whole window */
+.playbody{height:100dvh;overflow:hidden;background:#04040c}
+.pshell{position:relative;flex:1 1 auto;min-height:0;padding:0;gap:0;display:block;background:#04040c}
+.pstage.bx{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;overflow:hidden}
+.pstage.bx .bx-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#04040c}
+.pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:10px;inset-inline-start:10px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(8,7,20,.6);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.5;transition:opacity .2s}
+.pfloat:hover{opacity:1;border-color:var(--a)}
+.pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
+.rot{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,4,12,.94);backdrop-filter:blur(6px);text-align:center}
+.rot.on{display:flex}
+.rot b{display:block;font-size:19px;margin:0 0 8px}
+.rot p{margin:0 auto 16px;max-width:300px;color:#b9b4da;font-size:14px;line-height:1.55}
+.rot .ic{font-size:38px;line-height:1;transform:rotate(90deg);color:var(--a);margin:0 0 12px}
+.rot .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rot button{font:inherit;font-weight:750;border-radius:999px;padding:12px 20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1f9;cursor:pointer}
+.rot button.go{border:0;background:linear-gradient(96deg,var(--a),var(--b));color:#050311}
 </style>
-<script src="/assets/track.js" defer></script></head>
+</head>
 <body class="playbody wide" style="--a:#4ade80;--b:#1e3a5f">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
@@ -251,11 +262,20 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   </div>
 </div>
 
-<div class="pshell">
+<div class="pshell" id="shell">
   <div class="pstage bx">
     <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
-    <iframe class="bx-frame" src="/play/bitburner/game/index.html" title="Bitburner" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
+    <iframe class="bx-frame" id="frame" src="/play/bitburner/game/index.html" title="Bitburner" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
+  </div>
+</div>
+
+<div class="rot" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
+  <div>
+    <div class="ic" aria-hidden="true">▭</div>
+    <b id="rot-t">Turn the phone sideways</b>
+    <p>Bitburner is a wide game. Turn the phone for the full screen, or press Fullscreen.</p>
+    <div class="row"><button class="go" id="rot-fs" type="button">Fullscreen</button><button id="rot-x" type="button">Play anyway</button></div>
   </div>
 </div>
 
@@ -268,8 +288,20 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   var v=st.querySelector('.pload');
   var off=function(){if(!v)return;v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
   if(f){f.addEventListener('load',function(){setTimeout(off,600)});setTimeout(off,40000);}
-  var fs=document.getElementById('fs'),shell=document.querySelector('.pshell');
-  if(fs&&shell&&shell.requestFullscreen){fs.addEventListener('click',function(){document.fullscreenElement?document.exitFullscreen():shell.requestFullscreen().catch(function(){})})}
+  var fs=document.getElementById('fs'),shell=document.getElementById('shell');
+  function togglefs(){if(!shell)return;if(document.fullscreenElement){document.exitFullscreen();return}if(shell.requestFullscreen){shell.requestFullscreen().catch(function(){})}}
+  if(fs){fs.addEventListener('click',togglefs)}
+  var rot=document.getElementById('rot'),skip=false;
+  try{skip=sessionStorage.getItem('nowide')==='1'}catch(e){}
+  function widecheck(){if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}
+  var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
+  function hide(){skip=true;try{sessionStorage.setItem('nowide','1')}catch(e){}rot.classList.remove('on')}
+  if(rfs){rfs.addEventListener('click',function(){hide();togglefs()})}
+  if(rx){rx.addEventListener('click',hide)}
+  widecheck();
+  addEventListener('resize',widecheck);
+  addEventListener('orientationchange',function(){setTimeout(widecheck,200)});
+  document.addEventListener('fullscreenchange',widecheck);
   var re=document.getElementById('re');
   if(re&&f){re.addEventListener('click',function(){f.src=f.src;}) }
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.fullscreenElement)location.href='/play/';});

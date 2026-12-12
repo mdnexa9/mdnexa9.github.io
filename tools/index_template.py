@@ -179,11 +179,9 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 .group-head h2{{font-size:12.5px;letter-spacing:.12em}}
 .grid{{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:11px;padding:0 0 8px;scroll-snap-type:x proximity;scrollbar-width:none}}
 .grid::-webkit-scrollbar{{display:none}}
-.card{{flex:0 0 190px;scroll-snap-align:start;border-radius:15px}}
-.card .d{{display:none!important}}
-.card h3{{font-size:14px;line-height:1.35}}
-.card .meta{{font-size:9px}}
-.card .body{{padding:9px 11px 10px;gap:3px}}
+.card{{flex:0 0 176px;scroll-snap-align:start;border-radius:15px}}
+.card h3{{font-size:13px;padding-top:7px}}
+@media(max-width:620px){{.card{{flex:0 0 138px}}.card h3{{font-size:12px}}}}
 .cover{{aspect-ratio:1/1}}
 .cover .playbtn{{opacity:1;transform:none;font-size:11px;padding:5px 11px;bottom:8px}}
 .spot-row .spot{{width:200px}}
@@ -199,6 +197,24 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 .gl a{{border:0;background:none;padding:0;color:#9fb0ff}}
 .gl b{{color:#6f7a96}}
 .stats{{margin:26px 0 0;justify-content:center}}
+
+/* Clean tiles: the cover is the whole card, the name sits under it. */
+.card{{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;gap:0}}
+.card:hover{{box-shadow:none!important;transform:none!important}}
+.card .cover{{border-radius:15px;border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 26px -18px #000;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;background:#0d1220}}
+.card:hover .cover,.card:focus-within .cover{{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 18px 34px -20px var(--c)}}
+.card:hover .cover img{{transform:scale(1.04)}}
+.cover:after{{display:none}}
+.card .go{{position:absolute;z-index:3;inset-inline-end:9px;bottom:9px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#05060c;background:rgba(238,241,249,.94);opacity:0;transform:translateY(5px);transition:opacity .16s,transform .16s}}
+.card:hover .go,.card:focus-within .go{{opacity:1;transform:none}}
+.card h3{{padding:9px 2px 0;margin:0;font-size:14px;line-height:1.3;font-weight:650;letter-spacing:-.01em;color:#e9eefb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}}
+.card h3 a:hover{{color:var(--c)}}
+.card .body,.card .badge,.card .pill,.card .playbtn,.card .meta,.card .d{{display:none!important}}
+.card .ph{{font-size:42px}}
+.grid{{gap:12px}}
+.group-head h2{{font-size:13px;letter-spacing:.13em}}
+.group-head h2 a:hover{{color:#fff}}
+@media(hover:none){{.card .go{{display:none}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>
