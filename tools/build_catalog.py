@@ -146,7 +146,7 @@ def main():
              f'<div class="stat"><b>0</b><span>installs</span></div>\n'
              f'<div class="stat"><b>1</b><span>tap to play</span></div>\n'
              f'</div>')
-    body_sections = sections[0] + "\n\n" + stats + "\n\n" + "\n\n".join(sections[1:])
+    body_sections = "\n\n".join(sections) + "\n\n" + stats
     page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
                            genres=genre_row,
                            sections=body_sections, spot=spot,
