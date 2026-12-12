@@ -16,16 +16,20 @@ message; the store page says "18 of ours / 88 by other authors".
 
 | # | Recipient | Who they are | Angle used | Sent | Follow up |
 | --- | --- | --- | --- | --- | --- |
-| 1 | info@rageh.net | راجح — B2B digital marketing, Saudi | clients' sites need something interactive, not another ad | 2026-12-08 | 2026-12-11 |
-| 2 | info@wemarketing4u.com | WeMarketing4U — Egypt + Gulf, 2000+ clients | a product they can resell with a margin | 2026-12-08 | 2026-12-11 |
-| 3 | ksa@birnanbrond.com | ABC Birnan & Brond — Jeddah, film + branding | a game is played, a film is watched | 2026-12-08 | 2026-12-11 |
-| 4 | Info@masaragency.sa | مسار — Riyadh/Oman, CRO + SEO | session time and return rate | 2026-12-08 | 2026-12-11 |
-| 5 | iqla3.agency@gmail.com | إقلاع — Riyadh, web development | instead of building a game from scratch | 2026-12-08 | 2026-12-11 |
+| 1 | info@rageh.net | راجح — B2B digital marketing, Saudi | clients' sites need something interactive, not another ad | 2026-12-08, follow-up 2026-12-11 | closed after follow-up |
+| 2 | info@wemarketing4u.com | WeMarketing4U — Egypt + Gulf, 2000+ clients | a product they can resell with a margin | 2026-12-08, follow-up 2026-12-11 | closed after follow-up |
+| 3 | ksa@birnanbrond.com | ABC Birnan & Brond — Jeddah, film + branding | a game is played, a film is watched | 2026-12-08, follow-up 2026-12-11 | closed after follow-up |
+| 4 | Info@masaragency.sa | مسار — Riyadh/Oman, CRO + SEO | session time and return rate | 2026-12-08, follow-up 2026-12-11 | closed after follow-up |
+| 5 | iqla3.agency@gmail.com | إقلاع — Riyadh, web development | instead of building a game from scratch | 2026-12-08, follow-up 2026-12-11 | closed after follow-up |
 | 6 | scaleup867@gmail.com | ScaleUp — Riyadh, growth | interactive content that measures itself | 2026-12-08 | 2026-12-11 |
 | 7 | info@mubtaker.sa | مُبتكر — Riyadh, stores + branding | a campaign game instead of another banner | 2026-12-08 | 2026-12-11 |
 | 8 | marketing@eclipseadagency.com | Eclipse — Riyadh, campaigns + video | campaign format that runs in the browser, no app | 2026-12-08 | 2026-12-11 |
 | 9 | info@almadaragency.com | المدار — Jeddah, premium web | luxury = less friction: no signup, no download | 2026-12-08 | 2026-12-11 |
 | 10 | support@gamepix.com | GamePix — HTML5 portal | one game submitted, plus 107 licensable | 2026-12-08 | 2026-12-18 |
+
+Follow-up round 2026-12-11 (all sent from mdnexa9@gmail.com, three lines, same angle plus the demo offer):
+`1a265ce3169e1bc1` راجح, `1a265ce3601c19c6` WeMarketing4U, `1a265ce34f9f7437` Birnan & Brond,
+`1a265ce3339d8223` مسار, `1a265ce3095c38bf` إقلاع. One follow-up only: no third message to these five.
 
 Gmail message ids: `1a255ace2dd8e5b2`, `1a255ace3aa6ab2b`, `1a255acf180dff53`,
 `1a255ace25581cfb`, `1a255ace20b0f30b`, `1a255ace3db8efaa`, `1a255ace2b8842b5`,
