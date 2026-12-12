@@ -15,7 +15,11 @@ import sys
 import time
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
-from playwright.sync_api import sync_playwright
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # art mode needs Pillow only
+    sync_playwright = None
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GAMES = json.loads((ROOT / "play" / "games.json").read_text(encoding="utf-8"))
@@ -187,9 +191,8 @@ def art_mode():
             print("missing", src)
             continue
         art = Image.open(src).convert("RGB")
-        strip = art.crop((0, y0, art.width, y1))
         tmp = OUT / (slug + ".raw.png")
-        strip.save(tmp)
+        art.crop((0, y0, art.width, y1)).save(tmp)
         title = next(g["title"] for g in GAMES if g["slug"] == slug)
         cover(tmp, OUT / (slug + ".jpg"), title)
         tmp.unlink(missing_ok=True)
@@ -254,9 +257,8 @@ def capture_mode():
             title = next(g["title"] for g in GAMES if g["slug"] == slug)
             badge(OUT / (slug + ".jpg"), title)
 
-    if new_style:
-        prev = set()
         mf = OUT / "manifest.json"
+        prev = set()
         if mf.exists():
             prev = set(json.loads(mf.read_text(encoding="utf-8")).get("screenshots", []))
         mf.write_text(json.dumps({"screenshots": sorted(prev | set(ok)),
