@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data safety for a WebView app: every host is a line</title>
+<meta name="description" content="Google Play's Data safety form for a wrapped web app: which network hosts count, what to declare when the page loads a font CDN, and the four answers that get the section rejected.">
+<link rel="canonical" href="https://mdnexa.online/articles/play-data-safety-webview/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-data-safety-webview/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-data-safety-webview/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/play-data-safety-webview/">
+<meta property="og:title" content="Data safety for a WebView app: every host is a line">
+<meta property="og:description" content="Which hosts count, what to declare, and the four answers that get the section rejected.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script><script src="/assets/first10.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Data safety for a WebView app: every host is a line","description":"Google Play's Data safety form for a wrapped web app: which network hosts count, what to declare when the page loads a font CDN, and the four answers that get the section rejected.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","logo":{"@type":"ImageObject","url":"https://mdnexa.online/assets/icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mdnexa.online/articles/play-data-safety-webview/"},"image":"https://mdnexa.online/assets/og-image.jpg"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Android · 6 min · 12 December 2026</p>
+<h1 class="display">The form says<br><em>what the page does.</em></h1>
+<p class="lead">A wrapped website is still a data collector if the site loads a font, an image or an analytics script from somewhere else. Play's Data safety section asks about that traffic, and the only honest answer comes from the network panel — not from memory.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>Start with the network panel, not the form</h2>
+<p>Open the build on a phone, open DevTools on the desktop copy of the same page, and look at every request. Each distinct host is a place where a visitor's IP address, and often more, leaves the device. The form asks you to declare that traffic by category: approximate location, device IDs, app activity, files, and so on.</p>
+<p>Our own list, on a page we thought was offline: the app's own host, a font CDN, the analytics counter, and the ad network. Four lines. The page looked like one.</p>
+
+<h2>The four answers that get the section refused</h2>
+<ul>
+<li><b>“This app collects no data”</b> when the page loads anything from another domain. One CDN reference makes it false.</li>
+<li><b>Declaring collection but not “shared”</b> for a network that receives the data as a service. If a third party sees it, it is shared.</li>
+<li><b>Saying data is encrypted in transit</b> while one request in the panel is plain <code>http://</code>. One line is enough to make the statement wrong.</li>
+<li><b>Declaring a deletion route that does not exist.</b> If you promise a way to delete, the answer has to name a real path — an email address is acceptable, an empty promise is not.</li>
+</ul>
+
+<h2>What a WebView changes, and what it does not</h2>
+<p>It changes nothing about the policy. The wrapper is your app; the page inside it is your app's behaviour. What it does change is how easy it is to check: a hosted page can change after review without a new build, which is exactly why the reviewers ask for the hosts rather than the code.</p>
+<p>Two practical consequences. First, every asset the page needs should be served from the same host, so the declaration stays short and true. Second, if the page makes no request at all when offline, say that — it is the same fact that clears the minimum-functionality review.</p>
+
+<h2>The form in the order we fill it</h2>
+<ol>
+<li>List the hosts from the network panel.</li>
+<li>For each one, write the category of data it can see, using the form's own words.</li>
+<li>Mark “collected” and “shared” separately, and be generous about “shared”.</li>
+<li>Answer the security questions from what the panel shows, not what the plan says.</li>
+<li>Read the summary page as a visitor would, then submit.</li>
+</ol>
+<p>It takes twenty minutes when the list is written down, and a week when it is not. The list belongs next to the build, updated with it.</p>
+
+<h2>When the section is right and the app still comes back</h2>
+<p>The four messages we received for a wrapped browser game, the policy sentence behind each, and the change that cleared it are in <a class="link" href="/products/play-rejections/">the Play Rejection List</a> — $3, or $1.50 with code FIRST10 until 18 December. The four sentences alone are a <a class="link" href="https://nexa1.gumroad.com/l/play-rejections-sample">free sample</a>.</p>
+<p>If the images are next: the free <a class="link" href="/free/play-graphics/">Play Graphics Pack</a> has every size as an empty template, and <a class="link" href="/articles/play-image-errors/">the six upload errors</a> name the fix for each one.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/store/">Store</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/free/play-graphics/">Play Graphics Pack</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · kits on Gumroad.</span></div></div></footer>
+</body>
+</html>
