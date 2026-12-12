@@ -46,6 +46,19 @@
   .pick em{margin-inline-start:auto;font-style:normal;font-weight:700;font-size:15px}
   @media(max-width:520px){.pick em{margin-inline-start:0}}
   .note{border-inline-start:2px solid #4ed5ff;padding:2px 16px 2px 0;color:#aab4cf;font-size:14.5px;margin:22px 0 0}
+  /* الشاشة الأولى: منتج حقيقي، لا فراغ */
+  .hero-store .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .heroart{display:block;text-decoration:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 34px 80px -46px rgba(90,80,220,.75);transition:transform .18s,border-color .18s}
+  .heroart:hover{transform:translateY(-2px);border-color:#2c3550}
+  .heroart img{width:100%;height:auto}
+  .heroart .cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;font-size:13px;color:#9aa6c4;border-top:1px solid var(--line)}
+  .heroart .cap b{color:#ffe6b8;font-weight:700;font-size:14px}
+  .promo-a{background:linear-gradient(90deg,#0a1a2a,#0d2b23);border-bottom:1px solid rgba(80,255,190,.22);color:#d8fff0}
+  .promo-b{background:linear-gradient(90deg,#2b1206,#1b0f2b);border-bottom:1px solid rgba(255,170,90,.28);color:#ffe9d2}
+  .promo-in{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;text-align:center}
+  @media(max-width:980px){.hero-store .wrap{grid-template-columns:1fr;gap:34px}.heroart{max-width:520px}}
+  @media(max-width:760px){.promo-in{padding:10px 0;font-size:13px;gap:8px}.hero.hero-store{padding:44px 0 38px}}
+  @media(max-width:600px){.promo-a{display:none}}
 </style>
 <script src="/assets/track.js" defer></script><style>
   /* المتجر أدفأ من الاستوديو: كهرمان بدل السيان، حتى لا تبدو صفحة الطلب كصفحة الشركة. */
@@ -76,17 +89,23 @@
   </div>
 </header>
 <main>
-<div style="background:linear-gradient(90deg,#0a1a2a,#0d2b23);border-bottom:1px solid rgba(80,255,190,.22)"><div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;color:#d8fff0;text-align:center"><b style="letter-spacing:.1em;font-size:11px;color:#5cffc0">خصم ثابت</b><span>20٪ على الحزمتين بكود <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(92,255,192,.15);padding:2px 8px;border-radius:6px;color:#a9ffdd">LAUNCH20</b> — حزمة الألعاب <s style="opacity:.55">39 دولاراً</s> <b>31.20</b> · صفحات الهبوط <s style="opacity:.55">29 دولاراً</s> <b>23.20</b></span></div></div>
-<section class="hero">
+<div class="promo-a"><div class="wrap promo-in"><b style="letter-spacing:.1em;font-size:11px;color:#5cffc0">خصم ثابت</b><span>20٪ على الحزمتين بكود <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(92,255,192,.15);padding:2px 8px;border-radius:6px;color:#a9ffdd">LAUNCH20</b> — حزمة الألعاب <s style="opacity:.55">39 دولاراً</s> <b>31.20</b> · صفحات الهبوط <s style="opacity:.55">29 دولاراً</s> <b>23.20</b></span></div></div>
+<section class="hero hero-store">
   <div class="wrap">
-    <p class="eyebrow"><i></i>المتجر</p>
-    <h1 class="display">برمجيات صغيرة،<br><em>تُباع بصدق.</em></h1>
-    <p class="lead">منتجات رقمية من نفس الاستوديو الذي يُصدر التطبيقات. دفعة واحدة، تحميل فوري، بلا اشتراك وبلا إضافات في اللحظة الأخيرة. كل ما هنا كود مصدر تستطيع قراءته وتعديله — سبعة ملفات، أحدها مجاني بالكامل.</p>
-    <div class="trust"><span>دفعة واحدة</span><span>تحميل فوري</span><span>استرجاع 30 يوماً</span><span>ترخيص تجاري</span></div>
+    <div>
+      <p class="eyebrow"><i></i>المتجر</p>
+      <h1 class="display">برمجيات صغيرة،<br><em>تُباع بصدق.</em></h1>
+      <p class="lead">منتجات رقمية من نفس الاستوديو الذي يُصدر التطبيقات. دفعة واحدة، تحميل فوري، بلا اشتراك وبلا إضافات في اللحظة الأخيرة. كل ما هنا كود مصدر تستطيع قراءته وتعديله — سبعة ملفات، أحدها مجاني بالكامل.</p>
+      <div class="trust"><span>دفعة واحدة</span><span>تحميل فوري</span><span>استرجاع 30 يوماً</span><span>ترخيص تجاري</span></div>
+    </div>
+    <a class="heroart" href="#play-launch-kit" aria-label="حزمة إطلاق اللعبة، ١٩ دولاراً — انتقل إلى المنتج">
+      <img src="/assets/covers/play-launch-kit.png" width="1280" height="720" alt="غلاف حزمة إطلاق اللعبة: هاتف يشغّل لعبة مسارات" decoding="async" fetchpriority="high">
+      <span class="cap"><span>حزمة إطلاق اللعبة — من المتصفح إلى تطبيق أندرويد</span><b>19 $</b></span>
+    </a>
   </div>
 </section>
 
-<div data-launch hidden style="background:linear-gradient(90deg,#2b1206,#1b0f2b);border-bottom:1px solid rgba(255,170,90,.28)"><div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 0;font-size:14px;color:#ffe9d2;text-align:center"><b style="letter-spacing:.1em;font-size:11px;color:#ffb073">سعر الإطلاق</b><span>قائمة رفض Play بـ١٫٥ دولار بدل ٣، بالكود <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(255,176,115,.16);padding:2px 8px;border-radius:6px;color:#ffd0a3">FIRST10</b> — لأول ١٠ مشترين، حتى ١٨ ديسمبر.</span><a href="https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&amp;utm_source=mdnexa&amp;utm_medium=store&amp;utm_campaign=first10&amp;utm_content=ar-store" style="color:#ffd0a3;font-weight:700">اشترها بـ١٫٥ دولار &larr;</a></div></div>
+<div class="promo-b" data-launch hidden><div class="wrap promo-in"><b style="letter-spacing:.1em;font-size:11px;color:#ffb073">سعر الإطلاق</b><span>قائمة رفض Play بـ١٫٥ دولار بدل ٣، بالكود <b style="font-family:ui-monospace,Menlo,monospace;background:rgba(255,176,115,.16);padding:2px 8px;border-radius:6px;color:#ffd0a3">FIRST10</b> — لأول ١٠ مشترين، حتى ١٨ ديسمبر.</span><a href="https://nexa1.gumroad.com/l/play-rejections?code=FIRST10&amp;utm_source=mdnexa&amp;utm_medium=store&amp;utm_campaign=first10&amp;utm_content=ar-store" style="color:#ffd0a3;font-weight:700">اشترها بـ١٫٥ دولار &larr;</a></div></div>
 
 <section class="blk" id="which" style="padding-top:0">
   <div class="wrap">
