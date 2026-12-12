@@ -30,6 +30,25 @@ sys.path.insert(0, str(ROOT / "arcade_games"))
 from genres import CATS as GENRE_CATS  # noqa: E402
 from i18n_ar import GAMES as AR_GAMES, GENRES  # noqa: E402
 
+from build_catalog import ALIASES  # noqa: E402  same alias table as the English page
+
+# Arabic names people search for. Kept here, next to the other Arabic copy.
+AR_ALIAS = {
+    "block-out": "تتريس مكعبات",
+    "blockrain": "تتريس مكعبات",
+    "hextris": "تتريس سداسي",
+    "solitaire": "سوليتير ورق كوتشينة",
+    "mahjong-solitaire": "ماهجونج سوليتير",
+    "chess": "شطرنج",
+    "draughts": "ضامة",
+    "snakes": "ثعبان",
+    "voxelcraft": "ماين كرافت مكعبات بناء",
+    "invaders": "غزاة الفضاء",
+    "2048": "٢٠٤٨ دمج أرقام",
+    "bubble-shooter": "فقاعات",
+    "classic-pool": "بلياردو بليارد",
+}
+
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
         "'IBM Plex Sans Arabic',Arial,sans-serif")
 
@@ -95,6 +114,16 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .note a{color:#9fb0ff;text-decoration:underline}
 footer{margin-top:30px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:2}
 footer a{color:#9fb0ff}
+@media(max-width:620px){
+ .wrap{display:flex;flex-direction:column}
+ .top{order:1}.hero{order:2}.tools{order:3}#list{order:4}.week{order:5}.note{order:6}footer{order:7}
+ .hero{padding:20px 16px 18px;border-radius:18px}
+ h1{font-size:26px}
+ .lead{font-size:14px}
+ .xp{display:none}
+ .cta{margin-top:14px}.cta a{padding:10px 16px;font-size:13px}
+}
+
 /* game page */
 .crumbs{display:flex;gap:9px;flex-wrap:wrap;font-size:12.5px;color:#817da6;margin:0 0 18px}
 .crumbs a:hover{color:var(--a)}
@@ -153,7 +182,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -176,7 +205,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <style>{CSS}</style>
 {blocks}
-</head>"""
+<script src="/assets/track.js" defer></script></head>"""
 
 
 def index_page(rows):
@@ -189,10 +218,17 @@ def index_page(rows):
     def card(g):
         ar = AR_GAMES[g["slug"]]
         name, blurb = ar[0], ar[1]
-        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb)}" data-cat="{g['category']}">
+        alias = ALIASES.get(g['slug'], '') + ' ' + AR_ALIAS.get(g['slug'], '')
+        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}">
 <a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
 <div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3><p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
 
+    stats = ('<div class="stats">'
+             '<div class="stat"><b>%d</b><span>لعبة</span></div>'
+             '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
+             '<div class="stat"><b>0</b><span>تحميل</span></div>'
+             '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
+             '</div>') % (total, len(cats))
     sections = []
     for k in cats:
         group = sorted((g for g in rows if g["category"] == k), key=lambda g: -g["score"])
@@ -200,6 +236,7 @@ def index_page(rows):
             '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
             '<span>%s</span></div><div class="grid">%s</div></section>'
             % (k, GENRE_CATS[k][0], GENRES[k], ar_count(len(group)), "".join(card(g) for g in group)))
+    body = sections[0] + stats + "".join(sections[1:])
     genre_row = "".join(
         '<a href="/ar/play/%s/">%s <b>%d</b></a>'
         % (GENRE_CATS[k][0], GENRES[k], sum(1 for g in rows if g["category"] == k))
@@ -247,12 +284,6 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <h1>{total} لعبة.<br><span>بدون أي تحميل.</span></h1>
 <p class="lead">كل لعبة هنا مبنية عندنا وتعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
 افتح أي لعبة وتلعب في ثانية — على الجوال أو الكمبيوتر. الصفحات كلها بالعربية، وكل لعبة لها شرحها وطريقة لعبها.</p>
-<div class="stats">
-<div class="stat"><b>{total}</b><span>لعبة</span></div>
-<div class="stat"><b>{len(cats)}</b><span>تصنيف</span></div>
-<div class="stat"><b>0</b><span>تحميل</span></div>
-<div class="stat"><b>1</b><span>نقرة للعب</span></div>
-</div>
 <div class="cta"><a class="go" href="#games">ابدأ اللعب الآن</a><a class="alt" href="/ar/play/kalima/">جرّب لعبة الكلمات العربية</a></div>
 <div class="xp" data-xp></div>
 </header>
@@ -268,8 +299,8 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
 </div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
 
-<div id="list">{''.join(sections)}</div>
-<p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل».</p>
+<div id="list">{body}</div>
+<p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
 
 <p class="note"><b>كيف يعمل الأركيد.</b> كل لعبة هنا من تطوير MD Nexa وتُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
 أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة، حتى لا تتفوق لعبة على أخرى لمجرد أنها تعطي أرقامًا أكبر.
@@ -279,7 +310,38 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 </main>
 <script>
 (function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),empty=document.getElementById('empty'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
-function render(){{var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(el){{var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').toLowerCase().indexOf(t)>-1);el.hidden=!ok;if(ok)n++;}});groups.forEach(function(g){{g.hidden=g.querySelectorAll('.card:not([hidden])').length===0;}});empty.hidden=n>0;}};
+function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
+function close(t,hay){{
+  if(hay.indexOf(t)>-1)return 1;
+  if(t.length>=3&&hay.indexOf(t.substr(0,3))>-1)return .7;
+  var g=grams(t),h=grams(hay),hit=0,k,n=0;
+  for(k in g){{n++;if(h[k])hit++;}}
+  return n?hit/n:0;
+}}
+function render(){{
+  var t=q.value.trim().toLowerCase(),n=0,near=[];
+  cards.forEach(function(el){{
+    var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').toLowerCase().indexOf(t)>-1);
+    el.hidden=!ok;if(ok)n++;
+  }});
+  if(!n&&t){{
+    cards.forEach(function(el){{
+      if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
+      var hay=(el.getAttribute('data-name')||'').toLowerCase();
+      if(close(t,hay)>=.45)near.push([close(t,hay),el]);
+    }});
+    near.sort(function(a,b){{return b[0]-a[0];}});
+    near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
+  }}
+  groups.forEach(function(g){{g.hidden=g.querySelectorAll('.card:not([hidden])').length===0;}});
+  if(near.length){{
+    empty.hidden=false;
+    empty.firstChild.nodeValue='لا يوجد تطابق تام لـ«'+t+'» — أقرب الألعاب:';
+  }}else{{
+    empty.hidden=n>0;
+    empty.firstChild.nodeValue='لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». ';
+  }}
+}};
 q.addEventListener('input',render);chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});render();}})();
 </script>
 {week_script}
