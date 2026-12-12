@@ -320,7 +320,7 @@ def capture_mode():
         dst = OUT / (slug + ".jpg")
         if slug in KEEP:
             continue
-        if not new_style and not weak and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
+        if MODE != "all" and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
             continue
         url = g["url"]
         if url.startswith("/"):
