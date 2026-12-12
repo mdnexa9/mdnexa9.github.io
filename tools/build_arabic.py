@@ -126,6 +126,39 @@ footer a{color:#9fb0ff}
  .cta{margin-top:14px}.cta a{padding:10px 16px;font-size:13px}
 }
 
+
+/* Arcade look: rows of big tiles, one after the other. */
+.wrap{display:flex;flex-direction:column}
+.top{order:1}.hero{order:2}.tools{order:3}#games{order:4}#list{order:4}
+.week{order:5}.spot-row{order:6}.note{order:7}#empty{order:4}footer{order:8}
+.hero{padding:16px 18px;border-radius:18px}
+.hero .eyebrow{margin:0 0 6px}
+h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
+.hero .lead,.hero .stats,.hero .xp,.hero-art{display:none!important}
+.hero .cta{margin:12px 0 0}
+.hero .cta a{padding:9px 16px;font-size:13px}
+.tools{margin-top:14px}
+.group{margin:20px 0 0}
+.group-head{padding-bottom:7px;margin:0 0 10px}
+.group-head h2{font-size:12.5px;letter-spacing:.12em}
+.grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:11px;padding:0 0 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.card{flex:0 0 190px;scroll-snap-align:start;border-radius:15px}
+.card .d{display:none!important}
+.card h3{font-size:14px;line-height:1.35}
+.card .meta{font-size:9px}
+.card .body{padding:9px 11px 10px;gap:3px}
+.cover{aspect-ratio:1/1}
+.cover .playbtn{opacity:1;transform:none;font-size:11px;padding:5px 11px;bottom:8px}
+.spot-row .spot{width:200px}
+@media(max-width:620px){
+ .card{flex:0 0 150px}
+ .card h3{font-size:12.5px}
+ .group-head h2{font-size:11.5px}
+ .hero{padding:14px 14px}
+ h1{font-size:20px!important}
+}
+
 /* game page */
 .crumbs{display:flex;gap:9px;flex-wrap:wrap;font-size:12.5px;color:#817da6;margin:0 0 18px}
 .crumbs a:hover{color:var(--a)}
