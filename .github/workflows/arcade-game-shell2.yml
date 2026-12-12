@@ -1,0 +1,25 @@
+name: Game shell 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 .github/scripts/game_shell2.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add play/clumsy-bird
+          git commit -m "Clumsy Bird: canvas fills the window" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
