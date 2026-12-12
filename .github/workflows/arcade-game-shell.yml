@@ -1,0 +1,67 @@
+name: Game shell
+# Make the imported games fill the frame: no stretch, no debug chrome.
+on:
+  workflow_dispatch:
+pouvoir: {}
+permissions:
+  contents: write
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch the game pages
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          BLOCKS = {
+            "play/tower-ascent/game/index.html": """<style>
+          /* arcade-shell-2 */
+          html,body{margin:0;height:100%;overflow:hidden;background:#04040c}
+          #tower{position:fixed;inset:0;width:100vw;height:100vh;margin:0;border:0}
+          #canvas{width:100%;height:100%;object-fit:contain;display:block}
+          #instructions{display:none!important}
+          body>div:not(#tower){display:none!important}
+          </style>
+          </head>""",
+            "play/watchtower/game/index.html": """<style>
+          /* arcade-shell-2 */
+          html,body{margin:0;height:100%;overflow:hidden;background:#0d2a3a}
+          #wrapper{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;margin:0}
+          #td-wrapper{padding:0;background:none;text-align:center}
+          h1,#td-loading,#about{display:none!important}
+          #td-board canvas{max-width:100vw;max-height:100vh;width:auto;height:auto;border:0}
+          </style>
+          </head>""",
+            "play/clumsy-bird/game/index.html": """<style>
+          /* arcade-shell-2 */
+          html,body{margin:0;height:100%;overflow:hidden;background:#0099cc}
+          #screen{position:fixed;inset:0;width:100vw;height:100vh;margin:0}
+          #screen canvas{margin:auto;max-width:100%;max-height:100%}
+          </style>
+          </head>""",
+          }
+          for path, block in BLOCKS.items():
+              p = pathlib.Path(path)
+              s = p.read_text(encoding="utf-8", errors="ignore")
+              if "arcade-shell-2" in s:
+                  print("skip", path)
+                  continue
+              assert "</head>" in s, path
+              p.write_text(s.replace("</head>", block, 1), encoding="utf-8")
+              print("patched", path)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add play
+          git commit -m "Game pages: fill the frame, hide the debug meter" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
