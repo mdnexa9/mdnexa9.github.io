@@ -1,11 +1,20 @@
 name: Arcade in-game covers 2026
 
-# Manual only. Opens every arcade game on the live site in headless Chromium,
+# Manual only. Opens the arcade games on the live site in headless Chromium,
 # screenshots the running game and builds a store-style cover from it.
-# Games that cannot be captured keep their current cover.
+#
+# mode=old-design  recapture only the games still on the old cover design
+# mode=all         recapture every game
+# mode=art         rebuild the six games that have no usable game screen from
+#                  their own artwork, cropped above the old big title
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "old-design, all or art"
+        required: false
+        default: "old-design"
 
 permissions:
   contents: write
@@ -26,14 +35,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install browser and image tools
+        if: ${{ github.event.inputs.mode != 'art' }}
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
           pip install playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Capture every game and build its cover
+      - name: Install image tools
+        if: ${{ github.event.inputs.mode == 'art' }}
+        run: pip install pillow
+      - name: Take the old artwork out of git
+        if: ${{ github.event.inputs.mode == 'art' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/art
+          git archive 091573cf play/covers | tar -x -C /tmp/art
+      - name: Build the covers
         env:
-          FORCE: "1"
+          MODE: ${{ github.event.inputs.mode }}
+          ART_DIR: /tmp/art/play/covers
         run: python .github/scripts/arcade_covers.py
       - name: Commit the covers
         run: |
@@ -42,7 +62,7 @@ jobs:
           git config user.email "mdnexa9@gmail.com"
           git add play/covers
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "In-game screenshots as the arcade thumbnails"
+          git commit -m "One cover style for the whole arcade"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase --autostash origin/main || git rebase --abort || true

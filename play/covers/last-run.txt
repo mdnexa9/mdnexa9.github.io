@@ -1,0 +1,17 @@
+ok   slay-the-web         try1  21030B
+ok   dark-room            try1  18829B
+try1 underrun             blank capture 18619B
+ok   underrun             try2  13588B
+ok   hextris              try1  16097B
+try1 invaders             blank capture 4343B
+try2 invaders             blank capture 4510B
+keep invaders             blank capture 4510B
+try1 six-and-seven        blank capture 4431B
+try2 six-and-seven        blank capture 4431B
+keep six-and-seven        blank capture 4431B
+try1 highway-404          blank capture 4128B
+try2 highway-404          blank capture 4128B
+keep highway-404          blank capture 4128B
+try1 prism-reaper         blank capture 39964B
+try2 prism-reaper         blank capture 40265B
+keep prism-reaper         blank capture 40265B
