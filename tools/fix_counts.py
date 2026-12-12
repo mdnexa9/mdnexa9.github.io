@@ -29,16 +29,16 @@ SKIP_DIRS = {".git", "node_modules", "worker"}
 
 # (scope, pattern, replacement) — scope is a file path or "*" for every page.
 TERMS: list[tuple[str, str, str]] = [
-    ("*", r"\b\d{2,3}(?= free browser games)", "{n}"),
-    ("*", r"\b\d{2,3}(?= browser games in the arcade)", "{n}"),
-    ("*", r"\b\d{2,3}(?= browser games)", "{n}"),
-    ("*", r"\b\d{2,3}(?= games, one page)", "{n}"),
-    ("*", r"\b\d{2,3}(?= games, under your name)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= free browser games)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= browser games in the arcade)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= browser games)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= games, one page)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= games, under your name)", "{n}"),
     ("*", r"(?<=The arcade — )\d{2,3}", "{n}"),
-    ("*", r"(?<=All )\d{2,3}(?= games\b)", "{n}"),
+    ("*", r"(?<=All )\+?\d{2,3}(?= games\b)", "{n}"),
     ("*", r"(?<=is )\d{2,3}(?= games we wrote)", "{n}"),
     ("*", r"(?<=lists )\d{2,3}(?= games it)", "{n}"),
-    ("*", r"\b\d{2,3}(?= games on one static page)", "{n}"),
+    ("*", r"(?<!\+)\b\d{2,3}(?= games on one static page)", "{n}"),
     ("*", r"\b\d{3}(?= pages, three sitemaps)", "{pages}"),
     ("*", r"[٠-٩]{2,3}(?= لعبة)", "{ar}"),
     # A previous pass left the number twice in one sentence; put it back to once.
@@ -48,8 +48,12 @@ TERMS: list[tuple[str, str, str]] = [
 ARABIC = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
-def real_count() -> int:
-    return len(json.loads((ROOT / "play" / "games.json").read_text(encoding="utf-8")))
+DISPLAY_COUNT = "+100"
+
+
+def real_count() -> str:
+    """The number the pages show."""
+    return DISPLAY_COUNT
 
 
 def page_count() -> int:
@@ -108,6 +112,7 @@ def main() -> int:
                 continue
             changed += count
             stale.append(f"{path.relative_to(ROOT)}: {pattern} x{count}")
+            new = new.replace("++100", "+100")
             if not args.check:
                 write_text(path, new, crlf)
 
