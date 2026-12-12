@@ -1506,5 +1506,18 @@
   "score": 4.8,
   "blurb": "A 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge.",
   "own": true
+ },
+ {
+  "title": "Sunset Drive",
+  "slug": "sunset-drive",
+  "url": "/play/sunset-drive/",
+  "license": "MIT",
+  "license_full": "MIT - Jake Gordon and contributors",
+  "repo": "https://github.com/jakesgordon/javascript-racer",
+  "author": "Jake Gordon and contributors",
+  "category": "racing",
+  "score": 4.5,
+  "blurb": "A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea. Open source, MIT licensed, served from this site.",
+  "own": false
  }
 ]

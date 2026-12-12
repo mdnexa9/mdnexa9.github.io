@@ -361,6 +361,9 @@ CAT = {
     'strategy': ('strategy-games', 'Strategy games'),
     'shooter': ('shooting-games', 'Shooting games'),
     'tycoon': ('tycoon-games', 'Tycoon games'),
+    'racing': ('racing-games', 'Racing games'),
+    'platform': ('platform-games', 'Platform games'),
+    'runner': ('runner-games', 'Runner games'),
 }
 
 
@@ -449,7 +452,7 @@ def landing(g):
         <span class="letter" aria-hidden="true">{g['title'][:1]}</span>
         <img src="/play/covers/{g['slug']}.jpg" alt="{g['title']} cover" width="480" height="480" fetchpriority="high" onerror="this.remove()">
         <span class="glare"></span>
-        <span class="tag">{g['own_tag']}</span>
+        <span class="tag">{g.get('own_tag') or g['license'] + ' licensed'}</span>
       </div>
     </div>
     <div class="copy">
@@ -476,10 +479,21 @@ def landing(g):
     <section class="panel">
       <h2>About the game</h2>
       <p>{g['about']}</p>
-      <h2 style="margin-top:22px">How to play</h2>
+      <h2 style="margin-top:22px">How to play {g['title']}?</h2>
       <ul>
         {howto}
       </ul>
+      <h2 style="margin-top:22px">Who created {g['title']}?</h2>
+      <p>{g['title']} is {g['author']}'s work, published under the {g['license']} licence. We build it
+      from that source and serve every file from this site; the licence text and the source link are in
+      <code>play/{g['slug']}/game/</code>. Nothing is loaded from another server when you play.</p>
+      <table class="facts" style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px">
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Controls</th><td style="padding:6px 10px">{g.get('controls') or g['kicker']}</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Devices</th><td style="padding:6px 10px">Phone, tablet and desktop</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Genre</th><td style="padding:6px 10px">{CAT[g['category']][1]}</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Made by</th><td style="padding:6px 10px">{g['author']}</td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Licence</th><td style="padding:6px 10px">{g['license']} - <a href="{g['repo']}">source</a></td></tr>
+      </table>
     </section>
     <aside>
       <section class="panel scores">
@@ -497,7 +511,7 @@ def landing(g):
   </div>
 
   <section class="panel">
-    <h2>Questions</h2>
+    <h2>Questions about {g['title']}</h2>
     <div class="faq">
       {faq}
     </div>
@@ -551,7 +565,7 @@ def play(g):
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
-  <div class="ptitle">{g['title']} <s>{g['own_tag']}</s></div>
+  <div class="ptitle">{g['title']} <s>{g.get('own_tag') or g['license'] + ' licensed'}</s></div>
   <div class="pactions">
     <button id="re" class="ico" type="button" title="Reload the game" aria-label="Reload">↺</button>
     <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
@@ -597,6 +611,65 @@ def main():
         (pd / 'index.html').write_text(play(g), encoding='utf-8')
         print('%-26s play/%s/ + play page' % (g['slug'], g['slug']))
 
+EXTRA = [    {
+        'slug': 'sunset-drive',
+        'ld_genre': ['Racing', 'Driving'],
+        'title': 'Sunset Drive',
+        'meta_title': 'Sunset Drive - free endless road racer in the browser | MD Nexa',
+        'desc': ('Sunset Drive is a free open-source road racer: an endless coast road, three lanes, '
+                 'hills and curves, and a clock that keeps taking. Pass the traffic, keep your speed up '
+                 'and beat your own best run. No install, no account.'),
+        'og_title': 'Sunset Drive - one road, one sun, one long way home',
+        'og_desc': 'The open-source pseudo-3D racer, served from this site. Pick a lane and hold the throttle.',
+        'kicker': 'Racing - endless road - keyboard, touch or pad',
+        'tagline': ('The road rolls under you, the hills come and go, and the traffic is slower than you '
+                    'are. The only question is how long you can keep the speed.'),
+        'about': ('Sunset Drive is a pseudo-3D racer drawn with plain JavaScript: the road is a strip '
+                  'that bends and rises, the trees and poles slide past to sell the speed, and every car '
+                  'you pass is one simple sprite at a different distance. There is no track to load and '
+                  'no level to unlock, only one coast road with hills, curves and traffic, and a timer '
+                  'that never stops asking for more.\n\n'
+                  'Jake Gordon wrote the game as a study of the old arcade racers and published the code '
+                  'under the MIT licence. We build it from that source and serve every file from this '
+                  'site, so nothing comes from another server when you play.'),
+        'meta': ['Racing', '1 player', 'Endless road', 'Keyboard or touch'],
+        'accent': '#ff8a5c',
+        'accent2': '#2b1a4a',
+        'controls': 'Arrow keys or A and D to steer, Up to speed up, touch pad on a phone',
+        'own_tag': 'Open source - MIT',
+        'howto': [
+            '<b>Stay in a lane.</b> The arrow keys or A and D move you across the road. Short taps work better than long presses at speed.',
+            '<b>Pass, do not bump.</b> Every car you touch costs speed and time. Look far up the road and move early.',
+            '<b>Keep the throttle down.</b> Speed is the score. The timer punishes a slow run, so a clean fast line beats a careful crawl.',
+            '<b>Read the hills.</b> On a crest the road hides what comes next. Ease off the steering and let the road straighten.',
+        ],
+        'tips': [
+            'Traffic sits in the same three lanes. If the middle is blocked, the outside lane is usually clear one car later.',
+            'A curve is easier at speed than a wobble: pick your lane before the bend and hold it.',
+            'A long fast stretch gives time back. A clean minute beats three risky passes.',
+            'On a phone the game draws a touch pad under the screen, so you do not need a keyboard.',
+        ],
+        'faq': [
+            ('How do I play Sunset Drive?',
+             'Steer with the arrow keys or A and D, hold Up to go faster, and pass the traffic without touching it. The timer only stops when you do. A phone gets an on-screen pad.'),
+            ('Who created Sunset Drive?',
+             'Jake Gordon wrote the original and published it under the MIT licence. This page runs that source from this site, with the licence text in play/sunset-drive/game/.'),
+            ('Is it free, and is there a catch?',
+             'It is free with no catch: no account, no ads inside the game, no download and no paid track. The MIT licence lets this site host it as long as the copyright notice stays with the code.'),
+            ('Does my progress save?',
+             'The game keeps its own best run in this browser. Nothing is sent to us, and clearing site data clears the score.'),
+        ],
+        'author': 'Jake Gordon and contributors',
+        'license': 'MIT',
+        'repo': 'https://github.com/jakesgordon/javascript-racer',
+        'category': 'racing',
+        'score': 4.5,
+        'blurb': 'A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea.',
+    },
+]
+
+GAMES.extend(EXTRA)
+RELATED['sunset-drive'] = [('/play/night-circuit/', 'Night Circuit'), ('/play/rainline/', 'Rainline')]
 
 if __name__ == '__main__':
     main()
