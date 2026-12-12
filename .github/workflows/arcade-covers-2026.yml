@@ -2,14 +2,17 @@ name: Arcade in-game covers 2026
 
 # Manual only. Opens the arcade games on the live site in headless Chromium,
 # screenshots the running game and builds a store-style cover from it.
-# NEW_STYLE=1 recaptures only the games still on the old cover design and then
-# puts the same name chip on every remaining tile.
+#
+# mode=old-design  recapture only the games still on the old cover design
+# mode=all         recapture every game
+# mode=art         rebuild the six games that have no usable game screen from
+#                  their own artwork, cropped above the old big title
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "all or old-design"
+        description: "old-design, all or art"
         required: false
         default: "old-design"
 
@@ -32,15 +35,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install browser and image tools
+        if: ${{ github.event.inputs.mode != 'art' }}
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
           pip install playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Capture games and build covers
+      - name: Install image tools
+        if: ${{ github.event.inputs.mode == 'art' }}
+        run: pip install pillow
+      - name: Take the old artwork out of git
+        if: ${{ github.event.inputs.mode == 'art' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/art
+          git archive 091573cf play/covers | tar -x -C /tmp/art
+      - name: Build the covers
         env:
-          NEW_STYLE: ${{ github.event.inputs.mode != 'all' && '1' || '' }}
-          FORCE: ${{ github.event.inputs.mode == 'all' && '1' || '' }}
+          MODE: ${{ github.event.inputs.mode }}
+          ART_DIR: /tmp/art/play/covers
         run: python .github/scripts/arcade_covers.py
       - name: Commit the covers
         run: |
