@@ -1,5 +1,5 @@
 name: Add Sunset Drive
-# One run: import the MIT racer, build both pages, take a text-free cover.
+# One run: import the MIT racer, strip the debug panel, take a clean cover.
 on:
   workflow_dispatch:
 permissions:
@@ -16,6 +16,8 @@ jobs:
         run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
       - name: Import the game
         run: python3 .github/scripts/add_sunset.py
+      - name: Strip the debug panel
+        run: python3 .github/scripts/fix_sunset_ui.py
       - name: Cover
         run: SLUGS=sunset-drive python3 .github/scripts/cover_new.py
       - name: Commit
@@ -23,9 +25,8 @@ jobs:
           git config user.name "MD Nexa"
           git config user.email "mdnexa9@gmail.com"
           git add -A
-          git commit -m "Add Sunset Drive: MIT racer hosted here, with a text-free cover"
+          git commit -m "Sunset Drive: hide the debug panel and take a clean cover"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 5
           done
-          git status --short | head
