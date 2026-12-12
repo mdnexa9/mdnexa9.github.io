@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Capture an in-game screenshot for every arcade game and build its cover."""
+"""Build every arcade cover.
+
+MODE=old-design  recapture only the games that still have the old cover
+MODE=all         recapture every game
+MODE=art         rebuild the six games with no usable game screen from their
+                 own artwork, cropped above the old big title
+"""
 import base64
 import json
 import os
@@ -17,11 +23,22 @@ OUT = ROOT / "play" / "covers"
 OUT.mkdir(parents=True, exist_ok=True)
 SITE = "https://mdnexa.online"
 SIDE = 512
-FORCE = os.environ.get("FORCE") == "1"
-NEW_STYLE = os.environ.get("NEW_STYLE") == "1"
-RETRY = [s for s in os.environ.get("RETRY", "").split(",") if s]
+MODE = os.environ.get("MODE", "old-design")
+ART_DIR = pathlib.Path(os.environ.get("ART_DIR", ""))
 
-KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder", "hextris"}
+# Games with no usable game screen: their page is blank, a 404 or a paused frame.
+KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder",
+        "hextris", "invaders", "six-and-seven", "highway-404", "prism-reaper"}
+
+# Artwork rows that hold no old title, top and bottom.
+CROPS = {
+    "dark-room": (0, 108),
+    "hextris": (185, 430),
+    "invaders": (0, 96),
+    "six-and-seven": (0, 195),
+    "slay-the-web": (0, 162),
+    "underrun": (0, 165),
+}
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -38,7 +55,6 @@ LAUNCH_ARGS = [
 ]
 
 HIDE_GATE = "#prot{display:none!important}"
-REPORT = []
 
 
 def font_at(size):
@@ -70,7 +86,7 @@ def label(im, title):
     tw = int(draw.textlength(text, font=f))
     box = (26, 70, 26 + tw + 28, 70 + size + 18)
     chip = Image.new("RGBA", (SIDE, SIDE), (0, 0, 0, 0))
-    ImageDraw.Draw(chip).rounded_rectangle(box, radius=12, fill=(6, 6, 14, 200))
+    ImageDraw.Draw(chip).rounded_rectangle(box, radius=12, fill=(6, 6, 14, 205))
     im = Image.alpha_composite(im.convert("RGBA"), chip).convert("RGB")
     ImageDraw.Draw(im).text((26 + 14, 70 + 7), text, font=f, fill=(244, 242, 255))
     return im
@@ -83,6 +99,7 @@ def polish(im):
 
 
 def badge(dst, title):
+    """Put the name chip on a cover that keeps its old artwork."""
     if not dst.exists():
         return
     im = Image.open(dst).convert("RGB").resize((SIDE, SIDE), Image.LANCZOS)
@@ -135,17 +152,17 @@ def stage_box(page):
         " return {x:q.x, y:q.y, w:q.width, h:q.height}; }")
 
 
-def capture(page, url, raw, wait_ms=5200):
+def capture(page, url, raw):
     """Screenshot through CDP: page.screenshot waits for a still frame, and a
     running game never gives one."""
     resp = page.goto(url, wait_until="commit", timeout=45000)
     if resp is not None and resp.status >= 400:
         raise RuntimeError("http %d" % resp.status)
-    page.wait_for_timeout(wait_ms)
+    page.wait_for_timeout(5200)
     page.add_style_tag(content=HIDE_GATE)
     page.wait_for_timeout(700)
-    box = stage_box(page)
     try:
+        box = stage_box(page)
         page.mouse.click(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)
         page.wait_for_timeout(900)
         page.keyboard.press("Space")
@@ -162,32 +179,43 @@ def capture(page, url, raw, wait_ms=5200):
     cdp.detach()
 
 
+def art_mode():
+    done = []
+    for slug, (y0, y1) in CROPS.items():
+        src = ART_DIR / (slug + ".jpg")
+        if not src.exists():
+            print("missing", src)
+            continue
+        art = Image.open(src).convert("RGB")
+        strip = art.crop((0, y0, art.width, y1))
+        tmp = OUT / (slug + ".raw.png")
+        strip.save(tmp)
+        title = next(g["title"] for g in GAMES if g["slug"] == slug)
+        cover(tmp, OUT / (slug + ".jpg"), title)
+        tmp.unlink(missing_ok=True)
+        done.append(slug)
+    print("art covers", len(done), done)
+
+
 def old_style_slugs():
     mf = OUT / "manifest.json"
     if not mf.exists():
         return set()
-    data = json.loads(mf.read_text(encoding="utf-8"))
-    return set(data.get("kept", []))
+    return set(json.loads(mf.read_text(encoding="utf-8")).get("kept", []))
 
 
-def main():
-    wanted = None
-    if RETRY:
-        wanted = set(RETRY)
-    elif NEW_STYLE:
-        wanted = old_style_slugs()
-    print("targets:", len(wanted) if wanted is not None else "all")
-
+def capture_mode():
+    new_style = MODE != "all"
+    wanted = old_style_slugs() if new_style else None
     todo = []
     for g in GAMES:
         slug = g["slug"]
         if wanted is not None and slug not in wanted:
             continue
         dst = OUT / (slug + ".jpg")
-        if slug in KEEP and not RETRY:
+        if slug in KEEP:
             continue
-        if not NEW_STYLE and not FORCE and not RETRY and dst.exists() and dst.stat().st_size > 4000 \
-                and not looks_blank(dst):
+        if not new_style and dst.exists() and dst.stat().st_size > 4000 and not looks_blank(dst):
             continue
         url = g["url"]
         if url.startswith("/"):
@@ -199,55 +227,46 @@ def main():
     if todo:
         with sync_playwright() as p:
             browser = p.chromium.launch(args=LAUNCH_ARGS)
-            ctx = browser.new_context(viewport={"width": 1280, "height": 820}, device_scale_factor=1,
-                                      user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                                                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+            ctx = browser.new_context(viewport={"width": 1280, "height": 820}, device_scale_factor=1)
             page = ctx.new_page()
             page.set_default_timeout(15000)
             for slug, title, url in todo:
                 raw = OUT / (slug + ".raw.png")
                 dst = OUT / (slug + ".jpg")
                 t0 = time.time()
-                tries = 3 if RETRY else 1
-                last = ""
-                for attempt in range(tries):
-                    try:
-                        capture(page, url, raw, wait_ms=5200 + attempt * 4000)
-                        size = raw.stat().st_size if raw.exists() else 0
-                        if size < 6000 or looks_blank(raw):
-                            raise RuntimeError("blank capture %dB" % size)
-                        cover(raw, dst, title)
-                        ok.append(slug)
-                        REPORT.append("ok   %-30s try%d %5.1fs %6dB" % (
-                            slug, attempt + 1, time.time() - t0, dst.stat().st_size))
-                        break
-                    except Exception as e:
-                        last = str(e).splitlines()[0][:90]
-                        REPORT.append("try%d %-30s %s" % (attempt + 1, slug, last))
-                    finally:
-                        raw.unlink(missing_ok=True)
-                else:
+                try:
+                    capture(page, url, raw)
+                    size = raw.stat().st_size if raw.exists() else 0
+                    if size < 6000 or looks_blank(raw):
+                        raise RuntimeError("blank capture %dB" % size)
+                    cover(raw, dst, title)
+                    ok.append(slug)
+                    print("ok   %-30s %5.1fs" % (slug, time.time() - t0))
+                except Exception as e:
                     kept.append(slug)
-                    REPORT.append("keep %-30s %s" % (slug, last))
+                    print("keep %-30s %s" % (slug, str(e).splitlines()[0][:80]))
+                finally:
+                    raw.unlink(missing_ok=True)
             browser.close()
 
-    if NEW_STYLE and not RETRY:
-        for slug in sorted(set(KEEP) | set(kept)):
+    if new_style:
+        for slug in sorted(KEEP | set(kept)):
             title = next(g["title"] for g in GAMES if g["slug"] == slug)
             badge(OUT / (slug + ".jpg"), title)
 
-    if not RETRY:
-        prev = []
+    if new_style:
+        prev = set()
         mf = OUT / "manifest.json"
         if mf.exists():
-            prev = json.loads(mf.read_text(encoding="utf-8")).get("screenshots", [])
-        shots = sorted(set(prev) | set(ok)) if NEW_STYLE else ok
-        (OUT / "manifest.json").write_text(json.dumps(
-            {"screenshots": shots, "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
-    (OUT / "last-run.txt").write_text("\n".join(REPORT) + "\n", encoding="utf-8")
+            prev = set(json.loads(mf.read_text(encoding="utf-8")).get("screenshots", []))
+        mf.write_text(json.dumps({"screenshots": sorted(prev | set(ok)),
+                                  "kept": kept, "total": len(GAMES)}, indent=1), encoding="utf-8")
     print("captured %d, kept %d" % (len(ok), len(kept)))
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if MODE == "art":
+        art_mode()
+    else:
+        capture_mode()
+    sys.exit(0)
