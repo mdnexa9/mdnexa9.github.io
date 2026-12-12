@@ -1,0 +1,27 @@
+name: Add Sunset Drive
+# One run: import the MIT racer, build both pages, take a text-free cover.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image tools
+        run: pip install --quiet playwright pillow && python -m playwright install --with-deps chromium
+      - name: Import the game
+        run: python3 .github/scripts/add_sunset.py
+      - name: Cover
+        run: SLUGS=sunset-drive python3 .github/scripts/cover_new.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Add Sunset Drive: MIT racer hosted here, with a text-free cover" || echo "nothing to commit"
+          git push
