@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Play asset sizes: the complete sheet (2026)</title>
+<meta name="description" content="Every Google Play asset in one table: 512 icon, 1024×500 feature graphic, phone, tablet and Chromebook screenshots, mipmaps, adaptive icon and the promo video.">
+<link rel="canonical" href="https://mdnexa.online/articles/google-play-asset-sizes/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-asset-sizes/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-asset-sizes/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/google-play-asset-sizes/">
+<meta property="og:title" content="Google Play asset sizes: the complete sheet">
+<meta property="og:description" content="One table for every Play image: size, format, where it is used, and what fails when it is wrong.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script><script src="/assets/first10.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Google Play asset sizes: the complete sheet (2026)","description":"Every Google Play asset in one table: 512 icon, 1024x500 feature graphic, phone, tablet and Chromebook screenshots, mipmaps, adaptive icon and the promo video.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","logo":{"@type":"ImageObject","url":"https://mdnexa.online/assets/icon-512.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mdnexa.online/articles/google-play-asset-sizes/"},"image":"https://mdnexa.online/assets/og-image.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://mdnexa.online/articles/"},{"@type":"ListItem","position":3,"name":"Google Play asset sizes","item":"https://mdnexa.online/articles/google-play-asset-sizes/"}]}</script>
+<style>
+  article.prose table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px}
+  article.prose th,article.prose td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  article.prose th{color:#8b93a7;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  article.prose code{color:#ffd98a}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Reference · 7 min · 12 December 2026</p>
+<h1 class="display">Every Play asset,<br><em>one sheet.</em></h1>
+<p class="lead">One table for every image a Play listing needs: the size, the format, where the file is actually used, and what the console does when it is wrong. Checked on 12 December 2026 against the upload fields — the field in Play Console is always the authority, and it is the only line here that can overrule the rest.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>The listing images</h2>
+<table>
+<tr><th>Asset</th><th>Size</th><th>Format</th><th>Notes</th></tr>
+<tr><td>App icon</td><td><code>512 × 512</code></td><td>32-bit PNG, alpha allowed, under 1 MB</td><td>Square, no rounded corners, no shadow: Play masks and shades it. Used on the store, in search and in every collection.</td></tr>
+<tr><td>Feature graphic</td><td><code>1024 × 500</code></td><td>JPEG or 24-bit PNG, no alpha</td><td>Required. 2.05:1, not 16:9. Also the cover of a promo video and a tile in wide layouts, so both ends get cropped.</td></tr>
+<tr><td>Phone screenshots</td><td><code>320–3840 px</code> per side</td><td>JPEG or 24-bit PNG, no alpha, 8 MB each</td><td>2 minimum to publish, 8 maximum. The long side cannot be more than twice the short one: 1080 × 2160 passes, 1080 × 2400 does not.</td></tr>
+<tr><td>7-inch tablet screenshots</td><td><code>320–3840 px</code> per side</td><td>same rules</td><td>Up to 8. Only worth adding if the app really runs on a tablet layout.</td></tr>
+<tr><td>10-inch tablet screenshots</td><td><code>320–3840 px</code> per side</td><td>same rules</td><td>Up to 8. The same ratio rule applies at every size.</td></tr>
+<tr><td>Chromebook screenshots</td><td><code>1080–7696 px</code> per side</td><td>same rules</td><td>Landscape, and the ratio rule still holds. Skip it if the app is portrait-only.</td></tr>
+<tr><td>Promo video</td><td>YouTube URL</td><td>—</td><td>Not a file. It plays inside the listing and its cover frame is the feature graphic, which is why the graphic has to work without words at the edges.</td></tr>
+</table>
+
+<h2>What goes inside the app</h2>
+<table>
+<tr><th>Asset</th><th>Size</th><th>Where</th></tr>
+<tr><td>Launcher mipmaps</td><td><code>48, 72, 96, 144, 192</code></td><td><code>mipmap-mdpi</code> to <code>mipmap-xxxhdpi</code> in the APK</td></tr>
+<tr><td>Adaptive icon</td><td><code>108 dp</code> layers, <code>72 dp</code> safe zone</td><td>Android 8 and later; masked by the launcher</td></tr>
+<tr><td>Web icons</td><td><code>32, 48, 96, 192, 512</code></td><td>Favicon, PWA manifest, Apple touch icon</td></tr>
+</table>
+<p>None of these are uploaded to the console, and none of them can be the 512 store icon reused. Android resamples at runtime, so one file across all surfaces gives a different crop on every launcher.</p>
+
+<h2>Which page answers which question</h2>
+<p>This sheet is the map. Three pages go deeper, each on one question, so nothing repeats:</p>
+<ul>
+<li><b>The numbers and the export order</b> — <a class="link" href="/articles/google-play-icon-sizes/">the icon size guide</a>: 512, 1024 × 500, the five mipmaps, and how one master square produces all of them.</li>
+<li><b>“Incorrect dimensions”, “alpha channel not allowed”</b> — <a class="link" href="/articles/play-image-errors/">the six upload errors</a>, with the exact fix for each one.</li>
+<li><b>The image was accepted but the listing is refused, or the cover gets cropped</b> — <a class="link" href="/articles/play-feature-graphic-rejected/">the six design mistakes</a> that survive a successful upload.</li>
+<li><b>Data safety, minimum functionality, ads</b> — <a class="link" href="/articles/play-data-safety-webview/">the form review reads</a>, and <a class="link" href="/products/play-rejections/">the four rejection messages</a>.</li>
+</ul>
+
+<h2>Three rules that cover most of it</h2>
+<p><b>Alpha is the default mistake.</b> Only the 512 icon may keep transparency. Every other listing image must be flattened, and a “transparent” corner from an editor export counts as alpha.</p>
+<p><b>The icon is a square, and Play rounds it.</b> Drawing the radius yourself doubles the mask; drawing a shadow doubles the shadow. Keep marks out of the extreme corners.</p>
+<p><b>Screenshots are arithmetic before they are design.</b> The ratio rule refuses more files than any artistic objection. Crop the status bar and the navigation bar, and the modern 1080 × 2400 capture becomes a valid 1080 × 2160.</p>
+
+<h2>Do it once, with the sizes already right</h2>
+<p>The free <a class="link" href="/free/play-graphics/">Play Graphics Pack</a> is thirteen empty templates at exactly these sizes, with the twelve pre-submit checks. Free — on Gumroad the price box takes 0, and the same ZIP downloads from this site with no email.</p>
+<p>If the art already exists, <a class="link" href="/tools/app-assets/">App Asset Forge</a> cuts every size from one square image in the browser, nothing uploaded, no account.</p>
+<p>And if the app itself comes back after the images pass: the four messages we received, the policy behind each and the change that cleared it are in <a class="link" href="/products/play-rejections/">the Play Rejection List</a>, $3 — or $1.50 with code FIRST10 until 18 December. The four sentences alone are a <a class="link" href="https://nexa1.gumroad.com/l/play-rejections-sample">free sample</a>.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/store/">Store</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/free/play-graphics/">Play Graphics Pack</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · kits on Gumroad.</span></div></div></footer>
+</body>
+</html>

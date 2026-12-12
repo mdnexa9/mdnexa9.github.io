@@ -451,6 +451,18 @@
    "x_default": "en"
   },
   {
+   "key": "article-play-asset-sizes",
+   "lastmod": "2026-12-12",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.9"
+   },
+   "alternates": {
+    "en": "/articles/google-play-asset-sizes/"
+   },
+   "x_default": "en"
+  },
+  {
    "key": "article-play-data-safety",
    "lastmod": "2026-12-12",
    "changefreq": "monthly",
