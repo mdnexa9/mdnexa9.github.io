@@ -2348,4 +2348,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/work-hours/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/work-hours/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/free/play-graphics/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/free/play-graphics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/free/play-graphics/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/articles/play-feature-graphic-rejected/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-feature-graphic-rejected/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-feature-graphic-rejected/"/>
+  </url>
 </urlset>

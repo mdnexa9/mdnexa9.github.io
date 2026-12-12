@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Play feature graphic that holds up a release — MD Nexa</title>
+<meta name="description" content="Text on the feature graphic, alpha channels, device frames in screenshots and the icon drawn with rounded corners: the image mistakes that get a Play listing refused or quietly ignored, and the fix for each.">
+<link rel="canonical" href="https://mdnexa.online/articles/play-feature-graphic-rejected/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-feature-graphic-rejected/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/play-feature-graphic-rejected/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/play-feature-graphic-rejected/">
+<meta property="og:title" content="The Play feature graphic that holds up a release">
+<meta property="og:description" content="Six image mistakes we made on our own games, and the fix for each.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MD Nexa">
+<script src="/assets/track.js" defer></script><script src="/assets/first10.js" defer></script></head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">MD NEXA</a><nav class="main"><a href="/#apps">Apps</a><a href="/#kits">Kits</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/affiliates/">Affiliates</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Store notes · 8 min · 12 December 2026</p>
+<h1 class="display">The pictures<br><em>come back too.</em></h1>
+<p class="lead">When Play refuses a listing, the message is about the app. When it refuses the images, there is often no message at all: the upload simply fails, or the listing goes live with a cover nobody reads. These are the six image mistakes we made on our own games, in the order they cost us time.</p>
+</div></section>
+
+<section class="blk"><div class="wrap"><article class="prose">
+
+<h2>01 — The feature graphic with transparency in it</h2>
+<p>Our first graphic was a transparent PNG: the logo in the middle, nothing behind it. It looked correct on our own dark screen. Play returned the file without explanation and the Save button on the listing stayed grey.</p>
+<p>The feature graphic is 1024 × 500, 24-bit PNG or JPEG, and it must be fully opaque. A transparent export arrives as a black rectangle for anyone whose client draws black under the image, and some upload paths refuse it outright. Flatten it on a background you chose yourself, not on the one you happen to use.</p>
+<p>The same file is also the cover frame of a promo video and the tile inside wide collections. Both of those crop the outer edges, so the name and the one line of copy belong in the middle third. We moved ours 90 pixels inward and the difference on a 21:9 banner was visible.</p>
+
+<h2>02 — An icon with rounded corners</h2>
+<p>Play masks the 512 icon with its own corner radius and adds its own shadow at render time. We drew a rounded square, so the store showed a rounded square inside a rounded mask: the edge was chipped on all four corners and the icon looked unlit next to the ones around it.</p>
+<p>Upload the full square, 512 × 512, 32-bit PNG, with or without alpha, and keep every important mark out of the corners the mask will eat. The same artwork has to survive being drawn at 48 px inside a launcher — a two-pixel line in your 1024 master is invisible there.</p>
+
+<h2>03 — Screenshots with a device frame baked in</h2>
+<p>A framed screenshot looks like a product shot on a landing page and looks like a mistake on Play. Play draws its own device surface, and a phone inside a phone reads as a photo of a phone. Reviewers also read framed screenshots as marketing rather than as the app itself, which is the riskier half of the problem: the listing policy says the screenshots must show the app as it is.</p>
+<p>Upload the flat 1080 × 1920 or 1080 × 2160 rectangle with no alpha. The ratio rule is blunt arithmetic: each side between 320 and 3840 px and the long side at most twice the short side. A 1080 × 2400 capture fails it; the same screen at 1080 × 2160 passes.</p>
+
+<h2>04 — Text that cannot be read at thumbnail size</h2>
+<p>Nobody sees your screenshots at full size first. On search results they are roughly a thumbnail wide, so a caption set in 28 px is a grey smear. The fix that took us two attempts: one idea per screenshot, the words at the top in the largest weight you can justify, and the busy part of the UI cropped out rather than shrunk.</p>
+<p>Four screenshots at 1080 px or more is the threshold where Play starts recommending the larger formats, and four is also where a person scrolling starts to trust the listing. Eight is the ceiling and most of them should be the app working, not a feature list.</p>
+
+<h2>05 — A screenshot set that does not match the build</h2>
+<p>We shipped an update, changed the theme, and left the old screenshots live for eleven days. The listing promised a dark screen and the installed app showed a light one. That is the quiet version of a rejection: nothing is refused, installs just stop converting, and you find out from a number three weeks later.</p>
+<p>Treat the screenshots as part of the release, not part of the marketing. Same commit, same day, every time.</p>
+
+<h2>06 — One image for twelve surfaces</h2>
+<p>The launcher icon is not the store icon. Five mipmap PNGs (48, 72, 96, 144, 192) live inside the APK, the adaptive icon adds a 108 dp layered version with a 72 dp safe zone, and the web icons are a sixth set. Reusing a single 512 file for all of them means the launcher resamples it at runtime, and every surface shows a slightly different crop.</p>
+<p>Cut all of them from one master square, once. The order that works: master first, then the sizes, then the feature graphic, then the screenshots — because by then the build is finished and the screenshots show what actually ships.</p>
+
+<h2>The pack we use for this, free</h2>
+<p>Because we do this for every game, the sizes became a file instead of a memory. The <a class="link" href="/free/play-graphics/">Play Graphics Pack</a> is thirteen empty templates at the exact pixel sizes — the 512 store icon, the 1024 × 500 feature graphic, the five mipmaps, the adaptive icon with the safe zone drawn on it, and the four web icons — with a twelve-point checklist. Free: on Gumroad the price box takes 0, so it costs an email and nothing else.</p>
+<p>If you already have artwork and only want the sizes, <a class="link" href="/tools/app-assets/">App Asset Forge</a> does the same job from one square image in the browser, with no account and no upload.</p>
+
+<h2>When the images are not the reason</h2>
+<p>Most listings that come back are refused for the app, not the artwork: a wrapped website with nothing of its own, a store listing that describes something else, a data-safety form that disagrees with the code. We wrote the four messages we received, the policy sentence behind each, and the change that cleared them into <a class="link" href="/products/play-rejections/">the Play Rejection List</a> — three dollars, or $1.50 with code FIRST10 until 18 December.</p>
+<p data-launch hidden style="color:#c8cfe0"><b>$1.50 with code FIRST10</b> for the first 10 buyers, until 18 December.</p>
+<p>None of it is a licence to publish something thin. It is the difference between a week lost to guessing and an afternoon spent fixing the right line.</p>
+
+<p><a class="link" href="/articles/">← All writing</a></p>
+</article></div></section>
+</main><footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/store/">Store</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/free/play-graphics/">Play Graphics Pack</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Apps on Google Play · Kits on Gumroad.</span></div></div></footer>
+</body>
+</html>

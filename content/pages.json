@@ -437,6 +437,30 @@
     "ar": "/ar/products/trailer-kit/"
    },
    "x_default": "en"
+  },
+  {
+   "key": "free-play-graphics",
+   "lastmod": "2026-12-12",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.9"
+   },
+   "alternates": {
+    "en": "/free/play-graphics/"
+   },
+   "x_default": "en"
+  },
+  {
+   "key": "article-play-feature-graphic",
+   "lastmod": "2026-12-12",
+   "changefreq": "monthly",
+   "priority": {
+    "en": "0.8"
+   },
+   "alternates": {
+    "en": "/articles/play-feature-graphic-rejected/"
+   },
+   "x_default": "en"
   }
  ]
 }
