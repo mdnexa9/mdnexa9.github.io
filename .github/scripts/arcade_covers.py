@@ -40,7 +40,7 @@ KEEP = {"slay-the-web", "dark-room", "wordpluck", "space-company", "city-builder
         "hextris", "invaders", "six-and-seven", "highway-404", "prism-reaper"}
 
 # Covers that caught a start screen, an instruction card or an end screen.
-WEAK = {"tropical-island", "tinyworld", "slice-rush", "astray", "kilnheart", "minipunk"}
+WEAK = {"tropical-island", "tiny-world", "slice-rush", "astray", "kilnheart", "minipunk"}
 
 # Rows of the old artwork that hold no big title, top and bottom.
 CROPS = {
@@ -70,7 +70,7 @@ HIDE_GATE = "#prot{display:none!important}"
 
 # Pointer path and keys that wake a game that waits for input.
 PLAY_PATH = [(0.32, 0.60), (0.68, 0.42), (0.50, 0.70), (0.36, 0.36), (0.64, 0.58)]
-PLAY_KEYS = ["Space", "Enter", "ArrowLeft", "ArrowRight", "KeyW", "KeyD"]
+PLAY_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "KeyW", "KeyA", "KeyD"]
 
 
 def font_at(size):
@@ -191,16 +191,20 @@ def motion(a, b):
 
 
 def pick_frame(frames):
-    """A start screen stands still, a game in play moves: keep the first frame
-    that follows the biggest change. Fall back to the last frame."""
-    if not frames:
+    """The first frame is the start screen. A game in play looks least like it.
+    A page that never starts stays close to it, and the cover is then kept."""
+    if len(frames) < 3:
         raise RuntimeError("no frame")
-    best, best_motion = len(frames) - 1, 0.0
-    for i in range(len(frames) - 1):
-        m = motion(frames[i], frames[i + 1])
-        if m > best_motion:
-            best, best_motion = i + 1, m
-    return frames[best], best_motion
+    ref = Image.open(io.BytesIO(frames[0])).convert("L").resize((80, 80))
+    best, best_score = None, -1.0
+    for shot in frames[2:]:
+        cur = Image.open(io.BytesIO(shot)).convert("L").resize((80, 80))
+        score = ImageStat.Stat(ImageChops.difference(ref, cur)).mean[0]
+        if score > best_score:
+            best, best_score = shot, score
+    if best_score < 6:
+        raise RuntimeError("game did not start %.1f" % best_score)
+    return best, best_score
 
 
 def capture(page, url, raw):
@@ -210,26 +214,24 @@ def capture(page, url, raw):
     page.wait_for_timeout(5200)
     page.add_style_tag(content=HIDE_GATE)
     page.wait_for_timeout(700)
-    frames = []
-    try:
-        box = stage_box(page)
-        page.mouse.click(box["x"] + box["w"] / 2, box["y"] + box["h"] / 2)
-        page.wait_for_timeout(1600)
-        page.keyboard.press("Space")
-        page.wait_for_timeout(600)
-        page.keyboard.press("Enter")
-        page.wait_for_timeout(900)
-        for i in range(5):
-            fx, fy = PLAY_PATH[i % len(PLAY_PATH)]
-            page.mouse.move(box["x"] + box["w"] * fx, box["y"] + box["h"] * fy, steps=10)
-            page.keyboard.press(PLAY_KEYS[i % len(PLAY_KEYS)])
-            page.wait_for_timeout(700)
-            frames.append(grab(page))
-    except Exception:
-        if not frames:
-            frames = [grab(page)]
-    shot, moved = pick_frame(frames)
-    print("   motion %.2f" % moved)
+    box = stage_box(page)
+    cx, cy = box["x"] + box["w"] / 2, box["y"] + box["h"] / 2
+    frames = [grab(page)]
+    page.mouse.click(cx, cy)
+    page.wait_for_timeout(1300)
+    page.mouse.click(cx, cy)
+    page.wait_for_timeout(700)
+    for i in range(6):
+        fx, fy = PLAY_PATH[i % len(PLAY_PATH)]
+        page.mouse.move(box["x"] + box["w"] * fx, box["y"] + box["h"] * fy, steps=12)
+        key = PLAY_KEYS[i % len(PLAY_KEYS)]
+        page.keyboard.down(key)
+        page.wait_for_timeout(200)
+        page.keyboard.up(key)
+        page.wait_for_timeout(500)
+        frames.append(grab(page))
+    shot, score = pick_frame(frames)
+    print("   looks like play %.1f" % score)
     raw.write_bytes(shot)
 
 
