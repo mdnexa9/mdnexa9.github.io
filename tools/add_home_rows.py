@@ -9,7 +9,8 @@ arcade index uses: no licence badge, no score, no description. The rows are:
   More to try         a spread across the whole shelf
 
 The block sits between two markers, so running the script again replaces it and
-never doubles it. English goes into index.html, Arabic into ar/index.html.
+never doubles it. English goes into index.html, Arabic into ar/index.html, where
+the Arabic name and the Arabic page are used when we already have them.
 
 Usage:  python3 tools/add_home_rows.py
 """
@@ -63,6 +64,19 @@ CSS = """
 """
 
 
+def arabic_names():
+    """slug -> Arabic name, read from the Arabic arcade page we already build."""
+    page = ROOT / "ar" / "play" / "index.html"
+    if not page.exists():
+        return {}
+    html = page.read_text(encoding="utf-8")
+    return {m.group(1): m.group(2) for m in re.finditer(
+        r'<a href="/ar/play/([a-z0-9-]+)/">([^<]+)</a>', html)}
+
+
+NAMES_AR = arabic_names()
+
+
 def pick():
     popular = sorted(GAMES, key=lambda g: (-float(g.get("score") or 0), g["slug"]))[:PER_ROW]
     new = list(reversed(GAMES))[:PER_ROW]
@@ -81,11 +95,17 @@ def pick():
     return [popular, new, more]
 
 
-def tile(g):
-    title = g["title"].replace('"', "&quot;")
+def tile(g, lang="en"):
+    if lang == "ar" and g["slug"] in NAMES_AR:
+        url = "/ar/play/%s/" % g["slug"]
+        name = NAMES_AR[g["slug"]]
+    else:
+        url = g["url"]
+        name = g["title"]
+    title = name.replace('"', "&quot;")
     return ('<a class="hr-tile" href="%s"><img src="/play/covers/%s.jpg" alt="%s" loading="lazy" '
             'decoding="async" width="336" height="336"><span>%s</span></a>'
-            % (g["url"], g["slug"], title, g["title"]))
+            % (url, g["slug"], title, name))
 
 
 def block(lang):
@@ -98,7 +118,7 @@ def block(lang):
     for i, r in enumerate(rows):
         links = '<a href="/play/">%s</a>' % w["all"] if i == 0 else ""
         out.append('<div class="hh"><h2>%s</h2>%s</div>' % (w["rows"][i], links))
-        out.append('<div class="hr">%s</div>' % "".join(tile(g) for g in r))
+        out.append('<div class="hr">%s</div>' % "".join(tile(g, lang) for g in r))
     out += ["</div>", "</section>", END]
     return "\n".join(out)
 
