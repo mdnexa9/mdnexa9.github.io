@@ -1,7 +1,10 @@
 [
  {
   "slug": "sunset-drive",
-  "ld_genre": ["Racing", "Driving"],
+  "ld_genre": [
+   "Racing",
+   "Driving"
+  ],
   "title": "Sunset Drive",
   "meta_title": "Sunset Drive - free endless road racer in the browser | MD Nexa",
   "desc": "Sunset Drive is a free open-source road racer: an endless coast road, three lanes, hills and curves, and a clock that keeps taking. Pass the traffic, keep your speed up and beat your own best run. No install, no account.",
@@ -10,7 +13,12 @@
   "kicker": "Racing - endless road - keyboard, touch or pad",
   "tagline": "The road rolls under you, the hills come and go, and the traffic is slower than you are. The only question is how long you can keep the speed.",
   "about": "Sunset Drive is a pseudo-3D racer drawn with plain JavaScript: the road is a strip that bends and rises, the trees and poles slide past to sell the speed, and every car you pass is one simple sprite at a different distance. There is no track to load and no level to unlock, only one coast road with hills, curves and traffic, and a timer that never stops asking for more.\n\nJake Gordon wrote the game as a study of the old arcade racers and published the code under the MIT licence. We build it from that source and serve every file from this site, so nothing comes from another server when you play.",
-  "meta": ["Racing", "1 player", "Endless road", "Keyboard or touch"],
+  "meta": [
+   "Racing",
+   "1 player",
+   "Endless road",
+   "Keyboard or touch"
+  ],
   "accent": "#ff8a5c",
   "accent2": "#2b1a4a",
   "controls": "Arrow keys or A and D to steer, Up to speed up, touch pad on a phone",
@@ -28,10 +36,22 @@
    "On a phone the game draws a touch pad under the screen, so you do not need a keyboard."
   ],
   "faq": [
-   ["How do I play Sunset Drive?", "Steer with the arrow keys or A and D, hold Up to go faster, and pass the traffic without touching it. The timer only stops when you do. A phone gets an on-screen pad."],
-   ["Who created Sunset Drive?", "Jake Gordon wrote the original and published it under the MIT licence. This page runs that source from this site, with the licence text in play/sunset-drive/game/."],
-   ["Is it free, and is there a catch?", "It is free with no catch: no account, no ads inside the game, no download and no paid track. The MIT licence lets this site host it as long as the copyright notice stays with the code."],
-   ["Does my progress save?", "The game keeps its own best run in this browser. Nothing is sent to us, and clearing site data clears the score."]
+   [
+    "How do I play Sunset Drive?",
+    "Steer with the arrow keys or A and D, hold Up to go faster, and pass the traffic without touching it. The timer only stops when you do. A phone gets an on-screen pad."
+   ],
+   [
+    "Who created Sunset Drive?",
+    "Jake Gordon wrote the original and published it under the MIT licence. This page runs that source from this site, with the licence text in play/sunset-drive/game/."
+   ],
+   [
+    "Is it free, and is there a catch?",
+    "It is free with no catch: no account, no ads inside the game, no download and no paid track. The MIT licence lets this site host it as long as the copyright notice stays with the code."
+   ],
+   [
+    "Does my progress save?",
+    "The game keeps its own best run in this browser. Nothing is sent to us, and clearing site data clears the score."
+   ]
   ],
   "author": "Jake Gordon and contributors",
   "license": "MIT",
@@ -39,11 +59,23 @@
   "category": "racing",
   "score": 4.5,
   "blurb": "A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea.",
-  "related": [["/play/night-circuit/", "Night Circuit"], ["/play/rainline/", "Rainline"]]
+  "related": [
+   [
+    "/play/night-circuit/",
+    "Night Circuit"
+   ],
+   [
+    "/play/rainline/",
+    "Rainline"
+   ]
+  ]
  },
  {
   "slug": "tower-ascent",
-  "ld_genre": ["Platform", "Arcade"],
+  "ld_genre": [
+   "Platform",
+   "Arcade"
+  ],
   "title": "Tower Ascent",
   "meta_title": "Tower Ascent - free rotating tower platformer in the browser | MD Nexa",
   "desc": "Tower Ascent is a free open-source platform game: a round tower with ledges on every side, coins to collect and a long climb to the top. The tower turns under your feet, so the floor is not always where you left it. No install, no account, works on a phone.",
@@ -52,7 +84,12 @@
   "kicker": "Platform - one tower - keyboard or touch",
   "tagline": "Run, jump and keep the tower turning. Every ledge you clear brings coins, and every slip brings you closer to the bottom.",
   "about": "Tower Ascent stands on a simple idea: the whole tower rotates as you move, and the platform you stand on curves away from you. You run left and right, jump the gaps, collect the coins that sit on the ledges and climb toward the flag at the top. Later levels add moving platforms, spikes and a tower that turns faster, so the same jump that worked on level one must be timed differently on level ten.\n\nThe game is Jake Gordon's rotating-tower platformer, a small tribute to the old 8-bit climbing games, and he published the code under the MIT licence. We build it from that source and serve every file from this site. Ten levels, a coin counter and a saved best are all in the build, and the keys work on a computer while the screen arrows work on a phone.",
-  "meta": ["Platform", "1 player", "10 levels", "Keyboard or touch"],
+  "meta": [
+   "Platform",
+   "1 player",
+   "10 levels",
+   "Keyboard or touch"
+  ],
   "accent": "#c080c0",
   "accent2": "#241436",
   "controls": "Left and right arrows to run, Space or Up to jump, on-screen arrows on a phone",
@@ -70,10 +107,22 @@
    "If you fall, the level restarts at the bottom but your coins stay. Slow down and take the safe line."
   ],
   "faq": [
-   ["How do I play Tower Ascent?", "Use the left and right arrows to run and Space or Up to jump. Collect the coins on the ledges and reach the flag at the top of the tower. A phone gets on-screen arrows."],
-   ["Who created Tower Ascent?", "Jake Gordon made the original rotating-tower platformer and published it under the MIT licence. This site runs that source, and the licence text is in play/tower-ascent/game/."],
-   ["How many levels are there?", "Ten. They are in play/tower-ascent/game/levels/ and the game loads the next one when you pass the flag."],
-   ["Does it save my progress?", "The game keeps your best result in this browser. Nothing is sent to us, so clearing site data clears it."]
+   [
+    "How do I play Tower Ascent?",
+    "Use the left and right arrows to run and Space or Up to jump. Collect the coins on the ledges and reach the flag at the top of the tower. A phone gets on-screen arrows."
+   ],
+   [
+    "Who created Tower Ascent?",
+    "Jake Gordon made the original rotating-tower platformer and published it under the MIT licence. This site runs that source, and the licence text is in play/tower-ascent/game/."
+   ],
+   [
+    "How many levels are there?",
+    "Ten. They are in play/tower-ascent/game/levels/ and the game loads the next one when you pass the flag."
+   ],
+   [
+    "Does it save my progress?",
+    "The game keeps your best result in this browser. Nothing is sent to us, so clearing site data clears it."
+   ]
   ],
   "author": "Jake Gordon and contributors",
   "license": "MIT",
@@ -81,11 +130,24 @@
   "category": "platformer",
   "score": 4.6,
   "blurb": "A round tower that turns under your feet: run, jump, take the coins and climb to the flag.",
-  "related": [["/play/sky-hop/", "Sky Hop"], ["/play/crate-climber/", "Crate Climber"]]
+  "related": [
+   [
+    "/play/sky-hop/",
+    "Sky Hop"
+   ],
+   [
+    "/play/crate-climber/",
+    "Crate Climber"
+   ]
+  ]
  },
  {
   "slug": "particle-lab",
-  "ld_genre": ["Idle", "Clicker", "Educational"],
+  "ld_genre": [
+   "Idle",
+   "Clicker",
+   "Educational"
+  ],
   "title": "Particle Lab",
   "meta_title": "Particle Lab - free particle physics clicker in the browser | MD Nexa",
   "desc": "Particle Lab is a free open-source clicker game about particle physics: tap the detector for data, hire physicists, buy upgrades and run bigger experiments. You start with one click and finish with a lab that finds new particles on its own. No install, no account, saves in your browser.",
@@ -94,7 +156,12 @@
   "kicker": "Idle - clicker - mouse or touch",
   "tagline": "One click gives one unit of data. A thousand clicks and a few good hires turn that into a lab that runs without you.",
   "about": "Particle Lab is an incremental game with a physics lesson inside it. You click the detector to collect data, spend the data on physicists who collect it for you, and spend it again on upgrades that make every click and every worker worth more. Each step of the research tree is a real idea from particle physics, from the first cloud chamber to the detectors that found the Higgs boson, and the game explains each one in a short note.\n\nA team at CERN Webfest 2014 wrote the game in a weekend under the MIT licence, and it has been a teaching tool for physics ever since. We serve the whole game from this site, with its libraries stored next to it, so nothing loads from another server while you play. It saves in this browser and runs on a phone, though a mouse is easier for the first hundred clicks.",
-  "meta": ["Idle", "1 player", "Physics", "Long game"],
+  "meta": [
+   "Idle",
+   "1 player",
+   "Physics",
+   "Long game"
+  ],
   "accent": "#63d2ff",
   "accent2": "#12325a",
   "controls": "Click or tap to collect data; the buttons spend it on people and upgrades",
@@ -112,10 +179,22 @@
    "Save is automatic in this browser. If you clear site data, the lab starts again."
   ],
   "faq": [
-   ["How do I play Particle Lab?", "Click the detector to collect data, then spend it in the HR panel on physicists and in the upgrades panel on better equipment. Each research step opens the next one."],
-   ["Who created Particle Lab?", "A team at the 2014 CERN Webfest wrote Particle Clicker and published it under the MIT licence. This site serves that source, with the licence text in play/particle-lab/game/."],
-   ["Is it a real physics lesson?", "The research tree follows the history of particle physics and each step has a short explanation. It is a game first, but the names and the order are real."],
-   ["Does it work on a phone?", "Yes. Tap the detector and use the tabs at the top for research, people and upgrades. A mouse is faster at the start."]
+   [
+    "How do I play Particle Lab?",
+    "Click the detector to collect data, then spend it in the HR panel on physicists and in the upgrades panel on better equipment. Each research step opens the next one."
+   ],
+   [
+    "Who created Particle Lab?",
+    "A team at the 2014 CERN Webfest wrote Particle Clicker and published it under the MIT licence. This site serves that source, with the licence text in play/particle-lab/game/."
+   ],
+   [
+    "Is it a real physics lesson?",
+    "The research tree follows the history of particle physics and each step has a short explanation. It is a game first, but the names and the order are real."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Tap the detector and use the tabs at the top for research, people and upgrades. A mouse is faster at the start."
+   ]
   ],
   "author": "Igor Babuschkin, Kevin Dungs, Tadej Novak, Gabor Biro and the CERN Webfest team",
   "license": "MIT",
@@ -123,11 +202,23 @@
   "category": "idle",
   "score": 4.6,
   "blurb": "Click for data, hire physicists and climb the research tree from a cloud chamber to the Higgs.",
-  "related": [["/play/space-company/", "Space Company"], ["/play/antimatter-dimensions/", "Antimatter Dimensions"]]
+  "related": [
+   [
+    "/play/space-company/",
+    "Space Company"
+   ],
+   [
+    "/play/antimatter-dimensions/",
+    "Antimatter Dimensions"
+   ]
+  ]
  },
  {
   "slug": "watchtower",
-  "ld_genre": ["Tower defence", "Strategy"],
+  "ld_genre": [
+   "Tower defence",
+   "Strategy"
+  ],
   "title": "Watchtower",
   "meta_title": "Watchtower - free tower defence game in the browser | MD Nexa",
   "desc": "Watchtower is a free open-source tower defence game: monsters walk a fixed path, you buy towers on the ground beside it, and each wave is bigger than the last. Sell a tower, upgrade it, or move the line. No install, no account, works on a phone.",
@@ -136,7 +227,12 @@
   "kicker": "Tower defence - strategy - mouse or touch",
   "tagline": "The monsters only know one road. Your job is to make sure they never reach the end of it.",
   "about": "Watchtower is a classic tower defence game on a small map. Monsters come out of one gate and walk to the other along a road that does not change, and you build towers on the grass next to it. Each tower has a range, a rate of fire and a price, and each kind is better against a different monster. Money comes from kills, and the next wave starts when you say so or when the timer runs out.\n\nThe game is drawn with plain canvas and no images at all: every tower, monster and bullet is a shape, which is why it loads in a second. oldj published it under the MIT licence in 2017, and we serve the full English build from this site. The controls are one button and one click, so it works with a mouse, a trackpad or a finger, and the game saves nothing outside this browser.",
-  "meta": ["Tower defence", "1 player", "Waves", "Mouse or touch"],
+  "meta": [
+   "Tower defence",
+   "1 player",
+   "Waves",
+   "Mouse or touch"
+  ],
   "accent": "#ffb454",
   "accent2": "#123a1c",
   "controls": "Click a tower in the toolbar, then click the ground beside the road; click a tower to upgrade or sell",
@@ -154,10 +250,22 @@
    "If a wave is too hard, sell a tower, rebuild closer to the gate and start the wave again."
   ],
   "faq": [
-   ["How do I play Watchtower?", "Pick a tower in the toolbar and click the ground beside the road to build it. Press start for the next wave. Click a built tower to upgrade or sell it."],
-   ["Who created Watchtower?", "oldj made HTML5 Tower Defense and published it under the MIT licence in 2017. This site serves the English build, and the licence text is in play/watchtower/game/."],
-   ["Does it need a fast computer?", "No. Every shape is drawn with canvas and no images are loaded, so it runs on a phone as well as on a desktop."],
-   ["Is my progress saved?", "The run lives in this browser tab. Reloading the page starts a new game, and nothing is sent to us."]
+   [
+    "How do I play Watchtower?",
+    "Pick a tower in the toolbar and click the ground beside the road to build it. Press start for the next wave. Click a built tower to upgrade or sell it."
+   ],
+   [
+    "Who created Watchtower?",
+    "oldj made HTML5 Tower Defense and published it under the MIT licence in 2017. This site serves the English build, and the licence text is in play/watchtower/game/."
+   ],
+   [
+    "Does it need a fast computer?",
+    "No. Every shape is drawn with canvas and no images are loaded, so it runs on a phone as well as on a desktop."
+   ],
+   [
+    "Is my progress saved?",
+    "The run lives in this browser tab. Reloading the page starts a new game, and nothing is sent to us."
+   ]
   ],
   "author": "oldj (oldj.net)",
   "license": "MIT",
@@ -165,11 +273,23 @@
   "category": "tower",
   "score": 4.5,
   "blurb": "One road, one gate, and a line of towers you build between the monsters and the exit.",
-  "related": [["/play/tower-defense/", "Tower Defence"], ["/play/rampart/", "Rampart"]]
+  "related": [
+   [
+    "/play/tower-defense/",
+    "Tower Defence"
+   ],
+   [
+    "/play/rampart/",
+    "Rampart"
+   ]
+  ]
  },
  {
   "slug": "clumsy-bird",
-  "ld_genre": ["Runner", "Arcade"],
+  "ld_genre": [
+   "Runner",
+   "Arcade"
+  ],
   "title": "Clumsy Bird",
   "meta_title": "Clumsy Bird - free endless runner in the browser | MD Nexa",
   "desc": "Clumsy Bird is a free open-source endless runner: one tap lifts the bird, the pipes keep coming, and the ground is closer than it looks. It is a small game about timing, and the run that beats your best is always the next one. No install, no account, works on a phone.",
@@ -178,7 +298,12 @@
   "kicker": "Runner - one tap - mouse, keys or touch",
   "tagline": "Tap and the bird rises. Stop and it falls. The pipes do not care which, and they never stop coming.",
   "about": "Clumsy Bird is a one-button runner. A tap or a click gives the bird a small lift, gravity takes it back, and the gap in each pipe decides whether the run goes on. The screen scrolls faster the longer you live, the ground comes at you when you stop tapping, and the score is the number of pipes you pass. There is nothing to unlock and no level to learn: the whole game is the timing of the next tap.\n\nThe game is an open-source build made with the melonJS engine, published under the GPL-3.0, and it runs from the files in this folder with nothing loaded from another site. It works with a mouse, the space bar or a finger, and the best score stays in this browser.",
-  "meta": ["Runner", "1 player", "One tap", "Mouse, keys or touch"],
+  "meta": [
+   "Runner",
+   "1 player",
+   "One tap",
+   "Mouse, keys or touch"
+  ],
   "accent": "#ffd166",
   "accent2": "#1c5f7a",
   "controls": "Click, tap or press Space to lift the bird; it falls on its own",
@@ -196,10 +321,22 @@
    "The score is a count of pipes. Ten is a good run for a first day."
   ],
   "faq": [
-   ["How do I play Clumsy Bird?", "Click, tap or press Space to lift the bird. It falls on its own. Pass through the gaps in the pipes and do not touch them or the ground."],
-   ["Who created Clumsy Bird?", "The game was built with the open-source melonJS engine and published under the GPL-3.0. This site serves the whole build, with the licence text in play/clumsy-bird/game/."],
-   ["Does it work on a phone?", "Yes. It is made for one finger: tap anywhere on the screen to lift the bird."],
-   ["Does my score save?", "The best score is kept in this browser. Nothing is sent to us, and clearing site data clears the score."]
+   [
+    "How do I play Clumsy Bird?",
+    "Click, tap or press Space to lift the bird. It falls on its own. Pass through the gaps in the pipes and do not touch them or the ground."
+   ],
+   [
+    "Who created Clumsy Bird?",
+    "The game was built with the open-source melonJS engine and published under the GPL-3.0. This site serves the whole build, with the licence text in play/clumsy-bird/game/."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. It is made for one finger: tap anywhere on the screen to lift the bird."
+   ],
+   [
+    "Does my score save?",
+    "The best score is kept in this browser. Nothing is sent to us, and clearing site data clears the score."
+   ]
   ],
   "author": "the melonJS community build, GPL-3.0",
   "license": "GPL-3.0",
@@ -207,6 +344,97 @@
   "category": "runner",
   "score": 4.5,
   "blurb": "One tap lifts the bird, gravity does the rest, and the pipes never stop coming.",
-  "related": [["/play/neon-runner/", "Neon Runner"], ["/play/sky-hop/", "Sky Hop"]]
+  "related": [
+   [
+    "/play/neon-runner/",
+    "Neon Runner"
+   ],
+   [
+    "/play/sky-hop/",
+    "Sky Hop"
+   ]
+  ]
+ },
+ {
+  "slug": "echo",
+  "ld_genre": [
+   "Horror",
+   "Stealth",
+   "Shooter"
+  ],
+  "title": "ECHO",
+  "meta_title": "ECHO - free 3D sonar horror game in the browser | MD Nexa",
+  "desc": "ECHO is a free first-person horror game in a pitch-black maze. You only see what your sonar ping reveals, but every ping and every shot tells the monsters where you are. Clear the lair, open the exit, escape deeper. Desktop and phone, no install.",
+  "og_title": "ECHO - ping to see, shoot to kill, do not be heard",
+  "og_desc": "A 3D horror maze that answers your echo. Made by MD Nexa, free in the browser.",
+  "kicker": "Horror - first person - keyboard, mouse or touch",
+  "tagline": "The dark is not empty. Send out one ping, look at what comes back, and remember that the creatures heard it too.",
+  "about": "ECHO is a first-person horror game played almost entirely in the dark. The maze gives you no light at all: a sonar ping runs down the corridors and lights the walls for a moment, then the black comes back. Everything you know about the level arrives that way, in pieces, and every ping is a loud noise that the creatures in the lair can hear.\n\nEach lair has its own shape and its own palette: an abandoned pool, a hospital ward, a chapel. Kill everything inside it and the exit opens; walk through and the next depth is harder, with more creatures and, every third level, a boss with horns and five eyes. You have three lives, a green crate gives one back, and a thrown decoy pulls the hunt away from you when a corridor is full. The game is our own code: the walls are cast by hand on a canvas, the creatures are drawn in place, and the voices come from the browser audio engine, so nothing loads from another server.",
+  "meta": [
+   "Horror",
+   "1 player",
+   "3D sonar",
+   "Keyboard or touch"
+  ],
+  "accent": "#39e6ff",
+  "accent2": "#1b1030",
+  "controls": "WASD to move, mouse to look, Space or click to ping, Q to shoot, F or right click to throw a decoy, Shift to sneak",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/echo/",
+  "category": "horror",
+  "score": 4.8,
+  "blurb": "A first-person horror maze in the dark: ping the walls to see them, shoot the creatures, and stay quiet.",
+  "howto": [
+   "<b>Ping first.</b> Space or a click sends a sonar ping down the corridors. The walls light up for a second or two, then fade. Use that picture to pick your line.",
+   "<b>Shoot what you see.</b> Q fires. The shot kills a hunter and hurts a boss, but the bang carries further than the ping, so shoot once and move.",
+   "<b>Sneak when close.</b> Shift makes you slow and quiet. A creature that has not heard you will walk past a still player.",
+   "<b>Clear the lair.</b> The exit stays sealed until the last creature is dead. Every third depth adds a boss: five shots, and it does not stop hunting."
+  ],
+  "tips": [
+   "Ping, then walk the picture you got. A second ping in the same spot costs nothing new and tells the lair exactly where you are.",
+   "Walls come back to black after about three seconds. Learn the turn before you reach it, not after.",
+   "A thrown decoy (F or right click) lands a few steps ahead and rings there: the hunt turns to the sound, not to you.",
+   "Green crates give a life back, up to three. Take them while the corridor is still quiet.",
+   "The deeper you go, the more the walls move. A corridor that was open on your last visit can be a dead end now."
+  ],
+  "faq": [
+   [
+    "Is ECHO free?",
+    "Yes. It is our own game, it runs in the browser, and there is no account, no install and no paid level."
+   ],
+   [
+    "How do I see anything in ECHO?",
+    "You do not, except through the sonar. A ping lights the walls within its ring for a moment and then they fade. The creatures show only as eyes until a ping passes over them."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Play it in landscape: the left thumb moves, the right thumb looks, and the buttons at the bottom right send a ping, shoot, or throw a decoy."
+   ],
+   [
+    "How many levels are there?",
+    "As many as you can survive. Each depth is a new maze with more creatures, a boss every third depth, and walls that open as you go deeper. Your best depth is kept in this browser."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/night-ward/",
+    "Night Ward"
+   ],
+   [
+    "/play/almost-there/",
+    "Almost There"
+   ],
+   [
+    "/play/doom-clone/",
+    "Hell Corridor"
+   ],
+   [
+    "/play/horror-games/",
+    "Horror games"
+   ]
+  ]
  }
 ]

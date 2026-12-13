@@ -123,12 +123,15 @@ INTRO = {
         "تحتاج لاعبًا ثانيًا في الغرفة — الحاسوب خصم يستحق الخسارة أمامه — وكل واحدة استراحة خمس دقائق "
         "لا أمسية كاملة."),
     "horror": (
-        "One horror game, and it earns the shelf on its own: Night Ward puts you in a dark hospital wing with "
-        "four fuses, a lift that needs all of them, and something walking the corridors. Headphones, lights "
-        "off, and no expectation of finishing it on the first try.",
-        "لعبة رعب واحدة تستحق الرف وحدها: «جناح الليل» يضعك في جناح مستشفى مظلم مع أربعة مصاهر، ومصعد لا "
-        "يعمل إلا بها جميعًا، وشيء يمشي في الممرات. سماعات، وإطفاء الأنوار، وبلا توقع أن تنهيها من أول "
-        "محاولة."),
+        "Three horror games, and each answers fear a different way: Night Ward puts you in a dark hospital "
+        "wing with four fuses, a lift that needs all of them and something walking the corridors; Almost "
+        "There keeps the pressure on; and ECHO takes your eyes away completely, so one sonar ping is all "
+        "you get before the creatures hear you. Headphones, lights off, and no expectation of finishing "
+        "on the first try.",
+        "ثلاث ألعاب رعب، ولكل واحدة جوابها على الخوف: «جناح الليل» يضعك في جناح مستشفى مظلم مع أربعة "
+        "مصاهر، ومصعد لا يعمل إلا بها جميعًا، وشيء يمشي في الممرات، و«على وشك» تُبقي الضغط مرتفعًا، "
+        "و«إيكو» يسلبك عينيك تمامًا فلا ترى إلا بنبضة صوتية واحدة قبل أن تسمعك المخلوقات. سماعات، "
+        "وإطفاء الأنوار، وبلا توقع أن تنجو من أول محاولة."),
     "rhythm": (
         "One rhythm game: Beatline puts four lanes on the screen and makes the chart the melody itself, so "
         "you are playing the song rather than reacting to arrows. Three tracks, two difficulties, and an "
@@ -216,8 +219,8 @@ FAQ = {
                "Tower Climb, because the tower turns as you climb. Neon Runner is the friendliest of the three."),
     "sports": ("Is there a two-player mode?",
                "Paddle Duel and Classic Pool are against the computer; nothing here needs a second person in the room."),
-    "horror": ("Is Night Ward jumpscare-heavy?",
-               "It is atmosphere first: dark corridors, a lift that needs four fuses, and one thing that follows sound."),
+    "horror": ("Which horror game should I start with?",
+               "Almost There is the gentlest of the three. Night Ward is a slow crawl through a hospital wing, and ECHO takes the light away completely, so try it after the other two."),
     "rhythm": ("Does Beatline need a keyboard?",
                "No. Four lanes work with keys D F J K or with four taps on a phone, and there is an audio offset setting."),
     "stealth": ("Is Gloam turn-based?",
@@ -259,8 +262,8 @@ FAQ_AR = {
                "تسلّق البرج، لأن البرج يدور كلما صعدت. عدّاء النيون ألطف الثلاث."),
     "sports": ("هل توجد لعبة للاعبين اثنين؟",
                "مبارزة المضارب والبلياردو أمام الحاسوب، ولا شيء هنا يحتاج شخصًا ثانيًا في الغرفة."),
-    "horror": ("هل جناح الليل مليء بالقفزات المفاجئة؟",
-               "الأجواء أولًا: ممرات مظلمة، ومصعد يحتاج أربعة مصاهر، وشيء يتبع الصوت."),
+    "horror": ("بأي لعبة رعب أبدأ؟",
+               "«على وشك» الألطف بين الثلاث. «جناح الليل» زحف بطيء في جناح مستشفى، و«إيكو» ينزع الضوء كله، فابدأه بعدهما."),
     "rhythm": ("هل يحتاج خط الإيقاع إلى لوحة مفاتيح؟",
                "لا. المسارات الأربعة تعمل بالحروف D F J K أو بأربع نقرات على الهاتف، وفيه إعداد إزاحة للصوت."),
     "stealth": ("هل غلووم لعبة أدوار؟",
