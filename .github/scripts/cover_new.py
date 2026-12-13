@@ -7,12 +7,12 @@ SKIP=s1,s2           never touch these (their art is better than a capture)
 LIMIT=15             stop after 15 covers, for short batches
 
 A game can live at /play/<slug>/game/index.html, or the play page can hold it in
-an iframe. Both are tried, and the iframe source is followed when there is no
-canvas in the page itself. Before the shot we hide page chrome (titles, badges,
-HUD, phone frames) and we clip the biggest visible canvas, so no printed title
-lands in the image. A capture that stays flat, dark or empty is thrown away and
-the old cover is kept. One line per slug says what happened: ok / flat /
-no-page / error.
+an iframe or in a plain box. All are tried: the iframe source is followed when
+nothing renders in the page itself, and the clip is the biggest canvas, else the
+game stage or the iframe. Page chrome (titles, badges, HUD, phone frames, our
+player bar) is hidden first, so no printed title lands in the image. A capture
+that stays flat, dark or empty is thrown away and the old cover is kept. One line
+per slug says what happened: ok / flat / no-page / error.
 """
 import json
 import os
@@ -40,6 +40,7 @@ URLS = ("/play/%s/game/index.html", "/play/%s/play/index.html")
 HIDE = """
 h1,h2,h3,h4,.title,.page-title,.badge,.chip,.pill,.eyebrow,.k,.nm,
 .hud,#hud,#ovScore,#topbar,#bar,.top,.bar,.frame,.device,.phone,.bezel,
+.pbar,.pbrand,.ptitle,.pshell .top,
 header,footer,nav{display:none!important;visibility:hidden!important}
 """
 
@@ -52,17 +53,24 @@ IFRAME_SRC = """
 
 BIGGEST_CANVAS = """
 () => {
+  const rect = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 200 && r.height > 150 && r.bottom > 0 && r.top < innerHeight) {
+      return {x: r.x, y: r.y, w: r.width, h: r.height, area: r.width * r.height};
+    }
+    return null;
+  };
   let best = null;
   for (const c of document.querySelectorAll('canvas')) {
-    const r = c.getBoundingClientRect();
-    if (r.width > 200 && r.height > 150 && r.bottom > 0 && r.top < innerHeight) {
-      const area = r.width * r.height;
-      if (!best || area > best.area) {
-        best = {x: r.x, y: r.y, w: r.width, h: r.height, area: area};
-      }
-    }
+    const b = rect(c);
+    if (b && (!best || b.area > best.area)) best = b;
   }
-  return best;
+  if (best) return best;
+  for (const sel of ['#game', '#stage', '.pstage', 'iframe.bx-frame', 'iframe']) {
+    const el = document.querySelector(sel);
+    if (el) { const b = rect(el); if (b) return b; }
+  }
+  return null;
 }
 """
 
