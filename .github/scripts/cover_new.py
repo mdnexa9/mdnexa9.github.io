@@ -4,9 +4,13 @@
 SLUGS=all            every game in play/games.json
 SLUGS=a,b,c          just those
 SKIP=s1,s2           never touch these (their art is better than a capture)
+LIMIT=15             stop after 15 covers, for short batches
 
-A capture that comes out flat, dark or empty is thrown away, so a bad frame
-never replaces a good cover.
+A game can live at /play/<slug>/game/index.html or at /play/<slug>/play/index.html.
+Both are tried. Before the shot we hide page chrome (titles, badges, HUD, phone
+frames) and we clip the biggest visible canvas, so no printed title lands in the
+image. A capture that stays flat, dark or empty is thrown away and the old cover
+is kept. One line per slug says what happened: ok / flat / no-page / error.
 """
 import json
 import os
@@ -17,12 +21,40 @@ import time
 
 ROOT = pathlib.Path(os.environ.get("REPO_ROOT") or pathlib.Path(__file__).resolve().parents[2])
 SIDE = 512
+MIN_STD = 8.0
 GAMES = json.loads((ROOT / "play" / "games.json").read_text(encoding="utf-8"))
 want = [s for s in os.environ.get("SLUGS", "").split(",") if s]
 if want == ["all"]:
     want = [g["slug"] for g in GAMES]
 skip = {s for s in os.environ.get("SKIP", "").split(",") if s}
 want = [s for s in want if s not in skip]
+limit = int(os.environ.get("LIMIT", "0") or 0)
+if limit:
+    want = want[:limit]
+
+URLS = ("/play/%s/game/index.html", "/play/%s/play/index.html")
+
+HIDE = """
+h1,h2,h3,h4,.title,.page-title,.badge,.chip,.pill,.eyebrow,.k,.nm,
+.hud,#hud,#ovScore,#topbar,#bar,.top,.bar,.frame,.device,.phone,.bezel,
+header,footer,nav{display:none!important;visibility:hidden!important}
+"""
+
+BIGGEST_CANVAS = """
+() => {
+  let best = null;
+  for (const c of document.querySelectorAll('canvas')) {
+    const r = c.getBoundingClientRect();
+    if (r.width > 200 && r.height > 150 && r.bottom > 0 && r.top < innerHeight) {
+      const area = r.width * r.height;
+      if (!best || area > best.area) {
+        best = {x: r.x, y: r.y, w: r.width, h: r.height, area: area};
+      }
+    }
+  }
+  return best;
+}
+"""
 
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8099", "--bind", "127.0.0.1"],
                        cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -39,34 +71,58 @@ try:
         ctx = b.new_context(viewport={"width": 960, "height": 700}, device_scale_factor=1)
         page = ctx.new_page()
         for slug in want:
+            shot = raw / (slug + ".png")
+            opened = None
+            for tpl in URLS:
+                url = "http://127.0.0.1:8099" + tpl % slug
+                try:
+                    r = page.goto(url, wait_until="load", timeout=45000)
+                    if r and r.status < 400:
+                        opened = url
+                        break
+                except Exception:
+                    continue
+            if not opened:
+                kept.append(slug)
+                print("no-page, kept old cover:", slug)
+                continue
             try:
-                page.goto("http://127.0.0.1:8099/play/%s/game/index.html" % slug,
-                          wait_until="load", timeout=45000)
-                page.wait_for_timeout(4500)
-                for key in ("ArrowRight", "Space", "Enter", "ArrowUp"):
+                page.add_style_tag(content=HIDE)
+                page.wait_for_timeout(3500)
+                box = page.evaluate(BIGGEST_CANVAS)
+                cx = min(max((box["x"] + box["w"] / 2) if box else 480, 40), 920)
+                cy = min(max((box["y"] + box["h"] / 2) if box else 350, 40), 660)
+                for _ in range(2):
                     try:
-                        page.keyboard.press(key)
+                        page.mouse.click(cx, cy)
                     except Exception:
                         pass
-                page.wait_for_timeout(3500)
-                shot = raw / (slug + ".png")
-                box = None
-                for sel in ("#racer", "#game", "#tower", "#td-board", "canvas", "body"):
-                    try:
-                        el = page.locator(sel).first
-                        if el.count() and el.is_visible():
-                            box = el.bounding_box()
-                            if box and box["width"] > 200 and box["height"] > 150:
-                                page.screenshot(path=str(shot), clip=box)
-                                break
-                    except Exception:
-                        box = None
-                if not box:
-                    page.screenshot(path=str(shot))
-                im = Image.open(shot).convert("RGB")
-                if max(ImageStat.Stat(im).stddev) < 12:
+                    for key in ("ArrowRight", "Space", "Enter", "ArrowUp"):
+                        try:
+                            page.keyboard.press(key)
+                        except Exception:
+                            pass
+                    page.wait_for_timeout(1800)
+                im = None
+                for attempt in (1, 2):
+                    if box:
+                        clip = {"x": max(box["x"], 0), "y": max(box["y"], 0),
+                                "width": min(box["w"], 960 - max(box["x"], 0)),
+                                "height": min(box["h"], 700 - max(box["y"], 0))}
+                        page.screenshot(path=str(shot), clip=clip)
+                    else:
+                        page.screenshot(path=str(shot))
+                    cand = Image.open(shot).convert("RGB")
+                    sd = max(ImageStat.Stat(cand).stddev)
+                    if sd >= MIN_STD:
+                        im = cand
+                        break
+                    if attempt == 1:
+                        page.wait_for_timeout(2500)
+                if im is None:
                     kept.append(slug)
-                    print("flat frame, kept old cover:", slug)
+                    print("flat (stddev %.1f, canvas %s), kept old cover:"
+                          % (sd, "yes" if box else "no"), slug)
                     continue
                 w, h = im.size
                 side = min(w, h)
@@ -76,11 +132,14 @@ try:
                 im.resize((SIDE, SIDE), Image.LANCZOS).save(
                     out, "JPEG", quality=88, optimize=True, progressive=True)
                 ok.append(slug)
-                print("cover:", slug, im.size, out.stat().st_size, "bytes")
+                print("ok:", slug, "%dx%d" % (w, h), "canvas" if box else "page",
+                      out.stat().st_size, "bytes")
             except Exception as e:
                 kept.append(slug)
-                print("failed, kept old cover:", slug, type(e).__name__)
+                print("error, kept old cover:", slug, type(e).__name__, str(e)[:60])
         b.close()
 finally:
     srv.terminate()
 print("written:", len(ok), "kept:", len(kept))
+if kept:
+    print("kept:", ",".join(kept))
