@@ -1,6 +1,6 @@
 name: Add ECHO and retire Night Circuit
-# One run: pull the game and its add-script from the build machine, add ECHO to
-# the Horror shelf, retire Night Circuit, rebuild every page that lists games.
+# One run: fetch the add script from the build machine, add ECHO to the Horror
+# shelf, retire Night Circuit, and rebuild every page that lists games.
 on:
   workflow_dispatch:
 permissions:
@@ -15,11 +15,11 @@ jobs:
           python-version: "3.12"
       - name: Image tools
         run: pip install --quiet pillow
-      - name: Fetch the add script
+      - name: Fetch the add script and the game
         run: |
-          curl -fsSL "https://pv-21b00aed54cc-agent37-a5641cde-2af0-4f43-b2bf-25d3994d23a2.freebuff.site/tools/echo_add.py" -o tools/echo_add.py
-          curl -fsSL "https://pv-21b00aed54cc-agent37-a5641cde-2af0-4f43-b2bf-25d3994d23a2.freebuff.site/tools/echo_game.b64" -o tools/echo_game.b64
-          head -c 120 tools/echo_add.py
+          curl -fsSL "https://tmpfiles.org/dl/1797184074.b29f3121b735c98e/wWAkSN1E3TfI/echo_add.py" -o tools/echo_add.py
+          curl -fsSL "https://tmpfiles.org/dl/1797184066.d8f3615fd62ce6d2/wYANSL1bXls0/echo_game.b64" -o tools/echo_game.b64
+          wc -c tools/echo_add.py tools/echo_game.b64
       - name: Add ECHO, retire Night Circuit, rebuild the site
         run: python3 tools/echo_add.py
       - name: Commit
