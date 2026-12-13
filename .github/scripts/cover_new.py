@@ -6,11 +6,13 @@ SLUGS=a,b,c          just those
 SKIP=s1,s2           never touch these (their art is better than a capture)
 LIMIT=15             stop after 15 covers, for short batches
 
-A game can live at /play/<slug>/game/index.html or at /play/<slug>/play/index.html.
-Both are tried. Before the shot we hide page chrome (titles, badges, HUD, phone
-frames) and we clip the biggest visible canvas, so no printed title lands in the
-image. A capture that stays flat, dark or empty is thrown away and the old cover
-is kept. One line per slug says what happened: ok / flat / no-page / error.
+A game can live at /play/<slug>/game/index.html, or the play page can hold it in
+an iframe. Both are tried, and the iframe source is followed when there is no
+canvas in the page itself. Before the shot we hide page chrome (titles, badges,
+HUD, phone frames) and we clip the biggest visible canvas, so no printed title
+lands in the image. A capture that stays flat, dark or empty is thrown away and
+the old cover is kept. One line per slug says what happened: ok / flat /
+no-page / error.
 """
 import json
 import os
@@ -34,10 +36,18 @@ if limit:
 
 URLS = ("/play/%s/game/index.html", "/play/%s/play/index.html")
 
+# Page chrome only. Never the board itself.
 HIDE = """
 h1,h2,h3,h4,.title,.page-title,.badge,.chip,.pill,.eyebrow,.k,.nm,
 .hud,#hud,#ovScore,#topbar,#bar,.top,.bar,.frame,.device,.phone,.bezel,
 header,footer,nav{display:none!important;visibility:hidden!important}
+"""
+
+IFRAME_SRC = """
+() => {
+  const f = document.querySelector('iframe');
+  return f ? (f.getAttribute('src') || null) : null;
+}
 """
 
 BIGGEST_CANVAS = """
@@ -90,6 +100,17 @@ try:
                 page.add_style_tag(content=HIDE)
                 page.wait_for_timeout(3500)
                 box = page.evaluate(BIGGEST_CANVAS)
+                if not box:
+                    src = page.evaluate(IFRAME_SRC)
+                    if src:
+                        try:
+                            page.goto(("http://127.0.0.1:8099" + src) if src.startswith("/") else src,
+                                      wait_until="load", timeout=45000)
+                            page.add_style_tag(content=HIDE)
+                            page.wait_for_timeout(3000)
+                            box = page.evaluate(BIGGEST_CANVAS)
+                        except Exception:
+                            pass
                 cx = min(max((box["x"] + box["w"] / 2) if box else 480, 40), 920)
                 cy = min(max((box["y"] + box["h"] / 2) if box else 350, 40), 660)
                 for _ in range(2):
