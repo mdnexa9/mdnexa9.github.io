@@ -1,2 +1,5 @@
 tools/__pycache__/
 arcade_games/__pycache__/
+
+# Holds account passwords; keep it out of the public repo.
+.product-source/accounts.md
