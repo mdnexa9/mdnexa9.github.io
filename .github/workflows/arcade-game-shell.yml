@@ -1,0 +1,27 @@
+name: Game shell
+# Make the imported games fill the frame: no stretch, no debug chrome.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Patch the game pages
+        run: python3 .github/scripts/game_shell.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add play
+          git commit -m "Game pages: fill the frame, hide the debug meter" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done

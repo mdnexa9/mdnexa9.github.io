@@ -88,19 +88,13 @@ def card(g):
     name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " "
                         + ALIASES.get(g["slug"], "")).lower(), quote=True)
     plain = html.escape(g["title"], quote=True)
-    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g['category']}" data-score="{g['score']}">
-<a class="cover" href="{g['url']}" aria-label="Play {title}">
-<img src="/play/covers/{g['slug']}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
-<span class="ph" aria-hidden="true">{html.escape(g['title'][:1].upper())}</span>
-<span class="badge">{html.escape(g["license"] if g["license"] != "MD Nexa" else "MD Nexa")}</span>
-<span class="pill">★ {g['score']:.1f}</span>
-<span class="playbtn">▶ Play</span>
+    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}">
+<a class="cover" href="{g["url"]}" aria-label="Play {title}">
+<img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="ph" aria-hidden="true">{html.escape(g["title"][:1].upper())}</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">{cat_label}</span><span class="rate">★ {g['score']:.1f}</span></p>
-<h3><a href="{g['url']}">{title}</a></h3>
-<p class="d">{html.escape(g['blurb'])}</p>
-</div>
+<h3><a href="{g["url"]}">{title}</a></h3>
 </article>'''
 
 

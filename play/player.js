@@ -228,7 +228,7 @@
     function paint() {
       who.innerHTML = '';
       var cur = current();
-      who.appendChild(document.createTextNode(cur ? 'Playing as ' : 'No name yet '));
+      who.appendChild(document.createTextNode(cur ? 'Playing as ' : 'Name for the board '));
       if (cur) { var b = document.createElement('b'); b.textContent = cur; who.appendChild(b); }
       var edit = document.createElement('button');
       edit.type = 'button';

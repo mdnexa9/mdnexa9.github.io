@@ -30,11 +30,22 @@ LANDING_CSS = css_from('play/shapez/index.html')
 PLAY_CSS = css_from('play/shapez/play/index.html')
 
 PLAY_EXTRA = """
-.pshell{padding:0;gap:0;--chrome:0px}
-.pstage.bx{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none}
-.pstage.bx .bx-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#05060c}
-.pstage.bx{flex:1 1 auto}
-.pshell{flex:1 1 auto;min-height:0}
+/* arcade-full: the game owns the whole window */
+.playbody{height:100dvh;overflow:hidden;background:#04040c}
+.pshell{position:relative;flex:1 1 auto;min-height:0;padding:0;gap:0;display:block;background:#04040c}
+.pstage.bx{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;overflow:hidden}
+.pstage.bx .bx-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#04040c}
+.pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:10px;inset-inline-start:10px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(8,7,20,.6);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.5;transition:opacity .2s}
+.pfloat:hover{opacity:1;border-color:var(--a)}
+.pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
+.rot{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,4,12,.94);backdrop-filter:blur(6px);text-align:center}
+.rot.on{display:flex}
+.rot b{display:block;font-size:19px;margin:0 0 8px}
+.rot p{margin:0 auto 16px;max-width:300px;color:#b9b4da;font-size:14px;line-height:1.55}
+.rot .ic{font-size:38px;line-height:1;transform:rotate(90deg);color:var(--a);margin:0 0 12px}
+.rot .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rot button{font:inherit;font-weight:750;border-radius:999px;padding:12px 20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1f9;cursor:pointer}
+.rot button.go{border:0;background:linear-gradient(96deg,var(--a),var(--b));color:#050311}
 """
 
 
@@ -362,8 +373,9 @@ CAT = {
     'shooter': ('shooting-games', 'Shooting games'),
     'tycoon': ('tycoon-games', 'Tycoon games'),
     'racing': ('racing-games', 'Racing games'),
-    'platform': ('platform-games', 'Platform games'),
+    'platformer': ('platform-games', 'Platform games'),
     'runner': ('runner-games', 'Runner games'),
+    'tower': ('tower-defence-games', 'Tower defence games'),
 }
 
 
@@ -399,7 +411,7 @@ def landing(g):
     url = '%s/play/%s/' % (BASE, g['slug'])
     howto = '\n        '.join('<li>%s</li>' % x for x in g['howto'])
     tips = '\n          '.join('<li>%s</li>' % x for x in g['tips'])
-    faq = '\n      '.join('<p><b>%s</b>%s</p>' % qa for qa in g['faq'])
+    faq = '\n      '.join('<p><b>%s</b>%s</p>' % tuple(qa) for qa in g['faq'])
     meta = '\n        '.join('<li>%s</li>' % m for m in g['meta'])
     rel = '\n      '.join(
         '<a class="relcard" href="%s"><span class="rimg"><img src="/play/covers/%s.jpg" alt="" '
@@ -572,11 +584,20 @@ def play(g):
   </div>
 </div>
 
-<div class="pshell">
+<div class="pshell" id="shell">
   <div class="pstage bx">
     <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
-    <iframe class="bx-frame" src="/play/{g['slug']}/game/index.html" title="{g['title']}" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
+    <iframe class="bx-frame" id="frame" src="/play/{g['slug']}/game/index.html" title="{g['title']}" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
+  </div>
+</div>
+
+<div class="rot" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
+  <div>
+    <div class="ic" aria-hidden="true">▭</div>
+    <b id="rot-t">Turn the phone sideways</b>
+    <p>{g['title']} is a wide game. Turn the phone for the full screen, or press Fullscreen.</p>
+    <div class="row"><button class="go" id="rot-fs" type="button">Fullscreen</button><button id="rot-x" type="button">Play anyway</button></div>
   </div>
 </div>
 
@@ -589,8 +610,20 @@ def play(g):
   var v=st.querySelector('.pload');
   var off=function(){{if(!v)return;v.classList.add('off');setTimeout(function(){{if(v.parentNode)v.parentNode.removeChild(v)}},400)}};
   if(f){{f.addEventListener('load',function(){{setTimeout(off,600)}});setTimeout(off,40000);}}
-  var fs=document.getElementById('fs'),shell=document.querySelector('.pshell');
-  if(fs&&shell&&shell.requestFullscreen){{fs.addEventListener('click',function(){{document.fullscreenElement?document.exitFullscreen():shell.requestFullscreen().catch(function(){{}})}})}}
+  var fs=document.getElementById('fs'),shell=document.getElementById('shell');
+  function togglefs(){{if(!shell)return;if(document.fullscreenElement){{document.exitFullscreen();return}}if(shell.requestFullscreen){{shell.requestFullscreen().catch(function(){{}})}}}}
+  if(fs){{fs.addEventListener('click',togglefs)}}
+  var rot=document.getElementById('rot'),skip=false;
+  try{{skip=sessionStorage.getItem('nowide')==='1'}}catch(e){{}}
+  function widecheck(){{if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}}
+  var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
+  function hide(){{skip=true;try{{sessionStorage.setItem('nowide','1')}}catch(e){{}}rot.classList.remove('on')}}
+  if(rfs){{rfs.addEventListener('click',function(){{hide();togglefs()}})}}
+  if(rx){{rx.addEventListener('click',hide)}}
+  widecheck();
+  addEventListener('resize',widecheck);
+  addEventListener('orientationchange',function(){{setTimeout(widecheck,200)}});
+  document.addEventListener('fullscreenchange',widecheck);
   var re=document.getElementById('re');
   if(re&&f){{re.addEventListener('click',function(){{f.src=f.src;}}) }}
   document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&!document.fullscreenElement)location.href='/play/';}});
@@ -611,65 +644,13 @@ def main():
         (pd / 'index.html').write_text(play(g), encoding='utf-8')
         print('%-26s play/%s/ + play page' % (g['slug'], g['slug']))
 
-EXTRA = [    {
-        'slug': 'sunset-drive',
-        'ld_genre': ['Racing', 'Driving'],
-        'title': 'Sunset Drive',
-        'meta_title': 'Sunset Drive - free endless road racer in the browser | MD Nexa',
-        'desc': ('Sunset Drive is a free open-source road racer: an endless coast road, three lanes, '
-                 'hills and curves, and a clock that keeps taking. Pass the traffic, keep your speed up '
-                 'and beat your own best run. No install, no account.'),
-        'og_title': 'Sunset Drive - one road, one sun, one long way home',
-        'og_desc': 'The open-source pseudo-3D racer, served from this site. Pick a lane and hold the throttle.',
-        'kicker': 'Racing - endless road - keyboard, touch or pad',
-        'tagline': ('The road rolls under you, the hills come and go, and the traffic is slower than you '
-                    'are. The only question is how long you can keep the speed.'),
-        'about': ('Sunset Drive is a pseudo-3D racer drawn with plain JavaScript: the road is a strip '
-                  'that bends and rises, the trees and poles slide past to sell the speed, and every car '
-                  'you pass is one simple sprite at a different distance. There is no track to load and '
-                  'no level to unlock, only one coast road with hills, curves and traffic, and a timer '
-                  'that never stops asking for more.\n\n'
-                  'Jake Gordon wrote the game as a study of the old arcade racers and published the code '
-                  'under the MIT licence. We build it from that source and serve every file from this '
-                  'site, so nothing comes from another server when you play.'),
-        'meta': ['Racing', '1 player', 'Endless road', 'Keyboard or touch'],
-        'accent': '#ff8a5c',
-        'accent2': '#2b1a4a',
-        'controls': 'Arrow keys or A and D to steer, Up to speed up, touch pad on a phone',
-        'own_tag': 'Open source - MIT',
-        'howto': [
-            '<b>Stay in a lane.</b> The arrow keys or A and D move you across the road. Short taps work better than long presses at speed.',
-            '<b>Pass, do not bump.</b> Every car you touch costs speed and time. Look far up the road and move early.',
-            '<b>Keep the throttle down.</b> Speed is the score. The timer punishes a slow run, so a clean fast line beats a careful crawl.',
-            '<b>Read the hills.</b> On a crest the road hides what comes next. Ease off the steering and let the road straighten.',
-        ],
-        'tips': [
-            'Traffic sits in the same three lanes. If the middle is blocked, the outside lane is usually clear one car later.',
-            'A curve is easier at speed than a wobble: pick your lane before the bend and hold it.',
-            'A long fast stretch gives time back. A clean minute beats three risky passes.',
-            'On a phone the game draws a touch pad under the screen, so you do not need a keyboard.',
-        ],
-        'faq': [
-            ('How do I play Sunset Drive?',
-             'Steer with the arrow keys or A and D, hold Up to go faster, and pass the traffic without touching it. The timer only stops when you do. A phone gets an on-screen pad.'),
-            ('Who created Sunset Drive?',
-             'Jake Gordon wrote the original and published it under the MIT licence. This page runs that source from this site, with the licence text in play/sunset-drive/game/.'),
-            ('Is it free, and is there a catch?',
-             'It is free with no catch: no account, no ads inside the game, no download and no paid track. The MIT licence lets this site host it as long as the copyright notice stays with the code.'),
-            ('Does my progress save?',
-             'The game keeps its own best run in this browser. Nothing is sent to us, and clearing site data clears the score.'),
-        ],
-        'author': 'Jake Gordon and contributors',
-        'license': 'MIT',
-        'repo': 'https://github.com/jakesgordon/javascript-racer',
-        'category': 'racing',
-        'score': 4.5,
-        'blurb': 'A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea.',
-    },
-]
-
+# The hosted open-source games live in hosted_extra.json, so one entry feeds
+# the English page, the catalogue row and the Arabic page.
+EXTRA = json.loads((HERE / 'hosted_extra.json').read_text(encoding='utf-8'))
+for _g in EXTRA:
+    RELATED[_g['slug']] = [tuple(x) for x in _g['related']]
 GAMES.extend(EXTRA)
-RELATED['sunset-drive'] = [('/play/night-circuit/', 'Night Circuit'), ('/play/rainline/', 'Rainline')]
+
 
 if __name__ == '__main__':
     main()

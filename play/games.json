@@ -1519,5 +1519,57 @@
   "score": 4.5,
   "blurb": "A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea. Open source, MIT licensed, served from this site.",
   "own": false
+ },
+ {
+  "title": "Tower Ascent",
+  "slug": "tower-ascent",
+  "url": "/play/tower-ascent/",
+  "license": "MIT",
+  "license_full": "MIT - Jake Gordon and contributors",
+  "repo": "https://github.com/jakesgordon/javascript-tower-platformer",
+  "author": "Jake Gordon and contributors",
+  "category": "platformer",
+  "score": 4.6,
+  "blurb": "A round tower that turns under your feet: run, jump, take the coins and climb to the flag.",
+  "own": false
+ },
+ {
+  "title": "Particle Lab",
+  "slug": "particle-lab",
+  "url": "/play/particle-lab/",
+  "license": "MIT",
+  "license_full": "MIT - Igor Babuschkin, Kevin Dungs, Tadej Novak, Gabor Biro and the CERN Webfest team",
+  "repo": "https://github.com/particle-clicker/particle-clicker",
+  "author": "Igor Babuschkin, Kevin Dungs, Tadej Novak, Gabor Biro and the CERN Webfest team",
+  "category": "idle",
+  "score": 4.6,
+  "blurb": "Click for data, hire physicists and climb the research tree from a cloud chamber to the Higgs.",
+  "own": false
+ },
+ {
+  "title": "Watchtower",
+  "slug": "watchtower",
+  "url": "/play/watchtower/",
+  "license": "MIT",
+  "license_full": "MIT - oldj (oldj.net)",
+  "repo": "https://github.com/oldj/html5-tower-defense",
+  "author": "oldj (oldj.net)",
+  "category": "tower",
+  "score": 4.5,
+  "blurb": "One road, one gate, and a line of towers you build between the monsters and the exit.",
+  "own": false
+ },
+ {
+  "title": "Clumsy Bird",
+  "slug": "clumsy-bird",
+  "url": "/play/clumsy-bird/",
+  "license": "GPL-3.0",
+  "license_full": "GPL-3.0 - the melonJS community build, GPL-3.0",
+  "repo": "https://github.com/ellisonleao/clumsy-bird",
+  "author": "the melonJS community build, GPL-3.0",
+  "category": "runner",
+  "score": 4.5,
+  "blurb": "One tap lifts the bird, gravity does the rest, and the pipes never stop coming.",
+  "own": false
  }
 ]

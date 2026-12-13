@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>+100 Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
 <meta name="description" content="+100 free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
@@ -172,11 +172,9 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .group-head h2{font-size:12.5px;letter-spacing:.12em}
 .grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:11px;padding:0 0 8px;scroll-snap-type:x proximity;scrollbar-width:none}
 .grid::-webkit-scrollbar{display:none}
-.card{flex:0 0 190px;scroll-snap-align:start;border-radius:15px}
-.card .d{display:none!important}
-.card h3{font-size:14px;line-height:1.35}
-.card .meta{font-size:9px}
-.card .body{padding:9px 11px 10px;gap:3px}
+.card{flex:0 0 176px;scroll-snap-align:start;border-radius:15px}
+.card h3{font-size:13px;padding-top:7px}
+@media(max-width:620px){.card{flex:0 0 138px}.card h3{font-size:12px}}
 .cover{aspect-ratio:1/1}
 .cover .playbtn{opacity:1;transform:none;font-size:11px;padding:5px 11px;bottom:8px}
 .spot-row .spot{width:200px}
@@ -192,9 +190,27 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .gl a{border:0;background:none;padding:0;color:#9fb0ff}
 .gl b{color:#6f7a96}
 .stats{margin:26px 0 0;justify-content:center}
+
+/* Clean tiles: the cover is the whole card, the name sits under it. */
+.card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;gap:0}
+.card:hover{box-shadow:none!important;transform:none!important}
+.card .cover{border-radius:15px;border:1px solid rgba(255,255,255,.07);box-shadow:0 10px 26px -18px #000;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;background:#0d1220}
+.card:hover .cover,.card:focus-within .cover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 18px 34px -20px var(--c)}
+.card:hover .cover img{transform:scale(1.04)}
+.cover:after{display:none}
+.card .go{position:absolute;z-index:3;inset-inline-end:9px;bottom:9px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#05060c;background:rgba(238,241,249,.94);opacity:0;transform:translateY(5px);transition:opacity .16s,transform .16s}
+.card:hover .go,.card:focus-within .go{opacity:1;transform:none}
+.card h3{padding:9px 2px 0;margin:0;font-size:14px;line-height:1.3;font-weight:650;letter-spacing:-.01em;color:#e9eefb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.card h3 a:hover{color:var(--c)}
+.card .body,.card .badge,.card .pill,.card .playbtn,.card .meta,.card .d{display:none!important}
+.card .ph{font-size:42px}
+.grid{gap:12px}
+.group-head h2{font-size:13px;letter-spacing:.13em}
+.group-head h2 a:hover{color:#fff}
+@media(hover:none){.card .go{display:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MD Nexa Arcade","numberOfItems":117,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sunforge","url":"https://mdnexa.online/play/sunforge/"},{"@type":"ListItem","position":2,"name":"Almost There","url":"https://mdnexa.online/play/almost-there/"},{"@type":"ListItem","position":3,"name":"Cayley","url":"https://mdnexa.online/play/cayley/"},{"@type":"ListItem","position":4,"name":"Ring Battle","url":"https://mdnexa.online/play/ring-battle/"},{"@type":"ListItem","position":5,"name":"Voidsea Odyssey","url":"https://mdnexa.online/play/voidsea/"},{"@type":"ListItem","position":6,"name":"Tropical Island","url":"https://mdnexa.online/play/tropical-island/"},{"@type":"ListItem","position":7,"name":"HexGL","url":"https://mdnexa.online/play/hexgl/"},{"@type":"ListItem","position":8,"name":"Skyline Flight","url":"https://mdnexa.online/play/skyline/"},{"@type":"ListItem","position":9,"name":"Aircraft War","url":"https://mdnexa.online/play/air-war/"},{"@type":"ListItem","position":10,"name":"Lumen Isles","url":"https://mdnexa.online/play/lumen-isles/"},{"@type":"ListItem","position":11,"name":"Luminous Lake","url":"https://mdnexa.online/play/luminous-lake/"},{"@type":"ListItem","position":12,"name":"Tower Game","url":"https://mdnexa.online/play/tower-game/"},{"@type":"ListItem","position":13,"name":"Kilnheart","url":"https://mdnexa.online/play/kilnheart/"},{"@type":"ListItem","position":14,"name":"Sky Isles","url":"https://mdnexa.online/play/sky-isles/"},{"@type":"ListItem","position":15,"name":"TinyWorld","url":"https://mdnexa.online/play/tiny-world/"},{"@type":"ListItem","position":16,"name":"Neon Vortex","url":"https://mdnexa.online/play/neon-vortex/"},{"@type":"ListItem","position":17,"name":"Neon Dodge","url":"https://mdnexa.online/play/dodge/"},{"@type":"ListItem","position":18,"name":"2048","url":"https://mdnexa.online/play/2048/"},{"@type":"ListItem","position":19,"name":"Pipeworks 3D","url":"https://mdnexa.online/play/hexapipes/"},{"@type":"ListItem","position":20,"name":"Memory Grid 3D","url":"https://mdnexa.online/play/memory-grid/"},{"@type":"ListItem","position":21,"name":"Neon Runner","url":"https://mdnexa.online/play/neon-runner/"},{"@type":"ListItem","position":22,"name":"Hole City","url":"https://mdnexa.online/play/hole-city/"},{"@type":"ListItem","position":23,"name":"Neon Snake","url":"https://mdnexa.online/play/neon-snake/"},{"@type":"ListItem","position":24,"name":"Night Circuit","url":"https://mdnexa.online/play/night-circuit/"},{"@type":"ListItem","position":25,"name":"Sky Hop","url":"https://mdnexa.online/play/sky-hop/"},{"@type":"ListItem","position":26,"name":"Slice Rush","url":"https://mdnexa.online/play/slice-rush/"},{"@type":"ListItem","position":27,"name":"Turbo Drift","url":"https://mdnexa.online/play/turbo-drift/"},{"@type":"ListItem","position":28,"name":"Gravity Well","url":"https://mdnexa.online/play/gravity-well/"},{"@type":"ListItem","position":29,"name":"Brick Breaker","url":"https://mdnexa.online/play/brick-breaker/"},{"@type":"ListItem","position":30,"name":"Neon Stack","url":"https://mdnexa.online/play/neon-stack/"},{"@type":"ListItem","position":31,"name":"Kalima","url":"https://mdnexa.online/play/kalima/"},{"@type":"ListItem","position":32,"name":"Void Patrol","url":"https://mdnexa.online/play/void-patrol/"},{"@type":"ListItem","position":33,"name":"Tic Tac Tactics","url":"https://mdnexa.online/play/tic-tac-tactics/"},{"@type":"ListItem","position":34,"name":"Pulse Fighter","url":"https://mdnexa.online/play/pulse-fighter/"},{"@type":"ListItem","position":35,"name":"Neon Bowling","url":"https://mdnexa.online/play/neon-bowling/"},{"@type":"ListItem","position":36,"name":"Outrun Racer","url":"https://mdnexa.online/play/outrun-racer/"},{"@type":"ListItem","position":37,"name":"Astray","url":"https://mdnexa.online/play/astray/"},{"@type":"ListItem","position":38,"name":"Block Out","url":"https://mdnexa.online/play/block-out/"},{"@type":"ListItem","position":39,"name":"Voxelcraft","url":"https://mdnexa.online/play/voxelcraft/"},{"@type":"ListItem","position":40,"name":"Delta Strike","url":"https://mdnexa.online/play/delta-strike/"},{"@type":"ListItem","position":41,"name":"Gauntlet","url":"https://mdnexa.online/play/gauntlet/"},{"@type":"ListItem","position":42,"name":"Tower Climb","url":"https://mdnexa.online/play/tower-climb/"},{"@type":"ListItem","position":43,"name":"Snakes","url":"https://mdnexa.online/play/snakes/"},{"@type":"ListItem","position":44,"name":"Blockrain","url":"https://mdnexa.online/play/blockrain/"},{"@type":"ListItem","position":45,"name":"Voxel Musou","url":"https://mdnexa.online/play/voxel-musou/"},{"@type":"ListItem","position":46,"name":"Cube Range","url":"https://mdnexa.online/play/cube-range/"},{"@type":"ListItem","position":47,"name":"Orb Island","url":"https://mdnexa.online/play/orb-island/"},{"@type":"ListItem","position":48,"name":"Gem Shift","url":"https://mdnexa.online/play/gem-shift/"},{"@type":"ListItem","position":49,"name":"Paddle Duel","url":"https://mdnexa.online/play/paddle-duel/"},{"@type":"ListItem","position":50,"name":"Classic Pool","url":"https://mdnexa.online/play/classic-pool/"},{"@type":"ListItem","position":51,"name":"Asteroid Field","url":"https://mdnexa.online/play/asteroid-field/"},{"@type":"ListItem","position":52,"name":"Crate Climber","url":"https://mdnexa.online/play/crate-climber/"},{"@type":"ListItem","position":53,"name":"Brick Storm","url":"https://mdnexa.online/play/brick-storm/"},{"@type":"ListItem","position":54,"name":"Tap Tap Tap","url":"https://mdnexa.online/play/tap-tap-tap/"},{"@type":"ListItem","position":55,"name":"Cinderwatch","url":"https://mdnexa.online/play/cinderwatch/"},{"@type":"ListItem","position":56,"name":"Little City","url":"https://mdnexa.online/play/littlecity/"},{"@type":"ListItem","position":57,"name":"Baron","url":"https://mdnexa.online/play/baron/"},{"@type":"ListItem","position":58,"name":"The Lost Storm","url":"https://mdnexa.online/play/loststorm/"},{"@type":"ListItem","position":59,"name":"Rainline","url":"https://mdnexa.online/play/rainline/"},{"@type":"ListItem","position":60,"name":"Pelican Coast Ride","url":"https://mdnexa.online/play/pelican-ride/"},{"@type":"ListItem","position":61,"name":"REGOLITH","url":"https://mdnexa.online/play/regolith/"},{"@type":"ListItem","position":62,"name":"Kart Royale","url":"https://mdnexa.online/play/kart-royale/"},{"@type":"ListItem","position":63,"name":"Night Ward","url":"https://mdnexa.online/play/night-ward/"},{"@type":"ListItem","position":64,"name":"Emberhold","url":"https://mdnexa.online/play/emberhold/"},{"@type":"ListItem","position":65,"name":"Node Nine","url":"https://mdnexa.online/play/node-nine/"},{"@type":"ListItem","position":66,"name":"Beatline","url":"https://mdnexa.online/play/beatline/"},{"@type":"ListItem","position":67,"name":"Gloam","url":"https://mdnexa.online/play/gloam/"},{"@type":"ListItem","position":68,"name":"Vellum","url":"https://mdnexa.online/play/vellum/"},{"@type":"ListItem","position":69,"name":"Prismfall","url":"https://mdnexa.online/play/prismfall/"},{"@type":"ListItem","position":70,"name":"Trivault","url":"https://mdnexa.online/play/trivault/"},{"@type":"ListItem","position":71,"name":"Foundry","url":"https://mdnexa.online/play/foundry/"},{"@type":"ListItem","position":72,"name":"Rampart","url":"https://mdnexa.online/play/rampart/"},{"@type":"ListItem","position":73,"name":"Inklands","url":"https://mdnexa.online/play/inklands/"},{"@type":"ListItem","position":74,"name":"Doubloon","url":"https://mdnexa.online/play/doubloon/"},{"@type":"ListItem","position":75,"name":"Riftjump","url":"https://mdnexa.online/play/riftjump/"},{"@type":"ListItem","position":76,"name":"Kiosk","url":"https://mdnexa.online/play/kiosk/"},{"@type":"ListItem","position":77,"name":"Alien Waves","url":"https://mdnexa.online/play/invaders/"},{"@type":"ListItem","position":78,"name":"Star Battle","url":"https://mdnexa.online/play/star-battle/"},{"@type":"ListItem","position":79,"name":"Word Pluck","url":"https://mdnexa.online/play/wordpluck/"},{"@type":"ListItem","position":80,"name":"Brickfall","url":"https://mdnexa.online/play/brickfall/"},{"@type":"ListItem","position":81,"name":"Mahjong Solitaire","url":"https://mdnexa.online/play/mahjong-solitaire/"},{"@type":"ListItem","position":82,"name":"Kaboom","url":"https://mdnexa.online/play/kaboom/"},{"@type":"ListItem","position":83,"name":"Draughts","url":"https://mdnexa.online/play/draughts/"},{"@type":"ListItem","position":84,"name":"Sokoban","url":"https://mdnexa.online/play/sokoban/"},{"@type":"ListItem","position":85,"name":"Bubble Pop","url":"https://mdnexa.online/play/bubble-shooter/"},{"@type":"ListItem","position":86,"name":"Chess","url":"https://mdnexa.online/play/chess/"},{"@type":"ListItem","position":87,"name":"Tower Defense","url":"https://mdnexa.online/play/tower-defense/"},{"@type":"ListItem","position":88,"name":"Solitaire","url":"https://mdnexa.online/play/solitaire/"},{"@type":"ListItem","position":89,"name":"A Dark Room","url":"https://mdnexa.online/play/dark-room/"},{"@type":"ListItem","position":90,"name":"Hextris","url":"https://mdnexa.online/play/hextris/"},{"@type":"ListItem","position":91,"name":"City Builder","url":"https://mdnexa.online/play/city-builder/"},{"@type":"ListItem","position":92,"name":"Space Company","url":"https://mdnexa.online/play/space-company/"},{"@type":"ListItem","position":93,"name":"Underrun","url":"https://mdnexa.online/play/underrun/"},{"@type":"ListItem","position":94,"name":"MINIPUNK","url":"https://mdnexa.online/play/minipunk/"},{"@type":"ListItem","position":95,"name":"Six and Seven","url":"https://mdnexa.online/play/six-and-seven/"},{"@type":"ListItem","position":96,"name":"Highway 404","url":"https://mdnexa.online/play/highway-404/"},{"@type":"ListItem","position":97,"name":"Complicit","url":"https://mdnexa.online/play/complicit/"},{"@type":"ListItem","position":98,"name":"Dead Again","url":"https://mdnexa.online/play/dead-again/"},{"@type":"ListItem","position":99,"name":"Space Huggers","url":"https://mdnexa.online/play/space-huggers/"},{"@type":"ListItem","position":100,"name":"Submersible Warship 2063","url":"https://mdnexa.online/play/submersible/"},{"@type":"ListItem","position":101,"name":"Antimatter Dimensions","url":"https://mdnexa.online/play/antimatter-dimensions/"},{"@type":"ListItem","position":102,"name":"Hell Corridor","url":"https://mdnexa.online/play/doom-clone/"},{"@type":"ListItem","position":103,"name":"xx142-b2.exe","url":"https://mdnexa.online/play/xx142-b2/"},{"@type":"ListItem","position":104,"name":"Radius Raid","url":"https://mdnexa.online/play/radius-raid/"},{"@type":"ListItem","position":105,"name":"Elematter","url":"https://mdnexa.online/play/elematter/"},{"@type":"ListItem","position":106,"name":"Stolen Sword","url":"https://mdnexa.online/play/stolen-sword/"},{"@type":"ListItem","position":107,"name":"MicropolisJS","url":"https://mdnexa.online/play/micropolis/"},{"@type":"ListItem","position":108,"name":"Slay the Web","url":"https://mdnexa.online/play/slay-the-web/"},{"@type":"ListItem","position":109,"name":"shapez","url":"https://mdnexa.online/play/shapez/"},{"@type":"ListItem","position":110,"name":"Shattered Pixel Dungeon","url":"https://mdnexa.online/play/shattered-pixel-dungeon/"},{"@type":"ListItem","position":111,"name":"Bitburner","url":"https://mdnexa.online/play/bitburner/"},{"@type":"ListItem","position":112,"name":"Unciv","url":"https://mdnexa.online/play/unciv/"},{"@type":"ListItem","position":113,"name":"Freedoom","url":"https://mdnexa.online/play/doom/"},{"@type":"ListItem","position":114,"name":"OpenTTD","url":"https://mdnexa.online/play/openttd/"},{"@type":"ListItem","position":115,"name":"Prism Reaper","url":"https://mdnexa.online/play/prism-reaper/"},{"@type":"ListItem","position":116,"name":"Orbit Hook","url":"https://mdnexa.online/play/orbit-hook/"},{"@type":"ListItem","position":117,"name":"Sunset Drive","url":"https://mdnexa.online/play/sunset-drive/"}]}</script>
-<script src="/assets/track.js" defer></script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MD Nexa Arcade","numberOfItems":121,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sunforge","url":"https://mdnexa.online/play/sunforge/"},{"@type":"ListItem","position":2,"name":"Almost There","url":"https://mdnexa.online/play/almost-there/"},{"@type":"ListItem","position":3,"name":"Cayley","url":"https://mdnexa.online/play/cayley/"},{"@type":"ListItem","position":4,"name":"Ring Battle","url":"https://mdnexa.online/play/ring-battle/"},{"@type":"ListItem","position":5,"name":"Voidsea Odyssey","url":"https://mdnexa.online/play/voidsea/"},{"@type":"ListItem","position":6,"name":"Tropical Island","url":"https://mdnexa.online/play/tropical-island/"},{"@type":"ListItem","position":7,"name":"HexGL","url":"https://mdnexa.online/play/hexgl/"},{"@type":"ListItem","position":8,"name":"Skyline Flight","url":"https://mdnexa.online/play/skyline/"},{"@type":"ListItem","position":9,"name":"Aircraft War","url":"https://mdnexa.online/play/air-war/"},{"@type":"ListItem","position":10,"name":"Lumen Isles","url":"https://mdnexa.online/play/lumen-isles/"},{"@type":"ListItem","position":11,"name":"Luminous Lake","url":"https://mdnexa.online/play/luminous-lake/"},{"@type":"ListItem","position":12,"name":"Tower Game","url":"https://mdnexa.online/play/tower-game/"},{"@type":"ListItem","position":13,"name":"Kilnheart","url":"https://mdnexa.online/play/kilnheart/"},{"@type":"ListItem","position":14,"name":"Sky Isles","url":"https://mdnexa.online/play/sky-isles/"},{"@type":"ListItem","position":15,"name":"TinyWorld","url":"https://mdnexa.online/play/tiny-world/"},{"@type":"ListItem","position":16,"name":"Neon Vortex","url":"https://mdnexa.online/play/neon-vortex/"},{"@type":"ListItem","position":17,"name":"Neon Dodge","url":"https://mdnexa.online/play/dodge/"},{"@type":"ListItem","position":18,"name":"2048","url":"https://mdnexa.online/play/2048/"},{"@type":"ListItem","position":19,"name":"Pipeworks 3D","url":"https://mdnexa.online/play/hexapipes/"},{"@type":"ListItem","position":20,"name":"Memory Grid 3D","url":"https://mdnexa.online/play/memory-grid/"},{"@type":"ListItem","position":21,"name":"Neon Runner","url":"https://mdnexa.online/play/neon-runner/"},{"@type":"ListItem","position":22,"name":"Hole City","url":"https://mdnexa.online/play/hole-city/"},{"@type":"ListItem","position":23,"name":"Neon Snake","url":"https://mdnexa.online/play/neon-snake/"},{"@type":"ListItem","position":24,"name":"Night Circuit","url":"https://mdnexa.online/play/night-circuit/"},{"@type":"ListItem","position":25,"name":"Sky Hop","url":"https://mdnexa.online/play/sky-hop/"},{"@type":"ListItem","position":26,"name":"Slice Rush","url":"https://mdnexa.online/play/slice-rush/"},{"@type":"ListItem","position":27,"name":"Turbo Drift","url":"https://mdnexa.online/play/turbo-drift/"},{"@type":"ListItem","position":28,"name":"Gravity Well","url":"https://mdnexa.online/play/gravity-well/"},{"@type":"ListItem","position":29,"name":"Brick Breaker","url":"https://mdnexa.online/play/brick-breaker/"},{"@type":"ListItem","position":30,"name":"Neon Stack","url":"https://mdnexa.online/play/neon-stack/"},{"@type":"ListItem","position":31,"name":"Kalima","url":"https://mdnexa.online/play/kalima/"},{"@type":"ListItem","position":32,"name":"Void Patrol","url":"https://mdnexa.online/play/void-patrol/"},{"@type":"ListItem","position":33,"name":"Tic Tac Tactics","url":"https://mdnexa.online/play/tic-tac-tactics/"},{"@type":"ListItem","position":34,"name":"Pulse Fighter","url":"https://mdnexa.online/play/pulse-fighter/"},{"@type":"ListItem","position":35,"name":"Neon Bowling","url":"https://mdnexa.online/play/neon-bowling/"},{"@type":"ListItem","position":36,"name":"Outrun Racer","url":"https://mdnexa.online/play/outrun-racer/"},{"@type":"ListItem","position":37,"name":"Astray","url":"https://mdnexa.online/play/astray/"},{"@type":"ListItem","position":38,"name":"Block Out","url":"https://mdnexa.online/play/block-out/"},{"@type":"ListItem","position":39,"name":"Voxelcraft","url":"https://mdnexa.online/play/voxelcraft/"},{"@type":"ListItem","position":40,"name":"Delta Strike","url":"https://mdnexa.online/play/delta-strike/"},{"@type":"ListItem","position":41,"name":"Gauntlet","url":"https://mdnexa.online/play/gauntlet/"},{"@type":"ListItem","position":42,"name":"Tower Climb","url":"https://mdnexa.online/play/tower-climb/"},{"@type":"ListItem","position":43,"name":"Snakes","url":"https://mdnexa.online/play/snakes/"},{"@type":"ListItem","position":44,"name":"Blockrain","url":"https://mdnexa.online/play/blockrain/"},{"@type":"ListItem","position":45,"name":"Voxel Musou","url":"https://mdnexa.online/play/voxel-musou/"},{"@type":"ListItem","position":46,"name":"Cube Range","url":"https://mdnexa.online/play/cube-range/"},{"@type":"ListItem","position":47,"name":"Orb Island","url":"https://mdnexa.online/play/orb-island/"},{"@type":"ListItem","position":48,"name":"Gem Shift","url":"https://mdnexa.online/play/gem-shift/"},{"@type":"ListItem","position":49,"name":"Paddle Duel","url":"https://mdnexa.online/play/paddle-duel/"},{"@type":"ListItem","position":50,"name":"Classic Pool","url":"https://mdnexa.online/play/classic-pool/"},{"@type":"ListItem","position":51,"name":"Asteroid Field","url":"https://mdnexa.online/play/asteroid-field/"},{"@type":"ListItem","position":52,"name":"Crate Climber","url":"https://mdnexa.online/play/crate-climber/"},{"@type":"ListItem","position":53,"name":"Brick Storm","url":"https://mdnexa.online/play/brick-storm/"},{"@type":"ListItem","position":54,"name":"Tap Tap Tap","url":"https://mdnexa.online/play/tap-tap-tap/"},{"@type":"ListItem","position":55,"name":"Cinderwatch","url":"https://mdnexa.online/play/cinderwatch/"},{"@type":"ListItem","position":56,"name":"Little City","url":"https://mdnexa.online/play/littlecity/"},{"@type":"ListItem","position":57,"name":"Baron","url":"https://mdnexa.online/play/baron/"},{"@type":"ListItem","position":58,"name":"The Lost Storm","url":"https://mdnexa.online/play/loststorm/"},{"@type":"ListItem","position":59,"name":"Rainline","url":"https://mdnexa.online/play/rainline/"},{"@type":"ListItem","position":60,"name":"Pelican Coast Ride","url":"https://mdnexa.online/play/pelican-ride/"},{"@type":"ListItem","position":61,"name":"REGOLITH","url":"https://mdnexa.online/play/regolith/"},{"@type":"ListItem","position":62,"name":"Kart Royale","url":"https://mdnexa.online/play/kart-royale/"},{"@type":"ListItem","position":63,"name":"Night Ward","url":"https://mdnexa.online/play/night-ward/"},{"@type":"ListItem","position":64,"name":"Emberhold","url":"https://mdnexa.online/play/emberhold/"},{"@type":"ListItem","position":65,"name":"Node Nine","url":"https://mdnexa.online/play/node-nine/"},{"@type":"ListItem","position":66,"name":"Beatline","url":"https://mdnexa.online/play/beatline/"},{"@type":"ListItem","position":67,"name":"Gloam","url":"https://mdnexa.online/play/gloam/"},{"@type":"ListItem","position":68,"name":"Vellum","url":"https://mdnexa.online/play/vellum/"},{"@type":"ListItem","position":69,"name":"Prismfall","url":"https://mdnexa.online/play/prismfall/"},{"@type":"ListItem","position":70,"name":"Trivault","url":"https://mdnexa.online/play/trivault/"},{"@type":"ListItem","position":71,"name":"Foundry","url":"https://mdnexa.online/play/foundry/"},{"@type":"ListItem","position":72,"name":"Rampart","url":"https://mdnexa.online/play/rampart/"},{"@type":"ListItem","position":73,"name":"Inklands","url":"https://mdnexa.online/play/inklands/"},{"@type":"ListItem","position":74,"name":"Doubloon","url":"https://mdnexa.online/play/doubloon/"},{"@type":"ListItem","position":75,"name":"Riftjump","url":"https://mdnexa.online/play/riftjump/"},{"@type":"ListItem","position":76,"name":"Kiosk","url":"https://mdnexa.online/play/kiosk/"},{"@type":"ListItem","position":77,"name":"Alien Waves","url":"https://mdnexa.online/play/invaders/"},{"@type":"ListItem","position":78,"name":"Star Battle","url":"https://mdnexa.online/play/star-battle/"},{"@type":"ListItem","position":79,"name":"Word Pluck","url":"https://mdnexa.online/play/wordpluck/"},{"@type":"ListItem","position":80,"name":"Brickfall","url":"https://mdnexa.online/play/brickfall/"},{"@type":"ListItem","position":81,"name":"Mahjong Solitaire","url":"https://mdnexa.online/play/mahjong-solitaire/"},{"@type":"ListItem","position":82,"name":"Kaboom","url":"https://mdnexa.online/play/kaboom/"},{"@type":"ListItem","position":83,"name":"Draughts","url":"https://mdnexa.online/play/draughts/"},{"@type":"ListItem","position":84,"name":"Sokoban","url":"https://mdnexa.online/play/sokoban/"},{"@type":"ListItem","position":85,"name":"Bubble Pop","url":"https://mdnexa.online/play/bubble-shooter/"},{"@type":"ListItem","position":86,"name":"Chess","url":"https://mdnexa.online/play/chess/"},{"@type":"ListItem","position":87,"name":"Tower Defense","url":"https://mdnexa.online/play/tower-defense/"},{"@type":"ListItem","position":88,"name":"Solitaire","url":"https://mdnexa.online/play/solitaire/"},{"@type":"ListItem","position":89,"name":"A Dark Room","url":"https://mdnexa.online/play/dark-room/"},{"@type":"ListItem","position":90,"name":"Hextris","url":"https://mdnexa.online/play/hextris/"},{"@type":"ListItem","position":91,"name":"City Builder","url":"https://mdnexa.online/play/city-builder/"},{"@type":"ListItem","position":92,"name":"Space Company","url":"https://mdnexa.online/play/space-company/"},{"@type":"ListItem","position":93,"name":"Underrun","url":"https://mdnexa.online/play/underrun/"},{"@type":"ListItem","position":94,"name":"MINIPUNK","url":"https://mdnexa.online/play/minipunk/"},{"@type":"ListItem","position":95,"name":"Six and Seven","url":"https://mdnexa.online/play/six-and-seven/"},{"@type":"ListItem","position":96,"name":"Highway 404","url":"https://mdnexa.online/play/highway-404/"},{"@type":"ListItem","position":97,"name":"Complicit","url":"https://mdnexa.online/play/complicit/"},{"@type":"ListItem","position":98,"name":"Dead Again","url":"https://mdnexa.online/play/dead-again/"},{"@type":"ListItem","position":99,"name":"Space Huggers","url":"https://mdnexa.online/play/space-huggers/"},{"@type":"ListItem","position":100,"name":"Submersible Warship 2063","url":"https://mdnexa.online/play/submersible/"},{"@type":"ListItem","position":101,"name":"Antimatter Dimensions","url":"https://mdnexa.online/play/antimatter-dimensions/"},{"@type":"ListItem","position":102,"name":"Hell Corridor","url":"https://mdnexa.online/play/doom-clone/"},{"@type":"ListItem","position":103,"name":"xx142-b2.exe","url":"https://mdnexa.online/play/xx142-b2/"},{"@type":"ListItem","position":104,"name":"Radius Raid","url":"https://mdnexa.online/play/radius-raid/"},{"@type":"ListItem","position":105,"name":"Elematter","url":"https://mdnexa.online/play/elematter/"},{"@type":"ListItem","position":106,"name":"Stolen Sword","url":"https://mdnexa.online/play/stolen-sword/"},{"@type":"ListItem","position":107,"name":"MicropolisJS","url":"https://mdnexa.online/play/micropolis/"},{"@type":"ListItem","position":108,"name":"Slay the Web","url":"https://mdnexa.online/play/slay-the-web/"},{"@type":"ListItem","position":109,"name":"shapez","url":"https://mdnexa.online/play/shapez/"},{"@type":"ListItem","position":110,"name":"Shattered Pixel Dungeon","url":"https://mdnexa.online/play/shattered-pixel-dungeon/"},{"@type":"ListItem","position":111,"name":"Bitburner","url":"https://mdnexa.online/play/bitburner/"},{"@type":"ListItem","position":112,"name":"Unciv","url":"https://mdnexa.online/play/unciv/"},{"@type":"ListItem","position":113,"name":"Freedoom","url":"https://mdnexa.online/play/doom/"},{"@type":"ListItem","position":114,"name":"OpenTTD","url":"https://mdnexa.online/play/openttd/"},{"@type":"ListItem","position":115,"name":"Prism Reaper","url":"https://mdnexa.online/play/prism-reaper/"},{"@type":"ListItem","position":116,"name":"Orbit Hook","url":"https://mdnexa.online/play/orbit-hook/"},{"@type":"ListItem","position":117,"name":"Sunset Drive","url":"https://mdnexa.online/play/sunset-drive/"},{"@type":"ListItem","position":118,"name":"Tower Ascent","url":"https://mdnexa.online/play/tower-ascent/"},{"@type":"ListItem","position":119,"name":"Particle Lab","url":"https://mdnexa.online/play/particle-lab/"},{"@type":"ListItem","position":120,"name":"Watchtower","url":"https://mdnexa.online/play/watchtower/"},{"@type":"ListItem","position":121,"name":"Clumsy Bird","url":"https://mdnexa.online/play/clumsy-bird/"}]}</script>
+</head>
 <body>
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
@@ -248,9 +264,9 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="search"><input id="q" type="search" placeholder="Search 100+ games — racing, puzzle, shooter, Arabic words…" aria-label="Search the arcade"><span class="count" id="count">100+ games</span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by genre">
 <button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>100+</b></button>
-<button class="chip" data-cat="action" type="button">Action & reflex<b>24</b></button><button class="chip" data-cat="shooter" type="button">Shooters<b>16</b></button><button class="chip" data-cat="platformer" type="button">Platformers<b>5</b></button><button class="chip" data-cat="racing" type="button">Racing<b>11</b></button><button class="chip" data-cat="horror" type="button">Horror<b>2</b></button><button class="chip" data-cat="puzzle" type="button">Puzzles<b>15</b></button><button class="chip" data-cat="strategy" type="button">Strategy & simulation<b>12</b></button><button class="chip" data-cat="match3" type="button">Match-3<b>2</b></button><button class="chip" data-cat="rhythm" type="button">Rhythm & music<b>1</b></button><button class="chip" data-cat="stealth" type="button">Stealth & tactics<b>1</b></button><button class="chip" data-cat="rpg" type="button">RPG & roguelike<b>5</b></button><button class="chip" data-cat="cards" type="button">Cards & board<b>5</b></button><button class="chip" data-cat="idle" type="button">Idle & clicker<b>4</b></button><button class="chip" data-cat="trivia" type="button">Trivia & quiz<b>2</b></button><button class="chip" data-cat="tower" type="button">Tower defence<b>3</b></button><button class="chip" data-cat="territory" type="button">Territory<b>1</b></button><button class="chip" data-cat="merge" type="button">Merge<b>1</b></button><button class="chip" data-cat="runner" type="button">Runners<b>1</b></button><button class="chip" data-cat="tycoon" type="button">Tycoons<b>3</b></button><button class="chip" data-cat="sports" type="button">Sports<b>3</b></button>
+<button class="chip" data-cat="action" type="button">Action & reflex<b>24</b></button><button class="chip" data-cat="shooter" type="button">Shooters<b>16</b></button><button class="chip" data-cat="platformer" type="button">Platformers<b>6</b></button><button class="chip" data-cat="racing" type="button">Racing<b>11</b></button><button class="chip" data-cat="horror" type="button">Horror<b>2</b></button><button class="chip" data-cat="puzzle" type="button">Puzzles<b>15</b></button><button class="chip" data-cat="strategy" type="button">Strategy & simulation<b>12</b></button><button class="chip" data-cat="match3" type="button">Match-3<b>2</b></button><button class="chip" data-cat="rhythm" type="button">Rhythm & music<b>1</b></button><button class="chip" data-cat="stealth" type="button">Stealth & tactics<b>1</b></button><button class="chip" data-cat="rpg" type="button">RPG & roguelike<b>5</b></button><button class="chip" data-cat="cards" type="button">Cards & board<b>5</b></button><button class="chip" data-cat="idle" type="button">Idle & clicker<b>5</b></button><button class="chip" data-cat="trivia" type="button">Trivia & quiz<b>2</b></button><button class="chip" data-cat="tower" type="button">Tower defence<b>4</b></button><button class="chip" data-cat="territory" type="button">Territory<b>1</b></button><button class="chip" data-cat="merge" type="button">Merge<b>1</b></button><button class="chip" data-cat="runner" type="button">Runners<b>2</b></button><button class="chip" data-cat="tycoon" type="button">Tycoons<b>3</b></button><button class="chip" data-cat="sports" type="button">Sports<b>3</b></button>
 </div>
-<div class="gl" aria-label="Browse by genre"><a href="/play/action-games/">Action & reflex <b>24</b></a><a href="/play/shooting-games/">Shooters <b>16</b></a><a href="/play/platform-games/">Platformers <b>5</b></a><a href="/play/racing-games/">Racing <b>11</b></a><a href="/play/horror-games/">Horror <b>2</b></a><a href="/play/puzzle-games/">Puzzles <b>15</b></a><a href="/play/strategy-games/">Strategy & simulation <b>12</b></a><a href="/play/match-3-games/">Match-3 <b>2</b></a><a href="/play/music-games/">Rhythm & music <b>1</b></a><a href="/play/stealth-games/">Stealth & tactics <b>1</b></a><a href="/play/rpg-games/">RPG & roguelike <b>5</b></a><a href="/play/card-games/">Cards & board <b>5</b></a><a href="/play/idle-games/">Idle & clicker <b>4</b></a><a href="/play/trivia-games/">Trivia & quiz <b>2</b></a><a href="/play/tower-defence-games/">Tower defence <b>3</b></a><a href="/play/territory-games/">Territory <b>1</b></a><a href="/play/merge-games/">Merge <b>1</b></a><a href="/play/runner-games/">Runners <b>1</b></a><a href="/play/tycoon-games/">Tycoons <b>3</b></a><a href="/play/sports-games/">Sports <b>3</b></a></div>
+<div class="gl" aria-label="Browse by genre"><a href="/play/action-games/">Action & reflex <b>24</b></a><a href="/play/shooting-games/">Shooters <b>16</b></a><a href="/play/platform-games/">Platformers <b>6</b></a><a href="/play/racing-games/">Racing <b>11</b></a><a href="/play/horror-games/">Horror <b>2</b></a><a href="/play/puzzle-games/">Puzzles <b>15</b></a><a href="/play/strategy-games/">Strategy & simulation <b>12</b></a><a href="/play/match-3-games/">Match-3 <b>2</b></a><a href="/play/music-games/">Rhythm & music <b>1</b></a><a href="/play/stealth-games/">Stealth & tactics <b>1</b></a><a href="/play/rpg-games/">RPG & roguelike <b>5</b></a><a href="/play/card-games/">Cards & board <b>5</b></a><a href="/play/idle-games/">Idle & clicker <b>5</b></a><a href="/play/trivia-games/">Trivia & quiz <b>2</b></a><a href="/play/tower-defence-games/">Tower defence <b>4</b></a><a href="/play/territory-games/">Territory <b>1</b></a><a href="/play/merge-games/">Merge <b>1</b></a><a href="/play/runner-games/">Runners <b>2</b></a><a href="/play/tycoon-games/">Tycoons <b>3</b></a><a href="/play/sports-games/">Sports <b>3</b></a></div>
 </div>
 
 <div id="games"><section class="group" data-cat="action">
@@ -258,339 +274,195 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#4ed5ff" data-name="neon vortex action &amp; reflex our 3d tunnel runner: spin around the inside of a neon tube, thread the gaps, catch orbs and keep the speed climbing. " data-title="Neon Vortex" data-cat="action" data-score="4.8">
 <a class="cover" href="/play/neon-vortex/" aria-label="Play Neon Vortex">
-<img src="/play/covers/neon-vortex.jpg" alt="Screenshot of Neon Vortex" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/neon-vortex.jpg" alt="Screenshot of Neon Vortex" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/neon-vortex/">Neon Vortex</a></h3>
-<p class="d">Our 3D tunnel runner: spin around the inside of a neon tube, thread the gaps, catch orbs and keep the speed climbing.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="orbit hook action &amp; reflex a 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge. " data-title="Orbit Hook" data-cat="action" data-score="4.8">
 <a class="cover" href="/play/orbit-hook/" aria-label="Play Orbit Hook">
-<img src="/play/covers/orbit-hook.jpg" alt="Screenshot of Orbit Hook" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/orbit-hook.jpg" alt="Screenshot of Orbit Hook" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">O</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/orbit-hook/">Orbit Hook</a></h3>
-<p class="d">A 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="kilnheart action &amp; reflex an open-source clay action rpg we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the kilnwright. " data-title="Kilnheart" data-cat="action" data-score="4.7">
 <a class="cover" href="/play/kilnheart/" aria-label="Play Kilnheart">
-<img src="/play/covers/kilnheart.jpg" alt="Screenshot of Kilnheart" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/kilnheart.jpg" alt="Screenshot of Kilnheart" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">K</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/kilnheart/">Kilnheart</a></h3>
-<p class="d">An open-source clay action RPG we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the Kilnwright.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="hole city action &amp; reflex you are the hole. swallow the street until the buildings fit, and do it before the clock runs out. " data-title="Hole City" data-cat="action" data-score="4.7">
 <a class="cover" href="/play/hole-city/" aria-label="Play Hole City">
-<img src="/play/covers/hole-city.jpg" alt="Screenshot of Hole City" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/hole-city.jpg" alt="Screenshot of Hole City" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">H</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/hole-city/">Hole City</a></h3>
-<p class="d">You are the hole. Swallow the street until the buildings fit, and do it before the clock runs out.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="regolith action &amp; reflex a free 3d lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent. " data-title="REGOLITH" data-cat="action" data-score="4.7">
 <a class="cover" href="/play/regolith/" aria-label="Play REGOLITH">
-<img src="/play/covers/regolith.jpg" alt="Screenshot of REGOLITH" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/regolith.jpg" alt="Screenshot of REGOLITH" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/regolith/">REGOLITH</a></h3>
-<p class="d">A free 3D lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="emberhold action &amp; reflex hold the last burning reactor through endless waves: three weapons, a dash, and a harrow every fifth wave. " data-title="Emberhold" data-cat="action" data-score="4.7">
 <a class="cover" href="/play/emberhold/" aria-label="Play Emberhold">
-<img src="/play/covers/emberhold.jpg" alt="Screenshot of Emberhold" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/emberhold.jpg" alt="Screenshot of Emberhold" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">E</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/emberhold/">Emberhold</a></h3>
-<p class="d">Hold the last burning reactor through endless waves: three weapons, a dash, and a Harrow every fifth wave.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="sky isles action &amp; reflex an open-source 3d sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle. " data-title="Sky Isles" data-cat="action" data-score="4.6">
 <a class="cover" href="/play/sky-isles/" aria-label="Play Sky Isles">
-<img src="/play/covers/sky-isles.jpg" alt="Screenshot of Sky Isles" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/sky-isles.jpg" alt="Screenshot of Sky Isles" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/sky-isles/">Sky Isles</a></h3>
-<p class="d">An open-source 3D sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="neon snake action &amp; reflex our snake on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail. " data-title="Neon Snake" data-cat="action" data-score="4.6">
 <a class="cover" href="/play/neon-snake/" aria-label="Play Neon Snake">
-<img src="/play/covers/neon-snake.jpg" alt="Screenshot of Neon Snake" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/neon-snake.jpg" alt="Screenshot of Neon Snake" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/neon-snake/">Neon Snake</a></h3>
-<p class="d">Our snake on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="voxel musou action &amp; reflex an open-source 3d voxel crowd battle we host here: one spear hero against three hundred soldiers, combos that build while you keep hitting, and a battlefield that keeps feeding you enemies. " data-title="Voxel Musou" data-cat="action" data-score="4.6">
 <a class="cover" href="/play/voxel-musou/" aria-label="Play Voxel Musou">
-<img src="/play/covers/voxel-musou.jpg" alt="Screenshot of Voxel Musou" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/voxel-musou.jpg" alt="Screenshot of Voxel Musou" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">V</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/voxel-musou/">Voxel Musou</a></h3>
-<p class="d">An open-source 3D voxel crowd battle we host here: one spear hero against three hundred soldiers, combos that build while you keep hitting, and a battlefield that keeps feeding you enemies.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="minipunk action &amp; reflex a short, loud 3d action game about shutting down an evil megacorp: neon corridors, robots that shoot back, and a shotgun. " data-title="MINIPUNK" data-cat="action" data-score="4.6">
 <a class="cover" href="/play/minipunk/" aria-label="Play MINIPUNK">
-<img src="/play/covers/minipunk.jpg" alt="Screenshot of MINIPUNK" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/minipunk.jpg" alt="Screenshot of MINIPUNK" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">M</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/minipunk/">MINIPUNK</a></h3>
-<p class="d">A short, loud 3D action game about shutting down an evil megacorp: neon corridors, robots that shoot back, and a shotgun.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="tropical island action &amp; reflex a third-person island we build and host here: palms, lagoons, a volcano and seven shells that open a cave and a treasure. " data-title="Tropical Island" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/tropical-island/" aria-label="Play Tropical Island">
-<img src="/play/covers/tropical-island.jpg" alt="Screenshot of Tropical Island" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tropical-island.jpg" alt="Screenshot of Tropical Island" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/tropical-island/">Tropical Island</a></h3>
-<p class="d">A third-person island we build and host here: palms, lagoons, a volcano and seven shells that open a cave and a treasure.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="lumen isles action &amp; reflex a floating-island world at dusk we host here: gather twenty lost wisps across the islands and wake the sky. " data-title="Lumen Isles" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/lumen-isles/" aria-label="Play Lumen Isles">
-<img src="/play/covers/lumen-isles.jpg" alt="Screenshot of Lumen Isles" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/lumen-isles.jpg" alt="Screenshot of Lumen Isles" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">L</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/lumen-isles/">Lumen Isles</a></h3>
-<p class="d">A floating-island world at dusk we host here: gather twenty lost wisps across the islands and wake the sky.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="tinyworld action &amp; reflex an open-source 3d island world we build and host here: walk three islands, use the landmarks, and collect what is hidden along the way. " data-title="TinyWorld" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/tiny-world/" aria-label="Play TinyWorld">
-<img src="/play/covers/tiny-world.jpg" alt="Screenshot of TinyWorld" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tiny-world.jpg" alt="Screenshot of TinyWorld" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/tiny-world/">TinyWorld</a></h3>
-<p class="d">An open-source 3D island world we build and host here: walk three islands, use the landmarks, and collect what is hidden along the way.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="sky hop action &amp; reflex a paper glider over a sunset city: tap to lift, thread the towers, and ride the thermals. " data-title="Sky Hop" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/sky-hop/" aria-label="Play Sky Hop">
-<img src="/play/covers/sky-hop.jpg" alt="Screenshot of Sky Hop" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/sky-hop.jpg" alt="Screenshot of Sky Hop" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/sky-hop/">Sky Hop</a></h3>
-<p class="d">A paper glider over a sunset city: tap to lift, thread the towers, and ride the thermals.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="slice rush action &amp; reflex swipe through flying fruit, chain combos, and keep the blade away from the bombs. " data-title="Slice Rush" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/slice-rush/" aria-label="Play Slice Rush">
-<img src="/play/covers/slice-rush.jpg" alt="Screenshot of Slice Rush" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/slice-rush.jpg" alt="Screenshot of Slice Rush" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/slice-rush/">Slice Rush</a></h3>
-<p class="d">Swipe through flying fruit, chain combos, and keep the blade away from the bombs.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="astray action &amp; reflex an open-source first-person hedge maze we host here: push a ball to the exit through corners that all look the same, with no map and no mercy. " data-title="Astray" data-cat="action" data-score="4.5">
 <a class="cover" href="/play/astray/" aria-label="Play Astray">
-<img src="/play/covers/astray.jpg" alt="Screenshot of Astray" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/astray.jpg" alt="Screenshot of Astray" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/astray/">Astray</a></h3>
-<p class="d">An open-source first-person hedge maze we host here: push a ball to the exit through corners that all look the same, with no map and no mercy.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="brick breaker action &amp; reflex a paddle, a ball and a wall of neon. power-ups change the game; combos keep the score climbing. breakout arkanoid brick breaker paddle ball" data-title="Brick Breaker" data-cat="action" data-score="4.4">
 <a class="cover" href="/play/brick-breaker/" aria-label="Play Brick Breaker">
-<img src="/play/covers/brick-breaker.jpg" alt="Screenshot of Brick Breaker" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/brick-breaker.jpg" alt="Screenshot of Brick Breaker" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/brick-breaker/">Brick Breaker</a></h3>
-<p class="d">A paddle, a ball and a wall of neon. Power-ups change the game; combos keep the score climbing.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="orb island action &amp; reflex an open-source 3d island we host here: roll a ball over a hilly terrain, jump the ridges and collect the orbs, with real shadows, fog and a forest in one page. " data-title="Orb Island" data-cat="action" data-score="4.4">
 <a class="cover" href="/play/orb-island/" aria-label="Play Orb Island">
-<img src="/play/covers/orb-island.jpg" alt="Screenshot of Orb Island" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/orb-island.jpg" alt="Screenshot of Orb Island" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">O</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/orb-island/">Orb Island</a></h3>
-<p class="d">An open-source 3D island we host here: roll a ball over a hilly terrain, jump the ridges and collect the orbs, with real shadows, fog and a forest in one page.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="brick storm action &amp; reflex an open-source brick breaker we host here: a paddle that follows the mouse or a finger, a wall arranged to reward a plan, and particles on every hit. " data-title="Brick Storm" data-cat="action" data-score="4.4">
 <a class="cover" href="/play/brick-storm/" aria-label="Play Brick Storm">
-<img src="/play/covers/brick-storm.jpg" alt="Screenshot of Brick Storm" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/brick-storm.jpg" alt="Screenshot of Brick Storm" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/brick-storm/">Brick Storm</a></h3>
-<p class="d">An open-source brick breaker we host here: a paddle that follows the mouse or a finger, a wall arranged to reward a plan, and particles on every hit.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="six and seven action &amp; reflex a dungeon shooter where the objective is light: relight six torches on every floor while the gremlins run around putting them out. " data-title="Six and Seven" data-cat="action" data-score="4.4">
 <a class="cover" href="/play/six-and-seven/" aria-label="Play Six and Seven">
-<img src="/play/covers/six-and-seven.jpg" alt="Screenshot of Six and Seven" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/six-and-seven.jpg" alt="Screenshot of Six and Seven" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/six-and-seven/">Six and Seven</a></h3>
-<p class="d">A dungeon shooter where the objective is light: relight six torches on every floor while the gremlins run around putting them out.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="pulse fighter action &amp; reflex punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy. " data-title="Pulse Fighter" data-cat="action" data-score="4.3">
 <a class="cover" href="/play/pulse-fighter/" aria-label="Play Pulse Fighter">
-<img src="/play/covers/pulse-fighter.jpg" alt="Screenshot of Pulse Fighter" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/pulse-fighter.jpg" alt="Screenshot of Pulse Fighter" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/pulse-fighter/">Pulse Fighter</a></h3>
-<p class="d">Punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="snakes action &amp; reflex an open-source arcade snake we host here: eat, grow, turn, and keep the tail off the walls and off itself. snake neon worm nibbles" data-title="Snakes" data-cat="action" data-score="4.3">
 <a class="cover" href="/play/snakes/" aria-label="Play Snakes">
-<img src="/play/covers/snakes.jpg" alt="Screenshot of Snakes" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/snakes.jpg" alt="Screenshot of Snakes" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/snakes/">Snakes</a></h3>
-<p class="d">An open-source arcade snake we host here: eat, grow, turn, and keep the tail off the walls and off itself.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="tap tap tap action &amp; reflex a one-finger reflex game we host here, built for a phone: hit the shapes as they appear, keep the pace, and do not chase a target you already missed. " data-title="Tap Tap Tap" data-cat="action" data-score="4.3">
 <a class="cover" href="/play/tap-tap-tap/" aria-label="Play Tap Tap Tap">
-<img src="/play/covers/tap-tap-tap.jpg" alt="Screenshot of Tap Tap Tap" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tap-tap-tap.jpg" alt="Screenshot of Tap Tap Tap" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/tap-tap-tap/">Tap Tap Tap</a></h3>
-<p class="d">A one-finger reflex game we host here, built for a phone: hit the shapes as they appear, keep the pace, and do not chase a target you already missed.</p>
-</div>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="neon dodge action &amp; reflex our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up. " data-title="Neon Dodge" data-cat="action" data-score="4.0">
 <a class="cover" href="/play/dodge/" aria-label="Play Neon Dodge">
-<img src="/play/covers/dodge.jpg" alt="Screenshot of Neon Dodge" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/dodge.jpg" alt="Screenshot of Neon Dodge" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.0</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Action & reflex</span><span class="rate">★ 4.0</span></p>
 <h3><a href="/play/dodge/">Neon Dodge</a></h3>
-<p class="d">Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up.</p>
-</div>
 </article>
 </div>
 </section>
@@ -600,227 +472,131 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ff5fd2" data-name="prism reaper shooters a 2026 auto-aim arena shooter: steer, dash and fill the prism to wipe a wave. endless, one thumb, no install. " data-title="Prism Reaper" data-cat="shooter" data-score="4.9">
 <a class="cover" href="/play/prism-reaper/" aria-label="Play Prism Reaper">
-<img src="/play/covers/prism-reaper.jpg" alt="Screenshot of Prism Reaper" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/prism-reaper.jpg" alt="Screenshot of Prism Reaper" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/prism-reaper/">Prism Reaper</a></h3>
-<p class="d">A 2026 auto-aim arena shooter: steer, dash and fill the prism to wipe a wave. Endless, one thumb, no install.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="hell corridor shooters a real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, from the 13 kb game jam that started the trend. doom fps shooter raycast" data-title="Hell Corridor" data-cat="shooter" data-score="4.7">
 <a class="cover" href="/play/doom-clone/" aria-label="Play Hell Corridor">
-<img src="/play/covers/doom-clone.jpg" alt="Screenshot of Hell Corridor" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/doom-clone.jpg" alt="Screenshot of Hell Corridor" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">H</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/doom-clone/">Hell Corridor</a></h3>
-<p class="d">A real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, from the 13 kB game jam that started the trend.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="freedoom shooters the free, open-source shooter we host here: freedoom&#x27;s own levels and art on a gpl source port, at full speed in the browser. one marine, one shotgun, and a base full of demons. doom fps shooter" data-title="Freedoom" data-cat="shooter" data-score="4.7">
 <a class="cover" href="/play/doom/" aria-label="Play Freedoom">
-<img src="/play/covers/doom.jpg" alt="Screenshot of Freedoom" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/doom.jpg" alt="Screenshot of Freedoom" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">F</span>
-<span class="badge">GPL-2.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/doom/">Freedoom</a></h3>
-<p class="d">The free, open-source shooter we host here: Freedoom&#x27;s own levels and art on a GPL source port, at full speed in the browser. One marine, one shotgun, and a base full of demons.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="ring battle shooters a 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back. " data-title="Ring Battle" data-cat="shooter" data-score="4.6">
 <a class="cover" href="/play/ring-battle/" aria-label="Play Ring Battle">
-<img src="/play/covers/ring-battle.jpg" alt="Screenshot of Ring Battle" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/ring-battle.jpg" alt="Screenshot of Ring Battle" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/ring-battle/">Ring Battle</a></h3>
-<p class="d">A 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="cube range shooters an open-source 3d first-person range we host here: capsule physics, a collision world you can climb and cubes you can pick up and throw. " data-title="Cube Range" data-cat="shooter" data-score="4.5">
 <a class="cover" href="/play/cube-range/" aria-label="Play Cube Range">
-<img src="/play/covers/cube-range.jpg" alt="Screenshot of Cube Range" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/cube-range.jpg" alt="Screenshot of Cube Range" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/cube-range/">Cube Range</a></h3>
-<p class="d">An open-source 3D first-person range we host here: capsule physics, a collision world you can climb and cubes you can pick up and throw.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="alien waves shooters a single-file space shooter: waves of aliens that speed up as you thin them out, an eroding shield and a high score kept on your device. space invaders arcade shooter" data-title="Alien Waves" data-cat="shooter" data-score="4.5">
 <a class="cover" href="/play/invaders/" aria-label="Play Alien Waves">
-<img src="/play/covers/invaders.jpg" alt="Screenshot of Alien Waves" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/invaders.jpg" alt="Screenshot of Alien Waves" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/invaders/">Alien Waves</a></h3>
-<p class="d">A single-file space shooter: waves of aliens that speed up as you thin them out, an eroding shield and a high score kept on your device.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="underrun shooters twin-stick shooting inside a dying machine: clear a floor before the clock runs out, grab what it drops and take the lift down. " data-title="Underrun" data-cat="shooter" data-score="4.5">
 <a class="cover" href="/play/underrun/" aria-label="Play Underrun">
-<img src="/play/covers/underrun.jpg" alt="Screenshot of Underrun" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/underrun.jpg" alt="Screenshot of Underrun" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">U</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/underrun/">Underrun</a></h3>
-<p class="d">Twin-stick shooting inside a dying machine: clear a floor before the clock runs out, grab what it drops and take the lift down.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="radius raid shooters a top-down space shooter with waves, drops and a shop between them: the upgrade you buy decides how the next wave goes. " data-title="Radius Raid" data-cat="shooter" data-score="4.5">
 <a class="cover" href="/play/radius-raid/" aria-label="Play Radius Raid">
-<img src="/play/covers/radius-raid.jpg" alt="Screenshot of Radius Raid" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/radius-raid.jpg" alt="Screenshot of Radius Raid" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/radius-raid/">Radius Raid</a></h3>
-<p class="d">A top-down space shooter with waves, drops and a shop between them: the upgrade you buy decides how the next wave goes.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="aircraft war shooters a 5v5 air-combat game we host here: choose both squadrons, launch, and fly one aircraft inside a battle that runs itself. " data-title="Aircraft War" data-cat="shooter" data-score="4.4">
 <a class="cover" href="/play/air-war/" aria-label="Play Aircraft War">
-<img src="/play/covers/air-war.jpg" alt="Screenshot of Aircraft War" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/air-war.jpg" alt="Screenshot of Aircraft War" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/air-war/">Aircraft War</a></h3>
-<p class="d">A 5v5 air-combat game we host here: choose both squadrons, launch, and fly one aircraft inside a battle that runs itself.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="void patrol shooters drag to fly, let the ship fire by itself, and hold the line as the waves get meaner. " data-title="Void Patrol" data-cat="shooter" data-score="4.4">
 <a class="cover" href="/play/void-patrol/" aria-label="Play Void Patrol">
-<img src="/play/covers/void-patrol.jpg" alt="Screenshot of Void Patrol" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/void-patrol.jpg" alt="Screenshot of Void Patrol" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">V</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/void-patrol/">Void Patrol</a></h3>
-<p class="d">Drag to fly, let the ship fire by itself, and hold the line as the waves get meaner.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="delta strike shooters an open-source c64-style shoot-em-up we host here: alien formations that move as one body, three lives and a soundtrack doing the heavy lifting. " data-title="Delta Strike" data-cat="shooter" data-score="4.4">
 <a class="cover" href="/play/delta-strike/" aria-label="Play Delta Strike">
-<img src="/play/covers/delta-strike.jpg" alt="Screenshot of Delta Strike" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/delta-strike.jpg" alt="Screenshot of Delta Strike" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">D</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/delta-strike/">Delta Strike</a></h3>
-<p class="d">An open-source C64-style shoot-em-up we host here: alien formations that move as one body, three lives and a soundtrack doing the heavy lifting.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="asteroid field shooters an open-source vector arcade game we host here: turn, thrust and fire at rocks that split into faster ones, with momentum that does not forgive a panic. asteroids space shooter vector" data-title="Asteroid Field" data-cat="shooter" data-score="4.4">
 <a class="cover" href="/play/asteroid-field/" aria-label="Play Asteroid Field">
-<img src="/play/covers/asteroid-field.jpg" alt="Screenshot of Asteroid Field" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/asteroid-field.jpg" alt="Screenshot of Asteroid Field" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/asteroid-field/">Asteroid Field</a></h3>
-<p class="d">An open-source vector arcade game we host here: turn, thrust and fire at rocks that split into faster ones, with momentum that does not forgive a panic.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="star battle shooters a side-scrolling shooter where fuel is the clock: catch the canisters enemies drop, dodge planets and never hit a friendly ship. " data-title="Star Battle" data-cat="shooter" data-score="4.4">
 <a class="cover" href="/play/star-battle/" aria-label="Play Star Battle">
-<img src="/play/covers/star-battle.jpg" alt="Screenshot of Star Battle" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/star-battle.jpg" alt="Screenshot of Star Battle" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/star-battle/">Star Battle</a></h3>
-<p class="d">A side-scrolling shooter where fuel is the clock: catch the canisters enemies drop, dodge planets and never hit a friendly ship.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="dead again shooters survival against zombies, vampires and ghosts that each move differently: one room, no exit, and a score that only counts while you breathe. " data-title="Dead Again" data-cat="shooter" data-score="4.3">
 <a class="cover" href="/play/dead-again/" aria-label="Play Dead Again">
-<img src="/play/covers/dead-again.jpg" alt="Screenshot of Dead Again" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/dead-again.jpg" alt="Screenshot of Dead Again" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">D</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/dead-again/">Dead Again</a></h3>
-<p class="d">Survival against zombies, vampires and ghosts that each move differently: one room, no exit, and a score that only counts while you breathe.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="complicit shooters a top-down arena shooter with three hand-made zones, from a friendly tutorial to a short brutal bullet-hell one. " data-title="Complicit" data-cat="shooter" data-score="4.2">
 <a class="cover" href="/play/complicit/" aria-label="Play Complicit">
-<img src="/play/covers/complicit.jpg" alt="Screenshot of Complicit" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/complicit.jpg" alt="Screenshot of Complicit" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.2</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.2</span></p>
 <h3><a href="/play/complicit/">Complicit</a></h3>
-<p class="d">A top-down arena shooter with three hand-made zones, from a friendly tutorial to a short brutal bullet-hell one.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="submersible warship 2063 shooters a submarine hunt played on sonar: read the contacts, turn to a bearing, fire once — and move before the answer arrives. " data-title="Submersible Warship 2063" data-cat="shooter" data-score="4.1">
 <a class="cover" href="/play/submersible/" aria-label="Play Submersible Warship 2063">
-<img src="/play/covers/submersible.jpg" alt="Screenshot of Submersible Warship 2063" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/submersible.jpg" alt="Screenshot of Submersible Warship 2063" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.1</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Shooters</span><span class="rate">★ 4.1</span></p>
 <h3><a href="/play/submersible/">Submersible Warship 2063</a></h3>
-<p class="d">A submarine hunt played on sonar: read the contacts, turn to a bearing, fire once — and move before the answer arrives.</p>
-</div>
 </article>
 </div>
 </section>
@@ -830,73 +606,51 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ff8a4c" data-name="neon runner platformers a rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones. " data-title="Neon Runner" data-cat="platformer" data-score="4.7">
 <a class="cover" href="/play/neon-runner/" aria-label="Play Neon Runner">
-<img src="/play/covers/neon-runner.jpg" alt="Screenshot of Neon Runner" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/neon-runner.jpg" alt="Screenshot of Neon Runner" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Platformers</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/neon-runner/">Neon Runner</a></h3>
-<p class="d">A rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff8a4c" data-name="space huggers platformers a roguelike platformer where every wall, floor and enemy can be shot away: dig your own route through outposts on strange planets. " data-title="Space Huggers" data-cat="platformer" data-score="4.6">
 <a class="cover" href="/play/space-huggers/" aria-label="Play Space Huggers">
-<img src="/play/covers/space-huggers.jpg" alt="Screenshot of Space Huggers" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/space-huggers.jpg" alt="Screenshot of Space Huggers" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Platformers</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/space-huggers/">Space Huggers</a></h3>
-<p class="d">A roguelike platformer where every wall, floor and enemy can be shot away: dig your own route through outposts on strange planets.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff8a4c" data-name="stolen sword platformers a one-button action platformer: the same press jumps, swings the sword and grabs a wall, up a tower of hand-drawn rooms. " data-title="Stolen Sword" data-cat="platformer" data-score="4.6">
 <a class="cover" href="/play/stolen-sword/" aria-label="Play Stolen Sword">
-<img src="/play/covers/stolen-sword.jpg" alt="Screenshot of Stolen Sword" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/stolen-sword.jpg" alt="Screenshot of Stolen Sword" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Platformers</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/stolen-sword/">Stolen Sword</a></h3>
-<p class="d">A one-button action platformer: the same press jumps, swings the sword and grabs a wall, up a tower of hand-drawn rooms.</p>
-</div>
+</article>
+<article class="card" style="--c:#ff8a4c" data-name="tower ascent platformers a round tower that turns under your feet: run, jump, take the coins and climb to the flag. " data-title="Tower Ascent" data-cat="platformer" data-score="4.6">
+<a class="cover" href="/play/tower-ascent/" aria-label="Play Tower Ascent">
+<img src="/play/covers/tower-ascent.jpg" alt="Screenshot of Tower Ascent" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="ph" aria-hidden="true">T</span>
+<span class="go" aria-hidden="true">▶</span>
+</a>
+<h3><a href="/play/tower-ascent/">Tower Ascent</a></h3>
 </article>
 <article class="card" style="--c:#ff8a4c" data-name="tower climb platformers an open-source platformer we host here where the tower turns as you climb, so the floor is never quite where you left it. " data-title="Tower Climb" data-cat="platformer" data-score="4.3">
 <a class="cover" href="/play/tower-climb/" aria-label="Play Tower Climb">
-<img src="/play/covers/tower-climb.jpg" alt="Screenshot of Tower Climb" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tower-climb.jpg" alt="Screenshot of Tower Climb" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Platformers</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/tower-climb/">Tower Climb</a></h3>
-<p class="d">An open-source platformer we host here where the tower turns as you climb, so the floor is never quite where you left it.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff8a4c" data-name="crate climber platformers a destructible-terrain platformer we host here: a generated level of crates and dirt you can smash, ladders to climb, and a route you make yourself. " data-title="Crate Climber" data-cat="platformer" data-score="4.3">
 <a class="cover" href="/play/crate-climber/" aria-label="Play Crate Climber">
-<img src="/play/covers/crate-climber.jpg" alt="Screenshot of Crate Climber" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/crate-climber.jpg" alt="Screenshot of Crate Climber" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Platformers</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/crate-climber/">Crate Climber</a></h3>
-<p class="d">A destructible-terrain platformer we host here: a generated level of crates and dirt you can smash, ladders to climb, and a route you make yourself.</p>
-</div>
 </article>
 </div>
 </section>
@@ -906,157 +660,91 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ffb454" data-name="rainline racing a free 3d drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways. " data-title="Rainline" data-cat="racing" data-score="4.9">
 <a class="cover" href="/play/rainline/" aria-label="Play Rainline">
-<img src="/play/covers/rainline.jpg" alt="Screenshot of Rainline" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/rainline.jpg" alt="Screenshot of Rainline" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/rainline/">Rainline</a></h3>
-<p class="d">A free 3D drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="baron racing a free cartoon 3d flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece. " data-title="Baron" data-cat="racing" data-score="4.8">
 <a class="cover" href="/play/baron/" aria-label="Play Baron">
-<img src="/play/covers/baron.jpg" alt="Screenshot of Baron" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/baron.jpg" alt="Screenshot of Baron" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">BSD-2-Clause</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/baron/">Baron</a></h3>
-<p class="d">A free cartoon 3D flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="kart royale racing a free 3d kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals. " data-title="Kart Royale" data-cat="racing" data-score="4.8">
 <a class="cover" href="/play/kart-royale/" aria-label="Play Kart Royale">
-<img src="/play/covers/kart-royale.jpg" alt="Screenshot of Kart Royale" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/kart-royale.jpg" alt="Screenshot of Kart Royale" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">K</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/kart-royale/">Kart Royale</a></h3>
-<p class="d">A free 3D kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="hexgl racing the anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing. " data-title="HexGL" data-cat="racing" data-score="4.6">
 <a class="cover" href="/play/hexgl/" aria-label="Play HexGL">
-<img src="/play/covers/hexgl.jpg" alt="Screenshot of HexGL" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/hexgl.jpg" alt="Screenshot of HexGL" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">H</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/hexgl/">HexGL</a></h3>
-<p class="d">The anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="night circuit racing three laps of a night road that climbs, drops and turns — thread the traffic and drift the corners. " data-title="Night Circuit" data-cat="racing" data-score="4.6">
 <a class="cover" href="/play/night-circuit/" aria-label="Play Night Circuit">
-<img src="/play/covers/night-circuit.jpg" alt="Screenshot of Night Circuit" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/night-circuit.jpg" alt="Screenshot of Night Circuit" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/night-circuit/">Night Circuit</a></h3>
-<p class="d">Three laps of a night road that climbs, drops and turns — thread the traffic and drift the corners.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="pelican coast ride racing a free 3d endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras. " data-title="Pelican Coast Ride" data-cat="racing" data-score="4.6">
 <a class="cover" href="/play/pelican-ride/" aria-label="Play Pelican Coast Ride">
-<img src="/play/covers/pelican-ride.jpg" alt="Screenshot of Pelican Coast Ride" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/pelican-ride.jpg" alt="Screenshot of Pelican Coast Ride" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/pelican-ride/">Pelican Coast Ride</a></h3>
-<p class="d">A free 3D endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="turbo drift racing weave through traffic on a winding neon highway, bank nitro for the boost, and survive the pace. " data-title="Turbo Drift" data-cat="racing" data-score="4.5">
 <a class="cover" href="/play/turbo-drift/" aria-label="Play Turbo Drift">
-<img src="/play/covers/turbo-drift.jpg" alt="Screenshot of Turbo Drift" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/turbo-drift.jpg" alt="Screenshot of Turbo Drift" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/turbo-drift/">Turbo Drift</a></h3>
-<p class="d">Weave through traffic on a winding neon highway, bank nitro for the boost, and survive the pace.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="outrun racer racing an open-source 3d road racer we host here: hills, curves and traffic, with the fastest lap turned into points so the only thing worth beating is yourself. " data-title="Outrun Racer" data-cat="racing" data-score="4.5">
 <a class="cover" href="/play/outrun-racer/" aria-label="Play Outrun Racer">
-<img src="/play/covers/outrun-racer.jpg" alt="Screenshot of Outrun Racer" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/outrun-racer.jpg" alt="Screenshot of Outrun Racer" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">O</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/outrun-racer/">Outrun Racer</a></h3>
-<p class="d">An open-source 3D road racer we host here: hills, curves and traffic, with the fastest lap turned into points so the only thing worth beating is yourself.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="sunset drive racing a pseudo-3d road that never ends: three lanes, hills, curves and a pale sun over the sea. open source, mit licensed, served from this site. " data-title="Sunset Drive" data-cat="racing" data-score="4.5">
 <a class="cover" href="/play/sunset-drive/" aria-label="Play Sunset Drive">
-<img src="/play/covers/sunset-drive.jpg" alt="Screenshot of Sunset Drive" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/sunset-drive.jpg" alt="Screenshot of Sunset Drive" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/sunset-drive/">Sunset Drive</a></h3>
-<p class="d">A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea. Open source, MIT licensed, served from this site.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="skyline flight racing an open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end. " data-title="Skyline Flight" data-cat="racing" data-score="4.4">
 <a class="cover" href="/play/skyline/" aria-label="Play Skyline Flight">
-<img src="/play/covers/skyline.jpg" alt="Screenshot of Skyline Flight" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/skyline.jpg" alt="Screenshot of Skyline Flight" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/skyline/">Skyline Flight</a></h3>
-<p class="d">An open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffb454" data-name="highway 404 racing an arcade racer on a highway that deletes itself behind you: keep the car on the tarmac that is still there. " data-title="Highway 404" data-cat="racing" data-score="4.3">
 <a class="cover" href="/play/highway-404/" aria-label="Play Highway 404">
-<img src="/play/covers/highway-404.jpg" alt="Screenshot of Highway 404" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/highway-404.jpg" alt="Screenshot of Highway 404" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">H</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Racing</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/highway-404/">Highway 404</a></h3>
-<p class="d">An arcade racer on a highway that deletes itself behind you: keep the car on the tarmac that is still there.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1066,31 +754,19 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ff4d6d" data-name="almost there horror a free ps1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree. " data-title="Almost There" data-cat="horror" data-score="4.7">
 <a class="cover" href="/play/almost-there/" aria-label="Play Almost There">
-<img src="/play/covers/almost-there.jpg" alt="Screenshot of Almost There" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/almost-there.jpg" alt="Screenshot of Almost There" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Horror</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/almost-there/">Almost There</a></h3>
-<p class="d">A free PS1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff4d6d" data-name="night ward horror our first-person horror ward: four fuses in the dark, a lift that needs them all, and a matron who hears you run. " data-title="Night Ward" data-cat="horror" data-score="4.7">
 <a class="cover" href="/play/night-ward/" aria-label="Play Night Ward">
-<img src="/play/covers/night-ward.jpg" alt="Screenshot of Night Ward" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/night-ward.jpg" alt="Screenshot of Night Ward" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Horror</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/night-ward/">Night Ward</a></h3>
-<p class="d">Our first-person horror ward: four fuses in the dark, a lift that needs them all, and a Matron who hears you run.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1100,213 +776,123 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#b79bff" data-name="memory grid 3d puzzles sixteen neon cards in a 3d vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can. " data-title="Memory Grid 3D" data-cat="puzzle" data-score="4.7">
 <a class="cover" href="/play/memory-grid/" aria-label="Play Memory Grid 3D">
-<img src="/play/covers/memory-grid.jpg" alt="Screenshot of Memory Grid 3D" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/memory-grid.jpg" alt="Screenshot of Memory Grid 3D" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">M</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/memory-grid/">Memory Grid 3D</a></h3>
-<p class="d">Sixteen neon cards in a 3D vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="hextris puzzles blocks fall from six directions onto a hexagon you rotate; match three of a colour and keep the six piles from reaching the centre. hexagon tetris hextris blocks" data-title="Hextris" data-cat="puzzle" data-score="4.7">
 <a class="cover" href="/play/hextris/" aria-label="Play Hextris">
-<img src="/play/covers/hextris.jpg" alt="Screenshot of Hextris" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/hextris.jpg" alt="Screenshot of Hextris" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">H</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/hextris/">Hextris</a></h3>
-<p class="d">Blocks fall from six directions onto a hexagon you rotate; match three of a colour and keep the six piles from reaching the centre.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="pipeworks 3d puzzles a hex pipe network on a 3d board: turn the tiles until every amber outlet is fed from the power core, before the clock drains. " data-title="Pipeworks 3D" data-cat="puzzle" data-score="4.6">
 <a class="cover" href="/play/hexapipes/" aria-label="Play Pipeworks 3D">
-<img src="/play/covers/hexapipes.jpg" alt="Screenshot of Pipeworks 3D" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/hexapipes.jpg" alt="Screenshot of Pipeworks 3D" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/hexapipes/">Pipeworks 3D</a></h3>
-<p class="d">A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="brickfall puzzles the falling-block puzzle done properly: seven shapes, hard drop, preview, and a speed curve that climbs with every level cleared. " data-title="Brickfall" data-cat="puzzle" data-score="4.6">
 <a class="cover" href="/play/brickfall/" aria-label="Play Brickfall">
-<img src="/play/covers/brickfall.jpg" alt="Screenshot of Brickfall" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/brickfall.jpg" alt="Screenshot of Brickfall" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/brickfall/">Brickfall</a></h3>
-<p class="d">The falling-block puzzle done properly: seven shapes, hard drop, preview, and a speed curve that climbs with every level cleared.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="kaboom puzzles minesweeper whose boards are proved solvable by a sat solver, so every loss is a mistake rather than a 50/50 guess. " data-title="Kaboom" data-cat="puzzle" data-score="4.6">
 <a class="cover" href="/play/kaboom/" aria-label="Play Kaboom">
-<img src="/play/covers/kaboom.jpg" alt="Screenshot of Kaboom" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/kaboom.jpg" alt="Screenshot of Kaboom" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">K</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/kaboom/">Kaboom</a></h3>
-<p class="d">Minesweeper whose boards are proved solvable by a SAT solver, so every loss is a mistake rather than a 50/50 guess.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="xx142-b2.exe puzzles a first-person infiltration puzzle inside an alien network: thirteen seconds per attempt, and the trail of every failed run stays on the map. " data-title="xx142-b2.exe" data-cat="puzzle" data-score="4.6">
 <a class="cover" href="/play/xx142-b2/" aria-label="Play xx142-b2.exe">
-<img src="/play/covers/xx142-b2.jpg" alt="Screenshot of xx142-b2.exe" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/xx142-b2.jpg" alt="Screenshot of xx142-b2.exe" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">X</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/xx142-b2/">xx142-b2.exe</a></h3>
-<p class="d">A first-person infiltration puzzle inside an alien network: thirteen seconds per attempt, and the trail of every failed run stays on the map.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="2048 puzzles our build of the sliding-tile classic. works offline and keeps your best score on your device. 2048 tiles merge numbers threes double" data-title="2048" data-cat="puzzle" data-score="4.5">
 <a class="cover" href="/play/2048/" aria-label="Play 2048">
-<img src="/play/covers/2048.jpg" alt="Screenshot of 2048" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/2048.jpg" alt="Screenshot of 2048" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">2</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/2048/">2048</a></h3>
-<p class="d">Our build of the sliding-tile classic. Works offline and keeps your best score on your device.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="gravity well puzzles slingshot the orb, let the planet bend its path, and reach the portal before your tries run out. " data-title="Gravity Well" data-cat="puzzle" data-score="4.5">
 <a class="cover" href="/play/gravity-well/" aria-label="Play Gravity Well">
-<img src="/play/covers/gravity-well.jpg" alt="Screenshot of Gravity Well" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/gravity-well.jpg" alt="Screenshot of Gravity Well" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">G</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/gravity-well/">Gravity Well</a></h3>
-<p class="d">Slingshot the orb, let the planet bend its path, and reach the portal before your tries run out.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="tower game puzzles a one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts. " data-title="Tower Game" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/tower-game/" aria-label="Play Tower Game">
-<img src="/play/covers/tower-game.jpg" alt="Screenshot of Tower Game" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tower-game.jpg" alt="Screenshot of Tower Game" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/tower-game/">Tower Game</a></h3>
-<p class="d">A one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="neon stack puzzles one tap drops a sliding block. land it clean, keep the tower thin, chase perfect hits. " data-title="Neon Stack" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/neon-stack/" aria-label="Play Neon Stack">
-<img src="/play/covers/neon-stack.jpg" alt="Screenshot of Neon Stack" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/neon-stack.jpg" alt="Screenshot of Neon Stack" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/neon-stack/">Neon Stack</a></h3>
-<p class="d">One tap drops a sliding block. Land it clean, keep the tower thin, chase perfect hits.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="kalima puzzles حرف واحد في كل مرة، ست محاولات، وكلمات عربية من الحياة اليومية — لعبة كلمات عربية من صنعنا. arabic word game kalima letters" data-title="Kalima" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/kalima/" aria-label="Play Kalima">
-<img src="/play/covers/kalima.jpg" alt="Screenshot of Kalima" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/kalima.jpg" alt="Screenshot of Kalima" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">K</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/kalima/">Kalima</a></h3>
-<p class="d">حرف واحد في كل مرة، ست محاولات، وكلمات عربية من الحياة اليومية — لعبة كلمات عربية من صنعنا.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="block out puzzles an open-source 3d block puzzle we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole. tetris tetromino tetrises falling blocks block drop stacker" data-title="Block Out" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/block-out/" aria-label="Play Block Out">
-<img src="/play/covers/block-out.jpg" alt="Screenshot of Block Out" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/block-out.jpg" alt="Screenshot of Block Out" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/block-out/">Block Out</a></h3>
-<p class="d">An open-source 3D block puzzle we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="blockrain puzzles an open-source falling-block puzzle we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait. tetris tetromino falling blocks block drop line clear" data-title="Blockrain" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/blockrain/" aria-label="Play Blockrain">
-<img src="/play/covers/blockrain.jpg" alt="Screenshot of Blockrain" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/blockrain.jpg" alt="Screenshot of Blockrain" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/blockrain/">Blockrain</a></h3>
-<p class="d">An open-source falling-block puzzle we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="gem shift puzzles an open-source match-3 we host here: swap neighbouring gems, line up three, and let the cascade carry the board into a chain you did not plan. " data-title="Gem Shift" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/gem-shift/" aria-label="Play Gem Shift">
-<img src="/play/covers/gem-shift.jpg" alt="Screenshot of Gem Shift" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/gem-shift.jpg" alt="Screenshot of Gem Shift" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">G</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/gem-shift/">Gem Shift</a></h3>
-<p class="d">An open-source match-3 we host here: swap neighbouring gems, line up three, and let the cascade carry the board into a chain you did not plan.</p>
-</div>
 </article>
 <article class="card" style="--c:#b79bff" data-name="sokoban puzzles one hundred levels of the original box-pushing puzzle: push every crate onto a target, and remember you can never pull one back. sokoban box push crates puzzle" data-title="Sokoban" data-cat="puzzle" data-score="4.4">
 <a class="cover" href="/play/sokoban/" aria-label="Play Sokoban">
-<img src="/play/covers/sokoban.jpg" alt="Screenshot of Sokoban" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/sokoban.jpg" alt="Screenshot of Sokoban" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Puzzles</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/sokoban/">Sokoban</a></h3>
-<p class="d">One hundred levels of the original box-pushing puzzle: push every crate onto a target, and remember you can never pull one back.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1316,171 +902,99 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#5be3c5" data-name="little city strategy &amp; simulation a free hand-drawn 3d city builder we host here: place a few blocks and they turn into a town, then people move in and live there. " data-title="Little City" data-cat="strategy" data-score="4.9">
 <a class="cover" href="/play/littlecity/" aria-label="Play Little City">
-<img src="/play/covers/littlecity.jpg" alt="Screenshot of Little City" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/littlecity.jpg" alt="Screenshot of Little City" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">L</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/littlecity/">Little City</a></h3>
-<p class="d">A free hand-drawn 3D city builder we host here: place a few blocks and they turn into a town, then people move in and live there.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="shapez strategy &amp; simulation the open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants. factory conveyor automation shapez" data-title="shapez" data-cat="strategy" data-score="4.9">
 <a class="cover" href="/play/shapez/" aria-label="Play shapez">
-<img src="/play/covers/shapez.jpg" alt="Screenshot of shapez" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/shapez.jpg" alt="Screenshot of shapez" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/shapez/">shapez</a></h3>
-<p class="d">The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="cinderwatch strategy &amp; simulation a free 3d tower defense we host here: four towers, twenty kinds of monster and five lands, with an ai commander you can take over from. " data-title="Cinderwatch" data-cat="strategy" data-score="4.8">
 <a class="cover" href="/play/cinderwatch/" aria-label="Play Cinderwatch">
-<img src="/play/covers/cinderwatch.jpg" alt="Screenshot of Cinderwatch" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/cinderwatch.jpg" alt="Screenshot of Cinderwatch" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/cinderwatch/">Cinderwatch</a></h3>
-<p class="d">A free 3D tower defense we host here: four towers, twenty kinds of monster and five lands, with an AI commander you can take over from.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="node nine strategy &amp; simulation a neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming. " data-title="Node Nine" data-cat="strategy" data-score="4.7">
 <a class="cover" href="/play/node-nine/" aria-label="Play Node Nine">
-<img src="/play/covers/node-nine.jpg" alt="Screenshot of Node Nine" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/node-nine.jpg" alt="Screenshot of Node Nine" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/node-nine/">Node Nine</a></h3>
-<p class="d">A neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="chess strategy &amp; simulation full chess against the computer: you play white, drag to move, and five search depths take it from friendly to punishing. chessboard chess board checkers" data-title="Chess" data-cat="strategy" data-score="4.7">
 <a class="cover" href="/play/chess/" aria-label="Play Chess">
-<img src="/play/covers/chess.jpg" alt="Screenshot of Chess" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/chess.jpg" alt="Screenshot of Chess" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">Apache-2.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/chess/">Chess</a></h3>
-<p class="d">Full chess against the computer: you play White, drag to move, and five search depths take it from friendly to punishing.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="micropolisjs strategy &amp; simulation the open-source city simulator ea released in 2009, rebuilt in javascript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire. " data-title="MicropolisJS" data-cat="strategy" data-score="4.7">
 <a class="cover" href="/play/micropolis/" aria-label="Play MicropolisJS">
-<img src="/play/covers/micropolis.jpg" alt="Screenshot of MicropolisJS" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/micropolis.jpg" alt="Screenshot of MicropolisJS" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">M</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/micropolis/">MicropolisJS</a></h3>
-<p class="d">The open-source city simulator EA released in 2009, rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="unciv strategy &amp; simulation the open-source 4x game: found cities, research, build wonders and win by science, culture or conquest. civilization civ strategy turn based" data-title="Unciv" data-cat="strategy" data-score="4.7">
 <a class="cover" href="/play/unciv/" aria-label="Play Unciv">
-<img src="/play/covers/unciv.jpg" alt="Screenshot of Unciv" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/unciv.jpg" alt="Screenshot of Unciv" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">U</span>
-<span class="badge">MPL-2.0</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/unciv/">Unciv</a></h3>
-<p class="d">The open-source 4X game: found cities, research, build wonders and win by science, culture or conquest.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="cayley strategy &amp; simulation a free flight simulator we host here: nine aircraft flown against their handbooks, real airports, live weather and the whole planet as terrain. " data-title="Cayley" data-cat="strategy" data-score="4.6">
 <a class="cover" href="/play/cayley/" aria-label="Play Cayley">
-<img src="/play/covers/cayley.jpg" alt="Screenshot of Cayley" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/cayley.jpg" alt="Screenshot of Cayley" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/cayley/">Cayley</a></h3>
-<p class="d">A free flight simulator we host here: nine aircraft flown against their handbooks, real airports, live weather and the whole planet as terrain.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="voidsea odyssey strategy &amp; simulation an open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them. " data-title="Voidsea Odyssey" data-cat="strategy" data-score="4.6">
 <a class="cover" href="/play/voidsea/" aria-label="Play Voidsea Odyssey">
-<img src="/play/covers/voidsea.jpg" alt="Screenshot of Voidsea Odyssey" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/voidsea.jpg" alt="Screenshot of Voidsea Odyssey" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">V</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/voidsea/">Voidsea Odyssey</a></h3>
-<p class="d">An open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="voxelcraft strategy &amp; simulation an open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you. minecraft voxel block world sandbox crafting" data-title="Voxelcraft" data-cat="strategy" data-score="4.6">
 <a class="cover" href="/play/voxelcraft/" aria-label="Play Voxelcraft">
-<img src="/play/covers/voxelcraft.jpg" alt="Screenshot of Voxelcraft" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/voxelcraft.jpg" alt="Screenshot of Voxelcraft" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">V</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/voxelcraft/">Voxelcraft</a></h3>
-<p class="d">An open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="luminous lake strategy &amp; simulation a cinematic mountain lake we build and host here: physical water, a boat, fish underneath, and the weather and light under your hand. " data-title="Luminous Lake" data-cat="strategy" data-score="4.3">
 <a class="cover" href="/play/luminous-lake/" aria-label="Play Luminous Lake">
-<img src="/play/covers/luminous-lake.jpg" alt="Screenshot of Luminous Lake" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/luminous-lake.jpg" alt="Screenshot of Luminous Lake" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">L</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/luminous-lake/">Luminous Lake</a></h3>
-<p class="d">A cinematic mountain lake we build and host here: physical water, a boat, fish underneath, and the weather and light under your hand.</p>
-</div>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="tic tac tactics strategy &amp; simulation nine squares, three difficulties, and an ai on hard that has never lost a game of tic-tac-toe. " data-title="Tic Tac Tactics" data-cat="strategy" data-score="4.3">
 <a class="cover" href="/play/tic-tac-tactics/" aria-label="Play Tic Tac Tactics">
-<img src="/play/covers/tic-tac-tactics.jpg" alt="Screenshot of Tic Tac Tactics" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tic-tac-tactics.jpg" alt="Screenshot of Tic Tac Tactics" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Strategy & simulation</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/tic-tac-tactics/">Tic Tac Tactics</a></h3>
-<p class="d">Nine squares, three difficulties, and an AI on hard that has never lost a game of tic-tac-toe.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1490,31 +1004,19 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#c2f56b" data-name="prismfall match-3 a match-3 game with real cascades: six levels, burst gems, prisms that clear a colour, and a move limit that bites. " data-title="Prismfall" data-cat="match3" data-score="4.8">
 <a class="cover" href="/play/prismfall/" aria-label="Play Prismfall">
-<img src="/play/covers/prismfall.jpg" alt="Screenshot of Prismfall" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/prismfall.jpg" alt="Screenshot of Prismfall" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Match-3</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/prismfall/">Prismfall</a></h3>
-<p class="d">A match-3 game with real cascades: six levels, burst gems, prisms that clear a colour, and a move limit that bites.</p>
-</div>
 </article>
 <article class="card" style="--c:#c2f56b" data-name="bubble pop match-3 aim, bank off the walls and match three or more bubbles before the board reaches your launcher. touch and mouse. bubble shooter bubbles puzzle bobble" data-title="Bubble Pop" data-cat="match3" data-score="4.5">
 <a class="cover" href="/play/bubble-shooter/" aria-label="Play Bubble Pop">
-<img src="/play/covers/bubble-shooter.jpg" alt="Screenshot of Bubble Pop" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/bubble-shooter.jpg" alt="Screenshot of Bubble Pop" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Match-3</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/bubble-shooter/">Bubble Pop</a></h3>
-<p class="d">Aim, bank off the walls and match three or more bubbles before the board reaches your launcher. Touch and mouse.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1524,17 +1026,11 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ff6fb5" data-name="beatline rhythm &amp; music a four-lane rhythm game where the chart is the melody: three tracks, two difficulties, and music synthesised as you play. " data-title="Beatline" data-cat="rhythm" data-score="4.8">
 <a class="cover" href="/play/beatline/" aria-label="Play Beatline">
-<img src="/play/covers/beatline.jpg" alt="Screenshot of Beatline" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/beatline.jpg" alt="Screenshot of Beatline" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Rhythm & music</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/beatline/">Beatline</a></h3>
-<p class="d">A four-lane rhythm game where the chart is the melody: three tracks, two difficulties, and music synthesised as you play.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1544,17 +1040,11 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#7ef0c0" data-name="gloam stealth &amp; tactics a top-down stealth game where lantern light stops at walls and shrinks in shadow: three floors, two sigils, one door. " data-title="Gloam" data-cat="stealth" data-score="4.8">
 <a class="cover" href="/play/gloam/" aria-label="Play Gloam">
-<img src="/play/covers/gloam.jpg" alt="Screenshot of Gloam" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/gloam.jpg" alt="Screenshot of Gloam" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">G</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Stealth & tactics</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/gloam/">Gloam</a></h3>
-<p class="d">A top-down stealth game where lantern light stops at walls and shrinks in shadow: three floors, two sigils, one door.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1564,73 +1054,43 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#a98bff" data-name="a dark room rpg &amp; roguelike the minimalist text adventure that becomes a village builder and then something else entirely. starts with one fire. " data-title="A Dark Room" data-cat="rpg" data-score="4.9">
 <a class="cover" href="/play/dark-room/" aria-label="Play A Dark Room">
-<img src="/play/covers/dark-room.jpg" alt="Screenshot of A Dark Room" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/dark-room.jpg" alt="Screenshot of A Dark Room" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MPL-2.0</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">RPG & roguelike</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/dark-room/">A Dark Room</a></h3>
-<p class="d">The minimalist text adventure that becomes a village builder and then something else entirely. Starts with one fire.</p>
-</div>
 </article>
 <article class="card" style="--c:#a98bff" data-name="the lost storm rpg &amp; roguelike a free isometric 3d action rpg we host here: click to move and fight, spend a skill point, and walk into a world with its own weather. " data-title="The Lost Storm" data-cat="rpg" data-score="4.8">
 <a class="cover" href="/play/loststorm/" aria-label="Play The Lost Storm">
-<img src="/play/covers/loststorm.jpg" alt="Screenshot of The Lost Storm" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/loststorm.jpg" alt="Screenshot of The Lost Storm" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">RPG & roguelike</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/loststorm/">The Lost Storm</a></h3>
-<p class="d">A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.</p>
-</div>
 </article>
 <article class="card" style="--c:#a98bff" data-name="shattered pixel dungeon rpg &amp; roguelike the open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser. " data-title="Shattered Pixel Dungeon" data-cat="rpg" data-score="4.8">
 <a class="cover" href="/play/shattered-pixel-dungeon/" aria-label="Play Shattered Pixel Dungeon">
-<img src="/play/covers/shattered-pixel-dungeon.jpg" alt="Screenshot of Shattered Pixel Dungeon" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/shattered-pixel-dungeon.jpg" alt="Screenshot of Shattered Pixel Dungeon" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">GPL-3.0</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">RPG & roguelike</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/shattered-pixel-dungeon/">Shattered Pixel Dungeon</a></h3>
-<p class="d">The open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser.</p>
-</div>
 </article>
 <article class="card" style="--c:#a98bff" data-name="sunforge rpg &amp; roguelike an open-source isometric action rpg we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses. " data-title="Sunforge" data-cat="rpg" data-score="4.7">
 <a class="cover" href="/play/sunforge/" aria-label="Play Sunforge">
-<img src="/play/covers/sunforge.jpg" alt="Screenshot of Sunforge" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/sunforge.jpg" alt="Screenshot of Sunforge" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">RPG & roguelike</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/sunforge/">Sunforge</a></h3>
-<p class="d">An open-source isometric action RPG we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses.</p>
-</div>
 </article>
 <article class="card" style="--c:#a98bff" data-name="gauntlet rpg &amp; roguelike an open-source dungeon crawler we host here: four classes, generators that spawn until you break them, keys, potions and food that runs out. " data-title="Gauntlet" data-cat="rpg" data-score="4.4">
 <a class="cover" href="/play/gauntlet/" aria-label="Play Gauntlet">
-<img src="/play/covers/gauntlet.jpg" alt="Screenshot of Gauntlet" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/gauntlet.jpg" alt="Screenshot of Gauntlet" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">G</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">RPG & roguelike</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/gauntlet/">Gauntlet</a></h3>
-<p class="d">An open-source dungeon crawler we host here: four classes, generators that spawn until you break them, keys, potions and food that runs out.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1640,73 +1100,43 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#7b8cf8" data-name="vellum cards &amp; board a deckbuilding card duel: nine fights against ink, three energy a turn, and one new card after every win. " data-title="Vellum" data-cat="cards" data-score="4.8">
 <a class="cover" href="/play/vellum/" aria-label="Play Vellum">
-<img src="/play/covers/vellum.jpg" alt="Screenshot of Vellum" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/vellum.jpg" alt="Screenshot of Vellum" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">V</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/vellum/">Vellum</a></h3>
-<p class="d">A deckbuilding card duel: nine fights against ink, three energy a turn, and one new card after every win.</p>
-</div>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="solitaire cards &amp; board klondike with undo, hints, auto-play and a clock: draw one card at a time and build all four suits from ace to king. solitare solitair patience klondike cards deck" data-title="Solitaire" data-cat="cards" data-score="4.8">
 <a class="cover" href="/play/solitaire/" aria-label="Play Solitaire">
-<img src="/play/covers/solitaire.jpg" alt="Screenshot of Solitaire" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/solitaire.jpg" alt="Screenshot of Solitaire" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/solitaire/">Solitaire</a></h3>
-<p class="d">Klondike with undo, hints, auto-play and a clock: draw one card at a time and build all four suits from ace to king.</p>
-</div>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="slay the web cards &amp; board a deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run. " data-title="Slay the Web" data-cat="cards" data-score="4.8">
 <a class="cover" href="/play/slay-the-web/" aria-label="Play Slay the Web">
-<img src="/play/covers/slay-the-web.jpg" alt="Screenshot of Slay the Web" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/slay-the-web.jpg" alt="Screenshot of Slay the Web" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">AGPL-3.0</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/slay-the-web/">Slay the Web</a></h3>
-<p class="d">A deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run.</p>
-</div>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="mahjong solitaire cards &amp; board classic mahjong solitaire with the 144-tile turtle, hints, undo, shuffles and several layouts, drawn sharp on any screen. mahjong solitare solitair tiles mah-jong" data-title="Mahjong Solitaire" data-cat="cards" data-score="4.7">
 <a class="cover" href="/play/mahjong-solitaire/" aria-label="Play Mahjong Solitaire">
-<img src="/play/covers/mahjong-solitaire.jpg" alt="Screenshot of Mahjong Solitaire" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/mahjong-solitaire.jpg" alt="Screenshot of Mahjong Solitaire" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">M</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/mahjong-solitaire/">Mahjong Solitaire</a></h3>
-<p class="d">Classic mahjong solitaire with the 144-tile turtle, hints, undo, shuffles and several layouts, drawn sharp on any screen.</p>
-</div>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="draughts cards &amp; board draughts for two players on one screen: forced capture, flying kings, three board sizes and house rules you can switch. checkers draughts dama" data-title="Draughts" data-cat="cards" data-score="4.2">
 <a class="cover" href="/play/draughts/" aria-label="Play Draughts">
-<img src="/play/covers/draughts.jpg" alt="Screenshot of Draughts" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/draughts.jpg" alt="Screenshot of Draughts" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">D</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.2</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Cards & board</span><span class="rate">★ 4.2</span></p>
 <h3><a href="/play/draughts/">Draughts</a></h3>
-<p class="d">Draughts for two players on one screen: forced capture, flying kings, three board sizes and house rules you can switch.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1716,59 +1146,43 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#8ef0c0" data-name="antimatter dimensions idle &amp; clicker one of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets. " data-title="Antimatter Dimensions" data-cat="idle" data-score="4.9">
 <a class="cover" href="/play/antimatter-dimensions/" aria-label="Play Antimatter Dimensions">
-<img src="/play/covers/antimatter-dimensions.jpg" alt="Screenshot of Antimatter Dimensions" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/antimatter-dimensions.jpg" alt="Screenshot of Antimatter Dimensions" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">A</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Idle & clicker</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/antimatter-dimensions/">Antimatter Dimensions</a></h3>
-<p class="d">One of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets.</p>
-</div>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="bitburner idle &amp; clicker an idle hacking game where the weapon is javascript: write scripts, root servers and climb the net. hacking coding idle hacker" data-title="Bitburner" data-cat="idle" data-score="4.8">
 <a class="cover" href="/play/bitburner/" aria-label="Play Bitburner">
-<img src="/play/covers/bitburner.jpg" alt="Screenshot of Bitburner" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/bitburner.jpg" alt="Screenshot of Bitburner" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">B</span>
-<span class="badge">Apache-2.0</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Idle & clicker</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/bitburner/">Bitburner</a></h3>
-<p class="d">An idle hacking game where the weapon is JavaScript: write scripts, root servers and climb the net.</p>
-</div>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="foundry idle &amp; clicker an idle game with eight machines, a tap upgrade and ore that keeps arriving while the page is closed. " data-title="Foundry" data-cat="idle" data-score="4.7">
 <a class="cover" href="/play/foundry/" aria-label="Play Foundry">
-<img src="/play/covers/foundry.jpg" alt="Screenshot of Foundry" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/foundry.jpg" alt="Screenshot of Foundry" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">F</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Idle & clicker</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/foundry/">Foundry</a></h3>
-<p class="d">An idle game with eight machines, a tap upgrade and ore that keeps arriving while the page is closed.</p>
-</div>
+</article>
+<article class="card" style="--c:#8ef0c0" data-name="particle lab idle &amp; clicker click for data, hire physicists and climb the research tree from a cloud chamber to the higgs. " data-title="Particle Lab" data-cat="idle" data-score="4.6">
+<a class="cover" href="/play/particle-lab/" aria-label="Play Particle Lab">
+<img src="/play/covers/particle-lab.jpg" alt="Screenshot of Particle Lab" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="ph" aria-hidden="true">P</span>
+<span class="go" aria-hidden="true">▶</span>
+</a>
+<h3><a href="/play/particle-lab/">Particle Lab</a></h3>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="space company idle &amp; clicker a deep idle game: mine metal, build machines that mine for you, research the next tier, then take the operation to another planet. " data-title="Space Company" data-cat="idle" data-score="4.5">
 <a class="cover" href="/play/space-company/" aria-label="Play Space Company">
-<img src="/play/covers/space-company.jpg" alt="Screenshot of Space Company" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/space-company.jpg" alt="Screenshot of Space Company" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">S</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Idle & clicker</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/space-company/">Space Company</a></h3>
-<p class="d">A deep idle game: mine metal, build machines that mine for you, research the next tier, then take the operation to another planet.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1778,31 +1192,19 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#f0c26a" data-name="trivault trivia &amp; quiz a daily trivia run: five questions, the same five for everyone, twenty seconds each and a result you can paste into a group chat. " data-title="Trivault" data-cat="trivia" data-score="4.9">
 <a class="cover" href="/play/trivault/" aria-label="Play Trivault">
-<img src="/play/covers/trivault.jpg" alt="Screenshot of Trivault" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/trivault.jpg" alt="Screenshot of Trivault" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.9</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Trivia & quiz</span><span class="rate">★ 4.9</span></p>
 <h3><a href="/play/trivault/">Trivault</a></h3>
-<p class="d">A daily trivia run: five questions, the same five for everyone, twenty seconds each and a result you can paste into a group chat.</p>
-</div>
 </article>
 <article class="card" style="--c:#f0c26a" data-name="word pluck trivia &amp; quiz a typing game that measures the real thing: words fall, you type them, and words per minute and accuracy are counted from your keystrokes. wordle words spelling letters anagram" data-title="Word Pluck" data-cat="trivia" data-score="4.3">
 <a class="cover" href="/play/wordpluck/" aria-label="Play Word Pluck">
-<img src="/play/covers/wordpluck.jpg" alt="Screenshot of Word Pluck" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/wordpluck.jpg" alt="Screenshot of Word Pluck" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">W</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Trivia & quiz</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/wordpluck/">Word Pluck</a></h3>
-<p class="d">A typing game that measures the real thing: words fall, you type them, and words per minute and accuracy are counted from your keystrokes.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1812,45 +1214,35 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#8ef0c0" data-name="rampart tower defence tower defence on one fixed road: twelve waves, three towers, two upgrades each and a boss with four thousand hit points. " data-title="Rampart" data-cat="tower" data-score="4.8">
 <a class="cover" href="/play/rampart/" aria-label="Play Rampart">
-<img src="/play/covers/rampart.jpg" alt="Screenshot of Rampart" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/rampart.jpg" alt="Screenshot of Rampart" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tower defence</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/rampart/">Rampart</a></h3>
-<p class="d">Tower defence on one fixed road: twelve waves, three towers, two upgrades each and a boss with four thousand hit points.</p>
-</div>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="tower defense tower defence the 2011 canvas classic: spend gold, build beside the road, upgrade the towers that work and sell the ones that do not. " data-title="Tower Defense" data-cat="tower" data-score="4.6">
 <a class="cover" href="/play/tower-defense/" aria-label="Play Tower Defense">
-<img src="/play/covers/tower-defense.jpg" alt="Screenshot of Tower Defense" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/tower-defense.jpg" alt="Screenshot of Tower Defense" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">T</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.6</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tower defence</span><span class="rate">★ 4.6</span></p>
 <h3><a href="/play/tower-defense/">Tower Defense</a></h3>
-<p class="d">The 2011 canvas classic: spend gold, build beside the road, upgrade the towers that work and sell the ones that do not.</p>
-</div>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="elematter tower defence a tower defence with four elemental towers and twenty waves: every enemy resists three elements, so the board has to mix them. " data-title="Elematter" data-cat="tower" data-score="4.5">
 <a class="cover" href="/play/elematter/" aria-label="Play Elematter">
-<img src="/play/covers/elematter.jpg" alt="Screenshot of Elematter" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/elematter.jpg" alt="Screenshot of Elematter" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">E</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tower defence</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/elematter/">Elematter</a></h3>
-<p class="d">A tower defence with four elemental towers and twenty waves: every enemy resists three elements, so the board has to mix them.</p>
-</div>
+</article>
+<article class="card" style="--c:#8ef0c0" data-name="watchtower tower defence one road, one gate, and a line of towers you build between the monsters and the exit. " data-title="Watchtower" data-cat="tower" data-score="4.5">
+<a class="cover" href="/play/watchtower/" aria-label="Play Watchtower">
+<img src="/play/covers/watchtower.jpg" alt="Screenshot of Watchtower" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="ph" aria-hidden="true">W</span>
+<span class="go" aria-hidden="true">▶</span>
+</a>
+<h3><a href="/play/watchtower/">Watchtower</a></h3>
 </article>
 </div>
 </section>
@@ -1860,17 +1252,11 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#4ef0c0" data-name="inklands territory claim the map against three bots: close a loop of ink and the ground inside it is yours, but any line you touch bursts you. " data-title="Inklands" data-cat="territory" data-score="4.8">
 <a class="cover" href="/play/inklands/" aria-label="Play Inklands">
-<img src="/play/covers/inklands.jpg" alt="Screenshot of Inklands" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/inklands.jpg" alt="Screenshot of Inklands" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">I</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Territory</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/inklands/">Inklands</a></h3>
-<p class="d">Claim the map against three bots: close a loop of ink and the ground inside it is yours, but any line you touch bursts you.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1880,17 +1266,11 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ffdd7a" data-name="doubloon merge a merge puzzle with twelve ranks of coin, a board that fills as you climb and a multiplier for merging fast. " data-title="Doubloon" data-cat="merge" data-score="4.7">
 <a class="cover" href="/play/doubloon/" aria-label="Play Doubloon">
-<img src="/play/covers/doubloon.jpg" alt="Screenshot of Doubloon" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/doubloon.jpg" alt="Screenshot of Doubloon" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">D</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Merge</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/doubloon/">Doubloon</a></h3>
-<p class="d">A merge puzzle with twelve ranks of coin, a board that fills as you climb and a multiplier for merging fast.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1900,17 +1280,19 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ffb35e" data-name="riftjump runners a one-button runner: hold for a higher jump, tap again in the air, and clear broken islands while the speed climbs. " data-title="Riftjump" data-cat="runner" data-score="4.7">
 <a class="cover" href="/play/riftjump/" aria-label="Play Riftjump">
-<img src="/play/covers/riftjump.jpg" alt="Screenshot of Riftjump" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/riftjump.jpg" alt="Screenshot of Riftjump" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">R</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Runners</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/riftjump/">Riftjump</a></h3>
-<p class="d">A one-button runner: hold for a higher jump, tap again in the air, and clear broken islands while the speed climbs.</p>
-</div>
+</article>
+<article class="card" style="--c:#ffb35e" data-name="clumsy bird runners one tap lifts the bird, gravity does the rest, and the pipes never stop coming. " data-title="Clumsy Bird" data-cat="runner" data-score="4.5">
+<a class="cover" href="/play/clumsy-bird/" aria-label="Play Clumsy Bird">
+<img src="/play/covers/clumsy-bird.jpg" alt="Screenshot of Clumsy Bird" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<span class="ph" aria-hidden="true">C</span>
+<span class="go" aria-hidden="true">▶</span>
+</a>
+<h3><a href="/play/clumsy-bird/">Clumsy Bird</a></h3>
 </article>
 </div>
 </section>
@@ -1920,45 +1302,27 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ff9ad0" data-name="openttd tycoons the open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back. transport tycoon trains transport openttd" data-title="OpenTTD" data-cat="tycoon" data-score="4.8">
 <a class="cover" href="/play/openttd/" aria-label="Play OpenTTD">
-<img src="/play/covers/openttd.jpg" alt="Screenshot of OpenTTD" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/openttd.jpg" alt="Screenshot of OpenTTD" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">O</span>
-<span class="badge">GPL-2.0</span>
-<span class="pill">★ 4.8</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tycoons</span><span class="rate">★ 4.8</span></p>
 <h3><a href="/play/openttd/">OpenTTD</a></h3>
-<p class="d">The open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff9ad0" data-name="kiosk tycoons a three-minute shop tycoon: serve the queue before it loses patience, then spend the tips on tills, a menu, a barista and a sign. " data-title="Kiosk" data-cat="tycoon" data-score="4.7">
 <a class="cover" href="/play/kiosk/" aria-label="Play Kiosk">
-<img src="/play/covers/kiosk.jpg" alt="Screenshot of Kiosk" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/kiosk.jpg" alt="Screenshot of Kiosk" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">K</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.7</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tycoons</span><span class="rate">★ 4.7</span></p>
 <h3><a href="/play/kiosk/">Kiosk</a></h3>
-<p class="d">A three-minute shop tycoon: serve the queue before it loses patience, then spend the tips on tills, a menu, a barista and a sign.</p>
-</div>
 </article>
 <article class="card" style="--c:#ff9ad0" data-name="city builder tycoons a calm isometric sandbox: pick a building, place it on the grid, and watch a town appear tile by tile. no fail state. " data-title="City Builder" data-cat="tycoon" data-score="4.3">
 <a class="cover" href="/play/city-builder/" aria-label="Play City Builder">
-<img src="/play/covers/city-builder.jpg" alt="Screenshot of City Builder" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/city-builder.jpg" alt="Screenshot of City Builder" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MIT</span>
-<span class="pill">★ 4.3</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Tycoons</span><span class="rate">★ 4.3</span></p>
 <h3><a href="/play/city-builder/">City Builder</a></h3>
-<p class="d">A calm isometric sandbox: pick a building, place it on the grid, and watch a town appear tile by tile. No fail state.</p>
-</div>
 </article>
 </div>
 </section>
@@ -1968,45 +1332,27 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <div class="grid">
 <article class="card" style="--c:#ffd166" data-name="classic pool sports an open-source eight-ball table we host here: real cue physics, spin you can put on the ball, and a computer opponent that clears a table if you leave it one. pool billiards 8 ball eight ball snooker" data-title="Classic Pool" data-cat="sports" data-score="4.5">
 <a class="cover" href="/play/classic-pool/" aria-label="Play Classic Pool">
-<img src="/play/covers/classic-pool.jpg" alt="Screenshot of Classic Pool" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/classic-pool.jpg" alt="Screenshot of Classic Pool" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">C</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.5</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Sports</span><span class="rate">★ 4.5</span></p>
 <h3><a href="/play/classic-pool/">Classic Pool</a></h3>
-<p class="d">An open-source eight-ball table we host here: real cue physics, spin you can put on the ball, and a computer opponent that clears a table if you leave it one.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffd166" data-name="paddle duel sports an open-source two-paddle arcade game we host here: one ball, a computer opponent with a real ai, two players on one keyboard and a demo you can watch. " data-title="Paddle Duel" data-cat="sports" data-score="4.4">
 <a class="cover" href="/play/paddle-duel/" aria-label="Play Paddle Duel">
-<img src="/play/covers/paddle-duel.jpg" alt="Screenshot of Paddle Duel" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/paddle-duel.jpg" alt="Screenshot of Paddle Duel" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">P</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.4</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Sports</span><span class="rate">★ 4.4</span></p>
 <h3><a href="/play/paddle-duel/">Paddle Duel</a></h3>
-<p class="d">An open-source two-paddle arcade game we host here: one ball, a computer opponent with a real AI, two players on one keyboard and a demo you can watch.</p>
-</div>
 </article>
 <article class="card" style="--c:#ffd166" data-name="neon bowling sports drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest. " data-title="Neon Bowling" data-cat="sports" data-score="4.2">
 <a class="cover" href="/play/neon-bowling/" aria-label="Play Neon Bowling">
-<img src="/play/covers/neon-bowling.jpg" alt="Screenshot of Neon Bowling" loading="lazy" decoding="async" width="480" height="360" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/neon-bowling.jpg" alt="Screenshot of Neon Bowling" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">N</span>
-<span class="badge">MD Nexa</span>
-<span class="pill">★ 4.2</span>
-<span class="playbtn">▶ Play</span>
+<span class="go" aria-hidden="true">▶</span>
 </a>
-<div class="body">
-<p class="meta"><span class="kind">Sports</span><span class="rate">★ 4.2</span></p>
 <h3><a href="/play/neon-bowling/">Neon Bowling</a></h3>
-<p class="d">Drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest.</p>
-</div>
 </article>
 </div>
 </section>
