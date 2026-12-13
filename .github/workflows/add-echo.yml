@@ -1,0 +1,34 @@
+name: Add ECHO and retire Night Circuit
+# One run: pull the game and its add-script from the build machine, add ECHO to
+# the Horror shelf, retire Night Circuit, rebuild every page that lists games.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Image tools
+        run: pip install --quiet pillow
+      - name: Fetch the add script
+        run: |
+          curl -fsSL "https://pv-21b00aed54cc-agent37-a5641cde-2af0-4f43-b2bf-25d3994d23a2.freebuff.site/tools/echo_add.py" -o tools/echo_add.py
+          curl -fsSL "https://pv-21b00aed54cc-agent37-a5641cde-2af0-4f43-b2bf-25d3994d23a2.freebuff.site/tools/echo_game.b64" -o tools/echo_game.b64
+          head -c 120 tools/echo_add.py
+      - name: Add ECHO, retire Night Circuit, rebuild the site
+        run: python3 tools/echo_add.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "ECHO: a sonar horror game on the Horror shelf; Night Circuit retired"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
