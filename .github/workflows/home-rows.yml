@@ -1,0 +1,31 @@
+name: Home rows
+# Writes the horizontal rows of clean tiles into index.html and ar/index.html.
+# Runs when tools/add_home_rows.py changes, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/add_home_rows.py"
+permissions:
+  contents: write
+jobs:
+  rows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write the rows
+        run: python3 tools/add_home_rows.py
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add index.html ar/index.html
+          git commit -m "Home: rows of clean tiles, cover and name only" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
