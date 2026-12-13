@@ -1,0 +1,32 @@
+name: ECHO original
+# One run: put the game the author made into the site, with its own art.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the game and the cover
+        run: |
+          curl -fsSL "https://tmpfiles.org/dl/1797186393.85087326ac153fc6/wQACS796lR7J/echo_full.b64" -o /tmp/g.b64
+          curl -fsSL "https://tmpfiles.org/dl/1797186394.fc3bbc6785621191/wBA7Sa9TlZnZ/echo_cover.jpg" -o play/covers/echo.jpg
+          python3 -c "import base64,gzip,pathlib; pathlib.Path('play/echo/game/index.html').write_bytes(gzip.decompress(base64.b64decode(pathlib.Path('/tmp/g.b64').read_text())))"
+          git rm -q --ignore-unmatch tools/echo_game.b64 .github/workflows/echo-fix.yml
+          md5sum play/echo/game/index.html play/covers/echo.jpg
+          wc -c play/echo/game/index.html
+      - name: Commit
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "ECHO: use the original game file and its own art"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 5
+          done
