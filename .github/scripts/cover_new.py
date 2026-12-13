@@ -7,7 +7,7 @@ SKIP=s1,s2           never touch these (their art is better than a capture)
 LIMIT=15             stop after 15 covers, for short batches
 
 A game can live at /play/<slug>/game/index.html, or the play page can hold it in
-an iframe or in a plain box. All are tried: the iframe source is followed when
+an iframe or in a plain box. All are tried: the game iframe is followed when
 nothing renders in the page itself, and the clip is the biggest canvas, else the
 game stage or the iframe. Page chrome (titles, badges, HUD, phone frames, our
 player bar) is hidden first, so no printed title lands in the image. A capture
@@ -46,8 +46,10 @@ header,footer,nav{display:none!important;visibility:hidden!important}
 
 IFRAME_SRC = """
 () => {
-  const f = document.querySelector('iframe');
-  return f ? (f.getAttribute('src') || null) : null;
+  const frames = [...document.querySelectorAll('iframe')];
+  const game = frames.find(f => f.classList.contains('bx-frame'))
+    || frames.find(f => (f.getAttribute('src') || '').includes('/game/'));
+  return game ? (game.getAttribute('src') || null) : null;
 }
 """
 
@@ -106,7 +108,10 @@ try:
                 continue
             try:
                 page.add_style_tag(content=HIDE)
-                page.wait_for_timeout(3500)
+                for _ in range(6):
+                    page.wait_for_timeout(1500)
+                    if page.evaluate(BIGGEST_CANVAS):
+                        break
                 box = page.evaluate(BIGGEST_CANVAS)
                 if not box:
                     src = page.evaluate(IFRAME_SRC)
@@ -115,7 +120,10 @@ try:
                             page.goto(("http://127.0.0.1:8099" + src) if src.startswith("/") else src,
                                       wait_until="load", timeout=45000)
                             page.add_style_tag(content=HIDE)
-                            page.wait_for_timeout(3000)
+                            for _ in range(6):
+                                page.wait_for_timeout(1500)
+                                if page.evaluate(BIGGEST_CANVAS):
+                                    break
                             box = page.evaluate(BIGGEST_CANVAS)
                         except Exception:
                             pass
