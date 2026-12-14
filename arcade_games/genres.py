@@ -288,6 +288,143 @@ FAQ_AR = {
                "ثلاث دقائق تنتهي في السادسة، والبقشيش يتحول إلى ترقيات بين الزبائن."),
 }
 
+# --- Horror shelf extras --------------------------------------------------
+# Three games is a thin shelf, so the horror hub also points at the dark games
+# on other shelves and answers what a first-time player asks before pressing
+# play: headphones, warnings, how long a run takes, which one to start with.
+
+DARK_PICKS = {
+    "slug": "horror-games",
+    "en": (
+        "More dark games",
+        "These are filed under other shelves, but they play in the same dark: one "
+        "room with no exit, a village with a single fire, a floor of a machine that "
+        "is dying, and a highway that deletes itself behind you.",
+    ),
+    "ar": (
+        "ألعاب مظلمة أخرى",
+        "مصنّفة على أرفف أخرى، لكنها تُلعب في الظلام نفسه: غرفة بلا مخرج، وقرية بنار واحدة، "
+        "وطابق في آلة تحتضر، وطريق سريع يمحو نفسه خلفك.",
+    ),
+    # Held back on purpose: a cover with a printed title breaks the tile rule, so
+    # a game joins this row only after its cover is a clean picture of the game.
+    # Dead Again, A Dark Room, Cinderwatch, Highway 404 and Prism Reaper all
+    # still carry their name in the image.
+    "slugs": [],
+}
+
+GUIDE = {
+    "en": (
+        "How to survive the first ten minutes",
+        [
+            ("Headphones on, volume low",
+             "Two of the three tell you where danger is by sound. A phone speaker hides half of it."),
+            ("Start with Almost There",
+             "It is the story-first one. Nothing chases you in the first minutes, so you learn the house at your own speed."),
+            ("Walk, do not run",
+             "In Night Ward the Matron follows noise. Find a fuse, carry it to the lift, and only run when you must."),
+            ("Ping before you move",
+             "In ECHO one pulse draws the walls, and the same pulse tells the creatures where you are. Ping, look, move, wait."),
+            ("Turn the phone sideways",
+             "ECHO and Night Ward are first-person. The page shows a button when your phone is upright."),
+        ],
+    ),
+    "ar": (
+        "كيف تنجو من الدقائق العشر الأولى",
+        [
+            ("السماعات على أذنيك، والصوت منخفض",
+             "اثنتان من الثلاث تخبرانك بمكان الخطر بالصوت، ومكبّر صوت الهاتف يخفي نصفه."),
+            ("ابدأ بـ«على وشك»",
+             "هي القصة أولًا. لا شيء يطاردك في الدقائق الأولى، فتتعلم البيت على راحتك."),
+            ("امشِ ولا تجرِ",
+             "في «جناح الليل» تتبع الممرضة الصوت. اعثر على مصهر، واحمله إلى المصعد، واجرِ فقط عند الضرورة."),
+            ("انبض قبل أن تتحرك",
+             "في «إيكو» النبضة الواحدة ترسم الجدران، والنبضة نفسها تخبر المخلوقات بمكانك. انبض، انظر، تحرك، انتظر."),
+            ("أدر الهاتف أفقيًا",
+             "«إيكو» و«جناح الليل» بمنظور الشخص الأول، وتظهر لك الصفحة زرًا إن كان الهاتف عموديًا."),
+        ],
+    ),
+}
+
+NOTES = {
+    "en": (
+        "Before you start",
+        [
+            "Dark rooms for long stretches. Play with a lamp on if that is easier on your eyes.",
+            "ECHO pulses the screen white with every sonar ping. Take a break if flashing light bothers you.",
+            "Night Ward puts sudden noise and a chase in front of you. There is no timer, so you can stop.",
+            "Almost There is quiet and slow rather than loud: read the notes, and the house does the rest.",
+        ],
+    ),
+    "ar": (
+        "قبل أن تبدأ",
+        [
+            "غرف مظلمة لفترات طويلة. العب ومصباح الغرفة مضاء إن كان ذلك أريح لعينيك.",
+            "«إيكو» ينبض الشاشة بالأبيض مع كل نبضة صوتية. خذ استراحة إن كان الضوء المتقطع يضايقك.",
+            "«جناح الليل» يضع أمامك صوتًا مفاجئًا ومطاردة. لا مؤقت فيه، فتستطيع التوقف متى شئت.",
+            "«على وشك» هادئة وبطيئة لا صاخبة: اقرأ الملاحظات، والبيت يفعل الباقي.",
+        ],
+    ),
+}
+
+COMPARE = {
+    "en": (
+        ["Game", "The fear", "A run (about)", "Controls", "Sound"],
+        [
+            ["ECHO", "You cannot see. One pulse at a time.", "10–20 minutes", "WASD + mouse, or two thumbs",
+             "Sonar pulse, creature calls"],
+            ["Night Ward", "A dark wing, four fuses, something that hears you run.", "15–30 minutes",
+             "WASD + mouse, or two thumbs", "Footsteps, the lift, breathing"],
+            ["Almost There", "A house that rearranges itself, told in notes and voicemail.", "30–40 minutes",
+             "Arrow keys or taps", "Voice, room tone"],
+        ],
+    ),
+    "ar": (
+        ["اللعبة", "مصدر الخوف", "الجولة (تقريبًا)", "التحكم", "الصوت"],
+        [
+            ["إيكو", "لا ترى. نبضة واحدة في كل مرة.", "من 10 إلى 20 دقيقة", "الأسهم والفأرة، أو إبهامان",
+             "نبضة صوتية ونداءات المخلوقات"],
+            ["جناح الليل", "جناح مظلم وأربعة مصاهر وشيء يسمع جريك.", "من 15 إلى 30 دقيقة",
+             "الأسهم والفأرة، أو إبهامان", "خطوات ومصعد وأنفاس"],
+            ["على وشك", "بيت يعيد ترتيب نفسه، تُروى قصته بملاحظات وبريد صوتي.", "من 30 إلى 40 دقيقة",
+             "الأسهم أو اللمس", "صوت وهدوء الغرفة"],
+        ],
+    ),
+}
+
+EXTRA_FAQ = {
+    "horror": {
+        "en": [
+            ("Can I play these horror games on a phone?",
+             "Yes. All three run in a phone browser. ECHO and Night Ward are first-person, so turn the phone "
+             "sideways; the page shows a button when it is upright."),
+            ("Do I need headphones?",
+             "They help but they are not required. ECHO and Night Ward use sound to tell you where danger is, "
+             "and a phone speaker hides most of it."),
+            ("How long does one run take?",
+             "About ten to twenty minutes for ECHO, fifteen to thirty for Night Ward, and half an hour or "
+             "more for Almost There, which is the story one."),
+            ("Is there flashing light or gore?",
+             "ECHO pulses the screen white with every ping, so take a break if that bothers you. The fear here "
+             "comes from dark rooms, sound and things you cannot see, not from blood."),
+        ],
+        "ar": [
+            ("هل تعمل ألعاب الرعب هذه على الهاتف؟",
+             "نعم، الثلاث تعمل في متصفح الهاتف. «إيكو» و«جناح الليل» بمنظور الشخص الأول، فأدر الهاتف "
+             "أفقيًا؛ وتظهر لك الصفحة زرًا إن كان عموديًا."),
+            ("هل أحتاج سماعات؟",
+             "تساعد، لكنها ليست شرطًا. «إيكو» و«جناح الليل» تخبرانك بمكان الخطر بالصوت، ومكبّر صوت "
+             "الهاتف يخفي معظمه."),
+            ("كم تستغرق الجولة الواحدة؟",
+             "من عشر إلى عشرين دقيقة في «إيكو»، ومن خمس عشرة إلى ثلاثين في «جناح الليل»، ونصف ساعة أو "
+             "أكثر في «على وشك» لأنها القصة."),
+            ("هل فيه ضوء متقطع أو دم؟",
+             "«إيكو» ينبض الشاشة بالأبيض مع كل نبضة، فخذ استراحة إن كان ذلك يضايقك. الخوف هنا يأتي "
+             "من الغرف المظلمة والصوت وأشياء لا تراها، لا من الدم."),
+        ],
+    },
+}
+
 MIN_INDEXABLE = 3
 
 
