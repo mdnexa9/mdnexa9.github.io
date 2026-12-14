@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play closed testing date calculator — when can you apply for production?</title>
+<meta name="description" content="Enter the day your twelfth tester opted in. This shows the earliest date you can apply for production access, the days left, and the three things that restart the counter.">
+<link rel="canonical" href="https://mdnexa.online/tools/closed-test-date/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/tools/closed-test-date/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/tools/closed-test-date/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/tools/closed-test-date/">
+<meta property="og:title" content="Play closed testing date calculator">
+<meta property="og:description" content="12 testers, 14 days, continuous. Enter the opt-in date and get the earliest application date.">
+<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og-image.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Play closed testing date calculator","url":"https://mdnexa.online/tools/closed-test-date/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turns the day your twelfth Play tester opted in into the earliest date you can apply for production access.","publisher":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mdnexa.online/tools/closed-test-date/"},{"@type":"ListItem","position":3,"name":"Closed-test date calculator","item":"https://mdnexa.online/tools/closed-test-date/"}]}</script>
+<style>
+.calc{display:grid;gap:18px;grid-template-columns:1fr;max-width:640px}
+@media(min-width:760px){.calc{grid-template-columns:1fr 1fr}}
+.calc label{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#8f9bb3;margin:0 0 8px}
+.calc input[type=date]{width:100%;box-sizing:border-box;background:#0b0f1a;color:#eaf0ff;border:1px solid #22304a;border-radius:10px;padding:14px 12px;font:inherit}
+.calc input[type=date]:focus{outline:2px solid #5cffc0;outline-offset:1px}
+.out{grid-column:1/-1;background:#0b0f1a;border:1px solid #22304a;border-radius:14px;padding:20px}
+.out .big{font-size:clamp(28px,7vw,44px);line-height:1.1;margin:0 0 6px;color:#eaf0ff;font-weight:700}
+.out .sub{margin:0;color:#a9b6cc}
+.out .days{margin:14px 0 0;color:#5cffc0;font-weight:700}
+.out .warn{margin:10px 0 0;color:#ffb073}
+.out .hint{margin:10px 0 0;color:#8f9bb3;font-size:15px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="MD Nexa logo" decoding="async" loading="eager" width="34" height="34">MD NEXA</a><nav class="main" aria-label="Main"><a href="/products/">Products</a><a href="/store/">Store</a><a href="/articles/">Writing</a><a href="/tools/closed-test-date/">Tools</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Free tool · Google Play · no sign-up</p>
+<h1 class="display">When can you apply for production?</h1>
+<p class="lead">On a new personal Play account, twelve testers must stay opted in for fourteen days before you can apply for production access. Enter the day your twelfth tester opted in. The page shows the earliest date you can apply and the days left.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<form class="calc" id="calc" novalidate>
+  <div>
+    <label for="optin">Day your 12th tester opted in</label>
+    <input type="date" id="optin" name="optin" required>
+  </div>
+  <div>
+    <label for="today">Today (change it to check a future date)</label>
+    <input type="date" id="today" name="today">
+  </div>
+  <div class="out" id="out" aria-live="polite">
+    <p class="big" id="big">Pick a date</p>
+    <p class="sub" id="sub">The result appears here. Nothing is sent anywhere; the sum runs in your browser.</p>
+  </div>
+</form>
+</div></section>
+
+<section class="blk alt"><div class="wrap"><article class="prose">
+<h2>The rule this tool uses</h2>
+<p>Google Play requires, for personal accounts created after 13 November 2023, a closed test with at least 12 testers who stay opted in for at least 14 continuous days before you can apply for production access. The number was 20 until December 2024 and the screen in Play Console is the only authority. Check it before you plan a launch date.</p>
+<h2>Three things that restart the counter</h2>
+<ul>
+<li><b>A tester opts out.</b> The count drops to 11 and the 14 days restart when the twelfth is opted in again.</li>
+<li><b>You add a tester late.</b> The clock counts from the last of the twelve, so adding a thirteenth on day ten moves the date by ten days.</li>
+<li><b>The track or the app changes.</b> A new closed track, or a new app, starts a new count.</li>
+</ul>
+<p>So: get the twelve in on day one, then leave the list alone. The full walk-through, including what pauses the count, is in <a class="link" href="/articles/google-play-12-testers/">12 testers, 14 days</a>.</p>
+<h2>What to finish during those 14 days</h2>
+<p>The store listing, the screenshots, the feature graphic and the data-safety form take about ten days on their own, and they are the things that send a submission back. Two of them have exact sizes that Google rejects without explanation: the icon and the feature graphic. The sizes are in <a class="link" href="/articles/google-play-asset-sizes/">the asset size list</a>, and the four messages a wrapped browser game gets back are in <a class="link" href="/products/play-rejections/">the Play Rejection List</a> — $3, or $1.50 with code FIRST10 until 18 December.</p>
+</article></div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/game-kit/">Game Kit</a><a href="/products/landing-kit/">Landing Kit</a><a href="/products/play-rejections/">Play Rejection List</a><a href="/products/launch-audit/">Launch Audit</a></div>
+<div><h4>Read</h4><a href="/articles/">Writing</a><a href="/articles/google-play-12-testers/">12 testers, 14 days</a><a href="/articles/wrap-html5-game-for-google-play/">Wrap an HTML5 game</a><a href="/tools/closed-test-date/">Closed-test calculator</a></div>
+<div><h4>Elsewhere</h4><a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a><a href="https://nexa1.gumroad.com">Gumroad</a><a href="https://mdnexa.itch.io">itch.io</a><a rel="me" href="https://mastodon.social/@mdnexa">Mastodon</a><a href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a></div>
+</div><div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+
+<script>
+(function(){
+  var optin = document.getElementById('optin');
+  var today = document.getElementById('today');
+  var big = document.getElementById('big');
+  var sub = document.getElementById('sub');
+  var out = document.getElementById('out');
+  var DAY = 86400000;
+
+  function iso(d){
+    var m = ('0' + (d.getMonth()+1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function parse(v){
+    if (!v) return null;
+    var p = v.split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1]-1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmt(d){
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  var now = new Date();
+  today.value = iso(now);
+
+  function run(){
+    var start = parse(optin.value);
+    var ref = parse(today.value) || new Date();
+    var extra = out.querySelectorAll('.days, .warn, .hint');
+    for (var i = 0; i < extra.length; i++) extra[i].parentNode.removeChild(extra[i]);
+    if (!start){
+      big.textContent = 'Pick a date';
+      sub.textContent = 'The result appears here. Nothing is sent anywhere; the sum runs in your browser.';
+      return;
+    }
+    var ready = new Date(start.getTime() + 14 * DAY);
+    var diff = Math.ceil((ready.getTime() - new Date(ref.getFullYear(), ref.getMonth(), ref.getDate()).getTime()) / DAY);
+    big.textContent = fmt(ready);
+    sub.textContent = 'Earliest date you can apply for production access.';
+    var p = document.createElement('p');
+    p.className = diff > 0 ? 'days' : 'days';
+    if (diff > 0) p.textContent = diff + ' day' + (diff === 1 ? '' : 's') + ' left.';
+    else if (diff === 0) p.textContent = 'The fourteen days are complete today.';
+    else p.textContent = 'The fourteen days finished ' + Math.abs(diff) + ' day' + (Math.abs(diff) === 1 ? '' : 's') + ' ago.';
+    out.appendChild(p);
+    if (diff < 0){
+      var w = document.createElement('p');
+      w.className = 'warn';
+      w.textContent = 'The date is in the past only if nobody opted out and the track did not change. Check the tester count in Play Console before you apply.';
+      out.appendChild(w);
+    }
+    var h = document.createElement('p');
+    h.className = 'hint';
+    h.textContent = 'Adding a tester after day one pushes this date out by the number of days they joined late.';
+    out.appendChild(h);
+  }
+  optin.addEventListener('change', run);
+  optin.addEventListener('input', run);
+  today.addEventListener('change', run);
+  today.addEventListener('input', run);
+  run();
+})();
+</script>
+</body>
+</html>

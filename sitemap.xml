@@ -2396,4 +2396,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-asset-sizes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/google-play-asset-sizes/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/tools/closed-test-date/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/tools/closed-test-date/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/tools/closed-test-date/"/>
+  </url>
 </urlset>
