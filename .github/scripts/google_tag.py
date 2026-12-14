@@ -31,6 +31,10 @@ for path in sorted(ROOT.rglob("*.html")):
     rel = path.relative_to(ROOT)
     if ".git" in rel.parts or "node_modules" in rel.parts:
         continue
+    # Hidden folders hold source and build copies, not pages of the site.
+    if any(p.startswith(".") for p in rel.parts[:-1]):
+        skipped.append(str(rel))
+        continue
     parts = rel.parts
     if len(parts) >= 4 and parts[0] == "play" and "game" in parts[1:-1]:
         skipped.append(str(rel))

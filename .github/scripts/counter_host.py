@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MARK = "/api/hit"
-SKIP_DIRS = {".git", "node_modules", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".product-source", ".toolchain", "build"}
 
 copies = []
 for page in sorted(ROOT.rglob("*.html")):
