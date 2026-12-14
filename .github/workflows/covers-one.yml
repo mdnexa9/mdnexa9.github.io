@@ -20,7 +20,8 @@ jobs:
           curl -fsSL "$URL" -o /tmp/c.b64
           base64 -d /tmp/c.b64 > /tmp/c.tgz
           tar xzf /tmp/c.tgz -C .
-          python3 -c "from PIL import Image; im=Image.open('play/covers/highway-404.jpg'); print(im.size)"
+          ls -l play/covers/highway-404.jpg play/covers/cinderwatch.jpg
+          file play/covers/highway-404.jpg
       - name: Commit and push
         run: |
           set -e
