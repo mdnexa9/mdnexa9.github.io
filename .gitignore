@@ -4,6 +4,15 @@ arcade_games/__pycache__/
 # Holds account passwords; keep it out of the public repo.
 .product-source/accounts.md
 
-# build output that must not be published
-.product-source/builds/
+# Signing key and its password file live only in the private repo mdnexa-play-keys.
+.product-source/builds/keystore.jks
+.product-source/builds/keystore-readme.txt
+.product-source/android/keystore.jks
+.product-source/android/local.properties
+
+# Android build output
+.product-source/android/.gradle/
+.product-source/android/build/
+.product-source/android/app/build/
+
 .toolchain/
