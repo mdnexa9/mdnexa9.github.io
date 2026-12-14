@@ -35,6 +35,9 @@ jobs:
           for path in sorted(pathlib.Path(".").rglob("*.html")):
               if ".git" in path.parts:
                   continue
+              # Hidden folders hold source and build copies, not pages of the site.
+              if any(p.startswith(".") for p in path.parts[:-1]):
+                  continue
               html = path.read_text(encoding="utf-8")
               new = html
               if DEAD in new:
