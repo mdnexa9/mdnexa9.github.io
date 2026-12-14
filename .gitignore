@@ -3,3 +3,7 @@ arcade_games/__pycache__/
 
 # Holds account passwords; keep it out of the public repo.
 .product-source/accounts.md
+
+# build output that must not be published
+.product-source/builds/
+.toolchain/
