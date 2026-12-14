@@ -65,6 +65,7 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;ma
 .card b{display:block;font-size:15px;line-height:1.35}
 .card p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .badge{display:inline-block;font-size:11px;color:#ffd166;margin-inline-start:6px}
+.lic{display:inline-block;font-size:10.5px;color:#9aa6c4;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:1px}
 .faq{border:1px solid var(--line);border-radius:18px;background:#0a0f1c;padding:20px 22px}
 .faq p{margin:0 0 12px;color:#b6b1d6}
 .faq b{color:#fff;display:block}
@@ -110,7 +111,7 @@ EN = dict(
     faq_title="Questions",
     genres="Every genre",
     home="MD Nexa", arcade="Arcade", play="Play", other="English",
-    note="Picked by rating and by how quickly they get you playing. Every game is ours and runs from this site.",
+    note="Picked by rating and by how quickly they get you playing. Every game runs from this site, and the few that come from open-source projects carry their license.",
 )
 
 ARtext = dict(
@@ -122,7 +123,7 @@ ARtext = dict(
     faq_title="أسئلة",
     genres="كل التصنيفات",
     home="MD Nexa", arcade="الأركيد", play="العب", other="English",
-    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة من تطويرنا وتعمل من هذا الموقع.",
+    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة تعمل من هذا الموقع، والقليلة المأخوذة من مشاريع مفتوحة المصدر تحمل ترخيصها.",
 )
 
 
@@ -173,9 +174,12 @@ def card(g, lang, ar_names):
     name = ar_names.get(g["slug"], g["title"]) if lang == "ar" else g["title"]
     blurb = g["blurb"]
     href = ("/ar/play/" if lang == "ar" else "/play/") + g["slug"] + "/"
+    lic = ""
+    if not g.get("own") and g.get("license"):
+        lic = f'<span class="lic">{esc(g["license"])}</span>'
     return (f'<a class="card" href="{href}"><img src="/play/covers/{g["slug"]}.jpg" alt="{esc(name)}" '
             f'loading="lazy" decoding="async" width="480" height="360">'
-            f'<span class="t"><b>{esc(name)}<span class="badge">★ {g["score"]:.1f}</span></b>'
+            f'<span class="t"><b>{esc(name)}<span class="badge">★ {g["score"]:.1f}</span>{lic}</b>'
             f'<p>{esc(blurb)}</p></span></a>')
 
 

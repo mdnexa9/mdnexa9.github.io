@@ -42,74 +42,74 @@ CATS = {
 # key -> (English intro, Arabic intro)
 INTRO = {
     "action": (
-        "Twenty-two games sit in this shelf, and they have one thing in common: they are decided in the "
+        "Twenty-four games sit in this shelf, and they have one thing in common: they are decided in the "
         "first ten seconds. There are one-tap runners over neon roofs, arena fights with a rival who "
         "telegraphs every punch, a hole that swallows a whole city block, a snake on a glowing grid, and "
         "island worlds you can walk around in 3D. Most take a single key or a single finger; the hard part "
         "is the timing, not the controls. Every one of them runs from the page with no install, and your "
         "best run is kept on your device.",
-        "اثنتان وعشرون لعبة في هذا الرف، وكلها تُحسم في الثواني العشر الأولى: عدّاء فوق أسطح نيون، وقتال "
+        "أربع وعشرون لعبة في هذا الرف، وكلها تُحسم في الثواني العشر الأولى: عدّاء فوق أسطح نيون، وقتال "
         "حلبة أمام خصم يكشف ضربته قبل وقوعها، وثقب يبتلع حيًّا كاملًا، وثعبان على شبكة مضيئة، وجزر "
         "ثلاثية الأبعاد تتجول فيها. أكثرها يُلعب بمفتاح واحد أو بإصبع واحد، والصعوبة في التوقيت لا في "
         "التحكم. كلها تعمل من الصفحة دون تثبيت، وأفضل نتيجة لك تبقى على جهازك."),
     "puzzle": (
-        "Ten games that ask you to think before you move: the sliding-tile classic 2048, a hex pipe network "
+        "Fifteen games that ask you to think before you move: the sliding-tile classic 2048, a hex pipe network "
         "you rotate until every outlet is fed, a 3D vault of memory cards, a one-tap tower that must stay "
         "thin, a word game with Arabic letters, a gravity slingshot and a neon brick wall. There are no "
         "timers unless a game puts one there on purpose, so you can leave a board, think about it and come "
         "back. Start with the 2048 board if you have five minutes, and the pipe network if you have twenty.",
-        "عشر ألعاب تطلب منك التفكير قبل الحركة: لغز البلاطات 2048، وشبكة أنابيب سداسية تديرها حتى تصل كل "
+        "خمس عشرة لعبة تطلب منك التفكير قبل الحركة: لغز البلاطات 2048، وشبكة أنابيب سداسية تديرها حتى تصل كل "
         "مخرج بالمصدر، وخزانة بطاقات ذاكرة ثلاثية الأبعاد، وبرج بنقرة واحدة يجب أن يبقى رفيعًا، ولعبة "
         "كلمات عربية، ومقلاع جاذبية، وجدار طوب نيون. لا مؤقتات إلا حيث يضعها اللعب عمدًا، فتستطيع ترك "
         "اللوح والتفكير ثم العودة. ابدأ بـ2048 إن كان عندك خمس دقائق، وبالأنابيب إن كان عندك عشرون."),
     "racing": (
-        "Nine racing games, and none of them needs a wheel. Night Circuit puts three laps of a climbing road "
-        "in front of you; Turbo Drift and Rainline are about the handbrake and a wet coast at night; HexGL is "
+        "Ten racing games, and none of them needs a wheel. Outrun Racer is the plain one: one car, one road "
+        "and the clock against you; Turbo Drift and Rainline are about the handbrake and a wet coast at night; HexGL is "
         "the anti-gravity track the web has measured itself against; Kart Royale adds mini-turbos and items; "
         "Baron and Skyline are flight, but the same instinct — read the line, hold your nerve. Every game "
         "works with arrow keys or a thumb, and the fastest lap goes on the shared board.",
-        "تسع ألعاب سباق، ولا واحدة منها تحتاج مقودًا. «حلبة الليل» تضع أمامك ثلاثة لفات على طريق يصعد "
-        "وينعطف، و«دريفت تيربو» و«خط المطر» عن الفرامل اليدوية والطريق الساحلي المبلل ليلًا، وHexGL هو "
+        "عشر ألعاب سباق، ولا واحدة منها تحتاج مقودًا. «سباق الطريق» هي الأبسط: سيارة واحدة وطريق واحد، "
+        "و«دريفت تيربو» و«خط المطر» عن الفرامل اليدوية والطريق الساحلي المبلل ليلًا، وHexGL هو "
         "مسار مضاد الجاذبية الذي قاس نفسه عليه كل سباق على الويب، و«كارت رويال» يضيف تيربو مصغّرًا "
         "وعناصر. و«بارون» و«سماء المدينة» طيران، لكن الغريزة نفسها: اقرأ الخط واثبت. كلها تعمل بالأسهم "
         "أو بالإبهام، وأسرع لفة تدخل لوحة الصدارة."),
     "strategy": (
-        "Seven games where the ten seconds after you press play matter more than your reflexes: a city "
+        "Twelve games where the ten seconds after you press play matter more than your reflexes: a city "
         "builder drawn by hand, an open voxel world, a lake with nothing to win, tower defence on a fixed "
         "road, a circuit board full of sentries, and a territory map where you close a loop of ink to claim "
         "what is inside it. These are the games to open when you have half an hour rather than five minutes, "
         "and the ones where a bad first decision is worth restarting for.",
-        "سبع ألعاب تكون فيها الثواني العشر بعد الضغط على «العب» أهم من سرعة يدك: بناء مدينة مرسوم باليد، "
+        "اثنتا عشرة لعبة تكون فيها الثواني العشر بعد الضغط على «العب» أهم من سرعة يدك: بناء مدينة مرسوم باليد، "
         "وعالم مكعبات مفتوح، وبحيرة لا هدف فيها، ودفاع عن الأبراج على طريق ثابت، ولوحة دوائر إلكترونية "
         "مليئة بالوحدات، وخريطة سيطرة تُغلق فيها حلقة حبر لتصبح الأرض داخلها لك. هذه ألعاب نصف ساعة لا "
         "خمس دقائق، وألعاب يستحق القرار الخاطئ فيها إعادة البدء."),
     "shooter": (
-        "Six shooters with six different ideas: Aircraft War is 5v5 air combat with both squadrons under "
+        "Sixteen shooters, and no two share an idea: Aircraft War is 5v5 air combat with both squadrons under "
         "your control, Ring Battle is a 10v10 arena with recharging shields and a jetpack, Delta Strike is a "
         "Commodore-style formation shooter, Asteroid Field is vector arcade, and Cube Range is a first-person "
         "range built for aim practice. Mouse, keyboard or thumb — all six are playable on a phone, and none "
         "of them needs a download or an account.",
-        "ست ألعاب تصويب بست أفكار مختلفة: «حرب الجو» معركة 5 ضد 5 تتحكم فيها بالسربين، و«معركة الحلبة» "
+        "ست عشرة لعبة تصويب، ولا اثنتان بأفكار متشابهة: «حرب الجو» معركة 5 ضد 5 تتحكم فيها بالسربين، و«معركة الحلبة» "
         "ساحة 10 ضد 10 بدروع تتجدد وحقيبة طيران، و«دلتا سترايك» تصويب تشكيلات بأسلوب الكومودور، و«حقل "
         "الكويكبات» أركيد متجهات، و«ميدان المكعبات» ميدان تدريب بمنظور الشخص الأول. بالفأرة أو باللوحة أو "
         "بالإبهام — الستة تعمل على الهاتف، وبدون تحميل أو حساب."),
     "rpg": (
-        "Three role-playing games, all built around a run you can finish in one sitting. Sunforge is an "
+        "Five role-playing games, each a run you can start and finish in a sitting or two. Sunforge is an "
         "isometric action RPG with classes and procedural depths; Gauntlet is a dungeon crawler where the "
         "generators keep spawning until you break them; The Lost Storm is a bigger isometric adventure with "
         "skill points and a story told on the road. All three save your progress on the device, and all "
         "three reward reading the room before you swing.",
-        "ثلاث ألعاب تقمّص أدوار، كلها مبنية على جولة تنجزها في جلسة واحدة: «صن فورج» لعبة أكشن بمنظور مائل "
+        "خمس ألعاب تقمّص أدوار، كلها جولات تنجزها في جلسة أو جلستين: «صن فورج» لعبة أكشن بمنظور مائل "
         "بأصناف وأعماق متجددة، و«الغانتليت» زحف دهاليز تنتج فيه المولّدات حتى تسدّها، و«العاصفة التائهة» "
         "مغامرة أكبر بنقاط مهارات وقصة تُروى في الطريق. الثلاث تحفظ تقدّمك على الجهاز، وتكافئ من يقرأ "
         "الغرفة قبل أن يضرب."),
     "platformer": (
-        "Three platform games and three different tricks: Neon Runner is a rooftop run in perspective where "
+        "Six platform games and no shared trick: Neon Runner is a rooftop run in perspective where "
         "the second jump saves the first one; Crate Climber gives you a generated level of crates and dirt "
         "you smash your way up; Tower Climb turns the tower as you rise, so the ceiling becomes the floor. "
         "All three are one-button or arrow-key games that fit a phone screen in portrait, and all three are "
         "harder than they look in the first ten seconds.",
-        "ثلاث ألعاب منصات وثلاث حيل مختلفة: «عدّاء النيون» جري فوق الأسطح بمنظور عمقي والقفزة الثانية "
+        "ست ألعاب منصات ولا حيلة مشتركة بينها: «عدّاء النيون» جري فوق الأسطح بمنظور عمقي والقفزة الثانية "
         "تنقذ الأولى، و«متسلّق الصناديق» مستوى متولّد من صناديق وتراب تشق طريقك فيه بالتحطيم، و«تسلّق "
         "البرج» يدير البرج كلما صعدت فيصبح السقف أرضًا. الثلاث تُلعب بزر واحد أو بالأسهم، وتتسع لشاشة "
         "هاتف عمودية، وكلها أصعب مما تبدو في الثواني الأولى."),
@@ -145,35 +145,35 @@ INTRO = {
         "لعبة تسلّل واحدة: «غلووم» من الأعلى، وفكرتها كلها أن ضوء الفانوس يتوقف عند الجدران ويضيق في "
         "الظل. أنت لست أسرع من الحرّاس، فتتحرك حين يكون الضوء في مكان آخر — أي أنها لغز بمعطف تسلّل."),
     "cards": (
-        "One card game: Vellum is a deckbuilder with nine fights against ink, three energy a turn and one "
+        "Five card games, and Vellum is the deckbuilder with nine fights against ink, three energy a turn and one "
         "new card after every win. It is the closest thing here to a board game you would play on a table, "
         "and the run is short enough to finish in a lunch break.",
-        "لعبة بطاقات واحدة: «فيلوم» بناء مجموعة بتسع معارك ضد الحبر، وثلاث طاقات في الدور، وبطاقة جديدة "
+        "خمس ألعاب بطاقات، وأبرزها «فيلوم»: بناء مجموعة بتسع معارك ضد الحبر، وثلاث طاقات في الدور، وبطاقة جديدة "
         "بعد كل فوز. هي أقرب ما هنا إلى لعبة طاولة تلعبها على مائدة، والجولة قصيرة تنتهي في استراحة غداء."),
     "match3": (
-        "One match-3 game: Prismfall does real cascades — six levels, burst gems, and prisms that clear a "
+        "Two match-3 games, and Prismfall does real cascades — six levels, burst gems, and prisms that clear a "
         "whole colour. If you have played a thousand of these, the cascades are the reason to try this one.",
-        "لعبة مطابقة واحدة: «بريزمفول» بسقوط حقيقي — ستة مستويات، وجواهر متفجرة، ومناشير تمسح لونًا "
+        "لعبتا مطابقة، و«بريزمفول» بسقوط حقيقي — ستة مستويات، وجواهر متفجرة، ومناشير تمسح لونًا "
         "كاملًا. إن كنت لعبت ألف لعبة من هذا النوع، فالسقوط المتسلسل هو سبب تجربة هذه."),
     "trivia": (
-        "One quiz game: Trivault gives everyone the same five questions a day, twenty seconds each, and a "
+        "Two quiz games, and Trivault gives everyone the same five questions a day, twenty seconds each, and a "
         "shareable emoji result. Come back tomorrow to keep the streak — that is the whole loop, and it is "
         "the only game here that is different for every player every day.",
-        "لعبة أسئلة واحدة: «تريفولت» تعطي الجميع نفس الأسئلة الخمسة يوميًا، عشرون ثانية لكل سؤال، ونتيجة "
+        "لعبتا أسئلة، و«تريفولت» تعطي الجميع نفس الأسئلة الخمسة يوميًا، عشرون ثانية لكل سؤال، ونتيجة "
         "قابلة للمشاركة بالإيموجي. عد غدًا لحفظ السلسلة — هذه هي الحلقة كلها، وهي اللعبة الوحيدة هنا "
         "التي تختلف لكل لاعب كل يوم."),
     "idle": (
-        "One idle game: Foundry gives you eight machines, a tap upgrade and ore that keeps arriving while "
+        "Five idle games, and Foundry is the place to start: eight machines, a tap upgrade and ore that keeps arriving while "
         "the tab is closed. Open it for two minutes, buy the next machine, leave it — the number keeps "
         "climbing, which is either the point or the trap, depending on your temperament.",
-        "لعبة خاملة واحدة: «المسبك» يمنحك ثماني آلات، وترقية نقر، وخامًا يصل حتى وأنت بعيد. افتحها "
+        "خمس ألعاب خاملة، والبداية من «المسبك»: يمنحك ثماني آلات، وترقية نقر، وخامًا يصل حتى وأنت بعيد. افتحها "
         "دقيقتين، اشترِ الآلة التالية، واتركها — الرقم يواصل الصعود، وهذا إما هو الهدف أو الفخ، حسب "
         "مزاجك."),
     "tower": (
-        "One tower defence game: Rampart is one fixed road, twelve waves, three towers with two upgrades "
+        "Four tower defence games, and Rampart is the strict one: one fixed road, twelve waves, three towers with two upgrades "
         "each, and a boss. No maze building, no ten-minute walkthrough — just the right tower in the right "
         "place, and the discipline to upgrade before the wave arrives.",
-        "لعبة دفاع أبراج واحدة: «السور» طريق واحد ثابت، واثنتا عشرة موجة، وثلاثة أبراج بترقيتين لكل برج، "
+        "أربع ألعاب دفاع أبراج، و«السور» أشدّها: طريق واحد ثابت، واثنتا عشرة موجة، وثلاثة أبراج بترقيتين لكل برج، "
         "وزعيم. لا بناء متاهات ولا شرح عشر دقائق — فقط البرج الصحيح في المكان الصحيح، والانضباط في "
         "الترقية قبل وصول الموجة."),
     "territory": (
@@ -189,16 +189,16 @@ INTRO = {
         "يبقى السلسلة حيّة. هي أكثر ما في الأركيد إدمانًا بهدوء — والوحيدة التي تكون فيها الخسارة "
         "امتلاء لوحك أنت."),
     "runner": (
-        "One runner: Riftjump is one button — hold for a higher jump, tap again in the air, clear broken "
+        "Two runners, and Riftjump is one button — hold for a higher jump, tap again in the air, clear broken "
         "islands. There is nothing to collect and nothing to unlock; the score is how far the chain of jumps "
         "carries you.",
-        "لعبة جري واحدة: «قفزة الصدع» بزر واحد — استمر بالضغط لقفزة أعلى، وانقر ثانية في الهواء، واعبر "
+        "لعبتا جري، و«قفزة الصدع» بزر واحد — استمر بالضغط لقفزة أعلى، وانقر ثانية في الهواء، واعبر "
         "الجزر المكسورة. لا شيء تجمعه ولا شيء تفتحه؛ النتيجة هي مدى ما تحمله سلسلة القفزات."),
     "tycoon": (
-        "One tycoon game: Kiosk gives you a three-minute day, a queue that loses patience, and tips to "
+        "Three tycoon games, and Kiosk is the small one: a three-minute day, a queue that loses patience, and tips to "
         "spend on a till, a menu, a barista and a sign. It is small on purpose — a whole business loop you "
         "can finish before the kettle boils.",
-        "لعبة إدارة واحدة: «الكشك» تمنحك يومًا من ثلاث دقائق، وطابورًا ينفد صبره، وبقشيشًا تنفقه على صندوق "
+        "ثلاث ألعاب إدارة، و«الكشك» أصغرها: يوم من ثلاث دقائق، وطابورًا ينفد صبره، وبقشيشًا تنفقه على صندوق "
         "ومينيو وماكينة قهوة ولافتة. صغيرة عمدًا — حلقة عمل كاملة تنجزها قبل أن يغلي الماء."),
 }
 
@@ -208,7 +208,7 @@ FAQ = {
     "puzzle": ("Which puzzle game is best for a short break?",
                "2048 and Neon Stack are the two-minute ones; Hexapipes and Memory Grid are the ones to sit with."),
     "racing": ("Which racing game is the easiest to pick up?",
-               "Night Circuit: three laps, arrow keys, no tuning. Rainline and Turbo Drift are the next step up."),
+               "Outrun Racer: pick a car, arrow keys, no tuning. Rainline and Turbo Drift are the next step up."),
     "strategy": ("Do the strategy games need a long session?",
                "No. Cinderwatch and Node Nine are wave-based and save between waves; Little City and Voxelcraft are the open-ended ones."),
     "shooter": ("Can I play the shooters on a phone?",
@@ -251,7 +251,7 @@ FAQ_AR = {
     "puzzle": ("أي لعبة ألغاز مناسبة لاستراحة قصيرة؟",
                "2048 والمكدّس النيون هما لعبتا الدقيقتين، أما الأنابيب السداسية وشبكة الذاكرة فتحتاجان جلسة أطول."),
     "racing": ("أي لعبة سباق أسهل للبداية؟",
-               "حلبة الليل: ثلاثة لفات وأسهم فقط، وبعدها دريفت تيربو وخط المطر."),
+               "«سباق الطريق»: اختر سيارة وأسهم فقط، وبعدها «دريفت تيربو» و«خط المطر»."),
     "strategy": ("هل تحتاج الألعاب الاستراتيجية جلسة طويلة؟",
                "لا. حراسة الجمر والعقدة التاسعة موجات وتحفظ بينها، أما المدينة الصغيرة وفوكسل كرافت فمفتوحتان."),
     "shooter": ("هل تعمل ألعاب التصويب على الهاتف؟",
@@ -429,8 +429,10 @@ MIN_INDEXABLE = 3
 
 
 def games():
-    rows = json.loads((ROOT / "play" / "games.json").read_text(encoding="utf-8"))
-    return [g for g in rows if g.get("own")]
+    """Every game the arcade hosts. Not only our own code: five open-source
+    games (MIT and GPL-3.0) are served from this site too, and a shelf that
+    hides them is a shelf with a hole in it."""
+    return json.loads((ROOT / "play" / "games.json").read_text(encoding="utf-8"))
 
 
 def href(cat, lang="en"):
