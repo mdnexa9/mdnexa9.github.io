@@ -52,7 +52,7 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.03em;margin:0
 h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;margin:30px 0 12px;font-weight:750}
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .pick{position:relative;display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0f1c}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0f1c}
 .pick .n{position:absolute;top:10px;inset-inline-start:10px;background:rgba(5,6,15,.82);border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:11px;font-weight:800;padding:4px 10px}
 .pick .t{padding:11px 13px 13px;display:block}
 .pick b{display:block;font-size:15px}
@@ -60,7 +60,7 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;ma
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
 .card:hover{border-color:#3d4d78;transform:translateY(-2px)}
-.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#0b0f1c}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#0b0f1c}
 .card .t{padding:11px 13px 13px}
 .card b{display:block;font-size:15px;line-height:1.35}
 .card p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
