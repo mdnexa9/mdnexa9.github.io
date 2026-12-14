@@ -376,6 +376,7 @@ CAT = {
     'platformer': ('platform-games', 'Platform games'),
     'runner': ('runner-games', 'Runner games'),
     'tower': ('tower-defence-games', 'Tower defence games'),
+    'horror': ('horror-games', 'Horror games'),
 }
 
 
@@ -409,6 +410,17 @@ def ld_json(g):
 
 def landing(g):
     url = '%s/play/%s/' % (BASE, g['slug'])
+    if g.get('own'):
+        who = ('%s is our own code: every wall, creature and sound in it is made at MD Nexa '
+               'and served from this site. There is no engine to load and no third-party '
+               'asset, so nothing comes from another server when you play.' % g['title'])
+        lic = 'MD Nexa - our own code'
+    else:
+        who = ("%s is %s's work, published under the %s licence. We build it from that "
+               'source and serve every file from this site; the licence text and the source '
+               'link are in <code>play/%s/game/</code>. Nothing is loaded from another '
+               'server when you play.' % (g['title'], g['author'], g['license'], g['slug']))
+        lic = '%s - <a href="%s">source</a>' % (g['license'], g['repo'])
     howto = '\n        '.join('<li>%s</li>' % x for x in g['howto'])
     tips = '\n          '.join('<li>%s</li>' % x for x in g['tips'])
     faq = '\n      '.join('<p><b>%s</b>%s</p>' % tuple(qa) for qa in g['faq'])
@@ -496,15 +508,13 @@ def landing(g):
         {howto}
       </ul>
       <h2 style="margin-top:22px">Who created {g['title']}?</h2>
-      <p>{g['title']} is {g['author']}'s work, published under the {g['license']} licence. We build it
-      from that source and serve every file from this site; the licence text and the source link are in
-      <code>play/{g['slug']}/game/</code>. Nothing is loaded from another server when you play.</p>
+      <p>{who}</p>
       <table class="facts" style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px">
         <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Controls</th><td style="padding:6px 10px">{g.get('controls') or g['kicker']}</td></tr>
         <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Devices</th><td style="padding:6px 10px">Phone, tablet and desktop</td></tr>
         <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Genre</th><td style="padding:6px 10px">{CAT[g['category']][1]}</td></tr>
         <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Made by</th><td style="padding:6px 10px">{g['author']}</td></tr>
-        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Licence</th><td style="padding:6px 10px">{g['license']} - <a href="{g['repo']}">source</a></td></tr>
+        <tr><th style="text-align:start;padding:6px 10px;color:#8d8ab0">Licence</th><td style="padding:6px 10px">{lic}</td></tr>
       </table>
     </section>
     <aside>
@@ -538,7 +548,7 @@ def landing(g):
 </main>
 
 <footer class="site">
-  {g['title']} is {g['author']}'s open-source game, {g['license']} licensed, served from this site. The licence text and the source link are in play/{g['slug']}/game/.
+  {g['title']} is {g['author']}, served from this site.
   <br>
   <a href="/play/">All games</a> · <a href="/play/{g['slug']}/play/">Play now</a> · <a href="/play/{CAT[g['category']][0]}/">{CAT[g['category']][1]}</a>
   · <a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>

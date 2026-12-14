@@ -81,7 +81,6 @@ https://mdnexa.online/ar/play/neon-runner/
 https://mdnexa.online/ar/play/neon-snake/
 https://mdnexa.online/ar/play/neon-stack/
 https://mdnexa.online/ar/play/neon-vortex/
-https://mdnexa.online/ar/play/night-circuit/
 https://mdnexa.online/ar/play/night-ward/
 https://mdnexa.online/ar/play/node-nine/
 https://mdnexa.online/ar/play/openttd/
@@ -281,7 +280,6 @@ https://mdnexa.online/play/neon-runner/
 https://mdnexa.online/play/neon-snake/
 https://mdnexa.online/play/neon-stack/
 https://mdnexa.online/play/neon-vortex/
-https://mdnexa.online/play/night-circuit/
 https://mdnexa.online/play/night-ward/
 https://mdnexa.online/play/node-nine/
 https://mdnexa.online/play/openttd/

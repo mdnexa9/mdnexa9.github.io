@@ -58,7 +58,6 @@
   "neon-snake",
   "neon-stack",
   "neon-vortex",
-  "night-circuit",
   "night-ward",
   "node-nine",
   "openttd",
@@ -104,14 +103,16 @@
   "voidsea",
   "voxel-musou",
   "voxelcraft",
-  "xx142-b2"
+  "xx142-b2",
+  "echo"
  ],
  "kept": [
   "invaders",
   "underrun",
   "six-and-seven",
   "highway-404",
-  "prism-reaper"
+  "prism-reaper",
+  "echo"
  ],
- "total": 116
+ "total": 111
 }
