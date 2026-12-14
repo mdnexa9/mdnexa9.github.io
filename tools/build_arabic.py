@@ -252,9 +252,10 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 def index_page(rows):
     total = len(rows)
     cats = [k for k in GENRES if any(g["category"] == k for g in rows)]
+    counts = {k: sum(1 for g in rows if g["category"] == k) for k in cats}
     chips = "".join(
-        '<button class="chip" data-cat="%s" type="button">%s<b>+100</b></button>'
-        % (k, GENRES[k]) for k in cats)
+        '<button class="chip" data-cat="%s" type="button">%s<b>%d</b></button>'
+        % (k, GENRES[k], counts[k]) for k in cats)
 
     def card(g):
         ar = AR_GAMES[g["slug"]]
@@ -265,11 +266,11 @@ def index_page(rows):
 <div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3><p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
 
     stats = ('<div class="stats">'
-             '<div class="stat"><b>+100</b><span>لعبة</span></div>'
+             '<div class="stat"><b>%d</b><span>لعبة</span></div>'
              '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
              '<div class="stat"><b>0</b><span>تحميل</span></div>'
              '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
-             '</div>') % (len(cats),)
+             '</div>') % (total, len(cats))
     sections = []
     for k in cats:
         group = sorted((g for g in rows if g["category"] == k), key=lambda g: -g["score"])
@@ -335,9 +336,9 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
 <div class="tools" id="games">
-<div class="search"><input id="q" type="search" placeholder="ابحث في +100 لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
+<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>+100</b></button>{chips}
+<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
 </div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
 
 <div id="list">{body}</div>
