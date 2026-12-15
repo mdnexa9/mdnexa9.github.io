@@ -7,6 +7,20 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>A 3D horror game in one HTML file</title>
+      <link>https://mdnexa.online/articles/echo-one-html-file/</link>
+      <guid>https://mdnexa.online/articles/echo-one-html-file/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ECHO is a first-person horror game in a pitch-black maze, delivered as one 1.5 MB HTML file. How the sonar, the noise and the maze work, and what the $19 source file lets you change.</description>
+    </item>
+    <item>
+      <title>Free to play, $19 with the source</title>
+      <link>https://mdnexa.online/articles/free-game-19-source/</link>
+      <guid>https://mdnexa.online/articles/free-game-19-source/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The free copy of ECHO is the whole game. The $19 file is the same game you can own, edit, ship. What the licence allows and who the paid file is for.</description>
+    </item>
+    <item>
       <title>388 visits, zero sales</title>
       <link>https://mdnexa.online/articles/388-visits-zero-sales/</link>
       <guid>https://mdnexa.online/articles/388-visits-zero-sales/</guid>
