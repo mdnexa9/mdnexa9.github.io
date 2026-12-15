@@ -27,15 +27,15 @@ PER_ROW = 12
 WORDS = {
     "en": {
         "kicker": "Play now \u00b7 free \u00b7 no install",
-        "head": "+100 games, one press away",
+        "head": "{n} games, one press away",
         "rows": ["Popular this week", "New in the arcade", "More to try"],
-        "all": "All +100 games",
+        "all": "All {n} games",
     },
     "ar": {
         "kicker": "\u0627\u0644\u0639\u0628 \u0627\u0644\u0622\u0646 \u00b7 \u0645\u062c\u0627\u0646\u064a \u00b7 \u0628\u0644\u0627 \u062a\u062b\u0628\u064a\u062a",
-        "head": "+100 \u0644\u0639\u0628\u0629 \u0639\u0644\u0649 \u0628\u0639\u062f \u0636\u063a\u0637\u0629",
+        "head": "{n} \u0644\u0639\u0628\u0629 \u0639\u0644\u0649 \u0628\u0639\u062f \u0636\u063a\u0637\u0629",
         "rows": ["\u0627\u0644\u0623\u0643\u062b\u0631 \u0644\u0639\u0628\u064b\u0627 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639", "\u062c\u062f\u064a\u062f \u0641\u064a \u0627\u0644\u0623\u0631\u0643\u064a\u062f", "\u062c\u0631\u0651\u0628 \u063a\u064a\u0631\u0647\u0627"],
-        "all": "\u0643\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628 +100",
+        "all": "\u0643\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628 ({n})",
     },
 }
 
@@ -114,9 +114,9 @@ def block(lang):
     out = [START, '<section class="hrows" id="play-rows">', "<style>%s</style>" % CSS,
            '<div class="hw">',
            '<p class="eyebrow" style="margin:8px 0 0"><i></i>%s</p>' % w["kicker"],
-           '<h2 class="sec" style="margin:6px 0 0">%s</h2>' % w["head"]]
+           '<h2 class="sec" style="margin:6px 0 0">%s</h2>' % w["head"].format(n=len(GAMES))]
     for i, r in enumerate(rows):
-        links = '<a href="/play/">%s</a>' % w["all"] if i == 0 else ""
+        links = '<a href="/play/">%s</a>' % w["all"].format(n=len(GAMES)) if i == 0 else ""
         out.append('<div class="hh"><h2>%s</h2>%s</div>' % (w["rows"][i], links))
         out.append('<div class="hr">%s</div>' % "".join(tile(g, lang) for g in r))
     out += ["</div>", "</section>", END]

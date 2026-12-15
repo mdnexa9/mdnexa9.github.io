@@ -3,14 +3,14 @@
   "title": "Sunforge",
   "slug": "sunforge",
   "url": "/play/sunforge/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Stas Sorokin (Bles Software)",
+  "repo": "https://github.com/stas4000/sunforge",
+  "author": "Stas Sorokin (Bles Software)",
   "category": "rpg",
   "score": 4.7,
   "blurb": "An open-source isometric action RPG we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses.",
-  "own": true
+  "own": false
  },
  {
   "title": "Almost There",
@@ -23,7 +23,7 @@
   "category": "horror",
   "score": 4.7,
   "blurb": "A free PS1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree.",
-  "own": true
+  "own": false
  },
  {
   "title": "Cayley",
@@ -36,137 +36,85 @@
   "category": "strategy",
   "score": 4.6,
   "blurb": "A free flight simulator we host here: nine aircraft flown against their handbooks, real airports, live weather and the whole planet as terrain.",
-  "own": true
+  "own": false
  },
  {
   "title": "Ring Battle",
   "slug": "ring-battle",
   "url": "/play/ring-battle/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Stas Sorokin (Bles Software)",
+  "repo": "https://github.com/stas4000/ring-battle",
+  "author": "Stas Sorokin (Bles Software)",
   "category": "shooter",
   "score": 4.6,
   "blurb": "A 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back.",
-  "own": true
+  "own": false
  },
  {
   "title": "Voidsea Odyssey",
   "slug": "voidsea",
   "url": "/play/voidsea/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Stas Sorokin (Bles Software)",
+  "repo": "https://github.com/stas4000/voidsea-odyssey",
+  "author": "Stas Sorokin (Bles Software)",
   "category": "strategy",
   "score": 4.6,
   "blurb": "An open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them.",
-  "own": true
- },
- {
-  "title": "Tropical Island",
-  "slug": "tropical-island",
-  "url": "/play/tropical-island/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "A third-person island we build and host here: palms, lagoons, a volcano and seven shells that open a cave and a treasure.",
-  "own": true
+  "own": false
  },
  {
   "title": "HexGL",
   "slug": "hexgl",
   "url": "/play/hexgl/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Thibaut Despoulain",
+  "repo": "https://github.com/BKcore/HexGL",
+  "author": "Thibaut Despoulain",
   "category": "racing",
   "score": 4.6,
   "blurb": "The anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing.",
-  "own": true
+  "own": false
  },
  {
   "title": "Skyline Flight",
   "slug": "skyline",
   "url": "/play/skyline/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Stas Sorokin (Bles Software)",
+  "repo": "https://github.com/stas4000/skyline-flight-simulator",
+  "author": "Stas Sorokin (Bles Software)",
   "category": "racing",
   "score": 4.4,
   "blurb": "An open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end.",
-  "own": true
- },
- {
-  "title": "Aircraft War",
-  "slug": "air-war",
-  "url": "/play/air-war/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "shooter",
-  "score": 4.4,
-  "blurb": "A 5v5 air-combat game we host here: choose both squadrons, launch, and fly one aircraft inside a battle that runs itself.",
-  "own": true
- },
- {
-  "title": "Lumen Isles",
-  "slug": "lumen-isles",
-  "url": "/play/lumen-isles/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "A floating-island world at dusk we host here: gather twenty lost wisps across the islands and wake the sky.",
-  "own": true
- },
- {
-  "title": "Luminous Lake",
-  "slug": "luminous-lake",
-  "url": "/play/luminous-lake/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "strategy",
-  "score": 4.3,
-  "blurb": "A cinematic mountain lake we build and host here: physical water, a boat, fish underneath, and the weather and light under your hand.",
-  "own": true
+  "own": false
  },
  {
   "title": "Tower Game",
   "slug": "tower-game",
   "url": "/play/tower-game/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — iamkun and contributors",
+  "repo": "https://github.com/iamkun/tower_game",
+  "author": "iamkun and contributors",
   "category": "puzzle",
   "score": 4.4,
   "blurb": "A one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts.",
-  "own": true
+  "own": false
  },
  {
   "title": "Kilnheart",
   "slug": "kilnheart",
   "url": "/play/kilnheart/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — Stanislav Sorokin (Bles Software)",
+  "repo": "https://github.com/stas4000/kilnheart",
+  "author": "Stanislav Sorokin (Bles Software)",
   "category": "action",
   "score": 4.7,
   "blurb": "An open-source clay action RPG we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the Kilnwright.",
-  "own": true
+  "own": false
  },
  {
   "title": "Sky Isles",
@@ -185,14 +133,14 @@
   "title": "TinyWorld",
   "slug": "tiny-world",
   "url": "/play/tiny-world/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — TinyWorld contributors (zann06)",
+  "repo": "https://github.com/zann06/TinyWorld",
+  "author": "TinyWorld contributors (zann06)",
   "category": "action",
   "score": 4.5,
   "blurb": "An open-source 3D island world we build and host here: walk three islands, use the landmarks, and collect what is hidden along the way.",
-  "own": true
+  "own": false
  },
  {
   "title": "Neon Vortex",
@@ -442,251 +390,43 @@
   "own": true
  },
  {
-  "title": "Outrun Racer",
-  "slug": "outrun-racer",
-  "url": "/play/outrun-racer/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "racing",
-  "score": 4.5,
-  "blurb": "An open-source 3D road racer we host here: hills, curves and traffic, with the fastest lap turned into points so the only thing worth beating is yourself.",
-  "own": true
- },
- {
-  "title": "Astray",
-  "slug": "astray",
-  "url": "/play/astray/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "An open-source first-person hedge maze we host here: push a ball to the exit through corners that all look the same, with no map and no mercy.",
-  "own": true
- },
- {
-  "title": "Block Out",
-  "slug": "block-out",
-  "url": "/play/block-out/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.4,
-  "blurb": "An open-source 3D block puzzle we host here: polycubes into a 7x7x12 well, three axes of rotation, and layers that clear when you build them whole.",
-  "own": true
- },
- {
   "title": "Voxelcraft",
   "slug": "voxelcraft",
   "url": "/play/voxelcraft/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — bridge-mind",
+  "repo": "https://github.com/bridge-mind/voxelcraft",
+  "author": "bridge-mind",
   "category": "strategy",
   "score": 4.6,
   "blurb": "An open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you.",
-  "own": true
- },
- {
-  "title": "Delta Strike",
-  "slug": "delta-strike",
-  "url": "/play/delta-strike/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "shooter",
-  "score": 4.4,
-  "blurb": "An open-source C64-style shoot-em-up we host here: alien formations that move as one body, three lives and a soundtrack doing the heavy lifting.",
-  "own": true
- },
- {
-  "title": "Gauntlet",
-  "slug": "gauntlet",
-  "url": "/play/gauntlet/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "rpg",
-  "score": 4.4,
-  "blurb": "An open-source dungeon crawler we host here: four classes, generators that spawn until you break them, keys, potions and food that runs out.",
-  "own": true
- },
- {
-  "title": "Tower Climb",
-  "slug": "tower-climb",
-  "url": "/play/tower-climb/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "platformer",
-  "score": 4.3,
-  "blurb": "An open-source platformer we host here where the tower turns as you climb, so the floor is never quite where you left it.",
-  "own": true
- },
- {
-  "title": "Snakes",
-  "slug": "snakes",
-  "url": "/play/snakes/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.3,
-  "blurb": "An open-source arcade snake we host here: eat, grow, turn, and keep the tail off the walls and off itself.",
-  "own": true
- },
- {
-  "title": "Blockrain",
-  "slug": "blockrain",
-  "url": "/play/blockrain/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.4,
-  "blurb": "An open-source falling-block puzzle we host here with a clean score panel and a speed curve: seven shapes, ten columns, and four rows at once worth the wait.",
-  "own": true
+  "own": false
  },
  {
   "title": "Voxel Musou",
   "slug": "voxel-musou",
   "url": "/play/voxel-musou/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — mike007jd",
+  "repo": "https://github.com/mike007jd/voxel-musou",
+  "author": "mike007jd",
   "category": "action",
   "score": 4.6,
   "blurb": "An open-source 3D voxel crowd battle we host here: one spear hero against three hundred soldiers, combos that build while you keep hitting, and a battlefield that keeps feeding you enemies.",
-  "own": true
- },
- {
-  "title": "Cube Range",
-  "slug": "cube-range",
-  "url": "/play/cube-range/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "shooter",
-  "score": 4.5,
-  "blurb": "An open-source 3D first-person range we host here: capsule physics, a collision world you can climb and cubes you can pick up and throw.",
-  "own": true
- },
- {
-  "title": "Orb Island",
-  "slug": "orb-island",
-  "url": "/play/orb-island/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.4,
-  "blurb": "An open-source 3D island we host here: roll a ball over a hilly terrain, jump the ridges and collect the orbs, with real shadows, fog and a forest in one page.",
-  "own": true
- },
- {
-  "title": "Gem Shift",
-  "slug": "gem-shift",
-  "url": "/play/gem-shift/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.4,
-  "blurb": "An open-source match-3 we host here: swap neighbouring gems, line up three, and let the cascade carry the board into a chain you did not plan.",
-  "own": true
- },
- {
-  "title": "Paddle Duel",
-  "slug": "paddle-duel",
-  "url": "/play/paddle-duel/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "sports",
-  "score": 4.4,
-  "blurb": "An open-source two-paddle arcade game we host here: one ball, a computer opponent with a real AI, two players on one keyboard and a demo you can watch.",
-  "own": true
+  "own": false
  },
  {
   "title": "Classic Pool",
   "slug": "classic-pool",
   "url": "/play/classic-pool/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
+  "license": "MIT",
+  "license_full": "MIT — henshmi",
+  "repo": "https://github.com/henshmi/Classic-Pool-Game",
+  "author": "henshmi",
   "category": "sports",
   "score": 4.5,
   "blurb": "An open-source eight-ball table we host here: real cue physics, spin you can put on the ball, and a computer opponent that clears a table if you leave it one.",
-  "own": true
- },
- {
-  "title": "Asteroid Field",
-  "slug": "asteroid-field",
-  "url": "/play/asteroid-field/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "shooter",
-  "score": 4.4,
-  "blurb": "An open-source vector arcade game we host here: turn, thrust and fire at rocks that split into faster ones, with momentum that does not forgive a panic.",
-  "own": true
- },
- {
-  "title": "Crate Climber",
-  "slug": "crate-climber",
-  "url": "/play/crate-climber/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "platformer",
-  "score": 4.3,
-  "blurb": "A destructible-terrain platformer we host here: a generated level of crates and dirt you can smash, ladders to climb, and a route you make yourself.",
-  "own": true
- },
- {
-  "title": "Brick Storm",
-  "slug": "brick-storm",
-  "url": "/play/brick-storm/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.4,
-  "blurb": "An open-source brick breaker we host here: a paddle that follows the mouse or a finger, a wall arranged to reward a plan, and particles on every hit.",
-  "own": true
- },
- {
-  "title": "Tap Tap Tap",
-  "slug": "tap-tap-tap",
-  "url": "/play/tap-tap-tap/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.3,
-  "blurb": "A one-finger reflex game we host here, built for a phone: hit the shapes as they appear, keep the pace, and do not chase a target you already missed.",
-  "own": true
+  "own": false
  },
  {
   "title": "Cinderwatch",
@@ -699,7 +439,7 @@
   "category": "strategy",
   "score": 4.8,
   "blurb": "A free 3D tower defense we host here: four towers, twenty kinds of monster and five lands, with an AI commander you can take over from.",
-  "own": true
+  "own": false
  },
  {
   "title": "Little City",
@@ -712,7 +452,7 @@
   "category": "strategy",
   "score": 4.9,
   "blurb": "A free hand-drawn 3D city builder we host here: place a few blocks and they turn into a town, then people move in and live there.",
-  "own": true
+  "own": false
  },
  {
   "title": "Baron",
@@ -725,7 +465,7 @@
   "category": "racing",
   "score": 4.8,
   "blurb": "A free cartoon 3D flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece.",
-  "own": true
+  "own": false
  },
  {
   "title": "The Lost Storm",
@@ -738,7 +478,7 @@
   "category": "rpg",
   "score": 4.8,
   "blurb": "A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.",
-  "own": true
+  "own": false
  },
  {
   "title": "Rainline",
@@ -751,7 +491,7 @@
   "category": "racing",
   "score": 4.9,
   "blurb": "A free 3D drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways.",
-  "own": true
+  "own": false
  },
  {
   "title": "Pelican Coast Ride",
@@ -764,7 +504,7 @@
   "category": "racing",
   "score": 4.6,
   "blurb": "A free 3D endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras.",
-  "own": true
+  "own": false
  },
  {
   "title": "REGOLITH",
@@ -777,7 +517,7 @@
   "category": "action",
   "score": 4.7,
   "blurb": "A free 3D lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent.",
-  "own": true
+  "own": false
  },
  {
   "title": "Kart Royale",
@@ -790,7 +530,7 @@
   "category": "racing",
   "score": 4.8,
   "blurb": "A free 3D kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals.",
-  "own": true
+  "own": false
  },
  {
   "title": "Night Ward",
@@ -975,58 +715,6 @@
   "own": true
  },
  {
-  "title": "Alien Waves",
-  "slug": "invaders",
-  "url": "/play/invaders/",
-  "license": "MIT",
-  "license_full": "MIT — susam/invaders",
-  "repo": "https://github.com/susam/invaders",
-  "author": "Susam Pal",
-  "category": "shooter",
-  "score": 4.5,
-  "blurb": "A single-file space shooter: waves of aliens that speed up as you thin them out, an eroding shield and a high score kept on your device.",
-  "own": true
- },
- {
-  "title": "Star Battle",
-  "slug": "star-battle",
-  "url": "/play/star-battle/",
-  "license": "MIT",
-  "license_full": "MIT — gd4Ark/star-battle",
-  "repo": "https://github.com/gd4Ark/star-battle",
-  "author": "4Ark",
-  "category": "shooter",
-  "score": 4.4,
-  "blurb": "A side-scrolling shooter where fuel is the clock: catch the canisters enemies drop, dodge planets and never hit a friendly ship.",
-  "own": true
- },
- {
-  "title": "Word Pluck",
-  "slug": "wordpluck",
-  "url": "/play/wordpluck/",
-  "license": "MIT",
-  "license_full": "MIT — knadh/wordpluck",
-  "repo": "https://github.com/knadh/wordpluck",
-  "author": "Kailash Nadh",
-  "category": "trivia",
-  "score": 4.3,
-  "blurb": "A typing game that measures the real thing: words fall, you type them, and words per minute and accuracy are counted from your keystrokes.",
-  "own": true
- },
- {
-  "title": "Brickfall",
-  "slug": "brickfall",
-  "url": "/play/brickfall/",
-  "license": "MIT",
-  "license_full": "MIT — jakesgordon/javascript-tetris",
-  "repo": "https://github.com/jakesgordon/javascript-tetris",
-  "author": "Jake Gordon",
-  "category": "puzzle",
-  "score": 4.6,
-  "blurb": "The falling-block puzzle done properly: seven shapes, hard drop, preview, and a speed curve that climbs with every level cleared.",
-  "own": true
- },
- {
   "title": "Mahjong Solitaire",
   "slug": "mahjong-solitaire",
   "url": "/play/mahjong-solitaire/",
@@ -1037,59 +725,7 @@
   "category": "cards",
   "score": 4.7,
   "blurb": "Classic mahjong solitaire with the 144-tile turtle, hints, undo, shuffles and several layouts, drawn sharp on any screen.",
-  "own": true
- },
- {
-  "title": "Kaboom",
-  "slug": "kaboom",
-  "url": "/play/kaboom/",
-  "license": "MIT",
-  "license_full": "MIT — pwmarcz/kaboom",
-  "repo": "https://github.com/pwmarcz/kaboom",
-  "author": "Paweł Marczewski",
-  "category": "puzzle",
-  "score": 4.6,
-  "blurb": "Minesweeper whose boards are proved solvable by a SAT solver, so every loss is a mistake rather than a 50/50 guess.",
-  "own": true
- },
- {
-  "title": "Draughts",
-  "slug": "draughts",
-  "url": "/play/draughts/",
-  "license": "MIT",
-  "license_full": "MIT — gartz/draughtsjs",
-  "repo": "https://github.com/gartz/draughtsjs",
-  "author": "Gabriel Reitz Giannattasio",
-  "category": "cards",
-  "score": 4.2,
-  "blurb": "Draughts for two players on one screen: forced capture, flying kings, three board sizes and house rules you can switch.",
-  "own": true
- },
- {
-  "title": "Sokoban",
-  "slug": "sokoban",
-  "url": "/play/sokoban/",
-  "license": "MIT",
-  "license_full": "MIT — shunyue1320/sokoban",
-  "repo": "https://github.com/shunyue1320/sokoban",
-  "author": "shunyue1320",
-  "category": "puzzle",
-  "score": 4.4,
-  "blurb": "One hundred levels of the original box-pushing puzzle: push every crate onto a target, and remember you can never pull one back.",
-  "own": true
- },
- {
-  "title": "Bubble Pop",
-  "slug": "bubble-shooter",
-  "url": "/play/bubble-shooter/",
-  "license": "MIT",
-  "license_full": "MIT — rembound/Bubble-Shooter-HTML5",
-  "repo": "https://github.com/rembound/Bubble-Shooter-HTML5",
-  "author": "Rembound",
-  "category": "match3",
-  "score": 4.5,
-  "blurb": "Aim, bank off the walls and match three or more bubbles before the board reaches your launcher. Touch and mouse.",
-  "own": true
+  "own": false
  },
  {
   "title": "Chess",
@@ -1102,20 +738,7 @@
   "category": "strategy",
   "score": 4.7,
   "blurb": "Full chess against the computer: you play White, drag to move, and five search depths take it from friendly to punishing.",
-  "own": true
- },
- {
-  "title": "Tower Defense",
-  "slug": "tower-defense",
-  "url": "/play/tower-defense/",
-  "license": "MIT",
-  "license_full": "MIT — html5-tower-defense",
-  "repo": "https://github.com/oldj/html5-tower-defense",
-  "author": "oldj",
-  "category": "tower",
-  "score": 4.6,
-  "blurb": "The 2011 canvas classic: spend gold, build beside the road, upgrade the towers that work and sell the ones that do not.",
-  "own": true
+  "own": false
  },
  {
   "title": "Solitaire",
@@ -1128,7 +751,7 @@
   "category": "cards",
   "score": 4.8,
   "blurb": "Klondike with undo, hints, auto-play and a clock: draw one card at a time and build all four suits from ace to king.",
-  "own": true
+  "own": false
  },
  {
   "title": "A Dark Room",
@@ -1141,7 +764,7 @@
   "category": "rpg",
   "score": 4.9,
   "blurb": "The minimalist text adventure that becomes a village builder and then something else entirely. Starts with one fire.",
-  "own": true
+  "own": false
  },
  {
   "title": "Hextris",
@@ -1154,20 +777,7 @@
   "category": "puzzle",
   "score": 4.7,
   "blurb": "Blocks fall from six directions onto a hexagon you rotate; match three of a colour and keep the six piles from reaching the centre.",
-  "own": true
- },
- {
-  "title": "City Builder",
-  "slug": "city-builder",
-  "url": "/play/city-builder/",
-  "license": "MIT",
-  "license_full": "MIT — isocity",
-  "repo": "https://github.com/victorqribeiro/isocity",
-  "author": "Victor Ribeiro",
-  "category": "tycoon",
-  "score": 4.3,
-  "blurb": "A calm isometric sandbox: pick a building, place it on the grid, and watch a town appear tile by tile. No fail state.",
-  "own": true
+  "own": false
  },
  {
   "title": "Space Company",
@@ -1180,20 +790,7 @@
   "category": "idle",
   "score": 4.5,
   "blurb": "A deep idle game: mine metal, build machines that mine for you, research the next tier, then take the operation to another planet.",
-  "own": true
- },
- {
-  "title": "Underrun",
-  "slug": "underrun",
-  "url": "/play/underrun/",
-  "license": "MIT",
-  "license_full": "MIT — Underrun",
-  "repo": "https://github.com/phoboslab/underrun",
-  "author": "Dominic Szablewski",
-  "category": "shooter",
-  "score": 4.5,
-  "blurb": "Twin-stick shooting inside a dying machine: clear a floor before the clock runs out, grab what it drops and take the lift down.",
-  "own": true
+  "own": false
  },
  {
   "title": "MINIPUNK",
@@ -1206,85 +803,7 @@
   "category": "action",
   "score": 4.6,
   "blurb": "A short, loud 3D action game about shutting down an evil megacorp: neon corridors, robots that shoot back, and a shotgun.",
-  "own": true
- },
- {
-  "title": "Six and Seven",
-  "slug": "six-and-seven",
-  "url": "/play/six-and-seven/",
-  "license": "MIT",
-  "license_full": "MIT — Six and Seven",
-  "repo": "https://github.com/Rybar/JS13K2024",
-  "author": "Jerome Lecomte",
-  "category": "action",
-  "score": 4.4,
-  "blurb": "A dungeon shooter where the objective is light: relight six torches on every floor while the gremlins run around putting them out.",
-  "own": true
- },
- {
-  "title": "Highway 404",
-  "slug": "highway-404",
-  "url": "/play/highway-404/",
-  "license": "MIT",
-  "license_full": "MIT — Highway 404",
-  "repo": "https://github.com/herebefrogs/highway-404",
-  "author": "Jerome Lecomte",
-  "category": "racing",
-  "score": 4.3,
-  "blurb": "An arcade racer on a highway that deletes itself behind you: keep the car on the tarmac that is still there.",
-  "own": true
- },
- {
-  "title": "Complicit",
-  "slug": "complicit",
-  "url": "/play/complicit/",
-  "license": "MIT",
-  "license_full": "MIT — Complicit",
-  "repo": "https://github.com/ElementalSystems/complicit",
-  "author": "Elemental Systems",
-  "category": "shooter",
-  "score": 4.2,
-  "blurb": "A top-down arena shooter with three hand-made zones, from a friendly tutorial to a short brutal bullet-hell one.",
-  "own": true
- },
- {
-  "title": "Dead Again",
-  "slug": "dead-again",
-  "url": "/play/dead-again/",
-  "license": "MIT",
-  "license_full": "MIT — Dead Again",
-  "repo": "https://github.com/sanojian/js13k_2022",
-  "author": "Jonas Olmstead and Jesper Rasmussen",
-  "category": "shooter",
-  "score": 4.3,
-  "blurb": "Survival against zombies, vampires and ghosts that each move differently: one room, no exit, and a score that only counts while you breathe.",
-  "own": true
- },
- {
-  "title": "Space Huggers",
-  "slug": "space-huggers",
-  "url": "/play/space-huggers/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0 — Space Huggers",
-  "repo": "https://github.com/KilledByAPixel/SpaceHuggers",
-  "author": "Frank Force",
-  "category": "platformer",
-  "score": 4.6,
-  "blurb": "A roguelike platformer where every wall, floor and enemy can be shot away: dig your own route through outposts on strange planets.",
-  "own": true
- },
- {
-  "title": "Submersible Warship 2063",
-  "slug": "submersible",
-  "url": "/play/submersible/",
-  "license": "MIT",
-  "license_full": "MIT — Submersible Warship 2063",
-  "repo": "https://github.com/herebefrogs/submersible-warship-2063",
-  "author": "Jerome Lecomte",
-  "category": "shooter",
-  "score": 4.1,
-  "blurb": "A submarine hunt played on sonar: read the contacts, turn to a bearing, fire once — and move before the answer arrives.",
-  "own": true
+  "own": false
  },
  {
   "title": "Antimatter Dimensions",
@@ -1297,176 +816,111 @@
   "category": "idle",
   "score": 4.9,
   "blurb": "One of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets.",
-  "own": true
- },
- {
-  "title": "Hell Corridor",
-  "slug": "doom-clone",
-  "url": "/play/doom-clone/",
-  "license": "GPL-3.0",
-  "license_full": "GNU General Public License v3.0",
-  "repo": "https://github.com/carlini/js13k2019-yet-another-doom-clone",
-  "author": "Nicholas Carlini",
-  "category": "shooter",
-  "score": 4.7,
-  "blurb": "A real first-person shooter in thirteen kilobytes: corridors, doors, imps and a shotgun, from the 13 kB game jam that started the trend.",
-  "own": true
- },
- {
-  "title": "xx142-b2.exe",
-  "slug": "xx142-b2",
-  "url": "/play/xx142-b2/",
-  "license": "MIT",
-  "license_full": "MIT License",
-  "repo": "https://github.com/bencoder/js13k-2019",
-  "author": "Ben Clark and Salvatore Previti",
-  "category": "puzzle",
-  "score": 4.6,
-  "blurb": "A first-person infiltration puzzle inside an alien network: thirteen seconds per attempt, and the trail of every failed run stays on the map.",
-  "own": true
- },
- {
-  "title": "Radius Raid",
-  "slug": "radius-raid",
-  "url": "/play/radius-raid/",
-  "license": "MIT",
-  "license_full": "MIT License",
-  "repo": "https://github.com/jackrugile/radius-raid-js13k",
-  "author": "Jack Rugile",
-  "category": "shooter",
-  "score": 4.5,
-  "blurb": "A top-down space shooter with waves, drops and a shop between them: the upgrade you buy decides how the next wave goes.",
-  "own": true
- },
- {
-  "title": "Elematter",
-  "slug": "elematter",
-  "url": "/play/elematter/",
-  "license": "MIT",
-  "license_full": "MIT License",
-  "repo": "https://github.com/jackrugile/elematter-js13k",
-  "author": "Jack Rugile",
-  "category": "tower",
-  "score": 4.5,
-  "blurb": "A tower defence with four elemental towers and twenty waves: every enemy resists three elements, so the board has to mix them.",
-  "own": true
- },
- {
-  "title": "Stolen Sword",
-  "slug": "stolen-sword",
-  "url": "/play/stolen-sword/",
-  "license": "MIT",
-  "license_full": "MIT License",
-  "repo": "https://github.com/chiaogu/stolen-sword",
-  "author": "Ian Chiao",
-  "category": "platformer",
-  "score": 4.6,
-  "blurb": "A one-button action platformer: the same press jumps, swings the sword and grabs a wall, up a tower of hand-drawn rooms.",
-  "own": true
+  "own": false
  },
  {
   "title": "MicropolisJS",
   "slug": "micropolis",
   "url": "/play/micropolis/",
   "license": "GPL-3.0",
-  "license_full": "GNU General Public License v3.0",
+  "license_full": "GPL-3.0 — Graeme McCutcheon, from Micropolis",
   "repo": "https://github.com/graememcc/micropolisJS",
   "author": "Graeme McCutcheon, from Micropolis",
   "category": "strategy",
   "score": 4.7,
   "blurb": "The open-source city simulator EA released in 2009, rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.",
-  "own": true
+  "own": false
  },
  {
   "title": "Slay the Web",
   "slug": "slay-the-web",
   "url": "/play/slay-the-web/",
   "license": "AGPL-3.0",
-  "license_full": "GNU Affero General Public License v3.0",
+  "license_full": "AGPL-3.0 — Oskar Rough and contributors",
   "repo": "https://github.com/oskarrough/slaytheweb",
   "author": "Oskar Rough and contributors",
   "category": "cards",
   "score": 4.8,
   "blurb": "A deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run.",
-  "own": true
+  "own": false
  },
  {
   "title": "shapez",
   "slug": "shapez",
   "url": "/play/shapez/",
   "license": "GPL-3.0",
-  "license_full": "GNU General Public License v3.0",
+  "license_full": "GPL-3.0 — tobspr Games and contributors",
   "repo": "https://github.com/tobspr-games/shapez.io",
   "author": "tobspr Games and contributors",
   "category": "strategy",
   "score": 4.9,
   "blurb": "The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.",
-  "own": true
+  "own": false
  },
  {
   "title": "Shattered Pixel Dungeon",
   "slug": "shattered-pixel-dungeon",
   "url": "/play/shattered-pixel-dungeon/",
   "license": "GPL-3.0",
-  "license_full": "GNU General Public License v3.0",
+  "license_full": "GPL-3.0 — Evan Debenham (00-Evan), web port by glassesmonkey",
   "repo": "https://github.com/00-Evan/shattered-pixel-dungeon",
   "author": "Evan Debenham (00-Evan), web port by glassesmonkey",
   "category": "rpg",
   "score": 4.8,
   "blurb": "The open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser.",
-  "own": true
+  "own": false
  },
  {
   "title": "Bitburner",
   "slug": "bitburner",
   "url": "/play/bitburner/",
   "license": "Apache-2.0",
-  "license_full": "Apache License 2.0 with Commons Clause",
+  "license_full": "Apache-2.0 — Daniel Y Xie and contributors",
   "repo": "https://github.com/bitburner-official/bitburner-src",
   "author": "Daniel Y Xie and contributors",
   "category": "idle",
   "score": 4.8,
   "blurb": "An idle hacking game where the weapon is JavaScript: write scripts, root servers and climb the net.",
-  "own": true
+  "own": false
  },
  {
   "title": "Unciv",
   "slug": "unciv",
   "url": "/play/unciv/",
   "license": "MPL-2.0",
-  "license_full": "Mozilla Public License 2.0",
+  "license_full": "MPL-2.0 — Yair Morgenstern and contributors",
   "repo": "https://github.com/yairm210/Unciv",
   "author": "Yair Morgenstern and contributors",
   "category": "strategy",
   "score": 4.7,
   "blurb": "The open-source 4X game: found cities, research, build wonders and win by science, culture or conquest.",
-  "own": true
+  "own": false
  },
  {
   "title": "Freedoom",
   "slug": "doom",
   "url": "/play/doom/",
   "license": "GPL-2.0",
-  "license_full": "GNU General Public License v2.0 (engine), Freedoom art under BSD-3-Clause",
+  "license_full": "GPL-2.0 — Freedoom Project and the Chocolate Doom team, browser build by danborden1",
   "repo": "https://github.com/danborden1/doom-web",
   "author": "Freedoom Project and the Chocolate Doom team, browser build by danborden1",
   "category": "shooter",
   "score": 4.7,
   "blurb": "The free, open-source shooter we host here: Freedoom's own levels and art on a GPL source port, at full speed in the browser. One marine, one shotgun, and a base full of demons.",
-  "own": true
+  "own": false
  },
  {
   "title": "OpenTTD",
   "slug": "openttd",
   "url": "/play/openttd/",
   "license": "GPL-2.0",
-  "license_full": "GNU General Public License v2.0 (game, OpenGFX, OpenMSX), sound under CC BY-SA 3.0",
+  "license_full": "GPL-2.0 — OpenTTD contributors, browser build by swords02",
   "repo": "https://github.com/OpenTTD/OpenTTD",
   "author": "OpenTTD contributors, browser build by swords02",
   "category": "tycoon",
   "score": 4.8,
   "blurb": "The open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back.",
-  "own": true
+  "own": false
  },
  {
   "title": "Prism Reaper",
@@ -1493,71 +947,6 @@
   "score": 4.8,
   "blurb": "A 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge.",
   "own": true
- },
- {
-  "title": "Sunset Drive",
-  "slug": "sunset-drive",
-  "url": "/play/sunset-drive/",
-  "license": "MIT",
-  "license_full": "MIT - Jake Gordon and contributors",
-  "repo": "https://github.com/jakesgordon/javascript-racer",
-  "author": "Jake Gordon and contributors",
-  "category": "racing",
-  "score": 4.5,
-  "blurb": "A pseudo-3D road that never ends: three lanes, hills, curves and a pale sun over the sea. Open source, MIT licensed, served from this site.",
-  "own": false
- },
- {
-  "title": "Tower Ascent",
-  "slug": "tower-ascent",
-  "url": "/play/tower-ascent/",
-  "license": "MIT",
-  "license_full": "MIT - Jake Gordon and contributors",
-  "repo": "https://github.com/jakesgordon/javascript-tower-platformer",
-  "author": "Jake Gordon and contributors",
-  "category": "platformer",
-  "score": 4.6,
-  "blurb": "A round tower that turns under your feet: run, jump, take the coins and climb to the flag.",
-  "own": false
- },
- {
-  "title": "Particle Lab",
-  "slug": "particle-lab",
-  "url": "/play/particle-lab/",
-  "license": "MIT",
-  "license_full": "MIT - Igor Babuschkin, Kevin Dungs, Tadej Novak, Gabor Biro and the CERN Webfest team",
-  "repo": "https://github.com/particle-clicker/particle-clicker",
-  "author": "Igor Babuschkin, Kevin Dungs, Tadej Novak, Gabor Biro and the CERN Webfest team",
-  "category": "idle",
-  "score": 4.6,
-  "blurb": "Click for data, hire physicists and climb the research tree from a cloud chamber to the Higgs.",
-  "own": false
- },
- {
-  "title": "Watchtower",
-  "slug": "watchtower",
-  "url": "/play/watchtower/",
-  "license": "MIT",
-  "license_full": "MIT - oldj (oldj.net)",
-  "repo": "https://github.com/oldj/html5-tower-defense",
-  "author": "oldj (oldj.net)",
-  "category": "tower",
-  "score": 4.5,
-  "blurb": "One road, one gate, and a line of towers you build between the monsters and the exit.",
-  "own": false
- },
- {
-  "title": "Clumsy Bird",
-  "slug": "clumsy-bird",
-  "url": "/play/clumsy-bird/",
-  "license": "GPL-3.0",
-  "license_full": "GPL-3.0 - the melonJS community build, GPL-3.0",
-  "repo": "https://github.com/ellisonleao/clumsy-bird",
-  "author": "the melonJS community build, GPL-3.0",
-  "category": "runner",
-  "score": 4.5,
-  "blurb": "One tap lifts the bird, gravity does the rest, and the pipes never stop coming.",
-  "own": false
  },
  {
   "title": "ECHO",

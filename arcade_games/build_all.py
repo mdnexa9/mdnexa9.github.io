@@ -103,6 +103,12 @@ batch23.apply(build)
 batch22.apply(build)
 play_size.apply(build)
 retire.apply(build)
+# Only games still listed in play/games.json get pages: a hosted game that
+# tools/hosted_cull.py removed must not come back on the next build.
+import json as _json  # noqa: E402
+_arcade = _json.loads((build.SITE / 'play' / 'games.json').read_text(encoding='utf-8'))
+_live = {g['slug'] for g in _arcade}
+build.GAMES = [g for g in build.GAMES if g['slug'] in _live]
 
 # The genre of each game lives in play/games.json (written by the catalog
 # build); copying it onto the game dicts lets the landing pages link to their

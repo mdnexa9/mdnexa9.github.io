@@ -22,7 +22,6 @@ Emoji Minesweeper|puzzle|3.5|AGPL-3.0|https://thumbfeed.com/emoji-minesweeper/|h
 Arrows|puzzle|3.0|MIT|http://lmellblom.github.io/TDDD23-Arrows/|https://github.com/lmellblom/TDDD23-Arrows|A small Phaser puzzle: clear the board by shooting arrows that bounce off the walls.
 Rubik's Cube|puzzle|4.0|MIT|https://pengfeiw.github.io/rubiks-cube/|https://github.com/pengfeiw/rubiks-cube|A smooth three.js Rubik's cube you can twist with the mouse — and scramble again.
 Merge Kingdom|puzzle|3.0|MIT|https://merge-kingdom.vercel.app/|https://github.com/yuvraj-singh-r/merge-kingdom|Merge-and-build strategy: combine what you have until a kingdom appears.
-Star Battle|shooter|4.0|MIT|https://4ark.me/star-battle/|https://github.com/gd4Ark/star-battle|A polished spaceship shooter in plain canvas: dodge, fire, grab power-ups, chase the high score.
 Operation Ironhold|shooter|4.0|MIT|https://starknightt.github.io/operation-ironhold/|https://github.com/StarKnightt/operation-ironhold|A complete first-person shooter in a single HTML file — no build step, no install.
 Synthblast|shooter|4.0|Apache-2.0|https://synthblast.com|https://github.com/brianrisk/SYNTHBLAST-threejs-game|A retro-futuristic tank duel in three.js with a synth soundtrack and one-more-round feel.
 Claude of Tanks|shooter|3.5|MIT|https://cot.kevinliu.studio|https://github.com/Kevin-Liu-01/Claude-of-Tanks|An armoured combat simulator in three.js: drive, aim and trade shells on open ground.
