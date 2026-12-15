@@ -26,7 +26,8 @@ PLAY = ROOT / "play"
 AR = ROOT / "ar" / "play"
 BASE = "https://mdnexa.online"
 sys.path.insert(0, str(ROOT / "arcade_games"))
-from genres import CATS, INTRO, FAQ, FAQ_AR, MIN_INDEXABLE, games  # noqa: E402
+from genres import (CATS, INTRO, FAQ, FAQ_AR, MIN_INDEXABLE, games,  # noqa: E402
+                    GUIDE, NOTES, COMPARE, EXTRA_FAQ)
 
 CSS = """
 :root{--ink:#05060f;--panel:#0a0d18;--line:#1b2236;--text:#eef1f9;--muted:#9aa6c4;--a:#4ed5ff;--b:#9e6df7;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}
@@ -51,7 +52,7 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.03em;margin:0
 h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;margin:30px 0 12px;font-weight:750}
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .pick{position:relative;display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0f1c}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0f1c}
 .pick .n{position:absolute;top:10px;inset-inline-start:10px;background:rgba(5,6,15,.82);border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:11px;font-weight:800;padding:4px 10px}
 .pick .t{padding:11px 13px 13px;display:block}
 .pick b{display:block;font-size:15px}
@@ -59,11 +60,12 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;ma
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
 .card:hover{border-color:#3d4d78;transform:translateY(-2px)}
-.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#0b0f1c}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#0b0f1c}
 .card .t{padding:11px 13px 13px}
 .card b{display:block;font-size:15px;line-height:1.35}
 .card p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .badge{display:inline-block;font-size:11px;color:#ffd166;margin-inline-start:6px}
+.lic{display:inline-block;font-size:10.5px;color:#9aa6c4;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:1px}
 .faq{border:1px solid var(--line);border-radius:18px;background:#0a0f1c;padding:20px 22px}
 .faq p{margin:0 0 12px;color:#b6b1d6}
 .faq b{color:#fff;display:block}
@@ -73,6 +75,31 @@ h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9aa6c4;ma
 footer{margin-top:34px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
 footer a{color:#9fb0ff}
 @media(max-width:620px){.wrap{padding:18px 14px 54px}.hero{padding:22px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card p{display:none}.picks{grid-template-columns:1fr}}
+.shelfnote{color:#8b96b4;font-size:13.5px;margin:-4px 0 12px;max-width:78ch}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#0a0f1c}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid #141a2c;vertical-align:top}
+thead th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9aa6c4;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td b{color:#fff}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-inline-start:42px;color:#c3cde4;font-size:14.5px}
+.steps li:before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,77,109,.16);border:1px solid rgba(255,77,109,.45);color:#ffa5b4}
+.steps b{color:#fff;display:block;font-size:14.5px}
+.notes{border:1px solid rgba(255,77,109,.28);background:rgba(255,77,109,.06);border-radius:16px;padding:16px 18px;color:#e6cfd6;font-size:13.5px}
+.notes ul{margin:8px 0 0;padding-inline-start:18px}
+.notes li{margin:0 0 7px}
+.notes b{color:#fff;display:block;margin:0 0 2px}
+@media(max-width:620px){
+.tblwrap{overflow:visible;border:0;background:none}
+table{min-width:0;display:block;font-size:13px}
+thead{display:none}
+tbody{display:grid;gap:10px}
+tr{display:block;border:1px solid var(--line);border-radius:14px;background:#0a0f1c;padding:12px 14px}
+td{display:block;border:0;padding:2px 0}
+td:first-child{font-size:15px;margin:0 0 4px}
+td:not(:first-child):before{content:attr(data-l);color:#8b96b4;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+}
 """
 
 EN = dict(
@@ -84,7 +111,7 @@ EN = dict(
     faq_title="Questions",
     genres="Every genre",
     home="MD Nexa", arcade="Arcade", play="Play", other="English",
-    note="Picked by rating and by how quickly they get you playing. Every game is ours and runs from this site.",
+    note="Picked by rating and by how quickly they get you playing. Every game runs from this site, and the few that come from open-source projects carry their license.",
 )
 
 ARtext = dict(
@@ -96,7 +123,7 @@ ARtext = dict(
     faq_title="أسئلة",
     genres="كل التصنيفات",
     home="MD Nexa", arcade="الأركيد", play="العب", other="English",
-    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة من تطويرنا وتعمل من هذا الموقع.",
+    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة تعمل من هذا الموقع، والقليلة المأخوذة من مشاريع مفتوحة المصدر تحمل ترخيصها.",
 )
 
 
@@ -147,10 +174,37 @@ def card(g, lang, ar_names):
     name = ar_names.get(g["slug"], g["title"]) if lang == "ar" else g["title"]
     blurb = g["blurb"]
     href = ("/ar/play/" if lang == "ar" else "/play/") + g["slug"] + "/"
+    lic = ""
+    if not g.get("own") and g.get("license"):
+        lic = f'<span class="lic">{esc(g["license"])}</span>'
     return (f'<a class="card" href="{href}"><img src="/play/covers/{g["slug"]}.jpg" alt="{esc(name)}" '
             f'loading="lazy" decoding="async" width="480" height="360">'
-            f'<span class="t"><b>{esc(name)}<span class="badge">★ {g["score"]:.1f}</span></b>'
+            f'<span class="t"><b>{esc(name)}<span class="badge">★ {g["score"]:.1f}</span>{lic}</b>'
             f'<p>{esc(blurb)}</p></span></a>')
+
+
+def extras(lang, cat, rows_all, ar_names):
+    """Sections only some shelves need: horror gets a compare table, a
+    first-ten-minutes guide and content notes."""
+    if cat != "horror":
+        return ""
+    out = []
+    head, rows = COMPARE[lang]
+    thead = "".join(f"<th>{esc(h)}</th>" for h in head)
+    tbody = "".join("<tr>" + "".join(
+        (f'<td data-l="{esc(head[i])}"><b>{esc(c)}</b></td>' if i == 0
+         else f'<td data-l="{esc(head[i])}">{esc(c)}</td>')
+        for i, c in enumerate(r)) + "</tr>" for r in rows)
+    out.append(f'<h2>{"مقارنة سريعة" if lang == "ar" else "Compare them"}</h2>\n'
+               f'<div class="tblwrap"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>')
+    gtitle, steps = GUIDE[lang]
+    out.append(f'<h2>{esc(gtitle)}</h2>\n<ol class="steps">' + "".join(
+        f"<li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in steps) + "</ol>")
+    ntitle, items = NOTES[lang]
+    out.append(f'<h2>{"تنبيهات" if lang == "ar" else "Content notes"}</h2>\n'
+               f'<div class="notes"><b>{esc(ntitle)}</b><ul>' + "".join(
+        f"<li>{esc(x)}</li>" for x in items) + "</ul></div>")
+    return "\n".join(out) + "\n"
 
 
 def page(lang, cat, rows_all, ar_names):
@@ -167,16 +221,20 @@ def page(lang, cat, rows_all, ar_names):
     other = f"{BASE}{'/play/' if lang == 'ar' else '/ar/play/'}{slug}/"
     intro = INTRO[cat][1 if lang == "ar" else 0]
     faq_q, faq_a = (FAQ_AR if lang == "ar" else FAQ)[cat]
+    faqs = [(faq_q, faq_a)] + EXTRA_FAQ.get(cat, {}).get(lang, []) + [(t["free_q"], t["free_a"])]
+    faq_html = "".join("<p><b>%s</b>%s</p>" % (esc(q), esc(a)) for q, a in faqs)
+    extra = extras(lang, cat, rows_all, ar_names)
     picks = group[:3]
 
     if lang == "ar":
         title = f"{ar_label} مجانية في المتصفح — {ar_count(n)} بدون تحميل | MD Nexa"
         desc = (f"{ar_label}: {ar_count(n)} مجانية تعمل في المتصفح مباشرة، بلا تثبيت أو حساب. "
-                f"ابدأ من {', '.join(ar_names.get(g['slug'], g['title']) for g in picks[:2])} "
+                f"ابدأ من {'، '.join(ar_names.get(g['slug'], g['title']) for g in picks[:2])} "
                 f"والعب على الجوال أو الكمبيوتر.")
         kw = f"{ar_label}, ألعاب {ar_label}, ألعاب مجانية, ألعاب بدون تحميل, ألعاب متصفح, ألعاب جوال, MD Nexa"
         crumb2 = "ألعاب مجانية"
-        all_label = f"كل ألعاب {ar_label} ({ar_count(n)})"
+        # "ألعاب رعب" + "كل ألعاب" would read "كل ألعاب ألعاب رعب".
+        all_label = f"كل ألعاب {ar_label[len('ألعاب '):] if ar_label.startswith('ألعاب ') else ar_label} ({ar_count(n)})"
     else:
         title = f"{en_label.capitalize()} — {n} free browser games, no download | MD Nexa"
         desc = (f"{en_label.capitalize()} that run in the browser: {n} free games, no install and no account. "
@@ -203,10 +261,8 @@ def page(lang, cat, rows_all, ar_names):
              {"@type": "ListItem", "position": 3, "name": label, "item": canonical}]},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [
-             {"@type": "Question", "name": faq_q,
-              "acceptedAnswer": {"@type": "Answer", "text": faq_a}},
-             {"@type": "Question", "name": t["free_q"],
-              "acceptedAnswer": {"@type": "Answer", "text": t["free_a"]}}]},
+             {"@type": "Question", "name": q,
+              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
     ]
     alts = [("ar", f"{BASE}/ar/play/{slug}/"), ("en", f"{BASE}/play/{slug}/"),
             ("x-default", f"{BASE}/play/{slug}/")]
@@ -257,9 +313,9 @@ def page(lang, cat, rows_all, ar_names):
 <h2>{all_label}</h2>
 <div class="grid">{''.join(card(g, lang, ar_names) for g in group)}</div>
 
+{extra}
 <h2>{t['faq_title']}</h2>
-<div class="faq"><p><b>{esc(faq_q)}</b>{esc(faq_a)}</p>
-<p><b>{esc(t['free_q'])}</b>{esc(t['free_a'])}</p>
+<div class="faq">{faq_html}
 <p style="margin:0;font-size:13px;color:#7c87a4">{esc(t['note'])}</p></div>
 
 <h2>{t['genres']}</h2>
