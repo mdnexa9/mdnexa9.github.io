@@ -87,3 +87,75 @@ header.site.home .brand img{width:36px;height:36px;border-radius:10px;border:1px
 .grow:before{content:'';position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--c);opacity:0;transition:opacity .15s}
 .grow:hover:before{opacity:1}
 .grow .gopen{color:var(--c)}
+
+/* Readability pass: larger type, higher contrast, roomier cards on phones. */
+header.site.home .brand{font-size:15px}
+header.site.home nav.main{gap:22px}
+header.site.home nav.main a{font-size:15px;color:#aab5d0;white-space:nowrap}
+.home-hero .eyebrow{font-size:12.5px;color:#b3bfdb}
+.home-hero p.lead{color:#bdc8e1}
+.home-hero .trust{font-size:14px;color:#9ba7c3}
+.home-hero .tile span{font-size:13.5px;line-height:1.4;padding:10px 14px 11px;color:#f3f6ff}
+main[data-home="doors"] .cta.three .btn{font-size:14.5px}
+main[data-home="doors"] .agame .k{font-size:11px;letter-spacing:.1em;padding:4px 8px;color:#e4ebf9;background:rgba(6,9,18,.84)}
+main[data-home="doors"] .agame .nm{font-size:14px;line-height:1.4;padding:30px 12px 11px;color:#f4f7ff;font-weight:650}
+main[data-home="doors"] .blk-foot span{font-size:14.5px;color:#aeb9d4}
+main[data-home="doors"] .scard{gap:8px}
+main[data-home="doors"] .scard h3{font-size:17px;line-height:1.4}
+main[data-home="doors"] .scard p{font-size:14.8px;line-height:1.6;color:#aeb9d4}
+main[data-home="doors"] .scard .go{font-size:13.8px;padding-top:10px;color:#a9b9ff}
+main[data-home="doors"] .onegame{font-size:14px;line-height:1.6;color:#aeb9d4}
+main[data-home="doors"] .pane .eyebrow{font-size:12.5px;color:#a5b1cd}
+main[data-home="doors"] .pane p.sec{font-size:16px;line-height:1.68;color:#aeb9d4}
+main[data-home="doors"] .pane .cta .btn{font-size:14.5px}
+main[data-home="doors"] .pane .pitem .body{padding:16px 17px 18px;gap:8px}
+main[data-home="doors"] .pane .pitem .meta{font-size:12px;letter-spacing:.1em}
+main[data-home="doors"] .pane .pitem h3{font-size:17.5px;line-height:1.35}
+main[data-home="doors"] .pane .pitem .body p:not(.meta):not(.price){font-size:14.8px;line-height:1.62;color:#aeb9d4}
+main[data-home="doors"] .pane .pitem .price{font-size:14.5px;color:var(--text)}
+main[data-home="doors"] .pane .pitem .price em{font-size:12.5px;color:#98a4c0}
+main[data-home="doors"] .pane .card h3{font-size:19px}
+main[data-home="doors"] .pane .card p{font-size:15px;line-height:1.65;color:#aeb9d4}
+main[data-home="doors"] .pane .card .num{font-size:12.5px;letter-spacing:.14em;color:#9ba7c3}
+#free-stuff .pane p.sec{font-size:16px;line-height:1.68;color:#aeb9d4}
+#free-stuff .pitem .body{padding:16px 17px 18px;gap:8px}
+#free-stuff .pitem .meta{font-size:12px;letter-spacing:.1em;color:#a7b3d0}
+#free-stuff .pitem h3{font-size:17.5px;line-height:1.35}
+#free-stuff .pitem .body p:not(.meta):not(.price){font-size:14.8px;line-height:1.62;color:#aeb9d4}
+#free-stuff .pitem .price{font-size:14.5px;color:var(--text)}
+#free-stuff .pitem .price em{font-size:12.5px;color:#98a4c0}
+#free-stuff .also{font-size:14.5px;line-height:1.7;color:#aeb9d4}
+#free-stuff .also b{font-size:12px;color:#9ba7c3}
+footer.site{font-size:14.5px;line-height:1.7}
+footer.site h4{font-size:13px;color:#8f9bb7}
+footer.site .bottom{font-size:13.5px;color:#8f9bb7}
+footer.site .social{font-size:14px;color:#9ba7c3}
+footer.site .social span{font-size:12px;color:#7f8ba9}
+@media(max-width:980px){
+ header.site.home nav.main{gap:18px}
+}
+@media(max-width:760px){
+ header.site.home .brand{font-size:15px}
+ header.site.home nav.main{gap:10px}
+ header.site.home nav.main a{font-size:14.5px;white-space:nowrap}
+ footer.site .bottom{font-size:13px}
+}
+@media(max-width:620px){
+ .home-hero .eyebrow{font-size:11.5px}
+ .home-hero p.lead{font-size:17px;line-height:1.65}
+ .home-hero .trust{font-size:13.5px}
+ .home-hero .tile span{font-size:13px;padding:9px 11px 10px}
+ main[data-home="doors"] .pane,#free-stuff .pane{padding:20px 18px}
+ main[data-home="doors"] .pane p.sec,#free-stuff .pane p.sec{font-size:15.5px}
+ main[data-home="doors"] .pane .pitem h3,#free-stuff .pitem h3{font-size:18px}
+ main[data-home="doors"] .pane .pitem .body p:not(.meta):not(.price),#free-stuff .pitem .body p:not(.meta):not(.price){font-size:15px}
+ main[data-home="doors"] .pane .pitem .meta,#free-stuff .pitem .meta{font-size:12px}
+ main[data-home="doors"] .pane .pitem .price,#free-stuff .pitem .price{font-size:15px}
+ main[data-home="doors"] .agame .nm{font-size:14px;padding:26px 10px 10px}
+ main[data-home="doors"] .agame .k{font-size:10.5px;padding:3px 7px}
+ main[data-home="doors"] .scard h3{font-size:17px}
+ main[data-home="doors"] .scard p{font-size:15px}
+}
+@media(max-width:430px){
+ main[data-home="doors"] .cta.three .btn{font-size:13.2px;padding:12px 8px}
+}

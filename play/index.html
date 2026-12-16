@@ -306,6 +306,79 @@ footer{margin-top:24px}
  .note{margin-top:18px;padding:13px 14px;font-size:12.5px}
  footer{margin-top:20px}
 }
+/* Readability pass: larger type, stronger contrast, roomy cards on phones. */
+body{line-height:1.65;text-rendering:optimizeLegibility}
+.top{flex-wrap:wrap;row-gap:8px;font-size:14px;color:#a3aecb}
+.top a.brand{font-size:16px}
+.top nav{gap:16px}
+.top nav a{font-size:14.5px;padding:2px 0}
+.hero .eyebrow{font-size:12px;letter-spacing:.15em;margin-bottom:10px;color:#bcc8e4}
+h1{font-size:clamp(27px,4vw,44px)!important}
+.hero-sub{font-size:14px;line-height:1.65;color:#b9c4de;margin-top:9px;max-width:58ch}
+.hero .cta a{padding:11px 20px;font-size:14px}
+.hero-url{font-size:12px;color:rgba(232,238,252,.72)}
+.week-head h2{font-size:13px;letter-spacing:.12em;color:#b6c2df}
+.week-head a{font-size:14px}
+.wrow{font-size:14px;padding:9px 11px}
+.wrow .m{font-size:16px;width:22px}
+.week .empty{font-size:14px;color:#9aa6c4}
+.spot .sn{font-size:12px}
+.spot b{font-size:14.5px}
+.spot em{font-size:12.5px;color:#9da9c6}
+.search input{font-size:15.5px;padding:12px 16px}
+.count{font-size:13px;color:#929ebc}
+.chip{font-size:13.5px;padding:8px 15px}
+.chip b{font-size:12px}
+.gl{font-size:13px;opacity:.85}
+.part-head h2{font-size:22px}
+.part-head h2 span{font-size:12px;padding:4px 10px;color:#b3c4ea;border-color:rgba(78,213,255,.32);background:rgba(78,213,255,.12)}
+.part-head p{font-size:13.5px;line-height:1.65;color:#a2aecb;max-width:64ch}
+.group-head h2{font-size:14px;letter-spacing:.1em;color:#b3bfdb}
+.group-head span{font-size:13px;color:#8f9ab7}
+.part .grid{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:16px}
+.part .card h3{padding-top:8px;font-size:15px;line-height:1.35;color:#eff3fc}
+.part .card .byline{margin:4px 1px 0;font-size:12.5px;line-height:1.5;color:#a7b3cf}
+.part .card .byline .ba{font-size:12.5px;color:#a7b3cf}
+.part .card .byline .bl{margin-top:3px;font-size:11px;line-height:1.65;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}
+.note{font-size:14.5px;line-height:1.75;color:#a7b2ce}
+footer{font-size:14px;color:#8a95b1;line-height:1.85}
+footer a{color:#a8b8ff}
+@media(max-width:760px){
+ body{font-size:16px}
+ .wrap{padding:16px 14px 52px}
+ .top{margin:0 0 14px;gap:8px 14px;font-size:13px}
+ .top a.brand{font-size:15.5px}
+ .top nav{gap:14px}
+ .top nav a{font-size:13.5px}
+ .hero{padding:20px 18px 22px}
+ .hero .eyebrow{font-size:11px;letter-spacing:.1em;margin-bottom:9px}
+ .hero-row{gap:13px;align-items:center}
+ .hero-logo{width:54px;height:54px;border-radius:15px}
+ h1{font-size:28px!important;line-height:1.12}
+ .hero-sub{font-size:13px;line-height:1.65;color:#c0cbe4;margin-top:6px}
+ .hero .cta{margin-top:15px;gap:9px} .hero .cta a{padding:10px 16px;font-size:13.5px}
+ .week{padding:11px 12px;margin:0 0 10px}
+ .week-head h2{font-size:12.5px}
+ .week-head a{font-size:13.5px}
+ .week-rows{grid-template-columns:1fr;gap:7px}
+ .wrow{padding:8px 10px;font-size:13.5px;gap:8px}
+ .wrow .m{font-size:15px;width:19px}
+ .tools{padding:11px 14px 9px}
+ .search input{padding:11px 14px;font-size:15px}
+ .chip{padding:8px 13px;font-size:13px;gap:5px}
+ .part{margin:20px 0 0}
+ .part-head{padding:0 0 9px;margin:0 0 13px;gap:7px 9px}
+ .part-head h2{font-size:20px}
+ .part-head h2 span{display:inline-block;margin:0;font-size:11.5px;padding:3px 9px}
+ .part-head p{font-size:13px;line-height:1.65;flex-basis:100%}
+ .part .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}
+ .part .card h3{padding:7px 1px 0;font-size:14px;line-height:1.35}
+ .part .card .byline{margin:3px 1px 0;font-size:12px;line-height:1.45}
+ .part .card .byline .ba{font-size:12px}
+ .part .card .byline .bl{margin-top:2px;font-size:10.5px;padding:1px 7px;line-height:1.6}
+ .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.7}
+ footer{margin-top:22px;font-size:13.5px;line-height:1.8}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MD Nexa Arcade","numberOfItems":74,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sunforge","url":"https://mdnexa.online/play/sunforge/"},{"@type":"ListItem","position":2,"name":"Almost There","url":"https://mdnexa.online/play/almost-there/"},{"@type":"ListItem","position":3,"name":"Cayley","url":"https://mdnexa.online/play/cayley/"},{"@type":"ListItem","position":4,"name":"Ring Battle","url":"https://mdnexa.online/play/ring-battle/"},{"@type":"ListItem","position":5,"name":"Voidsea Odyssey","url":"https://mdnexa.online/play/voidsea/"},{"@type":"ListItem","position":6,"name":"HexGL","url":"https://mdnexa.online/play/hexgl/"},{"@type":"ListItem","position":7,"name":"Skyline Flight","url":"https://mdnexa.online/play/skyline/"},{"@type":"ListItem","position":8,"name":"Tower Game","url":"https://mdnexa.online/play/tower-game/"},{"@type":"ListItem","position":9,"name":"Kilnheart","url":"https://mdnexa.online/play/kilnheart/"},{"@type":"ListItem","position":10,"name":"Sky Isles","url":"https://mdnexa.online/play/sky-isles/"},{"@type":"ListItem","position":11,"name":"TinyWorld","url":"https://mdnexa.online/play/tiny-world/"},{"@type":"ListItem","position":12,"name":"Neon Vortex","url":"https://mdnexa.online/play/neon-vortex/"},{"@type":"ListItem","position":13,"name":"Neon Dodge","url":"https://mdnexa.online/play/dodge/"},{"@type":"ListItem","position":14,"name":"2048","url":"https://mdnexa.online/play/2048/"},{"@type":"ListItem","position":15,"name":"Pipeworks 3D","url":"https://mdnexa.online/play/hexapipes/"},{"@type":"ListItem","position":16,"name":"Memory Grid 3D","url":"https://mdnexa.online/play/memory-grid/"},{"@type":"ListItem","position":17,"name":"Neon Runner","url":"https://mdnexa.online/play/neon-runner/"},{"@type":"ListItem","position":18,"name":"Hole City","url":"https://mdnexa.online/play/hole-city/"},{"@type":"ListItem","position":19,"name":"Neon Snake","url":"https://mdnexa.online/play/neon-snake/"},{"@type":"ListItem","position":20,"name":"Sky Hop","url":"https://mdnexa.online/play/sky-hop/"},{"@type":"ListItem","position":21,"name":"Slice Rush","url":"https://mdnexa.online/play/slice-rush/"},{"@type":"ListItem","position":22,"name":"Turbo Drift","url":"https://mdnexa.online/play/turbo-drift/"},{"@type":"ListItem","position":23,"name":"Gravity Well","url":"https://mdnexa.online/play/gravity-well/"},{"@type":"ListItem","position":24,"name":"Brick Breaker","url":"https://mdnexa.online/play/brick-breaker/"},{"@type":"ListItem","position":25,"name":"Neon Stack","url":"https://mdnexa.online/play/neon-stack/"},{"@type":"ListItem","position":26,"name":"Kalima","url":"https://mdnexa.online/play/kalima/"},{"@type":"ListItem","position":27,"name":"Void Patrol","url":"https://mdnexa.online/play/void-patrol/"},{"@type":"ListItem","position":28,"name":"Tic Tac Tactics","url":"https://mdnexa.online/play/tic-tac-tactics/"},{"@type":"ListItem","position":29,"name":"Pulse Fighter","url":"https://mdnexa.online/play/pulse-fighter/"},{"@type":"ListItem","position":30,"name":"Neon Bowling","url":"https://mdnexa.online/play/neon-bowling/"},{"@type":"ListItem","position":31,"name":"Voxelcraft","url":"https://mdnexa.online/play/voxelcraft/"},{"@type":"ListItem","position":32,"name":"Voxel Musou","url":"https://mdnexa.online/play/voxel-musou/"},{"@type":"ListItem","position":33,"name":"Classic Pool","url":"https://mdnexa.online/play/classic-pool/"},{"@type":"ListItem","position":34,"name":"Cinderwatch","url":"https://mdnexa.online/play/cinderwatch/"},{"@type":"ListItem","position":35,"name":"Little City","url":"https://mdnexa.online/play/littlecity/"},{"@type":"ListItem","position":36,"name":"Baron","url":"https://mdnexa.online/play/baron/"},{"@type":"ListItem","position":37,"name":"The Lost Storm","url":"https://mdnexa.online/play/loststorm/"},{"@type":"ListItem","position":38,"name":"Rainline","url":"https://mdnexa.online/play/rainline/"},{"@type":"ListItem","position":39,"name":"Pelican Coast Ride","url":"https://mdnexa.online/play/pelican-ride/"},{"@type":"ListItem","position":40,"name":"REGOLITH","url":"https://mdnexa.online/play/regolith/"},{"@type":"ListItem","position":41,"name":"Kart Royale","url":"https://mdnexa.online/play/kart-royale/"},{"@type":"ListItem","position":42,"name":"Night Ward","url":"https://mdnexa.online/play/night-ward/"},{"@type":"ListItem","position":43,"name":"Emberhold","url":"https://mdnexa.online/play/emberhold/"},{"@type":"ListItem","position":44,"name":"Node Nine","url":"https://mdnexa.online/play/node-nine/"},{"@type":"ListItem","position":45,"name":"Beatline","url":"https://mdnexa.online/play/beatline/"},{"@type":"ListItem","position":46,"name":"Gloam","url":"https://mdnexa.online/play/gloam/"},{"@type":"ListItem","position":47,"name":"Vellum","url":"https://mdnexa.online/play/vellum/"},{"@type":"ListItem","position":48,"name":"Prismfall","url":"https://mdnexa.online/play/prismfall/"},{"@type":"ListItem","position":49,"name":"Trivault","url":"https://mdnexa.online/play/trivault/"},{"@type":"ListItem","position":50,"name":"Foundry","url":"https://mdnexa.online/play/foundry/"},{"@type":"ListItem","position":51,"name":"Rampart","url":"https://mdnexa.online/play/rampart/"},{"@type":"ListItem","position":52,"name":"Inklands","url":"https://mdnexa.online/play/inklands/"},{"@type":"ListItem","position":53,"name":"Doubloon","url":"https://mdnexa.online/play/doubloon/"},{"@type":"ListItem","position":54,"name":"Riftjump","url":"https://mdnexa.online/play/riftjump/"},{"@type":"ListItem","position":55,"name":"Kiosk","url":"https://mdnexa.online/play/kiosk/"},{"@type":"ListItem","position":56,"name":"Mahjong Solitaire","url":"https://mdnexa.online/play/mahjong-solitaire/"},{"@type":"ListItem","position":57,"name":"Chess","url":"https://mdnexa.online/play/chess/"},{"@type":"ListItem","position":58,"name":"Solitaire","url":"https://mdnexa.online/play/solitaire/"},{"@type":"ListItem","position":59,"name":"A Dark Room","url":"https://mdnexa.online/play/dark-room/"},{"@type":"ListItem","position":60,"name":"Hextris","url":"https://mdnexa.online/play/hextris/"},{"@type":"ListItem","position":61,"name":"Space Company","url":"https://mdnexa.online/play/space-company/"},{"@type":"ListItem","position":62,"name":"MINIPUNK","url":"https://mdnexa.online/play/minipunk/"},{"@type":"ListItem","position":63,"name":"Antimatter Dimensions","url":"https://mdnexa.online/play/antimatter-dimensions/"},{"@type":"ListItem","position":64,"name":"MicropolisJS","url":"https://mdnexa.online/play/micropolis/"},{"@type":"ListItem","position":65,"name":"Slay the Web","url":"https://mdnexa.online/play/slay-the-web/"},{"@type":"ListItem","position":66,"name":"shapez","url":"https://mdnexa.online/play/shapez/"},{"@type":"ListItem","position":67,"name":"Shattered Pixel Dungeon","url":"https://mdnexa.online/play/shattered-pixel-dungeon/"},{"@type":"ListItem","position":68,"name":"Bitburner","url":"https://mdnexa.online/play/bitburner/"},{"@type":"ListItem","position":69,"name":"Unciv","url":"https://mdnexa.online/play/unciv/"},{"@type":"ListItem","position":70,"name":"Freedoom","url":"https://mdnexa.online/play/doom/"},{"@type":"ListItem","position":71,"name":"OpenTTD","url":"https://mdnexa.online/play/openttd/"},{"@type":"ListItem","position":72,"name":"Prism Reaper","url":"https://mdnexa.online/play/prism-reaper/"},{"@type":"ListItem","position":73,"name":"Orbit Hook","url":"https://mdnexa.online/play/orbit-hook/"},{"@type":"ListItem","position":74,"name":"ECHO","url":"https://mdnexa.online/play/echo/"}]}</script>
 </head>

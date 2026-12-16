@@ -47,8 +47,8 @@ CSS = """
 .hrows{margin:6px 0 22px}
 .hrows .hw{max-width:1180px;margin:0 auto;padding:0 22px}
 .hrows .hh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:16px 0 9px}
-.hrows .hh h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em;color:#eef1f9}
-.hrows .hh a{font-size:13px;color:#8fa0ff;white-space:nowrap;text-decoration:none}
+.hrows .hh h2{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:#f2f5fc}
+.hrows .hh a{font-size:14px;color:#a3b3ff;white-space:nowrap;text-decoration:none}
 .hrows .hr{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
   scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:none;-ms-overflow-style:none}
 .hrows .hr::-webkit-scrollbar{display:none}
@@ -57,15 +57,18 @@ CSS = """
 .hrows a.hr-tile img{display:block;width:168px;height:168px;object-fit:cover;border-radius:14px;
   background:#0e1324;border:1px solid #1b2236;transition:transform .15s ease,border-color .15s ease}
 .hrows a.hr-tile:hover img,.hrows a.hr-tile:focus-visible img{transform:translateY(-3px);border-color:#4ed5ff}
-.hrows a.hr-tile span{display:block;margin-top:9px;font-size:13.5px;line-height:1.35;
+.hrows a.hr-tile span{display:block;margin-top:9px;font-size:14.5px;line-height:1.4;color:#f0f3fb;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hrows a.hr-tile em{display:block;margin-top:2px;font-style:normal;font-size:11px;line-height:1.35;
-  color:#8fa0c4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrows a.hr-tile em{display:block;margin-top:3px;font-style:normal;font-size:12px;line-height:1.4;
+  color:#a3aecb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){
   .hrows .hw{padding:0 16px}
-  .hrows a.hr-tile,.hrows a.hr-tile img{width:138px}
-  .hrows a.hr-tile img{height:138px}
-  .hrows .hh h2{font-size:17px}
+  .hrows a.hr-tile,.hrows a.hr-tile img{width:152px}
+  .hrows a.hr-tile img{height:152px}
+  .hrows a.hr-tile span{font-size:13.5px;line-height:1.4}
+  .hrows a.hr-tile em{font-size:12px}
+  .hrows .hh h2{font-size:18px}
+  .hrows .hh a{font-size:13.5px}
 }
 """
 

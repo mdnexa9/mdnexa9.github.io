@@ -313,6 +313,79 @@ footer{{margin-top:24px}}
  .note{{margin-top:18px;padding:13px 14px;font-size:12.5px}}
  footer{{margin-top:20px}}
 }}
+/* Readability pass: larger type, stronger contrast, roomy cards on phones. */
+body{{line-height:1.65;text-rendering:optimizeLegibility}}
+.top{{flex-wrap:wrap;row-gap:8px;font-size:14px;color:#a3aecb}}
+.top a.brand{{font-size:16px}}
+.top nav{{gap:16px}}
+.top nav a{{font-size:14.5px;padding:2px 0}}
+.hero .eyebrow{{font-size:12px;letter-spacing:.15em;margin-bottom:10px;color:#bcc8e4}}
+h1{{font-size:clamp(27px,4vw,44px)!important}}
+.hero-sub{{font-size:14px;line-height:1.65;color:#b9c4de;margin-top:9px;max-width:58ch}}
+.hero .cta a{{padding:11px 20px;font-size:14px}}
+.hero-url{{font-size:12px;color:rgba(232,238,252,.72)}}
+.week-head h2{{font-size:13px;letter-spacing:.12em;color:#b6c2df}}
+.week-head a{{font-size:14px}}
+.wrow{{font-size:14px;padding:9px 11px}}
+.wrow .m{{font-size:16px;width:22px}}
+.week .empty{{font-size:14px;color:#9aa6c4}}
+.spot .sn{{font-size:12px}}
+.spot b{{font-size:14.5px}}
+.spot em{{font-size:12.5px;color:#9da9c6}}
+.search input{{font-size:15.5px;padding:12px 16px}}
+.count{{font-size:13px;color:#929ebc}}
+.chip{{font-size:13.5px;padding:8px 15px}}
+.chip b{{font-size:12px}}
+.gl{{font-size:13px;opacity:.85}}
+.part-head h2{{font-size:22px}}
+.part-head h2 span{{font-size:12px;padding:4px 10px;color:#b3c4ea;border-color:rgba(78,213,255,.32);background:rgba(78,213,255,.12)}}
+.part-head p{{font-size:13.5px;line-height:1.65;color:#a2aecb;max-width:64ch}}
+.group-head h2{{font-size:14px;letter-spacing:.1em;color:#b3bfdb}}
+.group-head span{{font-size:13px;color:#8f9ab7}}
+.part .grid{{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:16px}}
+.part .card h3{{padding-top:8px;font-size:15px;line-height:1.35;color:#eff3fc}}
+.part .card .byline{{margin:4px 1px 0;font-size:12.5px;line-height:1.5;color:#a7b3cf}}
+.part .card .byline .ba{{font-size:12.5px;color:#a7b3cf}}
+.part .card .byline .bl{{margin-top:3px;font-size:11px;line-height:1.65;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}}
+.note{{font-size:14.5px;line-height:1.75;color:#a7b2ce}}
+footer{{font-size:14px;color:#8a95b1;line-height:1.85}}
+footer a{{color:#a8b8ff}}
+@media(max-width:760px){{
+ body{{font-size:16px}}
+ .wrap{{padding:16px 14px 52px}}
+ .top{{margin:0 0 14px;gap:8px 14px;font-size:13px}}
+ .top a.brand{{font-size:15.5px}}
+ .top nav{{gap:14px}}
+ .top nav a{{font-size:13.5px}}
+ .hero{{padding:20px 18px 22px}}
+ .hero .eyebrow{{font-size:11px;letter-spacing:.1em;margin-bottom:9px}}
+ .hero-row{{gap:13px;align-items:center}}
+ .hero-logo{{width:54px;height:54px;border-radius:15px}}
+ h1{{font-size:28px!important;line-height:1.12}}
+ .hero-sub{{font-size:13px;line-height:1.65;color:#c0cbe4;margin-top:6px}}
+ .hero .cta{{margin-top:15px;gap:9px}} .hero .cta a{{padding:10px 16px;font-size:13.5px}}
+ .week{{padding:11px 12px;margin:0 0 10px}}
+ .week-head h2{{font-size:12.5px}}
+ .week-head a{{font-size:13.5px}}
+ .week-rows{{grid-template-columns:1fr;gap:7px}}
+ .wrow{{padding:8px 10px;font-size:13.5px;gap:8px}}
+ .wrow .m{{font-size:15px;width:19px}}
+ .tools{{padding:11px 14px 9px}}
+ .search input{{padding:11px 14px;font-size:15px}}
+ .chip{{padding:8px 13px;font-size:13px;gap:5px}}
+ .part{{margin:20px 0 0}}
+ .part-head{{padding:0 0 9px;margin:0 0 13px;gap:7px 9px}}
+ .part-head h2{{font-size:20px}}
+ .part-head h2 span{{display:inline-block;margin:0;font-size:11.5px;padding:3px 9px}}
+ .part-head p{{font-size:13px;line-height:1.65;flex-basis:100%}}
+ .part .grid{{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}}
+ .part .card h3{{padding:7px 1px 0;font-size:14px;line-height:1.35}}
+ .part .card .byline{{margin:3px 1px 0;font-size:12px;line-height:1.45}}
+ .part .card .byline .ba{{font-size:12px}}
+ .part .card .byline .bl{{margin-top:2px;font-size:10.5px;padding:1px 7px;line-height:1.6}}
+ .note{{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.7}}
+ footer{{margin-top:22px;font-size:13.5px;line-height:1.8}}
+}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>
