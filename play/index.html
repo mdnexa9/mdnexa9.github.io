@@ -235,10 +235,10 @@ h1 span{margin-inline-start:.22em}
 .week-head{margin:0 0 8px}
 .wrow{padding:7px 10px;font-size:13px}
 .spot-row{margin:0 0 2px;padding:4px 0 10px}
-.spot{width:192px;padding:8px 10px 8px 8px;border-radius:13px}
+.spot{width:174px;padding:8px 10px 8px 8px;border-radius:13px}
 .tools{margin:0 -22px 2px;padding:12px 22px 10px}
 .search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
-.chips{padding:8px 0 0}
+.chips{padding:8px 0 0;flex-wrap:wrap;overflow:visible}
 .chip{padding:7px 13px;font-size:12.5px}
 .gl{padding:7px 0 0}
 .part{margin:22px 0 0}
@@ -250,7 +250,9 @@ h1 span{margin-inline-start:.22em}
 .part .card{flex:none;width:auto;min-width:0;scroll-snap-align:none}
 .part .cover{border-radius:13px}
 .part .card h3{padding:7px 1px 0;font-size:13.5px;line-height:1.3}
-.part .card .byline{margin:2px 1px 0;font-size:10.5px;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.part .card .byline{margin:3px 1px 0;font-size:10.5px;line-height:1.4;white-space:normal;display:block;overflow:visible}
+.part .card .byline .ba{display:block;color:#8fa0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .byline .bl{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;letter-spacing:.02em;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
 .stats{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .stat{padding:8px 13px;min-width:0;flex:0 0 auto}
 .stat b{font-size:17px}
@@ -281,7 +283,10 @@ footer{margin-top:24px}
  .part-head p{margin:0;font-size:11.5px;line-height:1.65;flex-basis:100%}
  .part .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
  .part .card h3{padding:6px 1px 0;font-size:12px;line-height:1.3;white-space:nowrap}
- .part .card .byline{margin:1px 1px 0;font-size:9.5px;line-height:1.4}
+ .part .card .byline{margin:2px 1px 0;font-size:9.5px;line-height:1.4}
+ .part .card .byline .ba{font-size:9px}
+ .part .card .byline .bl{margin-top:1px;font-size:8px;padding:0 5px}
+ .chips{flex-wrap:nowrap;overflow-x:auto}
  .stats{display:none}
  .note{margin-top:18px;padding:13px 14px;font-size:12.5px}
  footer{margin-top:20px}
@@ -656,7 +661,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/littlecity/">Little City</a></h3>
-<p class="byline">by Derek Yao <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Derek Yao</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="rainline racing a free 3d drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways. marginsystems mit " data-title="Rainline" data-cat="racing" data-score="4.9" data-own="0">
 <a class="cover" href="/play/rainline/" aria-label="Play Rainline">
@@ -665,7 +670,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/rainline/">Rainline</a></h3>
-<p class="byline">by Marginsystems <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Marginsystems</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#a98bff" data-name="a dark room rpg &amp; roguelike the minimalist text adventure that becomes a village builder and then something else entirely. starts with one fire. michael townsend mpl-2.0 " data-title="A Dark Room" data-cat="rpg" data-score="4.9" data-own="0">
 <a class="cover" href="/play/dark-room/" aria-label="Play A Dark Room">
@@ -674,7 +679,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/dark-room/">A Dark Room</a></h3>
-<p class="byline">by Michael Townsend <span aria-hidden="true">·</span> <b>MPL-2.0</b></p>
+<p class="byline"><span class="ba">by Michael Townsend</span> <b class="bl">MPL-2.0</b></p>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="antimatter dimensions idle &amp; clicker one of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets. ivar k and contributors mit " data-title="Antimatter Dimensions" data-cat="idle" data-score="4.9" data-own="0">
 <a class="cover" href="/play/antimatter-dimensions/" aria-label="Play Antimatter Dimensions">
@@ -683,7 +688,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/antimatter-dimensions/">Antimatter Dimensions</a></h3>
-<p class="byline">by Ivar K and contributors <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Ivar K and contributors</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="shapez strategy &amp; simulation the open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants. tobspr games and contributors gpl-3.0 factory conveyor automation shapez" data-title="shapez" data-cat="strategy" data-score="4.9" data-own="0">
 <a class="cover" href="/play/shapez/" aria-label="Play shapez">
@@ -692,7 +697,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/shapez/">shapez</a></h3>
-<p class="byline">by tobspr Games and contributors <span aria-hidden="true">·</span> <b>GPL-3.0</b></p>
+<p class="byline"><span class="ba">by tobspr Games and contributors</span> <b class="bl">GPL-3.0</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="cinderwatch strategy &amp; simulation a free 3d tower defense we host here: four towers, twenty kinds of monster and five lands, with an ai commander you can take over from. kevintngo mit " data-title="Cinderwatch" data-cat="strategy" data-score="4.8" data-own="0">
 <a class="cover" href="/play/cinderwatch/" aria-label="Play Cinderwatch">
@@ -701,7 +706,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/cinderwatch/">Cinderwatch</a></h3>
-<p class="byline">by kevintngo <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by kevintngo</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="baron racing a free cartoon 3d flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece. dai studio bsd-2-clause " data-title="Baron" data-cat="racing" data-score="4.8" data-own="0">
 <a class="cover" href="/play/baron/" aria-label="Play Baron">
@@ -710,7 +715,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/baron/">Baron</a></h3>
-<p class="byline">by DAI Studio <span aria-hidden="true">·</span> <b>BSD-2-Clause</b></p>
+<p class="byline"><span class="ba">by DAI Studio</span> <b class="bl">BSD-2-Clause</b></p>
 </article>
 <article class="card" style="--c:#a98bff" data-name="the lost storm rpg &amp; roguelike a free isometric 3d action rpg we host here: click to move and fight, spend a skill point, and walk into a world with its own weather. marginsystems mit " data-title="The Lost Storm" data-cat="rpg" data-score="4.8" data-own="0">
 <a class="cover" href="/play/loststorm/" aria-label="Play The Lost Storm">
@@ -719,7 +724,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/loststorm/">The Lost Storm</a></h3>
-<p class="byline">by Marginsystems <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Marginsystems</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="kart royale racing a free 3d kart racer we build and host here: drift, mini-turbos and items on a procedural circuit with seven rivals. ryan campbell mit " data-title="Kart Royale" data-cat="racing" data-score="4.8" data-own="0">
 <a class="cover" href="/play/kart-royale/" aria-label="Play Kart Royale">
@@ -728,7 +733,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/kart-royale/">Kart Royale</a></h3>
-<p class="byline">by Ryan Campbell <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Ryan Campbell</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="solitaire cards &amp; board klondike with undo, hints, auto-play and a clock: draw one card at a time and build all four suits from ace to king. jonv11 mit solitare solitair patience klondike cards deck" data-title="Solitaire" data-cat="cards" data-score="4.8" data-own="0">
 <a class="cover" href="/play/solitaire/" aria-label="Play Solitaire">
@@ -737,7 +742,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/solitaire/">Solitaire</a></h3>
-<p class="byline">by jonv11 <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by jonv11</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="slay the web cards &amp; board a deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run. oskar rough and contributors agpl-3.0 " data-title="Slay the Web" data-cat="cards" data-score="4.8" data-own="0">
 <a class="cover" href="/play/slay-the-web/" aria-label="Play Slay the Web">
@@ -746,7 +751,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/slay-the-web/">Slay the Web</a></h3>
-<p class="byline">by Oskar Rough and contributors <span aria-hidden="true">·</span> <b>AGPL-3.0</b></p>
+<p class="byline"><span class="ba">by Oskar Rough and contributors</span> <b class="bl">AGPL-3.0</b></p>
 </article>
 <article class="card" style="--c:#a98bff" data-name="shattered pixel dungeon rpg &amp; roguelike the open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser. evan debenham (00-evan), web port by glassesmonkey gpl-3.0 " data-title="Shattered Pixel Dungeon" data-cat="rpg" data-score="4.8" data-own="0">
 <a class="cover" href="/play/shattered-pixel-dungeon/" aria-label="Play Shattered Pixel Dungeon">
@@ -755,7 +760,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/shattered-pixel-dungeon/">Shattered Pixel Dungeon</a></h3>
-<p class="byline">by Evan Debenham (00-Evan), web port by glassesmonkey <span aria-hidden="true">·</span> <b>GPL-3.0</b></p>
+<p class="byline"><span class="ba">by Evan Debenham (00-Evan), web port by glassesmonkey</span> <b class="bl">GPL-3.0</b></p>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="bitburner idle &amp; clicker an idle hacking game where the weapon is javascript: write scripts, root servers and climb the net. daniel y xie and contributors apache-2.0 hacking coding idle hacker" data-title="Bitburner" data-cat="idle" data-score="4.8" data-own="0">
 <a class="cover" href="/play/bitburner/" aria-label="Play Bitburner">
@@ -764,7 +769,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/bitburner/">Bitburner</a></h3>
-<p class="byline">by Daniel Y Xie and contributors <span aria-hidden="true">·</span> <b>Apache-2.0</b></p>
+<p class="byline"><span class="ba">by Daniel Y Xie and contributors</span> <b class="bl">Apache-2.0</b></p>
 </article>
 <article class="card" style="--c:#ff9ad0" data-name="openttd tycoons the open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back. openttd contributors, browser build by swords02 gpl-2.0 transport tycoon trains transport openttd" data-title="OpenTTD" data-cat="tycoon" data-score="4.8" data-own="0">
 <a class="cover" href="/play/openttd/" aria-label="Play OpenTTD">
@@ -773,7 +778,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/openttd/">OpenTTD</a></h3>
-<p class="byline">by OpenTTD contributors, browser build by swords02 <span aria-hidden="true">·</span> <b>GPL-2.0</b></p>
+<p class="byline"><span class="ba">by OpenTTD contributors, browser build by swords02</span> <b class="bl">GPL-2.0</b></p>
 </article>
 <article class="card" style="--c:#a98bff" data-name="sunforge rpg &amp; roguelike an open-source isometric action rpg we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses. stas sorokin (bles software) mit " data-title="Sunforge" data-cat="rpg" data-score="4.7" data-own="0">
 <a class="cover" href="/play/sunforge/" aria-label="Play Sunforge">
@@ -782,7 +787,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/sunforge/">Sunforge</a></h3>
-<p class="byline">by Stas Sorokin (Bles Software) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Stas Sorokin (Bles Software)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ff4d6d" data-name="almost there horror a free ps1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree. mehmet baysal mit " data-title="Almost There" data-cat="horror" data-score="4.7" data-own="0">
 <a class="cover" href="/play/almost-there/" aria-label="Play Almost There">
@@ -791,7 +796,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/almost-there/">Almost There</a></h3>
-<p class="byline">by Mehmet Baysal <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Mehmet Baysal</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="kilnheart action &amp; reflex an open-source clay action rpg we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the kilnwright. stanislav sorokin (bles software) mit " data-title="Kilnheart" data-cat="action" data-score="4.7" data-own="0">
 <a class="cover" href="/play/kilnheart/" aria-label="Play Kilnheart">
@@ -800,7 +805,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/kilnheart/">Kilnheart</a></h3>
-<p class="byline">by Stanislav Sorokin (Bles Software) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Stanislav Sorokin (Bles Software)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="regolith action &amp; reflex a free 3d lunar rover survey game we host here: radar the ground, drill what it finds, and work out why the outpost went silent. winch mit " data-title="REGOLITH" data-cat="action" data-score="4.7" data-own="0">
 <a class="cover" href="/play/regolith/" aria-label="Play REGOLITH">
@@ -809,7 +814,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/regolith/">REGOLITH</a></h3>
-<p class="byline">by winch <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by winch</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#7b8cf8" data-name="mahjong solitaire cards &amp; board classic mahjong solitaire with the 144-tile turtle, hints, undo, shuffles and several layouts, drawn sharp on any screen. scriptraccoon mit mahjong solitare solitair tiles mah-jong" data-title="Mahjong Solitaire" data-cat="cards" data-score="4.7" data-own="0">
 <a class="cover" href="/play/mahjong-solitaire/" aria-label="Play Mahjong Solitaire">
@@ -818,7 +823,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/mahjong-solitaire/">Mahjong Solitaire</a></h3>
-<p class="byline">by ScriptRaccoon <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by ScriptRaccoon</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="chess strategy &amp; simulation full chess against the computer: you play white, drag to move, and five search depths take it from friendly to punishing. lauri hartikka apache-2.0 chessboard chess board checkers" data-title="Chess" data-cat="strategy" data-score="4.7" data-own="0">
 <a class="cover" href="/play/chess/" aria-label="Play Chess">
@@ -827,7 +832,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/chess/">Chess</a></h3>
-<p class="byline">by Lauri Hartikka <span aria-hidden="true">·</span> <b>Apache-2.0</b></p>
+<p class="byline"><span class="ba">by Lauri Hartikka</span> <b class="bl">Apache-2.0</b></p>
 </article>
 <article class="card" style="--c:#b79bff" data-name="hextris puzzles blocks fall from six directions onto a hexagon you rotate; match three of a colour and keep the six piles from reaching the centre. hextris contributors gpl-3.0 hexagon tetris hextris blocks" data-title="Hextris" data-cat="puzzle" data-score="4.7" data-own="0">
 <a class="cover" href="/play/hextris/" aria-label="Play Hextris">
@@ -836,7 +841,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/hextris/">Hextris</a></h3>
-<p class="byline">by Hextris contributors <span aria-hidden="true">·</span> <b>GPL-3.0</b></p>
+<p class="byline"><span class="ba">by Hextris contributors</span> <b class="bl">GPL-3.0</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="micropolisjs strategy &amp; simulation the open-source city simulator ea released in 2009, rebuilt in javascript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire. graeme mccutcheon, from micropolis gpl-3.0 " data-title="MicropolisJS" data-cat="strategy" data-score="4.7" data-own="0">
 <a class="cover" href="/play/micropolis/" aria-label="Play MicropolisJS">
@@ -845,7 +850,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/micropolis/">MicropolisJS</a></h3>
-<p class="byline">by Graeme McCutcheon, from Micropolis <span aria-hidden="true">·</span> <b>GPL-3.0</b></p>
+<p class="byline"><span class="ba">by Graeme McCutcheon, from Micropolis</span> <b class="bl">GPL-3.0</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="unciv strategy &amp; simulation the open-source 4x game: found cities, research, build wonders and win by science, culture or conquest. yair morgenstern and contributors mpl-2.0 civilization civ strategy turn based" data-title="Unciv" data-cat="strategy" data-score="4.7" data-own="0">
 <a class="cover" href="/play/unciv/" aria-label="Play Unciv">
@@ -854,7 +859,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/unciv/">Unciv</a></h3>
-<p class="byline">by Yair Morgenstern and contributors <span aria-hidden="true">·</span> <b>MPL-2.0</b></p>
+<p class="byline"><span class="ba">by Yair Morgenstern and contributors</span> <b class="bl">MPL-2.0</b></p>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="freedoom shooters the free, open-source shooter we host here: freedoom&#x27;s own levels and art on a gpl source port, at full speed in the browser. one marine, one shotgun, and a base full of demons. freedoom project and the chocolate doom team, browser build by danborden1 gpl-2.0 doom fps shooter" data-title="Freedoom" data-cat="shooter" data-score="4.7" data-own="0">
 <a class="cover" href="/play/doom/" aria-label="Play Freedoom">
@@ -863,7 +868,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/doom/">Freedoom</a></h3>
-<p class="byline">by Freedoom Project and the Chocolate Doom team, browser build by danborden1 <span aria-hidden="true">·</span> <b>GPL-2.0</b></p>
+<p class="byline"><span class="ba">by Freedoom Project and the Chocolate Doom team, browser build by danborden1</span> <b class="bl">GPL-2.0</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="cayley strategy &amp; simulation a free flight simulator we host here: nine aircraft flown against their handbooks, real airports, live weather and the whole planet as terrain. lionel mora mit " data-title="Cayley" data-cat="strategy" data-score="4.6" data-own="0">
 <a class="cover" href="/play/cayley/" aria-label="Play Cayley">
@@ -872,7 +877,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/cayley/">Cayley</a></h3>
-<p class="byline">by Lionel Mora <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Lionel Mora</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ff5fd2" data-name="ring battle shooters a 10v10 team shooter we host here: recharging shields, a jetpack, a coil gun and a scoped sniper, first to fifty kills against bots that fight back. stas sorokin (bles software) mit " data-title="Ring Battle" data-cat="shooter" data-score="4.6" data-own="0">
 <a class="cover" href="/play/ring-battle/" aria-label="Play Ring Battle">
@@ -881,7 +886,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/ring-battle/">Ring Battle</a></h3>
-<p class="byline">by Stas Sorokin (Bles Software) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Stas Sorokin (Bles Software)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="voidsea odyssey strategy &amp; simulation an open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them. stas sorokin (bles software) mit " data-title="Voidsea Odyssey" data-cat="strategy" data-score="4.6" data-own="0">
 <a class="cover" href="/play/voidsea/" aria-label="Play Voidsea Odyssey">
@@ -890,7 +895,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/voidsea/">Voidsea Odyssey</a></h3>
-<p class="byline">by Stas Sorokin (Bles Software) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Stas Sorokin (Bles Software)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="hexgl racing the anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing. thibaut despoulain mit " data-title="HexGL" data-cat="racing" data-score="4.6" data-own="0">
 <a class="cover" href="/play/hexgl/" aria-label="Play HexGL">
@@ -899,7 +904,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/hexgl/">HexGL</a></h3>
-<p class="byline">by Thibaut Despoulain <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Thibaut Despoulain</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#5be3c5" data-name="voxelcraft strategy &amp; simulation an open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you. bridge-mind mit minecraft voxel block world sandbox crafting" data-title="Voxelcraft" data-cat="strategy" data-score="4.6" data-own="0">
 <a class="cover" href="/play/voxelcraft/" aria-label="Play Voxelcraft">
@@ -908,7 +913,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/voxelcraft/">Voxelcraft</a></h3>
-<p class="byline">by bridge-mind <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by bridge-mind</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="voxel musou action &amp; reflex an open-source 3d voxel crowd battle we host here: one spear hero against three hundred soldiers, combos that build while you keep hitting, and a battlefield that keeps feeding you enemies. mike007jd mit " data-title="Voxel Musou" data-cat="action" data-score="4.6" data-own="0">
 <a class="cover" href="/play/voxel-musou/" aria-label="Play Voxel Musou">
@@ -917,7 +922,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/voxel-musou/">Voxel Musou</a></h3>
-<p class="byline">by mike007jd <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by mike007jd</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="pelican coast ride racing a free 3d endless coastal ride we translated and host here: a pelican on a bicycle down a coastal road, grabbing coins, jumping obstacles and unlocking 19 achievements across five cameras. liyue-aigc mit " data-title="Pelican Coast Ride" data-cat="racing" data-score="4.6" data-own="0">
 <a class="cover" href="/play/pelican-ride/" aria-label="Play Pelican Coast Ride">
@@ -926,7 +931,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/pelican-ride/">Pelican Coast Ride</a></h3>
-<p class="byline">by liyue-aigc <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by liyue-aigc</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="minipunk action &amp; reflex a short, loud 3d action game about shutting down an evil megacorp: neon corridors, robots that shoot back, and a shotgun. cody ebberson mit " data-title="MINIPUNK" data-cat="action" data-score="4.6" data-own="0">
 <a class="cover" href="/play/minipunk/" aria-label="Play MINIPUNK">
@@ -935,7 +940,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/minipunk/">MINIPUNK</a></h3>
-<p class="byline">by Cody Ebberson <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Cody Ebberson</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#4ed5ff" data-name="tinyworld action &amp; reflex an open-source 3d island world we build and host here: walk three islands, use the landmarks, and collect what is hidden along the way. tinyworld contributors (zann06) mit " data-title="TinyWorld" data-cat="action" data-score="4.5" data-own="0">
 <a class="cover" href="/play/tiny-world/" aria-label="Play TinyWorld">
@@ -944,7 +949,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/tiny-world/">TinyWorld</a></h3>
-<p class="byline">by TinyWorld contributors (zann06) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by TinyWorld contributors (zann06)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffd166" data-name="classic pool sports an open-source eight-ball table we host here: real cue physics, spin you can put on the ball, and a computer opponent that clears a table if you leave it one. henshmi mit pool billiards 8 ball eight ball snooker" data-title="Classic Pool" data-cat="sports" data-score="4.5" data-own="0">
 <a class="cover" href="/play/classic-pool/" aria-label="Play Classic Pool">
@@ -953,7 +958,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/classic-pool/">Classic Pool</a></h3>
-<p class="byline">by henshmi <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by henshmi</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#8ef0c0" data-name="space company idle &amp; clicker a deep idle game: mine metal, build machines that mine for you, research the next tier, then take the operation to another planet. sparticle999 mit " data-title="Space Company" data-cat="idle" data-score="4.5" data-own="0">
 <a class="cover" href="/play/space-company/" aria-label="Play Space Company">
@@ -962,7 +967,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/space-company/">Space Company</a></h3>
-<p class="byline">by sparticle999 <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by sparticle999</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#ffb454" data-name="skyline flight racing an open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end. stas sorokin (bles software) mit " data-title="Skyline Flight" data-cat="racing" data-score="4.4" data-own="0">
 <a class="cover" href="/play/skyline/" aria-label="Play Skyline Flight">
@@ -971,7 +976,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/skyline/">Skyline Flight</a></h3>
-<p class="byline">by Stas Sorokin (Bles Software) <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by Stas Sorokin (Bles Software)</span> <b class="bl">MIT</b></p>
 </article>
 <article class="card" style="--c:#b79bff" data-name="tower game puzzles a one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts. iamkun and contributors mit " data-title="Tower Game" data-cat="puzzle" data-score="4.4" data-own="0">
 <a class="cover" href="/play/tower-game/" aria-label="Play Tower Game">
@@ -980,7 +985,7 @@ footer{margin-top:24px}
 <span class="go" aria-hidden="true">▶</span>
 </a>
 <h3><a href="/play/tower-game/">Tower Game</a></h3>
-<p class="byline">by iamkun and contributors <span aria-hidden="true">·</span> <b>MIT</b></p>
+<p class="byline"><span class="ba">by iamkun and contributors</span> <b class="bl">MIT</b></p>
 </article>
 </div>
 </section>

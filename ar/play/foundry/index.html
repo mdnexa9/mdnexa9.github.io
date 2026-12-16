@@ -196,7 +196,7 @@ h1 span{margin-inline-start:.22em}
 .week+.tools{margin-top:0}
 .tools{margin:0 -22px 2px;padding:12px 22px 10px}
 .search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
-.chips{padding:8px 0 0}
+.chips{padding:8px 0 0;flex-wrap:wrap;overflow:visible}
 .chip{padding:7px 13px;font-size:12.5px}
 .gl{padding:7px 0 0}
 .part{margin:22px 0 0}
@@ -210,7 +210,9 @@ h1 span{margin-inline-start:.22em}
 .part .card .body{padding:9px 10px 10px;gap:3px}
 .part .card h3{font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .part .card .kind{font-size:9.5px}
-.part .card .byline{font-size:10.5px;line-height:1.5;margin:0 0 4px}
+.part .card .byline{font-size:10.5px;line-height:1.5;margin:2px 0 3px;display:block;overflow:visible}
+.part .card .byline .ba{display:block;color:#9fb0d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .byline .bl{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
 .part .card .d{display:none}
 .part .card .playline{font-size:11px;padding-top:4px}
 .part .card .cover .rate{font-size:9.5px;padding:3px 7px;top:7px;inset-inline-end:7px}
@@ -245,7 +247,10 @@ footer{margin-top:24px}
  .part .card{width:auto}
  .part .card h3{font-size:11.5px;line-height:1.35}
  .part .card .kind{display:none}
- .part .card .byline{font-size:9.5px;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .part .card .byline{font-size:9.5px;line-height:1.4;margin:1px 0 2px}
+ .part .card .byline .ba{font-size:9px}
+ .part .card .byline .bl{margin-top:1px;font-size:8px;padding:0 5px}
+ .chips{flex-wrap:nowrap;overflow-x:auto}
  .part .card .playline{display:none}
  .stats{display:none}
  .note{margin-top:18px;padding:13px 14px;font-size:12.5px}

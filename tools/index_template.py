@@ -242,10 +242,10 @@ h1 span{{margin-inline-start:.22em}}
 .week-head{{margin:0 0 8px}}
 .wrow{{padding:7px 10px;font-size:13px}}
 .spot-row{{margin:0 0 2px;padding:4px 0 10px}}
-.spot{{width:192px;padding:8px 10px 8px 8px;border-radius:13px}}
+.spot{{width:174px;padding:8px 10px 8px 8px;border-radius:13px}}
 .tools{{margin:0 -22px 2px;padding:12px 22px 10px}}
 .search input{{padding:11px 15px;font-size:14.5px;border-radius:12px}}
-.chips{{padding:8px 0 0}}
+.chips{{padding:8px 0 0;flex-wrap:wrap;overflow:visible}}
 .chip{{padding:7px 13px;font-size:12.5px}}
 .gl{{padding:7px 0 0}}
 .part{{margin:22px 0 0}}
@@ -257,7 +257,9 @@ h1 span{{margin-inline-start:.22em}}
 .part .card{{flex:none;width:auto;min-width:0;scroll-snap-align:none}}
 .part .cover{{border-radius:13px}}
 .part .card h3{{padding:7px 1px 0;font-size:13.5px;line-height:1.3}}
-.part .card .byline{{margin:2px 1px 0;font-size:10.5px;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.part .card .byline{{margin:3px 1px 0;font-size:10.5px;line-height:1.4;white-space:normal;display:block;overflow:visible}}
+.part .card .byline .ba{{display:block;color:#8fa0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.part .card .byline .bl{{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;letter-spacing:.02em;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}}
 .stats{{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}}
 .stat{{padding:8px 13px;min-width:0;flex:0 0 auto}}
 .stat b{{font-size:17px}}
@@ -288,7 +290,10 @@ footer{{margin-top:24px}}
  .part-head p{{margin:0;font-size:11.5px;line-height:1.65;flex-basis:100%}}
  .part .grid{{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
  .part .card h3{{padding:6px 1px 0;font-size:12px;line-height:1.3;white-space:nowrap}}
- .part .card .byline{{margin:1px 1px 0;font-size:9.5px;line-height:1.4}}
+ .part .card .byline{{margin:2px 1px 0;font-size:9.5px;line-height:1.4}}
+ .part .card .byline .ba{{font-size:9px}}
+ .part .card .byline .bl{{margin-top:1px;font-size:8px;padding:0 5px}}
+ .chips{{flex-wrap:nowrap;overflow-x:auto}}
  .stats{{display:none}}
  .note{{margin-top:18px;padding:13px 14px;font-size:12.5px}}
  footer{{margin-top:20px}}

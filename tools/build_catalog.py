@@ -92,7 +92,7 @@ def card(g):
     name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " " + extra + " "
                         + ALIASES.get(g["slug"], "")).lower(), quote=True)
     plain = html.escape(g["title"], quote=True)
-    byline = (f'\n<p class="byline">by {author} <span aria-hidden="true">·</span> <b>{lic}</b></p>'
+    byline = (f'\n<p class="byline"><span class="ba">by {author}</span> <b class="bl">{lic}</b></p>'
               if hosted else "")
     return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{g["url"]}" aria-label="Play {title}">
