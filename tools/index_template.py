@@ -235,9 +235,12 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 .hero{{padding:20px 24px;border-radius:20px;margin:0 0 16px}}
 .hero .eyebrow{{font-size:10.5px;letter-spacing:.16em;margin:0 0 8px;line-height:1.6}}
 h1{{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.08}}
+h1 span{{margin-inline-start:.22em}}
 .hero .cta{{margin:14px 0 0}}
 .hero .cta a{{padding:9px 18px;font-size:13px}}
 .week{{margin:0 0 10px;padding:11px 14px;border-radius:15px}}
+.week-head{{margin:0 0 8px}}
+.wrow{{padding:7px 10px;font-size:13px}}
 .spot-row{{margin:0 0 2px;padding:4px 0 10px}}
 .spot{{width:192px;padding:8px 10px 8px 8px;border-radius:13px}}
 .tools{{margin:0 -22px 2px;padding:12px 22px 10px}}
@@ -269,7 +272,11 @@ footer{{margin-top:24px}}
  .hero .eyebrow{{font-size:9.5px;letter-spacing:.11em;margin-bottom:6px}}
  h1{{font-size:25px!important}}
  .hero .cta{{margin-top:11px}} .hero .cta a{{padding:8px 14px;font-size:12.5px}}
- .week{{margin:0 0 8px;padding:10px 12px}}
+ .week{{margin:0 0 8px;padding:9px 10px}}
+ .week-head{{margin:0 0 6px}}
+ .week-rows{{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+ .wrow{{padding:6px 8px;font-size:12px;gap:6px}}
+ .wrow .m{{font-size:13px;width:16px}}
  .spot-row{{display:none}}
  .tools{{margin:0 -13px 0;padding:10px 13px 8px}}
  .search input{{padding:10px 13px;font-size:14px}}
@@ -277,7 +284,7 @@ footer{{margin-top:24px}}
  .part{{margin:18px 0 0}}
  .part-head{{padding:0 0 8px;margin:0 0 11px;gap:6px 8px}}
  .part-head h2{{font-size:17px}}
- .part-head h2 span{{font-size:10px;padding:2px 7px}}
+ .part-head h2 span{{display:inline-block;margin:0;font-size:10px;padding:2px 7px}}
  .part-head p{{margin:0;font-size:11.5px;line-height:1.65;flex-basis:100%}}
  .part .grid{{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
  .part .card h3{{padding:6px 1px 0;font-size:12px;line-height:1.3;white-space:nowrap}}

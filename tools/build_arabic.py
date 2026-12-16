@@ -215,9 +215,12 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .hero{padding:20px 24px;border-radius:20px;margin:0 0 16px}
 .hero .eyebrow{font-size:10.5px;letter-spacing:.08em;margin:0 0 8px;line-height:1.6}
 h1{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.2}
+h1 span{margin-inline-start:.22em}
 .hero .cta{margin:14px 0 0}
 .hero .cta a{padding:9px 18px;font-size:13px}
 .week{margin:0 0 10px;padding:11px 14px;border-radius:15px}
+.week-head{margin:0 0 8px}
+.wrow{padding:7px 10px;font-size:13px}
 .week+.tools{margin-top:0}
 .tools{margin:0 -22px 2px;padding:12px 22px 10px}
 .search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
@@ -253,7 +256,11 @@ footer{margin-top:24px}
  .hero .eyebrow{font-size:9.5px;margin-bottom:6px}
  h1{font-size:25px!important}
  .hero .cta{margin-top:11px} .hero .cta a{padding:8px 14px;font-size:12.5px}
- .week{margin:0 0 8px;padding:10px 12px}
+ .week{margin:0 0 8px;padding:9px 10px}
+ .week-head{margin:0 0 6px}
+ .week-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .wrow{padding:6px 8px;font-size:12px;gap:6px}
+ .wrow .m{font-size:13px;width:16px}
  .tools{margin:0 -13px 0;padding:10px 13px 8px}
  .search input{padding:10px 13px;font-size:14px}
  .chip{padding:6px 11px;font-size:12px}
@@ -361,11 +368,11 @@ def index_page(rows):
     parts = (
         '<section class="part" id="our-games">'
         '<div class="part-head"><h2>ألعابنا <span>من تطوير MD Nexa</span></h2>'
-        '<p>%d لعبة من كودنا الخاص: بلا أصول من أطراف أخرى وبلا تراخيص علينا تتبّعها.</p></div>'
+        '<p>%d لعبة من كودنا الخاص.</p></div>'
         '%s</section>'
         '<section class="part" id="hosted-games">'
         '<div class="part-head"><h2>ألعاب مستضافة <span>من مشاريع مفتوحة المصدر</span></h2>'
-        '<p>%d لعبة مفتوحة المصدر نستضيفها هنا، وتحت كل بلاطة اسم مؤلفها ورخصتها. هي ليست من كودنا وليست للبيع.</p></div>'
+        '<p>%d لعبة مفتوحة المصدر، تحت كل بلاطة اسم المؤلف والرخصة.</p></div>'
         '%s</section>'
     ) % (len(ours), grid_for(ours), len(hosted), grid_for(hosted))
     body = parts + stats

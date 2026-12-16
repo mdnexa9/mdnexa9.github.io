@@ -134,12 +134,11 @@ def main():
     parts = (
         f'<section class="part" id="our-games">\n'
         f'<div class="part-head"><h2>Our games <span>made by MD Nexa</span></h2>'
-        f'<p>{len(ours)} games, our own code: no third-party assets and no licences to track.</p></div>\n'
+        f'<p>{len(ours)} games, our own code.</p></div>\n'
         + grid_for(ours) + '\n</section>\n\n'
         f'<section class="part" id="hosted-games">\n'
         f'<div class="part-head"><h2>Open-source games we host <span>by their own authors</span></h2>'
-        f'<p>{len(hosted)} open-source games, hosted here with the author name and licence under each tile. '
-        'They are not our code and they are not for sale.</p></div>\n'
+        f'<p>{len(hosted)} open-source games, each with its author and licence.</p></div>\n'
         + grid_for(hosted) + '\n</section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
