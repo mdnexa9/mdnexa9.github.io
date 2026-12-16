@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bitburner — play | MD Nexa</title>
 <meta name="description" content="Bitburner is the open-source programming game: write JavaScript, root servers, earn money and climb from script kiddie to the top of the net. Free in the browser, no install, saves on your device.">
@@ -233,6 +233,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .prot.off{display:none!important}
 
 
+.pbrand img,.pfloat img{display:block;width:22px;height:22px;border-radius:7px;border:1px solid rgba(157,180,255,.2)}
+
 /* arcade-full: the game owns the whole window */
 .playbody{height:100dvh;overflow:hidden;background:#04040c}
 .pshell{position:relative;flex:1 1 auto;min-height:0;padding:0;gap:0;display:block;background:#04040c}
@@ -250,10 +252,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .rot button{font:inherit;font-weight:750;border-radius:999px;padding:12px 20px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1f9;cursor:pointer}
 .rot button.go{border:0;background:linear-gradient(96deg,var(--a),var(--b));color:#050311}
 </style>
-<script src="/assets/track.js" defer></script></head>
+</head>
 <body class="playbody wide" style="--a:#4ade80;--b:#1e3a5f">
 <div class="pbar">
-  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
   <div class="ptitle">Bitburner <s>Open source · Apache-2.0 · hosted here</s></div>
   <div class="pactions">
@@ -264,7 +266,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 
 <div class="pshell" id="shell">
   <div class="pstage bx">
-    <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+    <a class="pfloat" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
     <iframe class="bx-frame" id="frame" src="/play/bitburner/game/index.html" title="Bitburner" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
   </div>

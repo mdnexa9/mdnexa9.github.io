@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Freedoom — the free, open-source shooter in your browser | MD Nexa</title>
 <meta name="description" content="Freedoom, the free and open-source first-person shooter, running in the browser at full speed: one marine, one shotgun, one base full of demons, with its own levels and art. No install, no account, and it works on a phone.">
@@ -202,6 +202,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Freedoom", "url": "https://mdnexa.online/play/doom/", "description": "Freedoom, the free and open-source first-person shooter, running in the browser at full speed: one marine, one shotgun, one base full of demons, with its own levels and art. No install, no account, and it works on a phone.", "genre": ["Shooter", "First-person"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "Freedoom team and Chocolate Doom, browser build by danborden1"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/doom.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the original game?", "acceptedAnswer": {"@type": "Answer", "text": "The engine is the open-source Chocolate Doom port. The levels and art come from Freedoom, a free replacement for the commercial game files, so this page can host the whole thing legally."}}, {"@type": "Question", "name": "Do I need to own the commercial game to play?", "acceptedAnswer": {"@type": "Answer", "text": "No. Freedoom ships its own art, levels, monsters and sound, and the engine is open source. Nothing is loaded from id Software or from another site."}}, {"@type": "Question", "name": "Can I play on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game draws a pad under the screen: turn, walk, fire, use, run and the weapon keys. On a computer the keyboard and mouse are better."}}, {"@type": "Question", "name": "Does it save?", "acceptedAnswer": {"@type": "Answer", "text": "The level restarts when you reload the page. The game saves in its own menu, in this browser only, and nothing is sent to us."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "Chocolate Doom is the open-source engine, the Freedoom team made the free game data, and this browser build is by danborden1. Licences and source links are in the game folder."}}]}</script>
@@ -211,8 +213,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body style="--a:#c8342a;--b:#1b0708">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/doom/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/doom/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -305,10 +307,7 @@ This is a real source port, Chocolate Doom built for the browser with WebAssembl
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/shooting-games/"><span class="rimg"><img src="/play/covers/shooting-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Shooting games</span></a>
-      <a class="relcard" href="/play/prism-reaper/"><span class="rimg"><img src="/play/covers/prism-reaper.jpg" alt="Prism Reaper" loading="lazy" onerror="this.remove()"></span><span>Prism Reaper</span></a>
-      <a class="relcard" href="/play/prism-reaper/"><span class="rimg"><img src="/play/covers/prism-reaper.jpg" alt="Prism Reaper" loading="lazy" onerror="this.remove()"></span><span>Prism Reaper</span></a>
-      <a class="relcard" href="/play/prism-reaper/"><span class="rimg"><img src="/play/covers/prism-reaper.jpg" alt="Prism Reaper" loading="lazy" onerror="this.remove()"></span><span>Prism Reaper</span></a>
+      
     </div>
   </section>
 </main>

@@ -15,6 +15,9 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent
 PLAY = SITE / 'play'
+_LIVE_FILE = PLAY / 'games.json'
+LIVE = ({g['slug'] for g in json.loads(_LIVE_FILE.read_text(encoding='utf-8'))}
+        if _LIVE_FILE.exists() else set())
 BASE = 'https://mdnexa.online'
 ORIGIN = BASE
 COVER = ORIGIN + '/play/covers/%s.jpg'
@@ -26,8 +29,12 @@ def css_from(path, which=0):
     return blocks[which]
 
 
-LANDING_CSS = css_from('play/shapez/index.html')
-PLAY_CSS = css_from('play/shapez/play/index.html')
+LANDING_CSS = css_from('play/shapez/index.html') + """
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
+"""
+PLAY_CSS = css_from('play/shapez/play/index.html') + """
+.pbrand img,.pfloat img{display:block;width:22px;height:22px;border-radius:7px;border:1px solid rgba(157,180,255,.2)}
+"""
 
 PLAY_EXTRA = """
 /* arcade-full: the game owns the whole window */
@@ -428,7 +435,8 @@ def landing(g):
     rel = '\n      '.join(
         '<a class="relcard" href="%s"><span class="rimg"><img src="/play/covers/%s.jpg" alt="" '
         'loading="lazy" onerror="this.remove()"></span><span>%s</span></a>'
-        % (href, href.strip('/').split('/')[-1], title) for href, title in RELATED[g['slug']])
+        % (href, href.strip('/').split('/')[-1], title) for href, title in RELATED[g['slug']]
+        if not LIVE or href.strip('/').split('/')[-1] in LIVE)
     lds = '\n'.join('<script type="application/ld+json">%s</script>' % x for x in ld_json(g))
     return f'''<!doctype html>
 <html lang="en">
@@ -463,8 +471,8 @@ def landing(g):
 </head>
 <body style="--a:{g['accent']};--b:{g['accent2']}">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -585,7 +593,7 @@ def play(g):
 </head>
 <body class="playbody wide" style="--a:{g['accent']};--b:{g['accent2']}">
 <div class="pbar">
-  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
   <div class="ptitle">{g['title']} <s>{g.get('own_tag') or g['license'] + ' licensed'}</s></div>
   <div class="pactions">
@@ -596,7 +604,7 @@ def play(g):
 
 <div class="pshell" id="shell">
   <div class="pstage bx">
-    <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+    <a class="pfloat" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
     <iframe class="bx-frame" id="frame" src="/play/{g['slug']}/game/index.html" title="{g['title']}" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
   </div>
@@ -646,6 +654,8 @@ def play(g):
 
 def main():
     for g in GAMES:
+        if LIVE and g['slug'] not in LIVE:
+            continue
         d = PLAY / g['slug']
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(landing(g), encoding='utf-8')

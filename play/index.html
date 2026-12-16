@@ -223,23 +223,35 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 @media(hover:none){.card .go{display:none}}
 
 /* Compact layout pass: two dense sections, tight gaps, no dead air. */
+body{background:radial-gradient(1100px 520px at 50% -12%,rgba(123,140,248,.16),transparent 60%),radial-gradient(700px 380px at 100% 0,rgba(78,213,255,.08),transparent 65%),var(--ink)}
 .wrap{display:block;max-width:1180px;margin:0 auto;padding:22px 22px 60px}
 .top{margin:0 0 16px}
-.hero{padding:20px 24px;border-radius:20px;margin:0 0 16px}
-.hero .eyebrow{font-size:10.5px;letter-spacing:.16em;margin:0 0 8px;line-height:1.6}
-h1{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.08}
+.top a.brand .blogo{width:28px;height:28px;border-radius:8px;border:1px solid rgba(157,180,255,.2);box-shadow:0 0 16px rgba(123,140,248,.35)}
+.hero{position:relative;overflow:hidden;min-height:208px;display:flex;flex-direction:column;justify-content:center;padding:26px 30px;border-radius:24px;margin:0 0 18px;border:1px solid #26314f;background:linear-gradient(90deg,rgba(4,5,11,.95) 0%,rgba(4,5,11,.78) 42%,rgba(4,5,11,.38) 72%,rgba(4,5,11,.62) 100%),radial-gradient(70% 140% at 10% 100%,rgba(78,213,255,.22),transparent 58%),radial-gradient(60% 130% at 95% -10%,rgba(158,109,247,.30),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;box-shadow:0 26px 60px -44px rgba(123,140,248,.75)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 74px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:720px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.16em;margin:0 0 10px;line-height:1.6}
+.hero-row{display:flex;align-items:center;gap:18px}
+.hero-logo{width:76px;height:76px;border-radius:21px;flex:0 0 auto;border:1px solid rgba(157,180,255,.24);box-shadow:0 16px 36px -18px rgba(123,140,248,.9)}
+h1{font-size:clamp(25px,4vw,42px)!important;margin:0!important;line-height:1.05}
 h1 span{margin-inline-start:.22em}
-.hero .cta{margin:14px 0 0}
-.hero .cta a{padding:9px 18px;font-size:13px}
+.hero-sub{margin:8px 0 0;color:#9eabc9;font-size:12.5px;line-height:1.6}
+.hero .cta{margin:16px 0 0;position:relative;z-index:2;gap:9px}
+.hero .cta a{padding:10px 18px;font-size:13px;transition:transform .15s,filter .15s,background .15s}
+.hero .cta a:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.hero .cta .rand{border:1px dashed rgba(157,180,255,.4);color:#c9d5f5;background:rgba(10,14,28,.6)}
+.hero .cta .rand:hover{border-color:#8fa0ff;color:#fff;background:rgba(123,140,248,.16)}
+.hero-url{position:absolute;z-index:2;inset-inline-end:22px;bottom:16px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:rgba(223,230,250,.55)}
 .week{margin:0 0 10px;padding:11px 14px;border-radius:15px}
 .week-head{margin:0 0 8px}
 .wrow{padding:7px 10px;font-size:13px}
 .spot-row{margin:0 0 2px;padding:4px 0 10px}
-.spot-row .spot{width:174px;padding:8px 10px 8px 8px;border-radius:13px}
+.spot-row .spot{width:174px;padding:8px 10px 8px 8px;border-radius:13px;background:linear-gradient(180deg,#0d1222,#090d19);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .tools{margin:0 -22px 2px;padding:12px 22px 10px}
 .search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
 .chips{padding:8px 0 0}
 .chip{padding:7px 13px;font-size:12.5px}
+.chip[aria-pressed="true"]{background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#05060c;border-color:transparent;box-shadow:0 8px 20px -10px rgba(123,140,248,.8)}
 .gl{padding:7px 0 0}
 .part{margin:22px 0 0}
 .part-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important}
@@ -263,10 +275,14 @@ footer{margin-top:24px}
 @media(max-width:760px){
  .wrap{padding:15px 13px 48px}
  .top{margin:0 0 12px}
- .hero{padding:15px 16px;border-radius:16px;margin:0 0 12px}
- .hero .eyebrow{font-size:9.5px;letter-spacing:.11em;margin-bottom:6px}
+ .hero{min-height:0;padding:18px 16px 20px;border-radius:18px;margin:0 0 12px;background:linear-gradient(180deg,rgba(4,5,11,.88),rgba(4,5,11,.62)),radial-gradient(70% 120% at 10% 110%,rgba(78,213,255,.2),transparent 60%),radial-gradient(60% 120% at 95% -10%,rgba(158,109,247,.24),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f}
+ .hero .eyebrow{font-size:9.5px;letter-spacing:.11em;margin-bottom:8px}
+ .hero-row{gap:12px;align-items:center}
+ .hero-logo{width:50px;height:50px;border-radius:14px}
  h1{font-size:25px!important}
- .hero .cta{margin-top:11px} .hero .cta a{padding:8px 14px;font-size:12.5px}
+ .hero-sub{font-size:10.5px;margin-top:5px}
+ .hero .cta{margin-top:13px;gap:8px} .hero .cta a{padding:8px 13px;font-size:12px}
+ .hero-url{display:none}
  .week{margin:0 0 8px;padding:9px 10px}
  .week-head{margin:0 0 6px}
  .week-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -295,12 +311,21 @@ footer{margin-top:24px}
 </head>
 <body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
+<div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
 
 <header class="hero">
+<div class="hero-copy">
 <p class="eyebrow"><i></i>Browser games · free · no install</p>
+<div class="hero-row">
+<img class="hero-logo" src="/assets/logo-badge.svg" alt="MD Nexa" width="76" height="76">
+<div>
 <h1>74 games. <span>Zero installs.</span></h1>
-<div class="cta"><a class="go" href="#our-games">Play something now</a><a class="alt" href="#hosted-games">Open-source games</a></div>
+<p class="hero-sub">37 made by MD Nexa · 37 open-source games we host · one tab, nothing to install.</p>
+</div>
+</div>
+<div class="cta"><a class="go" href="#our-games">Play something now</a><a class="alt" href="#hosted-games">Open-source games</a><a class="rand" href="#games" id="random-game">Surprise me</a></div>
+</div>
+<span class="hero-url" aria-hidden="true">mdnexa.online/play</span>
 </header>
 
 <section class="week" id="week" aria-labelledby="week-h">
@@ -1047,6 +1072,14 @@ chips.forEach(function(c){c.addEventListener('click',function(){
   chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
   render();
 });});
+var rnd=document.getElementById('random-game');
+if(rnd)rnd.addEventListener('click',function(e){
+  e.preventDefault();
+  var vis=cards.filter(function(c){return !c.hidden;});
+  if(!vis.length)return;
+  var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');
+  if(a)location.href=a.href;
+});
 render();
 })();
 (function(){

@@ -182,14 +182,25 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 @media(max-width:760px){.hero-game{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.d{display:none}.wrap{padding:18px 14px 54px}.tools{margin-inline:-14px;padding-inline:14px}}
 
 /* Compact layout pass: two dense sections, tight gaps, no dead air. */
+body{background:radial-gradient(1100px 520px at 50% -12%,rgba(123,140,248,.16),transparent 60%),radial-gradient(700px 380px at 100% 0,rgba(78,213,255,.08),transparent 65%),var(--ink)}
 .wrap{display:block;max-width:1180px;margin:0 auto;padding:22px 22px 60px}
 .top{margin:0 0 16px}
-.hero{padding:20px 24px;border-radius:20px;margin:0 0 16px}
-.hero .eyebrow{font-size:10.5px;letter-spacing:.08em;margin:0 0 8px;line-height:1.6}
-h1{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.2}
+.top .brand .blogo{width:28px;height:28px;border-radius:8px;border:1px solid rgba(157,180,255,.2);box-shadow:0 0 16px rgba(123,140,248,.35)}
+.hero{position:relative;overflow:hidden;min-height:208px;display:flex;flex-direction:column;justify-content:center;padding:26px 30px;border-radius:24px;margin:0 0 18px;border:1px solid #26314f;background:linear-gradient(270deg,rgba(4,5,11,.95) 0%,rgba(4,5,11,.78) 42%,rgba(4,5,11,.38) 72%,rgba(4,5,11,.62) 100%),radial-gradient(70% 140% at 90% 100%,rgba(78,213,255,.22),transparent 58%),radial-gradient(60% 130% at 5% -10%,rgba(158,109,247,.30),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;box-shadow:0 26px 60px -44px rgba(123,140,248,.75)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 74px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:720px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.08em;margin:0 0 10px;line-height:1.6}
+.hero-row{display:flex;align-items:center;gap:18px}
+.hero-logo{width:76px;height:76px;border-radius:21px;flex:0 0 auto;border:1px solid rgba(157,180,255,.24);box-shadow:0 16px 36px -18px rgba(123,140,248,.9)}
+h1{font-size:clamp(25px,4vw,42px)!important;margin:0!important;line-height:1.15}
 h1 span{margin-inline-start:.22em}
-.hero .cta{margin:14px 0 0}
-.hero .cta a{padding:9px 18px;font-size:13px}
+.hero-sub{margin:8px 0 0;color:#9eabc9;font-size:12.5px;line-height:1.7}
+.hero .cta{margin:16px 0 0;position:relative;z-index:2;gap:9px}
+.hero .cta a{padding:10px 18px;font-size:13px;transition:transform .15s,filter .15s,background .15s}
+.hero .cta a:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.hero .cta .rand{border:1px dashed rgba(157,180,255,.4);color:#c9d5f5;background:rgba(10,14,28,.6)}
+.hero .cta .rand:hover{border-color:#8fa0ff;color:#fff;background:rgba(123,140,248,.16)}
+.hero-url{position:absolute;z-index:2;inset-inline-end:22px;bottom:16px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:rgba(223,230,250,.55);direction:ltr}
 .week{margin:0 0 10px;padding:11px 14px;border-radius:15px}
 .week-head{margin:0 0 8px}
 .wrow{padding:7px 10px;font-size:13px}
@@ -198,6 +209,7 @@ h1 span{margin-inline-start:.22em}
 .search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
 .chips{padding:8px 0 0}
 .chip{padding:7px 13px;font-size:12.5px}
+.chip[aria-pressed="true"]{background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#05060c;border-color:transparent;box-shadow:0 8px 20px -10px rgba(123,140,248,.8)}
 .gl{padding:7px 0 0}
 .part{margin:22px 0 0}
 .part-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important}
@@ -226,10 +238,14 @@ footer{margin-top:24px}
 @media(max-width:760px){
  .wrap{padding:15px 13px 48px}
  .top{margin:0 0 12px}
- .hero{padding:15px 16px;border-radius:16px;margin:0 0 12px}
- .hero .eyebrow{font-size:9.5px;margin-bottom:6px}
- h1{font-size:25px!important}
- .hero .cta{margin-top:11px} .hero .cta a{padding:8px 14px;font-size:12.5px}
+ .hero{min-height:0;padding:18px 16px 20px;border-radius:18px;margin:0 0 12px;background:linear-gradient(180deg,rgba(4,5,11,.88),rgba(4,5,11,.62)),radial-gradient(70% 120% at 90% 110%,rgba(78,213,255,.2),transparent 60%),radial-gradient(60% 120% at 5% -10%,rgba(158,109,247,.24),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f}
+ .hero .eyebrow{font-size:9.5px;margin-bottom:8px}
+ .hero-row{gap:12px;align-items:center}
+ .hero-logo{width:50px;height:50px;border-radius:14px}
+ h1{font-size:25px!important;line-height:1.2}
+ .hero-sub{font-size:10.5px;margin-top:5px;line-height:1.7}
+ .hero .cta{margin-top:13px;gap:8px} .hero .cta a{padding:8px 13px;font-size:12px}
+ .hero-url{display:none}
  .week{margin:0 0 8px;padding:9px 10px}
  .week-head{margin:0 0 6px}
  .week-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -262,8 +278,8 @@ footer{margin-top:24px}
 <script src="/assets/track.js" defer></script></head>
 <body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a>
-<nav><a href="/ar/play/">كل الألعاب</a><a href="/">الرئيسية</a><a href="https://mdnexa.online/play/sky-isles/">English</a></nav></div>
+<div class="top"><a class="brand" href="/ar/play/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">الأركيد</a>
+<nav><a href="/ar/">الرئيسية</a><a href="https://mdnexa.online/play/sky-isles/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <nav class="crumbs" aria-label="مسار التصفح"><a href="/">MD Nexa</a><span>·</span><a href="/ar/play/">ألعاب مجانية</a><span>·</span><span>جزر السماء</span></nav>
 

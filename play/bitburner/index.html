@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bitburner — free hacking game in the browser | MD Nexa</title>
 <meta name="description" content="Bitburner is the open-source programming game: write JavaScript, root servers, earn money and climb from script kiddie to the top of the net. Free in the browser, no install, saves on your device.">
@@ -202,6 +202,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Bitburner", "url": "https://mdnexa.online/play/bitburner/", "description": "Bitburner is the open-source programming game: write JavaScript, root servers, earn money and climb from script kiddie to the top of the net. Free in the browser, no install, saves on your device.", "genre": ["Idle", "Programming"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "Daniel Y Xie and contributors"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/bitburner.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to know JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tutorial starts from zero and the in-game documentation explains every function. Knowing a little code makes it faster."}}, {"@type": "Question", "name": "Does the game save?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The save lives in this browser, and you can export it to a file from the options."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "It runs, but the terminal and the editor need a keyboard. Use a computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "Daniel Y Xie made Bitburner and released the source under the Apache 2.0 licence with a Commons Clause. We serve the official build from this site, free and without ads."}}]}</script>
@@ -211,8 +213,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body style="--a:#4ade80;--b:#1e3a5f">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/bitburner/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/bitburner/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -304,10 +306,8 @@ The game ships with a tutorial that teaches its own scripting API, so you do not
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/idle-games/"><span class="rimg"><img src="/play/covers/idle-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Idle games</span></a>
       <a class="relcard" href="/play/space-company/"><span class="rimg"><img src="/play/covers/space-company.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Space Company</span></a>
       <a class="relcard" href="/play/antimatter-dimensions/"><span class="rimg"><img src="/play/covers/antimatter-dimensions.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Antimatter Dimensions</span></a>
-      <a class="relcard" href="/play/strategy-games/"><span class="rimg"><img src="/play/covers/strategy-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Strategy games</span></a>
     </div>
   </section>
 </main>

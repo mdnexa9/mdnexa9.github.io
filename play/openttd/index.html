@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OpenTTD — free transport tycoon in the browser | MD Nexa</title>
 <meta name="description" content="OpenTTD is the open-source transport tycoon: lay rail, roads, docks and airports, buy trains, trucks, ships and planes, and grow a map of towns into a network that pays. Free, no install, saves in your browser.">
@@ -202,6 +202,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "OpenTTD", "url": "https://mdnexa.online/play/openttd/", "description": "OpenTTD is the open-source transport tycoon: lay rail, roads, docks and airports, buy trains, trucks, ships and planes, and grow a map of towns into a network that pays. Free, no install, saves in your browser.", "genre": ["Strategy", "Business simulation"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "OpenTTD contributors, browser build by swords02"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/openttd.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need Transport Tycoon Deluxe?", "acceptedAnswer": {"@type": "Answer", "text": "No. This build includes OpenGFX graphics, OpenSFX sound and OpenMSX music, all free. Nothing is asked from your computer."}}, {"@type": "Question", "name": "Can I save?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Saves go in this browser only, so they stay on this device and are never uploaded."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "It runs and the touch controls work, but a mouse is much better: this game is built around small buttons and right-click menus."}}, {"@type": "Question", "name": "How long does a game last?", "acceptedAnswer": {"@type": "Answer", "text": "As long as you want. The map runs from 1950 to 2050 by default, and you can keep playing after the last year."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "OpenTTD is an open-source project by its contributors, based on Transport Tycoon by Chris Sawyer. The browser build comes from the public WebAssembly port. Licences and source links are in the game folder."}}]}</script>
@@ -211,8 +213,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body style="--a:#ffb454;--b:#123a1c">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/openttd/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/openttd/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -305,9 +307,7 @@ The game has more than a hundred years of play, computer rivals that build their
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/tycoon-games/"><span class="rimg"><img src="/play/covers/tycoon-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Tycoon games</span></a>
       <a class="relcard" href="/play/micropolis/"><span class="rimg"><img src="/play/covers/micropolis.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>MicropolisJS</span></a>
-      <a class="relcard" href="/play/strategy-games/"><span class="rimg"><img src="/play/covers/strategy-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Strategy games</span></a>
       <a class="relcard" href="/play/shapez/"><span class="rimg"><img src="/play/covers/shapez.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>shapez</span></a>
     </div>
   </section>
