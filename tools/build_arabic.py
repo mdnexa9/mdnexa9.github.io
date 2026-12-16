@@ -93,6 +93,13 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .gl a{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}
 .gl a:hover{border-color:#3d4d78;color:#fff}
 .gl b{color:#6f7a96;font-weight:600;margin-inline-start:4px}
+.part{margin:24px 0 0}
+.part[hidden]{display:none}
+.part-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0a0e1b,#080b14)}
+.part-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.part-head h2 span{margin-inline-start:8px;font-size:12px;font-weight:600;color:#8fa0c4}
+.part-head p{margin:0;color:#8b96b4;font-size:12.5px;line-height:1.7;max-width:72ch}
+#hosted-games .part-head{border-color:#243455;background:linear-gradient(180deg,#0b1122,#080b14)}
 .group{margin:28px 0 0}
 .group[hidden]{display:none}
 .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 14px}
@@ -110,6 +117,8 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .card h3{margin:0;font-size:16px;line-height:1.4;font-weight:750}
 .d{margin:0;color:var(--muted);font-size:12.8px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .playline{margin-top:auto;padding-top:9px;color:#8ef0c0;font-size:12.5px;font-weight:700}
+.byline{margin:0 0 6px;font-size:11.5px;line-height:1.6;color:#9fb0d4}
+.byline b{color:#d5def5;font-weight:700}
 .note{margin:34px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#0b0f1c;color:#93a0bd;font-size:13.4px;line-height:1.9}
 .note a{color:#9fb0ff;text-decoration:underline}
 footer{margin-top:30px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:2}
@@ -257,28 +266,53 @@ def index_page(rows):
         '<button class="chip" data-cat="%s" type="button">%s<b>%d</b></button>'
         % (k, GENRES[k], counts[k]) for k in cats)
 
+    ours = [g for g in rows if g.get("own")]
+    hosted = [g for g in rows if not g.get("own")]
+
     def card(g):
         ar = AR_GAMES[g["slug"]]
         name, blurb = ar[0], ar[1]
         alias = ALIASES.get(g['slug'], '') + ' ' + AR_ALIAS.get(g['slug'], '')
-        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}">
+        byline = ''
+        if not g.get('own'):
+            byline = ('<p class="byline">بواسطة %s <span aria-hidden="true">·</span> <b>رخصة %s</b></p>'
+                      % (esc(g.get('author') or ''), esc(g.get('license') or '')))
+            alias += ' ' + (g.get('author') or '') + ' ' + (g.get('license') or '')
+        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
 <a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
-<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3><p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
+<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
 
     stats = ('<div class="stats">'
-             '<div class="stat"><b>%d</b><span>لعبة</span></div>'
+             '<div class="stat"><b>%d</b><span>لعبة لنا</span></div>'
+             '<div class="stat"><b>%d</b><span>لعبة مستضافة</span></div>'
              '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
              '<div class="stat"><b>0</b><span>تحميل</span></div>'
              '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
-             '</div>') % (total, len(cats))
-    sections = []
-    for k in cats:
-        group = sorted((g for g in rows if g["category"] == k), key=lambda g: -g["score"])
-        sections.append(
-            '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
-            '</div><div class="grid">%s</div></section>'
-            % (k, GENRE_CATS[k][0], GENRES[k], "".join(card(g) for g in group)))
-    body = "".join(sections) + stats
+             '</div>') % (len(ours), len(hosted), len(cats))
+
+    def groups_for(items):
+        out = []
+        for k in cats:
+            group = sorted((g for g in items if g["category"] == k), key=lambda g: -g["score"])
+            if not group:
+                continue
+            out.append(
+                '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
+                '</div><div class="grid">%s</div></section>'
+                % (k, GENRE_CATS[k][0], GENRES[k], "".join(card(g) for g in group)))
+        return "".join(out)
+
+    parts = (
+        '<section class="part" id="our-games">'
+        '<div class="part-head"><h2>ألعابنا <span>من تطوير MD Nexa</span></h2>'
+        '<p>%d لعبة من كودنا الخاص: بلا أصول من أطراف أخرى وبلا تراخيص علينا تتبّعها.</p></div>'
+        '%s</section>'
+        '<section class="part" id="hosted-games">'
+        '<div class="part-head"><h2>ألعاب مستضافة <span>من مشاريع مفتوحة المصدر</span></h2>'
+        '<p>%d لعبة مفتوحة المصدر نستضيفها هنا، وتحت كل بلاطة اسم مؤلفها ورخصتها. هي ليست من كودنا وليست للبيع.</p></div>'
+        '%s</section>'
+    ) % (len(ours), groups_for(ours), len(hosted), groups_for(hosted))
+    body = parts + stats
     genre_row = "".join(
         '<a href="/ar/play/%s/">%s</a>'
         % (GENRE_CATS[k][0], GENRES[k])
@@ -324,7 +358,7 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <header class="hero">
 <p class="eyebrow"><i></i>ألعاب متصفح · من تطويرنا ومستضافة</p>
 <h1>{total} لعبة.<br><span>بدون أي تحميل.</span></h1>
-<p class="lead">ألعاب من تطوير MD Nexa، وألعاب مختارة من مشاريع مفتوحة المصدر نستضيفها باسم مؤلفيها ورخصتها. كلها تعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
+<p class="lead">{len(ours)} لعبة من تطوير MD Nexa، و{len(hosted)} لعبة مختارة من مشاريع مفتوحة المصدر نستضيفها باسم مؤلفيها ورخصتها. كلها تعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
 افتح أي لعبة وتلعب في ثانية — على الجوال أو الكمبيوتر. الصفحات كلها بالعربية، وكل لعبة لها شرحها وطريقة لعبها.</p>
 <div class="cta"><a class="go" href="#games">ابدأ اللعب الآن</a><a class="alt" href="/ar/play/kalima/">جرّب لعبة الكلمات العربية</a></div>
 <div class="xp" data-xp></div>
@@ -351,7 +385,7 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">لوحة الصدارة الأسبوعية</a> · <a href="/play/">Arcade (English)</a></footer>
 </main>
 <script>
-(function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),empty=document.getElementById('empty'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
+(function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
 function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
 function close(t,hay){{
   if(hay.indexOf(t)>-1)return 1;
@@ -376,6 +410,7 @@ function render(){{
     near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
   }}
   groups.forEach(function(g){{g.hidden=g.querySelectorAll('.card:not([hidden])').length===0;}});
+  parts.forEach(function(p){{p.hidden=p.querySelectorAll('.card:not([hidden])').length===0;}});
   if(near.length){{
     empty.hidden=false;
     empty.firstChild.nodeValue='لا يوجد تطابق تام لـ«'+t+'» — أقرب الألعاب:';

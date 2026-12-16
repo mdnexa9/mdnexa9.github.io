@@ -98,6 +98,13 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .gl a{{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}}
 .gl a:hover{{border-color:#3d4d78;color:#fff}}
 .gl b{{color:#6f7a96;font-weight:600;margin-inline-start:4px}}
+.part{{margin:26px 0 0}}
+.part[hidden]{{display:none}}
+.part-head{{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0a0e1b,#080b14)}}
+.part-head h2{{margin:0;font-size:clamp(18px,2.4vw,24px);letter-spacing:-.02em;font-weight:800}}
+.part-head h2 span{{margin-inline-start:8px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#8fa0c4}}
+.part-head p{{margin:0;color:#8b96b4;font-size:12.5px;max-width:70ch}}
+#hosted-games .part-head{{border-color:#243455;background:linear-gradient(180deg,#0b1122,#080b14)}}
 .group{{margin:30px 0 0;content-visibility:auto;contain-intrinsic-size:auto 720px}}
 .group[hidden]{{display:none}}
 .group-head{{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 16px}}
@@ -209,11 +216,17 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 .card:hover .go,.card:focus-within .go{{opacity:1;transform:none}}
 .card h3{{padding:9px 2px 0;margin:0;font-size:14px;line-height:1.3;font-weight:650;letter-spacing:-.01em;color:#e9eefb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}}
 .card h3 a:hover{{color:var(--c)}}
+.card .byline{{margin:3px 2px 0;font-size:11px;line-height:1.4;color:#8fa0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.card .byline b{{color:#c7d4f2;font-weight:650}}
 .card .body,.card .badge,.card .pill,.card .playbtn,.card .meta,.card .d{{display:none!important}}
 .card .ph{{font-size:42px}}
 .grid{{gap:12px}}
 .group-head h2{{font-size:13px;letter-spacing:.13em}}
 .group-head h2 a:hover{{color:#fff}}
+.part-head{{padding:12px 14px;gap:4px 12px}}
+.part-head h2{{font-size:18px}}
+.part-head p{{font-size:12px}}
+@media(max-width:620px){{.part-head{{padding:10px 12px}}.part-head h2{{font-size:16px}}.part-head h2 span{{display:block;margin:2px 0 0;font-size:11px}}.card .byline{{font-size:10px}}}}
 @media(hover:none){{.card .go{{display:none}}}}
 </style>
 <script type="application/ld+json">{ld}</script>
@@ -224,9 +237,9 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 
 <header class="hero">
 <div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" width="132" height="172"><img src="/play/covers/rainline.jpg" alt="" width="132" height="172"></div>
-<p class="eyebrow"><i></i>Browser games · made by MD Nexa, plus open-source games we host</p>
+<p class="eyebrow"><i></i>Browser games · our own studio games plus open-source games we host</p>
 <h1>{total} games.<br><span>Zero installs.</span></h1>
-<p class="lead">Games made by MD Nexa, plus selected open-source games we host with their author and licence. Nothing is embedded from another site: no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
+<p class="lead">{own_total} games made by MD Nexa, plus {hosted_total} selected open-source games we host with their author and licence. Nothing is embedded from another site: no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
 <div class="cta"><a class="go" href="#games">Play something now</a><a class="alt" href="/play/leaderboard/">This week's champions</a></div>
 <div class="xp" data-xp></div>
 </header>
@@ -260,7 +273,7 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 <script src="/play/points.js" defer></script>
 <script>
 (function(){{
-var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
+var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
 function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
 function close(t,hay){{
   if(hay.indexOf(t)>-1)return 1;
@@ -284,6 +297,7 @@ function render(){{
     near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
   }}
   groups.forEach(function(g){{ g.hidden=g.querySelectorAll('.card:not([hidden])').length===0; }});
+  parts.forEach(function(p){{ p.hidden=p.querySelectorAll('.card:not([hidden])').length===0; }});
   if(near.length){{
     empty.hidden=false;
     empty.firstChild.nodeValue='No exact match for “'+t+'” — the closest games:';

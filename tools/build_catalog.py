@@ -85,22 +85,30 @@ def card(g):
     c = COLORS[g["category"]]
     cat_label = dict(CATS)[g["category"]]
     title = html.escape(g["title"])
-    name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " "
+    hosted = not g.get("own")
+    author = html.escape(g.get("author") or "")
+    lic = html.escape(g.get("license") or "")
+    extra = (author + " " + lic) if hosted else ""
+    name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " " + extra + " "
                         + ALIASES.get(g["slug"], "")).lower(), quote=True)
     plain = html.escape(g["title"], quote=True)
-    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}">
+    byline = (f'\n<p class="byline">by {author} <span aria-hidden="true">·</span> <b>{lic}</b></p>'
+              if hosted else "")
+    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{g["url"]}" aria-label="Play {title}">
 <img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
 <span class="ph" aria-hidden="true">{html.escape(g["title"][:1].upper())}</span>
 <span class="go" aria-hidden="true">▶</span>
 </a>
-<h3><a href="{g["url"]}">{title}</a></h3>
+<h3><a href="{g["url"]}">{title}</a></h3>{byline}
 </article>'''
 
 
 def main():
     rows = json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
     own = [g for g in rows if g["slug"] not in RETIRED]
+    ours = [g for g in own if g.get("own")]
+    hosted = [g for g in own if not g.get("own")]
     cats = [(k, label) for k, label in CATS if any(g["category"] == k for g in own)]
     chip_counts = {k: len([g for g in own if g["category"] == k]) for k, _ in cats}
     total = len(own)
@@ -118,36 +126,52 @@ def main():
 <span class="sp"><img src="/play/covers/{g['slug']}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180" onerror="this.style.display='none'"></span>
 <span class="st"><b>{html.escape(g['title'])}</b><em>{dict(CATS)[g['category']]} · ★ {g['score']:.1f}</em></span>
 </a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:6]))
-    sections = []
-    for k, label in cats:
-        # Strongest first: the best-rated game in a genre sits at the front of
-        # its row instead of wherever it happened to be imported.
-        group = sorted((g for g in own if g["category"] == k), key=lambda g: -g["score"])
-        sections.append(
-            f'<section class="group" data-cat="{k}">\n'
-            f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2></div>\n'
-            '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
+
+    def groups_for(items):
+        out = []
+        for k, label in cats:
+            group = sorted((g for g in items if g["category"] == k), key=lambda g: -g["score"])
+            if not group:
+                continue
+            # Strongest first: the best-rated game in a genre sits at the front
+            # of its row instead of wherever it happened to be imported.
+            out.append(
+                f'<section class="group" data-cat="{k}">\n'
+                f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2></div>\n'
+                '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
+        return "\n".join(out)
+
+    parts = (
+        f'<section class="part" id="our-games">\n'
+        f'<div class="part-head"><h2>Our games <span>made by MD Nexa</span></h2>'
+        f'<p>{len(ours)} games, our own code: no third-party assets and no licences to track.</p></div>\n'
+        + groups_for(ours) + '\n</section>\n\n'
+        f'<section class="part" id="hosted-games">\n'
+        f'<div class="part-head"><h2>Open-source games we host <span>by their own authors</span></h2>'
+        f'<p>{len(hosted)} open-source games, hosted here with the author name and licence under each tile. '
+        'They are not our code and they are not for sale.</p></div>\n'
+        + groups_for(hosted) + '\n</section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
                                "url": BASE + g["url"]} for i, g in enumerate(own)]}
-    # The counters sit after the first row of games, not in the hero: on a phone
+    # The counters sit after the two sections, not in the hero: on a phone
     # the first Play button then lands in the first screen, not a screen and a
     # half down.
     stats = (f'<div class="stats">\n'
-             f'<div class="stat"><b>{total}</b><span>games</span></div>\n'
+             f'<div class="stat"><b>{len(ours)}</b><span>our games</span></div>\n'
+             f'<div class="stat"><b>{len(hosted)}</b><span>hosted games</span></div>\n'
              f'<div class="stat"><b>{len(cats)}</b><span>genres</span></div>\n'
              f'<div class="stat"><b>0</b><span>installs</span></div>\n'
-             f'<div class="stat"><b>1</b><span>tap to play</span></div>\n'
              f'</div>')
-    body_sections = "\n\n".join(sections) + "\n\n" + stats
+    body_sections = parts + "\n\n" + stats
     page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
-                           genres=genre_row,
+                           genres=genre_row, own_total=len(ours), hosted_total=len(hosted),
                            sections=body_sections, spot=spot,
                            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
     (PLAY / "index.html").write_text(page, encoding="utf-8")
     (PLAY / "games.json").write_text(json.dumps(own, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("games:", total, "genres:", len(cats), "bytes:", len(page))
+    print("games:", total, "own:", len(ours), "hosted:", len(hosted), "genres:", len(cats), "bytes:", len(page))
     for k, _ in cats:
         print("  ", k, chip_counts[k])
 

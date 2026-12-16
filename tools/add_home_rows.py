@@ -28,13 +28,17 @@ WORDS = {
     "en": {
         "kicker": "Play now \u00b7 free \u00b7 no install",
         "head": "{n} games, one press away",
-        "rows": ["Popular this week", "New in the arcade", "More to try"],
+        "rows": ["Popular this week", "Our games \u00b7 made by MD Nexa", "Open-source games we host", "More to try"],
+        "links": ["All {n} games", "Our games", "Hosted games", ""],
+        "credit": "by {author} \u00b7 {license}",
         "all": "All {n} games",
     },
     "ar": {
         "kicker": "\u0627\u0644\u0639\u0628 \u0627\u0644\u0622\u0646 \u00b7 \u0645\u062c\u0627\u0646\u064a \u00b7 \u0628\u0644\u0627 \u062a\u062b\u0628\u064a\u062a",
         "head": "{n} \u0644\u0639\u0628\u0629 \u0639\u0644\u0649 \u0628\u0639\u062f \u0636\u063a\u0637\u0629",
-        "rows": ["\u0627\u0644\u0623\u0643\u062b\u0631 \u0644\u0639\u0628\u064b\u0627 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639", "\u062c\u062f\u064a\u062f \u0641\u064a \u0627\u0644\u0623\u0631\u0643\u064a\u062f", "\u062c\u0631\u0651\u0628 \u063a\u064a\u0631\u0647\u0627"],
+        "rows": ["\u0627\u0644\u0623\u0643\u062b\u0631 \u0644\u0639\u0628\u064b\u0627 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639", "\u0623\u0644\u0639\u0627\u0628\u0646\u0627 \u00b7 \u0645\u0646 \u062a\u0637\u0648\u064a\u0631 MD Nexa", "\u0623\u0644\u0639\u0627\u0628 \u0645\u0633\u062a\u0636\u0627\u0641\u0629 \u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0645\u0635\u062f\u0631", "\u062c\u0631\u0651\u0628 \u063a\u064a\u0631\u0647\u0627"],
+        "links": ["\u0643\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628 ({n})", "\u0623\u0644\u0639\u0627\u0628\u0646\u0627", "\u0627\u0644\u0645\u0633\u062a\u0636\u0627\u0641\u0629", ""],
+        "credit": "\u0628\u0648\u0627\u0633\u0637\u0629 {author} \u00b7 \u0631\u062e\u0635\u0629 {license}",
         "all": "\u0643\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628 ({n})",
     },
 }
@@ -55,6 +59,8 @@ CSS = """
 .hrows a.hr-tile:hover img,.hrows a.hr-tile:focus-visible img{transform:translateY(-3px);border-color:#4ed5ff}
 .hrows a.hr-tile span{display:block;margin-top:9px;font-size:13.5px;line-height:1.35;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrows a.hr-tile em{display:block;margin-top:2px;font-style:normal;font-size:11px;line-height:1.35;
+  color:#8fa0c4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){
   .hrows .hw{padding:0 16px}
   .hrows a.hr-tile,.hrows a.hr-tile img{width:138px}
@@ -78,24 +84,18 @@ NAMES_AR = arabic_names()
 
 
 def pick():
-    popular = sorted(GAMES, key=lambda g: (-float(g.get("score") or 0), g["slug"]))[:PER_ROW]
-    new = list(reversed(GAMES))[:PER_ROW]
-    try:
-        last_new = json.loads((ROOT / "arcade_games" / "hosted_extra.json").read_text(encoding="utf-8"))
-        names = {g["slug"] for g in last_new} if isinstance(last_new, list) else set()
-        if names:
-            new = ([g for g in GAMES if g["slug"] in names] +
-                   [g for g in reversed(GAMES) if g["slug"] not in names])[:PER_ROW]
-    except Exception:
-        pass
-    seen = {g["slug"] for g in popular}
+    rank = lambda g: (-float(g.get("score") or 0), g["slug"])
+    popular = sorted(GAMES, key=rank)[:PER_ROW]
+    ours_list = sorted((g for g in GAMES if g.get("own")), key=rank)[:PER_ROW]
+    hosted_list = sorted((g for g in GAMES if not g.get("own")), key=rank)[:PER_ROW]
+    seen = {g["slug"] for g in popular + ours_list + hosted_list}
     more = [g for g in GAMES[::7] if g["slug"] not in seen][:PER_ROW]
     if len(more) < PER_ROW:
         more += [g for g in GAMES[::5] if g["slug"] not in seen and g not in more][:PER_ROW - len(more)]
-    return [popular, new, more]
+    return [popular, ours_list, hosted_list, more]
 
 
-def tile(g, lang="en"):
+def tile(g, lang="en", credit=False):
     if lang == "ar" and g["slug"] in NAMES_AR:
         url = "/ar/play/%s/" % g["slug"]
         name = NAMES_AR[g["slug"]]
@@ -103,9 +103,14 @@ def tile(g, lang="en"):
         url = g["url"]
         name = g["title"]
     title = name.replace('"', "&quot;")
+    extra = ""
+    if credit and not g.get("own"):
+        extra = "<em>%s</em>" % WORDS[lang]["credit"].format(
+            author=(g.get("author") or "").replace("&", "&amp;").replace("<", "&lt;"),
+            license=(g.get("license") or "").replace("&", "&amp;").replace("<", "&lt;"))
     return ('<a class="hr-tile" href="%s"><img src="/play/covers/%s.jpg" alt="%s" loading="lazy" '
-            'decoding="async" width="336" height="336"><span>%s</span></a>'
-            % (url, g["slug"], title, name))
+            'decoding="async" width="336" height="336"><span>%s</span>%s</a>'
+            % (url, g["slug"], title, name, extra))
 
 
 def block(lang):
@@ -115,10 +120,12 @@ def block(lang):
            '<div class="hw">',
            '<p class="eyebrow" style="margin:8px 0 0"><i></i>%s</p>' % w["kicker"],
            '<h2 class="sec" style="margin:6px 0 0">%s</h2>' % w["head"].format(n=len(GAMES))]
+    links_to = ["/play/", "/play/#our-games", "/play/#hosted-games", ""]
     for i, r in enumerate(rows):
-        links = '<a href="/play/">%s</a>' % w["all"].format(n=len(GAMES)) if i == 0 else ""
-        out.append('<div class="hh"><h2>%s</h2>%s</div>' % (w["rows"][i], links))
-        out.append('<div class="hr">%s</div>' % "".join(tile(g, lang) for g in r))
+        label = w["links"][i].format(n=len(GAMES))
+        link = '<a href="%s">%s</a>' % (links_to[i], label) if label and links_to[i] else ""
+        out.append('<div class="hh"><h2>%s</h2>%s</div>' % (w["rows"][i], link))
+        out.append('<div class="hr">%s</div>' % "".join(tile(g, lang, credit=(i == 2)) for g in r))
     out += ["</div>", "</section>", END]
     return "\n".join(out)
 
