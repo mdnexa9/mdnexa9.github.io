@@ -135,7 +135,7 @@ def main():
     # the first Play button then lands in the first screen, not a screen and a
     # half down.
     stats = (f'<div class="stats">\n'
-             f'<div class="stat"><b>100+</b><span>games</span></div>\n'
+             f'<div class="stat"><b>{total}</b><span>games</span></div>\n'
              f'<div class="stat"><b>{len(cats)}</b><span>genres</span></div>\n'
              f'<div class="stat"><b>0</b><span>installs</span></div>\n'
              f'<div class="stat"><b>1</b><span>tap to play</span></div>\n'

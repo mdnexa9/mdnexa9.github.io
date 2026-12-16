@@ -111,7 +111,7 @@ EN = dict(
     faq_title="Questions",
     genres="Every genre",
     home="MD Nexa", arcade="Arcade", play="Play", other="English",
-    note="Picked by rating and by how quickly they get you playing. Every game runs from this site, and the few that come from open-source projects carry their license.",
+    note="Picked by rating and by how quickly they get you playing. Every game runs from this site. Our own games are made by MD Nexa; the open-source games we host carry their author and licence.",
 )
 
 ARtext = dict(
@@ -123,7 +123,7 @@ ARtext = dict(
     faq_title="أسئلة",
     genres="كل التصنيفات",
     home="MD Nexa", arcade="الأركيد", play="العب", other="English",
-    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة تعمل من هذا الموقع، والقليلة المأخوذة من مشاريع مفتوحة المصدر تحمل ترخيصها.",
+    note="اخترناها حسب التقييم وسرعة الدخول في اللعب. كل لعبة تعمل من هذا الموقع: ألعابنا من تطوير MD Nexa، والألعاب المستضافة من مشاريع مفتوحة المصدر تحمل اسم مؤلفها ورخصتها.",
 )
 
 
@@ -298,7 +298,7 @@ def page(lang, cat, rows_all, ar_names):
 <a href="{arcade}">{t['arcade']}</a><span>·</span><span>{esc(label)}</span></nav>
 
 <header class="hero">
-<p class="eyebrow"><i></i>{'ألعاب مجانية · من صنعنا' if lang == 'ar' else 'Free browser games · made here'}</p>
+<p class="eyebrow"><i></i>{'ألعاب مجانية · من تطويرنا ومستضافة' if lang == 'ar' else 'Free browser games · ours and hosted'}</p>
 <h1>{esc(label)}</h1>
 <p class="lead">{esc(intro)}</p>
 <div class="stats"><div class="stat"><b>{n}</b>{'لعبة' if lang == 'ar' else 'games'}</div>

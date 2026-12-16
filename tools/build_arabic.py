@@ -299,10 +299,10 @@ def index_page(rows):
                             "url": BASE + "/ar/play/" + g["slug"] + "/"}
                            for i, g in enumerate(rows)]},
     }]
-    title = "ألعاب مجانية في المتصفح — +100 لعبة بدون تحميل | MD Nexa"
-    desc = ("+100 لعبة مجانية تعمل في المتصفح مباشرة: ألغاز، سباقات، أكشن، دفاع عن أبراج، "
+    title = "ألعاب مجانية في المتصفح — %d لعبة بدون تحميل | MD Nexa" % total
+    desc = ("%d لعبة مجانية تعمل في المتصفح مباشرة: ألغاز، سباقات، أكشن، دفاع عن أبراج، "
             "ألعاب كلمات عربية وألعاب هادئة. بدون تحميل وبدون تسجيل، تعمل على الجوال "
-            "والكمبيوتر، وكل لعبة صفحة عربية خاصة بها.")
+            "والكمبيوتر، وكل لعبة صفحة عربية خاصة بها.") % total
     keywords = ("ألعاب مجانية, ألعاب أونلاين, ألعاب بدون تحميل, ألعاب جوال, ألعاب عربية, "
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
     week_script = '''
@@ -322,9 +322,9 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <nav><a href="/">الرئيسية</a><a href="/play/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <header class="hero">
-<p class="eyebrow"><i></i>ألعاب متصفح · من صنعنا</p>
-<h1>+100 لعبة.<br><span>بدون أي تحميل.</span></h1>
-<p class="lead">كل لعبة هنا مبنية عندنا وتعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
+<p class="eyebrow"><i></i>ألعاب متصفح · من تطويرنا ومستضافة</p>
+<h1>{total} لعبة.<br><span>بدون أي تحميل.</span></h1>
+<p class="lead">ألعاب من تطوير MD Nexa، وألعاب مختارة من مشاريع مفتوحة المصدر نستضيفها باسم مؤلفيها ورخصتها. كلها تعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
 افتح أي لعبة وتلعب في ثانية — على الجوال أو الكمبيوتر. الصفحات كلها بالعربية، وكل لعبة لها شرحها وطريقة لعبها.</p>
 <div class="cta"><a class="go" href="#games">ابدأ اللعب الآن</a><a class="alt" href="/ar/play/kalima/">جرّب لعبة الكلمات العربية</a></div>
 <div class="xp" data-xp></div>
@@ -344,7 +344,7 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <div id="list">{body}</div>
 <p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
 
-<p class="note"><b>كيف يعمل الأركيد.</b> كل لعبة هنا من تطوير MD Nexa وتُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
+<p class="note"><b>كيف يعمل الأركيد.</b> ألعابنا من تطوير MD Nexa، والألعاب المستضافة من مشاريع مفتوحة المصدر مكتوب عليها اسم مؤلفها ورخصتها. كل شيء يُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
 أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة، حتى لا تتفوق لعبة على أخرى لمجرد أنها تعطي أرقامًا أكبر.
 <br>النسخة الإنجليزية من القسم: <a href="/play/">/play/</a> — وألعابنا على <a href="/products/">صفحة التطبيقات</a>.</p>
 
@@ -396,6 +396,19 @@ def game_page(g, rows):
     slug = g["slug"]
     name, blurb, how = AR_GAMES[slug]
     genre = GENRES[g["category"]]
+    hosted = not g.get("own")
+    lic = g.get("license") or ""
+    author = g.get("author") or "Open source"
+    if hosted:
+        credit = ("%s لعبة %s من تطوير %s، مستضافة هنا برخصة %s وتعمل داخل المتصفح مباشرة من هذا الموقع."
+                  % (esc(name), esc(genre), esc(author), esc(lic)))
+        author_ld = {"@type": "Organization", "name": author}
+        if (g.get("repo") or "").startswith("http"):
+            author_ld["sameAs"] = g["repo"]
+    else:
+        credit = ("%s لعبة %s من تطوير MD Nexa، مبنية على قماش HTML5 وتعمل داخل المتصفح مباشرة بلا أي مكوّن خارجي."
+                  % (esc(name), esc(genre)))
+        author_ld = {"@type": "Organization", "name": "MD Nexa", "url": BASE + "/"}
     url = BASE + "/ar/play/" + slug + "/"
     play = BASE + "/play/" + slug + "/play/?lang=ar"
     en = BASE + "/play/" + slug + "/"
@@ -412,7 +425,7 @@ def game_page(g, rows):
         ("هل %s مجانية؟" % name,
          "نعم، مجانية بالكامل: لا تثبيت ولا حساب ولا إعلانات داخل اللعبة، وتعمل من المتصفح على الجوال والكمبيوتر." % ()),
         ("هل تعمل %s على الجوال؟" % name,
-         "نعم، اللعبة مبنية للمس ولوحة المفاتيح معًا، وتتسع شاشتها تلقائيًا لشاشة الهاتف."),
+         "نعم، تعمل من المتصفح على الجوال والكمبيوتر، وتتسع شاشتها تلقائيًا."),
         ("كيف ألعب %s؟" % name, how),
     ]
     ld = [
@@ -422,7 +435,7 @@ def game_page(g, rows):
          "gamePlatform": ["متصفح الويب", "متصفح الجوال"],
          "applicationCategory": "Game", "operatingSystem": "أي نظام",
          "playMode": "SinglePlayer",
-         "author": {"@type": "Organization", "name": "MD Nexa", "url": BASE + "/"},
+         "author": author_ld,
          "publisher": {"@type": "Organization", "name": "MD Nexa", "url": BASE + "/"},
          "image": BASE + "/play/covers/" + slug + ".jpg",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
@@ -458,7 +471,7 @@ def game_page(g, rows):
 <h1>{esc(name)}</h1>
 <p class="tagline">{esc(blurb)}</p>
 <div class="cta"><a class="btn" href="{play}">العب الآن <span>▶</span></a></div>
-<ul class="meta"><li>بدون تحميل</li><li>بدون حساب</li><li>جوال وكمبيوتر</li><li>تعمل دون اتصال بعد التحميل</li></ul>
+<ul class="meta"><li>بدون تحميل</li><li>بدون حساب</li><li>جوال وكمبيوتر</li><li>{'مستضافة برخصة ' + esc(lic) if hosted else 'من تطوير MD Nexa'}</li></ul>
 <div class="xp" data-xp></div>
 </div>
 </section>
@@ -469,13 +482,13 @@ def game_page(g, rows):
 <li><b>البداية:</b> اضغط «العب الآن» وستفتح اللعبة داخل الصفحة، ويظهر زر «خروج» في الأعلى للعودة إلى الأركيد في أي وقت.</li>
 <li><b>النقاط:</b> كل جولة تمنحك نقاطًا في حسابك داخل الموقع، وكلما تجاوزت أفضل نتيجة لك زادت النقاط. الحد اليومي لكل لعبة 250 نقطة حتى تبقى المنافسة عادلة.</li>
 </ul>
-<p>{esc(name)} لعبة {esc(genre)} من تطوير MD Nexa، مبنية على قماش HTML5 وتعمل داخل المتصفح مباشرة بلا أي مكوّن خارجي. إذا أعجبتك، جرّب لعبة أخرى من نفس التصنيف بالأسفل.</p>
+<p>{credit} إذا أعجبتك، جرّب لعبة أخرى من نفس التصنيف بالأسفل.</p>
 </section>
 
 <section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
 
 <section class="panel"><h2>ألعاب مشابهة</h2><div class="rel">{rel}</div>
-<p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية (+100) →</a></p>
+<p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية →</a></p>
 </section>
 
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/">الأركيد بالعربية</a> · <a href="/play/{slug}/">Read this page in English</a></footer>

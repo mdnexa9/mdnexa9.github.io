@@ -54,13 +54,33 @@ def main():
             fail(f"{slug}: no cover")
         if (PLAY / slug / "game").is_dir() and not (PLAY / slug / "game" / "index.html").exists():
             fail(f"{slug}: game folder without index.html")
-        if not r.get("own") and not (PLAY / slug / "game" / "LICENSE.txt").exists():
-            fail(f"{slug}: licensed game without LICENSE.txt")
+        if r.get("own"):
+            if r.get("license") != "MD Nexa" or r.get("author") != "MD Nexa":
+                fail(f"{slug}: own game must be licensed and authored as MD Nexa")
+        else:
+            if r.get("license") in (None, "", "MD Nexa"):
+                fail(f"{slug}: hosted game still has no real licence")
+            if r.get("author") in (None, "", "MD Nexa"):
+                fail(f"{slug}: hosted game still has no real author")
+            if not (r.get("repo") or ""):
+                fail(f"{slug}: hosted game without a source link")
+            game = PLAY / slug / "game"
+            lic_files = [f for f in game.iterdir()
+                         if f.is_file() and f.name.upper().startswith(("LICEN", "COPY"))] if game.is_dir() else []
+            if not lic_files:
+                fail(f"{slug}: hosted game without a licence file")
+
+    def stub(d):
+        p = PLAY / d
+        files = [f.name for f in p.iterdir()] if p.is_dir() else []
+        if files != ["index.html"] and sorted(files) != ["index.html", "play"]:
+            return False
+        return "noindex" in (p / "index.html").read_text(encoding="utf-8", errors="ignore")
 
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
         if d in {"covers", "launch-kit", "leaderboard"} or d.endswith("-games"):
             continue
-        if d not in slugs:
+        if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
 
     try:
@@ -94,7 +114,34 @@ def main():
                 if "noindex" in html and n >= 3:
                     fail(f"genre {slug}: noindex but has {n} games")
 
-    notes.append(f"{len(rows)} games, {len(locs)} sitemap urls")
+    # Every kept page must link only to games that still exist.
+    import sys as _sys
+    from genres import CATS as _CATS
+    genre_slugs = {v[0] for v in _CATS.values()}
+    static = {"leaderboard", "launch-kit", "covers"}
+    allowed = set(slugs) | genre_slugs | static
+    pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
+             PLAY / "index.html", AR / "index.html"]
+    pages += [PLAY / s / "index.html" for s in slugs] + [PLAY / s / "play" / "index.html" for s in slugs]
+    pages += [AR / s / "index.html" for s in slugs]
+    pages += [PLAY / g / "index.html" for g in genre_slugs if (PLAY / g / "index.html").exists()]
+    pages += [AR / g / "index.html" for g in genre_slugs if (AR / g / "index.html").exists()]
+    link_re = re.compile(r'(?:href|src)="(?:https://mdnexa\.online)?(?:/ar)?/play/([a-z0-9-]+)/')
+    bad_links = {}
+    for p in pages:
+        if not p.exists():
+            continue
+        if p.parent.name in slugs and p.parent.parent.name == "play" and not p.name == "index.html":
+            continue
+        for m in link_re.finditer(p.read_text(encoding="utf-8", errors="ignore")):
+            s = m.group(1)
+            if s not in allowed:
+                bad_links.setdefault(s, set()).add(str(p.relative_to(ROOT)))
+    for s, where in sorted(bad_links.items()):
+        fail(f"link to missing game {s} in {len(where)} page(s), e.g. {sorted(where)[0]}")
+
+    notes.append(f"{len(rows)} games ({sum(1 for r in rows if r.get('own'))} own, "
+                 f"{sum(1 for r in rows if not r.get('own'))} hosted), {len(locs)} sitemap urls")
     for line in notes:
         print("NOTE", line)
     for line in fails:
