@@ -49,7 +49,7 @@ CSS = """
 .hrows .hh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:22px 0 12px}
 .hrows .hh h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em;color:#eef1f9}
 .hrows .hh a{font-size:13px;color:#8fa0ff;white-space:nowrap;text-decoration:none}
-.hrows .hr{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;
+.hrows .hr{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
   scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:none;-ms-overflow-style:none}
 .hrows .hr::-webkit-scrollbar{display:none}
 .hrows a.hr-tile{flex:0 0 auto;width:168px;scroll-snap-align:start;text-align:center;

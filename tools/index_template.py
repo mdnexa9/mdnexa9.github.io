@@ -228,6 +228,64 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 .part-head p{{font-size:12px}}
 @media(max-width:620px){{.part-head{{padding:10px 12px}}.part-head h2{{font-size:16px}}.part-head h2 span{{display:block;margin:2px 0 0;font-size:11px}}.card .byline{{font-size:10px}}}}
 @media(hover:none){{.card .go{{display:none}}}}
+
+/* Compact layout pass: two dense sections, tight gaps, no dead air. */
+.wrap{{display:block;max-width:1180px;margin:0 auto;padding:22px 22px 60px}}
+.top{{margin:0 0 16px}}
+.hero{{padding:20px 24px;border-radius:20px;margin:0 0 16px}}
+.hero .eyebrow{{font-size:10.5px;letter-spacing:.16em;margin:0 0 8px;line-height:1.6}}
+h1{{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.08}}
+.hero .cta{{margin:14px 0 0}}
+.hero .cta a{{padding:9px 18px;font-size:13px}}
+.week{{margin:0 0 10px;padding:11px 14px;border-radius:15px}}
+.spot-row{{margin:0 0 2px;padding:4px 0 10px}}
+.spot{{width:192px;padding:8px 10px 8px 8px;border-radius:13px}}
+.tools{{margin:0 -22px 2px;padding:12px 22px 10px}}
+.search input{{padding:11px 15px;font-size:14.5px;border-radius:12px}}
+.chips{{padding:8px 0 0}}
+.chip{{padding:7px 13px;font-size:12.5px}}
+.gl{{padding:7px 0 0}}
+.part{{margin:22px 0 0}}
+.part-head{{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important}}
+.part-head h2{{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2}}
+.part-head h2 span{{margin:0;font-size:11px;font-weight:650;letter-spacing:.02em;color:#9fb4e6;background:rgba(78,213,255,.09);border:1px solid rgba(78,213,255,.24);padding:3px 9px;border-radius:999px;vertical-align:middle}}
+.part-head p{{margin:0 0 0 auto;font-size:12px;line-height:1.6;color:#8590ad;text-align:end;max-width:56ch}}
+.part .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;overflow:visible;padding:0;scroll-snap-type:none}}
+.part .card{{flex:none;width:auto;min-width:0;scroll-snap-align:none}}
+.part .cover{{border-radius:13px}}
+.part .card h3{{padding:7px 1px 0;font-size:13.5px;line-height:1.3}}
+.part .card .byline{{margin:2px 1px 0;font-size:10.5px;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.stats{{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}}
+.stat{{padding:8px 13px;min-width:0;flex:0 0 auto}}
+.stat b{{font-size:17px}}
+.stat span{{font-size:9.5px}}
+.note{{margin:22px 0 0}}
+footer{{margin-top:24px}}
+@media(max-width:980px){{.part-head p{{margin:0;flex-basis:100%;text-align:start;max-width:none}}}}
+@media(max-width:760px){{
+ .wrap{{padding:15px 13px 48px}}
+ .top{{margin:0 0 12px}}
+ .hero{{padding:15px 16px;border-radius:16px;margin:0 0 12px}}
+ .hero .eyebrow{{font-size:9.5px;letter-spacing:.11em;margin-bottom:6px}}
+ h1{{font-size:25px!important}}
+ .hero .cta{{margin-top:11px}} .hero .cta a{{padding:8px 14px;font-size:12.5px}}
+ .week{{margin:0 0 8px;padding:10px 12px}}
+ .spot-row{{display:none}}
+ .tools{{margin:0 -13px 0;padding:10px 13px 8px}}
+ .search input{{padding:10px 13px;font-size:14px}}
+ .chip{{padding:6px 11px;font-size:12px}}
+ .part{{margin:18px 0 0}}
+ .part-head{{padding:0 0 8px;margin:0 0 11px;gap:6px 8px}}
+ .part-head h2{{font-size:17px}}
+ .part-head h2 span{{font-size:10px;padding:2px 7px}}
+ .part-head p{{margin:0;font-size:11.5px;line-height:1.65;flex-basis:100%}}
+ .part .grid{{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
+ .part .card h3{{padding:6px 1px 0;font-size:12px;line-height:1.3;white-space:nowrap}}
+ .part .card .byline{{margin:1px 1px 0;font-size:9.5px;line-height:1.4}}
+ .stats{{display:none}}
+ .note{{margin-top:18px;padding:13px 14px;font-size:12.5px}}
+ footer{{margin-top:20px}}
+}}
 </style>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -236,12 +294,9 @@ h1{{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}}
 <div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
 
 <header class="hero">
-<div class="hero-art" aria-hidden="true"><img src="/play/covers/littlecity.jpg" alt="" width="132" height="172"><img src="/play/covers/cinderwatch.jpg" alt="" width="132" height="172"><img src="/play/covers/rainline.jpg" alt="" width="132" height="172"></div>
-<p class="eyebrow"><i></i>Browser games · our own studio games plus open-source games we host</p>
-<h1>{total} games.<br><span>Zero installs.</span></h1>
-<p class="lead">{own_total} games made by MD Nexa, plus {hosted_total} selected open-source games we host with their author and licence. Nothing is embedded from another site: no downloads, no account, no ads inside the game. Open one and it is playing before your coffee cools — on a phone or on a desktop.</p>
-<div class="cta"><a class="go" href="#games">Play something now</a><a class="alt" href="/play/leaderboard/">This week's champions</a></div>
-<div class="xp" data-xp></div>
+<p class="eyebrow"><i></i>Browser games · free · no install</p>
+<h1>{total} games. <span>Zero installs.</span></h1>
+<div class="cta"><a class="go" href="#our-games">Play something now</a><a class="alt" href="#hosted-games">Open-source games</a></div>
 </header>
 
 <section class="week" id="week" aria-labelledby="week-h">

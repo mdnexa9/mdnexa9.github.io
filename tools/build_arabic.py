@@ -208,6 +208,70 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .faq p{margin:0 0 12px;color:#b6b1d6}
 .faq b{color:#fff;display:block}
 @media(max-width:760px){.hero-game{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.d{display:none}.wrap{padding:18px 14px 54px}.tools{margin-inline:-14px;padding-inline:14px}}
+
+/* Compact layout pass: two dense sections, tight gaps, no dead air. */
+.wrap{display:block;max-width:1180px;margin:0 auto;padding:22px 22px 60px}
+.top{margin:0 0 16px}
+.hero{padding:20px 24px;border-radius:20px;margin:0 0 16px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.08em;margin:0 0 8px;line-height:1.6}
+h1{font-size:clamp(24px,4vw,38px)!important;margin:0!important;line-height:1.2}
+.hero .cta{margin:14px 0 0}
+.hero .cta a{padding:9px 18px;font-size:13px}
+.week{margin:0 0 10px;padding:11px 14px;border-radius:15px}
+.week+.tools{margin-top:0}
+.tools{margin:0 -22px 2px;padding:12px 22px 10px}
+.search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
+.chips{padding:8px 0 0}
+.chip{padding:7px 13px;font-size:12.5px}
+.gl{padding:7px 0 0}
+.part{margin:22px 0 0}
+.part-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important}
+.part-head h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.part-head h2 span{margin:0;font-size:11px;font-weight:650;color:#9fb4e6;background:rgba(78,213,255,.09);border:1px solid rgba(78,213,255,.24);padding:3px 9px;border-radius:999px;vertical-align:middle}
+.part-head p{margin:0 0 0 auto;font-size:12px;line-height:1.7;color:#8590ad;text-align:start;max-width:56ch}
+.part .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;overflow:visible;padding:0;scroll-snap-type:none}
+.part .card{flex:none;width:auto;min-width:0;scroll-snap-align:none}
+.part .cover{border-radius:13px}
+.part .card .body{padding:9px 10px 10px;gap:3px}
+.part .card h3{font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .kind{font-size:9.5px}
+.part .card .byline{font-size:10.5px;line-height:1.5;margin:0 0 4px}
+.part .card .d{display:none}
+.part .card .playline{font-size:11px;padding-top:4px}
+.part .card .cover .rate{font-size:9.5px;padding:3px 7px;top:7px;inset-inline-end:7px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;justify-content:center}
+.stat{padding:8px 13px;min-width:0;flex:0 0 auto}
+.stat b{font-size:17px}
+.stat span{font-size:9.5px}
+.note{margin:22px 0 0}
+footer{margin-top:24px}
+@media(max-width:980px){.part-head p{margin:0;flex-basis:100%;max-width:none}}
+@media(max-width:760px){
+ .wrap{padding:15px 13px 48px}
+ .top{margin:0 0 12px}
+ .hero{padding:15px 16px;border-radius:16px;margin:0 0 12px}
+ .hero .eyebrow{font-size:9.5px;margin-bottom:6px}
+ h1{font-size:25px!important}
+ .hero .cta{margin-top:11px} .hero .cta a{padding:8px 14px;font-size:12.5px}
+ .week{margin:0 0 8px;padding:10px 12px}
+ .tools{margin:0 -13px 0;padding:10px 13px 8px}
+ .search input{padding:10px 13px;font-size:14px}
+ .chip{padding:6px 11px;font-size:12px}
+ .part{margin:18px 0 0}
+ .part-head{padding:0 0 8px;margin:0 0 11px;gap:6px 8px}
+ .part-head h2{font-size:17px}
+ .part-head h2 span{font-size:10px;padding:2px 7px}
+ .part-head p{margin:0;font-size:11.5px;line-height:1.7;flex-basis:100%}
+ .part .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .part .card{width:auto}
+ .part .card h3{font-size:11.5px;line-height:1.35}
+ .part .card .kind{display:none}
+ .part .card .byline{font-size:9.5px;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .part .card .playline{display:none}
+ .stats{display:none}
+ .note{margin-top:18px;padding:13px 14px;font-size:12.5px}
+ footer{margin-top:20px}
+}
 """.replace("__FONT__", FONT)
 
 
@@ -290,17 +354,9 @@ def index_page(rows):
              '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
              '</div>') % (len(ours), len(hosted), len(cats))
 
-    def groups_for(items):
-        out = []
-        for k in cats:
-            group = sorted((g for g in items if g["category"] == k), key=lambda g: -g["score"])
-            if not group:
-                continue
-            out.append(
-                '<section class="group" data-cat="%s"><div class="group-head"><h2><a href="/ar/play/%s/">%s</a></h2>'
-                '</div><div class="grid">%s</div></section>'
-                % (k, GENRE_CATS[k][0], GENRES[k], "".join(card(g) for g in group)))
-        return "".join(out)
+    def grid_for(items):
+        group = sorted(items, key=lambda g: -g["score"])
+        return '<div class="grid">%s</div>' % "".join(card(g) for g in group)
 
     parts = (
         '<section class="part" id="our-games">'
@@ -311,7 +367,7 @@ def index_page(rows):
         '<div class="part-head"><h2>ألعاب مستضافة <span>من مشاريع مفتوحة المصدر</span></h2>'
         '<p>%d لعبة مفتوحة المصدر نستضيفها هنا، وتحت كل بلاطة اسم مؤلفها ورخصتها. هي ليست من كودنا وليست للبيع.</p></div>'
         '%s</section>'
-    ) % (len(ours), groups_for(ours), len(hosted), groups_for(hosted))
+    ) % (len(ours), grid_for(ours), len(hosted), grid_for(hosted))
     body = parts + stats
     genre_row = "".join(
         '<a href="/ar/play/%s/">%s</a>'
@@ -356,12 +412,9 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <nav><a href="/">الرئيسية</a><a href="/play/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <header class="hero">
-<p class="eyebrow"><i></i>ألعاب متصفح · من تطويرنا ومستضافة</p>
-<h1>{total} لعبة.<br><span>بدون أي تحميل.</span></h1>
-<p class="lead">{len(ours)} لعبة من تطوير MD Nexa، و{len(hosted)} لعبة مختارة من مشاريع مفتوحة المصدر نستضيفها باسم مؤلفيها ورخصتها. كلها تعمل من الموقع مباشرة: لا تثبيت، ولا حساب، ولا إعلانات داخل اللعبة.
-افتح أي لعبة وتلعب في ثانية — على الجوال أو الكمبيوتر. الصفحات كلها بالعربية، وكل لعبة لها شرحها وطريقة لعبها.</p>
-<div class="cta"><a class="go" href="#games">ابدأ اللعب الآن</a><a class="alt" href="/ar/play/kalima/">جرّب لعبة الكلمات العربية</a></div>
-<div class="xp" data-xp></div>
+<p class="eyebrow"><i></i>ألعاب متصفح · مجانية · بلا تثبيت</p>
+<h1>{total} لعبة. <span>بلا أي تحميل.</span></h1>
+<div class="cta"><a class="go" href="#our-games">ابدأ اللعب الآن</a><a class="alt" href="#hosted-games">ألعاب مستضافة</a></div>
 </header>
 
 

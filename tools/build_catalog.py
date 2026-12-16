@@ -127,30 +127,20 @@ def main():
 <span class="st"><b>{html.escape(g['title'])}</b><em>{dict(CATS)[g['category']]} · ★ {g['score']:.1f}</em></span>
 </a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:6]))
 
-    def groups_for(items):
-        out = []
-        for k, label in cats:
-            group = sorted((g for g in items if g["category"] == k), key=lambda g: -g["score"])
-            if not group:
-                continue
-            # Strongest first: the best-rated game in a genre sits at the front
-            # of its row instead of wherever it happened to be imported.
-            out.append(
-                f'<section class="group" data-cat="{k}">\n'
-                f'<div class="group-head"><h2><a href="/play/{GENRE_CATS[k][0]}/">{label}</a></h2></div>\n'
-                '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>\n</section>")
-        return "\n".join(out)
+    def grid_for(items):
+        group = sorted(items, key=lambda g: -g["score"])
+        return '<div class="grid">\n' + "\n".join(card(g) for g in group) + "\n</div>"
 
     parts = (
         f'<section class="part" id="our-games">\n'
         f'<div class="part-head"><h2>Our games <span>made by MD Nexa</span></h2>'
         f'<p>{len(ours)} games, our own code: no third-party assets and no licences to track.</p></div>\n'
-        + groups_for(ours) + '\n</section>\n\n'
+        + grid_for(ours) + '\n</section>\n\n'
         f'<section class="part" id="hosted-games">\n'
         f'<div class="part-head"><h2>Open-source games we host <span>by their own authors</span></h2>'
         f'<p>{len(hosted)} open-source games, hosted here with the author name and licence under each tile. '
         'They are not our code and they are not for sale.</p></div>\n'
-        + groups_for(hosted) + '\n</section>')
+        + grid_for(hosted) + '\n</section>')
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "MD Nexa Arcade",
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
