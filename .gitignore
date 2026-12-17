@@ -3,6 +3,10 @@ arcade_games/__pycache__/
 
 # Holds account passwords; keep it out of the public repo.
 .product-source/accounts.md
+.product-source/MD-NEXA-STATUS-AND-PASSWORDS-*.md
+.product-source/builds/
+.product-source/crazygames/
+.product-source/echo/
 
 # Signing key and its password file live only in the private repo mdnexa-play-keys.
 .product-source/builds/keystore.jks
@@ -16,3 +20,4 @@ arcade_games/__pycache__/
 .product-source/android/app/build/
 
 .toolchain/
+.product-source/id/
