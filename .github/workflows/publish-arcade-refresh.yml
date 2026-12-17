@@ -32,8 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSL --retry 5 --retry-delay 3 --max-time 600 -o /tmp/arcade-update.tgz \
-            "https://filebin.net/mdn-arcade-20261217-pub/arcade-update.tgz"
-          echo "1eb951a25dd21b652072ba3f806da67ec42787a32bb42f528931e5ec92a90c85  /tmp/arcade-update.tgz" | sha256sum -c -
+            "https://filebin.net/mdn-arcade-20261217-pub/arcade-update2.tgz"
+          echo "e608033af64c93bd57f5521cdee50b1b429a108674de7d5febbeb76fde2943ba  /tmp/arcade-update.tgz" | sha256sum -c -
           tar xzf /tmp/arcade-update.tgz -C .
           rm -f .github/workflows/publish-arcade-refresh.yml
 
