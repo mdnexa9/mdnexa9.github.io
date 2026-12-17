@@ -1,0 +1,92 @@
+name: Publish arcade refresh
+
+# Applies the locally built arcade refresh bundle, rebuilds every generated
+# page with the updated templates, checks the result and commits it. The
+# workflow deletes itself in the same commit, so it runs once.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-arcade-refresh
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and verify the bundle
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 5 --retry-delay 3 --max-time 600 -o /tmp/arcade-update.tgz \
+            "https://filebin.net/mdn-arcade-20261217-pub/arcade-update.tgz"
+          echo "1eb951a25dd21b652072ba3f806da67ec42787a32bb42f528931e5ec92a90c85  /tmp/arcade-update.tgz" | sha256sum -c -
+          tar xzf /tmp/arcade-update.tgz -C .
+          rm -f .github/workflows/publish-arcade-refresh.yml
+
+      - name: Build all arcade pages
+        run: |
+          set -euo pipefail
+          python3 arcade_games/build_hosted.py
+          python3 tools/build_catalog.py
+          python3 arcade_games/build_all.py
+          python3 tools/build_arabic.py
+          python3 tools/build_genres.py
+          python3 tools/build_games_sitemap.py
+          python3 tools/add_home_rows.py
+          python3 tools/fix_counts.py
+
+      - name: Verify before committing
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          rows = json.loads(pathlib.Path('play/games.json').read_text(encoding='utf-8'))
+          slugs = {g['slug'] for g in rows}
+          assert len(rows) == 78, len(rows)
+          for slug in ('tiny-planet', 'level-liar', 'echo-survivors', 'echo-cosmos'):
+              assert slug in slugs, slug
+              assert pathlib.Path('play/%s/game/index.html' % slug).exists(), slug
+              assert pathlib.Path('play/%s/index.html' % slug).exists(), slug
+              assert pathlib.Path('play/%s/play/index.html' % slug).exists(), slug
+              assert pathlib.Path('ar/play/%s/index.html' % slug).exists(), slug
+              assert pathlib.Path('play/covers/%s.jpg' % slug).exists(), slug
+          for page in ('play/index.html', 'ar/play/index.html', 'index.html', 'ar/index.html',
+                       'play/tiny-planet/index.html', 'play/prism-reaper/index.html'):
+              text = pathlib.Path(page).read_text(encoding='utf-8')
+              assert 'arcade-theme.css' in text, page
+              assert 'GTM-T6RJDZLR' in text, page
+          assert 'play/api.js' in pathlib.Path('play/index.html').read_text(encoding='utf-8')
+          assert 'New in the arcade' in pathlib.Path('index.html').read_text(encoding='utf-8')
+          print('checks ok:', len(rows), 'games')
+          PY
+          python3 tools/audit.py --strict
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Arcade: 4 new MD Nexa games, shared arcade theme, stronger home, search and API fixes"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || { git rebase --abort || true; }
+            sleep $((i * 5))
+          done
+          echo "could not push" >&2
+          exit 1
