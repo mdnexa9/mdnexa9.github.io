@@ -205,13 +205,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "shapez", "url": "https://mdnexa.online/play/shapez/", "description": "shapez is the open-source factory game: extract shapes, cut them, rotate them, paint them and merge them on belts until the delivery hub gets what it asks for. Free in the browser, no install, no account.", "genre": ["Strategy", "Puzzle"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/shapez.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the full game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for the open-source version. This build has the levels, the buildings, the wires and the blueprint system; the Steam-only demo content and the paid extras are not part of the open-source build."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The game saves in this browser. Signing in is only used on the official site for cloud saves, and it is not needed here."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Not well. The interface needs a mouse and a keyboard, and the game asks for the screen in landscape. Play it on a computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "tobspr Games wrote shapez and released the source under the GPL-3.0. We build it from their repository with its own build script and serve the result from this site; the licence and the source tree are in the game folder."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Arcade", "item": "https://mdnexa.online/play/"}, {"@type": "ListItem", "position": 3, "name": "shapez", "item": "https://mdnexa.online/play/shapez/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to play shapez", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Step 1", "text": "Place the extractor first. Open the building bar at the bottom, pick the extractor and drop it on a shape patch. It only works on a shape it can reach."}, {"@type": "HowToStep", "position": 2, "name": "Step 2", "text": "Connect with belts. Drag belts from the extractor to the hub. A belt that stops short moves nothing, so follow the arrows."}, {"@type": "HowToStep", "position": 3, "name": "Step 3", "text": "Read the order. The hub shows the shape it wants and how many. Cut, rotate, paint and merge until your line makes exactly that shape."}, {"@type": "HowToStep", "position": 4, "name": "Step 4", "text": "Build small, then copy. Make one working line, then copy it with the blueprint tool instead of rebuilding it by hand."}]}</script>
 <script src="/assets/track.js" defer></script>
 </head>
-<body style="--a:#4ecdc4;--b:#2b4a5e">
+<body class="arcade arcade-game" style="--a:#4ecdc4;--b:#2b4a5e">
 <header class="top">
   <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
   <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/shapez/" hreflang="ar" lang="ar">بالعربية</a></nav>
@@ -307,6 +308,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   · <a href="/ar/play/shapez/" hreflang="ar" lang="ar">العب shapez بالعربية</a>
 </footer>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>

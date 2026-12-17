@@ -102,12 +102,13 @@ footer a{color:#9fb0ff}
 
 <footer>Made by <a href="/">MD Nexa</a> · <a href="/play/">back to the arcade</a> · <a href="/products/">all products</a></footer>
 </main>
+<script src="/play/api.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
 <script>
 (function(){
 var rows=document.getElementById('rows'),state=document.getElementById('state'),meName=document.getElementById('me-name'),meEdit=document.getElementById('me-edit'),tabs=[].slice.call(document.querySelectorAll('.tab'));
-var titles={},days=7,API='https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+var titles={},days=7,API=(window.MDNAPI&&window.MDNAPI.base)||'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
 fetch('/play/games.json').then(function(r){return r.json();}).then(function(list){
   (list||[]).forEach(function(g){titles[g.slug]=g.title;});
 }).catch(function(){});

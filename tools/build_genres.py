@@ -149,7 +149,7 @@ def head(lang, *, title, desc, keywords, canonical, alts, ld, indexable):
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -163,11 +163,14 @@ def head(lang, *, title, desc, keywords, canonical, alts, ld, indexable):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{BASE}/assets/og-card-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/og-card-v4.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <style>{CSS.replace('__FONT__', ARtext['font'] if lang == 'ar' else EN['font'])}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 {blocks}
+<script src="/play/api.js"></script>
+<script src="/assets/track.js" defer></script>
 </head>"""
 
 
@@ -289,7 +292,7 @@ def page(lang, cat, rows_all, ar_names):
         for i, g in enumerate(picks))
     cross_label = "العربية" if lang == "en" else "English"
     cross_lang = "ar" if lang == "en" else "en"
-    out.append(f"""<body>
+    out.append(f"""<body class="arcade arcade-genre">
 <main class="wrap">
 <div class="top"><a class="brand" href="{arcade}" title="Back to the arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
 <nav><a href="{arcade}">{t['arcade']}</a><a href="/play/leaderboard/">{'لوحة الصدارة' if lang == 'ar' else 'Leaderboard'}</a>

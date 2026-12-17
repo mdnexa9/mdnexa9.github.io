@@ -78,6 +78,10 @@ ALIASES = {
     "bitburner": "hacking coding idle hacker",
     "openttd": "transport tycoon trains transport openttd",
     "unciv": "civilization civ strategy turn based",
+    "tiny-planet": "tiny planet planet runner sphere 3d tiny planet",
+    "level-liar": "level devil trap troll liar fake floor 100 rooms trap",
+    "echo-survivors": "echo survivors survival neon arena shooter auto fire swarm",
+    "echo-cosmos": "echo cosmos planet merge suika drop jar sun",
 }
 
 
@@ -92,7 +96,7 @@ def card(g):
     name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " " + extra + " "
                         + ALIASES.get(g["slug"], "")).lower(), quote=True)
     plain = html.escape(g["title"], quote=True)
-    byline = (f'\n<p class="byline"><span class="ba">by {author}</span> <b class="bl">{lic}</b></p>'
+    byline = (f'\n<p class="byline" title="by {author} · {lic}"><span class="ba">by {author}</span> <b class="bl">{lic}</b></p>'
               if hosted else "")
     return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{g["url"]}" aria-label="Play {title}">

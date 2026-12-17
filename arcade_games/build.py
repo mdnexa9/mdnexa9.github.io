@@ -305,7 +305,7 @@ def render(g):
     landing = f'''<!doctype html>
 <html{lang_attr}>
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{g['meta_title']}</title>
 <meta name="description" content="{g['desc']}">
@@ -332,13 +332,14 @@ def render(g):
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{CSS}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 <script type="application/ld+json">{game_json}</script>
 <script type="application/ld+json">{faq_json}</script>
 <script type="application/ld+json">{crumb_json}</script>
 <script type="application/ld+json">{howto_json}</script>
 {hit}
 </head>
-<body style="{body_style}">
+<body class="arcade arcade-game" style="{body_style}">
 <header class="top">
   <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
   <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/{slug}/" hreflang="ar" lang="ar">بالعربية</a></nav>
@@ -421,6 +422,7 @@ def render(g):
   · <a href="/ar/play/{slug}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
@@ -431,7 +433,7 @@ def render(g):
     play = f'''<!doctype html>
 <html{lang_attr}>
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>{name} — play | MD Nexa</title>
 <meta name="description" content="{g['desc']}">
@@ -442,12 +444,14 @@ def render(g):
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
 <meta property="og:url" content="{play_url}">
-<meta property="og:image" content="{COVER % slug}">
+<meta property="og:image" content="{COVER % slug}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{COVER % slug}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{CSS}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
+<script src="/assets/track.js" defer></script>
 </head>
-<body class="playbody" style="{body_style}">
+<body class="playbody arcade" style="{body_style}">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
@@ -476,6 +480,7 @@ def render(g):
   <p class="phint">{g['hint']}</p>
 </div>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>

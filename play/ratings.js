@@ -11,7 +11,7 @@
  */
 (function () {
   'use strict';
-  var API = 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+  var API = (window.MDNAPI && window.MDNAPI.base) || 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
   var VKEY = 'mdn:vid';
 
   function ls(k, v) {

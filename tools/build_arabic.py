@@ -47,6 +47,10 @@ AR_ALIAS = {
     "2048": "٢٠٤٨ دمج أرقام",
     "bubble-shooter": "فقاعات",
     "classic-pool": "بلياردو بليارد",
+    "tiny-planet": "تني بلانيت كوكب صغير جري كرة ارضية",
+    "level-liar": "ليفل ليير المستوى الكاذب فخاخ فخ غرف",
+    "echo-survivors": "ايكو الناجون نجاة بقاء نييون",
+    "echo-cosmos": "ايكو الكون كواكب دمج كون مرطبان",
 }
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
@@ -251,10 +255,10 @@ h1 span{margin-inline-start:.22em}
 .part .card h3{font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .part .card .kind{font-size:9.5px}
 .part .card .byline{font-size:10.5px;line-height:1.5;margin:2px 0 3px;display:block;overflow:visible}
-.part .card .byline .ba{display:block;color:#9fb0d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .byline .ba{display:-webkit-box;color:#aebbd7;white-space:normal;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45;font-size:12px}
 .part .card .byline .bl{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
 .part .card .d{display:none}
-.part .card .playline{font-size:11px;padding-top:4px}
+.part .card .playline{font-size:12.5px;padding-top:5px}
 .part .card .cover .rate{font-size:9.5px;padding:3px 7px;top:7px;inset-inline-end:7px}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;justify-content:center}
 .stat{padding:8px 13px;min-width:0;flex:0 0 auto}
@@ -292,8 +296,8 @@ footer{margin-top:24px}
  .part .card h3{font-size:11.5px;line-height:1.35}
  .part .card .kind{display:none}
  .part .card .byline{font-size:9.5px;line-height:1.4;margin:1px 0 2px}
- .part .card .byline .ba{font-size:9px}
- .part .card .byline .bl{margin-top:1px;font-size:8px;padding:0 5px}
+ .part .card .byline .ba{font-size:11.5px}
+ .part .card .byline .bl{margin-top:2px;font-size:11.5px;padding:1px 8px}
  .part .card .playline{display:none}
  .stats{display:none}
  .note{margin-top:18px;padding:13px 14px;font-size:12.5px}
@@ -332,8 +336,8 @@ h1 span{margin-inline-start:.15em}
 .part .card h3{padding-top:8px;font-size:15.5px;line-height:1.5;color:#f0f4fc}
 .part .card .kind{font-size:12px;color:#8fb8ff}
 .part .card .byline{margin:4px 1px 0;font-size:12.5px;line-height:1.65;color:#a9b5d2}
-.part .card .byline .ba{font-size:12.5px;color:#a9b5d2}
-.part .card .byline .bl{margin-top:3px;font-size:11px;line-height:1.7;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}
+.part .card .byline .ba{font-size:12px;color:#aebbd7}
+.part .card .byline .bl{margin-top:3px;font-size:12px;line-height:1.65;padding:2px 9px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}
 .part .card .cover .rate{font-size:11px;padding:3px 8px;top:8px;inset-inline-end:8px}
 .part .card .playline{font-size:12.5px;padding-top:5px}
 .note{font-size:14.5px;line-height:1.85;color:#a7b2ce}
@@ -371,8 +375,8 @@ footer a{color:#a8b8ff}
  .part .card h3{font-size:14.5px;line-height:1.5;padding-top:7px}
  .part .card .kind{display:none}
  .part .card .byline{margin:3px 0 0;font-size:12px;line-height:1.6}
- .part .card .byline .ba{font-size:12px}
- .part .card .byline .bl{font-size:10.5px;line-height:1.65;padding:1px 7px}
+ .part .card .byline .ba{font-size:11.5px}
+ .part .card .byline .bl{font-size:11.5px;line-height:1.6;padding:1px 8px}
  .part .card .cover .rate{font-size:10.5px}
  .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.8}
  footer{margin-top:22px;font-size:13.5px}
@@ -417,14 +421,17 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{image}">
+<meta property="og:image" content="{image}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if image.endswith('og-card-v4.jpg') else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{image}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <style>{CSS}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 {blocks}
-<script src="/assets/track.js" defer></script></head>"""
+<script src="/assets/track.js" defer></script>
+<script src="/play/api.js"></script></head>"""
 
 
 def index_page(rows):
@@ -444,8 +451,8 @@ def index_page(rows):
         alias = ALIASES.get(g['slug'], '') + ' ' + AR_ALIAS.get(g['slug'], '')
         byline = ''
         if not g.get('own'):
-            byline = ('<p class="byline"><span class="ba">بواسطة %s</span> <b class="bl">رخصة %s</b></p>'
-                      % (esc(g.get('author') or ''), esc(g.get('license') or '')))
+            byline = ('<p class="byline" title="بواسطة %s — رخصة %s"><span class="ba">بواسطة %s</span> <b class="bl">رخصة %s</b></p>'
+                      % (esc(g.get('author') or ''), esc(g.get('license') or ''), esc(g.get('author') or ''), esc(g.get('license') or '')))
             alias += ' ' + (g.get('author') or '') + ' ' + (g.get('license') or '')
         return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
 <a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
@@ -502,16 +509,15 @@ def index_page(rows):
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
     week_script = '''
 <script>
-(function(){var box=document.getElementById('week-rows'),API='https://md-nexa-arcade-api-ogvayp-preview.freebuff.site',medals=['🥇','🥈','🥉'];
-fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function(j){var rows=(j&&j.players)||[];if(!rows.length)throw new Error('empty');box.innerHTML='';rows.forEach(function(p,i){var a=document.createElement('a');a.className='wrow';a.href='/play/leaderboard/';a.innerHTML='<span class="m">'+(medals[i]||(i+1))+'</span><span class="nm"></span><span class="pt"></span>';a.querySelector('.nm').textContent=p.name||'لاعب';a.querySelector('.pt').textContent=Number(p.total).toLocaleString('en-US');box.appendChild(a);});}).catch(function(){box.innerHTML='<p class="empty">لا توجد نتائج هذا الأسبوع بعد — كن أول اسم على اللوحة.</p>';});})();
+(function(){var box=document.getElementById('week-rows');if(!box)return;if(window.MDNAPI&&MDNAPI.renderWeek){MDNAPI.renderWeek(box,{lang:'ar',limit:3,href:'/play/leaderboard/'});return;}box.innerHTML='<p class="empty">تعذّر تحميل لوحة الأسبوع الآن.</p>';})();
 </script>
 '''
     return head(title=title, desc=desc, keywords=keywords,
                 canonical=BASE + "/ar/play/",
-                image=BASE + "/assets/og-image.jpg",
+                image=BASE + "/assets/og-card-v4.jpg",
                 alts=[("ar", BASE + "/ar/play/"), ("en", BASE + "/play/"),
                       ("x-default", BASE + "/play/")], ld=ld) + f"""
-<body>
+<body class="arcade arcade-index">
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a>
 <nav><a href="/ar/play/">كل الألعاب</a><a href="/">الرئيسية</a><a href="/play/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
@@ -537,7 +543,7 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
 <div class="tools" id="games">
-<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — سباق، ألغاز، أكشن، كلمات…" aria-label="ابحث في الألعاب"></div>
+<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع أو المؤلف أو كلمة عربية…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
 <button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
 </div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
@@ -553,6 +559,14 @@ fetch(API+'/api/week?limit=3').then(function(r){return r.json();}).then(function
 </main>
 <script>
 (function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
+function norm(s){{
+  return String(s||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u00AD]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
+    .replace(/[٠-٩]/g,function(d){{return String(d.charCodeAt(0)-1632);}})
+    .replace(/[۰-۹]/g,function(d){{return String(d.charCodeAt(0)-1776);}})
+    .replace(/[’'`]/g,'').replace(/\\s+/g,' ').trim();
+}}
 function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
 function close(t,hay){{
   if(hay.indexOf(t)>-1)return 1;
@@ -561,17 +575,19 @@ function close(t,hay){{
   for(k in g){{n++;if(h[k])hit++;}}
   return n?hit/n:0;
 }}
+var HAY=cards.map(function(el){{return norm(el.getAttribute('data-name')||'');}});
 function render(){{
-  var t=q.value.trim().toLowerCase(),n=0,near=[];
-  cards.forEach(function(el){{
-    var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').toLowerCase().indexOf(t)>-1);
+  var t=norm(q.value),words=t?t.split(' ').filter(Boolean):[],n=0,near=[];
+  cards.forEach(function(el,idx){{
+    var okCat=(cat==='all'||el.getAttribute('data-cat')===cat);
+    var ok=okCat&&(!words.length||words.every(function(w){{return HAY[idx].indexOf(w)>-1;}}));
     el.hidden=!ok;if(ok)n++;
   }});
   if(!n&&t){{
-    cards.forEach(function(el){{
+    cards.forEach(function(el,idx){{
       if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
-      var hay=(el.getAttribute('data-name')||'').toLowerCase();
-      if(close(t,hay)>=.45)near.push([close(t,hay),el]);
+      var sc=close(t,HAY[idx]);
+      if(sc>=.45)near.push([sc,el]);
     }});
     near.sort(function(a,b){{return b[0]-a[0];}});
     near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
@@ -580,13 +596,13 @@ function render(){{
   parts.forEach(function(p){{p.hidden=p.querySelectorAll('.card:not([hidden])').length===0;}});
   if(near.length){{
     empty.hidden=false;
-    empty.firstChild.nodeValue='لا يوجد تطابق تام لـ«'+t+'» — أقرب الألعاب:';
+    empty.firstChild.nodeValue='لا يوجد تطابق تام لـ«'+q.value.trim()+'» — أقرب الألعاب:';
   }}else{{
     empty.hidden=n>0;
     empty.firstChild.nodeValue='لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». ';
   }}
 }};
-q.addEventListener('input',render);chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});
+q.addEventListener('input',render);q.addEventListener('keydown',function(e){{if(e.key==='Escape'){{q.value='';render();}}}});chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});
 var rnd=document.getElementById('random-game');if(rnd)rnd.addEventListener('click',function(e){{e.preventDefault();var vis=cards.filter(function(c){{return !c.hidden;}});if(!vis.length)return;var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');if(a)location.href=a.href;}});render();}})();
 </script>
 {week_script}
@@ -660,7 +676,7 @@ def game_page(g, rows):
     return head(title=title, desc=desc, keywords=keywords, canonical=url,
                 image=BASE + "/play/covers/" + slug + ".jpg",
                 alts=[("ar", url), ("en", en), ("x-default", en)], ld=ld) + f"""
-<body>
+<body class="arcade arcade-game">
 <main class="wrap">
 <div class="top"><a class="brand" href="/ar/play/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">الأركيد</a>
 <nav><a href="/ar/">الرئيسية</a><a href="{en}">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>

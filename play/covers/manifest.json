@@ -29,6 +29,9 @@
   "doom-clone",
   "doubloon",
   "draughts",
+  "echo",
+  "echo-cosmos",
+  "echo-survivors",
   "elematter",
   "emberhold",
   "foundry",
@@ -45,6 +48,7 @@
   "kart-royale",
   "kilnheart",
   "kiosk",
+  "level-liar",
   "littlecity",
   "loststorm",
   "lumen-isles",
@@ -90,6 +94,7 @@
   "sunforge",
   "tap-tap-tap",
   "tic-tac-tactics",
+  "tiny-planet",
   "tiny-world",
   "tower-climb",
   "tower-defense",
@@ -103,8 +108,7 @@
   "voidsea",
   "voxel-musou",
   "voxelcraft",
-  "xx142-b2",
-  "echo"
+  "xx142-b2"
  ],
  "kept": [
   "invaders",
@@ -114,5 +118,5 @@
   "prism-reaper",
   "echo"
  ],
- "total": 111
+ "total": 115
 }

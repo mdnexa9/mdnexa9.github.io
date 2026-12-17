@@ -436,5 +436,328 @@
     "Horror games"
    ]
   ]
+ },
+ {
+  "slug": "tiny-planet",
+  "ld_genre": [
+   "Action",
+   "Runner",
+   "Platformer"
+  ],
+  "title": "Tiny Planet",
+  "meta_title": "Tiny Planet - free 3D planet runner in the browser | MD Nexa",
+  "desc": "Tiny Planet is a free 3D runner made by MD Nexa: run around a tiny world that spins under your feet, hop ridges, dodge spikes and collect crystals. Every ten crystals charges a shield. Keyboard or touch, no install, no account.",
+  "og_title": "Tiny Planet - one small world, one long run",
+  "og_desc": "A 3D endless runner on a tiny planet. Made by MD Nexa, free in the browser.",
+  "kicker": "Action - endless runner - keyboard or touch",
+  "tagline": "The whole world fits under your feet, and it does not stop turning. Jump the ridges, keep off the spikes and see how far one small planet can take you.",
+  "about": "Tiny Planet is a 3D endless runner played on the outside of a very small sphere. The camera stays low behind the runner while the planet turns under you, so the road climbs, drops and wraps around the horizon. Spikes wait in the path, ridges force a jump, and every gem you collect adds to the score.\n\nCollect ten crystals and a shield charges around your runner: the next hit breaks the shield instead of ending the run. Each world has its own palette and its own rhythm, and the speed climbs the longer you stay alive. The game is our own code, built on WebGL and the browser audio engine, so it loads only from this site and works with a keyboard or a touch screen.",
+  "meta": [
+   "Action",
+   "1 player",
+   "3D endless runner",
+   "Keyboard or touch"
+  ],
+  "accent": "#5fe3ff",
+  "accent2": "#16113a",
+  "controls": "Left and Right arrows or A and D to steer, Up or Space to jump; on a phone drag to steer and tap or swipe up to jump",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/tiny-planet/",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "A 3D endless runner on a tiny world that spins under your feet: hop ridges, dodge spikes and collect crystals to charge a shield.",
+  "howto": [
+   "<b>Steer with the world.</b> Left and Right (or A and D) turn the runner around the planet. Tap them in short presses, because a long press carries you far around the curve.",
+   "<b>Jump the ridges and spikes.</b> Up or Space jumps. You can only jump when you are on the ground, so look ahead and jump early rather than late.",
+   "<b>Collect crystals.</b> Every crystal adds score, and every ten crystals charges a shield. A charged shield absorbs one hit and then starts charging again.",
+   "<b>Watch the horizon.</b> The planet turns and brings obstacles up from behind the curve. Keep your eyes on the far end of the road, not at your feet."
+  ],
+  "tips": [
+   "A shield is worth more than a risky crystal. Do not jump into spikes to reach one gem.",
+   "The speed rises with distance. Long clean stretches are worth more than quick tricks.",
+   "On a phone, drag near the bottom of the screen to steer and tap or swipe up to jump. The pause button sits at the top.",
+   "Your best score is kept in this browser. Reload the page and the run starts again from the first world."
+  ],
+  "faq": [
+   [
+    "Is Tiny Planet free?",
+    "Yes. It is our own game, it runs in the browser, and there is no account, no install and no paid level."
+   ],
+   [
+    "How do I play on a phone?",
+    "Drag to steer and tap or swipe up to jump. The game works in portrait or landscape, and the pause button is at the top of the screen."
+   ],
+   [
+    "What do crystals do?",
+    "Each crystal adds to your score. Ten crystals charge a shield that absorbs one hit; after that the shield recharges from zero."
+   ],
+   [
+    "Does it save my progress?",
+    "Your best score is stored in this browser only. Nothing is sent to a server, and a new run starts when you reload the page."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/sky-hop/",
+    "Sky Hop"
+   ],
+   [
+    "/play/neon-runner/",
+    "Neon Runner"
+   ],
+   [
+    "/play/riftjump/",
+    "Riftjump"
+   ],
+   [
+    "/play/neon-vortex/",
+    "Neon Vortex"
+   ]
+  ]
+ },
+ {
+  "slug": "level-liar",
+  "ld_genre": [
+   "Platformer",
+   "Puzzle",
+   "Casual"
+  ],
+  "title": "Level Liar",
+  "meta_title": "Level Liar - 100 trap platform levels in the browser | MD Nexa",
+  "desc": "Level Liar is a free trap platformer made by MD Nexa with 100 rooms. The floor vanishes, the door walks away, the signs lie and the controls flip. Jump, fall, retry and learn each trick. Keyboard or touch, no install.",
+  "og_title": "Level Liar - every room tells you one thing and does another",
+  "og_desc": "A 100-room trap platformer. Made by MD Nexa, free in the browser.",
+  "kicker": "Platformer - 100 trap rooms - keyboard or touch",
+  "tagline": "The floor is not always a floor. The door does not always stay put. Every room tells you one thing and does another, and the only way out is to stop believing it.",
+  "about": "Level Liar is a trap platformer built around one joke: the room knows what you expect and does the opposite. Spikes drop from the ceiling, the floor collapses under a step, the exit slides away as you reach it, and some signs say the reverse of the truth. There are 100 rooms, grouped into ten chapters that introduce a new lie each time.\n\nThe game is inspired by Level Devil, the trap platformer that became one of the most played games on Poki. Every jump is a full jump, so a tap and a long press give you the same arc: the skill is in knowing where and when to commit. There is a room select, a death counter for each run and a pause menu, and on a phone the on-screen pad gives you left, right and jump buttons. The game is our own code and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Platformer",
+   "1 player",
+   "100 trap rooms",
+   "Keyboard or touch"
+  ],
+  "accent": "#ff8a5c",
+  "accent2": "#24112c",
+  "controls": "Arrow keys or A and D to move, Space or Up to jump, R to restart the room, M to mute; touch pad on a phone",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/level-liar/",
+  "category": "platformer",
+  "score": 4.6,
+  "blurb": "A trap platformer with 100 rooms where the floor, the door and the signs all lie. Jump, fall, retry and learn the trick.",
+  "howto": [
+   "<b>Move and jump.</b> Left and Right (or A and D) move, Space or Up jumps. Every jump has the same height and length, so a tap is enough.",
+   "<b>Expect the room to cheat.</b> Spikes drop from above, floors vanish, doors run away and signs lie. Treat your first try in a room as a test, not a failure.",
+   "<b>Restart the room freely.</b> Press R to restart the room at once. Deaths are counted, but they cost nothing except a second.",
+   "<b>Use the room select.</b> Rooms are grouped into chapters. If one trick stops making sense, choose another room from the menu and come back later."
+  ],
+  "tips": [
+   "Stand still for a moment in a new room. Several traps only fire when you move, and a few fire only when you turn back.",
+   "If a sign says LEFT, try the other way first. If the door is in front of you, expect it to move.",
+   "On chapters with flipped controls, steer the opposite way from the one you want until the effect ends.",
+   "Pressing R restarts the room instantly. Use it the moment a run goes wrong instead of waiting to fall."
+  ],
+  "faq": [
+   [
+    "Is Level Liar free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid room."
+   ],
+   [
+    "How many rooms are there?",
+    "100 rooms across ten chapters. Each chapter adds a new kind of lie, from vanishing floors and falling spikes to doors that run away and inverted controls."
+   ],
+   [
+    "Can I play on a phone?",
+    "Yes. Play in landscape: the game shows an on-screen pad with left, right and jump buttons."
+   ],
+   [
+    "What is Level Liar based on?",
+    "It is our own game inspired by Level Devil, the trap platformer that became one of the most played games on Poki. All code, levels and art are made by MD Nexa."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/neon-runner/",
+    "Neon Runner"
+   ],
+   [
+    "/play/sky-hop/",
+    "Sky Hop"
+   ],
+   [
+    "/play/riftjump/",
+    "Riftjump"
+   ],
+   [
+    "/play/hole-city/",
+    "Hole City"
+   ]
+  ]
+ },
+ {
+  "slug": "echo-survivors",
+  "ld_genre": [
+   "Action",
+   "Shooter",
+   "Survival"
+  ],
+  "title": "ECHO: Survivors",
+  "meta_title": "ECHO: Survivors - free neon sonar survival game | MD Nexa",
+  "desc": "ECHO: Survivors is a free neon survival arena made by MD Nexa. Drag to move, your ship fires on its own, collect drops, pick weapons and upgrades, pulse the swarm away and beat the giant bosses. Daily challenge, no install.",
+  "og_title": "ECHO: Survivors - one ship, a million echoes, no way back",
+  "og_desc": "A fast neon survival arena with auto-fire, upgrades and giant bosses. Made by MD Nexa, free in the browser.",
+  "kicker": "Action - survival arena - keyboard, mouse or touch",
+  "tagline": "One small ship, a swarm that never stops coming, and a sonar pulse that buys you one more second. Drag, fire, upgrade, survive.",
+  "about": "ECHO: Survivors is a fast survival arena played from above. You move a small neon ship with a drag or the keys, and the ship fires on its own at the nearest enemy, so all of your attention goes into where you stand. The swarm gets harder every 45 seconds and the arena fills with glowing drops: health, weapon crates, overcharge, shields, bombs, freeze and magnets.\n\nA sonar pulse pushes the whole swarm back and clears space when the ring closes in. Between runs you spend gold in the upgrade shop, pick new weapons and chase a shareable score; a daily challenge gives every player the same seed for the day. The game is our own code, drawn on a 2D canvas with sound from the browser audio engine, and it works offline once loaded, on a phone or on a computer.",
+  "meta": [
+   "Action",
+   "1 player",
+   "Neon survival",
+   "Keyboard or touch"
+  ],
+  "accent": "#39e6ff",
+  "accent2": "#18102f",
+  "controls": "WASD or arrow keys to move, or drag on a touch screen; Space to pulse, P or Escape to pause",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/echo-survivors/",
+  "category": "action",
+  "score": 4.7,
+  "blurb": "A fast neon survival arena: drag to move, your ship auto-fires, grab crates, pulse the swarm away and beat the giant bosses.",
+  "howto": [
+   "<b>Move, do not aim.</b> Drag on the screen or use WASD or the arrow keys. Your ship fires on its own, so keep moving and let the guns work.",
+   "<b>Pulse when surrounded.</b> Space or the PULSE button sends a sonar pulse that pushes the swarm back. Save it for the moment the ring closes in.",
+   "<b>Grab the drops.</b> Health, weapon crates, overcharge, shields, bombs, freeze and magnets appear on the ground. Walk over them to collect them.",
+   "<b>Spend gold between runs.</b> Gold from every run goes into upgrades. A stronger start makes the next swarm much easier to hold."
+  ],
+  "tips": [
+   "Keep moving in a wide circle instead of running into a corner; the swarm clusters behind you and your auto-fire does the rest.",
+   "A pulse is a reset button, not a shield. Move out of the gap right after you use it.",
+   "Pick up weapon crates early. Two weapons together clear the ring far faster than one upgraded weapon.",
+   "The difficulty steps up every 45 seconds. Clear drops and position yourself before the step, not after it."
+  ],
+  "faq": [
+   [
+    "Is ECHO: Survivors free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "Do I have to aim and shoot?",
+    "No. Your ship fires on its own. You only move, collect drops and use the sonar pulse."
+   ],
+   [
+    "What is the daily challenge?",
+    "A run on a fixed seed that changes every day, so every player gets the same arena and the score can be compared."
+   ],
+   [
+    "Does it work offline?",
+    "Yes, once the page has loaded. It runs on a phone or a computer, and your best score is kept in this browser."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo/",
+    "ECHO"
+   ],
+   [
+    "/play/neon-vortex/",
+    "Neon Vortex"
+   ],
+   [
+    "/play/void-patrol/",
+    "Void Patrol"
+   ],
+   [
+    "/play/prism-reaper/",
+    "Prism Reaper"
+   ]
+  ]
+ },
+ {
+  "slug": "echo-cosmos",
+  "ld_genre": [
+   "Puzzle",
+   "Casual"
+  ],
+  "title": "ECHO: Cosmos",
+  "meta_title": "ECHO: Cosmos - free planet merge puzzle game | MD Nexa",
+  "desc": "ECHO: Cosmos is a free merge puzzle made by MD Nexa. Drop planets into a glass jar, merge identical worlds up to the Sun, chain combos, use black holes and comets, and keep the pile below the line. Daily challenge, no install.",
+  "og_title": "ECHO: Cosmos - drop a world, meet its twin, make a sun",
+  "og_desc": "A planet-merging puzzle in a glass jar. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - planet merge - mouse, keyboard or touch",
+  "tagline": "Drop a small world, meet its twin, and watch the two become something bigger. Eleven planets, one line you must not cross.",
+  "about": "ECHO: Cosmos is a merge puzzle played inside a glass jar. You drop planets from the top, and when two of the same kind touch they merge into the next one up the scale. Keep merging and the chain runs from small rocks and moons through gas giants all the way to the Sun. The pile rises with every drop, and if it crosses the line at the top the run is over.\n\nSpecial pieces change the plan: a comet upgrades any planet it touches, and a black hole clears a patch of the jar. A daily challenge gives every player the same planets for the day, themes change the look of the jar and the sound, and your score can be shared from the result screen. The game is our own code and runs in the browser on a phone or a computer, with sound from the browser audio engine and nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "1 player",
+   "Planet merge",
+   "Mouse or touch"
+  ],
+  "accent": "#ffd166",
+  "accent2": "#191238",
+  "controls": "Drag to aim and release to drop, or use the arrow keys and Space; on a phone drag and release",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/echo-cosmos/",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
+  "howto": [
+   "<b>Drop with care.</b> Drag to aim and release to drop, or use the arrow keys and Space. The next planet is shown at the top before you let go.",
+   "<b>Merge identical worlds.</b> Two planets of the same kind merge into the next size up when they touch. Plan the merge so the new, bigger planet lands in open space.",
+   "<b>Grow to the Sun.</b> There are eleven planets in the chain. Reach the Sun for the biggest merge in the jar.",
+   "<b>Keep the line clear.</b> If the pile crosses the line at the top for a moment too long, the run ends. Use black holes and comets to make room."
+  ],
+  "tips": [
+   "Drop small planets in a corner and build outward, so the big ones stay near the middle where they have room to merge.",
+   "A comet upgrades any planet it touches, including a large one. Save it for the moment it can bridge two groups.",
+   "A black hole clears a patch of the jar. Hold it until the pile reaches the line rather than spending it early.",
+   "The daily challenge uses the same planets for everyone, so replay it to learn the best order for the first few drops."
+  ],
+  "faq": [
+   [
+    "Is ECHO: Cosmos free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "How many planets are there?",
+    "Eleven sizes, from small rocks and moons up to the Sun. Two planets of the same kind merge into the next one."
+   ],
+   [
+    "What do comets and black holes do?",
+    "A comet upgrades any planet it touches to the next size. A black hole clears a patch of the jar to make room."
+   ],
+   [
+    "Can I play on a phone?",
+    "Yes. Drag to aim and release to drop. The jar is tall, so the game works in portrait and landscape."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/2048/",
+    "2048"
+   ],
+   [
+    "/play/neon-stack/",
+    "Neon Stack"
+   ],
+   [
+    "/play/gravity-well/",
+    "Gravity Well"
+   ],
+   [
+    "/play/hexapipes/",
+    "Pipeworks 3D"
+   ]
+  ]
  }
 ]

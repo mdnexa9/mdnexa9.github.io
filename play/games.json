@@ -960,5 +960,57 @@
   "score": 4.8,
   "blurb": "A first-person horror maze in the dark: ping the walls to see them, shoot the creatures, and stay quiet, because every sound tells them where you are.",
   "own": true
+ },
+ {
+  "title": "Tiny Planet",
+  "slug": "tiny-planet",
+  "url": "/play/tiny-planet/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "A 3D endless runner on a tiny world that spins under your feet: hop ridges, dodge spikes and collect crystals to charge a shield.",
+  "own": true
+ },
+ {
+  "title": "Level Liar",
+  "slug": "level-liar",
+  "url": "/play/level-liar/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "platformer",
+  "score": 4.6,
+  "blurb": "A trap platformer with 100 rooms where the floor, the door and the signs all lie. Jump, fall, retry and learn the trick.",
+  "own": true
+ },
+ {
+  "title": "ECHO: Survivors",
+  "slug": "echo-survivors",
+  "url": "/play/echo-survivors/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "action",
+  "score": 4.7,
+  "blurb": "A fast neon survival arena: drag to move, your ship auto-fires, grab crates, pulse the swarm away and beat the giant bosses.",
+  "own": true
+ },
+ {
+  "title": "ECHO: Cosmos",
+  "slug": "echo-cosmos",
+  "url": "/play/echo-cosmos/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
+  "own": true
  }
 ]

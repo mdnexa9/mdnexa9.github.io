@@ -205,13 +205,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 }
 @media (max-width:1099px){.prail{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "MicropolisJS", "url": "https://mdnexa.online/play/micropolis/", "description": "MicropolisJS is the 1989 SimCity rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire. Free in the browser, no install, no account.", "genre": ["Strategy", "Tycoon"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/micropolis.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this SimCity?", "acceptedAnswer": {"@type": "Answer", "text": "It is Micropolis, the open-source release of the original SimCity code, ported to JavaScript by Graeme McCutcheon. The simulation, the tile set and the budget model are the 1989 game."}}, {"@type": "Question", "name": "Is there a goal?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an open-ended simulator: build a city, keep it solvent, and see what breaks. The disaster menu is there if you want a harder test."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. The interface is built for a desktop screen; it loads and scrolls, but the toolbars are small on a phone. Play it on a computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "Graeme McCutcheon wrote the JavaScript port and released it under the GPL-3.0 with additional terms. We built it from his repository with its own build script and serve the result unchanged; the licences are in the game folder."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Arcade", "item": "https://mdnexa.online/play/"}, {"@type": "ListItem", "position": 3, "name": "MicropolisJS", "item": "https://mdnexa.online/play/micropolis/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to play MicropolisJS", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Step 1", "text": "Start with power and roads. Nothing grows without power. Place a coal plant, run wires to the area, then draw roads where you want the town."}, {"@type": "HowToStep", "position": 2, "name": "Step 2", "text": "Zone in small blocks. Residential, commercial and industrial zones need road access and power. Three or four tiles at a time is easier to fix than a wide grid."}, {"@type": "HowToStep", "position": 3, "name": "Step 3", "text": "Watch the demand bars. The three meters under the toolbar show what the city wants. If R is full and C is empty, zoning more industry will not help."}, {"@type": "HowToStep", "position": 4, "name": "Step 4", "text": "Read the budget every year. Taxes pay for roads, police, fire and power. A city that grows faster than its income goes bankrupt, and the game does not stop for you."}]}</script>
 <script src="/assets/track.js" defer></script>
 </head>
-<body style="--a:#5fd0a8;--b:#2b5876">
+<body class="arcade arcade-game" style="--a:#5fd0a8;--b:#2b5876">
 <header class="top">
   <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
   <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/micropolis/" hreflang="ar" lang="ar">بالعربية</a></nav>
@@ -309,6 +310,7 @@ It is the deepest game on the arcade and one of the few with no ending at all. Y
   · <a href="/ar/play/micropolis/" hreflang="ar" lang="ar">العب MicropolisJS بالعربية</a>
 </footer>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>

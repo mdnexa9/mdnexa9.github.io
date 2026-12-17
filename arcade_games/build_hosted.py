@@ -385,6 +385,16 @@ CAT = {
     'tower': ('tower-defence-games', 'Tower defence games'),
     'horror': ('horror-games', 'Horror games'),
 }
+# Every category in the shared genre table gets a hub link, so a new game in a
+# category that was not listed above still builds without a KeyError.
+import sys as _sys
+_sys.path.insert(0, str(HERE))
+try:
+    from genres import CATS as _GENRE_CATS
+    for _key, (_slug, _en, _ar) in _GENRE_CATS.items():
+        CAT.setdefault(_key, (_slug, _en))
+except Exception:
+    pass
 
 
 def ld_json(g):
@@ -418,7 +428,7 @@ def ld_json(g):
 def landing(g):
     url = '%s/play/%s/' % (BASE, g['slug'])
     if g.get('own'):
-        who = ('%s is our own code: every wall, creature and sound in it is made at MD Nexa '
+        who = ('%s is our own code: every screen, level and sound in it is made at MD Nexa '
                'and served from this site. There is no engine to load and no third-party '
                'asset, so nothing comes from another server when you play.' % g['title'])
         lic = 'MD Nexa - our own code'
@@ -441,7 +451,7 @@ def landing(g):
     return f'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{g['meta_title']}</title>
 <meta name="description" content="{g['desc']}">
@@ -466,10 +476,12 @@ def landing(g):
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{LANDING_CSS}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
 {lds}
 <script src="/assets/track.js" defer></script>
+<script src="/play/api.js"></script>
 </head>
-<body style="--a:{g['accent']};--b:{g['accent2']}">
+<body class="arcade arcade-game" style="--a:{g['accent']};--b:{g['accent2']}">
 <header class="top">
   <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
   <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">بالعربية</a></nav>
@@ -562,6 +574,7 @@ def landing(g):
   · <a href="/ar/play/{g['slug']}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
@@ -575,7 +588,7 @@ def play(g):
     return f'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>{g['title']} — play | MD Nexa</title>
 <meta name="description" content="{g['desc']}">
@@ -586,12 +599,14 @@ def play(g):
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
 <meta property="og:url" content="{url}play/">
-<meta property="og:image" content="{COVER % g['slug']}">
+<meta property="og:image" content="{COVER % g['slug']}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{COVER % g['slug']}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{PLAY_CSS}{PLAY_EXTRA}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
+<script src="/assets/track.js" defer></script>
 </head>
-<body class="playbody wide" style="--a:{g['accent']};--b:{g['accent2']}">
+<body class="playbody wide arcade" style="--a:{g['accent']};--b:{g['accent2']}">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
@@ -619,6 +634,7 @@ def play(g):
   </div>
 </div>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
@@ -627,7 +643,7 @@ def play(g):
   var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');
   var v=st.querySelector('.pload');
   var off=function(){{if(!v)return;v.classList.add('off');setTimeout(function(){{if(v.parentNode)v.parentNode.removeChild(v)}},400)}};
-  if(f){{f.addEventListener('load',function(){{setTimeout(off,600)}});setTimeout(off,40000);}}
+  if(f){{var ready=function(){{setTimeout(off,600)}};f.addEventListener('load',ready);try{{if(f.contentDocument&&f.contentDocument.readyState==='complete')ready();}}catch(e){{}}setTimeout(off,40000);}}
   var fs=document.getElementById('fs'),shell=document.getElementById('shell');
   function togglefs(){{if(!shell)return;if(document.fullscreenElement){{document.exitFullscreen();return}}if(shell.requestFullscreen){{shell.requestFullscreen().catch(function(){{}})}}}}
   if(fs){{fs.addEventListener('click',togglefs)}}

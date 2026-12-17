@@ -221,8 +221,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 .pactions>button:not(.ico){display:none}}
 
 </style>
-<script src="/assets/track.js" defer></script></head>
-<body class="playbody" style="--a:#ff5fd2;--b:#38e8ff">
+<link rel="stylesheet" href="/assets/arcade-theme.css">
+<script src="/assets/track.js" defer></script>
+</head>
+<body class="playbody arcade" style="--a:#ff5fd2;--b:#38e8ff">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
@@ -257,6 +259,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <p class="phint">Computer: D F J K or the arrow keys, Space to start, P to pause. Phone: tap the lane you want to hit. Perfect is ±55 ms, great is ±100, and a note that passes the line unhit is a miss.</p>
 </div>
 
+<script src="/play/api.js" defer></script>
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>

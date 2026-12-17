@@ -8,7 +8,7 @@ build_catalog.py. Literal braces in the CSS and the inline script are doubled.
 TEMPLATE = r'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{total} Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
 <meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
@@ -25,7 +25,8 @@ TEMPLATE = r'''<!doctype html>
 <meta property="og:title" content="The MD Nexa arcade — {total} free browser games">
 <meta property="og:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
 <meta property="og:url" content="https://mdnexa.online/play/">
-<meta property="og:image" content="https://mdnexa.online/assets/og-image.jpg">
+<meta property="og:image" content="https://mdnexa.online/assets/og-card-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v4.jpg">
 <style>
 :root{{--ink:#04050b;--panel:#0a0d18;--panel2:#0e1324;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}}
 *{{box-sizing:border-box}}
@@ -121,7 +122,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .cover .ph{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;color:rgba(238,241,249,.14);letter-spacing:-.04em}}
 .cover img{{z-index:1}}
 .cover.noimg img{{display:none}}
-.badge{{position:absolute;z-index:3;top:10px;inset-inline-start:10px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(4,6,14,.78);border:1px solid rgba(255,255,255,.14);color:#dfe6f8}}
+.badge{{position:absolute;z-index:3;top:10px;inset-inline-start:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(4,6,14,.78);border:1px solid rgba(255,255,255,.14);color:#dfe6f8}}
 .pill{{position:absolute;z-index:3;top:10px;inset-inline-end:10px;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(4,6,14,.7);border:1px solid rgba(255,255,255,.12);color:#ffd166}}
 .playbtn{{position:absolute;z-index:3;bottom:10px;inset-inline-start:10px;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;color:#071021;background:rgba(238,241,249,.94);border-radius:999px;padding:7px 14px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}}
 .card:hover .playbtn,.card:focus-within .playbtn{{opacity:1;transform:none}}
@@ -153,7 +154,7 @@ footer a{{color:#9fb0ff}}
  .stats{{gap:7px;margin-top:16px}} .stat{{padding:8px 11px;min-width:0;flex:1}} .stat b{{font-size:17px}} .stat span{{font-size:9.5px}}
  .tools{{margin-inline:-14px;padding-inline:14px}}
  .d{{display:none}}
- .badge{{font-size:8.5px;padding:4px 7px;letter-spacing:.1em}}
+ .badge{{font-size:10px;padding:4px 7px;letter-spacing:.1em}}
  .pill{{font-size:10px;padding:4px 7px}}
  .playbtn{{opacity:1;transform:none;font-size:11px;padding:5px 10px;bottom:8px;inset-inline-start:8px}}
  .body{{padding:10px 11px 12px}} .card h3{{font-size:14px}}
@@ -270,8 +271,8 @@ h1 span{{margin-inline-start:.22em}}
 .part .cover{{border-radius:13px}}
 .part .card h3{{padding:7px 1px 0;font-size:13.5px;line-height:1.3}}
 .part .card .byline{{margin:3px 1px 0;font-size:10.5px;line-height:1.4;white-space:normal;display:block;overflow:visible}}
-.part .card .byline .ba{{display:block;color:#8fa0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.part .card .byline .bl{{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;letter-spacing:.02em;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}}
+.part .card .byline .ba{{display:-webkit-box;color:#aebbd7;white-space:normal;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45;font-size:12px}}
+.part .card .byline .bl{{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}}
 .stats{{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}}
 .stat{{padding:8px 13px;min-width:0;flex:0 0 auto}}
 .stat b{{font-size:17px}}
@@ -307,8 +308,8 @@ footer{{margin-top:24px}}
  .part .grid{{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
  .part .card h3{{padding:6px 1px 0;font-size:12px;line-height:1.3;white-space:nowrap}}
  .part .card .byline{{margin:2px 1px 0;font-size:9.5px;line-height:1.4}}
- .part .card .byline .ba{{font-size:9px}}
- .part .card .byline .bl{{margin-top:1px;font-size:8px;padding:0 5px}}
+ .part .card .byline .ba{{font-size:11.5px}}
+ .part .card .byline .bl{{margin-top:2px;font-size:11.5px;padding:1px 8px}}
  .stats{{display:none}}
  .note{{margin-top:18px;padding:13px 14px;font-size:12.5px}}
  footer{{margin-top:20px}}
@@ -346,7 +347,7 @@ h1{{font-size:clamp(27px,4vw,44px)!important}}
 .part .card h3{{padding-top:8px;font-size:15px;line-height:1.35;color:#eff3fc}}
 .part .card .byline{{margin:4px 1px 0;font-size:12.5px;line-height:1.5;color:#a7b3cf}}
 .part .card .byline .ba{{font-size:12.5px;color:#a7b3cf}}
-.part .card .byline .bl{{margin-top:3px;font-size:11px;line-height:1.65;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}}
+.part .card .byline .bl{{margin-top:3px;font-size:12px;line-height:1.65;padding:2px 9px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}}
 .note{{font-size:14.5px;line-height:1.75;color:#a7b2ce}}
 footer{{font-size:14px;color:#8a95b1;line-height:1.85}}
 footer a{{color:#a8b8ff}}
@@ -381,15 +382,18 @@ footer a{{color:#a8b8ff}}
  .part .grid{{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}}
  .part .card h3{{padding:7px 1px 0;font-size:14px;line-height:1.35}}
  .part .card .byline{{margin:3px 1px 0;font-size:12px;line-height:1.45}}
- .part .card .byline .ba{{font-size:12px}}
- .part .card .byline .bl{{margin-top:2px;font-size:10.5px;padding:1px 7px;line-height:1.6}}
+ .part .card .byline .ba{{font-size:11.5px}}
+ .part .card .byline .bl{{margin-top:2px;font-size:11.5px;padding:1px 8px;line-height:1.6}}
  .note{{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.7}}
  footer{{margin-top:22px;font-size:13.5px;line-height:1.8}}
 }}
 </style>
+<link rel="stylesheet" href="/assets/arcade-theme.css">
+<script src="/play/api.js"></script>
 <script type="application/ld+json">{ld}</script>
+<script src="/assets/track.js" defer></script>
 </head>
-<body>
+<body class="arcade arcade-index">
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a><nav><a href="/ar/play/" hreflang="ar" lang="ar">العربية</a><a href="/play/leaderboard/">Leaderboard</a><a href="/products/">All products</a></nav></div>
 
@@ -416,7 +420,7 @@ footer a{{color:#a8b8ff}}
 <div class="spot-row" aria-label="Top rated games">{spot}</div>
 
 <div class="tools">
-<div class="search"><input id="q" type="search" placeholder="Search {total} games — racing, puzzle, shooter, Arabic words…" aria-label="Search the arcade"><span class="count" id="count">{total} games</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search {total} games — name, genre, author, Arabic words…" aria-label="Search the arcade" autocomplete="off"><span class="count" id="count" role="status" aria-live="polite">{total} games</span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by genre">
 <button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>{total}</b></button>
 {chips}
@@ -438,6 +442,14 @@ footer a{{color:#a8b8ff}}
 <script>
 (function(){{
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
+function norm(s){{
+  return String(s||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u00AD]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
+    .replace(/[٠-٩]/g,function(d){{return String(d.charCodeAt(0)-1632);}})
+    .replace(/[۰-۹]/g,function(d){{return String(d.charCodeAt(0)-1776);}})
+    .replace(/[’'`]/g,'').replace(/\s+/g,' ').trim();
+}}
 function grams(s){{var o={{}},i;for(i=0;i+2<s.length;i++)o[s.substr(i,3)]=1;return o;}}
 function close(t,hay){{
   if(hay.indexOf(t)>-1)return 1;
@@ -446,16 +458,19 @@ function close(t,hay){{
   for(k in g){{n++;if(h[k])hit++;}}
   return n?hit/n:0;
 }}
+var HAY=cards.map(function(el){{return norm(el.getAttribute('data-name')||'');}});
 function render(){{
-  var t=q.value.trim().toLowerCase(),n=0,near=[];
-  cards.forEach(function(el){{
-    var ok=(cat==='all'||el.getAttribute('data-cat')===cat)&&(!t||el.getAttribute('data-name').indexOf(t)>-1);
+  var t=norm(q.value),words=t?t.split(' ').filter(Boolean):[],n=0,near=[];
+  cards.forEach(function(el,idx){{
+    var okCat=(cat==='all'||el.getAttribute('data-cat')===cat);
+    var ok=okCat&&(!words.length||words.every(function(w){{return HAY[idx].indexOf(w)>-1;}}));
     el.hidden=!ok; if(ok)n++;
   }});
   if(!n&&t){{
-    cards.forEach(function(el){{
+    cards.forEach(function(el,idx){{
       if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
-      if(close(t,el.getAttribute('data-name')||'')>=.45)near.push([close(t,el.getAttribute('data-name')||''),el]);
+      var sc=close(t,HAY[idx]);
+      if(sc>=.45)near.push([sc,el]);
     }});
     near.sort(function(a,b){{return b[0]-a[0];}});
     near.slice(0,6).forEach(function(p){{p[1].hidden=false;n++;}});
@@ -464,14 +479,15 @@ function render(){{
   parts.forEach(function(p){{ p.hidden=p.querySelectorAll('.card:not([hidden])').length===0; }});
   if(near.length){{
     empty.hidden=false;
-    empty.firstChild.nodeValue='No exact match for “'+t+'” — the closest games:';
+    empty.firstChild.nodeValue='No exact match for “'+q.value.trim()+'” — the closest games:';
   }}else{{
     empty.hidden=n>0;
-    empty.firstChild.nodeValue='Nothing matches that — try a shorter word, or “All”.';
+    empty.firstChild.nodeValue='Nothing matches that — try a shorter word, another genre or “All”.';
   }}
   count.textContent=n+(n===1?' game':' games');
 }}
 q.addEventListener('input',render);
+q.addEventListener('keydown',function(e){{if(e.key==='Escape'){{q.value='';render();}}}});
 chips.forEach(function(c){{c.addEventListener('click',function(){{
   cat=c.getAttribute('data-cat');
   chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});
@@ -488,22 +504,10 @@ if(rnd)rnd.addEventListener('click',function(e){{
 render();
 }})();
 (function(){{
-var box=document.getElementById('week-rows'),API='https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
-var medals=['🥇','🥈','🥉'];
-fetch(API+'/api/week?limit=3').then(function(r){{return r.json();}}).then(function(j){{
-  var rows=(j&&j.players)||[];
-  if(!rows.length) throw new Error('empty');
-  box.innerHTML='';
-  rows.forEach(function(p,i){{
-    var a=document.createElement('a');a.className='wrow';a.href='/play/leaderboard/';
-    a.innerHTML='<span class="m">'+(medals[i]||(i+1))+'</span><span class="nm"></span><span class="pt"></span>';
-    a.querySelector('.nm').textContent=p.name||'Player';
-    a.querySelector('.pt').textContent=Number(p.total).toLocaleString('en-US');
-    box.appendChild(a);
-  }});
-}}).catch(function(){{
-  box.innerHTML='<p class="empty">No runs posted this week yet — be the first name on the board.</p>';
-}});
+var box=document.getElementById('week-rows');
+if(!box)return;
+if(window.MDNAPI&&MDNAPI.renderWeek){{MDNAPI.renderWeek(box,{{lang:'en',limit:3,href:'/play/leaderboard/'}});return;}}
+box.innerHTML='<p class="empty">The weekly board could not load right now.</p>';
 }})();
 </script>
 </body>
