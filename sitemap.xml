@@ -489,12 +489,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mdnexa.online/ar/play/tower-game/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mdnexa.online/ar/play/trivault/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1621,14 +1615,6 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tiny-world/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tiny-world/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/tower-game/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tower-game/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-game/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/trivault/</loc>

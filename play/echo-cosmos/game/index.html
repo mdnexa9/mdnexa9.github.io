@@ -31,6 +31,7 @@ p{max-width:440px;line-height:1.5;margin:6px 0;color:#a9c4e0}.s{font-size:12px;o
 const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),TAU=Math.PI*2,R=Math.random,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 let W,H,D=1,s=1,ox=0,oy=0,G=null,run=false,pause=false,seed=1,AC,mg,bus,nt=0,stp=0,aim=false,bgT=0,prev=performance.now()/1000,shake=0,bh=false,ts=1,zm=0,flash=0,bgp=0,lastThud=0;
 const WL=380,HL=600,DL=90,TOP=64,BOT=70;
+let qd=1,qSteps=0;
 function rs(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';s=Math.min((W-20)/WL,(H-TOP-BOT-4)/(HL+56));ox=(W-WL*s)/2;oy=TOP+56*s+2}addEventListener('resize',rs);rs();
 let SV={best:0,bestL:1,mute:0,seen:0,daily:{},disc:{1:1,2:1,3:1,4:1,5:1},dust:0,th:[1,0,0,0],theme:0,streak:0,last:'',bonus:0,vib:1,comet:0};try{Object.assign(SV,JSON.parse(localStorage.getItem('echoCosmos')||'{}'))}catch(e){}
 let CH=null;try{const m=location.hash.match(/ch=(\d+)\.(\d+)/);if(m)CH={seed:+m[1],score:+m[2]}}catch(e){}
@@ -181,6 +182,21 @@ addEventListener('pointermove',e=>{if(G&&!G.over&&(aim||e.pointerType=='mouse'))
 const up=()=>{if(aim){aim=false;if(!bh)drop()}};addEventListener('pointerup',up);addEventListener('pointercancel',()=>{aim=false});
 addEventListener('keydown',e=>{if(!G)return;if(e.code=='ArrowLeft')G.x-=24;if(e.code=='ArrowRight')G.x+=24;if(e.code=='Space'||e.code=='ArrowDown'){e.preventDefault();drop()}if(e.code=='KeyP'||e.code=='Escape')tpause();if(e.code=='KeyB')tbh()});
 addEventListener('contextmenu',e=>e.preventDefault());if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!pause)tpause()});
-function loop(){requestAnimationFrame(loop);const n=performance.now()/1000,dt=Math.min(.033,n-prev);prev=n;bgT+=dt;shake*=.88;zm*=.9;flash*=.9;bgp*=.985;ts+=(1-ts)*Math.min(1,dt*5);if(run&&!pause)upd(dt*ts);draw()}
+let slowT=0,slowN=0;
+function loop(){requestAnimationFrame(loop);const n=performance.now()/1000,rd=n-prev,dt=Math.min(.033,rd);prev=n;slowT+=rd;slowN++;if(slowN>=24){if(slowT/slowN>.032&&qd>.5&&qSteps<3){qSteps++;qd*=.78;rs();}slowT=0;slowN=0;}bgT+=dt;shake*=.88;zm*=.9;flash*=.9;bgp*=.985;ts+=(1-ts)*Math.min(1,dt*5);if(run&&!pause)upd(dt*ts);draw()}
 menu();loop();
-</script></body></html>
+</script><script>
+/* Ask the arcade page for full screen on the first touch (same-origin). */
+(function(){
+  try {
+    if (window.parent && window.parent !== window && screen.width < 1100) {
+      var once = function(){
+        window.removeEventListener('pointerdown', once, true);
+        try { if (window.parent.arcadeFs) window.parent.arcadeFs(); } catch(e) {}
+      };
+      window.addEventListener('pointerdown', once, true);
+    }
+  } catch(e) {}
+})();
+</script>
+</body></html>

@@ -20,13 +20,16 @@ TEMPLATE = r'''<!doctype html>
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#05060c">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="The MD Nexa arcade — {total} free browser games">
 <meta property="og:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
 <meta property="og:url" content="https://mdnexa.online/play/">
 <meta property="og:image" content="https://mdnexa.online/assets/og-card-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v4.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The MD Nexa arcade — {total} free browser games"><meta name="twitter:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play."><meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v4.jpg">
 <style>
 :root{{--ink:#04050b;--panel:#0a0d18;--panel2:#0e1324;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}}
 *{{box-sizing:border-box}}
@@ -74,14 +77,14 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .week .empty{{margin:0;color:#7c87a4;font-size:13px}}
 .spot-row{{display:flex;gap:12px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;scroll-snap-type:x proximity}}
 .spot-row::-webkit-scrollbar{{display:none}}
-.spot{{--c:#7b8cf8;flex:0 0 auto;width:214px;scroll-snap-align:start;display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 13px 9px 9px;transition:border-color .15s,transform .15s}}
+.spot{{--c:#7b8cf8;flex:0 0 auto;width:244px;scroll-snap-align:start;display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 13px 9px 9px;transition:border-color .15s,transform .15s}}
 .spot:hover{{border-color:var(--c);transform:translateY(-2px)}}
-.spot .sn{{font-size:11px;font-weight:800;color:#6f7a96;width:14px}}
+.spot .sn{{font-size:11px;font-weight:800;color:#6f7a96;width:14px;flex:0 0 14px}}
 .spot .sp{{width:62px;height:46px;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,#0a0d18),#0a0d18);flex:0 0 auto}}
 .spot img{{width:100%;height:100%;object-fit:cover;display:block}}
-.spot .st{{min-width:0}}
+.spot .st{{min-width:0;flex:1;overflow:hidden}}
 .spot b{{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.spot em{{font-style:normal;font-size:11.5px;color:#8b96b4;white-space:nowrap}}
+.spot em{{font-style:normal;font-size:11.5px;color:#8b96b4;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}}
 .tools{{position:relative;z-index:1;margin:26px -22px 6px;padding:12px 22px;background:linear-gradient(to bottom,rgba(4,5,11,.97),rgba(4,5,11,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}}
 .search{{display:flex;align-items:center;gap:12px}}
 .search input{{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px 16px;font:inherit;font-size:15px}}

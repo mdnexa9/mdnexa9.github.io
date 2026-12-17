@@ -539,6 +539,26 @@ h2 {
   .note { margin-bottom: 6px; }
 }
 
+
+/* ---------- MD Nexa arcade: full-bleed phone play ---------- */
+html,body{height:100%;overflow:hidden}
+body{padding:0!important;display:block!important;min-height:0;background:#04040c!important}
+.app{position:relative;width:100vw!important;height:100vh;height:100dvh!important;max-width:none!important;padding:0!important;margin:0!important;display:block!important}
+.frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:#04040c!important}
+#game{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh * 16 / 9));width:min(100vw,calc(100dvh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));height:min(100dvh,calc(100vw * 9 / 16));touch-action:none}
+.hud{padding:max(10px,env(safe-area-inset-top)) 12px 26px}
+.foot,.rotate-gate{display:none!important}
+@media (pointer:coarse){
+  .overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,9,17,.9)}
+  .pad{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;justify-content:space-between;align-items:flex-end;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;border-radius:0!important}
+  .pad-group{gap:12px}
+  .pad-btn{pointer-events:auto;width:62px!important;height:62px!important;border-radius:19px!important;background:rgba(20,25,48,.5)!important;border:1px solid rgba(170,190,255,.34)!important;box-shadow:0 5px 16px rgba(0,0,0,.3)!important;color:#fff!important}
+  .pad-btn svg{width:25px;height:25px}
+  .pad-btn.jump{width:106px!important;height:62px!important;border-radius:21px!important;background:rgba(255,77,109,.52)!important;border-color:rgba(255,160,180,.55)!important;box-shadow:0 5px 18px rgba(255,77,109,.25)!important;color:#fff!important}
+  .pad-btn.jump svg{width:30px;height:30px}
+  .pad-btn.active,.pad-btn:active{transform:translateY(2px);background:rgba(105,125,210,.8)!important}
+  .pad-btn.jump.active,.pad-btn.jump:active{background:rgba(255,95,125,.85)!important}
+}
 </style>
 </head>
 <body>
@@ -1153,17 +1173,25 @@ h2 {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
 
+  let qScale = 1;
   function fitCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dprCap = Math.min(window.devicePixelRatio || 1, 2);
     const frameEl = document.querySelector('.frame');
+    const rect = canvas.getBoundingClientRect();
+    const dispW = rect.width || frameEl.clientWidth || W;
+    /* Backing store matches the real screen pixels (never more than 2x the
+       board), so a 2x phone does not paint 1920x1080 every frame. */
+    const s = Math.max(0.5, Math.min(2, (dispW * dprCap) / W)) * qScale;
+    canvas.width = Math.round(W * s);
+    canvas.height = Math.round(H * s);
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    ctx.imageSmoothingEnabled = true;
     const ui = Math.max(0.5, Math.min(1, frameEl.clientHeight / 620));
     document.documentElement.style.setProperty('--ui', ui.toFixed(3));
   }
   fitCanvas();
   window.addEventListener('resize', fitCanvas);
+  window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 150));
 
   const el = {
     hud: document.getElementById('hud'),
@@ -2303,63 +2331,69 @@ h2 {
     ctx.fillRect(W - 10, 0, 10, H);
   }
 
+  let bgLayer = null, bgKey = '';
   function drawBg() {
     const th = state.theme;
     const now = performance.now() / 1000;
-
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, th.bg1);
-    g.addColorStop(1, th.bg2);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    const key = state.level.n + '|' + th.bg1 + '|' + th.accent + '|' + th.accent2 + '|' + th.grid;
+    if (!bgLayer) {
+      bgLayer = document.createElement('canvas');
+      bgLayer.width = W; bgLayer.height = H;
+    }
+    if (bgKey !== key) {
+      const b = bgLayer.getContext('2d');
+      b.setTransform(1, 0, 0, 1, 0, 0);
+      b.clearRect(0, 0, W, H);
+      const g = b.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, th.bg1);
+      g.addColorStop(1, th.bg2);
+      b.fillStyle = g;
+      b.fillRect(0, 0, W, H);
+      const dg = b.createRadialGradient(878, 330, 20, 878, 330, 420);
+      dg.addColorStop(0, alpha(th.accent, 0.15));
+      dg.addColorStop(1, alpha(th.accent, 0));
+      b.fillStyle = dg;
+      b.fillRect(0, 0, W, H);
+      b.strokeStyle = th.grid;
+      b.lineWidth = 1;
+      b.beginPath();
+      for (let x = 0; x < W; x += 60) { b.moveTo(x + 0.5, 0); b.lineTo(x + 0.5, H); }
+      for (let y = 0; y < H; y += 60) { b.moveTo(0, y + 0.5); b.lineTo(W, y + 0.5); }
+      b.stroke();
+      for (let k = 0; k < 4; k++) {
+        const px = 150 + k * 220;
+        b.strokeStyle = alpha(th.accent2, 0.09);
+        b.lineWidth = 2;
+        rrOn(b, px, 120, 180, 250, 10);
+        b.stroke();
+        b.fillStyle = alpha(th.accent2, 0.025);
+        b.fill();
+      }
+      for (const lx of [250, 480, 710]) {
+        b.strokeStyle = 'rgba(0, 0, 0, 0.4)';
+        b.lineWidth = 2;
+        b.beginPath();
+        b.moveTo(lx, 0);
+        b.lineTo(lx, 44);
+        b.stroke();
+        const lg = b.createRadialGradient(lx, 52, 2, lx, 52, 90);
+        lg.addColorStop(0, alpha(th.accent, 0.22));
+        lg.addColorStop(1, alpha(th.accent, 0));
+        b.fillStyle = lg;
+        b.fillRect(lx - 90, 40, 180, 150);
+        b.fillStyle = alpha(th.accent, 0.85);
+        b.beginPath();
+        b.ellipse(lx, 50, 9, 6, 0, 0, Math.PI * 2);
+        b.fill();
+      }
+      bgKey = key;
+    }
+    ctx.drawImage(bgLayer, 0, 0, W, H);
 
     for (const s of state.shapes) {
       const x = ((s.x + now * s.sp) % (W + 300)) - 150;
       ctx.fillStyle = alpha(th.accent2, s.a);
       rr(x, s.y, s.w, s.h, s.round);
-      ctx.fill();
-    }
-
-    const dg = ctx.createRadialGradient(878, 330, 20, 878, 330, 420);
-    dg.addColorStop(0, alpha(th.accent, 0.15));
-    dg.addColorStop(1, alpha(th.accent, 0));
-    ctx.fillStyle = dg;
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.strokeStyle = th.grid;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let x = 0; x < W; x += 60) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
-    for (let y = 0; y < H; y += 60) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
-    ctx.stroke();
-
-    /* wall panels */
-    for (let i = 0; i < 4; i++) {
-      const px = 150 + i * 220;
-      ctx.strokeStyle = alpha(th.accent2, 0.09);
-      ctx.lineWidth = 2;
-      rr(px, 120, 180, 250, 10);
-      ctx.stroke();
-      ctx.fillStyle = alpha(th.accent2, 0.025);
-      ctx.fill();
-    }
-
-    /* hanging lamps */
-    for (const lx of [250, 480, 710]) {
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(lx, 0);
-      ctx.lineTo(lx, 44);
-      ctx.stroke();
-      const lg = ctx.createRadialGradient(lx, 52, 2, lx, 52, 90);
-      lg.addColorStop(0, alpha(th.accent, 0.22));
-      lg.addColorStop(1, alpha(th.accent, 0));
-      ctx.fillStyle = lg;
-      ctx.fillRect(lx - 90, 40, 180, 150);
-      ctx.fillStyle = alpha(th.accent, 0.85);
-      ctx.beginPath();
-      ctx.ellipse(lx, 50, 9, 6, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -2369,6 +2403,18 @@ h2 {
       ctx.fillStyle = alpha(th.accent, d.a);
       ctx.fill();
     }
+  }
+
+  /* Rounded rectangle on any 2D context (the cached background uses its own). */
+  function rrOn(c, x, y, w, hh, r) {
+    r = Math.min(r, w / 2, hh / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + hh, r);
+    c.arcTo(x + w, y + hh, x, y + hh, r);
+    c.arcTo(x, y + hh, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
   }
 
   function drawBigNumber() {
@@ -3513,14 +3559,26 @@ h2 {
    * ------------------------------------------------------------------ */
 
   let lastT = performance.now();
+  let slowT = 0, slowN = 0, qStep = 0;
 
   function frame(now) {
     let dt = (now - lastT) / 1000;
+    const raw = dt;
     lastT = now;
     dt = Math.min(dt, 1 / 30);
 
     update(dt);
-    render();
+    /* A static board under the menu overlay needs no repaint. */
+    if (state.phase !== 'menu' && !(state.phase === 'clear' && state.clearShown)) render();
+
+    /* If the phone cannot hold 30 fps, lower the drawing resolution once. */
+    slowT += raw; slowN++;
+    if (slowN >= 24) {
+      if (slowT / slowN > 0.031 && qScale > 0.56 && qStep < 2) {
+        qStep++; qScale *= 0.76; fitCanvas();
+      }
+      slowT = 0; slowN = 0;
+    }
     requestAnimationFrame(frame);
   }
 
@@ -3535,7 +3593,18 @@ h2 {
   state.phase = 'menu';
   el.overlay.classList.remove('hidden');
   showStart();
+  render();
   requestAnimationFrame(frame);
+  /* Ask the arcade page for full screen on the first touch (same-origin). */
+  try {
+    if (window.parent && window.parent !== window && screen.width < 1100) {
+      var fsOnce = function () {
+        window.removeEventListener('pointerdown', fsOnce, true);
+        try { if (window.parent.arcadeFs) window.parent.arcadeFs(); } catch (e) {}
+      };
+      window.addEventListener('pointerdown', fsOnce, true);
+    }
+  } catch (e) {}
 })();
 
 </script>

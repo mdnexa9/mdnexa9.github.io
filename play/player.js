@@ -35,10 +35,10 @@
     '.mdn-who{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#8b96b4;margin-inline-end:8px;min-width:0}',
     '.mdn-who b{color:#eef1f9;font-weight:650;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.mdn-who button{background:none;border:0;color:#9fb0ff;font:inherit;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:#33405e;white-space:nowrap}',
-    '.mdn-fs-exit{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:2147483000;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(6,5,17,.82);color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}',
+    '.mdn-fs-exit{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:2147483000;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(6,5,17,.82);color:#fff;font:700 20px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:manipulation}',
     '.mdn-fs-exit:hover{background:rgba(158,109,247,.85)}',
-    '.mdn-pad-btn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482000;width:46px;height:46px;border-radius:15px;border:1px solid rgba(255,255,255,.22);background:rgba(6,5,17,.78);color:#eef1f9;font:700 17px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.4);touch-action:manipulation}',
-    '.mdn-pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482001;display:grid;grid-template-columns:repeat(3,44px) 54px;grid-template-rows:repeat(3,44px);gap:6px;padding:8px;border-radius:18px;background:rgba(6,5,17,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);touch-action:none}',
+    '.mdn-pad-btn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482000;width:46px;height:46px;border-radius:15px;border:1px solid rgba(255,255,255,.22);background:rgba(6,5,17,.82);color:#eef1f9;font:700 17px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4);touch-action:manipulation}',
+    '.mdn-pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;z-index:2147482001;display:grid;grid-template-columns:repeat(3,44px) 54px;grid-template-rows:repeat(3,44px);gap:6px;padding:8px;border-radius:18px;background:rgba(6,5,17,.86);border:1px solid rgba(255,255,255,.16);touch-action:none}',
     '.mdn-pad[hidden]{display:none}',
     '.mdn-pad b{display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font:700 16px/1 system-ui,sans-serif;user-select:none;-webkit-user-select:none}',
     '.mdn-pad b.on{background:rgba(120,210,255,.85);color:#06121f}',
@@ -375,6 +375,8 @@
     if (!coarse) return;
     var frame = document.querySelector('.pstage iframe');
     if (!frame || document.querySelector('.mdn-pad-btn') || document.querySelector('.mdn-pad')) return;
+    // A game that is played with drag or its own touch buttons keeps its screen clean.
+    if (document.body && document.body.getAttribute('data-pad') === 'off') return;
     // A game that already ships its own pad keeps it: one set of controls.
     var doc0 = null;
     try { doc0 = frame.contentDocument; } catch (e) { doc0 = null; }
@@ -386,7 +388,8 @@
     var ownPad = false;
     try {
       ownPad = !!doc0.querySelector(
-        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"]');
+        'button[aria-label="up"], button[aria-label="ArrowUp"], button[aria-label="Space"],'
+        + ' .pad-btn, [data-key], #pad, .dpad, .touch-pad, .stick');
     } catch (e) { ownPad = false; }
     if (ownPad) return;
     var KEYS = {

@@ -38,13 +38,13 @@ AR = ROOT / "ar" / "play"
 
 # Hosted games that are very good: they stay, with their real author and licence.
 KEEP = {
-    "almost-there", "antimatter-dimensions", "baron", "bitburner", "cayley",
+    "almost-there", "antimatter-dimensions", "baron", "cayley",
     "chess", "cinderwatch", "classic-pool", "dark-room", "doom", "hextris",
     "hexgl", "kart-royale", "kilnheart", "littlecity", "loststorm",
-    "mahjong-solitaire", "micropolis", "minipunk", "openttd", "pelican-ride",
+    "mahjong-solitaire", "micropolis", "minipunk", "pelican-ride",
     "rainline", "regolith", "ring-battle", "shapez", "shattered-pixel-dungeon",
     "skyline", "slay-the-web", "solitaire", "space-company", "sunforge",
-    "tiny-world", "tower-game", "unciv", "voidsea", "voxel-musou", "voxelcraft",
+    "tiny-world", "voidsea", "voxel-musou", "voxelcraft",
 }
 
 # Authors whose CREDITS file has no author line, or where the line carries a

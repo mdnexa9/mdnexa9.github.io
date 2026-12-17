@@ -91,19 +91,6 @@
   "own": false
  },
  {
-  "title": "Tower Game",
-  "slug": "tower-game",
-  "url": "/play/tower-game/",
-  "license": "MIT",
-  "license_full": "MIT — iamkun and contributors",
-  "repo": "https://github.com/iamkun/tower_game",
-  "author": "iamkun and contributors",
-  "category": "puzzle",
-  "score": 4.4,
-  "blurb": "A one-tap tower builder we now host here: land each floor clean, chain the perfects, and keep the tower standing with three hearts.",
-  "own": false
- },
- {
   "title": "Kilnheart",
   "slug": "kilnheart",
   "url": "/play/kilnheart/",
@@ -871,32 +858,6 @@
   "own": false
  },
  {
-  "title": "Bitburner",
-  "slug": "bitburner",
-  "url": "/play/bitburner/",
-  "license": "Apache-2.0",
-  "license_full": "Apache-2.0 — Daniel Y Xie and contributors",
-  "repo": "https://github.com/bitburner-official/bitburner-src",
-  "author": "Daniel Y Xie and contributors",
-  "category": "idle",
-  "score": 4.8,
-  "blurb": "An idle hacking game where the weapon is JavaScript: write scripts, root servers and climb the net.",
-  "own": false
- },
- {
-  "title": "Unciv",
-  "slug": "unciv",
-  "url": "/play/unciv/",
-  "license": "MPL-2.0",
-  "license_full": "MPL-2.0 — Yair Morgenstern and contributors",
-  "repo": "https://github.com/yairm210/Unciv",
-  "author": "Yair Morgenstern and contributors",
-  "category": "strategy",
-  "score": 4.7,
-  "blurb": "The open-source 4X game: found cities, research, build wonders and win by science, culture or conquest.",
-  "own": false
- },
- {
   "title": "Freedoom",
   "slug": "doom",
   "url": "/play/doom/",
@@ -907,19 +868,6 @@
   "category": "shooter",
   "score": 4.7,
   "blurb": "The free, open-source shooter we host here: Freedoom's own levels and art on a GPL source port, at full speed in the browser. One marine, one shotgun, and a base full of demons.",
-  "own": false
- },
- {
-  "title": "OpenTTD",
-  "slug": "openttd",
-  "url": "/play/openttd/",
-  "license": "GPL-2.0",
-  "license_full": "GPL-2.0 — OpenTTD contributors, browser build by swords02",
-  "repo": "https://github.com/OpenTTD/OpenTTD",
-  "author": "OpenTTD contributors, browser build by swords02",
-  "category": "tycoon",
-  "score": 4.8,
-  "blurb": "The open-source transport tycoon: rail, roads, docks and airports, a map that runs for a century, and computer rivals that build back.",
   "own": false
  },
  {

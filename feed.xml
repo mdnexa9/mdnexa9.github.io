@@ -7,6 +7,27 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Level Liar: 100 trap rooms that still play fair</title>
+      <link>https://mdnexa.online/articles/level-liar-trap-design/</link>
+      <guid>https://mdnexa.online/articles/level-liar-trap-design/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How Level Liar, the free MD Nexa trap platformer, builds 100 rooms around vanishing floors, walking doors and lying signs — and the rule that keeps every death fair. Keyboard or touch, no install.</description>
+    </item>
+    <item>
+      <title>Tiny Planet: a 3D world that runs on a phone</title>
+      <link>https://mdnexa.online/articles/tiny-planet-webgl-phone/</link>
+      <guid>https://mdnexa.online/articles/tiny-planet-webgl-phone/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Tiny Planet is a free 3D runner by MD Nexa that runs around a small planet. How it is built, how the phone resolution adapts to keep the frame rate, and how to steer a world that curves.</description>
+    </item>
+    <item>
+      <title>74 free browser games, 41 of them our own code</title>
+      <link>https://mdnexa.online/articles/own-games-arcade-guide/</link>
+      <guid>https://mdnexa.online/articles/own-games-arcade-guide/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A tour of the MD Nexa arcade: 74 free browser games, 41 made by MD Nexa and 33 open-source games hosted with credit. What changed this week, where to start, and how to play them full screen on a phone.</description>
+    </item>
+    <item>
       <title>A 3D horror game in one HTML file</title>
       <link>https://mdnexa.online/articles/echo-one-html-file/</link>
       <guid>https://mdnexa.online/articles/echo-one-html-file/</guid>

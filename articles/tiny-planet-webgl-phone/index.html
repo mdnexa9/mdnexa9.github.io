@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Planet: a 3D world that runs on a phone | MD Nexa</title>
+<meta name="description" content="Tiny Planet is a free 3D runner by MD Nexa that runs around a small planet. How it is built, how the phone resolution adapts to keep the frame rate, and how to steer a world that curves.">
+<link rel="canonical" href="https://mdnexa.online/articles/tiny-planet-webgl-phone/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/tiny-planet-webgl-phone/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/tiny-planet-webgl-phone/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/tiny-planet-webgl-phone/">
+<meta property="og:title" content="Tiny Planet: a 3D world that runs on a phone">
+<meta property="og:description" content="A 3D endless runner played on the outside of a small sphere. The loop, the controls, and the render-scale tricks that keep it smooth on a phone.">
+<meta property="og:image" content="https://mdnexa.online/play/covers/tiny-planet.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tiny Planet: a 3D world that runs on a phone">
+<meta name="twitter:description" content="A 3D endless runner played on the outside of a small sphere. The loop, the controls, and the render-scale tricks that keep it smooth on a phone.">
+<meta name="twitter:image" content="https://mdnexa.online/play/covers/tiny-planet.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Tiny Planet: a 3D world that runs on a phone | MD Nexa", "description": "Tiny Planet is a free 3D runner by MD Nexa that runs around a small planet. How it is built, how the phone resolution adapts to keep the frame rate, and how to steer a world that curves.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/tiny-planet-webgl-phone/"}, "image": "https://mdnexa.online/play/covers/tiny-planet.jpg", "about": {"@type": "VideoGame", "name": "Tiny Planet", "url": "https://mdnexa.online/play/tiny-planet/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mdnexa.online/articles/"}, {"@type": "ListItem", "position": 3, "name": "Tiny Planet: a 3D world on a phone", "item": "https://mdnexa.online/articles/tiny-planet-webgl-phone/"}]}]</script>
+<script src="/assets/track.js" defer></script></head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="MD Nexa logo" decoding="async" loading="eager" width="34" height="34">MD NEXA</a><nav class="main" aria-label="Main"><a href="/products/">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/products/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · 6 min</p>
+<h1 class="display">A whole 3D planet,<br>one <em>phone screen</em></h1>
+<p class="lead">Tiny Planet is a 3D endless runner played on the outside of a very small sphere. The camera stays low behind the runner, the planet turns under your feet, and the road climbs and wraps around the horizon. Here is the loop, the controls, and what we changed to keep a 3D game smooth on a phone.</p>
+<div class="cta"><a class="btn" href="https://mdnexa.online/play/tiny-planet/">Play Tiny Planet free</a><a class="btn ghost" href="/play/">All 74 browser games</a></div>
+<div class="trust"><span>6 minutes</span><span>Written by the maker</span><span>17 Dec 2026</span></div>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The loop</h2>
+<p class="sec">You run, you cannot stop, and the world curves. Spikes wait in the path, ridges force a jump, and
+crystals sit in short lines along the lanes you are about to cross. Every crystal adds to the score; every ten charges
+a shield around the runner, and the next hit breaks the shield instead of ending the run. Each world has its own
+palette and its own rhythm, and the speed climbs the longer you stay alive.</p>
+<p class="sec">It is built with WebGL and the browser's own audio engine. There is no download, no account and no
+asset loaded from another server.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">How to steer a world that curves</h2>
+<p class="sec"><b>Left and Right</b> (or A and D) turn the runner around the planet. Tap them in short presses: a long
+press carries you far around the curve and past the lane you wanted. <b>Up or Space</b> jumps, and you can only jump
+from the ground, so look ahead and jump early instead of late. On a phone the pad at the bottom gives you the same
+three controls.</p>
+<p class="sec">The one habit that improves a run fastest: watch the lane two crystals ahead, not the runner's feet.
+Because the road rises and falls with the sphere, the horizon is a better compass than the next pixel in front of
+you.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">Why a 3D game runs fast on a phone</h2>
+<p class="sec">Three changes made the biggest difference, and none of them changed how the game looks at rest.</p>
+<p class="sec"><b>Resolution matches the screen.</b> The canvas is sized to the pixels the phone actually shows in
+its window, not to a fixed high-resolution buffer. A phone display is dense; drawing more pixels than the glass can
+show is wasted work.</p>
+<p class="sec"><b>The render scale adapts.</b> Every twenty frames the game checks the average frame time. If it
+stays above about 30 milliseconds, the render scale drops one step; it can step down three times, each about 22%
+smaller. The drop is small enough that the picture stays sharp, and big enough to pull the frame rate back.</p>
+<p class="sec"><b>The background is painted once.</b> The sky and horizon are drawn to an offscreen canvas the first
+time and reused every frame. Menus also stop the repaint while they are open, so reading the menu costs no frame.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<h2 class="sec">Full screen, and what we measured</h2>
+<p class="sec">On a phone the game fills the whole screen in landscape. The first tap asks for fullscreen, so the page
+bars go away and the planet uses the full display; a small <b>Arcade</b> pill at the bottom centre exits back to the
+play page.</p>
+<p class="sec">In our own test at a landscape phone size (844 × 390, twice the pixel density, CPU slowed four times
+to act like a mid-range phone), the frame loop averaged about 21 ms after these changes, against 40 to 65 ms before
+them. That is the difference between "heavy" and playable. The numbers come from one emulated device, so your phone
+may be faster or slower — but the adaptive scale means it will always trade a little sharpness before it drops
+frames.</p>
+<div class="cta"><a class="btn" href="/play/tiny-planet/">Play Tiny Planet free</a>
+<a class="btn ghost" href="/play/">All 74 browser games</a></div>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">A small planet is a good teacher</h2>
+<p class="sec">A runner on a sphere has nowhere to hide: one lane, one jump and one curve. Every mistake is yours to
+see, and every fix is one run away. That is why it sits so well next to a keyboard or two thumbs.</p>
+<p class="sec">Next, read how <a href="/articles/level-liar-trap-design/">Level Liar builds 100 trap rooms that play
+fair</a>, or <a href="/articles/own-games-arcade-guide/">browse all 41 games we made ourselves</a>.</p>
+<p><a class="link" href="/articles/">← All writing</a></p>
+<div class="related"><b>Keep going</b><ul><li><a href="/play/tiny-planet/">Play Tiny Planet</a></li><li><a href="/play/level-liar/">Play Level Liar</a></li><li><a href="/play/action-games/">Action and reflex games</a></li></ul></div>
+</div></section>
+<p style="max-width:820px;margin:0 auto;padding:0 22px 30px"><a class="link" href="https://bsky.app/intent/compose?text=Tiny%20Planet:%20a%203D%20world%20that%20runs%20on%20a%20phone%0Ahttps%3A%2F%2Fmdnexa%2Eonline%2Farticles%2Ftiny-planet-webgl-phone%2F" target="_blank" rel="noopener">Share this on Bluesky &rarr;</a></p>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Arcade</h4><a href="/play/">All games</a><a href="/play/level-liar/">Level Liar</a><a href="/play/tiny-planet/">Tiny Planet</a><a href="/play/leaderboard/">Leaderboard</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="social"><span style="margin:0 14px 0 0">Follow</span> <a rel="me" style="margin:0 14px 0 0" href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a> <a rel="me" style="margin:0 14px 0 0" href="https://x.com/mdnexastudio">X</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.linkedin.com/in/md-nexa-a30631453/">LinkedIn</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.reddit.com/user/MD_NEXA/">Reddit</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.hashnode.dev/">Hashnode</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.itch.io/">itch.io</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.instagram.com/mdnexa.studio/">Instagram</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.facebook.com/p/MD-Nexa-61596090351733">Facebook</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.youtube.com/@mdnexa.studio">YouTube</a> <a rel="me" style="margin:0 14px 0 0" href="https://mastodon.social/@mdnexa">Mastodon</a></div>
+<div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>

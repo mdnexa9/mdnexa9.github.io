@@ -137,24 +137,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skyline/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/tower-game/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tower-game/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/tower-game/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-game/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/tower-game/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/tower-game/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/tower-game/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/tower-game/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/kilnheart/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -1217,42 +1199,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/shattered-pixel-dungeon/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/bitburner/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bitburner/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bitburner/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bitburner/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/bitburner/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bitburner/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bitburner/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bitburner/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/unciv/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/unciv/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/unciv/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/unciv/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/unciv/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/unciv/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/unciv/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/unciv/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/doom/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -1269,24 +1215,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/doom/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/doom/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/doom/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/openttd/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/openttd/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/openttd/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/openttd/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/openttd/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/openttd/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/openttd/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/openttd/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/prism-reaper/</loc>

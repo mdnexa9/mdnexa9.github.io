@@ -18,7 +18,6 @@ https://mdnexa.online/ar/play/almost-there/
 https://mdnexa.online/ar/play/antimatter-dimensions/
 https://mdnexa.online/ar/play/baron/
 https://mdnexa.online/ar/play/beatline/
-https://mdnexa.online/ar/play/bitburner/
 https://mdnexa.online/ar/play/brick-breaker/
 https://mdnexa.online/ar/play/card-games/
 https://mdnexa.online/ar/play/cayley/
@@ -59,7 +58,6 @@ https://mdnexa.online/ar/play/neon-stack/
 https://mdnexa.online/ar/play/neon-vortex/
 https://mdnexa.online/ar/play/night-ward/
 https://mdnexa.online/ar/play/node-nine/
-https://mdnexa.online/ar/play/openttd/
 https://mdnexa.online/ar/play/pacman/
 https://mdnexa.online/ar/play/pelican-ride/
 https://mdnexa.online/ar/play/platform-games/
@@ -90,11 +88,9 @@ https://mdnexa.online/ar/play/sunforge/
 https://mdnexa.online/ar/play/tic-tac-tactics/
 https://mdnexa.online/ar/play/tiny-world/
 https://mdnexa.online/ar/play/tower-defence-games/
-https://mdnexa.online/ar/play/tower-game/
 https://mdnexa.online/ar/play/trivault/
 https://mdnexa.online/ar/play/turbo-drift/
 https://mdnexa.online/ar/play/tycoon-games/
-https://mdnexa.online/ar/play/unciv/
 https://mdnexa.online/ar/play/vellum/
 https://mdnexa.online/ar/play/void-patrol/
 https://mdnexa.online/ar/play/voidsea/
@@ -173,7 +169,6 @@ https://mdnexa.online/play/almost-there/
 https://mdnexa.online/play/antimatter-dimensions/
 https://mdnexa.online/play/baron/
 https://mdnexa.online/play/beatline/
-https://mdnexa.online/play/bitburner/
 https://mdnexa.online/play/brick-breaker/
 https://mdnexa.online/play/card-games/
 https://mdnexa.online/play/cayley/
@@ -216,7 +211,6 @@ https://mdnexa.online/play/neon-stack/
 https://mdnexa.online/play/neon-vortex/
 https://mdnexa.online/play/night-ward/
 https://mdnexa.online/play/node-nine/
-https://mdnexa.online/play/openttd/
 https://mdnexa.online/play/pacman/
 https://mdnexa.online/play/pelican-ride/
 https://mdnexa.online/play/platform-games/
@@ -247,11 +241,9 @@ https://mdnexa.online/play/sunforge/
 https://mdnexa.online/play/tic-tac-tactics/
 https://mdnexa.online/play/tiny-world/
 https://mdnexa.online/play/tower-defence-games/
-https://mdnexa.online/play/tower-game/
 https://mdnexa.online/play/trivault/
 https://mdnexa.online/play/turbo-drift/
 https://mdnexa.online/play/tycoon-games/
-https://mdnexa.online/play/unciv/
 https://mdnexa.online/play/vellum/
 https://mdnexa.online/play/void-patrol/
 https://mdnexa.online/play/voidsea/

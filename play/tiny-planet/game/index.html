@@ -25,6 +25,11 @@ canvas{display:block;width:100%;height:100%}
 #ui .go:active{transform:translateY(4px);box-shadow:0 2px 0 #1b8fa0}
 #ui .credit{position:absolute;bottom:12px;font-size:13px;opacity:.6}
 :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+
+/* MD Nexa arcade embed: full-screen on phones, menus scroll on short screens */
+#ui{overflow:auto;justify-content:safe center}
+@media(max-height:470px){#ui{justify-content:flex-start}#ui h1{font-size:clamp(30px,9vh,56px)}#ui h2{font-size:clamp(22px,7vh,40px)}#ui p{margin-top:6px;font-size:clamp(13px,3.2vh,17px)}#ui .stat{font-size:clamp(15px,4vh,22px);margin-top:2px}#ui .go{margin-top:12px;padding:10px 34px;font-size:clamp(16px,4.4vh,22px)}}
+:root{touch-action:none}
 </style>
 </head>
 <body>
@@ -58,7 +63,7 @@ const KEYS=['tA','tB','oA','oB','ac','sp','bg'];
 let cur=JSON.parse(JSON.stringify(PALS[0])),palIdx=0;
 
 /* ---------- state ---------- */
-let W,H,DPR,F,cx,cy,Rpx,stars=[];
+let W,H,DPR,F,cx,cy,Rpx,stars=[],qd=1,qSteps=0;
 let state='menu',phi=0,omega=.85,t=0,gems=0,best=0,shake=0,nextA=1.6,combo=0,comboT=0;
 let pl={u:0,uT:0,h:0,vy:0,shield:false};
 let objs=[],cr=[],parts=[];
@@ -67,7 +72,7 @@ try{best=+localStorage.getItem('tp3d_best')||0}catch(e){}
 $('bs').textContent=best;
 
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+  DPR=Math.min(window.devicePixelRatio||1,2)*qd;W=window.innerWidth;H=window.innerHeight;
   cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
   Rpx=Math.min(W*.46,H*.36);F=Rpx*Math.sqrt(D*D-1);cx=W/2;cy=H*(W<H?.44:.47);
   stars=[];for(let i=0;i<90;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.5+.3,Math.random()*6]);
@@ -175,10 +180,11 @@ function spawnRow(a){
 function burst(x,y,col,n,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.3,life:.5+Math.random()*.5,col});}}
 function plScreen(){const q=pr(S(pl.u,TH_P,1+.04+pl.h));return q;}
 
-function start(){initAudio();reset();state='play';ui.style.display='none';banner('Planet '+PALS[0].n);snd(440,.15,'triangle',.06,400);}
+function start(){initAudio();reset();state='play';uiOpen=false;ui.style.display='none';banner('Planet '+PALS[0].n);snd(440,.15,'triangle',.06,400);}
 function jump(){if(state==='play'&&pl.h<=.001){pl.vy=.95;snd(260,.22,'square',.05,420);}}
-function setPause(p){if(p&&state==='play'){state='pause';show('<h2>Paused</h2><button class="go" id="go">Resume</button>',()=>{state='play';ui.style.display='none';});}}
-function show(html,fn){ui.innerHTML=html+'<div class="credit">MD Nexa</div>';ui.style.display='flex';const g=$('go');if(g){g.onclick=fn;g.focus();}}
+function setPause(p){if(p&&state==='play'){state='pause';show('<h2>Paused</h2><button class="go" id="go">Resume</button>',()=>{state='play';uiOpen=false;ui.style.display='none';});}}
+let uiOpen=false;
+function show(html,fn){render();uiOpen=true;ui.innerHTML=html+'<div class="credit">MD Nexa</div>';ui.style.display='flex';const g=$('go');if(g){g.onclick=fn;g.focus();}}
 function die(){
   state='dead';shake=1;snd(160,.5,'sawtooth',.12,-110);
   const q=plScreen();burst(q[0],q[1],'#5af0ff',34,380);burst(q[0],q[1],'#ff5c78',22,300);
@@ -224,12 +230,24 @@ function update(dt){
 }
 
 /* ---------- render ---------- */
+let bgLayer=null,bgKey='';
+function drawBackdrop(){
+  const key=palIdx+'|'+W+'|'+H;
+  if(!bgLayer){bgLayer=document.createElement('canvas');}
+  if(bgKey!==key){
+    bgLayer.width=W;bgLayer.height=H;bgKey=key;
+    const b=bgLayer.getContext('2d'),C=PALS[palIdx];
+    b.fillStyle=rgb(C.bg);b.fillRect(0,0,W,H);
+    let g=b.createRadialGradient(W*.15,H*.2,0,W*.15,H*.2,W*.6);g.addColorStop(0,rgba(C.ac,.14));g.addColorStop(1,rgba(C.ac,0));b.fillStyle=g;b.fillRect(0,0,W,H);
+    g=b.createRadialGradient(W*.9,H*.85,0,W*.9,H*.85,W*.6);g.addColorStop(0,rgba(C.sp,.1));g.addColorStop(1,rgba(C.sp,0));b.fillStyle=g;b.fillRect(0,0,W,H);
+  }
+  ctx.drawImage(bgLayer,shake>0?-30:0,shake>0?-30:0,shake>0?W+60:W,shake>0?H+60:H);
+}
 function render(){
   ctx.save();
   if(shake>0)ctx.translate((Math.random()-.5)*shake*22,(Math.random()-.5)*shake*22);
-  ctx.fillStyle=rgb(cur.bg);ctx.fillRect(-30,-30,W+60,H+60);
-  let g=ctx.createRadialGradient(W*.15,H*.2,0,W*.15,H*.2,W*.6);g.addColorStop(0,rgba(cur.ac,.14));g.addColorStop(1,rgba(cur.ac,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  g=ctx.createRadialGradient(W*.9,H*.85,0,W*.9,H*.85,W*.6);g.addColorStop(0,rgba(cur.sp,.1));g.addColorStop(1,rgba(cur.sp,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  drawBackdrop();
+  let g;
   ctx.fillStyle='#fff';
   for(const s of stars){ctx.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.5+s[3]));ctx.fillRect(s[0],(s[1]+phi*s[2]*9)%H,s[2],s[2]);}
   ctx.globalAlpha=1;
@@ -295,8 +313,16 @@ function render(){
 }
 
 /* ---------- loop ---------- */
-let last=performance.now();
-function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;update(dt);render();requestAnimationFrame(loop);}
+let last=performance.now(),slowT=0,slowN=0;
+function loop(n){
+  const raw=(n-last)/1000;const dt=Math.min(.05,raw);last=n;
+  update(dt);
+  if(!uiOpen)render();
+  /* Adaptive quality: if the phone cannot hold ~30 fps, draw fewer pixels. */
+  slowT+=raw;slowN++;
+  if(slowN>=20){if(slowT/slowN>.03&&qd>.5&&qSteps<3){qSteps++;qd*=.78;resize();}slowT=0;slowN=0;}
+  requestAnimationFrame(loop);
+}
 
 /* ---------- input ---------- */
 window.addEventListener('keydown',e=>{
@@ -330,6 +356,20 @@ window.addEventListener('blur',()=>{keys.l=keys.r=false;setPause(true);});
 
 show('<h1>Tiny Planet</h1><p>Run around a small world that spins beneath you. Dodge the spikes, hop over the ridges and collect crystals. Every 10 crystals charge a shield.</p><p>Left and Right arrows (or A / D) to steer, Up or Space to jump.<br>On a phone: drag to steer, tap or swipe up to jump.</p><button class="go" id="go">Play</button>',start);
 reset();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* Ask the arcade page for full screen on the first touch (same-origin). */
+(function(){
+  try {
+    if (window.parent && window.parent !== window && screen.width < 1100) {
+      var once = function(){
+        window.removeEventListener('pointerdown', once, true);
+        try { if (window.parent.arcadeFs) window.parent.arcadeFs(); } catch(e) {}
+      };
+      window.addEventListener('pointerdown', once, true);
+    }
+  } catch(e) {}
 })();
 </script>
 </body>
