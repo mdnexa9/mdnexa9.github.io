@@ -64,13 +64,18 @@ jobs:
               assert pathlib.Path('play/%s/play/index.html' % slug).exists(), slug
               assert pathlib.Path('ar/play/%s/index.html' % slug).exists(), slug
               assert pathlib.Path('play/covers/%s.jpg' % slug).exists(), slug
-          for page in ('play/index.html', 'ar/play/index.html', 'index.html', 'ar/index.html',
-                       'play/tiny-planet/index.html', 'play/prism-reaper/index.html'):
+          for page in ('play/index.html', 'ar/play/index.html', 'play/tiny-planet/index.html',
+                       'play/prism-reaper/index.html', 'play/prism-reaper/play/index.html'):
               text = pathlib.Path(page).read_text(encoding='utf-8')
               assert 'arcade-theme.css' in text, page
               assert 'GTM-T6RJDZLR' in text, page
-          assert 'play/api.js' in pathlib.Path('play/index.html').read_text(encoding='utf-8')
+              assert 'play/api.js' in text, page
+          for page in ('index.html', 'ar/index.html'):
+              text = pathlib.Path(page).read_text(encoding='utf-8')
+              assert 'home.css' in text, page
+              assert 'GTM-T6RJDZLR' in text, page
           assert 'New in the arcade' in pathlib.Path('index.html').read_text(encoding='utf-8')
+          assert 'new in the arcade' in pathlib.Path('ar/index.html').read_text(encoding='utf-8')
           print('checks ok:', len(rows), 'games')
           PY
           python3 tools/audit.py --strict
