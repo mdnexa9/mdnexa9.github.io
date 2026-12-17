@@ -74,8 +74,7 @@ jobs:
               text = pathlib.Path(page).read_text(encoding='utf-8')
               assert 'home.css' in text, page
               assert 'GTM-T6RJDZLR' in text, page
-          assert 'New in the arcade' in pathlib.Path('index.html').read_text(encoding='utf-8')
-          assert 'new in the arcade' in pathlib.Path('ar/index.html').read_text(encoding='utf-8')
+              assert '<!-- arcade-rows:start -->' in text, page
           print('checks ok:', len(rows), 'games')
           PY
           python3 tools/audit.py --strict
