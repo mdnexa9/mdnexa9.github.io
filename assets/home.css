@@ -1,5 +1,26 @@
 /* md-nexa: home composed layout (bento panes, no full-width stacks) */
 .hero.split{padding:74px 0 54px}
+/* home refresh: framed hero with the hands photo, logo badge and glow */
+header.site.home .bar{min-height:68px}
+header.site.home .brand img{width:36px;height:36px;border-radius:10px;border:1px solid rgba(157,180,255,.22);box-shadow:0 0 18px rgba(123,140,248,.32)}
+.hero.split.home-hero{padding:22px 0 36px}
+.home-hero:before{display:none}
+.home-hero .wrap.hgrid{position:relative;padding:36px 34px;border:1px solid #26314f;border-radius:28px;background:linear-gradient(90deg,rgba(4,5,11,.95) 0%,rgba(4,5,11,.82) 46%,rgba(4,5,11,.52) 100%),radial-gradient(70% 140% at 10% 100%,rgba(78,213,255,.22),transparent 58%),radial-gradient(60% 130% at 96% -10%,rgba(158,109,247,.30),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;box-shadow:0 30px 70px -52px rgba(123,140,248,.85);overflow:hidden;gap:40px}
+.home-hero .wrap.hgrid:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 74px);pointer-events:none}
+.home-hero .hcopy,.home-hero .hmosaic{position:relative;z-index:2}
+.hero-logo-row{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.hero-logo-row img{width:56px;height:56px;border-radius:16px;border:1px solid rgba(157,180,255,.25);box-shadow:0 14px 32px -16px rgba(123,140,248,.95);flex:0 0 auto}
+.hero-logo-row .eyebrow{margin:0}
+.home-hero h1.display{text-shadow:0 20px 50px rgba(0,0,0,.6)}
+.home-hero .tile{border-color:rgba(255,255,255,.11);box-shadow:0 20px 44px -32px #000;transition:transform .2s ease,border-color .2s ease}
+.home-hero .tile:hover{transform:translateY(-2px);border-color:rgba(123,140,248,.6)}
+@media(max-width:980px){.home-hero .wrap.hgrid{padding:28px 24px;gap:28px}}
+@media(max-width:620px){
+ .hero.split.home-hero{padding:12px 0 24px}
+ .home-hero .wrap.hgrid{padding:22px 17px 24px;border-radius:20px;gap:22px;background:linear-gradient(180deg,rgba(4,5,11,.9),rgba(4,5,11,.68)),radial-gradient(70% 120% at 10% 110%,rgba(78,213,255,.2),transparent 60%),radial-gradient(60% 120% at 95% -10%,rgba(158,109,247,.24),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f}
+ .hero-logo-row{gap:11px;margin-bottom:12px}
+ .hero-logo-row img{width:44px;height:44px;border-radius:13px}
+}
 .hero.split:before{inset:-40% 5% auto 45%}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:54px;align-items:center}
 .hero.split p.lead{max-width:52ch}
@@ -66,3 +87,75 @@
 .grow:before{content:'';position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--c);opacity:0;transition:opacity .15s}
 .grow:hover:before{opacity:1}
 .grow .gopen{color:var(--c)}
+
+/* Readability pass: larger type, higher contrast, roomier cards on phones. */
+header.site.home .brand{font-size:15px}
+header.site.home nav.main{gap:22px}
+header.site.home nav.main a{font-size:15px;color:#aab5d0;white-space:nowrap}
+.home-hero .eyebrow{font-size:12.5px;color:#b3bfdb}
+.home-hero p.lead{color:#bdc8e1}
+.home-hero .trust{font-size:14px;color:#9ba7c3}
+.home-hero .tile span{font-size:13.5px;line-height:1.4;padding:10px 14px 11px;color:#f3f6ff}
+main[data-home="doors"] .cta.three .btn{font-size:14.5px}
+main[data-home="doors"] .agame .k{font-size:11px;letter-spacing:.1em;padding:4px 8px;color:#e4ebf9;background:rgba(6,9,18,.84)}
+main[data-home="doors"] .agame .nm{font-size:14px;line-height:1.4;padding:30px 12px 11px;color:#f4f7ff;font-weight:650}
+main[data-home="doors"] .blk-foot span{font-size:14.5px;color:#aeb9d4}
+main[data-home="doors"] .scard{gap:8px}
+main[data-home="doors"] .scard h3{font-size:17px;line-height:1.4}
+main[data-home="doors"] .scard p{font-size:14.8px;line-height:1.6;color:#aeb9d4}
+main[data-home="doors"] .scard .go{font-size:13.8px;padding-top:10px;color:#a9b9ff}
+main[data-home="doors"] .onegame{font-size:14px;line-height:1.6;color:#aeb9d4}
+main[data-home="doors"] .pane .eyebrow{font-size:12.5px;color:#a5b1cd}
+main[data-home="doors"] .pane p.sec{font-size:16px;line-height:1.68;color:#aeb9d4}
+main[data-home="doors"] .pane .cta .btn{font-size:14.5px}
+main[data-home="doors"] .pane .pitem .body{padding:16px 17px 18px;gap:8px}
+main[data-home="doors"] .pane .pitem .meta{font-size:12px;letter-spacing:.1em}
+main[data-home="doors"] .pane .pitem h3{font-size:17.5px;line-height:1.35}
+main[data-home="doors"] .pane .pitem .body p:not(.meta):not(.price){font-size:14.8px;line-height:1.62;color:#aeb9d4}
+main[data-home="doors"] .pane .pitem .price{font-size:14.5px;color:var(--text)}
+main[data-home="doors"] .pane .pitem .price em{font-size:12.5px;color:#98a4c0}
+main[data-home="doors"] .pane .card h3{font-size:19px}
+main[data-home="doors"] .pane .card p{font-size:15px;line-height:1.65;color:#aeb9d4}
+main[data-home="doors"] .pane .card .num{font-size:12.5px;letter-spacing:.14em;color:#9ba7c3}
+#free-stuff .pane p.sec{font-size:16px;line-height:1.68;color:#aeb9d4}
+#free-stuff .pitem .body{padding:16px 17px 18px;gap:8px}
+#free-stuff .pitem .meta{font-size:12px;letter-spacing:.1em;color:#a7b3d0}
+#free-stuff .pitem h3{font-size:17.5px;line-height:1.35}
+#free-stuff .pitem .body p:not(.meta):not(.price){font-size:14.8px;line-height:1.62;color:#aeb9d4}
+#free-stuff .pitem .price{font-size:14.5px;color:var(--text)}
+#free-stuff .pitem .price em{font-size:12.5px;color:#98a4c0}
+#free-stuff .also{font-size:14.5px;line-height:1.7;color:#aeb9d4}
+#free-stuff .also b{font-size:12px;color:#9ba7c3}
+footer.site{font-size:14.5px;line-height:1.7}
+footer.site h4{font-size:13px;color:#8f9bb7}
+footer.site .bottom{font-size:13.5px;color:#8f9bb7}
+footer.site .social{font-size:14px;color:#9ba7c3}
+footer.site .social span{font-size:12px;color:#7f8ba9}
+@media(max-width:980px){
+ header.site.home nav.main{gap:18px}
+}
+@media(max-width:760px){
+ header.site.home .brand{font-size:15px}
+ header.site.home nav.main{gap:10px}
+ header.site.home nav.main a{font-size:14.5px;white-space:nowrap}
+ footer.site .bottom{font-size:13px}
+}
+@media(max-width:620px){
+ .home-hero .eyebrow{font-size:11.5px}
+ .home-hero p.lead{font-size:17px;line-height:1.65}
+ .home-hero .trust{font-size:13.5px}
+ .home-hero .tile span{font-size:13px;padding:9px 11px 10px}
+ main[data-home="doors"] .pane,#free-stuff .pane{padding:20px 18px}
+ main[data-home="doors"] .pane p.sec,#free-stuff .pane p.sec{font-size:15.5px}
+ main[data-home="doors"] .pane .pitem h3,#free-stuff .pitem h3{font-size:18px}
+ main[data-home="doors"] .pane .pitem .body p:not(.meta):not(.price),#free-stuff .pitem .body p:not(.meta):not(.price){font-size:15px}
+ main[data-home="doors"] .pane .pitem .meta,#free-stuff .pitem .meta{font-size:12px}
+ main[data-home="doors"] .pane .pitem .price,#free-stuff .pitem .price{font-size:15px}
+ main[data-home="doors"] .agame .nm{font-size:14px;padding:26px 10px 10px}
+ main[data-home="doors"] .agame .k{font-size:10.5px;padding:3px 7px}
+ main[data-home="doors"] .scard h3{font-size:17px}
+ main[data-home="doors"] .scard p{font-size:15px}
+}
+@media(max-width:430px){
+ main[data-home="doors"] .cta.three .btn{font-size:13.2px;padding:12px 8px}
+}

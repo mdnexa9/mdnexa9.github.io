@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shattered Pixel Dungeon — free roguelike in the browser | MD Nexa</title>
 <meta name="description" content="Shattered Pixel Dungeon is the open-source roguelike: six heroes, twenty-six floors, hundreds of items and a dungeon that fights back. Full game, free in the browser, no install and no account.">
@@ -202,6 +202,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Shattered Pixel Dungeon", "url": "https://mdnexa.online/play/shattered-pixel-dungeon/", "description": "Shattered Pixel Dungeon is the open-source roguelike: six heroes, twenty-six floors, hundreds of items and a dungeon that fights back. Full game, free in the browser, no install and no account.", "genre": ["Roguelike"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "Evan Debenham (00-Evan), web port by glassesmonkey"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/shattered-pixel-dungeon.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the full game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This is the complete Shattered Pixel Dungeon, built from the open-source code. There are no paid levels."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The run saves in this browser, and nothing is sent to us."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game draws its own controls on the screen, so tapping works, and a mouse or keyboard works on a computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "Evan Debenham (00-Evan) made Shattered Pixel Dungeon and released it under the GPL-3.0. The browser build comes from the public web port of that source. Both licences and the source links are in the game folder."}}]}</script>
@@ -211,8 +213,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body style="--a:#e0b060;--b:#7a1f2b">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/shattered-pixel-dungeon/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/shattered-pixel-dungeon/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -305,8 +307,6 @@ This is the complete game by Evan Debenham, built for the browser from the publi
     <h2>More from the studio</h2>
     <div class="rel">
       <a class="relcard" href="/play/slay-the-web/"><span class="rimg"><img src="/play/covers/slay-the-web.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Slay the Web</span></a>
-      <a class="relcard" href="/play/rpg-games/"><span class="rimg"><img src="/play/covers/rpg-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>RPG & roguelike games</span></a>
-      <a class="relcard" href="/play/prism-reaper/"><span class="rimg"><img src="/play/covers/prism-reaper.jpg" alt="Prism Reaper" loading="lazy" onerror="this.remove()"></span><span>Prism Reaper</span></a>
       <a class="relcard" href="/play/micropolis/"><span class="rimg"><img src="/play/covers/micropolis.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>MicropolisJS</span></a>
     </div>
   </section>

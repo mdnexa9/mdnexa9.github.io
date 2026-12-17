@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Unciv — free civilization strategy game in the browser | MD Nexa</title>
 <meta name="description" content="Unciv is the open-source remake of the classic civilization game: found cities, research tech, build wonders and win by science, culture or conquest. Free in the browser, no install.">
@@ -202,6 +202,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
  .prail .pmore img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:#0d0b22}
 }
 @media (max-width:1099px){.prail{display:none}}
+
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Unciv", "url": "https://mdnexa.online/play/unciv/", "description": "Unciv is the open-source remake of the classic civilization game: found cities, research tech, build wonders and win by science, culture or conquest. Free in the browser, no install.", "genre": ["Strategy", "4X"], "gamePlatform": ["Web browser", "Mobile browser"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "author": {"@type": "Organization", "name": "Yair Morgenstern and contributors"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "image": "https://mdnexa.online/play/covers/unciv.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the full game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This is the complete open-source game with all the rules, units, buildings and civilizations."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The game saves in this browser. Nothing is sent to us."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "It runs, and the interface scales, but a large map is much easier on a computer screen."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "Yair Morgenstern and a large group of contributors made Unciv and released it under the MPL-2.0. This is the official browser build, served from this site."}}]}</script>
@@ -211,8 +213,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 </head>
 <body style="--a:#f0c26a;--b:#2b5876">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">Arcade</a><a href="/ar/play/unciv/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/unciv/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -304,7 +306,6 @@ The game is a faithful open-source remake of the classic civilization game, with
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/strategy-games/"><span class="rimg"><img src="/play/covers/strategy-games.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Strategy games</span></a>
       <a class="relcard" href="/play/micropolis/"><span class="rimg"><img src="/play/covers/micropolis.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>MicropolisJS</span></a>
       <a class="relcard" href="/play/hexapipes/"><span class="rimg"><img src="/play/covers/hexapipes.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>HexaPipes</span></a>
       <a class="relcard" href="/play/chess/"><span class="rimg"><img src="/play/covers/chess.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Chess</span></a>

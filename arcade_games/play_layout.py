@@ -35,10 +35,21 @@ def apply(build):
 def rails(g):
     """Side panels for one game: what you are playing, and what to play next."""
     name = g['title']
+    live = set()
+    try:
+        import json as _json
+        import build as _build
+        _gj = _build.OUT / 'games.json'
+        if _gj.exists():
+            live = {x['slug'] for x in _json.loads(_gj.read_text(encoding='utf-8'))}
+    except Exception:
+        live = set()
+    pairs = [(href, title) for href, title in g['links']
+             if not live or href.strip('/').split('/')[-1] in live]
     links = ''.join(
         '<a href="%s"><img src="/play/covers/%s.jpg" alt="" loading="lazy" onerror="this.remove()">'
         '<span>%s</span></a>' % (href, href.strip('/').split('/')[-1], title)
-        for href, title in g['links'][:4])
+        for href, title in pairs[:4])
     left = (
         '<aside class="prail l" aria-hidden="true">'
         '<p class="rk">Now playing</p>'

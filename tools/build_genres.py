@@ -37,6 +37,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 22px 70px}
 .top{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:13.5px;color:#8b96b4;flex-wrap:wrap}
 .top .brand{display:inline-flex;align-items:center;gap:9px;font-weight:750;color:#eef1f9;font-size:15px}
+.top .brand .blogo{width:26px;height:26px;border-radius:8px;border:1px solid rgba(157,180,255,.2)}
 .top .dot{width:7px;height:7px;border-radius:50%;background:#4ed5ff;box-shadow:0 0 12px #4ed5ff}
 .top nav{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap}
 .top nav a{color:#9fb0ff}
@@ -290,7 +291,7 @@ def page(lang, cat, rows_all, ar_names):
     cross_lang = "ar" if lang == "en" else "en"
     out.append(f"""<body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a>
+<div class="top"><a class="brand" href="{arcade}" title="Back to the arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
 <nav><a href="{arcade}">{t['arcade']}</a><a href="/play/leaderboard/">{'لوحة الصدارة' if lang == 'ar' else 'Leaderboard'}</a>
 <a href="{other}" hreflang="{cross_lang}" lang="{cross_lang}">{cross_label}</a></nav></div>
 

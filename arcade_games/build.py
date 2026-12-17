@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
  radial-gradient(900px 620px at 50% 110%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:20px 22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:16px}
-.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent)}
+.brand img{display:block;width:28px;height:28px;border-radius:9px;border:1px solid color-mix(in srgb,var(--a) 35%,rgba(157,180,255,.2));box-shadow:0 0 20px color-mix(in srgb,var(--a) 30%,transparent)}
 .top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
 .top nav a:hover{color:var(--text)}
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 22px 70px}
@@ -108,13 +108,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
 @media(max-width:560px){.pexit{padding:0 10px;font-size:11.5px;gap:5px}.ptitle s{display:none}
 .pbrand{width:34px;padding:0;justify-content:center}.pbrand b{display:none}.pbar{gap:7px}.ptitle{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .pbrand{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(56,232,255,.10),rgba(160,107,255,.13));color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;flex:0 0 auto}
-.pbrand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 12px color-mix(in srgb,var(--a) 45%,transparent)}
+.pbrand img{display:block;width:22px;height:22px;border-radius:7px;border:1px solid rgba(157,180,255,.2)}
 .pbrand:hover{border-color:var(--a);color:#fff}
 @media(max-width:460px){.pbrand{padding:0 5px}.pbrand b{display:none}}
 .pfloat{display:none}
 .pshell:fullscreen .pfloat{display:inline-flex;align-items:center;gap:7px;position:absolute;top:12px;inset-inline-start:12px;z-index:6;height:32px;padding:0 11px 0 5px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(8,7,20,.72);backdrop-filter:blur(8px);color:#e6e2ff;font-weight:800;font-size:11px;letter-spacing:.04em;opacity:.82}
 .pshell:fullscreen .pfloat:hover{opacity:1;border-color:var(--a)}
-.pshell:fullscreen .pfloat i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--a),var(--b))}
+.pshell:fullscreen .pfloat img{display:block;width:22px;height:22px;border-radius:7px;border:1px solid rgba(157,180,255,.2)}
 .ptitle{font-weight:750;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;min-width:0}
 .ptitle s{text-decoration:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .pactions{margin-inline-start:auto;display:flex;gap:8px}
@@ -200,9 +200,18 @@ def rel_slug(href):
     return href.strip('/').split('/')[-1]
 
 
+_LIVE_FILE = OUT / 'games.json'
+LIVE = ({g['slug'] for g in json.loads(_LIVE_FILE.read_text(encoding='utf-8'))}
+        if _LIVE_FILE.exists() else set())
+
+
 def related(g):
     cards = []
-    for href, title in g['links'][:6]:
+    for href, title in g['links']:
+        if LIVE and rel_slug(href) not in LIVE:
+            continue
+        if len(cards) >= 6:
+            break
         cards.append(
             '<a class="relcard" href="%s"><span class="rimg"><img src="/play/covers/%s.jpg" alt="" '
             'loading="lazy" onerror="this.remove()"></span><span>%s</span></a>'
@@ -331,8 +340,8 @@ def render(g):
 </head>
 <body style="{body_style}">
 <header class="top">
-  <a class="brand" href="/"><i></i>MD Nexa</a>
-  <nav><a href="/play/">{g['arcade']}</a><a href="/ar/play/{slug}/" hreflang="ar" lang="ar">بالعربية</a><a href="/products/">Apps</a><a href="/">Studio</a></nav>
+  <a class="brand" href="/play/" title="Back to the arcade" aria-label="Back to the arcade"><img src="/assets/logo-badge.svg" alt="MD Nexa" width="28" height="28">Arcade</a>
+  <nav><a href="/products/">Apps</a><a href="/studio/">Studio</a><a href="/ar/play/{slug}/" hreflang="ar" lang="ar">بالعربية</a></nav>
 </header>
 
 <main class="wrap">
@@ -440,7 +449,7 @@ def render(g):
 </head>
 <body class="playbody" style="{body_style}">
 <div class="pbar">
-  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
   <div class="ptitle">{name} <s>{g['own_tag']}</s></div>
   <div class="pactions">
@@ -454,7 +463,7 @@ def render(g):
       {hud_html(g['hud'])}
   </div>
   <div class="pstage{g['stage_class']}">
-  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><i aria-hidden="true"></i><b>Arcade</b></a>
+  <a class="pfloat" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
 {g['stage']}
     <div id="ov" class="ov hide">
       <h2 id="ovTitle">{g['ov_title']}</h2>

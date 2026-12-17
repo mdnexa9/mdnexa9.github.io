@@ -65,6 +65,13 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .gl a{border:1px solid var(--line);background:rgba(10,13,24,.7);border-radius:999px;padding:6px 12px;color:#b9c4dd}
 .gl a:hover{border-color:#3d4d78;color:#fff}
 .gl b{color:#6f7a96;font-weight:600;margin-inline-start:4px}
+.part{margin:24px 0 0}
+.part[hidden]{display:none}
+.part-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 4px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0a0e1b,#080b14)}
+.part-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.part-head h2 span{margin-inline-start:8px;font-size:12px;font-weight:600;color:#8fa0c4}
+.part-head p{margin:0;color:#8b96b4;font-size:12.5px;line-height:1.7;max-width:72ch}
+#hosted-games .part-head{border-color:#243455;background:linear-gradient(180deg,#0b1122,#080b14)}
 .group{margin:28px 0 0}
 .group[hidden]{display:none}
 .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 14px}
@@ -82,6 +89,8 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .card h3{margin:0;font-size:16px;line-height:1.4;font-weight:750}
 .d{margin:0;color:var(--muted);font-size:12.8px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .playline{margin-top:auto;padding-top:9px;color:#8ef0c0;font-size:12.5px;font-weight:700}
+.byline{margin:0 0 6px;font-size:11.5px;line-height:1.6;color:#9fb0d4}
+.byline b{color:#d5def5;font-weight:700}
 .note{margin:34px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#0b0f1c;color:#93a0bd;font-size:13.4px;line-height:1.9}
 .note a{color:#9fb0ff;text-decoration:underline}
 footer{margin-top:30px;color:#6b7183;font-size:13px;border-top:1px solid var(--line);padding-top:18px;line-height:2}
@@ -171,6 +180,174 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .faq p{margin:0 0 12px;color:#b6b1d6}
 .faq b{color:#fff;display:block}
 @media(max-width:760px){.hero-game{grid-template-columns:1fr}.art{max-width:360px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.d{display:none}.wrap{padding:18px 14px 54px}.tools{margin-inline:-14px;padding-inline:14px}}
+
+/* Compact layout pass: two dense sections, tight gaps, no dead air. */
+body{background:radial-gradient(1100px 520px at 50% -12%,rgba(123,140,248,.16),transparent 60%),radial-gradient(700px 380px at 100% 0,rgba(78,213,255,.08),transparent 65%),var(--ink)}
+.wrap{display:block;max-width:1180px;margin:0 auto;padding:22px 22px 60px}
+.top{margin:0 0 16px}
+.top .brand .blogo{width:28px;height:28px;border-radius:8px;border:1px solid rgba(157,180,255,.2);box-shadow:0 0 16px rgba(123,140,248,.35)}
+.hero{position:relative;overflow:hidden;min-height:208px;display:flex;flex-direction:column;justify-content:center;padding:26px 30px;border-radius:24px;margin:0 0 18px;border:1px solid #26314f;background:linear-gradient(270deg,rgba(4,5,11,.95) 0%,rgba(4,5,11,.78) 42%,rgba(4,5,11,.38) 72%,rgba(4,5,11,.62) 100%),radial-gradient(70% 140% at 90% 100%,rgba(78,213,255,.22),transparent 58%),radial-gradient(60% 130% at 5% -10%,rgba(158,109,247,.30),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;box-shadow:0 26px 60px -44px rgba(123,140,248,.75)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 74px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:720px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.08em;margin:0 0 10px;line-height:1.6}
+.hero-row{display:flex;align-items:center;gap:18px}
+.hero-logo{width:76px;height:76px;border-radius:21px;flex:0 0 auto;border:1px solid rgba(157,180,255,.24);box-shadow:0 16px 36px -18px rgba(123,140,248,.9)}
+h1{font-size:clamp(25px,4vw,42px)!important;margin:0!important;line-height:1.15}
+h1 span{margin-inline-start:.22em}
+.hero-sub{margin:8px 0 0;color:#9eabc9;font-size:12.5px;line-height:1.7}
+.hero .cta{margin:16px 0 0;position:relative;z-index:2;gap:9px}
+.hero .cta a{padding:10px 18px;font-size:13px;transition:transform .15s,filter .15s,background .15s}
+.hero .cta a:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.hero .cta .rand{border:1px dashed rgba(157,180,255,.4);color:#c9d5f5;background:rgba(10,14,28,.6)}
+.hero .cta .rand:hover{border-color:#8fa0ff;color:#fff;background:rgba(123,140,248,.16)}
+.hero-url{position:absolute;z-index:2;inset-inline-end:22px;bottom:16px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:rgba(223,230,250,.55);direction:ltr}
+.week{margin:0 0 10px;padding:11px 14px;border-radius:15px}
+.week-head{margin:0 0 8px}
+.wrow{padding:7px 10px;font-size:13px}
+.week+.tools{margin-top:0}
+.tools{margin:0 -22px 2px;padding:12px 22px 10px}
+.search input{padding:11px 15px;font-size:14.5px;border-radius:12px}
+.chips{padding:8px 0 0}
+.chip{padding:7px 13px;font-size:12.5px}
+.chip[aria-pressed="true"]{background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#05060c;border-color:transparent;box-shadow:0 8px 20px -10px rgba(123,140,248,.8)}
+.gl{padding:7px 0 0}
+.part{margin:22px 0 0}
+.part-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 13px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important}
+.part-head h2{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.part-head h2 span{margin:0;font-size:11px;font-weight:650;color:#9fb4e6;background:rgba(78,213,255,.09);border:1px solid rgba(78,213,255,.24);padding:3px 9px;border-radius:999px;vertical-align:middle}
+.part-head p{margin:0 0 0 auto;font-size:12px;line-height:1.7;color:#8590ad;text-align:start;max-width:56ch}
+.part .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;overflow:visible;padding:0;scroll-snap-type:none}
+.part .card{flex:none;width:auto;min-width:0;scroll-snap-align:none}
+.part .cover{border-radius:13px}
+.part .card .body{padding:9px 10px 10px;gap:3px}
+.part .card h3{font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .kind{font-size:9.5px}
+.part .card .byline{font-size:10.5px;line-height:1.5;margin:2px 0 3px;display:block;overflow:visible}
+.part .card .byline .ba{display:block;color:#9fb0d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .card .byline .bl{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;color:#c3d2f6;background:rgba(123,140,248,.14);border:1px solid rgba(123,140,248,.28);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
+.part .card .d{display:none}
+.part .card .playline{font-size:11px;padding-top:4px}
+.part .card .cover .rate{font-size:9.5px;padding:3px 7px;top:7px;inset-inline-end:7px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;justify-content:center}
+.stat{padding:8px 13px;min-width:0;flex:0 0 auto}
+.stat b{font-size:17px}
+.stat span{font-size:9.5px}
+.note{margin:22px 0 0}
+footer{margin-top:24px}
+@media(max-width:980px){.part-head p{margin:0;flex-basis:100%;max-width:none}}
+@media(max-width:760px){
+ .wrap{padding:15px 13px 48px}
+ .top{margin:0 0 12px}
+ .hero{min-height:0;padding:18px 16px 20px;border-radius:18px;margin:0 0 12px;background:linear-gradient(180deg,rgba(4,5,11,.88),rgba(4,5,11,.62)),radial-gradient(70% 120% at 90% 110%,rgba(78,213,255,.2),transparent 60%),radial-gradient(60% 120% at 5% -10%,rgba(158,109,247,.24),transparent 62%),url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f}
+ .hero .eyebrow{font-size:9.5px;margin-bottom:8px}
+ .hero-row{gap:12px;align-items:center}
+ .hero-logo{width:50px;height:50px;border-radius:14px}
+ h1{font-size:25px!important;line-height:1.2}
+ .hero-sub{font-size:10.5px;margin-top:5px;line-height:1.7}
+ .hero .cta{margin-top:13px;gap:8px} .hero .cta a{padding:8px 13px;font-size:12px}
+ .hero-url{display:none}
+ .week{margin:0 0 8px;padding:9px 10px}
+ .week-head{margin:0 0 6px}
+ .week-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .wrow{padding:6px 8px;font-size:12px;gap:6px}
+ .wrow .m{font-size:13px;width:16px}
+ .tools{margin:0 -13px 0;padding:10px 13px 8px}
+ .search input{padding:10px 13px;font-size:14px}
+ .chip{padding:6px 11px;font-size:12px}
+ .part{margin:18px 0 0}
+ .part-head{padding:0 0 8px;margin:0 0 11px;gap:6px 8px}
+ .part-head h2{font-size:17px}
+ .part-head h2 span{font-size:10px;padding:2px 7px}
+ .part-head p{margin:0;font-size:11.5px;line-height:1.7;flex-basis:100%}
+ .part .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .part .card{width:auto}
+ .part .card h3{font-size:11.5px;line-height:1.35}
+ .part .card .kind{display:none}
+ .part .card .byline{font-size:9.5px;line-height:1.4;margin:1px 0 2px}
+ .part .card .byline .ba{font-size:9px}
+ .part .card .byline .bl{margin-top:1px;font-size:8px;padding:0 5px}
+ .part .card .playline{display:none}
+ .stats{display:none}
+ .note{margin-top:18px;padding:13px 14px;font-size:12.5px}
+ footer{margin-top:20px}
+}
+
+/* Readability pass: larger Arabic type, more line height, roomy cards on phones. */
+body{font-size:17px;line-height:1.8}
+.top{font-size:14px;color:#a3aecb;gap:8px 14px}
+.top .brand{font-size:16px}
+.top nav{gap:16px}
+.top nav a{font-size:14.5px;padding:2px 0}
+.hero .eyebrow{font-size:12px;letter-spacing:.06em;margin-bottom:10px;color:#bcc8e4}
+h1{font-size:clamp(28px,4vw,44px)!important;line-height:1.2}
+.hero-row{gap:16px}
+h1 span{margin-inline-start:.15em}
+.hero-sub{font-size:14px;line-height:1.75;color:#bcc7e0;margin-top:8px}
+.hero .cta a{padding:11px 20px;font-size:14px}
+.hero-url{font-size:12px;color:rgba(232,238,252,.72)}
+.week-head h2{font-size:13px;letter-spacing:.06em;color:#b6c2df}
+.week-head a{font-size:14px}
+.wrow{font-size:14px;padding:9px 11px}
+.wrow .m{font-size:16px;width:22px}
+.week .empty{font-size:14px;color:#9aa6c4}
+.search input{font-size:15.5px;padding:12px 16px}
+.chip{font-size:13.5px;padding:8px 15px}
+.chip b{font-size:12px}
+.gl{font-size:13px;opacity:.85}
+.part-head h2{font-size:22px;line-height:1.4}
+.part-head h2 span{font-size:12px;padding:4px 10px;color:#b3c4ea;border-color:rgba(78,213,255,.32);background:rgba(78,213,255,.12)}
+.part-head p{font-size:13.5px;line-height:1.8;color:#a2aecb;max-width:64ch}
+.group-head h2{font-size:15px;color:#dbe3f6}
+.group-head span{font-size:13px;color:#8f9ab7}
+.part .grid{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:16px}
+.part .card .body{padding:10px 11px 12px}
+.part .card h3{padding-top:8px;font-size:15.5px;line-height:1.5;color:#f0f4fc}
+.part .card .kind{font-size:12px;color:#8fb8ff}
+.part .card .byline{margin:4px 1px 0;font-size:12.5px;line-height:1.65;color:#a9b5d2}
+.part .card .byline .ba{font-size:12.5px;color:#a9b5d2}
+.part .card .byline .bl{margin-top:3px;font-size:11px;line-height:1.7;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}
+.part .card .cover .rate{font-size:11px;padding:3px 8px;top:8px;inset-inline-end:8px}
+.note{font-size:14.5px;line-height:1.85;color:#a7b2ce}
+footer{font-size:14px;color:#8a95b1;line-height:1.9}
+footer a{color:#a8b8ff}
+@media(max-width:760px){
+ .wrap{padding:16px 14px 52px}
+ .top{margin:0 0 14px}
+ .top .brand{font-size:15.5px}
+ .top nav{gap:14px}
+ .top nav a{font-size:13.5px}
+ .hero{padding:20px 17px 22px;margin:0 0 14px}
+ .hero .eyebrow{font-size:11.5px;margin-bottom:9px}
+ .hero-row{gap:13px;align-items:center}
+ .hero-logo{width:54px;height:54px;border-radius:15px}
+ h1{font-size:27px!important;line-height:1.3}
+ .hero-sub{font-size:13.5px;line-height:1.75;color:#c0cbe4;margin-top:6px}
+ .hero .cta{margin-top:15px;gap:9px} .hero .cta a{padding:10px 16px;font-size:13.5px}
+ .week{padding:11px 12px;margin:0 0 10px}
+ .week-head h2{font-size:12.5px}
+ .week-head a{font-size:13.5px}
+ .week-rows{grid-template-columns:1fr;gap:7px}
+ .wrow{padding:8px 10px;font-size:13.5px;gap:8px}
+ .wrow .m{font-size:15px;width:19px}
+ .tools{padding:11px 14px 9px}
+ .search input{padding:11px 14px;font-size:15px}
+ .chip{padding:8px 13px;font-size:13px}
+ .part{margin:20px 0 0}
+ .part-head{padding:0 0 9px;margin:0 0 13px;gap:7px 9px}
+ .part-head h2{font-size:20px}
+ .part-head h2 span{display:inline-block;font-size:11.5px;padding:3px 9px}
+ .part-head p{font-size:13px;line-height:1.75;flex-basis:100%}
+ .part .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}
+ .part .card .body{padding:9px 10px 11px}
+ .part .card h3{font-size:14.5px;line-height:1.5;padding-top:7px}
+ .part .card .kind{display:none}
+ .part .card .byline{margin:3px 0 0;font-size:12px;line-height:1.6}
+ .part .card .byline .ba{font-size:12px}
+ .part .card .byline .bl{font-size:10.5px;line-height:1.65;padding:1px 7px}
+ .part .card .cover .rate{font-size:10.5px}
+ .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.8}
+ footer{margin-top:22px;font-size:13.5px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"مدينة الثقب","alternateName":"Hole City","url":"https://mdnexa.online/ar/play/hole-city/","description":"أنت الثقب: ابتلع الشارع كله حتى تصبح المباني أصغر من فمك، وافعل ذلك قبل انتهاء الوقت. كل ما تبتلعه يكبّر الثقب أكثر.","inLanguage":"ar","genre":"أكشن وحركة","gamePlatform":["متصفح الويب","متصفح الجوال"],"applicationCategory":"Game","operatingSystem":"أي نظام","playMode":"SinglePlayer","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"image":"https://mdnexa.online/play/covers/hole-city.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"ألعاب مجانية","item":"https://mdnexa.online/ar/play/"},{"@type":"ListItem","position":3,"name":"مدينة الثقب","item":"https://mdnexa.online/ar/play/hole-city/"}]}</script>
@@ -178,8 +355,8 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 <script src="/assets/track.js" defer></script></head>
 <body>
 <main class="wrap">
-<div class="top"><a class="brand" href="/"><span class="dot"></span>MD Nexa</a>
-<nav><a href="/ar/play/">كل الألعاب</a><a href="/">الرئيسية</a><a href="https://mdnexa.online/play/hole-city/">English</a></nav></div>
+<div class="top"><a class="brand" href="/ar/play/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">الأركيد</a>
+<nav><a href="/ar/">الرئيسية</a><a href="https://mdnexa.online/play/hole-city/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <nav class="crumbs" aria-label="مسار التصفح"><a href="/">MD Nexa</a><span>·</span><a href="/ar/play/">ألعاب مجانية</a><span>·</span><span>مدينة الثقب</span></nav>
 
