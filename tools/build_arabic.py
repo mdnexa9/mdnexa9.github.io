@@ -335,6 +335,7 @@ h1 span{margin-inline-start:.15em}
 .part .card .byline .ba{font-size:12.5px;color:#a9b5d2}
 .part .card .byline .bl{margin-top:3px;font-size:11px;line-height:1.7;padding:1px 8px;color:#d2ddf7;background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.38)}
 .part .card .cover .rate{font-size:11px;padding:3px 8px;top:8px;inset-inline-end:8px}
+.part .card .playline{font-size:12.5px;padding-top:5px}
 .note{font-size:14.5px;line-height:1.85;color:#a7b2ce}
 footer{font-size:14px;color:#8a95b1;line-height:1.9}
 footer a{color:#a8b8ff}

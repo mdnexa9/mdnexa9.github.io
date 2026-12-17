@@ -159,3 +159,20 @@ footer.site .social span{font-size:12px;color:#7f8ba9}
 @media(max-width:430px){
  main[data-home="doors"] .cta.three .btn{font-size:13.2px;padding:12px 8px}
 }
+
+/* Tablet (~768px): three tiles in one row in the hero mosaic, roomier nav, clearer pane headings. */
+@media(min-width:621px) and (max-width:980px){
+.hmosaic{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hmosaic .tile.span2{grid-column:auto;aspect-ratio:1024/610}
+.hmosaic .tile span{font-size:12.5px;padding:8px 10px 9px}
+main[data-home="doors"] .pane h2.sec,#free-stuff .pane h2.sec{font-size:24px;line-height:1.28}
+.hrows .hr a.hr-tile{width:min(168px,calc((100% - 48px)/4.25))}
+.hrows .hr a.hr-tile img{width:100%;height:auto;aspect-ratio:1}
+}
+@media(min-width:761px) and (max-width:860px){
+header.site.home nav.main{gap:14px}
+header.site.home nav.main a{font-size:14.5px}
+}
+@media(max-width:620px){
+main[data-home="doors"] .pane h2.sec,#free-stuff .pane h2.sec{font-size:23px;line-height:1.3}
+}
