@@ -297,3 +297,28 @@ footer.site a:hover{color:#fff}
   .hrows .hh h2{font-size:18px}
   .hrows .hh a{font-size:13px;padding:4px 10px}
 }
+
+
+/* ---------- Compact dedicated arcade band on the home page ---------- */
+.arcade-band{margin:8px auto 24px;max-width:1180px;padding:0 22px}
+.arcade-band .hw{max-width:none;padding:18px 20px 8px;border-radius:24px;border:1px solid rgba(140,160,255,.18);background:radial-gradient(120% 170% at 92% -30%,rgba(158,109,247,.24),transparent 60%),radial-gradient(90% 130% at 4% 120%,rgba(78,213,255,.14),transparent 60%),rgba(9,12,24,.88);box-shadow:0 26px 60px -42px rgba(123,140,248,.65)}
+.arcade-band .hb-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}
+.arcade-band .hb-copy{min-width:0}
+.arcade-band .hb-head .eyebrow{margin:0 0 6px!important;color:#a5b4da;letter-spacing:.13em;font-weight:700;font-size:12px}
+.arcade-band .hb-head h2.sec{margin:0 0 4px!important;font-size:clamp(22px,2.6vw,30px)!important;letter-spacing:-.03em;color:#f4f7ff}
+.arcade-band .hb-sub{margin:0;color:#98a3bf;font-size:13.5px;line-height:1.6;max-width:640px}
+.arcade-band .hb-all{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;color:#04121a;background:linear-gradient(96deg,#5fe3ff,#c084ff);text-decoration:none;box-shadow:0 14px 30px -16px rgba(95,227,255,.8);transition:transform .16s ease,filter .16s ease}
+.arcade-band .hb-all:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.arcade-band .hr{padding:2px 2px 10px;gap:12px}
+.arcade-band a.hr-tile,.arcade-band a.hr-tile img{width:128px}
+.arcade-band a.hr-tile img{height:128px;border-radius:14px}
+.arcade-band a.hr-tile span{margin-top:7px;font-size:13px}
+[dir=rtl] .arcade-band .hb-all span{display:inline-block;transform:scaleX(-1)}
+@media(max-width:640px){
+  .arcade-band{padding:0 16px;margin:6px auto 20px}
+  .arcade-band .hw{padding:14px 14px 4px;border-radius:18px}
+  .arcade-band a.hr-tile,.arcade-band a.hr-tile img{width:112px}
+  .arcade-band a.hr-tile img{height:112px}
+  .arcade-band a.hr-tile span{font-size:12.5px}
+  .arcade-band .hb-all{padding:9px 15px;font-size:13px}
+}

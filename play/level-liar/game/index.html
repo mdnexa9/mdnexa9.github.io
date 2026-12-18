@@ -574,6 +574,9 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
         <div class="hud-right">
           <span class="stat"><span class="k">FALLS</span><b id="hudDeaths">0</b></span>
           <span class="stat"><span class="k">TIME</span><b id="hudTime">0:00.0</b></span>
+          <button class="icon" id="fsBtn" type="button" title="Full screen (F)" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
           <button class="icon" id="retryBtn" type="button" title="Restart this room (R)" aria-label="Restart this room">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.7 10a7.6 7.6 0 1 1 .9 7"/></svg>
           </button>
@@ -1171,12 +1174,15 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
    * ------------------------------------------------------------------ */
 
   const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
+  /* Opaque, desynchronised canvas: the board is a full-frame paint every tick. */
+  const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  const COARSE = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
   let qScale = 1;
   function fitCanvas() {
-    const coarse = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    const dprCap = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+    const coarse = COARSE;
+    /* Phones paint at 1x and let CSS scale: 2x-3x fill rate was the lag. */
+    const dprCap = Math.min(window.devicePixelRatio || 1, coarse ? 1 : 2);
     const frameEl = document.querySelector('.frame');
     const rect = canvas.getBoundingClientRect();
     const dispW = rect.width || frameEl.clientWidth || W;
@@ -1203,6 +1209,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     overlay: document.getElementById('overlay'),
     muteBtn: document.getElementById('muteBtn'),
     retryBtn: document.getElementById('retryBtn'),
+    fsBtn: document.getElementById('fsBtn'),
     pad: document.getElementById('pad'),
   };
 
@@ -1229,6 +1236,8 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     el.retryBtn.setAttribute('aria-label', 'إعادة هذه الغرفة');
     el.retryBtn.title = 'إعادة هذه الغرفة (R)';
     el.muteBtn.setAttribute('aria-label', 'الصوت');
+    el.fsBtn.setAttribute('aria-label', 'ملء الشاشة');
+    el.fsBtn.title = 'ملء الشاشة (F)';
     const ks = document.querySelectorAll('.hud-right .stat .k');
     if (ks[0]) ks[0].textContent = 'السقطات';
     if (ks[1]) ks[1].textContent = 'الوقت';
@@ -1237,6 +1246,39 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
       b.setAttribute('aria-label', k === 'jump' ? 'قفز' : k === 'left' ? 'يسار' : 'يمين');
     });
   }
+
+  /* Full screen: use the arcade page button when inside the play page,
+     otherwise ask the browser directly. */
+  function inFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function toggleFs() {
+    audio();
+    try {
+      if (inFullscreen()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+        return;
+      }
+      if (window.parent && window.parent !== window && typeof window.parent.arcadeFs === 'function') {
+        window.parent.arcadeFs();
+        return;
+      }
+      var root = document.documentElement;
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) {
+        var p = req.call(root);
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  el.fsBtn.addEventListener('click', toggleFs);
+  document.addEventListener('fullscreenchange', function () {
+    var on = inFullscreen();
+    el.fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!AR) el.fsBtn.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+    else el.fsBtn.title = on ? 'خروج من ملء الشاشة (F)' : 'ملء الشاشة (F)';
+  });
 
   /* ------------------------------------------------------------------ *
    *  State
@@ -1489,6 +1531,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
       return;
     }
     if (e.code === 'KeyM') { toggleMute(); return; }
+    if (e.code === 'KeyF') { toggleFs(); return; }
     setKey(e.code, true);
   });
 
@@ -2618,7 +2661,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
           if (hot) {
             ctx.save();
             ctx.shadowColor = 'rgba(255, 70, 90, 0.9)';
-            ctx.shadowBlur = 22;
+            if (!COARSE) ctx.shadowBlur = 22;
             ctx.fillStyle = '#ff3355';
             ctx.fillRect(t.x, 0, t.w, FLOOR);
             ctx.restore();
@@ -2830,7 +2873,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
           ctx.stroke();
           ctx.save();
           ctx.shadowColor = col;
-          ctx.shadowBlur = 14;
+          if (!COARSE) ctx.shadowBlur = 14;
           ctx.fillStyle = col;
           rr(t.x + 6, y - 4, t.w - 12, 8, 4);
           ctx.fill();
@@ -2867,11 +2910,11 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
           ig.addColorStop(0.45, '#7fd4ff');
           ig.addColorStop(1, 'rgba(60, 130, 235, 0.55)');
           ctx.shadowColor = 'rgba(120, 215, 255, 0.7)';
-          ctx.shadowBlur = 12;
+          if (!COARSE) ctx.shadowBlur = 12;
           ctx.fillStyle = ig;
           rr(t.x + 2, FLOOR - 11, t.w - 4, 14, 6);
           ctx.fill();
-          ctx.shadowBlur = 0;
+          if (!COARSE) ctx.shadowBlur = 0;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
           ctx.lineWidth = 1.6;
           ctx.lineCap = 'round';
@@ -3024,7 +3067,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     ctx.stroke();
     ctx.save();
     ctx.shadowColor = on ? 'rgba(125, 255, 176, 0.8)' : 'rgba(255, 77, 109, 0.8)';
-    ctx.shadowBlur = 12;
+    if (!COARSE) ctx.shadowBlur = 12;
     ctx.fillStyle = on ? '#7dffb0' : '#ff4d6d';
     ctx.beginPath();
     ctx.arc(lx, ly, 5, 0, Math.PI * 2);
@@ -3107,7 +3150,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
 
     ctx.save();
     ctx.shadowColor = alpha(th.accent, 0.65 * pulse);
-    ctx.shadowBlur = 30;
+    if (!COARSE) ctx.shadowBlur = 30;
     ctx.fillStyle = '#f5e6c8';
     rr(d.x, d.y, d.w, d.h, 7);
     ctx.fill();
@@ -3222,7 +3265,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     /* body */
     ctx.save();
     ctx.shadowColor = 'rgba(255, 236, 200, 0.18)';
-    ctx.shadowBlur = 14;
+    if (!COARSE) ctx.shadowBlur = 14;
     ctx.beginPath();
     ctx.moveTo(x + 4, bodyB);
     ctx.quadraticCurveTo(x - 1, bodyB, x - 1, bodyB - 10);
