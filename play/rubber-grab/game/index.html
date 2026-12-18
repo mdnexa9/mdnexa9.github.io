@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#07080e" />
+<title>Rubber Grab — 100 stretchy rooms</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1020'/%3E%3Cpath d='M5 22c4-1 6-4 7-8s3-7 7-7' fill='none' stroke='%23ff7aa8' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='7' r='4' fill='%23ffd166'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #07080e;
+  --ink: #e9edff;
+  --muted: #8d95b8;
+  --accent: #ff4d6d;
+  --line: rgba(130, 150, 255, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html { margin: 0; height: 100%; }
+body { margin: 0; min-height: 100%; min-height: 100svh; }
+
+body {
+  background:
+    radial-gradient(1100px 620px at 50% -12%, #1b1f3a 0%, rgba(8, 9, 15, 0) 62%),
+    radial-gradient(700px 500px at 88% 108%, rgba(255, 77, 109, 0.10) 0%, rgba(8, 9, 15, 0) 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, Tahoma, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  width: min(1040px, 100%, calc((100vh - 70px) * 16 / 9));
+  width: min(1040px, 100%, calc((100svh - 70px) * 16 / 9));
+  max-width: none;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d1020;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(130, 150, 255, 0.16),
+    0 0 70px rgba(90, 110, 255, 0.08);
+}
+
+canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- HUD ---------- */
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 56px 24px 14px;
+  font-size: 13px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 9, 18, 0.78), rgba(7, 9, 18, 0));
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+.hud.hidden { opacity: 0; }
+
+.hud-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+.lvl {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #eef2ff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+}
+
+.hint {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #97a1c9;
+}
+
+.hud-right { display: flex; align-items: center; gap: 14px; }
+
+.stat { display: inline-flex; align-items: baseline; gap: 6px; color: #aab3d6; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 10px; letter-spacing: 0.12em; opacity: 0.75; }
+.stat b { color: #fff; font-weight: 800; font-size: 14px; }
+
+.icon {
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(20, 24, 44, 0.72);
+  color: #dfe5ff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.icon svg { width: 18px; height: 18px; display: block; }
+.icon:hover { background: rgba(38, 44, 78, 0.9); }
+.icon:active { transform: scale(0.94); }
+.icon.corner { position: absolute; top: 12px; right: 12px; z-index: 6; }
+
+/* ---------- Overlay ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(7, 9, 17, 0.76);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  overflow: auto;
+}
+.overlay.hidden { display: none; }
+
+.panel {
+  width: min(600px, 100%);
+  margin: auto;
+  text-align: center;
+  zoom: var(--ui, 1);
+  animation: pop 0.26s ease-out;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.credit {
+  display: inline-block;
+  margin: 0 auto 12px;
+  padding: 5px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffdbe3;
+  background: linear-gradient(180deg, rgba(255, 77, 109, 0.2), rgba(255, 77, 109, 0.07));
+  border: 1px solid rgba(255, 120, 142, 0.38);
+  border-radius: 999px;
+  box-shadow: 0 6px 22px rgba(255, 77, 109, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+.credit b {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8d95b8;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5.6vw, 50px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(255, 77, 109, 0.35);
+}
+h1 span { color: var(--accent); }
+
+h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.tag {
+  margin: 10px auto 14px;
+  max-width: 450px;
+  color: #c3cae8;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.note { margin: 0 0 12px; color: #8d95b8; font-size: 12px; }
+
+.levels {
+  margin: 0 auto 14px;
+  max-width: 540px;
+  background: rgba(10, 13, 26, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  text-align: left;
+}
+
+.levels-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8d95b8;
+  margin-bottom: 8px;
+}
+.levels-head b { color: #cfe3ff; font-weight: 700; letter-spacing: 0.1em; }
+
+.chapters { display: flex; gap: 4px; margin: 0 0 8px; }
+.chapters span { flex: 1; height: 3px; border-radius: 2px; opacity: 0.8; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-height: 148px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 160, 220, 0.32) transparent;
+}
+.grid::-webkit-scrollbar { width: 6px; }
+.grid::-webkit-scrollbar-track { background: transparent; }
+.grid::-webkit-scrollbar-thumb {
+  background: rgba(140, 160, 220, 0.3);
+  border-radius: 4px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  color: #97a1c9;
+  background: rgba(26, 31, 56, 0.72);
+  border: 1px solid rgba(130, 150, 255, 0.14);
+  border-radius: 5px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+.cell:hover { background: #2e355e; color: #fff; transform: translateY(-1px); }
+.cell.done {
+  background: linear-gradient(180deg, #2c6b57, #1d463a);
+  border-color: rgba(120, 230, 180, 0.35);
+  color: #ccffe9;
+}
+.cell.now {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.55), 0 0 14px rgba(255, 77, 109, 0.25);
+  color: #fff;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #16060b;
+  background: linear-gradient(180deg, #ff8399, #ff4d6d);
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(255, 77, 109, 0.3);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 77, 109, 0.4); }
+.btn:active { transform: translateY(0); }
+
+.btn.ghost {
+  background: transparent;
+  color: #cfd6f5;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: rgba(30, 35, 62, 0.9); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+.keyhint {
+  margin: 14px 0 0;
+  color: #7b84a6;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.keyhint kbd {
+  font-family: inherit;
+  background: rgba(30, 35, 62, 0.9);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: #dfe5ff;
+  font-size: 10px;
+}
+
+.statline {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 12px 0 18px;
+  color: #aab3d6;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.statline b {
+  display: block;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+/* ---------- Phone pad ---------- */
+
+.pad { display: none; }
+
+@media (pointer: coarse) {
+  .pad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(32, 38, 68, 0.95), rgba(14, 17, 32, 0.98));
+    border: 1px solid rgba(130, 150, 255, 0.2);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    user-select: none;
+  }
+  .pad-group { display: flex; gap: 10px; }
+  .pad-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 62px;
+    height: 62px;
+    padding: 0;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #2e3560, #1a1f38);
+    border: 1px solid rgba(150, 170, 255, 0.28);
+    box-shadow: 0 4px 0 #0b0e1c, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: #e9edff;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    cursor: pointer;
+    transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
+  }
+  .pad-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .pad-btn.jump {
+    width: 116px;
+    height: 62px;
+    border-radius: 22px;
+    color: #2a0610;
+    background: linear-gradient(180deg, #ff8a9f, #e63a5c);
+    border-color: rgba(255, 160, 180, 0.55);
+    box-shadow: 0 4px 0 #8f1730, 0 10px 26px rgba(255, 77, 109, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .pad-btn.jump svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 3;
+  }
+  .pad-btn.active,
+  .pad-btn:active {
+    transform: translateY(3px);
+    background: linear-gradient(180deg, #3a4272, #232948);
+    box-shadow: 0 1px 0 #0b0e1c, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .pad-btn.jump.active,
+  .pad-btn.jump:active {
+    background: linear-gradient(180deg, #ff7f97, #d32f50);
+    box-shadow: 0 1px 0 #8f1730, 0 4px 14px rgba(255, 77, 109, 0.22);
+  }
+}
+
+@media (pointer: coarse) and (max-width: 430px) {
+  .pad { padding: 8px 10px; border-radius: 14px; }
+  .pad-btn { width: 54px; height: 54px; border-radius: 15px; }
+  .pad-btn.jump { width: 98px; height: 54px; border-radius: 18px; }
+  .pad-btn.jump svg { width: 28px; height: 28px; }
+}
+
+/* ---------- Landscape lock for phones ---------- */
+
+.rotate-gate { display: none; }
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(700px 520px at 50% 0%, #1b1f3a 0%, #07080e 72%);
+  }
+  .rotate-inner { max-width: 300px; }
+  .rotate-icon {
+    width: 72px;
+    height: 72px;
+    color: var(--accent);
+    animation: tilt 2.6s ease-in-out infinite;
+  }
+  .rotate-icon rect,
+  .rotate-icon path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .gate-title {
+    margin: 16px 0 6px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #fff;
+  }
+  .gate-sub { margin: 0; font-size: 12px; color: #8d95b8; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  body { padding: 0; overflow: hidden; }
+  .app {
+    width: min(100vw, calc((100svh - 96px) * 16 / 9));
+    max-width: none;
+    height: 100svh;
+    padding: 6px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; }
+  .pad { margin-top: 0; padding: 6px 8px; }
+  .pad-btn { width: 50px; height: 50px; border-radius: 14px; }
+  .pad-btn.jump { width: 96px; height: 50px; border-radius: 16px; }
+  .pad-btn.jump svg { width: 26px; height: 26px; }
+  .foot { display: none; }
+}
+
+.foot {
+  margin: 12px 4px 0;
+  text-align: center;
+  color: #5f6786;
+  font-size: 11px;
+}
+.foot b { color: #8d95b8; font-weight: 600; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 780px) {
+  .overlay { padding: 10px; }
+  .credit { font-size: 11px; margin-bottom: 8px; padding: 4px 11px; }
+  .kicker { font-size: 8px; margin-bottom: 3px; letter-spacing: 0.2em; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 22px; }
+  .tag { font-size: 11px; margin: 6px auto 8px; max-width: 360px; }
+  .note { font-size: 10px; margin-bottom: 8px; }
+  .levels { padding: 7px 8px 8px; margin-bottom: 9px; border-radius: 10px; }
+  .levels-head { font-size: 8px; margin-bottom: 5px; }
+  .grid { gap: 3px; max-height: 104px; }
+  .cell { font-size: 8px; border-radius: 4px; }
+  .btn { font-size: 11px; padding: 8px 14px; border-radius: 9px; }
+  .keyhint { font-size: 9px; margin-top: 8px; }
+  .keyhint kbd { font-size: 8px; padding: 0 3px; }
+  .statline { gap: 16px; margin: 8px 0 12px; font-size: 8px; }
+  .statline b { font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  body { padding: 8px; }
+  .frame { border-radius: 12px; }
+  .hud { font-size: 10px; padding: 7px 42px 16px 8px; gap: 6px; }
+  .lvl { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50vw; }
+  .hint { display: none; }
+  .hud-right { gap: 7px; }
+  .stat { gap: 4px; }
+  .stat .k { font-size: 8px; }
+  .stat b { font-size: 12px; }
+  .icon { width: 26px; height: 26px; border-radius: 8px; }
+  .icon svg { width: 15px; height: 15px; }
+  .icon.corner { top: 7px; right: 8px; }
+  .foot { display: none; }
+  h1 { font-size: 24px; }
+  .keyhint { display: none; }
+  .tag { display: none; }
+  .overlay { padding: 8px; }
+  .credit { font-size: 10px; margin-bottom: 6px; padding: 3px 9px; }
+  .kicker { font-size: 7px; margin-bottom: 2px; }
+  .levels { padding: 6px 6px 7px; margin-bottom: 8px; }
+  .levels-head { font-size: 7px; margin-bottom: 4px; }
+  .chapters { margin-bottom: 5px; }
+  .grid { max-height: 84px; gap: 2px; }
+  .cell { font-size: 7px; border-radius: 3px; }
+  .btn { font-size: 10px; padding: 7px 12px; border-radius: 8px; }
+  .row { gap: 6px; }
+  .statline { margin: 6px 0 10px; }
+  .statline b { font-size: 15px; }
+  .note { margin-bottom: 6px; }
+}
+
+/* Rubber Grab additions */
+.frame canvas { touch-action: none; -webkit-user-select: none; user-select: none; cursor: crosshair; }
+
+/* Short landscape screens (phones): keep the start panel inside the frame */
+@media (max-height: 560px) {
+  .overlay { padding: 8px; }
+  .credit { font-size: 11px; margin-bottom: 6px; padding: 3px 11px; }
+  .kicker { font-size: 8px; margin-bottom: 3px; letter-spacing: 0.18em; }
+  h1 { font-size: 30px; margin-bottom: 2px; }
+  h2 { font-size: 20px; }
+  .tag { font-size: 10.5px; margin: 4px auto 6px; }
+  .levels { padding: 6px 8px 7px; margin-bottom: 7px; }
+  .levels-head { font-size: 8px; margin-bottom: 4px; }
+  .chapters { margin-bottom: 5px; }
+  .grid { max-height: 92px; gap: 3px; }
+  .cell { font-size: 8px; border-radius: 4px; }
+  .btn { font-size: 11px; padding: 8px 15px; border-radius: 9px; }
+  .keyhint { font-size: 9px; margin-top: 7px; }
+  .statline { margin: 6px 0 10px; font-size: 8px; }
+  .statline b { font-size: 17px; }
+  .note { font-size: 10px; margin-bottom: 6px; }
+}
+
+/* ---------- Fullscreen ---------- */
+
+.app:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #07080e;
+}
+.app:fullscreen .frame {
+  width: min(100vw, calc(100vh * 16 / 9));
+  border-radius: 0;
+}
+.app:fullscreen .foot { display: none; }
+.app:fullscreen .hud { padding-top: 16px; }
+
+body.fs-fallback { overflow: hidden; padding: 0; }
+body.fs-fallback .app {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #07080e;
+}
+body.fs-fallback .frame {
+  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100vw, calc(100svh * 16 / 9));
+  border-radius: 0;
+}
+body.fs-fallback .foot { display: none; }
+
+
+/* Arcade play frame: full-bleed on phone and desktop; drag is the control */
+html, body { height: 100%; background: #07080e; }
+body { padding: 0 !important; overflow: hidden; touch-action: none; overscroll-behavior: none; }
+.app { width: 100vw !important; height: 100dvh !important; max-width: none !important; padding: 0 !important; display: block !important; }
+.frame { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; border-radius: 0 !important; box-shadow: none !important; }
+canvas#game { width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+.foot { display: none !important; }
+.pad { display: none !important; }
+.hud { padding-top: calc(10px + env(safe-area-inset-top)) !important; padding-left: calc(12px + env(safe-area-inset-left)) !important; padding-right: calc(52px + env(safe-area-inset-right)) !important; }
+.icon.corner { top: calc(8px + env(safe-area-inset-top)) !important; right: calc(8px + env(safe-area-inset-right)) !important; }
+.overlay { padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important; }
+</style>
+</head>
+<body>
+  <main class="app">
+    <div class="frame">
+      <canvas id="game" width="1920" height="1080" aria-label="Rubber Grab game"></canvas>
+
+      <div class="hud hidden" id="hud">
+        <div class="hud-left">
+          <span class="lvl" id="hudLevel">ROOM 1</span>
+          <span class="hint" id="hudHint"></span>
+        </div>
+        <div class="hud-right">
+          <span class="stat"><span class="k">KEYS</span><b id="hudKeys">0/1</b></span>
+          <span class="stat"><span class="k">FAILS</span><b id="hudFails">0</b></span>
+          <span class="stat"><span class="k">TIME</span><b id="hudTime">0:00.0</b></span>
+          <button class="icon" id="retryBtn" type="button" title="Restart this room (R)" aria-label="Restart this room">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.7 10a7.6 7.6 0 1 1 .9 7"/></svg>
+          </button>
+          <button class="icon" id="muteBtn" type="button" title="Sound (M)" aria-label="Sound"></button>
+        </div>
+      </div>
+
+      <button class="icon corner" id="fsBtn" type="button" title="Fullscreen (F)" aria-label="Enter fullscreen"></button>
+
+      <div class="overlay" id="overlay"></div>
+    </div>
+
+    <p class="foot">Rubber Grab — stretch your hand, grab the keys, reach the door.</p>
+  </main>
+
+  <div class="rotate-gate" id="rotateGate">
+    <div class="rotate-inner">
+      <svg class="rotate-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="21" y="6" width="22" height="38" rx="5" />
+        <path d="M12 46a22 22 0 0 0 40 0" />
+        <path d="M52 39v9h-9" />
+      </svg>
+      <p class="gate-title">Rotate your phone</p>
+      <p class="gate-sub">Rubber Grab plays in landscape.</p>
+    </div>
+  </div>
+<script>
+/* Rubber Grab rooms (generated by tools/gen.cjs) */
+(function (g) {
+  g.RG_ROOMS = [{"n":1,"name":"First Stretch","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":383,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[],"keys":[{"x":427,"y":266}],"buttons":[],"gates":[],"door":{"x":425,"y":428,"w":64,"h":90},"need":336},{"n":2,"name":"Tricky Hook","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":412,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":450,"y":22,"w":22,"h":317},{"x":450,"y":462,"w":22,"h":56}],"hazards":[],"keys":[{"x":385,"y":345}],"buttons":[],"gates":[],"door":{"x":512,"y":428,"w":64,"h":90},"need":375},{"n":3,"name":"Golden Yank","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":759,"y":498,"w":109,"h":20,"dir":"up"}],"keys":[{"x":308,"y":250}],"buttons":[],"gates":[],"door":{"x":264,"y":428,"w":64,"h":90},"need":231},{"n":4,"name":"Sharp Crane","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":410,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":362,"y":443,"w":23,"h":75},{"x":296,"y":350,"w":54,"h":67}],"hazards":[{"k":"spikes","x":247,"y":22,"w":85,"h":20,"dir":"down"}],"keys":[{"x":109,"y":216}],"buttons":[],"gates":[],"door":{"x":513,"y":428,"w":64,"h":90},"need":375},{"n":5,"name":"Tangled Sweep","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":344,"y":385,"w":50,"h":57}],"hazards":[{"k":"spikes","x":353,"y":498,"w":77,"h":20,"dir":"up"},{"k":"laser","x1":647,"y1":383,"x2":818,"y2":383,"on":1.03,"off":0.5,"phase":0.43}],"keys":[{"x":86,"y":170}],"buttons":[],"gates":[],"door":{"x":473,"y":428,"w":64,"h":90},"need":343},{"n":6,"name":"Bright Pluck","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":358,"y":445,"w":22,"h":73},{"x":225,"y":323,"w":45,"h":52}],"hazards":[{"k":"saw","ax":818,"ay":129,"bx":818,"by":285,"r":25,"speed":120.3,"phase":0.87},{"k":"spikes","x":512,"y":22,"w":142,"h":20,"dir":"down"},{"k":"laser","x1":139,"y1":180,"x2":313,"y2":180,"on":1,"off":0.45,"phase":1.81}],"keys":[{"x":215,"y":248}],"buttons":[],"gates":[],"door":{"x":429,"y":428,"w":64,"h":90},"need":290},{"n":7,"name":"Bouncy Corner","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":408,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":350,"y":330,"w":60,"h":63}],"hazards":[{"k":"spikes","x":232,"y":22,"w":80,"h":20,"dir":"down"},{"k":"laser","x1":619,"y1":94,"x2":619,"y2":273,"on":0.88,"off":0.49,"phase":1.2},{"k":"laser","x1":403,"y1":156,"x2":403,"y2":289,"on":0.9,"off":0.47,"phase":1.11},{"k":"laser","x1":217,"y1":146,"x2":344,"y2":146,"on":1.22,"off":0.49,"phase":1.01}],"keys":[{"x":457,"y":251},{"x":269,"y":105}],"buttons":[],"gates":[],"door":{"x":323,"y":428,"w":64,"h":90},"need":379},{"n":8,"name":"Crisp Gap","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":462,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":416,"y":22,"w":21,"h":335},{"x":416,"y":467,"w":21,"h":51},{"x":308,"y":245,"w":44,"h":60}],"hazards":[{"k":"spikes","x":248,"y":22,"w":112,"h":20,"dir":"down"},{"k":"laser","x1":213,"y1":325,"x2":373,"y2":325,"on":0.91,"off":0.54,"phase":1.2},{"k":"saw","ax":672,"ay":159,"bx":672,"by":272,"r":25,"speed":115.5,"phase":0.38},{"k":"laser","x1":533,"y1":190,"x2":533,"y2":316,"on":1.29,"off":0.5,"phase":1.73}],"keys":[{"x":474,"y":255}],"buttons":[],"gates":[],"door":{"x":555,"y":428,"w":64,"h":90},"need":435},{"n":9,"name":"Golden Link","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":442,"y1":280,"x2":647,"y2":280,"on":1.02,"off":0.65,"phase":1.21},{"k":"saw","ax":790,"ay":172,"bx":790,"by":282,"r":25,"speed":105.8,"phase":1.79},{"k":"spikes","x":734,"y":498,"w":126,"h":20,"dir":"up"},{"k":"laser","x1":221,"y1":88,"x2":327,"y2":88,"on":1.21,"off":0.56,"phase":1.15}],"keys":[{"x":280,"y":160}],"buttons":[],"gates":[],"door":{"x":424,"y":428,"w":64,"h":90},"need":309},{"n":10,"name":"Crafty Latch","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":410,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":555,"y":498,"w":76,"h":20,"dir":"up"},{"k":"laser","x1":560,"y1":176,"x2":560,"y2":361,"on":1,"off":0.61,"phase":0.22},{"k":"laser","x1":606,"y1":323,"x2":606,"y2":468,"on":0.92,"off":0.46,"phase":1.71}],"keys":[{"x":538,"y":421}],"buttons":[{"x":342,"y":261,"gate":0}],"gates":[{"x":465,"y":22,"w":22,"h":496}],"door":{"x":365,"y":428,"w":64,"h":90},"need":382},{"n":11,"name":"Tiny Knot","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":345,"y":128,"w":91,"h":88},{"x":366,"y":319,"w":106,"h":91},{"x":138,"y":273,"w":52,"h":59}],"hazards":[{"k":"spikes","x":228,"y":498,"w":150,"h":20,"dir":"up"},{"k":"saw","ax":539,"ay":381,"bx":783,"by":381,"r":25,"speed":132.7,"phase":0.35},{"k":"spikes","x":528,"y":498,"w":130,"h":20,"dir":"up"},{"k":"saw","ax":743,"ay":185,"bx":743,"by":285,"r":25,"speed":102,"phase":0.59},{"k":"laser","x1":218,"y1":270,"x2":346,"y2":270,"on":1.12,"off":0.52,"phase":0.41},{"k":"laser","x1":516,"y1":196,"x2":516,"y2":311,"on":1.11,"off":0.47,"phase":0.16}],"keys":[{"x":302,"y":200}],"buttons":[],"gates":[],"door":{"x":406,"y":229,"w":64,"h":90},"need":349},{"n":12,"name":"Hidden Swing","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":323,"y":245,"w":86,"h":78},{"x":405,"y":78,"w":66,"h":100},{"x":214,"y":375,"w":44,"h":48}],"hazards":[{"k":"saw","ax":297,"ay":428,"bx":434,"by":428,"r":25,"speed":136.1,"phase":0.9},{"k":"spikes","x":648,"y":498,"w":83,"h":20,"dir":"up"},{"k":"spikes","x":186,"y":22,"w":102,"h":20,"dir":"down"},{"k":"laser","x1":174,"y1":237,"x2":174,"y2":354,"on":1.16,"off":0.57,"phase":0.48}],"keys":[{"x":239,"y":306}],"buttons":[],"gates":[],"door":{"x":326,"y":155,"w":64,"h":90},"need":285},{"n":13,"name":"Tiny Slide","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":481,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":817,"ay":268,"bx":817,"by":403,"r":25,"speed":109.9,"phase":1.54},{"k":"spikes","x":577,"y":498,"w":109,"h":20,"dir":"up"},{"k":"spikes","x":211,"y":498,"w":77,"h":20,"dir":"up"},{"k":"spikes","x":109,"y":22,"w":144,"h":20,"dir":"down"},{"k":"saw","ax":367,"ay":288,"bx":367,"by":394,"r":25,"speed":132.8,"phase":0.95},{"k":"laser","x1":202,"y1":234,"x2":356,"y2":234,"on":1.21,"off":0.54,"phase":1.58}],"keys":[{"x":589,"y":441},{"x":249,"y":296}],"buttons":[{"x":443,"y":225,"gate":0}],"gates":[{"x":525,"y":22,"w":22,"h":496}],"door":{"x":411,"y":428,"w":64,"h":90},"need":458},{"n":14,"name":"Midnight Glide","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":354,"y":465,"w":20,"h":53},{"x":270,"y":339,"w":70,"h":56}],"hazards":[{"k":"spikes","x":416,"y":498,"w":104,"h":20,"dir":"up"},{"k":"saw","ax":825,"ay":152,"bx":825,"by":311,"r":25,"speed":103.9,"phase":1.86},{"k":"spikes","x":643,"y":498,"w":124,"h":20,"dir":"up"},{"k":"spikes","x":124,"y":22,"w":126,"h":20,"dir":"down"},{"k":"saw","ax":728,"ay":90,"bx":728,"by":279,"r":25,"speed":116.4,"phase":1.18},{"k":"laser","x1":514,"y1":356,"x2":514,"y2":463,"on":1.08,"off":0.48,"phase":1.04},{"k":"laser","x1":171,"y1":85,"x2":171,"y2":224,"on":1,"off":0.49,"phase":0.03}],"keys":[{"x":475,"y":425},{"x":232,"y":165}],"buttons":[],"gates":[],"door":{"x":266,"y":428,"w":64,"h":90},"need":320},{"n":15,"name":"Golden Twist","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":420,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":392,"y1":114,"x2":697,"y2":114,"on":1.1,"off":0.47,"phase":1.21},{"k":"saw","ax":242,"ay":228,"bx":484,"by":228,"r":25,"speed":137.6,"phase":1.8},{"k":"saw","ax":630,"ay":308,"bx":831,"by":308,"r":25,"speed":109.8,"phase":0.54},{"k":"spikes","x":517,"y":498,"w":129,"h":20,"dir":"up"},{"k":"spikes","x":756,"y":22,"w":74,"h":20,"dir":"down"},{"k":"laser","x1":357,"y1":315,"x2":482,"y2":315,"on":1.11,"off":0.49,"phase":0.16},{"k":"laser","x1":552,"y1":266,"x2":552,"y2":380,"on":0.91,"off":0.57,"phase":0.84}],"keys":[{"x":445,"y":390},{"x":512,"y":339}],"buttons":[],"gates":[],"door":{"x":325,"y":428,"w":64,"h":90},"need":390},{"n":16,"name":"Loose Coil","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":451,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":383,"y":435,"w":57,"h":57}],"hazards":[{"k":"spikes","x":135,"y":22,"w":82,"h":20,"dir":"down"},{"k":"saw","ax":732,"ay":197,"bx":732,"by":364,"r":25,"speed":100.2,"phase":0.92},{"k":"spikes","x":700,"y":22,"w":88,"h":20,"dir":"down"},{"k":"laser","x1":620,"y1":284,"x2":620,"y2":389,"on":0.91,"off":0.62,"phase":1.15}],"keys":[{"x":543,"y":355}],"buttons":[{"x":322,"y":168,"gate":0}],"gates":[{"x":476,"y":22,"w":22,"h":496}],"door":{"x":555,"y":428,"w":64,"h":90},"need":426},{"n":17,"name":"Shiny Line","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":418,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":498,"y1":113,"x2":667,"y2":113,"on":1.18,"off":0.62,"phase":1.05},{"k":"spikes","x":371,"y":22,"w":73,"h":20,"dir":"down"},{"k":"laser","x1":512,"y1":155,"x2":781,"y2":155,"on":0.86,"off":0.57,"phase":0.04},{"k":"spikes","x":682,"y":498,"w":94,"h":20,"dir":"up"},{"k":"laser","x1":331,"y1":230,"x2":503,"y2":230,"on":0.96,"off":0.59,"phase":0.31}],"keys":[{"x":420,"y":166}],"buttons":[],"gates":[],"door":{"x":370,"y":428,"w":64,"h":90},"need":391},{"n":18,"name":"Crooked Grab","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":485,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":412,"y":324,"w":81,"h":87},{"x":285,"y":74,"w":67,"h":85},{"x":331,"y":423,"w":63,"h":58}],"hazards":[{"k":"laser","x1":576,"y1":161,"x2":576,"y2":386,"on":1.13,"off":0.65,"phase":1.12},{"k":"saw","ax":668,"ay":299,"bx":796,"by":299,"r":25,"speed":98.8,"phase":1.24},{"k":"spikes","x":219,"y":498,"w":86,"h":20,"dir":"up"},{"k":"saw","ax":204,"ay":298,"bx":342,"by":298,"r":25,"speed":130.8,"phase":0.32},{"k":"laser","x1":173,"y1":93,"x2":173,"y2":227,"on":1.16,"off":0.59,"phase":1.81},{"k":"laser","x1":678,"y1":386,"x2":678,"y2":498,"on":0.9,"off":0.62,"phase":0.38}],"keys":[{"x":244,"y":185},{"x":534,"y":358}],"buttons":[],"gates":[],"door":{"x":580,"y":428,"w":64,"h":90},"need":470},{"n":19,"name":"Shiny Gap","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":437,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":401,"y":313,"w":95,"h":65},{"x":333,"y":138,"w":103,"h":104},{"x":248,"y":376,"w":50,"h":66}],"hazards":[{"k":"orb","ax":551,"ay":322,"bx":671,"by":322,"r":13,"speed":153.4,"phase":0.83},{"k":"spikes","x":272,"y":22,"w":125,"h":20,"dir":"down"},{"k":"spikes","x":717,"y":498,"w":149,"h":20,"dir":"up"},{"k":"saw","ax":785,"ay":267,"bx":785,"by":406,"r":25,"speed":122.1,"phase":0.73},{"k":"saw","ax":669,"ay":104,"bx":801,"by":104,"r":25,"speed":137.9,"phase":0.46},{"k":"laser","x1":355,"y1":279,"x2":355,"y2":397,"on":0.98,"off":0.6,"phase":0.57},{"k":"laser","x1":463,"y1":215,"x2":587,"y2":215,"on":1.07,"off":0.45,"phase":1.29}],"keys":[{"x":292,"y":328},{"x":499,"y":260}],"buttons":[],"gates":[],"door":{"x":425,"y":428,"w":64,"h":90},"need":410},{"n":20,"name":"Lucky Swipe","theme":0,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":423,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":326,"y":315,"w":79,"h":98},{"x":396,"y":147,"w":108,"h":72},{"x":238,"y":305,"w":44,"h":52}],"hazards":[{"k":"laser","x1":828,"y1":86,"x2":828,"y2":309,"on":0.91,"off":0.51,"phase":0.81},{"k":"laser","x1":576,"y1":321,"x2":790,"y2":321,"on":1.16,"off":0.6,"phase":0.75},{"k":"saw","ax":519,"ay":394,"bx":704,"by":394,"r":25,"speed":139.4,"phase":0.09},{"k":"saw","ax":233,"ay":265,"bx":394,"by":265,"r":25,"speed":130.4,"phase":0.95},{"k":"orb","ax":172,"ay":129,"bx":307,"by":129,"r":13,"speed":170,"phase":0.36},{"k":"laser","x1":455,"y1":498,"x2":568,"y2":498,"on":0.96,"off":0.46,"phase":0.32},{"k":"laser","x1":529,"y1":191,"x2":529,"y2":317,"on":0.9,"off":0.6,"phase":0.44}],"keys":[{"x":499,"y":455},{"x":473,"y":275}],"buttons":[],"gates":[],"door":{"x":297,"y":428,"w":64,"h":90},"need":398},{"n":21,"name":"Dusty Arc","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":486,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":551,"y":498,"w":140,"h":20,"dir":"up"},{"k":"orb","ax":382,"ay":142,"bx":382,"by":238,"r":13,"speed":154.1,"phase":0.9},{"k":"saw","ax":623,"ay":385,"bx":793,"by":385,"r":25,"speed":116.5,"phase":1.17},{"k":"saw","ax":650,"ay":215,"bx":773,"by":215,"r":25,"speed":142,"phase":0.98},{"k":"laser","x1":570,"y1":95,"x2":570,"y2":253,"on":1.05,"off":0.51,"phase":0.47},{"k":"laser","x1":502,"y1":309,"x2":654,"y2":309,"on":1.06,"off":0.55,"phase":1.2},{"k":"laser","x1":304,"y1":348,"x2":304,"y2":498,"on":1.16,"off":0.53,"phase":1.3}],"keys":[{"x":524,"y":207},{"x":548,"y":358}],"buttons":[{"x":279,"y":133,"gate":0}],"gates":[{"x":457,"y":22,"w":22,"h":496}],"door":{"x":349,"y":428,"w":64,"h":90},"need":458},{"n":22,"name":"Tricky Yank","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":384,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":334,"y":385,"w":23,"h":133},{"x":515,"y":354,"w":19,"h":164},{"x":48,"y":244,"w":58,"h":69}],"hazards":[{"k":"laser","x1":446,"y1":263,"x2":724,"y2":263,"on":0.94,"off":0.57,"phase":0.05},{"k":"saw","ax":672,"ay":170,"bx":802,"by":170,"r":25,"speed":123.3,"phase":0.32},{"k":"spikes","x":673,"y":22,"w":75,"h":20,"dir":"down"},{"k":"spikes","x":624,"y":498,"w":128,"h":20,"dir":"up"},{"k":"spikes","x":224,"y":498,"w":87,"h":20,"dir":"up"},{"k":"laser","x1":42,"y1":42,"x2":42,"y2":195,"on":0.98,"off":0.55,"phase":0.78},{"k":"saw","ax":262,"ay":245,"bx":262,"by":400,"r":25,"speed":143.7,"phase":0.34}],"keys":[{"x":87,"y":146},{"x":176,"y":285}],"buttons":[],"gates":[],"door":{"x":429,"y":428,"w":64,"h":90},"need":351},{"n":23,"name":"Tiny Leap","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":454,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":338,"ay":113,"bx":498,"by":113,"r":13,"speed":179.9,"phase":0.41},{"k":"laser","x1":758,"y1":260,"x2":758,"y2":487,"on":1.18,"off":0.68,"phase":1.07},{"k":"spikes","x":683,"y":22,"w":148,"h":20,"dir":"down"},{"k":"saw","ax":612,"ay":280,"bx":612,"by":425,"r":25,"speed":102.4,"phase":0.1},{"k":"orb","ax":821,"ay":165,"bx":821,"by":304,"r":13,"speed":201,"phase":0.99},{"k":"laser","x1":678,"y1":186,"x2":678,"y2":346,"on":1.12,"off":0.63,"phase":1.9},{"k":"laser","x1":159,"y1":143,"x2":306,"y2":143,"on":1.2,"off":0.47,"phase":0.05},{"k":"laser","x1":469,"y1":269,"x2":469,"y2":379,"on":1.09,"off":0.44,"phase":1.67}],"keys":[{"x":259,"y":187},{"x":531,"y":328}],"buttons":[],"gates":[],"door":{"x":438,"y":428,"w":64,"h":90},"need":423},{"n":24,"name":"Loose Hook","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":468,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":176,"y":237,"w":59,"h":66}],"hazards":[{"k":"orb","ax":493,"ay":200,"bx":655,"by":200,"r":13,"speed":169,"phase":1.78},{"k":"orb","ax":684,"ay":249,"bx":782,"by":249,"r":13,"speed":145.2,"phase":1.54},{"k":"orb","ax":298,"ay":437,"bx":486,"by":437,"r":13,"speed":164.1,"phase":1.13},{"k":"saw","ax":572,"ay":134,"bx":757,"by":134,"r":25,"speed":124.4,"phase":0.4},{"k":"orb","ax":442,"ay":240,"bx":442,"by":348,"r":13,"speed":185,"phase":0.95},{"k":"laser","x1":42,"y1":65,"x2":190,"y2":65,"on":0.95,"off":0.46,"phase":1.21},{"k":"laser","x1":80,"y1":207,"x2":211,"y2":207,"on":1.18,"off":0.44,"phase":0.68},{"k":"laser","x1":83,"y1":172,"x2":211,"y2":172,"on":0.93,"off":0.58,"phase":1.78}],"keys":[{"x":84,"y":130},{"x":130,"y":278},{"x":146,"y":108}],"buttons":[],"gates":[],"door":{"x":562,"y":428,"w":64,"h":90},"need":437},{"n":25,"name":"Slanted Sweep","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":461,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":426,"ay":223,"bx":583,"by":223,"r":13,"speed":170.6,"phase":1.75},{"k":"spikes","x":339,"y":498,"w":150,"h":20,"dir":"up"},{"k":"orb","ax":276,"ay":435,"bx":401,"by":435,"r":13,"speed":158.1,"phase":0.75},{"k":"saw","ax":221,"ay":362,"bx":407,"by":362,"r":25,"speed":142.5,"phase":0.05},{"k":"saw","ax":638,"ay":403,"bx":788,"by":403,"r":25,"speed":150.4,"phase":1.3},{"k":"laser","x1":379,"y1":272,"x2":643,"y2":272,"on":1.23,"off":0.5,"phase":0.64},{"k":"saw","ax":70,"ay":189,"bx":260,"by":189,"r":25,"speed":148.9,"phase":1.53}],"keys":[{"x":491,"y":350},{"x":194,"y":106}],"buttons":[],"gates":[],"door":{"x":524,"y":428,"w":64,"h":90},"need":434},{"n":26,"name":"Lucky Reach","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":466,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":381,"y":22,"w":22,"h":191},{"x":381,"y":322,"w":22,"h":196},{"x":551,"y":433,"w":23,"h":85}],"hazards":[{"k":"spikes","x":200,"y":22,"w":139,"h":20,"dir":"down"},{"k":"laser","x1":164,"y1":225,"x2":337,"y2":225,"on":0.92,"off":0.58,"phase":1.13},{"k":"laser","x1":642,"y1":148,"x2":642,"y2":258,"on":1.01,"off":0.65,"phase":1.42},{"k":"laser","x1":784,"y1":231,"x2":784,"y2":400,"on":1.18,"off":0.46,"phase":1.15},{"k":"spikes","x":674,"y":498,"w":122,"h":20,"dir":"up"},{"k":"laser","x1":552,"y1":163,"x2":552,"y2":289,"on":1.01,"off":0.58,"phase":1.62},{"k":"laser","x1":514,"y1":284,"x2":514,"y2":410,"on":0.92,"off":0.45,"phase":1.69}],"keys":[{"x":479,"y":229},{"x":417,"y":259},{"x":443,"y":326}],"buttons":[],"gates":[],"door":{"x":422,"y":428,"w":64,"h":90},"need":441},{"n":27,"name":"Golden Path","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":413,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":311,"y":120,"w":68,"h":97},{"x":292,"y":338,"w":91,"h":69},{"x":212,"y":290,"w":55,"h":58},{"x":137,"y":254,"w":44,"h":45}],"hazards":[{"k":"laser","x1":472,"y1":117,"x2":720,"y2":117,"on":1.08,"off":0.49,"phase":0.32},{"k":"spikes","x":729,"y":498,"w":128,"h":20,"dir":"up"},{"k":"spikes","x":248,"y":22,"w":121,"h":20,"dir":"down"},{"k":"spikes","x":675,"y":22,"w":96,"h":20,"dir":"down"},{"k":"orb","ax":826,"ay":208,"bx":826,"by":344,"r":13,"speed":166.3,"phase":1.69},{"k":"orb","ax":424,"ay":363,"bx":531,"by":363,"r":13,"speed":191.5,"phase":0.65},{"k":"saw","ax":654,"ay":193,"bx":654,"by":358,"r":25,"speed":120.1,"phase":1.07},{"k":"laser","x1":182,"y1":42,"x2":182,"y2":224,"on":1.05,"off":0.44,"phase":1.25},{"k":"laser","x1":402,"y1":487,"x2":532,"y2":487,"on":1.23,"off":0.61,"phase":0.14}],"keys":[{"x":242,"y":161},{"x":279,"y":81},{"x":471,"y":434}],"buttons":[],"gates":[],"door":{"x":313,"y":248,"w":64,"h":90},"need":388},{"n":28,"name":"Crooked Lash","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":437,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":383,"y":348,"w":89,"h":69},{"x":213,"y":360,"w":62,"h":48},{"x":376,"y":256,"w":67,"h":52}],"hazards":[{"k":"spikes","x":272,"y":22,"w":116,"h":20,"dir":"down"},{"k":"laser","x1":413,"y1":116,"x2":588,"y2":116,"on":0.95,"off":0.68,"phase":0.05},{"k":"saw","ax":675,"ay":113,"bx":811,"by":113,"r":25,"speed":120.8,"phase":1.05},{"k":"orb","ax":810,"ay":237,"bx":810,"by":395,"r":13,"speed":151.1,"phase":1.33},{"k":"spikes","x":696,"y":498,"w":137,"h":20,"dir":"up"},{"k":"laser","x1":71,"y1":133,"x2":71,"y2":308,"on":1.25,"off":0.56,"phase":1.23},{"k":"laser","x1":573,"y1":269,"x2":573,"y2":407,"on":1.17,"off":0.43,"phase":1.43}],"keys":[{"x":144,"y":250},{"x":521,"y":316}],"buttons":[],"gates":[],"door":{"x":285,"y":428,"w":64,"h":90},"need":408},{"n":29,"name":"Dusty Glide","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":398,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":342,"y":393,"w":18,"h":125},{"x":481,"y":232,"w":23,"h":286},{"x":250,"y":394,"w":48,"h":67}],"hazards":[{"k":"saw","ax":775,"ay":193,"bx":775,"by":301,"r":25,"speed":109.7,"phase":1.92},{"k":"spikes","x":556,"y":498,"w":149,"h":20,"dir":"up"},{"k":"spikes","x":542,"y":22,"w":87,"h":20,"dir":"down"},{"k":"spikes","x":659,"y":22,"w":107,"h":20,"dir":"down"},{"k":"saw","ax":687,"ay":278,"bx":687,"by":433,"r":25,"speed":130.1,"phase":1.72},{"k":"spikes","x":115,"y":22,"w":142,"h":20,"dir":"down"},{"k":"orb","ax":227,"ay":351,"bx":327,"by":351,"r":13,"speed":149.5,"phase":1.07},{"k":"laser","x1":327,"y1":259,"x2":461,"y2":259,"on":1.23,"off":0.62,"phase":1.31},{"k":"laser","x1":201,"y1":166,"x2":329,"y2":166,"on":1.07,"off":0.61,"phase":0.18},{"k":"laser","x1":156,"y1":146,"x2":156,"y2":315,"on":1.26,"off":0.45,"phase":0.99}],"keys":[{"x":418,"y":331},{"x":271,"y":122},{"x":232,"y":257}],"buttons":[],"gates":[],"door":{"x":370,"y":428,"w":64,"h":90},"need":374},{"n":30,"name":"Crooked Curl","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":395,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":312,"y":335,"w":94,"h":72}],"hazards":[{"k":"laser","x1":618,"y1":135,"x2":618,"y2":336,"on":1.08,"off":0.63,"phase":0.09},{"k":"laser","x1":555,"y1":190,"x2":555,"y2":331,"on":1.17,"off":0.69,"phase":1.21},{"k":"saw","ax":562,"ay":393,"bx":789,"by":393,"r":25,"speed":134.7,"phase":0.8},{"k":"laser","x1":527,"y1":93,"x2":840,"y2":93,"on":1.12,"off":0.67,"phase":0.95},{"k":"orb","ax":671,"ay":159,"bx":764,"by":159,"r":13,"speed":154.1,"phase":0.62},{"k":"laser","x1":217,"y1":174,"x2":217,"y2":283,"on":1.1,"off":0.44,"phase":0.41},{"k":"laser","x1":126,"y1":114,"x2":126,"y2":281,"on":1.18,"off":0.57,"phase":0.35},{"k":"laser","x1":374,"y1":462,"x2":527,"y2":462,"on":1.22,"off":0.52,"phase":0.15},{"k":"laser","x1":265,"y1":376,"x2":265,"y2":498,"on":1.19,"off":0.44,"phase":0.57}],"keys":[{"x":261,"y":247},{"x":177,"y":178},{"x":456,"y":424}],"buttons":[],"gates":[],"door":{"x":308,"y":428,"w":64,"h":90},"need":371},{"n":31,"name":"Odd Swipe","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":501,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":437,"y1":145,"x2":437,"y2":335,"on":1.18,"off":0.46,"phase":0.57},{"k":"spikes","x":164,"y":22,"w":115,"h":20,"dir":"down"},{"k":"spikes","x":544,"y":498,"w":96,"h":20,"dir":"up"},{"k":"laser","x1":599,"y1":225,"x2":808,"y2":225,"on":0.86,"off":0.6,"phase":0.05},{"k":"laser","x1":396,"y1":164,"x2":396,"y2":401,"on":1.22,"off":0.56,"phase":0.78},{"k":"laser","x1":541,"y1":428,"x2":844,"y2":428,"on":1.01,"off":0.61,"phase":0.35},{"k":"laser","x1":542,"y1":342,"x2":654,"y2":342,"on":0.97,"off":0.48,"phase":1.43},{"k":"laser","x1":310,"y1":42,"x2":428,"y2":42,"on":1.05,"off":0.61,"phase":1}],"keys":[{"x":578,"y":299},{"x":392,"y":107}],"buttons":[{"x":311,"y":112,"gate":0}],"gates":[{"x":485,"y":22,"w":22,"h":496}],"door":{"x":290,"y":428,"w":64,"h":90},"need":474},{"n":32,"name":"Bright Pinch","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":469,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":409,"y":349,"w":18,"h":169},{"x":140,"y":267,"w":56,"h":46}],"hazards":[{"k":"saw","ax":677,"ay":111,"bx":677,"by":260,"r":25,"speed":99.3,"phase":0.82},{"k":"laser","x1":742,"y1":147,"x2":742,"y2":302,"on":1.11,"off":0.59,"phase":0.06},{"k":"saw","ax":166,"ay":192,"bx":330,"by":192,"r":25,"speed":151.6,"phase":0.74},{"k":"spikes","x":611,"y":498,"w":116,"h":20,"dir":"up"},{"k":"spikes","x":693,"y":22,"w":88,"h":20,"dir":"down"},{"k":"spikes","x":489,"y":22,"w":135,"h":20,"dir":"down"},{"k":"laser","x1":281,"y1":360,"x2":281,"y2":466,"on":1.18,"off":0.57,"phase":0.07},{"k":"laser","x1":197,"y1":247,"x2":364,"y2":247,"on":1.11,"off":0.62,"phase":1.31}],"keys":[{"x":322,"y":408},{"x":248,"y":294}],"buttons":[],"gates":[],"door":{"x":500,"y":428,"w":64,"h":90},"need":453},{"n":33,"name":"Long Route","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":475,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":345,"y":22,"w":23,"h":186},{"x":345,"y":305,"w":23,"h":213},{"x":481,"y":297,"w":20,"h":221},{"x":204,"y":198,"w":50,"h":70},{"x":274,"y":340,"w":48,"h":53}],"hazards":[{"k":"saw","ax":593,"ay":246,"bx":734,"by":246,"r":25,"speed":124.8,"phase":1.63},{"k":"spikes","x":594,"y":498,"w":77,"h":20,"dir":"up"},{"k":"laser","x1":563,"y1":406,"x2":794,"y2":406,"on":0.91,"off":0.47,"phase":0.65},{"k":"spikes","x":754,"y":498,"w":108,"h":20,"dir":"up"},{"k":"spikes","x":619,"y":22,"w":107,"h":20,"dir":"down"},{"k":"saw","ax":810,"ay":217,"bx":810,"by":342,"r":25,"speed":134.3,"phase":1.93},{"k":"spikes","x":96,"y":22,"w":136,"h":20,"dir":"down"},{"k":"laser","x1":447,"y1":64,"x2":447,"y2":174,"on":1.24,"off":0.55,"phase":1.01},{"k":"laser","x1":228,"y1":349,"x2":228,"y2":498,"on":0.92,"off":0.48,"phase":0.32}],"keys":[{"x":434,"y":425},{"x":407,"y":134},{"x":531,"y":272}],"buttons":[],"gates":[],"door":{"x":269,"y":428,"w":64,"h":90},"need":449},{"n":34,"name":"Crooked Dodge","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":475,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":723,"ay":150,"bx":723,"by":231,"r":13,"speed":177.4,"phase":1.62},{"k":"laser","x1":562,"y1":105,"x2":562,"y2":228,"on":1.18,"off":0.7,"phase":0.7},{"k":"spikes","x":118,"y":22,"w":119,"h":20,"dir":"down"},{"k":"spikes","x":762,"y":498,"w":85,"h":20,"dir":"up"},{"k":"laser","x1":360,"y1":169,"x2":360,"y2":289,"on":1.19,"off":0.58,"phase":1.81},{"k":"laser","x1":325,"y1":358,"x2":325,"y2":481,"on":0.93,"off":0.52,"phase":1.55},{"k":"saw","ax":134,"ay":130,"bx":134,"by":295,"r":25,"speed":111.3,"phase":0.11},{"k":"laser","x1":663,"y1":309,"x2":663,"y2":498,"on":1.03,"off":0.46,"phase":1.33}],"keys":[{"x":529,"y":288},{"x":395,"y":441},{"x":221,"y":191}],"buttons":[{"x":256,"y":260,"gate":0}],"gates":[{"x":461,"y":22,"w":22,"h":496}],"door":{"x":560,"y":428,"w":64,"h":90},"need":452},{"n":35,"name":"Wild Glide","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":454,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":303,"y":270,"w":92,"h":71},{"x":416,"y":136,"w":81,"h":71},{"x":165,"y":272,"w":56,"h":56},{"x":418,"y":336,"w":65,"h":44}],"hazards":[{"k":"laser","x1":440,"y1":304,"x2":678,"y2":304,"on":0.98,"off":0.61,"phase":0.97},{"k":"laser","x1":376,"y1":411,"x2":592,"y2":411,"on":0.85,"off":0.5,"phase":0.72},{"k":"orb","ax":238,"ay":95,"bx":339,"by":95,"r":13,"speed":140.8,"phase":1.7},{"k":"saw","ax":137,"ay":220,"bx":359,"by":220,"r":25,"speed":140.7,"phase":0.61}],"keys":[{"x":514,"y":261},{"x":352,"y":154}],"buttons":[],"gates":[],"door":{"x":254,"y":428,"w":64,"h":90},"need":436},{"n":36,"name":"Crafty Reel","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":401,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":415,"y":239,"w":75,"h":103},{"x":289,"y":73,"w":98,"h":88},{"x":98,"y":268,"w":55,"h":44},{"x":254,"y":332,"w":46,"h":50}],"hazards":[{"k":"saw","ax":535,"ay":99,"bx":535,"by":290,"r":25,"speed":143.9,"phase":0.83},{"k":"saw","ax":825,"ay":267,"bx":825,"by":455,"r":25,"speed":144.9,"phase":0.26},{"k":"orb","ax":690,"ay":99,"bx":690,"by":240,"r":13,"speed":172.5,"phase":0.76},{"k":"spikes","x":544,"y":22,"w":127,"h":20,"dir":"down"},{"k":"laser","x1":616,"y1":107,"x2":616,"y2":248,"on":0.9,"off":0.52,"phase":1.2},{"k":"laser","x1":42,"y1":214,"x2":156,"y2":214,"on":0.94,"off":0.52,"phase":0.59},{"k":"saw","ax":197,"ay":253,"bx":317,"by":253,"r":25,"speed":144.2,"phase":0.59},{"k":"laser","x1":211,"y1":357,"x2":211,"y2":498,"on":0.94,"off":0.43,"phase":1.26}],"keys":[{"x":95,"y":161},{"x":406,"y":193},{"x":238,"y":192}],"buttons":[],"gates":[],"door":{"x":250,"y":428,"w":64,"h":90},"need":382},{"n":37,"name":"Tangled Whip","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":469,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":363,"y":306,"w":65,"h":104},{"x":344,"y":101,"w":86,"h":81},{"x":48,"y":217,"w":59,"h":54},{"x":142,"y":254,"w":57,"h":68}],"hazards":[{"k":"spikes","x":606,"y":22,"w":72,"h":20,"dir":"down"},{"k":"laser","x1":257,"y1":433,"x2":520,"y2":433,"on":0.95,"off":0.64,"phase":0.45},{"k":"spikes","x":207,"y":498,"w":103,"h":20,"dir":"up"},{"k":"saw","ax":497,"ay":136,"bx":497,"by":305,"r":25,"speed":108.5,"phase":1.62},{"k":"laser","x1":42,"y1":76,"x2":160,"y2":76,"on":1.14,"off":0.55,"phase":1.76},{"k":"laser","x1":186,"y1":42,"x2":343,"y2":42,"on":1.21,"off":0.55,"phase":1.1}],"keys":[{"x":90,"y":138},{"x":296,"y":85}],"buttons":[],"gates":[],"door":{"x":575,"y":428,"w":64,"h":90},"need":448},{"n":38,"name":"Crisp Dart","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":593,"y":498,"w":76,"h":20,"dir":"up"},{"k":"saw","ax":370,"ay":236,"bx":370,"by":415,"r":25,"speed":135.6,"phase":1.95},{"k":"spikes","x":433,"y":498,"w":102,"h":20,"dir":"up"},{"k":"saw","ax":674,"ay":96,"bx":674,"by":256,"r":25,"speed":140.5,"phase":1.27},{"k":"laser","x1":823,"y1":111,"x2":823,"y2":300,"on":0.88,"off":0.7,"phase":1.55},{"k":"orb","ax":447,"ay":278,"bx":572,"by":278,"r":13,"speed":151.5,"phase":0.2},{"k":"laser","x1":207,"y1":263,"x2":207,"y2":382,"on":1.2,"off":0.53,"phase":0.38},{"k":"laser","x1":42,"y1":210,"x2":148,"y2":210,"on":1.24,"off":0.58,"phase":1.34}],"keys":[{"x":260,"y":310},{"x":90,"y":260}],"buttons":[],"gates":[],"door":{"x":243,"y":428,"w":64,"h":90},"need":177},{"n":39,"name":"Golden Grip","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":430,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":713,"ay":256,"bx":713,"by":373,"r":13,"speed":164.4,"phase":0.24},{"k":"orb","ax":686,"ay":96,"bx":783,"by":96,"r":13,"speed":150.7,"phase":1.02},{"k":"orb","ax":123,"ay":120,"bx":233,"by":120,"r":13,"speed":148.3,"phase":0.84},{"k":"spikes","x":117,"y":22,"w":121,"h":20,"dir":"down"},{"k":"spikes","x":505,"y":498,"w":128,"h":20,"dir":"up"},{"k":"spikes","x":545,"y":22,"w":141,"h":20,"dir":"down"},{"k":"saw","ax":583,"ay":234,"bx":583,"by":355,"r":25,"speed":118.4,"phase":1.05},{"k":"saw","ax":151,"ay":307,"bx":355,"by":307,"r":25,"speed":145.5,"phase":0.78}],"keys":[{"x":517,"y":307},{"x":238,"y":226}],"buttons":[{"x":291,"y":160,"gate":0}],"gates":[{"x":446,"y":22,"w":22,"h":496}],"door":{"x":291,"y":428,"w":64,"h":90},"need":410},{"n":40,"name":"Crooked Arc","theme":1,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":429,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":341,"y":22,"w":21,"h":181},{"x":341,"y":326,"w":21,"h":192},{"x":509,"y":457,"w":21,"h":61},{"x":127,"y":263,"w":44,"h":55}],"hazards":[{"k":"spikes","x":742,"y":498,"w":92,"h":20,"dir":"up"},{"k":"orb","ax":566,"ay":396,"bx":683,"by":396,"r":13,"speed":194.9,"phase":0.94},{"k":"spikes","x":721,"y":22,"w":112,"h":20,"dir":"down"},{"k":"laser","x1":736,"y1":94,"x2":736,"y2":215,"on":0.88,"off":0.48,"phase":1.39},{"k":"spikes","x":203,"y":22,"w":99,"h":20,"dir":"down"},{"k":"laser","x1":52,"y1":204,"x2":186,"y2":204,"on":1.09,"off":0.51,"phase":1.55},{"k":"laser","x1":239,"y1":121,"x2":239,"y2":303,"on":1.18,"off":0.44,"phase":1.8}],"keys":[{"x":148,"y":153},{"x":297,"y":191}],"buttons":[],"gates":[],"door":{"x":404,"y":428,"w":64,"h":90},"need":409},{"n":41,"name":"Rusty Corner","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":395,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":103,"y":172,"w":47,"h":58}],"hazards":[{"k":"laser","x1":784,"y1":199,"x2":784,"y2":346,"on":1.12,"off":0.64,"phase":0.21},{"k":"spikes","x":351,"y":498,"w":73,"h":20,"dir":"up"},{"k":"spikes","x":511,"y":22,"w":103,"h":20,"dir":"down"},{"k":"orb","ax":553,"ay":107,"bx":732,"by":107,"r":13,"speed":159.9,"phase":0.34},{"k":"orb","ax":565,"ay":161,"bx":565,"by":270,"r":13,"speed":199.3,"phase":0.42},{"k":"laser","x1":719,"y1":239,"x2":719,"y2":445,"on":1.08,"off":0.48,"phase":1.31},{"k":"orb","ax":183,"ay":58,"bx":305,"by":58,"r":13,"speed":185.5,"phase":0.1},{"k":"orb","ax":92,"ay":259,"bx":241,"by":259,"r":13,"speed":161.1,"phase":0.19},{"k":"saw","ax":233,"ay":358,"bx":390,"by":358,"r":25,"speed":138.1,"phase":0.45}],"keys":[{"x":219,"y":116},{"x":203,"y":213},{"x":318,"y":438}],"buttons":[],"gates":[],"door":{"x":488,"y":428,"w":64,"h":90},"need":370},{"n":42,"name":"Bright Coil","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":466,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":404,"y":336,"w":18,"h":182}],"hazards":[{"k":"saw","ax":432,"ay":266,"bx":594,"by":266,"r":25,"speed":121.4,"phase":0.68},{"k":"spikes","x":590,"y":498,"w":120,"h":20,"dir":"up"},{"k":"spikes","x":643,"y":22,"w":125,"h":20,"dir":"down"},{"k":"spikes","x":247,"y":22,"w":121,"h":20,"dir":"down"},{"k":"laser","x1":349,"y1":176,"x2":349,"y2":324,"on":1.21,"off":0.56,"phase":0.63},{"k":"laser","x1":454,"y1":210,"x2":740,"y2":210,"on":1.16,"off":0.61,"phase":1.48},{"k":"spikes","x":740,"y":498,"w":126,"h":20,"dir":"up"},{"k":"orb","ax":54,"ay":185,"bx":143,"by":185,"r":13,"speed":172,"phase":1.82},{"k":"laser","x1":466,"y1":366,"x2":582,"y2":366,"on":0.95,"off":0.52,"phase":0.88},{"k":"orb","ax":177,"ay":237,"bx":295,"by":237,"r":13,"speed":151.5,"phase":1.94},{"k":"laser","x1":164,"y1":337,"x2":279,"y2":337,"on":1.05,"off":0.42,"phase":1.84}],"keys":[{"x":112,"y":254},{"x":533,"y":327},{"x":222,"y":283}],"buttons":[],"gates":[],"door":{"x":433,"y":428,"w":64,"h":90},"need":443},{"n":43,"name":"Dusty Cinch","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":507,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":218,"y":445,"w":46,"h":47}],"hazards":[{"k":"laser","x1":766,"y1":108,"x2":766,"y2":291,"on":1.19,"off":0.5,"phase":1.69},{"k":"spikes","x":577,"y":498,"w":89,"h":20,"dir":"up"},{"k":"orb","ax":588,"ay":241,"bx":588,"by":393,"r":13,"speed":155.1,"phase":0.39},{"k":"laser","x1":721,"y1":186,"x2":721,"y2":422,"on":1,"off":0.67,"phase":1.85},{"k":"spikes","x":712,"y":498,"w":126,"h":20,"dir":"up"},{"k":"orb","ax":451,"ay":112,"bx":451,"by":253,"r":13,"speed":184.4,"phase":1.99},{"k":"saw","ax":379,"ay":154,"bx":379,"by":265,"r":25,"speed":113.5,"phase":0.67},{"k":"orb","ax":260,"ay":380,"bx":366,"by":380,"r":13,"speed":174,"phase":1.48}],"keys":[{"x":640,"y":431},{"x":297,"y":329}],"buttons":[{"x":205,"y":355,"gate":0}],"gates":[{"x":524,"y":22,"w":22,"h":496}],"door":{"x":313,"y":428,"w":64,"h":90},"need":485},{"n":44,"name":"Sharp Reel","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":452,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":371,"y":369,"w":18,"h":149},{"x":527,"y":22,"w":24,"h":245},{"x":527,"y":375,"w":24,"h":143},{"x":281,"y":415,"w":49,"h":65}],"hazards":[{"k":"saw","ax":629,"ay":85,"bx":629,"by":235,"r":25,"speed":155.2,"phase":0.77},{"k":"orb","ax":466,"ay":132,"bx":466,"by":285,"r":13,"speed":186.6,"phase":0.57},{"k":"spikes","x":688,"y":22,"w":104,"h":20,"dir":"down"},{"k":"spikes","x":165,"y":22,"w":146,"h":20,"dir":"down"},{"k":"laser","x1":605,"y1":305,"x2":781,"y2":305,"on":1.15,"off":0.63,"phase":1.54},{"k":"spikes","x":604,"y":498,"w":116,"h":20,"dir":"up"},{"k":"spikes","x":767,"y":498,"w":95,"h":20,"dir":"up"},{"k":"laser","x1":215,"y1":279,"x2":215,"y2":438,"on":1.1,"off":0.46,"phase":0.21},{"k":"laser","x1":302,"y1":246,"x2":302,"y2":372,"on":1.19,"off":0.59,"phase":0.57},{"k":"laser","x1":42,"y1":215,"x2":189,"y2":215,"on":1.05,"off":0.56,"phase":0.47}],"keys":[{"x":257,"y":335},{"x":91,"y":275},{"x":516,"y":314}],"buttons":[],"gates":[],"door":{"x":407,"y":428,"w":64,"h":90},"need":429},{"n":45,"name":"Bouncy Leap","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":483,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":403,"y":459,"w":20,"h":59},{"x":234,"y":223,"w":57,"h":57},{"x":389,"y":360,"w":64,"h":51}],"hazards":[{"k":"spikes","x":219,"y":498,"w":119,"h":20,"dir":"up"},{"k":"orb","ax":470,"ay":193,"bx":656,"by":193,"r":13,"speed":210.6,"phase":1.7},{"k":"spikes","x":699,"y":22,"w":77,"h":20,"dir":"down"},{"k":"spikes","x":256,"y":22,"w":133,"h":20,"dir":"down"},{"k":"spikes","x":95,"y":22,"w":91,"h":20,"dir":"down"},{"k":"laser","x1":177,"y1":160,"x2":319,"y2":160,"on":1.3,"off":0.54,"phase":1.23},{"k":"laser","x1":134,"y1":196,"x2":306,"y2":196,"on":1.07,"off":0.59,"phase":1.04},{"k":"orb","ax":62,"ay":285,"bx":197,"by":285,"r":13,"speed":142,"phase":0.66}],"keys":[{"x":258,"y":120},{"x":112,"y":230}],"buttons":[],"gates":[],"door":{"x":598,"y":428,"w":64,"h":90},"need":460},{"n":46,"name":"Midnight Whip","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":527,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":715,"ay":271,"bx":715,"by":471,"r":25,"speed":160.6,"phase":1},{"k":"saw","ax":313,"ay":157,"bx":313,"by":307,"r":25,"speed":153.7,"phase":1.52},{"k":"orb","ax":543,"ay":120,"bx":723,"by":120,"r":13,"speed":143.6,"phase":1.85},{"k":"saw","ax":498,"ay":169,"bx":498,"by":360,"r":25,"speed":150.9,"phase":1.96},{"k":"spikes","x":206,"y":498,"w":97,"h":20,"dir":"up"},{"k":"spikes","x":373,"y":498,"w":74,"h":20,"dir":"up"},{"k":"orb","ax":659,"ay":171,"bx":758,"by":171,"r":13,"speed":212.2,"phase":0.74},{"k":"spikes","x":284,"y":22,"w":92,"h":20,"dir":"down"},{"k":"spikes","x":489,"y":22,"w":97,"h":20,"dir":"down"},{"k":"orb","ax":180,"ay":73,"bx":180,"by":158,"r":13,"speed":179.7,"phase":0.72},{"k":"orb","ax":123,"ay":276,"bx":247,"by":276,"r":13,"speed":198.5,"phase":0.71},{"k":"orb","ax":416,"ay":54,"bx":416,"by":191,"r":13,"speed":168.2,"phase":0.51}],"keys":[{"x":244,"y":132},{"x":175,"y":226},{"x":465,"y":105}],"buttons":[],"gates":[],"door":{"x":502,"y":428,"w":64,"h":90},"need":502},{"n":47,"name":"Long Stretch","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":445,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":389,"y":120,"w":84,"h":72},{"x":303,"y":306,"w":65,"h":95},{"x":224,"y":328,"w":45,"h":44}],"hazards":[{"k":"orb","ax":596,"ay":279,"bx":596,"by":382,"r":13,"speed":179.7,"phase":0.48},{"k":"spikes","x":702,"y":498,"w":150,"h":20,"dir":"up"},{"k":"laser","x1":658,"y1":156,"x2":658,"y2":389,"on":1.23,"off":0.64,"phase":1.28},{"k":"laser","x1":696,"y1":156,"x2":847,"y2":156,"on":1.06,"off":0.5,"phase":0.8},{"k":"laser","x1":601,"y1":431,"x2":817,"y2":431,"on":0.95,"off":0.49,"phase":1.87},{"k":"saw","ax":124,"ay":125,"bx":246,"by":125,"r":25,"speed":131.8,"phase":0.51},{"k":"orb","ax":440,"ay":373,"bx":534,"by":373,"r":13,"speed":192.7,"phase":1.88},{"k":"saw","ax":190,"ay":262,"bx":347,"by":262,"r":25,"speed":126.9,"phase":0.04},{"k":"laser","x1":237,"y1":42,"x2":383,"y2":42,"on":1.19,"off":0.44,"phase":1.44},{"k":"laser","x1":42,"y1":140,"x2":42,"y2":273,"on":1.14,"off":0.44,"phase":1.67}],"keys":[{"x":289,"y":74},{"x":338,"y":172},{"x":74,"y":214}],"buttons":[],"gates":[],"door":{"x":249,"y":428,"w":64,"h":90},"need":420},{"n":48,"name":"Tricky Dodge","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":535,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":366,"y":400,"w":57,"h":68}],"hazards":[{"k":"laser","x1":378,"y1":191,"x2":378,"y2":359,"on":1.19,"off":0.59,"phase":1.54},{"k":"saw","ax":781,"ay":229,"bx":781,"by":351,"r":25,"speed":144.8,"phase":1.52},{"k":"spikes","x":358,"y":22,"w":83,"h":20,"dir":"down"},{"k":"orb","ax":708,"ay":282,"bx":708,"by":389,"r":13,"speed":213.5,"phase":0.89},{"k":"laser","x1":520,"y1":180,"x2":520,"y2":397,"on":0.98,"off":0.58,"phase":0.93},{"k":"saw","ax":301,"ay":244,"bx":301,"by":440,"r":25,"speed":141.5,"phase":0.21},{"k":"spikes","x":702,"y":498,"w":79,"h":20,"dir":"up"},{"k":"orb","ax":643,"ay":120,"bx":643,"by":273,"r":13,"speed":186.3,"phase":1.75},{"k":"orb","ax":141,"ay":110,"bx":250,"by":110,"r":13,"speed":166.7,"phase":0.47}],"keys":[{"x":563,"y":331},{"x":208,"y":158}],"buttons":[{"x":131,"y":246,"gate":0}],"gates":[{"x":462,"y":22,"w":22,"h":496}],"door":{"x":558,"y":428,"w":64,"h":90},"need":510},{"n":49,"name":"Wild Loop","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":217,"y":428,"w":60,"h":64}],"hazards":[{"k":"spikes","x":531,"y":498,"w":150,"h":20,"dir":"up"},{"k":"saw","ax":674,"ay":177,"bx":674,"by":284,"r":25,"speed":109.3,"phase":1.67},{"k":"saw","ax":248,"ay":241,"bx":398,"by":241,"r":25,"speed":164,"phase":1.4},{"k":"saw","ax":565,"ay":180,"bx":565,"by":318,"r":25,"speed":139.2,"phase":0.48},{"k":"laser","x1":306,"y1":390,"x2":487,"y2":390,"on":1.09,"off":0.48,"phase":0.63},{"k":"saw","ax":474,"ay":143,"bx":474,"by":248,"r":25,"speed":138.7,"phase":1.67},{"k":"spikes","x":402,"y":22,"w":142,"h":20,"dir":"down"},{"k":"spikes","x":759,"y":498,"w":77,"h":20,"dir":"up"},{"k":"orb","ax":121,"ay":313,"bx":235,"by":313,"r":13,"speed":160.1,"phase":1.62},{"k":"saw","ax":142,"ay":118,"bx":271,"by":118,"r":25,"speed":155,"phase":1.91},{"k":"laser","x1":42,"y1":167,"x2":42,"y2":355,"on":1.23,"off":0.48,"phase":1.45}],"keys":[{"x":187,"y":196},{"x":91,"y":254}],"buttons":[],"gates":[],"door":{"x":362,"y":428,"w":64,"h":90},"need":272},{"n":50,"name":"Sharp Rope","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":451,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":412,"y":322,"w":81,"h":80},{"x":158,"y":280,"w":53,"h":51},{"x":280,"y":398,"w":64,"h":59}],"hazards":[{"k":"saw","ax":222,"ay":239,"bx":411,"by":239,"r":25,"speed":130.6,"phase":0.8},{"k":"laser","x1":759,"y1":200,"x2":759,"y2":353,"on":1.17,"off":0.64,"phase":1.65},{"k":"spikes","x":376,"y":498,"w":90,"h":20,"dir":"up"},{"k":"saw","ax":541,"ay":199,"bx":682,"by":199,"r":25,"speed":122.4,"phase":0.8},{"k":"saw","ax":680,"ay":276,"bx":680,"by":468,"r":25,"speed":143.6,"phase":0.52},{"k":"orb","ax":802,"ay":257,"bx":802,"by":370,"r":13,"speed":178.5,"phase":1.43},{"k":"spikes","x":666,"y":22,"w":124,"h":20,"dir":"down"},{"k":"spikes","x":247,"y":498,"w":83,"h":20,"dir":"up"},{"k":"laser","x1":215,"y1":100,"x2":376,"y2":100,"on":1.05,"off":0.45,"phase":1.55},{"k":"laser","x1":231,"y1":368,"x2":387,"y2":368,"on":1.11,"off":0.61,"phase":0.03},{"k":"laser","x1":460,"y1":300,"x2":606,"y2":300,"on":0.94,"off":0.46,"phase":0.78},{"k":"laser","x1":604,"y1":365,"x2":604,"y2":498,"on":1.19,"off":0.49,"phase":1.56}],"keys":[{"x":310,"y":151},{"x":287,"y":310},{"x":515,"y":262}],"buttons":[],"gates":[],"door":{"x":508,"y":428,"w":64,"h":90},"need":426},{"n":51,"name":"Rusty Route","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":490,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":438,"y":285,"w":106,"h":73},{"x":291,"y":328,"w":82,"h":72},{"x":48,"y":285,"w":65,"h":45}],"hazards":[{"k":"spikes","x":211,"y":498,"w":121,"h":20,"dir":"up"},{"k":"laser","x1":752,"y1":205,"x2":752,"y2":380,"on":0.89,"off":0.68,"phase":1.04},{"k":"orb","ax":658,"ay":79,"bx":658,"by":202,"r":13,"speed":181.4,"phase":0.81},{"k":"spikes","x":780,"y":498,"w":87,"h":20,"dir":"up"},{"k":"spikes","x":498,"y":498,"w":138,"h":20,"dir":"up"},{"k":"orb","ax":160,"ay":169,"bx":258,"by":169,"r":13,"speed":155.6,"phase":1.06},{"k":"laser","x1":311,"y1":89,"x2":311,"y2":265,"on":0.97,"off":0.51,"phase":1.48},{"k":"spikes","x":185,"y":22,"w":120,"h":20,"dir":"down"},{"k":"orb","ax":55,"ay":258,"bx":195,"by":258,"r":13,"speed":175.6,"phase":0.85},{"k":"orb","ax":551,"ay":415,"bx":673,"by":415,"r":13,"speed":156.1,"phase":1.67},{"k":"laser","x1":73,"y1":71,"x2":223,"y2":71,"on":0.92,"off":0.5,"phase":0.71}],"keys":[{"x":118,"y":217},{"x":589,"y":346},{"x":180,"y":115}],"buttons":[],"gates":[],"door":{"x":402,"y":428,"w":64,"h":90},"need":466},{"n":52,"name":"Lean Route","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":510,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":311,"y":22,"w":24,"h":162},{"x":311,"y":298,"w":24,"h":220},{"x":455,"y":194,"w":19,"h":324},{"x":375,"y":246,"w":45,"h":54},{"x":239,"y":361,"w":50,"h":66}],"hazards":[{"k":"laser","x1":749,"y1":206,"x2":749,"y2":382,"on":0.97,"off":0.49,"phase":0.78},{"k":"orb","ax":627,"ay":130,"bx":779,"by":130,"r":13,"speed":152.6,"phase":1.97},{"k":"spikes","x":542,"y":22,"w":77,"h":20,"dir":"down"},{"k":"spikes","x":563,"y":498,"w":108,"h":20,"dir":"up"},{"k":"saw","ax":521,"ay":188,"bx":521,"by":392,"r":25,"speed":160.6,"phase":0.87},{"k":"laser","x1":184,"y1":173,"x2":184,"y2":328,"on":1.25,"off":0.52,"phase":0.19},{"k":"orb","ax":362,"ay":101,"bx":362,"by":211,"r":13,"speed":156.7,"phase":1.65}],"keys":[{"x":255,"y":265},{"x":427,"y":157}],"buttons":[],"gates":[],"door":{"x":355,"y":428,"w":64,"h":90},"need":497},{"n":53,"name":"Odd Snag","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":462,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":368,"y":358,"w":47,"h":54}],"hazards":[{"k":"laser","x1":757,"y1":230,"x2":757,"y2":443,"on":0.98,"off":0.46,"phase":0.88},{"k":"orb","ax":269,"ay":325,"bx":405,"by":325,"r":13,"speed":160.1,"phase":1.4},{"k":"orb","ax":575,"ay":128,"bx":575,"by":290,"r":13,"speed":204.3,"phase":1.72},{"k":"spikes","x":128,"y":22,"w":132,"h":20,"dir":"down"},{"k":"laser","x1":685,"y1":224,"x2":685,"y2":439,"on":1.2,"off":0.64,"phase":1.3},{"k":"orb","ax":675,"ay":119,"bx":775,"by":119,"r":13,"speed":212.1,"phase":0.38},{"k":"spikes","x":580,"y":22,"w":74,"h":20,"dir":"down"},{"k":"laser","x1":722,"y1":189,"x2":722,"y2":409,"on":0.98,"off":0.67,"phase":1.51},{"k":"laser","x1":621,"y1":290,"x2":621,"y2":409,"on":1.11,"off":0.61,"phase":1.46},{"k":"orb","ax":115,"ay":173,"bx":274,"by":173,"r":13,"speed":172.9,"phase":1.83},{"k":"laser","x1":87,"y1":79,"x2":216,"y2":79,"on":1.26,"off":0.6,"phase":1.84}],"keys":[{"x":544,"y":338},{"x":164,"y":129}],"buttons":[{"x":378,"y":267,"gate":0}],"gates":[{"x":463,"y":22,"w":22,"h":496}],"door":{"x":583,"y":428,"w":64,"h":90},"need":445},{"n":54,"name":"Lucky Lash","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":409,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":576,"y":498,"w":72,"h":20,"dir":"up"},{"k":"orb","ax":685,"ay":183,"bx":685,"by":326,"r":13,"speed":147.4,"phase":0.42},{"k":"orb","ax":123,"ay":273,"bx":240,"by":273,"r":13,"speed":150.7,"phase":1.13},{"k":"spikes","x":689,"y":22,"w":91,"h":20,"dir":"down"},{"k":"orb","ax":563,"ay":174,"bx":563,"by":259,"r":13,"speed":154,"phase":1.89},{"k":"saw","ax":796,"ay":189,"bx":796,"by":384,"r":25,"speed":149.8,"phase":0.02},{"k":"spikes","x":295,"y":22,"w":139,"h":20,"dir":"down"},{"k":"orb","ax":565,"ay":320,"bx":565,"by":447,"r":13,"speed":143.6,"phase":1.52},{"k":"orb","ax":167,"ay":78,"bx":167,"by":164,"r":13,"speed":178.6,"phase":0.09}],"keys":[{"x":519,"y":360},{"x":517,"y":403},{"x":106,"y":126}],"buttons":[{"x":368,"y":219,"gate":0}],"gates":[{"x":451,"y":22,"w":22,"h":496}],"door":{"x":358,"y":428,"w":64,"h":90},"need":389},{"n":55,"name":"Dusty Hook","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":410,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":359,"ay":227,"bx":467,"by":227,"r":13,"speed":203.7,"phase":0.65},{"k":"laser","x1":285,"y1":127,"x2":487,"y2":127,"on":0.89,"off":0.62,"phase":0.43},{"k":"spikes","x":533,"y":22,"w":77,"h":20,"dir":"down"},{"k":"laser","x1":401,"y1":363,"x2":555,"y2":363,"on":0.99,"off":0.5,"phase":1.62},{"k":"spikes","x":714,"y":498,"w":84,"h":20,"dir":"up"},{"k":"laser","x1":570,"y1":163,"x2":570,"y2":322,"on":1.08,"off":0.58,"phase":0.49},{"k":"laser","x1":232,"y1":422,"x2":482,"y2":422,"on":0.89,"off":0.49,"phase":1.95},{"k":"laser","x1":331,"y1":270,"x2":479,"y2":270,"on":1.15,"off":0.48,"phase":1.34},{"k":"laser","x1":82,"y1":334,"x2":255,"y2":334,"on":0.92,"off":0.43,"phase":0.45},{"k":"laser","x1":86,"y1":205,"x2":221,"y2":205,"on":0.93,"off":0.49,"phase":1.97},{"k":"orb","ax":82,"ay":108,"bx":203,"by":108,"r":13,"speed":185.1,"phase":1.12}],"keys":[{"x":416,"y":317},{"x":170,"y":258},{"x":130,"y":160}],"buttons":[],"gates":[],"door":{"x":527,"y":428,"w":64,"h":90},"need":394},{"n":56,"name":"Crooked Bend","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":451,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":373,"y":329,"w":73,"h":69},{"x":48,"y":255,"w":61,"h":50},{"x":145,"y":241,"w":59,"h":59}],"hazards":[{"k":"saw","ax":718,"ay":258,"bx":718,"by":424,"r":25,"speed":126.2,"phase":1.56},{"k":"spikes","x":300,"y":22,"w":99,"h":20,"dir":"down"},{"k":"spikes","x":383,"y":498,"w":110,"h":20,"dir":"up"},{"k":"saw","ax":250,"ay":286,"bx":447,"by":286,"r":25,"speed":102.9,"phase":0.24},{"k":"spikes","x":638,"y":498,"w":136,"h":20,"dir":"up"},{"k":"spikes","x":665,"y":22,"w":132,"h":20,"dir":"down"},{"k":"orb","ax":651,"ay":96,"bx":651,"by":182,"r":13,"speed":164.6,"phase":1.7},{"k":"saw","ax":125,"ay":194,"bx":256,"by":194,"r":25,"speed":145.4,"phase":1.79},{"k":"laser","x1":485,"y1":381,"x2":611,"y2":381,"on":1.1,"off":0.52,"phase":0.09},{"k":"laser","x1":75,"y1":57,"x2":203,"y2":57,"on":0.98,"off":0.43,"phase":1.29},{"k":"laser","x1":235,"y1":381,"x2":235,"y2":498,"on":0.93,"off":0.42,"phase":1.83}],"keys":[{"x":524,"y":451},{"x":122,"y":130}],"buttons":[],"gates":[],"door":{"x":268,"y":428,"w":64,"h":90},"need":429},{"n":57,"name":"Rusty Yank","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":428,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":418,"y":302,"w":23,"h":216},{"x":227,"y":351,"w":44,"h":46}],"hazards":[{"k":"orb","ax":752,"ay":273,"bx":752,"by":434,"r":13,"speed":167.2,"phase":0.67},{"k":"saw","ax":335,"ay":210,"bx":335,"by":329,"r":25,"speed":144.4,"phase":1.49},{"k":"spikes","x":611,"y":22,"w":127,"h":20,"dir":"down"},{"k":"orb","ax":477,"ay":93,"bx":650,"by":93,"r":13,"speed":189.3,"phase":1.16},{"k":"orb","ax":178,"ay":109,"bx":324,"by":109,"r":13,"speed":166.5,"phase":0.55},{"k":"laser","x1":828,"y1":237,"x2":828,"y2":381,"on":0.85,"off":0.48,"phase":1.76},{"k":"orb","ax":514,"ay":146,"bx":697,"by":146,"r":13,"speed":160.3,"phase":1.38},{"k":"laser","x1":610,"y1":198,"x2":610,"y2":414,"on":1.22,"off":0.53,"phase":0.23},{"k":"laser","x1":432,"y1":237,"x2":557,"y2":237,"on":1.12,"off":0.44,"phase":1.7},{"k":"laser","x1":205,"y1":166,"x2":205,"y2":336,"on":1.08,"off":0.61,"phase":1.21}],"keys":[{"x":503,"y":288},{"x":261,"y":231}],"buttons":[],"gates":[],"door":{"x":293,"y":428,"w":64,"h":90},"need":412},{"n":58,"name":"Lean Gap","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":454,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":377,"y":307,"w":23,"h":211},{"x":274,"y":347,"w":68,"h":48}],"hazards":[{"k":"spikes","x":665,"y":22,"w":126,"h":20,"dir":"down"},{"k":"orb","ax":540,"ay":179,"bx":540,"by":293,"r":13,"speed":141.8,"phase":0.43},{"k":"laser","x1":823,"y1":157,"x2":823,"y2":299,"on":0.86,"off":0.56,"phase":0.91},{"k":"orb","ax":653,"ay":109,"bx":653,"by":211,"r":13,"speed":194.1,"phase":0.57},{"k":"orb","ax":757,"ay":161,"bx":757,"by":244,"r":13,"speed":164.3,"phase":1.28},{"k":"saw","ax":570,"ay":401,"bx":823,"by":401,"r":25,"speed":95,"phase":1.89},{"k":"laser","x1":307,"y1":83,"x2":307,"y2":278,"on":1.17,"off":0.53,"phase":0.64},{"k":"laser","x1":422,"y1":466,"x2":594,"y2":466,"on":0.99,"off":0.58,"phase":1.21},{"k":"orb","ax":250,"ay":125,"bx":250,"by":211,"r":13,"speed":171.3,"phase":1.24}],"keys":[{"x":502,"y":391},{"x":439,"y":415},{"x":206,"y":177}],"buttons":[],"gates":[],"door":{"x":270,"y":428,"w":64,"h":90},"need":439},{"n":59,"name":"Tangled Leap","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":479,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":312,"y":210,"w":90,"h":105},{"x":487,"y":384,"w":52,"h":66},{"x":221,"y":414,"w":44,"h":53}],"hazards":[{"k":"spikes","x":354,"y":22,"w":123,"h":20,"dir":"down"},{"k":"spikes","x":389,"y":498,"w":128,"h":20,"dir":"up"},{"k":"saw","ax":535,"ay":166,"bx":699,"by":166,"r":25,"speed":134.2,"phase":0.18},{"k":"orb","ax":647,"ay":254,"bx":647,"by":359,"r":13,"speed":183.1,"phase":0.19},{"k":"spikes","x":749,"y":498,"w":73,"h":20,"dir":"up"},{"k":"saw","ax":452,"ay":195,"bx":452,"by":328,"r":25,"speed":127.5,"phase":1.28},{"k":"orb","ax":496,"ay":98,"bx":685,"by":98,"r":13,"speed":149.7,"phase":1.94},{"k":"saw","ax":823,"ay":240,"bx":823,"by":356,"r":25,"speed":120.9,"phase":0.09},{"k":"laser","x1":42,"y1":42,"x2":204,"y2":42,"on":1.3,"off":0.43,"phase":0.12},{"k":"laser","x1":290,"y1":430,"x2":397,"y2":430,"on":1.21,"off":0.6,"phase":1.63}],"keys":[{"x":103,"y":106},{"x":437,"y":419},{"x":353,"y":372}],"buttons":[],"gates":[],"door":{"x":584,"y":428,"w":64,"h":90},"need":464},{"n":60,"name":"Crooked Leap","theme":2,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":500,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":726,"y":498,"w":106,"h":20,"dir":"up"},{"k":"laser","x1":573,"y1":355,"x2":799,"y2":355,"on":0.87,"off":0.45,"phase":1.32},{"k":"orb","ax":263,"ay":383,"bx":450,"by":383,"r":13,"speed":140.6,"phase":0.74},{"k":"spikes","x":370,"y":22,"w":85,"h":20,"dir":"down"},{"k":"spikes","x":733,"y":22,"w":111,"h":20,"dir":"down"},{"k":"spikes","x":308,"y":498,"w":106,"h":20,"dir":"up"},{"k":"laser","x1":282,"y1":266,"x2":438,"y2":266,"on":1.2,"off":0.5,"phase":0.72},{"k":"saw","ax":250,"ay":147,"bx":459,"by":147,"r":25,"speed":146.5,"phase":0.74},{"k":"saw","ax":122,"ay":144,"bx":122,"by":261,"r":25,"speed":140.1,"phase":1.78}],"keys":[{"x":591,"y":309},{"x":365,"y":208},{"x":192,"y":212}],"buttons":[{"x":176,"y":304,"gate":0}],"gates":[{"x":523,"y":22,"w":22,"h":496}],"door":{"x":620,"y":428,"w":64,"h":90},"need":485},{"n":61,"name":"Flick Sling","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":426,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":634,"ay":86,"bx":634,"by":186,"r":25,"speed":99.6,"phase":0.01},{"k":"spikes","x":149,"y":22,"w":125,"h":20,"dir":"down"},{"k":"saw","ax":426,"ay":351,"bx":656,"by":351,"r":25,"speed":132.5,"phase":1.4},{"k":"spikes","x":366,"y":22,"w":116,"h":20,"dir":"down"},{"k":"spikes","x":426,"y":498,"w":84,"h":20,"dir":"up"},{"k":"orb","ax":314,"ay":196,"bx":314,"by":325,"r":13,"speed":145.3,"phase":0.32},{"k":"orb","ax":825,"ay":261,"bx":825,"by":386,"r":13,"speed":161.9,"phase":0.53},{"k":"saw","ax":153,"ay":99,"bx":309,"by":99,"r":25,"speed":123.8,"phase":1.58},{"k":"laser","x1":448,"y1":261,"x2":754,"y2":261,"on":1.14,"off":0.48,"phase":1.27},{"k":"spikes","x":572,"y":498,"w":139,"h":20,"dir":"up"},{"k":"laser","x1":79,"y1":314,"x2":228,"y2":314,"on":1.04,"off":0.45,"phase":0.78},{"k":"orb","ax":52,"ay":199,"bx":207,"by":199,"r":13,"speed":180.4,"phase":1.18},{"k":"laser","x1":378,"y1":139,"x2":378,"y2":308,"on":1.21,"off":0.47,"phase":1.67}],"keys":[{"x":150,"y":249},{"x":435,"y":208}],"buttons":[],"gates":[],"door":{"x":281,"y":428,"w":64,"h":90},"need":407},{"n":62,"name":"Bright Leap","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":528,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":407,"y":272,"w":107,"h":71}],"hazards":[{"k":"orb","ax":648,"ay":203,"bx":832,"by":203,"r":13,"speed":206.4,"phase":1.89},{"k":"spikes","x":263,"y":22,"w":85,"h":20,"dir":"down"},{"k":"saw","ax":156,"ay":269,"bx":294,"by":269,"r":25,"speed":126.1,"phase":1.38},{"k":"orb","ax":213,"ay":338,"bx":379,"by":338,"r":13,"speed":148.4,"phase":1.12},{"k":"orb","ax":619,"ay":415,"bx":729,"by":415,"r":13,"speed":186.3,"phase":0.86},{"k":"orb","ax":733,"ay":364,"bx":833,"by":364,"r":13,"speed":201.9,"phase":1.56},{"k":"spikes","x":478,"y":498,"w":103,"h":20,"dir":"up"},{"k":"laser","x1":442,"y1":378,"x2":442,"y2":498,"on":1.22,"off":0.59,"phase":0.96}],"keys":[{"x":553,"y":357},{"x":567,"y":258},{"x":552,"y":453}],"buttons":[],"gates":[],"door":{"x":337,"y":428,"w":64,"h":90},"need":508},{"n":63,"name":"Loose Grip","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":528,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":542,"y":22,"w":111,"h":20,"dir":"down"},{"k":"orb","ax":328,"ay":254,"bx":421,"by":254,"r":13,"speed":205.8,"phase":0.53},{"k":"orb","ax":722,"ay":290,"bx":722,"by":386,"r":13,"speed":166.7,"phase":1.63},{"k":"orb","ax":786,"ay":292,"bx":786,"by":428,"r":13,"speed":210.4,"phase":0.57},{"k":"spikes","x":624,"y":498,"w":84,"h":20,"dir":"up"},{"k":"laser","x1":661,"y1":124,"x2":661,"y2":286,"on":0.92,"off":0.5,"phase":1.33},{"k":"laser","x1":222,"y1":154,"x2":378,"y2":154,"on":0.93,"off":0.6,"phase":0.16},{"k":"orb","ax":513,"ay":148,"bx":513,"by":261,"r":13,"speed":215.8,"phase":1.72},{"k":"orb","ax":608,"ay":171,"bx":608,"by":277,"r":13,"speed":160.6,"phase":0.89},{"k":"laser","x1":336,"y1":362,"x2":336,"y2":475,"on":1.02,"off":0.51,"phase":1.32},{"k":"laser","x1":268,"y1":42,"x2":439,"y2":42,"on":0.98,"off":0.57,"phase":0.37},{"k":"orb","ax":521,"ay":380,"bx":630,"by":380,"r":13,"speed":147.2,"phase":1.39}],"keys":[{"x":565,"y":223},{"x":397,"y":402},{"x":366,"y":102},{"x":550,"y":324}],"buttons":[{"x":111,"y":214,"gate":0}],"gates":[{"x":458,"y":22,"w":22,"h":496}],"door":{"x":519,"y":428,"w":64,"h":90},"need":505},{"n":64,"name":"Wild Yank","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":551,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":376,"y":131,"w":85,"h":105},{"x":287,"y":306,"w":70,"h":91},{"x":383,"y":366,"w":44,"h":46},{"x":292,"y":229,"w":61,"h":55}],"hazards":[{"k":"saw","ax":607,"ay":161,"bx":607,"by":335,"r":25,"speed":112.5,"phase":0.58},{"k":"spikes","x":464,"y":498,"w":98,"h":20,"dir":"up"},{"k":"orb","ax":683,"ay":271,"bx":793,"by":271,"r":13,"speed":160.7,"phase":0.99},{"k":"laser","x1":574,"y1":97,"x2":805,"y2":97,"on":1.02,"off":0.57,"phase":1.82},{"k":"orb","ax":299,"ay":93,"bx":400,"by":93,"r":13,"speed":197.2,"phase":0.42},{"k":"orb","ax":495,"ay":423,"bx":592,"by":423,"r":13,"speed":208.8,"phase":1.43},{"k":"saw","ax":501,"ay":87,"bx":501,"by":257,"r":25,"speed":111.5,"phase":0.44},{"k":"laser","x1":268,"y1":444,"x2":422,"y2":444,"on":1.14,"off":0.49,"phase":0.04},{"k":"saw","ax":205,"ay":100,"bx":205,"by":276,"r":25,"speed":157.9,"phase":0.14},{"k":"laser","x1":67,"y1":166,"x2":67,"y2":278,"on":0.96,"off":0.54,"phase":0.01},{"k":"laser","x1":45,"y1":52,"x2":166,"y2":52,"on":1.16,"off":0.56,"phase":1.6}],"keys":[{"x":325,"y":158},{"x":131,"y":203},{"x":110,"y":124}],"buttons":[],"gates":[],"door":{"x":659,"y":428,"w":64,"h":90},"need":532},{"n":65,"name":"Sharp Tackle","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":546,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":399,"y":327,"w":70,"h":49}],"hazards":[{"k":"spikes","x":616,"y":22,"w":96,"h":20,"dir":"down"},{"k":"spikes","x":212,"y":498,"w":124,"h":20,"dir":"up"},{"k":"orb","ax":509,"ay":212,"bx":509,"by":355,"r":13,"speed":219.8,"phase":1.23},{"k":"orb","ax":620,"ay":182,"bx":620,"by":307,"r":13,"speed":205.8,"phase":0.76},{"k":"spikes","x":574,"y":498,"w":131,"h":20,"dir":"up"},{"k":"spikes","x":318,"y":22,"w":114,"h":20,"dir":"down"},{"k":"laser","x1":232,"y1":232,"x2":455,"y2":232,"on":1.03,"off":0.64,"phase":0.97},{"k":"saw","ax":216,"ay":121,"bx":384,"by":121,"r":25,"speed":115.3,"phase":0.84},{"k":"laser","x1":781,"y1":169,"x2":781,"y2":310,"on":1.01,"off":0.59,"phase":1.73},{"k":"spikes","x":785,"y":498,"w":77,"h":20,"dir":"up"},{"k":"orb","ax":268,"ay":350,"bx":268,"by":438,"r":13,"speed":219,"phase":1.67},{"k":"laser","x1":363,"y1":323,"x2":363,"y2":469,"on":0.95,"off":0.58,"phase":0.93},{"k":"orb","ax":130,"ay":225,"bx":130,"by":320,"r":13,"speed":164.1,"phase":1.17}],"keys":[{"x":324,"y":410},{"x":194,"y":288},{"x":561,"y":212}],"buttons":[],"gates":[],"door":{"x":399,"y":428,"w":64,"h":90},"need":531},{"n":66,"name":"Tiny Swing","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":560,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":245,"y":366,"w":69,"h":54}],"hazards":[{"k":"spikes","x":597,"y":498,"w":146,"h":20,"dir":"up"},{"k":"laser","x1":268,"y1":341,"x2":470,"y2":341,"on":1.02,"off":0.55,"phase":0.36},{"k":"spikes","x":97,"y":22,"w":94,"h":20,"dir":"down"},{"k":"laser","x1":596,"y1":147,"x2":596,"y2":370,"on":1.24,"off":0.59,"phase":1.88},{"k":"spikes","x":709,"y":22,"w":90,"h":20,"dir":"down"},{"k":"spikes","x":269,"y":22,"w":101,"h":20,"dir":"down"},{"k":"spikes","x":581,"y":22,"w":90,"h":20,"dir":"down"},{"k":"spikes","x":200,"y":498,"w":141,"h":20,"dir":"up"},{"k":"orb","ax":149,"ay":207,"bx":268,"by":207,"r":13,"speed":205.8,"phase":0.15},{"k":"laser","x1":818,"y1":95,"x2":818,"y2":289,"on":1.1,"off":0.54,"phase":1.71},{"k":"orb","ax":723,"ay":280,"bx":723,"by":386,"r":13,"speed":220.5,"phase":1.44},{"k":"laser","x1":428,"y1":42,"x2":428,"y2":210,"on":1.18,"off":0.52,"phase":0.92}],"keys":[{"x":656,"y":332},{"x":644,"y":349},{"x":487,"y":130}],"buttons":[{"x":79,"y":118,"gate":0}],"gates":[{"x":545,"y":22,"w":22,"h":496}],"door":{"x":386,"y":428,"w":64,"h":90},"need":540},{"n":67,"name":"Lucky Toss","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":397,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":120,"y":160,"w":67,"h":45}],"hazards":[{"k":"spikes","x":140,"y":22,"w":139,"h":20,"dir":"down"},{"k":"saw","ax":544,"ay":339,"bx":706,"by":339,"r":25,"speed":137.3,"phase":1.8},{"k":"laser","x1":504,"y1":108,"x2":819,"y2":108,"on":0.9,"off":0.58,"phase":0.59},{"k":"saw","ax":432,"ay":83,"bx":432,"by":287,"r":25,"speed":134.9,"phase":0.85},{"k":"spikes","x":324,"y":498,"w":129,"h":20,"dir":"up"},{"k":"laser","x1":378,"y1":165,"x2":378,"y2":279,"on":1.18,"off":0.52,"phase":1.61},{"k":"laser","x1":824,"y1":262,"x2":824,"y2":453,"on":1.08,"off":0.46,"phase":1.78},{"k":"laser","x1":577,"y1":395,"x2":773,"y2":395,"on":1.18,"off":0.52,"phase":0.46},{"k":"spikes","x":657,"y":498,"w":108,"h":20,"dir":"up"},{"k":"spikes","x":646,"y":22,"w":111,"h":20,"dir":"down"},{"k":"laser","x1":520,"y1":285,"x2":690,"y2":285,"on":1.1,"off":0.69,"phase":0.28},{"k":"laser","x1":310,"y1":42,"x2":310,"y2":210,"on":0.96,"off":0.56,"phase":1.07},{"k":"orb","ax":308,"ay":314,"bx":308,"by":408,"r":13,"speed":192.6,"phase":1.98}],"keys":[{"x":261,"y":87},{"x":440,"y":403},{"x":376,"y":361}],"buttons":[],"gates":[],"door":{"x":502,"y":428,"w":64,"h":90},"need":375},{"n":68,"name":"Slanted Grab","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":571,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":318,"y":22,"w":22,"h":344},{"x":318,"y":460,"w":22,"h":58},{"x":545,"y":271,"w":20,"h":247}],"hazards":[{"k":"spikes","x":682,"y":498,"w":95,"h":20,"dir":"up"},{"k":"saw","ax":690,"ay":111,"bx":690,"by":213,"r":25,"speed":148.5,"phase":0.22},{"k":"spikes","x":355,"y":22,"w":79,"h":20,"dir":"down"},{"k":"spikes","x":651,"y":22,"w":72,"h":20,"dir":"down"},{"k":"saw","ax":802,"ay":152,"bx":802,"by":300,"r":25,"speed":113.4,"phase":1.56},{"k":"laser","x1":458,"y1":106,"x2":458,"y2":221,"on":1.06,"off":0.57,"phase":1.08},{"k":"spikes","x":180,"y":22,"w":124,"h":20,"dir":"down"},{"k":"laser","x1":42,"y1":148,"x2":162,"y2":148,"on":1.14,"off":0.49,"phase":1.34},{"k":"laser","x1":42,"y1":238,"x2":199,"y2":238,"on":1.12,"off":0.52,"phase":1.16},{"k":"orb","ax":669,"ay":276,"bx":669,"by":361,"r":13,"speed":151.9,"phase":1.09}],"keys":[{"x":75,"y":195},{"x":615,"y":301}],"buttons":[],"gates":[],"door":{"x":449,"y":428,"w":64,"h":90},"need":550},{"n":69,"name":"Lean Knot","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":401,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":496,"y":498,"w":131,"h":20,"dir":"up"},{"k":"laser","x1":790,"y1":217,"x2":790,"y2":399,"on":0.96,"off":0.7,"phase":1.91},{"k":"orb","ax":503,"ay":436,"bx":621,"by":436,"r":13,"speed":205.7,"phase":1.29},{"k":"laser","x1":348,"y1":120,"x2":348,"y2":330,"on":0.88,"off":0.6,"phase":0.04},{"k":"spikes","x":274,"y":22,"w":119,"h":20,"dir":"down"},{"k":"laser","x1":448,"y1":99,"x2":720,"y2":99,"on":0.86,"off":0.61,"phase":1.85},{"k":"saw","ax":564,"ay":210,"bx":564,"by":371,"r":25,"speed":161.2,"phase":1.54},{"k":"orb","ax":245,"ay":383,"bx":339,"by":383,"r":13,"speed":186.3,"phase":1.53},{"k":"laser","x1":163,"y1":212,"x2":312,"y2":212,"on":1.07,"off":0.61,"phase":1.84},{"k":"laser","x1":109,"y1":98,"x2":255,"y2":98,"on":1.26,"off":0.49,"phase":1.72},{"k":"orb","ax":52,"ay":162,"bx":169,"by":162,"r":13,"speed":194.1,"phase":1.68},{"k":"laser","x1":77,"y1":278,"x2":208,"y2":278,"on":1.27,"off":0.6,"phase":1.14}],"keys":[{"x":213,"y":155},{"x":115,"y":211}],"buttons":[],"gates":[],"door":{"x":382,"y":428,"w":64,"h":90},"need":380},{"n":70,"name":"Tangled Clutch","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":485,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":604,"y1":226,"x2":604,"y2":341,"on":0.99,"off":0.52,"phase":0.6},{"k":"laser","x1":398,"y1":243,"x2":398,"y2":361,"on":0.87,"off":0.56,"phase":1.14},{"k":"spikes","x":355,"y":498,"w":117,"h":20,"dir":"up"},{"k":"laser","x1":350,"y1":106,"x2":530,"y2":106,"on":1.2,"off":0.46,"phase":0.35},{"k":"laser","x1":115,"y1":242,"x2":319,"y2":242,"on":1,"off":0.66,"phase":1.11},{"k":"laser","x1":531,"y1":235,"x2":531,"y2":391,"on":1.13,"off":0.67,"phase":1.17},{"k":"orb","ax":713,"ay":207,"bx":827,"by":207,"r":13,"speed":223.1,"phase":1.01},{"k":"laser","x1":637,"y1":125,"x2":787,"y2":125,"on":1.08,"off":0.47,"phase":1.1},{"k":"orb","ax":137,"ay":107,"bx":292,"by":107,"r":13,"speed":209.3,"phase":0.61},{"k":"laser","x1":166,"y1":201,"x2":278,"y2":201,"on":1.28,"off":0.58,"phase":1.71},{"k":"laser","x1":449,"y1":163,"x2":449,"y2":320,"on":0.97,"off":0.52,"phase":1.73}],"keys":[{"x":226,"y":159},{"x":489,"y":224},{"x":407,"y":198}],"buttons":[],"gates":[],"door":{"x":585,"y":428,"w":64,"h":90},"need":463},{"n":71,"name":"Glass Lift","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":508,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":720,"y":498,"w":115,"h":20,"dir":"up"},{"k":"orb","ax":531,"ay":341,"bx":644,"by":341,"r":13,"speed":140.5,"phase":0.6},{"k":"spikes","x":248,"y":22,"w":125,"h":20,"dir":"down"},{"k":"orb","ax":317,"ay":246,"bx":317,"by":374,"r":13,"speed":150.2,"phase":0.6},{"k":"laser","x1":716,"y1":140,"x2":716,"y2":265,"on":1.16,"off":0.56,"phase":0.98},{"k":"saw","ax":342,"ay":148,"bx":542,"by":148,"r":25,"speed":146.2,"phase":0.47},{"k":"laser","x1":366,"y1":230,"x2":366,"y2":421,"on":1.1,"off":0.68,"phase":1.16},{"k":"laser","x1":826,"y1":216,"x2":826,"y2":421,"on":1.23,"off":0.5,"phase":1.69},{"k":"orb","ax":131,"ay":162,"bx":131,"by":269,"r":13,"speed":171.5,"phase":0.78},{"k":"orb","ax":222,"ay":165,"bx":222,"by":268,"r":13,"speed":185,"phase":1.36},{"k":"orb","ax":476,"ay":280,"bx":610,"by":280,"r":13,"speed":140.5,"phase":1.43},{"k":"laser","x1":54,"y1":131,"x2":54,"y2":265,"on":1.24,"off":0.52,"phase":1.87},{"k":"laser","x1":198,"y1":95,"x2":319,"y2":95,"on":0.98,"off":0.47,"phase":0.43}],"keys":[{"x":179,"y":221},{"x":521,"y":238},{"x":92,"y":178},{"x":278,"y":159}],"buttons":[],"gates":[],"door":{"x":535,"y":428,"w":64,"h":90},"need":489},{"n":72,"name":"Wild Whip","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":537,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":293,"y":323,"w":93,"h":91},{"x":329,"y":152,"w":93,"h":107},{"x":214,"y":333,"w":53,"h":46},{"x":59,"y":165,"w":61,"h":51}],"hazards":[{"k":"saw","ax":611,"ay":113,"bx":611,"by":228,"r":25,"speed":146.5,"phase":0.79},{"k":"orb","ax":685,"ay":90,"bx":685,"by":175,"r":13,"speed":142.2,"phase":0.92},{"k":"saw","ax":768,"ay":204,"bx":768,"by":340,"r":25,"speed":140.6,"phase":1.78},{"k":"spikes","x":600,"y":22,"w":128,"h":20,"dir":"down"},{"k":"saw","ax":500,"ay":399,"bx":702,"by":399,"r":25,"speed":109.4,"phase":1.3},{"k":"orb","ax":165,"ay":296,"bx":318,"by":296,"r":13,"speed":197.4,"phase":1.48},{"k":"laser","x1":186,"y1":89,"x2":353,"y2":89,"on":1.13,"off":0.64,"phase":1.05},{"k":"orb","ax":450,"ay":170,"bx":450,"by":307,"r":13,"speed":213,"phase":1.44},{"k":"spikes","x":636,"y":498,"w":101,"h":20,"dir":"up"},{"k":"laser","x1":42,"y1":138,"x2":209,"y2":138,"on":1.2,"off":0.45,"phase":0.83},{"k":"laser","x1":337,"y1":42,"x2":456,"y2":42,"on":0.94,"off":0.43,"phase":0.7},{"k":"orb","ax":178,"ay":189,"bx":291,"by":189,"r":13,"speed":189,"phase":0.46}],"keys":[{"x":135,"y":71},{"x":421,"y":83},{"x":230,"y":230}],"buttons":[],"gates":[],"door":{"x":310,"y":428,"w":64,"h":90},"need":523},{"n":73,"name":"Midnight Coil","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":356,"y":498,"w":147,"h":20,"dir":"up"},{"k":"spikes","x":592,"y":22,"w":101,"h":20,"dir":"down"},{"k":"saw","ax":558,"ay":255,"bx":558,"by":423,"r":25,"speed":172.5,"phase":0.87},{"k":"saw","ax":675,"ay":139,"bx":675,"by":244,"r":25,"speed":134.9,"phase":1.9},{"k":"orb","ax":173,"ay":293,"bx":333,"by":293,"r":13,"speed":142,"phase":1.7},{"k":"spikes","x":256,"y":22,"w":130,"h":20,"dir":"down"},{"k":"spikes","x":766,"y":498,"w":85,"h":20,"dir":"up"},{"k":"saw","ax":749,"ay":214,"bx":749,"by":380,"r":25,"speed":99.2,"phase":1.39},{"k":"spikes","x":533,"y":498,"w":86,"h":20,"dir":"up"},{"k":"saw","ax":269,"ay":165,"bx":457,"by":165,"r":25,"speed":162.1,"phase":0.42},{"k":"laser","x1":234,"y1":384,"x2":373,"y2":384,"on":1.29,"off":0.57,"phase":1.75}],"keys":[{"x":365,"y":254},{"x":319,"y":342}],"buttons":[],"gates":[],"door":{"x":246,"y":428,"w":64,"h":90},"need":309},{"n":74,"name":"Wild Corner","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":567,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":467,"y1":227,"x2":467,"y2":397,"on":1.23,"off":0.63,"phase":0.74},{"k":"spikes","x":325,"y":498,"w":133,"h":20,"dir":"up"},{"k":"saw","ax":477,"ay":108,"bx":676,"by":108,"r":25,"speed":130.3,"phase":1.75},{"k":"orb","ax":169,"ay":261,"bx":354,"by":261,"r":13,"speed":168.1,"phase":0.18},{"k":"spikes","x":500,"y":498,"w":125,"h":20,"dir":"up"},{"k":"laser","x1":755,"y1":169,"x2":755,"y2":366,"on":0.92,"off":0.64,"phase":1.5},{"k":"saw","ax":522,"ay":270,"bx":522,"by":426,"r":25,"speed":145.5,"phase":1.77},{"k":"spikes","x":769,"y":498,"w":98,"h":20,"dir":"up"},{"k":"saw","ax":229,"ay":192,"bx":355,"by":192,"r":25,"speed":131.8,"phase":0.29},{"k":"orb","ax":145,"ay":317,"bx":310,"by":317,"r":13,"speed":221.7,"phase":1.67},{"k":"orb","ax":408,"ay":326,"bx":408,"by":424,"r":13,"speed":211.5,"phase":0.34},{"k":"laser","x1":652,"y1":216,"x2":652,"y2":384,"on":0.96,"off":0.6,"phase":1.94},{"k":"laser","x1":284,"y1":72,"x2":432,"y2":72,"on":1.23,"off":0.49,"phase":1.83}],"keys":[{"x":360,"y":369},{"x":589,"y":327},{"x":387,"y":113}],"buttons":[],"gates":[],"door":{"x":663,"y":428,"w":64,"h":90},"need":553},{"n":75,"name":"Crooked Latch","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":459,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":680,"y":22,"w":106,"h":20,"dir":"down"},{"k":"spikes","x":583,"y":498,"w":135,"h":20,"dir":"up"},{"k":"laser","x1":368,"y1":247,"x2":368,"y2":455,"on":0.93,"off":0.69,"phase":1.31},{"k":"saw","ax":560,"ay":266,"bx":754,"by":266,"r":25,"speed":155,"phase":0.81},{"k":"orb","ax":649,"ay":334,"bx":807,"by":334,"r":13,"speed":165.8,"phase":0.43},{"k":"saw","ax":310,"ay":120,"bx":310,"by":246,"r":25,"speed":143.3,"phase":0.26},{"k":"laser","x1":538,"y1":399,"x2":805,"y2":399,"on":1.22,"off":0.46,"phase":1.84},{"k":"spikes","x":557,"y":22,"w":78,"h":20,"dir":"down"},{"k":"laser","x1":166,"y1":98,"x2":166,"y2":233,"on":1.05,"off":0.52,"phase":1.14},{"k":"laser","x1":52,"y1":57,"x2":52,"y2":198,"on":1.18,"off":0.44,"phase":0.56}],"keys":[{"x":523,"y":327},{"x":95,"y":147}],"buttons":[{"x":242,"y":400,"gate":0}],"gates":[{"x":452,"y":22,"w":22,"h":496}],"door":{"x":260,"y":428,"w":64,"h":90},"need":440},{"n":76,"name":"Wild Dip","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":239,"y":380,"w":58,"h":50}],"hazards":[{"k":"laser","x1":549,"y1":136,"x2":549,"y2":351,"on":0.93,"off":0.67,"phase":0.83},{"k":"orb","ax":505,"ay":212,"bx":505,"by":334,"r":13,"speed":203.3,"phase":0.35},{"k":"orb","ax":756,"ay":274,"bx":756,"by":405,"r":13,"speed":167.2,"phase":0.55},{"k":"laser","x1":723,"y1":102,"x2":723,"y2":222,"on":0.92,"off":0.51,"phase":1.61},{"k":"spikes","x":384,"y":22,"w":87,"h":20,"dir":"down"},{"k":"laser","x1":822,"y1":96,"x2":822,"y2":334,"on":1.22,"off":0.55,"phase":0.25},{"k":"saw","ax":279,"ay":101,"bx":507,"by":101,"r":25,"speed":113,"phase":0.02},{"k":"spikes","x":671,"y":498,"w":80,"h":20,"dir":"up"},{"k":"orb","ax":623,"ay":295,"bx":623,"by":402,"r":13,"speed":198.4,"phase":1.96},{"k":"orb","ax":144,"ay":225,"bx":144,"by":315,"r":13,"speed":170.2,"phase":0.19},{"k":"orb","ax":54,"ay":232,"bx":54,"by":324,"r":13,"speed":166.1,"phase":0.52},{"k":"laser","x1":42,"y1":119,"x2":209,"y2":119,"on":1.07,"off":0.42,"phase":0.54}],"keys":[{"x":94,"y":263},{"x":77,"y":176}],"buttons":[],"gates":[],"door":{"x":377,"y":428,"w":64,"h":90},"need":260},{"n":77,"name":"Crooked Grasp","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":567,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":807,"y1":261,"x2":807,"y2":419,"on":0.89,"off":0.5,"phase":1.21},{"k":"spikes","x":695,"y":498,"w":83,"h":20,"dir":"up"},{"k":"saw","ax":638,"ay":241,"bx":638,"by":438,"r":25,"speed":164.2,"phase":1.63},{"k":"orb","ax":429,"ay":277,"bx":429,"by":440,"r":13,"speed":221.2,"phase":1.16},{"k":"spikes","x":223,"y":22,"w":123,"h":20,"dir":"down"},{"k":"spikes","x":343,"y":498,"w":85,"h":20,"dir":"up"},{"k":"spikes","x":630,"y":22,"w":150,"h":20,"dir":"down"},{"k":"spikes","x":381,"y":22,"w":82,"h":20,"dir":"down"},{"k":"saw","ax":311,"ay":195,"bx":311,"by":327,"r":25,"speed":126.1,"phase":1.18},{"k":"orb","ax":416,"ay":88,"bx":416,"by":192,"r":13,"speed":219.8,"phase":0.84}],"keys":[{"x":595,"y":183},{"x":386,"y":247},{"x":483,"y":144},{"x":355,"y":149}],"buttons":[{"x":368,"y":382,"gate":0}],"gates":[{"x":530,"y":22,"w":22,"h":496}],"door":{"x":244,"y":428,"w":64,"h":90},"need":554},{"n":78,"name":"Tangled Dart","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":536,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":741,"y":498,"w":75,"h":20,"dir":"up"},{"k":"spikes","x":635,"y":22,"w":121,"h":20,"dir":"down"},{"k":"spikes","x":326,"y":498,"w":96,"h":20,"dir":"up"},{"k":"saw","ax":757,"ay":195,"bx":757,"by":345,"r":25,"speed":149.2,"phase":0.29},{"k":"laser","x1":594,"y1":250,"x2":594,"y2":460,"on":1.18,"off":0.6,"phase":0.72},{"k":"orb","ax":415,"ay":75,"bx":415,"by":200,"r":13,"speed":184.5,"phase":0.95},{"k":"spikes","x":503,"y":498,"w":80,"h":20,"dir":"up"},{"k":"spikes","x":151,"y":22,"w":120,"h":20,"dir":"down"},{"k":"laser","x1":489,"y1":293,"x2":489,"y2":411,"on":1.14,"off":0.45,"phase":1.82},{"k":"laser","x1":308,"y1":342,"x2":308,"y2":449,"on":1.07,"off":0.44,"phase":0.62},{"k":"laser","x1":424,"y1":341,"x2":424,"y2":446,"on":1.29,"off":0.45,"phase":1.29},{"k":"laser","x1":42,"y1":301,"x2":223,"y2":301,"on":1.08,"off":0.54,"phase":1.01},{"k":"orb","ax":52,"ay":174,"bx":147,"by":174,"r":13,"speed":225.6,"phase":1.56}],"keys":[{"x":534,"y":347},{"x":381,"y":415},{"x":82,"y":240}],"buttons":[{"x":298,"y":224,"gate":0}],"gates":[{"x":448,"y":22,"w":22,"h":496}],"door":{"x":642,"y":428,"w":64,"h":90},"need":524},{"n":79,"name":"Loose Snap","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":508,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":317,"y":22,"w":24,"h":209},{"x":317,"y":331,"w":24,"h":187}],"hazards":[{"k":"orb","ax":464,"ay":443,"bx":654,"by":443,"r":13,"speed":182.1,"phase":1.64},{"k":"orb","ax":403,"ay":90,"bx":403,"by":257,"r":13,"speed":187.5,"phase":1.79},{"k":"orb","ax":688,"ay":140,"bx":688,"by":248,"r":13,"speed":188,"phase":1.52},{"k":"saw","ax":770,"ay":129,"bx":770,"by":276,"r":25,"speed":172.1,"phase":1.24},{"k":"saw","ax":534,"ay":128,"bx":534,"by":306,"r":25,"speed":155.3,"phase":0.2},{"k":"laser","x1":608,"y1":110,"x2":608,"y2":236,"on":0.93,"off":0.5,"phase":0.42},{"k":"saw","ax":156,"ay":288,"bx":279,"by":288,"r":25,"speed":167.7,"phase":0.48},{"k":"orb","ax":141,"ay":210,"bx":231,"by":210,"r":13,"speed":176.9,"phase":1.32},{"k":"orb","ax":585,"ay":374,"bx":720,"by":374,"r":13,"speed":166.5,"phase":0.97},{"k":"laser","x1":42,"y1":42,"x2":42,"y2":228,"on":1.15,"off":0.44,"phase":0.36},{"k":"laser","x1":140,"y1":58,"x2":277,"y2":58,"on":1.26,"off":0.5,"phase":1.18},{"k":"laser","x1":130,"y1":166,"x2":268,"y2":166,"on":1.24,"off":0.54,"phase":0.37},{"k":"laser","x1":435,"y1":53,"x2":540,"y2":53,"on":1.29,"off":0.48,"phase":0.02}],"keys":[{"x":93,"y":143},{"x":183,"y":125},{"x":468,"y":127}],"buttons":[],"gates":[],"door":{"x":358,"y":428,"w":64,"h":90},"need":496},{"n":80,"name":"Static Glide","theme":3,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":596,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":364,"y":22,"w":24,"h":269},{"x":364,"y":378,"w":24,"h":140},{"x":531,"y":22,"w":24,"h":349},{"x":531,"y":453,"w":24,"h":65},{"x":417,"y":247,"w":56,"h":45}],"hazards":[{"k":"saw","ax":693,"ay":178,"bx":693,"by":293,"r":25,"speed":104.6,"phase":1.43},{"k":"spikes","x":571,"y":498,"w":115,"h":20,"dir":"up"},{"k":"spikes","x":203,"y":22,"w":133,"h":20,"dir":"down"},{"k":"spikes","x":775,"y":498,"w":92,"h":20,"dir":"up"},{"k":"spikes","x":656,"y":22,"w":115,"h":20,"dir":"down"},{"k":"spikes","x":429,"y":22,"w":83,"h":20,"dir":"down"},{"k":"saw","ax":784,"ay":244,"bx":784,"by":383,"r":25,"speed":135.3,"phase":0.88},{"k":"laser","x1":597,"y1":353,"x2":709,"y2":353,"on":1.18,"off":0.59,"phase":1.31},{"k":"laser","x1":140,"y1":140,"x2":140,"y2":247,"on":1.11,"off":0.55,"phase":1.69},{"k":"laser","x1":325,"y1":208,"x2":325,"y2":354,"on":0.91,"off":0.42,"phase":1.61},{"k":"laser","x1":168,"y1":304,"x2":289,"y2":304,"on":1.14,"off":0.53,"phase":0.57},{"k":"laser","x1":410,"y1":357,"x2":410,"y2":498,"on":0.92,"off":0.58,"phase":0.88}],"keys":[{"x":666,"y":416},{"x":196,"y":211},{"x":252,"y":266},{"x":611,"y":294}],"buttons":[],"gates":[],"door":{"x":447,"y":428,"w":64,"h":90},"need":578},{"n":81,"name":"Crooked Hook","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":570,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":608,"ay":108,"bx":608,"by":275,"r":13,"speed":221,"phase":0.3},{"k":"saw","ax":105,"ay":247,"bx":347,"by":247,"r":25,"speed":180.2,"phase":0.24},{"k":"spikes","x":551,"y":498,"w":88,"h":20,"dir":"up"},{"k":"spikes","x":381,"y":498,"w":141,"h":20,"dir":"up"},{"k":"laser","x1":598,"y1":342,"x2":770,"y2":342,"on":1.21,"off":0.49,"phase":0.44},{"k":"laser","x1":132,"y1":157,"x2":424,"y2":157,"on":0.98,"off":0.61,"phase":0.93},{"k":"spikes","x":246,"y":498,"w":105,"h":20,"dir":"up"},{"k":"saw","ax":784,"ay":125,"bx":784,"by":270,"r":25,"speed":160.2,"phase":0.87},{"k":"spikes","x":235,"y":22,"w":79,"h":20,"dir":"down"},{"k":"laser","x1":488,"y1":94,"x2":488,"y2":207,"on":0.89,"off":0.57,"phase":0.9},{"k":"laser","x1":431,"y1":413,"x2":621,"y2":413,"on":1.25,"off":0.47,"phase":1.48},{"k":"laser","x1":395,"y1":366,"x2":528,"y2":366,"on":1.25,"off":0.62,"phase":0.67},{"k":"laser","x1":410,"y1":256,"x2":518,"y2":256,"on":1.08,"off":0.53,"phase":1.53},{"k":"laser","x1":349,"y1":42,"x2":478,"y2":42,"on":1.12,"off":0.56,"phase":1.64}],"keys":[{"x":563,"y":365},{"x":477,"y":326},{"x":422,"y":78}],"buttons":[],"gates":[],"door":{"x":694,"y":428,"w":64,"h":90},"need":555},{"n":82,"name":"Rusty Swipe","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":376,"y":292,"w":89,"h":80},{"x":178,"y":301,"w":65,"h":47}],"hazards":[{"k":"spikes","x":683,"y":498,"w":131,"h":20,"dir":"up"},{"k":"spikes","x":408,"y":498,"w":140,"h":20,"dir":"up"},{"k":"orb","ax":537,"ay":127,"bx":537,"by":282,"r":13,"speed":171.5,"phase":0.45},{"k":"spikes","x":400,"y":22,"w":97,"h":20,"dir":"down"},{"k":"spikes","x":181,"y":22,"w":116,"h":20,"dir":"down"},{"k":"saw","ax":523,"ay":355,"bx":757,"by":355,"r":25,"speed":164,"phase":0.57},{"k":"spikes","x":668,"y":22,"w":114,"h":20,"dir":"down"},{"k":"laser","x1":677,"y1":137,"x2":677,"y2":300,"on":1.04,"off":0.49,"phase":1.88},{"k":"laser","x1":42,"y1":278,"x2":148,"y2":278,"on":1.04,"off":0.58,"phase":0.01},{"k":"laser","x1":42,"y1":160,"x2":178,"y2":160,"on":1.22,"off":0.58,"phase":0.91},{"k":"orb","ax":252,"ay":172,"bx":252,"by":264,"r":13,"speed":172.5,"phase":0.71},{"k":"saw","ax":325,"ay":166,"bx":325,"by":305,"r":25,"speed":178.9,"phase":0.16}],"keys":[{"x":85,"y":209},{"x":205,"y":234}],"buttons":[],"gates":[],"door":{"x":379,"y":202,"w":64,"h":90},"need":323},{"n":83,"name":"Crafty Flick","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":418,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":48,"y":270,"w":65,"h":52},{"x":224,"y":329,"w":44,"h":65}],"hazards":[{"k":"laser","x1":301,"y1":197,"x2":301,"y2":380,"on":1.05,"off":0.57,"phase":0.36},{"k":"saw","ax":502,"ay":363,"bx":760,"by":363,"r":25,"speed":123.2,"phase":1.05},{"k":"laser","x1":621,"y1":124,"x2":813,"y2":124,"on":0.98,"off":0.67,"phase":1.4},{"k":"laser","x1":599,"y1":285,"x2":773,"y2":285,"on":0.96,"off":0.47,"phase":0.7},{"k":"saw","ax":158,"ay":130,"bx":288,"by":130,"r":25,"speed":171.5,"phase":1.35},{"k":"orb","ax":814,"ay":180,"bx":814,"by":267,"r":13,"speed":233.2,"phase":1.82},{"k":"saw","ax":368,"ay":98,"bx":566,"by":98,"r":25,"speed":115.6,"phase":1.99},{"k":"spikes","x":677,"y":498,"w":74,"h":20,"dir":"up"},{"k":"laser","x1":465,"y1":430,"x2":669,"y2":430,"on":0.94,"off":0.69,"phase":1.37},{"k":"spikes","x":392,"y":22,"w":115,"h":20,"dir":"down"},{"k":"orb","ax":85,"ay":241,"bx":242,"by":241,"r":13,"speed":192.9,"phase":1.86},{"k":"laser","x1":359,"y1":479,"x2":515,"y2":479,"on":0.95,"off":0.58,"phase":1.52},{"k":"laser","x1":42,"y1":42,"x2":179,"y2":42,"on":0.92,"off":0.43,"phase":1.48}],"keys":[{"x":151,"y":200},{"x":415,"y":428},{"x":82,"y":72}],"buttons":[],"gates":[],"door":{"x":282,"y":428,"w":64,"h":90},"need":398},{"n":84,"name":"Golden Rope","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":495,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":55,"y":269,"w":59,"h":61},{"x":158,"y":196,"w":45,"h":52}],"hazards":[{"k":"laser","x1":270,"y1":379,"x2":547,"y2":379,"on":1.1,"off":0.59,"phase":1.46},{"k":"orb","ax":220,"ay":283,"bx":336,"by":283,"r":13,"speed":199,"phase":0.33},{"k":"spikes","x":456,"y":22,"w":115,"h":20,"dir":"down"},{"k":"saw","ax":609,"ay":173,"bx":833,"by":173,"r":25,"speed":175.8,"phase":0.29},{"k":"spikes","x":168,"y":22,"w":82,"h":20,"dir":"down"},{"k":"spikes","x":231,"y":498,"w":87,"h":20,"dir":"up"},{"k":"spikes","x":691,"y":22,"w":148,"h":20,"dir":"down"},{"k":"orb","ax":413,"ay":110,"bx":564,"by":110,"r":13,"speed":234.6,"phase":1.71},{"k":"saw","ax":83,"ay":155,"bx":216,"by":155,"r":25,"speed":145.3,"phase":0.97},{"k":"laser","x1":405,"y1":487,"x2":575,"y2":487,"on":0.91,"off":0.43,"phase":0.2}],"keys":[{"x":133,"y":86},{"x":512,"y":445}],"buttons":[],"gates":[],"door":{"x":614,"y":428,"w":64,"h":90},"need":475},{"n":85,"name":"Odd Dip","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":502,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":346,"ay":218,"bx":437,"by":218,"r":13,"speed":228.1,"phase":0.63},{"k":"laser","x1":591,"y1":260,"x2":591,"y2":401,"on":1.2,"off":0.56,"phase":1.81},{"k":"spikes","x":445,"y":498,"w":135,"h":20,"dir":"up"},{"k":"saw","ax":473,"ay":109,"bx":722,"by":109,"r":25,"speed":120,"phase":1.34},{"k":"laser","x1":116,"y1":325,"x2":418,"y2":325,"on":0.93,"off":0.53,"phase":0.63},{"k":"laser","x1":637,"y1":267,"x2":637,"y2":463,"on":1.2,"off":0.53,"phase":1.02},{"k":"saw","ax":723,"ay":270,"bx":723,"by":471,"r":25,"speed":166.7,"phase":1.69},{"k":"laser","x1":299,"y1":281,"x2":456,"y2":281,"on":0.94,"off":0.53,"phase":0.5},{"k":"saw","ax":801,"ay":193,"bx":801,"by":394,"r":25,"speed":134.9,"phase":0.84},{"k":"laser","x1":42,"y1":160,"x2":42,"y2":284,"on":0.94,"off":0.54,"phase":0.81},{"k":"laser","x1":114,"y1":152,"x2":114,"y2":277,"on":1.23,"off":0.42,"phase":1.06},{"k":"laser","x1":505,"y1":262,"x2":505,"y2":408,"on":1.2,"off":0.49,"phase":1.13},{"k":"laser","x1":213,"y1":42,"x2":213,"y2":210,"on":1.1,"off":0.53,"phase":1.16}],"keys":[{"x":404,"y":152},{"x":72,"y":201},{"x":546,"y":312},{"x":161,"y":79}],"buttons":[],"gates":[],"door":{"x":313,"y":428,"w":64,"h":90},"need":485},{"n":86,"name":"Loose Link","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":515,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":48,"y":233,"w":46,"h":52},{"x":148,"y":262,"w":64,"h":58}],"hazards":[{"k":"laser","x1":707,"y1":81,"x2":707,"y2":192,"on":0.94,"off":0.51,"phase":0.72},{"k":"saw","ax":825,"ay":220,"bx":825,"by":411,"r":25,"speed":111.7,"phase":1.07},{"k":"orb","ax":637,"ay":173,"bx":637,"by":271,"r":13,"speed":142.9,"phase":1.1},{"k":"orb","ax":411,"ay":205,"bx":411,"by":318,"r":13,"speed":211,"phase":0.73},{"k":"spikes","x":463,"y":498,"w":123,"h":20,"dir":"up"},{"k":"laser","x1":327,"y1":366,"x2":587,"y2":366,"on":1.14,"off":0.58,"phase":0.66},{"k":"orb","ax":744,"ay":217,"bx":744,"by":336,"r":13,"speed":205.1,"phase":0.25},{"k":"laser","x1":362,"y1":422,"x2":548,"y2":422,"on":1.17,"off":0.62,"phase":1.3},{"k":"spikes","x":352,"y":22,"w":148,"h":20,"dir":"down"},{"k":"orb","ax":52,"ay":136,"bx":158,"by":136,"r":13,"speed":211.5,"phase":0.7},{"k":"laser","x1":42,"y1":42,"x2":147,"y2":42,"on":1.07,"off":0.5,"phase":0.6},{"k":"orb","ax":128,"ay":231,"bx":218,"by":231,"r":13,"speed":223.9,"phase":1.72}],"keys":[{"x":82,"y":92},{"x":163,"y":183}],"buttons":[],"gates":[],"door":{"x":634,"y":428,"w":64,"h":90},"need":499},{"n":87,"name":"Flick Pull","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":548,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":799,"y1":224,"x2":799,"y2":418,"on":1.03,"off":0.51,"phase":0.42},{"k":"saw","ax":567,"ay":115,"bx":567,"by":250,"r":25,"speed":144.2,"phase":1.11},{"k":"laser","x1":698,"y1":249,"x2":698,"y2":483,"on":1,"off":0.66,"phase":1.86},{"k":"laser","x1":323,"y1":84,"x2":323,"y2":235,"on":1.16,"off":0.67,"phase":1.07},{"k":"orb","ax":750,"ay":174,"bx":750,"by":328,"r":13,"speed":230.6,"phase":0.02},{"k":"saw","ax":422,"ay":105,"bx":422,"by":300,"r":25,"speed":120.2,"phase":1.39},{"k":"spikes","x":649,"y":22,"w":146,"h":20,"dir":"down"},{"k":"laser","x1":360,"y1":115,"x2":360,"y2":335,"on":1.08,"off":0.51,"phase":0.73},{"k":"spikes","x":534,"y":498,"w":123,"h":20,"dir":"up"},{"k":"saw","ax":649,"ay":112,"bx":800,"by":112,"r":25,"speed":151,"phase":0.19},{"k":"orb","ax":564,"ay":402,"bx":655,"by":402,"r":13,"speed":206,"phase":0.42},{"k":"orb","ax":57,"ay":158,"bx":147,"by":158,"r":13,"speed":157.3,"phase":0.47},{"k":"orb","ax":52,"ay":54,"bx":205,"by":54,"r":13,"speed":165.5,"phase":1.57},{"k":"orb","ax":180,"ay":210,"bx":271,"by":210,"r":13,"speed":151.7,"phase":0.71},{"k":"laser","x1":287,"y1":319,"x2":287,"y2":498,"on":1.03,"off":0.53,"phase":0.78}],"keys":[{"x":610,"y":344},{"x":101,"y":111},{"x":235,"y":168},{"x":605,"y":342}],"buttons":[{"x":188,"y":290,"gate":0}],"gates":[{"x":487,"y":22,"w":22,"h":496}],"door":{"x":331,"y":428,"w":64,"h":90},"need":530},{"n":88,"name":"Crafty Dip","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":519,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"laser","x1":666,"y1":173,"x2":666,"y2":334,"on":0.97,"off":0.54,"phase":1.61},{"k":"spikes","x":279,"y":498,"w":123,"h":20,"dir":"up"},{"k":"saw","ax":423,"ay":192,"bx":423,"by":310,"r":25,"speed":158.9,"phase":0.82},{"k":"laser","x1":326,"y1":201,"x2":326,"y2":341,"on":1.18,"off":0.6,"phase":0.78},{"k":"saw","ax":789,"ay":252,"bx":789,"by":428,"r":25,"speed":180.1,"phase":0.67},{"k":"spikes","x":708,"y":22,"w":139,"h":20,"dir":"down"},{"k":"laser","x1":541,"y1":167,"x2":541,"y2":282,"on":1.17,"off":0.64,"phase":1.88},{"k":"spikes","x":722,"y":498,"w":74,"h":20,"dir":"up"},{"k":"saw","ax":130,"ay":104,"bx":342,"by":104,"r":25,"speed":96.6,"phase":1.25},{"k":"orb","ax":619,"ay":392,"bx":707,"by":392,"r":13,"speed":198.3,"phase":1.79},{"k":"orb","ax":63,"ay":247,"bx":179,"by":247,"r":13,"speed":142.6,"phase":1.94}],"keys":[{"x":659,"y":436},{"x":600,"y":296},{"x":134,"y":203}],"buttons":[{"x":228,"y":195,"gate":0}],"gates":[{"x":465,"y":22,"w":22,"h":496}],"door":{"x":527,"y":428,"w":64,"h":90},"need":500},{"n":89,"name":"Sharp Sling","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":510,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":286,"ay":259,"bx":499,"by":259,"r":25,"speed":139.9,"phase":1.16},{"k":"spikes","x":402,"y":498,"w":141,"h":20,"dir":"up"},{"k":"spikes","x":739,"y":498,"w":103,"h":20,"dir":"up"},{"k":"laser","x1":525,"y1":131,"x2":688,"y2":131,"on":1.21,"off":0.53,"phase":0.03},{"k":"laser","x1":804,"y1":241,"x2":804,"y2":368,"on":0.9,"off":0.54,"phase":1.09},{"k":"orb","ax":294,"ay":154,"bx":454,"by":154,"r":13,"speed":209.4,"phase":0.86},{"k":"saw","ax":549,"ay":193,"bx":771,"by":193,"r":25,"speed":146.8,"phase":1.93},{"k":"spikes","x":229,"y":498,"w":84,"h":20,"dir":"up"},{"k":"spikes","x":728,"y":22,"w":82,"h":20,"dir":"down"},{"k":"laser","x1":275,"y1":42,"x2":426,"y2":42,"on":1.2,"off":0.51,"phase":1.71},{"k":"orb","ax":554,"ay":303,"bx":554,"by":402,"r":13,"speed":199.9,"phase":0.72},{"k":"laser","x1":289,"y1":341,"x2":477,"y2":341,"on":1.21,"off":0.42,"phase":1.72},{"k":"laser","x1":231,"y1":465,"x2":399,"y2":465,"on":0.94,"off":0.44,"phase":0.94},{"k":"orb","ax":142,"ay":117,"bx":142,"by":253,"r":13,"speed":213.6,"phase":0.63},{"k":"laser","x1":708,"y1":358,"x2":708,"y2":498,"on":0.98,"off":0.46,"phase":0.18}],"keys":[{"x":357,"y":90},{"x":596,"y":352},{"x":348,"y":404},{"x":201,"y":198}],"buttons":[],"gates":[],"door":{"x":602,"y":428,"w":64,"h":90},"need":497},{"n":90,"name":"Odd Lash","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":536,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":493,"ay":157,"bx":493,"by":348,"r":25,"speed":144.8,"phase":1.34},{"k":"laser","x1":547,"y1":217,"x2":717,"y2":217,"on":0.98,"off":0.59,"phase":0.07},{"k":"saw","ax":415,"ay":205,"bx":415,"by":366,"r":25,"speed":117.7,"phase":0.17},{"k":"saw","ax":815,"ay":223,"bx":815,"by":358,"r":25,"speed":150.1,"phase":1.29},{"k":"laser","x1":303,"y1":196,"x2":303,"y2":356,"on":1.03,"off":0.47,"phase":1.16},{"k":"spikes","x":404,"y":498,"w":127,"h":20,"dir":"up"},{"k":"saw","ax":523,"ay":434,"bx":708,"by":434,"r":25,"speed":155,"phase":0.87},{"k":"orb","ax":657,"ay":306,"bx":747,"by":306,"r":13,"speed":230.1,"phase":1.55},{"k":"laser","x1":505,"y1":95,"x2":795,"y2":95,"on":1.11,"off":0.58,"phase":0.25},{"k":"saw","ax":128,"ay":129,"bx":388,"by":129,"r":25,"speed":145.6,"phase":0.21},{"k":"spikes","x":510,"y":22,"w":89,"h":20,"dir":"down"},{"k":"laser","x1":569,"y1":154,"x2":848,"y2":154,"on":0.97,"off":0.67,"phase":0.06},{"k":"orb","ax":52,"ay":273,"bx":195,"by":273,"r":13,"speed":144.3,"phase":1.13},{"k":"laser","x1":123,"y1":188,"x2":237,"y2":188,"on":1.22,"off":0.43,"phase":0.1},{"k":"laser","x1":267,"y1":364,"x2":267,"y2":498,"on":0.93,"off":0.55,"phase":0.02}],"keys":[{"x":568,"y":312},{"x":79,"y":220},{"x":181,"y":227}],"buttons":[],"gates":[],"door":{"x":307,"y":428,"w":64,"h":90},"need":522},{"n":91,"name":"Sharp Loop","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":532,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":300,"y":306,"w":92,"h":103}],"hazards":[{"k":"orb","ax":760,"ay":294,"bx":760,"by":382,"r":13,"speed":223.2,"phase":0.83},{"k":"saw","ax":452,"ay":362,"bx":586,"by":362,"r":25,"speed":138.7,"phase":1.05},{"k":"laser","x1":680,"y1":196,"x2":680,"y2":367,"on":0.97,"off":0.5,"phase":0.72},{"k":"spikes","x":278,"y":498,"w":136,"h":20,"dir":"up"},{"k":"spikes","x":489,"y":498,"w":125,"h":20,"dir":"up"},{"k":"orb","ax":194,"ay":275,"bx":364,"by":275,"r":13,"speed":204.3,"phase":1.66},{"k":"laser","x1":820,"y1":97,"x2":820,"y2":274,"on":0.99,"off":0.68,"phase":1.95},{"k":"orb","ax":637,"ay":154,"bx":637,"by":320,"r":13,"speed":214.2,"phase":1.49},{"k":"orb","ax":53,"ay":120,"bx":160,"by":120,"r":13,"speed":192.8,"phase":0.27},{"k":"laser","x1":118,"y1":321,"x2":235,"y2":321,"on":1.25,"off":0.48,"phase":1.9}],"keys":[{"x":69,"y":259},{"x":119,"y":188},{"x":153,"y":243}],"buttons":[],"gates":[],"door":{"x":655,"y":428,"w":64,"h":90},"need":520},{"n":92,"name":"Wild Twist","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":549,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":741,"y":498,"w":124,"h":20,"dir":"up"},{"k":"laser","x1":394,"y1":288,"x2":569,"y2":288,"on":0.94,"off":0.67,"phase":0.74},{"k":"laser","x1":379,"y1":374,"x2":540,"y2":374,"on":1.1,"off":0.67,"phase":0.29},{"k":"saw","ax":185,"ay":158,"bx":373,"by":158,"r":25,"speed":95.6,"phase":0.45},{"k":"spikes","x":447,"y":498,"w":122,"h":20,"dir":"up"},{"k":"orb","ax":218,"ay":261,"bx":356,"by":261,"r":13,"speed":211.4,"phase":0.25},{"k":"spikes","x":228,"y":498,"w":92,"h":20,"dir":"up"},{"k":"orb","ax":166,"ay":318,"bx":344,"by":318,"r":13,"speed":233.7,"phase":0.17},{"k":"spikes","x":648,"y":22,"w":116,"h":20,"dir":"down"},{"k":"spikes","x":224,"y":22,"w":87,"h":20,"dir":"down"},{"k":"orb","ax":84,"ay":174,"bx":84,"by":310,"r":13,"speed":153.2,"phase":0.68},{"k":"orb","ax":460,"ay":54,"bx":460,"by":193,"r":13,"speed":209.4,"phase":0.06}],"keys":[{"x":126,"y":213},{"x":418,"y":68},{"x":495,"y":435}],"buttons":[],"gates":[],"door":{"x":647,"y":428,"w":64,"h":90},"need":535},{"n":93,"name":"Lucky Grasp","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":445,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"spikes","x":210,"y":498,"w":128,"h":20,"dir":"up"},{"k":"spikes","x":632,"y":498,"w":122,"h":20,"dir":"up"},{"k":"spikes","x":464,"y":22,"w":150,"h":20,"dir":"down"},{"k":"spikes","x":660,"y":22,"w":143,"h":20,"dir":"down"},{"k":"saw","ax":398,"ay":130,"bx":398,"by":266,"r":25,"speed":168,"phase":0.5},{"k":"laser","x1":470,"y1":246,"x2":470,"y2":440,"on":1.24,"off":0.67,"phase":0.45},{"k":"orb","ax":116,"ay":279,"bx":297,"by":279,"r":13,"speed":203.8,"phase":0.62},{"k":"laser","x1":728,"y1":91,"x2":728,"y2":230,"on":0.86,"off":0.51,"phase":1.85},{"k":"laser","x1":591,"y1":380,"x2":775,"y2":380,"on":0.98,"off":0.51,"phase":0.73},{"k":"laser","x1":542,"y1":96,"x2":542,"y2":312,"on":1.11,"off":0.47,"phase":1.96},{"k":"laser","x1":597,"y1":298,"x2":800,"y2":298,"on":1.12,"off":0.6,"phase":1.5},{"k":"saw","ax":172,"ay":198,"bx":315,"by":198,"r":25,"speed":145.6,"phase":1.72},{"k":"laser","x1":769,"y1":110,"x2":769,"y2":261,"on":0.95,"off":0.63,"phase":1.56},{"k":"orb","ax":225,"ay":368,"bx":366,"by":368,"r":13,"speed":212.3,"phase":0.97},{"k":"orb","ax":200,"ay":54,"bx":294,"by":54,"r":13,"speed":189.1,"phase":1.86},{"k":"laser","x1":140,"y1":139,"x2":267,"y2":139,"on":1.24,"off":0.43,"phase":0.68}],"keys":[{"x":302,"y":431},{"x":365,"y":320},{"x":228,"y":99}],"buttons":[],"gates":[],"door":{"x":371,"y":428,"w":64,"h":90},"need":433},{"n":94,"name":"Dusty Swing","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":546,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":378,"y":467,"w":24,"h":51},{"x":559,"y":409,"w":21,"h":109},{"x":475,"y":393,"w":45,"h":47}],"hazards":[{"k":"orb","ax":200,"ay":123,"bx":294,"by":123,"r":13,"speed":225.7,"phase":0.43},{"k":"laser","x1":638,"y1":148,"x2":638,"y2":353,"on":0.87,"off":0.67,"phase":0.4},{"k":"laser","x1":778,"y1":149,"x2":778,"y2":289,"on":1.07,"off":0.65,"phase":0.99},{"k":"laser","x1":827,"y1":214,"x2":827,"y2":426,"on":1.1,"off":0.46,"phase":0.21},{"k":"spikes","x":214,"y":498,"w":127,"h":20,"dir":"up"},{"k":"laser","x1":527,"y1":180,"x2":527,"y2":328,"on":1.03,"off":0.53,"phase":1.43},{"k":"laser","x1":715,"y1":120,"x2":715,"y2":272,"on":0.88,"off":0.56,"phase":1.35},{"k":"laser","x1":42,"y1":74,"x2":215,"y2":74,"on":1.01,"off":0.43,"phase":1.65},{"k":"orb","ax":52,"ay":173,"bx":182,"by":173,"r":13,"speed":177.4,"phase":1.53},{"k":"saw","ax":85,"ay":286,"bx":290,"by":286,"r":25,"speed":118.7,"phase":0.6}],"keys":[{"x":91,"y":123},{"x":187,"y":220}],"buttons":[],"gates":[],"door":{"x":624,"y":428,"w":64,"h":90},"need":530},{"n":95,"name":"Lean Corner","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":618,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":504,"y":219,"w":88,"h":98},{"x":215,"y":337,"w":61,"h":46},{"x":559,"y":378,"w":44,"h":55}],"hazards":[{"k":"saw","ax":642,"ay":249,"bx":642,"by":420,"r":25,"speed":171.5,"phase":1.48},{"k":"laser","x1":436,"y1":99,"x2":436,"y2":241,"on":1.22,"off":0.51,"phase":1.71},{"k":"spikes","x":400,"y":22,"w":91,"h":20,"dir":"down"},{"k":"orb","ax":197,"ay":308,"bx":381,"by":308,"r":13,"speed":154.9,"phase":1.27},{"k":"orb","ax":735,"ay":244,"bx":735,"by":350,"r":13,"speed":178.4,"phase":0.31},{"k":"orb","ax":806,"ay":121,"bx":806,"by":263,"r":13,"speed":229.4,"phase":1.39},{"k":"spikes","x":672,"y":22,"w":111,"h":20,"dir":"down"},{"k":"orb","ax":352,"ay":408,"bx":526,"by":408,"r":13,"speed":163.7,"phase":1.22},{"k":"spikes","x":443,"y":498,"w":134,"h":20,"dir":"up"},{"k":"saw","ax":103,"ay":129,"bx":267,"by":129,"r":25,"speed":150.8,"phase":0.85},{"k":"laser","x1":150,"y1":264,"x2":340,"y2":264,"on":0.95,"off":0.54,"phase":0.37},{"k":"laser","x1":252,"y1":498,"x2":390,"y2":498,"on":1.04,"off":0.62,"phase":1.54}],"keys":[{"x":444,"y":336},{"x":216,"y":213},{"x":315,"y":450}],"buttons":[],"gates":[],"door":{"x":731,"y":428,"w":64,"h":90},"need":605},{"n":96,"name":"Odd Glide","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":597,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":204,"y":314,"w":45,"h":45}],"hazards":[{"k":"spikes","x":489,"y":498,"w":73,"h":20,"dir":"up"},{"k":"spikes","x":726,"y":22,"w":109,"h":20,"dir":"down"},{"k":"saw","ax":719,"ay":273,"bx":719,"by":465,"r":25,"speed":175.6,"phase":0.15},{"k":"laser","x1":615,"y1":126,"x2":825,"y2":126,"on":1.04,"off":0.45,"phase":1.24},{"k":"laser","x1":547,"y1":191,"x2":547,"y2":363,"on":0.99,"off":0.56,"phase":1.5},{"k":"laser","x1":426,"y1":107,"x2":426,"y2":250,"on":1.17,"off":0.54,"phase":1.17},{"k":"laser","x1":300,"y1":211,"x2":300,"y2":327,"on":0.98,"off":0.61,"phase":1.4},{"k":"spikes","x":516,"y":22,"w":74,"h":20,"dir":"down"},{"k":"spikes","x":768,"y":498,"w":79,"h":20,"dir":"up"},{"k":"laser","x1":362,"y1":139,"x2":362,"y2":265,"on":0.95,"off":0.6,"phase":0.66},{"k":"laser","x1":604,"y1":383,"x2":604,"y2":498,"on":1.2,"off":0.45,"phase":1.37},{"k":"laser","x1":56,"y1":42,"x2":219,"y2":42,"on":1.11,"off":0.53,"phase":1.95},{"k":"laser","x1":80,"y1":133,"x2":200,"y2":133,"on":0.93,"off":0.44,"phase":0.63}],"keys":[{"x":643,"y":454},{"x":117,"y":91}],"buttons":[{"x":355,"y":344,"gate":0}],"gates":[{"x":453,"y":22,"w":22,"h":496}],"door":{"x":327,"y":428,"w":64,"h":90},"need":583},{"n":97,"name":"Hidden Grip","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":531,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"orb","ax":589,"ay":95,"bx":589,"by":217,"r":13,"speed":183.6,"phase":0.92},{"k":"orb","ax":581,"ay":286,"bx":581,"by":414,"r":13,"speed":184,"phase":0.17},{"k":"spikes","x":519,"y":22,"w":96,"h":20,"dir":"down"},{"k":"orb","ax":435,"ay":242,"bx":435,"by":374,"r":13,"speed":214.4,"phase":0.6},{"k":"saw","ax":128,"ay":130,"bx":355,"by":130,"r":25,"speed":134.2,"phase":1.99},{"k":"spikes","x":434,"y":498,"w":101,"h":20,"dir":"up"},{"k":"spikes","x":297,"y":498,"w":87,"h":20,"dir":"up"},{"k":"orb","ax":225,"ay":230,"bx":331,"by":230,"r":13,"speed":206.5,"phase":1.81},{"k":"spikes","x":347,"y":22,"w":100,"h":20,"dir":"down"},{"k":"laser","x1":402,"y1":180,"x2":541,"y2":180,"on":0.93,"off":0.59,"phase":0.35},{"k":"orb","ax":342,"ay":289,"bx":342,"by":427,"r":13,"speed":180.5,"phase":0.02},{"k":"orb","ax":250,"ay":318,"bx":250,"by":457,"r":13,"speed":235.2,"phase":1.85}],"keys":[{"x":491,"y":126},{"x":425,"y":142},{"x":297,"y":365}],"buttons":[],"gates":[],"door":{"x":632,"y":428,"w":64,"h":90},"need":516},{"n":98,"name":"Tangled Gap","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":380,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":310,"y":22,"w":22,"h":283},{"x":310,"y":414,"w":22,"h":104},{"x":455,"y":311,"w":18,"h":207},{"x":138,"y":255,"w":66,"h":56},{"x":48,"y":259,"w":59,"h":58}],"hazards":[{"k":"spikes","x":510,"y":498,"w":73,"h":20,"dir":"up"},{"k":"spikes","x":634,"y":498,"w":90,"h":20,"dir":"up"},{"k":"laser","x1":602,"y1":257,"x2":602,"y2":442,"on":0.89,"off":0.63,"phase":1.84},{"k":"orb","ax":528,"ay":103,"bx":528,"by":216,"r":13,"speed":165.4,"phase":1.9},{"k":"orb","ax":407,"ay":136,"bx":407,"by":269,"r":13,"speed":225.6,"phase":0.64},{"k":"saw","ax":725,"ay":192,"bx":725,"by":296,"r":25,"speed":144,"phase":1.18},{"k":"spikes","x":718,"y":22,"w":100,"h":20,"dir":"down"},{"k":"saw","ax":806,"ay":287,"bx":806,"by":434,"r":25,"speed":98.2,"phase":1.84},{"k":"spikes","x":592,"y":22,"w":77,"h":20,"dir":"down"},{"k":"laser","x1":648,"y1":250,"x2":648,"y2":430,"on":0.93,"off":0.58,"phase":0.69},{"k":"laser","x1":509,"y1":264,"x2":509,"y2":390,"on":1.16,"off":0.58,"phase":1.9},{"k":"orb","ax":237,"ay":379,"bx":331,"by":379,"r":13,"speed":182.8,"phase":1.51},{"k":"laser","x1":236,"y1":42,"x2":236,"y2":227,"on":1.13,"off":0.57,"phase":1.48},{"k":"orb","ax":78,"ay":82,"bx":78,"by":221,"r":13,"speed":202.7,"phase":0.24},{"k":"orb","ax":189,"ay":123,"bx":189,"by":218,"r":13,"speed":142.3,"phase":0.17}],"keys":[{"x":172,"y":79},{"x":372,"y":310},{"x":129,"y":159}],"buttons":[],"gates":[],"door":{"x":378,"y":428,"w":64,"h":90},"need":354},{"n":99,"name":"Hidden Crane","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":521,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496},{"x":498,"y":343,"w":80,"h":67},{"x":381,"y":188,"w":103,"h":86},{"x":349,"y":342,"w":85,"h":73},{"x":278,"y":322,"w":45,"h":44},{"x":124,"y":266,"w":59,"h":49}],"hazards":[{"k":"saw","ax":703,"ay":104,"bx":703,"by":271,"r":25,"speed":155.2,"phase":0.95},{"k":"laser","x1":645,"y1":201,"x2":645,"y2":377,"on":1.2,"off":0.68,"phase":0.66},{"k":"orb","ax":329,"ay":205,"bx":329,"by":292,"r":13,"speed":194.7,"phase":0.24},{"k":"orb","ax":822,"ay":270,"bx":822,"by":381,"r":13,"speed":184.9,"phase":0.7},{"k":"orb","ax":123,"ay":143,"bx":257,"by":143,"r":13,"speed":178.3,"phase":1.81},{"k":"spikes","x":682,"y":22,"w":82,"h":20,"dir":"down"},{"k":"spikes","x":465,"y":22,"w":144,"h":20,"dir":"down"},{"k":"saw","ax":444,"ay":113,"bx":590,"by":113,"r":25,"speed":118,"phase":1.73},{"k":"spikes","x":670,"y":498,"w":102,"h":20,"dir":"up"},{"k":"laser","x1":484,"y1":447,"x2":669,"y2":447,"on":1.18,"off":0.66,"phase":1.76},{"k":"laser","x1":463,"y1":168,"x2":613,"y2":168,"on":1.06,"off":0.45,"phase":1.4},{"k":"orb","ax":219,"ay":210,"bx":219,"by":302,"r":13,"speed":212.9,"phase":1.13}],"keys":[{"x":591,"y":289},{"x":559,"y":229},{"x":278,"y":236}],"buttons":[],"gates":[],"door":{"x":288,"y":428,"w":64,"h":90},"need":508},{"n":100,"name":"The Last Reach","theme":4,"hero":{"x":108,"y":436},"anchor":{"x":138,"y":430},"maxLen":623,"walls":[{"x":0,"y":0,"w":960,"h":22},{"x":0,"y":518,"w":960,"h":22},{"x":0,"y":22,"w":22,"h":496},{"x":938,"y":22,"w":22,"h":496}],"hazards":[{"k":"saw","ax":379,"ay":290,"bx":379,"by":476,"r":25,"speed":174.5,"phase":0.31},{"k":"saw","ax":635,"ay":139,"bx":635,"by":320,"r":25,"speed":138.7,"phase":0.97},{"k":"spikes","x":307,"y":22,"w":136,"h":20,"dir":"down"},{"k":"saw","ax":739,"ay":278,"bx":739,"by":396,"r":25,"speed":169.2,"phase":0.84},{"k":"spikes","x":563,"y":498,"w":78,"h":20,"dir":"up"},{"k":"spikes","x":693,"y":498,"w":84,"h":20,"dir":"up"},{"k":"spikes","x":119,"y":22,"w":92,"h":20,"dir":"down"},{"k":"laser","x1":418,"y1":104,"x2":418,"y2":251,"on":0.9,"off":0.49,"phase":0.96},{"k":"orb","ax":744,"ay":95,"bx":744,"by":215,"r":13,"speed":207.8,"phase":1.37},{"k":"spikes","x":535,"y":22,"w":122,"h":20,"dir":"down"},{"k":"orb","ax":265,"ay":54,"bx":265,"by":159,"r":13,"speed":170.4,"phase":1.1},{"k":"orb","ax":158,"ay":85,"bx":158,"by":215,"r":13,"speed":174.4,"phase":1.16},{"k":"laser","x1":213,"y1":389,"x2":213,"y2":498,"on":1.22,"off":0.53,"phase":0.83}],"keys":[{"x":563,"y":138},{"x":208,"y":118}],"buttons":[{"x":287,"y":229,"gate":0}],"gates":[{"x":474,"y":22,"w":22,"h":496}],"door":{"x":248,"y":428,"w":64,"h":90},"need":610}];
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Rubber Grab — stretchy-hand puzzle game (engine, UI, audio, render) */
+(function () {
+  'use strict';
+  /* Language: Arabic when the arcade page is Arabic or ?lang=ar. */
+  const AR = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get('lang')) return q.get('lang') === 'ar';
+      if (window.parent !== window && window.parent.document.documentElement.lang) {
+        return window.parent.document.documentElement.lang.indexOf('ar') === 0;
+      }
+    } catch (e) {}
+    return (navigator.language || '').toLowerCase().indexOf('ar') === 0;
+  })();
+  const T = (en, ar) => AR ? ar : en;
+  if (AR) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+
+  const RW = 960, RH = 540, ARM_R = 7, STEP = 8, MAX_SPEED = 2700, RETRACT_SPEED = 1900;
+  let W = RW, H = RH, VS = 1, PX = 1, OX = 0, OY = 0;
+  const RM = window.RG_ROOMS || [];
+  const LEVEL_COUNT = RM.length;
+  const BEST_KEY = 'rubberGrab.best.v1';
+  const MUTE_KEY = 'rubberGrab.mute.v1';
+  const DEBUG = /(^|[#&])debug/.test(location.hash);
+
+  const THEMES = [
+    { name: 'Gum Arcade', bgTop: '#0f1f2a', bgBot: '#081118', glow: '#2fd6c4', grid: 'rgba(110,220,210,0.065)', wall: '#1d5f63', wallHi: '#43a8a4', wallLo: '#0f363b', hand: '#ff7aa8', handHi: '#ffd0e0', accent: '#37e0cd', mote: '#8ff3e8', num: 'rgba(120,230,220,0.05)' },
+    { name: 'Candy Vault', bgTop: '#22122f', bgBot: '#120919', glow: '#c25bff', grid: 'rgba(220,150,255,0.065)', wall: '#5a2a78', wallHi: '#9a5cc4', wallLo: '#341848', hand: '#ffd166', handHi: '#fff1c9', accent: '#d77bff', mote: '#eab5ff', num: 'rgba(220,160,255,0.05)' },
+    { name: 'Jelly Jungle', bgTop: '#10251a', bgBot: '#08130d', glow: '#42d97a', grid: 'rgba(150,240,180,0.065)', wall: '#23663f', wallHi: '#4fb57c', wallLo: '#123a25', hand: '#ff9f5a', handHi: '#ffd8ba', accent: '#5fe68f', mote: '#b0f7ca', num: 'rgba(160,240,190,0.05)' },
+    { name: 'Sky Slime', bgTop: '#101c3e', bgBot: '#080d20', glow: '#4f8dff', grid: 'rgba(150,190,255,0.065)', wall: '#27448f', wallHi: '#5a7fd8', wallLo: '#16275a', hand: '#ff8a7a', handHi: '#ffd0c7', accent: '#6aa8ff', mote: '#b3d1ff', num: 'rgba(160,200,255,0.05)' },
+    { name: 'Neon Core', bgTop: '#2c1214', bgBot: '#140808', glow: '#ff5a3c', grid: 'rgba(255,160,130,0.065)', wall: '#7a2c24', wallHi: '#c25a4a', wallLo: '#481814', hand: '#5fe0d0', handHi: '#c9fff8', accent: '#ff7a55', mote: '#ffbea8', num: 'rgba(255,170,140,0.05)' },
+  ];
+
+  /* ------------------------------------------------------------------ *
+   *  Small helpers
+   * ------------------------------------------------------------------ */
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function hexA(hex, a) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function pointSegDist(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const l2 = dx * dx + dy * dy;
+    let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
+    t = clamp(t, 0, 1);
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+  function fmt(t) {
+    if (!(t >= 0)) t = 0;
+    const m = Math.floor(t / 60);
+    const s = t - m * 60;
+    const whole = Math.floor(s);
+    const tenth = Math.floor((s - whole) * 10);
+    return m + ':' + String(whole).padStart(2, '0') + '.' + tenth;
+  }
+  function readJSON(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+  }
+  function readMuted() {
+    try { return localStorage.getItem(MUTE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function writeMuted(v) {
+    try { localStorage.setItem(MUTE_KEY, v ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  DOM
+   * ------------------------------------------------------------------ */
+
+  const el = {
+    canvas: document.getElementById('game'),
+    hud: document.getElementById('hud'),
+    overlay: document.getElementById('overlay'),
+    hudLevel: document.getElementById('hudLevel'),
+    hudHint: document.getElementById('hudHint'),
+    hudKeys: document.getElementById('hudKeys'),
+    hudFails: document.getElementById('hudFails'),
+    hudTime: document.getElementById('hudTime'),
+    retryBtn: document.getElementById('retryBtn'),
+    muteBtn: document.getElementById('muteBtn'),
+    fsBtn: document.getElementById('fsBtn'),
+  };
+  const ctx = el.canvas.getContext('2d', { alpha: false, desynchronized: true });
+  const COARSE = ('ontouchstart' in window) || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  /* Fit the 16:9 room into the whole frame without cropping it: on a wide
+     phone the side margins show the theme background, on a tall one the room
+     is centred with room above and below. Backing store follows the screen
+     density (capped on phones) so the image is sharp and the frame is cheap. */
+  function fitView() {
+    const cw = Math.max(1, el.canvas.clientWidth || window.innerWidth);
+    const ch = Math.max(1, el.canvas.clientHeight || window.innerHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 2);
+    if (el.canvas.width !== Math.round(cw * dpr)) el.canvas.width = Math.round(cw * dpr);
+    if (el.canvas.height !== Math.round(ch * dpr)) el.canvas.height = Math.round(ch * dpr);
+    VS = Math.min(cw / RW, ch / RH);
+    PX = VS * dpr;
+    W = cw / VS; H = ch / VS;
+    OX = (W - RW) / 2; OY = (H - RH) / 2;
+  }
+  window.addEventListener('resize', fitView);
+  window.addEventListener('orientationchange', function () { setTimeout(fitView, 160); });
+  fitView();
+
+  /* ------------------------------------------------------------------ *
+   *  State
+   * ------------------------------------------------------------------ */
+
+  const state = {
+    phase: 'menu', // menu | playing | failing | clearing | clear
+    levelIndex: 0,
+    level: null,
+    time: 0,
+    fails: 0,
+    best: readJSON(BEST_KEY, {}),
+    muted: readMuted(),
+    keys: [],
+    buttons: [],
+    gatesOpen: [],
+    gateAnim: [],
+    doorOpen: 0,
+    doorT: 0,
+    newBest: false,
+    arm: {
+      pts: [], len: 0, dragging: false, pointerId: null, tx: 0, ty: 0,
+      kb: { l: false, r: false, u: false, d: false }, kbAcc: 0, retracting: false, active: false,
+    },
+    particles: [], popups: [], motes: [],
+    shake: 0, flash: 0, t: 0, failT: 0, clearT: 0, lockT: 0, maxPulse: 0, hintT: 0,
+  };
+
+  function initMotes() {
+    state.motes = [];
+    for (let i = 0; i < 42; i++) {
+      state.motes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.6 + Math.random() * 2.1, a: 0.05 + Math.random() * 0.16,
+        s: 5 + Math.random() * 16, ph: Math.random() * 6.28,
+      });
+    }
+  }
+  initMotes();
+
+  /* ------------------------------------------------------------------ *
+   *  Audio (WebAudio, no files)
+   * ------------------------------------------------------------------ */
+
+  let ac = null;
+  function audioInit() {
+    if (!ac) {
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+    }
+    if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) { /* ignore */ } }
+  }
+  function tone(freq, dur, type, vol, when, slideTo) {
+    if (!ac || state.muted) return;
+    try {
+      const t0 = ac.currentTime + (when || 0);
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.15), t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.04);
+    } catch (e) { /* ignore */ }
+  }
+  function sfx(name) {
+    if (state.muted) return;
+    audioInit();
+    if (!ac) return;
+    if (name === 'key') {
+      tone(880, 0.09, 'triangle', 0.17); tone(1320, 0.15, 'triangle', 0.15, 0.07);
+    } else if (name === 'btn') {
+      tone(520, 0.07, 'square', 0.09); tone(780, 0.1, 'square', 0.07, 0.05);
+    } else if (name === 'unlock') {
+      tone(660, 0.1, 'triangle', 0.14); tone(880, 0.1, 'triangle', 0.14, 0.08); tone(1100, 0.2, 'triangle', 0.14, 0.16);
+    } else if (name === 'locked') {
+      tone(170, 0.1, 'square', 0.08, 0, 110);
+    } else if (name === 'zap') {
+      tone(240, 0.24, 'sawtooth', 0.13, 0, 70); tone(95, 0.2, 'square', 0.09, 0.02);
+    } else if (name === 'clear') {
+      [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.15, i * 0.085); });
+    } else if (name === 'click') {
+      tone(600, 0.05, 'square', 0.06);
+    } else if (name === 'max') {
+      tone(320, 0.05, 'sine', 0.05);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Level / room runtime
+   * ------------------------------------------------------------------ */
+
+  function allKeys() {
+    for (let i = 0; i < state.keys.length; i++) if (!state.keys[i].got) return false;
+    return true;
+  }
+  function keysGot() {
+    let n = 0;
+    for (let i = 0; i < state.keys.length; i++) if (state.keys[i].got) n++;
+    return n;
+  }
+  function nextLevel() {
+    let n = 0;
+    for (let i = 0; i < LEVEL_COUNT; i++) if (state.best[i] !== undefined) n = i + 1;
+    return Math.min(LEVEL_COUNT - 1, n);
+  }
+  function resetArm() {
+    const a = state.arm, L = state.level;
+    a.pts = [{ x: L.anchor.x, y: L.anchor.y }];
+    a.len = 0;
+    a.dragging = false;
+    a.pointerId = null;
+    a.retracting = false;
+    a.active = false;
+    a.kbAcc = 0;
+  }
+  function resetDynamics() {
+    const L = state.level;
+    state.keys = L.keys.map(function (k) { return { x: k.x, y: k.y, got: false }; });
+    state.buttons = L.buttons.map(function (b) { return { x: b.x, y: b.y, gate: b.gate, pressed: false }; });
+    state.gatesOpen = L.gates.map(function () { return false; });
+    state.gateAnim = L.gates.map(function () { return 0; });
+    state.doorOpen = 0;
+    state.doorT = 0;
+    state.particles.length = 0;
+    state.popups.length = 0;
+    state.shake = 0; state.flash = 0; state.failT = 0; state.clearT = 0; state.lockT = 0; state.maxPulse = 0;
+    state.newBest = false;
+    state.hintT = L.n <= 2 ? 1 : 0;
+    resetArm();
+  }
+  function loadRoom(i) {
+    state.levelIndex = clamp(i, 0, LEVEL_COUNT - 1);
+    state.level = RM[state.levelIndex];
+    resetDynamics();
+  }
+  function softReset() {
+    // after a zap: rebuild pickups / gates / arm but keep timer & fails
+    const L = state.level;
+    state.keys = L.keys.map(function (k) { return { x: k.x, y: k.y, got: false }; });
+    state.buttons = L.buttons.map(function (b) { return { x: b.x, y: b.y, gate: b.gate, pressed: false }; });
+    state.gatesOpen = L.gates.map(function () { return false; });
+    state.doorOpen = 0;
+    state.particles.length = 0;
+    state.popups.length = 0;
+    state.failT = 0; state.lockT = 0; state.flash = 0;
+    resetArm();
+    state.phase = 'playing';
+    updateHud();
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Hazards / helpers for runtime
+   * ------------------------------------------------------------------ */
+
+  function moverPos(h) {
+    const dx = h.bx - h.ax, dy = h.by - h.ay;
+    const dist = Math.hypot(dx, dy) || 1;
+    const period = (2 * dist) / h.speed;
+    let tt = (state.t + h.phase) % period;
+    if (tt < 0) tt += period;
+    let u = tt / period;
+    u = u < 0.5 ? u * 2 : 2 - u * 2;
+    return { x: h.ax + dx * u, y: h.ay + dy * u };
+  }
+  function laserOn(h) {
+    const cyc = h.on + h.off;
+    let tt = (state.t + h.phase) % cyc;
+    if (tt < 0) tt += cyc;
+    return tt < h.on;
+  }
+  function hazardAt(px, py) {
+    const L = state.level;
+    if (!L) return null;
+    for (let i = 0; i < L.hazards.length; i++) {
+      const h = L.hazards[i];
+      if (h.k === 'spikes') {
+        if (px > h.x - 4 && px < h.x + h.w + 4 && py > h.y - 4 && py < h.y + h.h + 4) return h;
+      } else if (h.k === 'saw' || h.k === 'orb') {
+        const p = moverPos(h);
+        if (Math.hypot(px - p.x, py - p.y) < h.r + 1) return h;
+      } else if (h.k === 'laser') {
+        if (laserOn(h) && pointSegDist(px, py, h.x1, h.y1, h.x2, h.y2) < 7) return h;
+      }
+    }
+    return null;
+  }
+  function hitsSolid(px, py) {
+    const L = state.level;
+    for (let i = 0; i < L.walls.length; i++) {
+      const r = L.walls[i];
+      if (px > r.x - ARM_R && px < r.x + r.w + ARM_R && py > r.y - ARM_R && py < r.y + r.h + ARM_R) return true;
+    }
+    for (let i = 0; i < L.gates.length; i++) {
+      if (state.gatesOpen[i]) continue;
+      const r = L.gates[i];
+      if (px > r.x - ARM_R && px < r.x + r.w + ARM_R && py > r.y - ARM_R && py < r.y + r.h + ARM_R) return true;
+    }
+    return false;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Effects
+   * ------------------------------------------------------------------ */
+
+  function burst(x, y, color, n, speed, grav) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = speed * (0.35 + Math.random() * 0.75);
+      state.particles.push({
+        x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - speed * 0.25,
+        life: 0.45 + Math.random() * 0.45, max: 0.9, size: 2 + Math.random() * 4,
+        color: color, grav: grav == null ? 420 : grav, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 10, rect: Math.random() < 0.5,
+      });
+    }
+  }
+  function popup(text, x, y, color) {
+    state.popups.push({ text: text, x: x, y: y, color: color || '#fff', life: 0.95, max: 0.95 });
+  }
+  function addShake(v) { state.shake = Math.max(state.shake, v); }
+
+  /* ------------------------------------------------------------------ *
+   *  Arm mechanics
+   * ------------------------------------------------------------------ */
+
+  function tryArmPoint(nx, ny, seg) {
+    const a = state.arm, L = state.level;
+    if (a.len + seg > L.maxLen + 0.01) {
+      if (state.maxPulse <= 0) { state.maxPulse = 0.35; sfx('max'); }
+      return false;
+    }
+    if (hitsSolid(nx, ny)) return false;
+    a.pts.push({ x: nx, y: ny });
+    a.len += seg;
+    const hz = hazardAt(nx, ny);
+    if (hz) { triggerFail(nx, ny); return false; }
+    handleTouch(nx, ny);
+    return state.phase === 'playing';
+  }
+
+  function handleTouch(x, y) {
+    const L = state.level;
+    let gotNew = false;
+    for (let i = 0; i < state.keys.length; i++) {
+      const k = state.keys[i];
+      if (!k.got && Math.hypot(x - k.x, y - k.y) <= 30) {
+        k.got = true;
+        gotNew = true;
+        sfx('key');
+        burst(k.x, k.y, '#ffd35c', 14, 190, 260);
+        popup('KEY', k.x, k.y - 24, '#ffd35c');
+      }
+    }
+    if (gotNew) {
+      updateHud();
+      if (allKeys()) {
+        sfx('unlock');
+        popup('DOOR UNLOCKED', L.door.x + L.door.w / 2, L.door.y - 14, '#ffe08a');
+        burst(L.door.x + L.door.w / 2, L.door.y + 30, '#ffe08a', 18, 170, 120);
+      }
+    }
+    for (let i = 0; i < state.buttons.length; i++) {
+      const b = state.buttons[i];
+      if (!b.pressed && Math.hypot(x - b.x, y - b.y) <= 28) {
+        b.pressed = true;
+        if (b.gate >= 0 && b.gate < state.gatesOpen.length) state.gatesOpen[b.gate] = true;
+        sfx('btn');
+        const th = THEMES[L.theme];
+        burst(b.x, b.y, th.accent, 14, 180, 120);
+        popup('OPEN', b.x, b.y - 24, th.accent);
+      }
+    }
+    if (state.phase === 'playing') {
+      const d = L.door;
+      if (x > d.x - 8 && x < d.x + d.w + 8 && y > d.y - 8 && y < d.y + d.h + 8) {
+        if (allKeys()) startClear();
+        else if (state.lockT <= 0) {
+          state.lockT = 0.65;
+          sfx('locked');
+          addShake(4);
+          popup('LOCKED', d.x + d.w / 2, d.y - 12, '#ff8fa3');
+        }
+      }
+    }
+  }
+
+  function triggerFail(x, y) {
+    if (state.phase !== 'playing') return;
+    state.phase = 'failing';
+    state.failT = 0.55;
+    state.fails++;
+    state.flash = 0.75;
+    addShake(15);
+    sfx('zap');
+    const tip = state.arm.pts[state.arm.pts.length - 1] || { x: x, y: y };
+    burst(tip.x, tip.y, '#ff6b7f', 20, 280, 300);
+    burst(tip.x, tip.y, '#ffe08a', 8, 170, 240);
+    popup('ZAP!', tip.x, tip.y - 20, '#ff8fa3');
+    state.arm.dragging = false;
+    state.arm.pointerId = null;
+    state.arm.retracting = true;
+    updateHud();
+  }
+
+  function startClear() {
+    if (state.phase !== 'playing') return;
+    const L = state.level, i = state.levelIndex;
+    state.phase = 'clearing';
+    state.clearT = 1.0;
+    state.doorT = 0.25;
+    state.arm.dragging = false;
+    state.arm.pointerId = null;
+    state.arm.retracting = true;
+    sfx('clear');
+    const t = state.time;
+    if (state.best[i] === undefined || t < state.best[i]) {
+      state.best[i] = Math.round(t * 100) / 100;
+      writeJSON(BEST_KEY, state.best);
+      state.newBest = true;
+    } else state.newBest = false;
+    const d = L.door;
+    burst(d.x + d.w / 2, d.y + 40, '#ffe08a', 26, 260, 160);
+    burst(d.x + d.w / 2, d.y + 40, '#ff7aa8', 18, 220, 140);
+    popup('CLEAR!', d.x + d.w / 2, d.y - 18, '#ffe08a');
+    updateHud();
+  }
+
+  function armRetract(dt, speedMul) {
+    const a = state.arm;
+    let budget = RETRACT_SPEED * (speedMul || 1) * dt;
+    while (budget > 0 && a.pts.length > 1) {
+      const tip = a.pts[a.pts.length - 1], prev = a.pts[a.pts.length - 2];
+      const d = Math.hypot(tip.x - prev.x, tip.y - prev.y);
+      if (d <= budget) {
+        a.pts.pop(); a.len -= d; budget -= d;
+      } else {
+        const f = budget / d;
+        tip.x = prev.x + (tip.x - prev.x) * (1 - f);
+        tip.y = prev.y + (tip.y - prev.y) * (1 - f);
+        a.len -= budget; budget = 0;
+      }
+    }
+    if (a.len <= 0.5 || a.pts.length <= 1) {
+      a.pts = [{ x: state.level.anchor.x, y: state.level.anchor.y }];
+      a.len = 0; a.retracting = false; a.active = false; a.kbAcc = 0;
+    }
+  }
+
+  function kbDir() {
+    const k = state.arm.kb;
+    let vx = (k.r ? 1 : 0) - (k.l ? 1 : 0), vy = (k.d ? 1 : 0) - (k.u ? 1 : 0);
+    if (vx || vy) { const m = Math.hypot(vx, vy); vx /= m; vy /= m; }
+    return { x: vx, y: vy };
+  }
+
+  function updateArm(dt) {
+    const a = state.arm;
+    if (state.phase !== 'playing') {
+      if (a.pts.length > 1) { a.retracting = true; armRetract(dt, 2.2); }
+      return;
+    }
+    const kd = kbDir();
+    if (a.dragging) {
+      a.retracting = false;
+      let budget = MAX_SPEED * dt;
+      let guard = 0;
+      while (budget > 0.01 && guard++ < 400) {
+        const tip = a.pts[a.pts.length - 1];
+        const dx = a.tx - tip.x, dy = a.ty - tip.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 2.5) break;
+        const seg = Math.min(STEP, d, budget);
+        const nx = tip.x + (dx / d) * seg, ny = tip.y + (dy / d) * seg;
+        if (!tryArmPoint(nx, ny, seg)) break;
+        budget -= seg;
+        if (d <= STEP) break;
+      }
+    } else if (kd.x || kd.y) {
+      if (!a.retracting) {
+        a.kbAcc += 250 * dt;
+        let guard = 0;
+        while (a.kbAcc >= STEP && guard++ < 30) {
+          a.kbAcc -= STEP;
+          const tip = a.pts[a.pts.length - 1];
+          if (!tryArmPoint(tip.x + kd.x * STEP, tip.y + kd.y * STEP, STEP)) { a.kbAcc = 0; break; }
+          if (state.phase !== 'playing') break;
+        }
+      }
+    } else if (a.pts.length > 1) {
+      a.retracting = true;
+      armRetract(dt);
+    } else {
+      a.retracting = false; a.active = false;
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Pointer + keyboard input
+   * ------------------------------------------------------------------ */
+
+  function toLogical(e) {
+    const r = el.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W - OX, y: (e.clientY - r.top) / r.height * H - OY };
+  }
+  el.canvas.addEventListener('pointerdown', function (e) {
+    if (state.phase !== 'playing') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    audioInit();
+    state.hintT = 0;
+    const p = toLogical(e);
+    state.arm.dragging = true;
+    state.arm.pointerId = e.pointerId;
+    state.arm.tx = p.x; state.arm.ty = p.y;
+    state.arm.retracting = false;
+    try { el.canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    e.preventDefault();
+  });
+  el.canvas.addEventListener('pointermove', function (e) {
+    if (!state.arm.dragging) return;
+    if (state.arm.pointerId != null && e.pointerId !== state.arm.pointerId) return;
+    const p = toLogical(e);
+    state.arm.tx = p.x; state.arm.ty = p.y;
+    e.preventDefault();
+  });
+  function endDrag(e) {
+    if (state.arm.pointerId != null && e && e.pointerId != null && e.pointerId !== state.arm.pointerId) return;
+    state.arm.dragging = false;
+    state.arm.pointerId = null;
+  }
+  el.canvas.addEventListener('pointerup', endDrag);
+  el.canvas.addEventListener('pointercancel', endDrag);
+  el.canvas.addEventListener('lostpointercapture', endDrag);
+  el.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  const KEYMAP = {
+    ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r',
+    ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd',
+  };
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'KeyM') { if (!e.repeat) toggleMute(); return; }
+    if (e.code === 'KeyR') { if (!e.repeat && state.phase !== 'menu') retryRoom(); return; }
+    if (e.code === 'KeyF') { if (!e.repeat) toggleFullscreen(); return; }
+    if (e.code === 'Escape' && document.body.classList.contains('fs-fallback')) { toggleFallbackFs(); return; }
+    const k = KEYMAP[e.code];
+    if (k) {
+      if (state.phase === 'menu' || state.phase === 'clear' || state.phase === 'clearing') return;
+      state.arm.kb[k] = true;
+      audioInit();
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', function (e) {
+    const k = KEYMAP[e.code];
+    if (k) state.arm.kb[k] = false;
+  });
+  window.addEventListener('blur', function () {
+    state.arm.kb = { l: false, r: false, u: false, d: false };
+    state.arm.dragging = false;
+    state.arm.pointerId = null;
+  });
+
+  /* ------------------------------------------------------------------ *
+   *  HUD + overlays
+   * ------------------------------------------------------------------ */
+
+  function setMuteIcon() {
+    el.muteBtn.innerHTML = state.muted
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  }
+  function toggleMute() {
+    state.muted = !state.muted;
+    writeMuted(state.muted);
+    setMuteIcon();
+    if (!state.muted) sfx('click');
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Fullscreen
+   * ------------------------------------------------------------------ */
+
+  const appEl = document.querySelector('.app');
+  function isFullActive() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('fs-fallback'));
+  }
+  function setFsIcon() {
+    const on = isFullActive();
+    el.fsBtn.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    el.fsBtn.title = on ? 'Exit fullscreen (F)' : 'Fullscreen (F)';
+    el.fsBtn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Enter fullscreen');
+  }
+  function toggleFallbackFs() {
+    document.body.classList.toggle('fs-fallback');
+    setFsIcon();
+  }
+  function toggleFullscreen() {
+    audioInit(); sfx('click');
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try { const p = exit.call(document); if (p && p.catch) p.catch(function () {}); } catch (err) { /* ignore */ }
+      }
+      return;
+    }
+    if (document.body.classList.contains('fs-fallback')) { toggleFallbackFs(); return; }
+    const req = appEl.requestFullscreen || appEl.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(appEl);
+        if (p && p.catch) p.catch(function () { toggleFallbackFs(); });
+      } catch (err) { toggleFallbackFs(); }
+    } else toggleFallbackFs();
+  }
+  document.addEventListener('fullscreenchange', setFsIcon);
+  document.addEventListener('webkitfullscreenchange', setFsIcon);
+
+  function updateHud() {
+    const L = state.level;
+    if (!L) return;
+    el.hudLevel.textContent = T('ROOM ', 'غرفة ') + L.n + ' · ' + L.name.toUpperCase();
+    el.hudHint.textContent = T('WORLD ', 'عالم ') + (L.theme + 1) + ' · ' + THEMES[L.theme].name;
+    el.hudKeys.textContent = keysGot() + '/' + state.keys.length;
+    el.hudFails.textContent = String(state.fails);
+    el.hudTime.textContent = fmt(state.time);
+  }
+  function updateHudTime() {
+    el.hudTime.textContent = fmt(state.time);
+  }
+
+  function showStart() {
+    if (AR) { el.overlay.dir = 'rtl'; }
+    loadRoom(nextLevel());
+    state.phase = 'menu';
+    updateHud();
+    el.hud.classList.add('hidden');
+    el.overlay.classList.remove('hidden');
+    const done = Object.keys(state.best).length;
+    const cont = nextLevel();
+    el.overlay.innerHTML =
+      '<div class="panel">' +
+        '<div class="credit" lang="ar" dir="rtl">العاب نيت بواسطة <b dir="ltr">mdnexa.online</b></div>' +
+        '<div class="kicker">' + T('100 rooms · one stretchy hand', '١٠٠ غرفة · ذراع مطاطية واحدة') + '</div>' +
+        '<h1>RUBBER <span>GRAB</span></h1>' +
+        '<p class="tag">' + T('Stretch. Grab the keys. Don\'t touch the sharp stuff.', 'امدد ذراعك، التقط المفاتيح، ولا تلمس الأشياء الحادة.') + '</p>' +
+        '<div class="levels">' +
+          '<div class="levels-head"><span>' + T('Jump to a room', 'انتقل إلى غرفة') + '</span><b>' + done + ' / ' + LEVEL_COUNT + T(' cleared', ' مكتملة') + '</b></div>' +
+          '<div class="chapters">' + THEMES.map(function (t) { return '<span style="background:' + t.accent + '"></span>'; }).join('') + '</div>' +
+          '<div class="grid" id="grid">' + RM.map(function (L, i) {
+            return '<button type="button" class="cell' + (state.best[i] !== undefined ? ' done' : '') +
+              (i === cont ? ' now' : '') + '" data-lvl="' + i + '" title="Room ' + L.n + ' — ' + L.name + '">' + L.n + '</button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="row">' +
+          '<button type="button" class="btn" id="continueBtn">' +
+            T(done >= LEVEL_COUNT ? 'PLAY AGAIN — ROOM 1' : 'CONTINUE — ROOM ' + (cont + 1), done >= LEVEL_COUNT ? 'العب مجددًا — الغرفة ١' : 'متابعة — الغرفة ' + (cont + 1)) +
+          '</button>' +
+          '<button type="button" class="btn ghost" id="startBtn">' + T('START FROM ROOM 1', 'ابدأ من الغرفة ١') + '</button>' +
+        '</div>' +
+        '<p class="keyhint">' + T('DRAG to stretch · or <kbd>WASD</kbd> <kbd>ARROWS</kbd> · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen', 'اسحب لتمديد الذراع · أو <kbd>WASD</kbd> <kbd>الأسهم</kbd> · <kbd>R</kbd> إعادة · <kbd>M</kbd> كتم · <kbd>F</kbd> ملء الشاشة') + '</p>' +
+      '</div>';
+    const grid = el.overlay.querySelector('#grid');
+    grid.querySelectorAll('[data-lvl]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        audioInit(); sfx('click');
+        startLevel(Number(b.getAttribute('data-lvl')));
+      });
+    });
+    const now = grid.querySelector('.now');
+    if (now && cont > 0) grid.scrollTop = Math.max(0, now.offsetTop - grid.offsetTop - grid.clientHeight / 2);
+    el.overlay.querySelector('#continueBtn').addEventListener('click', function () {
+      audioInit(); sfx('click');
+      startLevel(cont);
+    });
+    el.overlay.querySelector('#startBtn').addEventListener('click', function () {
+      audioInit(); sfx('click');
+      startLevel(0);
+    });
+  }
+
+  function showClear() {
+    if (AR) { el.overlay.dir = 'rtl'; }
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'mdn:score', score: Math.max(1, (state.levelIndex + 1) * 100 - Math.min(50, state.fails * 5)), game: 'rubber-grab' }, '*'); } catch (e) {}
+    const L = state.level, last = state.levelIndex >= LEVEL_COUNT - 1;
+    const best = state.best[state.levelIndex];
+    const next = Math.min(LEVEL_COUNT - 1, state.levelIndex + 1);
+    const praise = AR ? (last ? 'أكملت المئة غرفة كلها.' : ['التقطة رائعة!', 'امتداد سلس.', 'أحسنت!', 'تمديد نظيف.'][state.levelIndex % 4]) : (last ? 'You beat all 100 rooms.' : ['Nice grab!', 'Smooth reach.', 'Got it!', 'Clean stretch.'][state.levelIndex % 4]);
+    el.hud.classList.add('hidden');
+    el.overlay.classList.remove('hidden');
+    el.overlay.innerHTML =
+      '<div class="panel">' +
+        '<div class="kicker">' + T(last ? 'All rooms' : 'Room ' + L.n + ' cleared', last ? 'كل الغرف' : 'اكتملت الغرفة ' + L.n) + '</div>' +
+        '<h2>' + praise + '</h2>' +
+        '<p class="note">' + L.name + ' — ' + THEMES[L.theme].name + (state.newBest ? T(' · New best time!', ' · أفضل زمن جديد!') : '') + '</p>' +
+        '<div class="statline">' +
+          '<div><b>' + fmt(state.time) + '</b>' + T('Time', 'الزمن') + '</div>' +
+          '<div><b>' + state.fails + '</b>' + T('Fails', 'المحاولات') + '</div>' +
+          '<div><b>' + (best !== undefined ? fmt(best) : '—') + '</b>' + T('Best', 'الأفضل') + '</div>' +
+        '</div>' +
+        '<div class="row">' +
+          (last
+            ? '<button type="button" class="btn" id="againBtn">' + T('Play again', 'العب مجددًا') + '</button>'
+            : '<button type="button" class="btn" id="nextBtn">' + T('Next room', 'الغرفة التالية') + '</button>') +
+          '<button type="button" class="btn ghost" id="replayBtn">' + T('Retry room', 'أعد الغرفة') + '</button>' +
+          '<button type="button" class="btn ghost" id="menuBtn">' + T('Rooms', 'الغرف') + '</button>' +
+        '</div>' +
+        (last ? '<p class="keyhint">' + T('Total rooms cleared: ', 'الغرف المكتملة: ') + Object.keys(state.best).length + ' / ' + LEVEL_COUNT + '</p>' : '') +
+      '</div>';
+    const nextBtn = el.overlay.querySelector('#nextBtn');
+    if (nextBtn) nextBtn.addEventListener('click', function () { audioInit(); sfx('click'); startLevel(next); });
+    const again = el.overlay.querySelector('#againBtn');
+    if (again) again.addEventListener('click', function () { audioInit(); sfx('click'); startLevel(0); });
+    el.overlay.querySelector('#replayBtn').addEventListener('click', function () { audioInit(); sfx('click'); retryRoom(); });
+    el.overlay.querySelector('#menuBtn').addEventListener('click', function () { audioInit(); sfx('click'); showStart(); });
+  }
+
+  function startLevel(i) {
+    loadRoom(i);
+    state.phase = 'playing';
+    state.time = 0;
+    state.fails = 0;
+    el.overlay.classList.add('hidden');
+    el.overlay.innerHTML = '';
+    el.hud.classList.remove('hidden');
+    updateHud();
+  }
+  function retryRoom() {
+    if (!state.level) return;
+    resetDynamics();
+    state.phase = 'playing';
+    state.time = 0;
+    state.fails = 0;
+    el.overlay.classList.add('hidden');
+    el.overlay.innerHTML = '';
+    el.hud.classList.remove('hidden');
+    updateHud();
+  }
+  el.retryBtn.addEventListener('click', function () { audioInit(); retryRoom(); });
+  el.muteBtn.addEventListener('click', function () { audioInit(); toggleMute(); });
+  el.fsBtn.addEventListener('click', function () { toggleFullscreen(); });
+
+  /* ------------------------------------------------------------------ *
+   *  Update
+   * ------------------------------------------------------------------ */
+
+  function updateParticles(dt) {
+    const ps = state.particles;
+    for (let i = ps.length - 1; i >= 0; i--) {
+      const p = ps[i];
+      p.life -= dt;
+      if (p.life <= 0) { ps.splice(i, 1); continue; }
+      p.vy += p.grav * dt;
+      p.vx *= 1 - 1.6 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+    }
+    const qs = state.popups;
+    for (let i = qs.length - 1; i >= 0; i--) {
+      qs[i].life -= dt;
+      qs[i].y -= 34 * dt;
+      if (qs[i].life <= 0) qs.splice(i, 1);
+    }
+    for (const m of state.motes) {
+      m.x += Math.cos(m.ph + state.t * 0.25) * m.s * dt;
+      m.y -= (6 + m.s * 0.55) * dt;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      if (m.x < -10) m.x = W + 10;
+      if (m.x > W + 10) m.x = -10;
+    }
+  }
+
+  function update(dt) {
+    state.shake = Math.max(0, state.shake - dt * 46);
+    state.flash = Math.max(0, state.flash - dt * 2.4);
+    state.lockT = Math.max(0, state.lockT - dt);
+    state.maxPulse = Math.max(0, state.maxPulse - dt);
+    // gates + buttons anim
+    if (state.level) {
+      for (let i = 0; i < state.gateAnim.length; i++) {
+        const target = state.gatesOpen[i] ? 1 : 0;
+        state.gateAnim[i] += clamp(target - state.gateAnim[i], -dt * 5, dt * 5);
+      }
+    }
+    updateParticles(dt);
+    if (state.phase === 'playing') {
+      state.time += dt;
+      updateArm(dt);
+      updateHudTime();
+    } else if (state.phase === 'failing') {
+      state.failT -= dt;
+      if (state.arm.pts.length > 1) armRetract(dt, 3);
+      if (state.failT <= 0) softReset();
+    } else if (state.phase === 'clearing') {
+      state.clearT -= dt;
+      state.doorOpen = Math.min(1, state.doorOpen + dt * 3.2);
+      if (state.doorT > 0) {
+        state.doorT -= dt;
+        if (state.doorT <= 0) {
+          const d = state.level.door;
+          burst(d.x + d.w / 2, d.y + 30, '#ffe08a', 24, 300, 200);
+          burst(d.x + d.w / 2, d.y + 30, '#ff7aa8', 16, 240, 180);
+          burst(d.x + d.w / 2, d.y + 30, '#37e0cd', 14, 260, 160);
+        }
+      }
+      if (state.arm.pts.length > 1) armRetract(dt, 2.2);
+      if (state.clearT <= 0) { state.phase = 'clear'; showClear(); }
+    } else if (state.phase === 'clear' || state.phase === 'menu') {
+      if (state.arm.pts.length > 1) armRetract(dt, 2.2);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Render
+   * ------------------------------------------------------------------ */
+
+  function drawMotes(c, th) {
+    for (const m of state.motes) {
+      c.beginPath();
+      c.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      c.fillStyle = hexA(th.mote, m.a);
+      c.fill();
+    }
+  }
+
+  function drawWall(c, w, th, border) {
+    const r = border ? 0 : 8;
+    roundRect(c, w.x, w.y, w.w, w.h, r);
+    c.fillStyle = th.wall;
+    c.fill();
+    c.save();
+    roundRect(c, w.x, w.y, w.w, w.h, r);
+    c.clip();
+    const hh = Math.min(w.h, 54);
+    const g = c.createLinearGradient(0, w.y, 0, w.y + hh);
+    g.addColorStop(0, hexA(th.wallHi, 0.9)); g.addColorStop(0.4, hexA(th.wallHi, 0.12)); g.addColorStop(1, hexA(th.wallHi, 0));
+    c.fillStyle = g; c.fillRect(w.x, w.y, w.w, hh);
+    const sh = Math.min(w.h, 34);
+    const g2 = c.createLinearGradient(0, w.y + w.h - sh, 0, w.y + w.h);
+    g2.addColorStop(0, hexA(th.wallLo, 0)); g2.addColorStop(1, hexA(th.wallLo, 0.95));
+    c.fillStyle = g2; c.fillRect(w.x, w.y + w.h - sh, w.w, sh);
+    // subtle inner strokes
+    c.strokeStyle = hexA(th.wallHi, 0.2); c.lineWidth = 1.5;
+    c.strokeRect(w.x + 4.5, w.y + 4.5, w.w - 9, w.h - 9);
+    c.restore();
+    roundRect(c, w.x + 0.75, w.y + 0.75, w.w - 1.5, w.h - 1.5, r);
+    c.strokeStyle = hexA(th.wallLo, 0.9); c.lineWidth = 1.5; c.stroke();
+  }
+
+  function drawGate(c, g, anim, th) {
+    const e = easeInOut(clamp(anim, 0, 1));
+    if (e >= 0.995) return;
+    const h = g.h * (1 - e);
+    c.save();
+    roundRect(c, g.x, g.y, g.w, h, 6);
+    c.fillStyle = '#171a30';
+    c.fill();
+    c.save();
+    roundRect(c, g.x, g.y, g.w, h, 6);
+    c.clip();
+    c.strokeStyle = hexA(th.accent, 0.55);
+    c.lineWidth = 3;
+    for (let y = g.y - 30; y < g.y + h + 30; y += 16) {
+      c.beginPath(); c.moveTo(g.x, y); c.lineTo(g.x + g.w, y + 16); c.stroke();
+    }
+    c.restore();
+    roundRect(c, g.x + 1, g.y + 1, g.w - 2, h - 2, 5);
+    c.strokeStyle = hexA(th.accent, 0.85); c.lineWidth = 2.5; c.stroke();
+    c.restore();
+  }
+
+  function drawButton(c, b, th) {
+    c.save();
+    c.translate(b.x, b.y);
+    const pressed = b.pressed;
+    const rg = c.createRadialGradient(0, 0, 4, 0, 0, 38);
+    rg.addColorStop(0, pressed ? hexA(th.accent, 0.4) : 'rgba(160,180,255,0.16)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(0, 0, 17, 0, Math.PI * 2);
+    c.fillStyle = '#12182e'; c.fill();
+    c.strokeStyle = pressed ? th.accent : '#626f9f'; c.lineWidth = 3; c.stroke();
+    c.beginPath(); c.arc(0, pressed ? 1.5 : -1, 8.5, 0, Math.PI * 2);
+    c.fillStyle = pressed ? th.accent : '#93a0cf'; c.fill();
+    c.strokeStyle = 'rgba(10,12,24,0.6)'; c.lineWidth = 1.5; c.stroke();
+    c.setLineDash([2, 5]);
+    c.strokeStyle = hexA(th.accent, pressed ? 0.85 : 0.3); c.lineWidth = 2;
+    c.beginPath(); c.arc(0, 0, 24, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.restore();
+  }
+
+  function drawKey(c, k) {
+    if (k.got) return;
+    const bob = Math.sin(state.t * 3.2 + k.x * 0.02) * 3;
+    const x = k.x, y = k.y + bob;
+    const rg = c.createRadialGradient(x, y, 4, x, y, 46);
+    rg.addColorStop(0, 'rgba(255,209,102,0.3)'); rg.addColorStop(1, 'rgba(255,209,102,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(x, y, 46, 0, Math.PI * 2); c.fill();
+    const pr = 28 + Math.sin(state.t * 4 + k.y) * 2;
+    c.beginPath(); c.arc(x, y, pr, 0, Math.PI * 2);
+    c.strokeStyle = 'rgba(255,222,150,0.24)'; c.lineWidth = 1.5; c.stroke();
+    c.save();
+    c.translate(x, y);
+    c.rotate(Math.sin(state.t * 2 + k.x) * 0.16);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const drawKeyShape = function (lw, color) {
+      c.strokeStyle = color; c.lineWidth = lw;
+      c.beginPath(); c.arc(0, -8, 8, 0, Math.PI * 2); c.stroke();
+      c.beginPath();
+      c.moveTo(0, 0); c.lineTo(0, 17);
+      c.moveTo(0, 10); c.lineTo(7, 10);
+      c.moveTo(0, 15); c.lineTo(6, 15);
+      c.stroke();
+    };
+    drawKeyShape(7, '#8f5a00');
+    drawKeyShape(4, '#ffd35c');
+    c.strokeStyle = '#fff3bf'; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(-2, -10, 5, Math.PI * 0.9, Math.PI * 1.7); c.stroke();
+    c.restore();
+  }
+
+  function drawHazard(c, h, th) {
+    if (h.k === 'spikes') {
+      const n = Math.max(2, Math.round(h.w / 18));
+      const dir = h.dir === 'down' ? 1 : -1;
+      const baseY = h.dir === 'down' ? h.y : h.y + h.h;
+      const stepW = h.w / n;
+      let glow = c.createLinearGradient(0, baseY, 0, baseY + dir * h.h);
+      glow.addColorStop(0, 'rgba(255,77,109,0.22)'); glow.addColorStop(1, 'rgba(255,77,109,0)');
+      c.fillStyle = glow;
+      c.fillRect(h.x - 4, Math.min(baseY, baseY + dir * 26), h.w + 8, Math.abs(dir * 26));
+      for (let i = 0; i < n; i++) {
+        const x0 = h.x + i * stepW, x1 = x0 + stepW, xm = (x0 + x1) / 2;
+        c.beginPath();
+        c.moveTo(x0 + 1.5, baseY);
+        c.lineTo(xm, baseY + dir * (h.h - 1));
+        c.lineTo(x1 - 1.5, baseY);
+        c.closePath();
+        const g = c.createLinearGradient(0, baseY, 0, baseY + dir * h.h);
+        g.addColorStop(0, '#c9233f'); g.addColorStop(0.55, '#ff4d6d'); g.addColorStop(1, '#ffe0e6');
+        c.fillStyle = g; c.fill();
+        c.strokeStyle = 'rgba(60,8,20,0.8)'; c.lineWidth = 1.5; c.lineJoin = 'round'; c.stroke();
+      }
+      c.fillStyle = '#7a1730';
+      c.fillRect(h.x, h.dir === 'down' ? h.y : h.y + h.h - 4, h.w, 4);
+    } else if (h.k === 'laser') {
+      const on = laserOn(h);
+      for (const pt of [[h.x1, h.y1], [h.x2, h.y2]]) {
+        c.beginPath(); c.arc(pt[0], pt[1], 7, 0, Math.PI * 2);
+        c.fillStyle = '#262c48'; c.fill();
+        c.strokeStyle = hexA(th.accent, 0.85); c.lineWidth = 2; c.stroke();
+        c.beginPath(); c.arc(pt[0], pt[1], 3, 0, Math.PI * 2);
+        c.fillStyle = on ? '#ff5d7a' : 'rgba(255,160,180,0.3)'; c.fill();
+      }
+      if (on) {
+        c.save();
+        c.lineCap = 'round';
+        c.strokeStyle = 'rgba(255,70,110,0.26)'; c.lineWidth = 14;
+        c.beginPath(); c.moveTo(h.x1, h.y1); c.lineTo(h.x2, h.y2); c.stroke();
+        c.strokeStyle = '#ff4d6d'; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(h.x1, h.y1); c.lineTo(h.x2, h.y2); c.stroke();
+        c.strokeStyle = '#ffe6eb'; c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(h.x1, h.y1); c.lineTo(h.x2, h.y2); c.stroke();
+        c.restore();
+      } else {
+        c.save();
+        c.setLineDash([3, 9]);
+        c.strokeStyle = 'rgba(255,120,145,0.26)'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(h.x1, h.y1); c.lineTo(h.x2, h.y2); c.stroke();
+        c.restore();
+      }
+    } else if (h.k === 'saw') {
+      const p = moverPos(h);
+      c.save();
+      c.setLineDash([2, 8]);
+      c.strokeStyle = hexA(th.accent, 0.18); c.lineWidth = 2;
+      c.beginPath(); c.moveTo(h.ax, h.ay); c.lineTo(h.bx, h.by); c.stroke();
+      c.restore();
+      c.save();
+      c.translate(p.x, p.y);
+      const rg = c.createRadialGradient(0, 0, 6, 0, 0, h.r + 20);
+      rg.addColorStop(0, 'rgba(255,90,120,0.24)'); rg.addColorStop(1, 'rgba(255,90,120,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(0, 0, h.r + 20, 0, Math.PI * 2); c.fill();
+      c.rotate(state.t * 7 + h.phase);
+      const teeth = 10, R1 = h.r, R2 = h.r - 7;
+      c.beginPath();
+      for (let i = 0; i < teeth * 2; i++) {
+        const ang = (i / (teeth * 2)) * Math.PI * 2;
+        const rr = i % 2 === 0 ? R1 : R2;
+        const px = Math.cos(ang) * rr, py = Math.sin(ang) * rr;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.fillStyle = '#c6cde8'; c.fill();
+      c.strokeStyle = '#2b3252'; c.lineWidth = 2; c.stroke();
+      c.beginPath(); c.arc(0, 0, h.r * 0.52, 0, Math.PI * 2);
+      c.fillStyle = '#ff4d6d'; c.fill();
+      c.strokeStyle = '#7a1730'; c.lineWidth = 2; c.stroke();
+      c.beginPath(); c.arc(0, 0, 4, 0, Math.PI * 2); c.fillStyle = '#ffe3e8'; c.fill();
+      c.restore();
+    } else if (h.k === 'orb') {
+      const p = moverPos(h);
+      c.save();
+      c.setLineDash([2, 8]);
+      c.strokeStyle = hexA(th.accent, 0.16); c.lineWidth = 2;
+      c.beginPath(); c.moveTo(h.ax, h.ay); c.lineTo(h.bx, h.by); c.stroke();
+      c.restore();
+      const pulse = 1 + Math.sin(state.t * 14 + h.phase) * 0.12;
+      const rg = c.createRadialGradient(p.x, p.y, 2, p.x, p.y, 34);
+      rg.addColorStop(0, 'rgba(120,220,255,0.5)'); rg.addColorStop(1, 'rgba(120,220,255,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(p.x, p.y, 34, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(p.x, p.y, h.r * pulse, 0, Math.PI * 2);
+      c.fillStyle = '#7fe3ff'; c.fill();
+      c.strokeStyle = '#d9f7ff'; c.lineWidth = 2.5; c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 1.6; c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(p.x - 7, p.y - 3); c.lineTo(p.x - 1, p.y + 1); c.lineTo(p.x - 5, p.y + 5);
+      c.stroke();
+    }
+  }
+
+  function drawDoor(c, L, th) {
+    const d = L.door, cx = d.x + d.w / 2, cy = d.y + d.h / 2;
+    const unlocked = allKeys();
+    const pulse = Math.sin(state.t * 4) * 0.06;
+    const gcol = unlocked ? '255,214,120' : '150,155,195';
+    const rg = c.createRadialGradient(cx, cy, 8, cx, cy, 118);
+    rg.addColorStop(0, 'rgba(' + gcol + ',' + (unlocked ? 0.34 + pulse : 0.12) + ')');
+    rg.addColorStop(1, 'rgba(' + gcol + ',0)');
+    c.fillStyle = rg;
+    c.fillRect(cx - 120, cy - 120, 240, 240);
+    // shadow
+    c.fillStyle = 'rgba(0,0,0,0.3)';
+    c.beginPath(); c.ellipse(cx, d.y + d.h + 2, 34, 6, 0, 0, Math.PI * 2); c.fill();
+    // frame
+    roundRect(c, d.x, d.y, d.w, d.h, 11);
+    const fg = c.createLinearGradient(0, d.y, 0, d.y + d.h);
+    if (unlocked) { fg.addColorStop(0, '#fff0bd'); fg.addColorStop(0.5, '#ffd06a'); fg.addColorStop(1, '#d59a3a'); }
+    else { fg.addColorStop(0, '#9aa2c8'); fg.addColorStop(1, '#4c5374'); }
+    c.fillStyle = fg; c.fill();
+    c.strokeStyle = unlocked ? '#a86a1e' : '#282d46'; c.lineWidth = 2.5; c.stroke();
+    // inner
+    const inset = 10;
+    if (state.doorOpen > 0.02) {
+      roundRect(c, d.x + inset, d.y + inset, d.w - inset * 2, d.h - inset * 2, 6);
+      const og = c.createLinearGradient(0, d.y, 0, d.y + d.h);
+      og.addColorStop(0, '#ffffff'); og.addColorStop(0.6, '#ffeeb5'); og.addColorStop(1, '#ffd06a');
+      c.fillStyle = og; c.fill();
+      c.strokeStyle = '#a86a1e'; c.lineWidth = 2; c.stroke();
+    } else {
+      roundRect(c, d.x + inset, d.y + inset, d.w - inset * 2, d.h - inset * 2, 6);
+      c.fillStyle = unlocked ? '#21160f' : '#15121e'; c.fill();
+      if (unlocked) {
+        c.save();
+        roundRect(c, d.x + inset, d.y + inset, d.w - inset * 2, d.h - inset * 2, 6);
+        c.clip();
+        const ig = c.createLinearGradient(0, d.y + inset, 0, d.y + inset + 34);
+        ig.addColorStop(0, 'rgba(255,214,120,0.5)'); ig.addColorStop(1, 'rgba(255,214,120,0)');
+        c.fillStyle = ig; c.fillRect(d.x + inset, d.y + inset, d.w - inset * 2, 34);
+        c.restore();
+      }
+      // keyhole or lock
+      if (unlocked) {
+        c.fillStyle = '#ffd166';
+        c.beginPath(); c.arc(cx, cy - 6, 5.5, 0, Math.PI * 2); c.fill();
+        c.fillRect(cx - 2.5, cy - 4, 5, 13);
+        // tiny bouncing arrow
+        const ay = d.y - 16 - Math.abs(Math.sin(state.t * 4)) * 5;
+        c.fillStyle = '#ffe08a';
+        c.beginPath(); c.moveTo(cx - 8, ay); c.lineTo(cx + 8, ay); c.lineTo(cx, ay + 9); c.closePath(); c.fill();
+      } else {
+        // padlock
+        c.strokeStyle = '#7d84a8'; c.lineWidth = 3.5;
+        c.beginPath(); c.arc(cx, cy - 6, 7, Math.PI, 0); c.stroke();
+        roundRect(c, cx - 10, cy - 6, 20, 16, 4);
+        c.fillStyle = '#7d84a8'; c.fill();
+        c.fillStyle = '#1c2034';
+        c.beginPath(); c.arc(cx, cy + 1, 2.4, 0, Math.PI * 2); c.fill();
+        c.fillRect(cx - 1.2, cy + 1, 2.4, 5);
+      }
+    }
+  }
+
+  function drawHero(c, th) {
+    const L = state.level, h = L.hero;
+    const x = h.x, y = h.y;
+    const failing = state.phase === 'failing';
+    const clearing = state.phase === 'clearing' || state.phase === 'clear';
+    c.fillStyle = 'rgba(0,0,0,0.3)';
+    c.beginPath(); c.ellipse(x, y + 31, 25, 6, 0, 0, Math.PI * 2); c.fill();
+    const bob = clearing ? Math.abs(Math.sin(state.t * 9)) * 6 : Math.sin(state.t * 2.4) * 2;
+    c.save();
+    c.translate(x, y - bob + (failing ? Math.sin(state.t * 60) * 2 : 0));
+    // body
+    roundRect(c, -26, -24, 52, 50, 16);
+    const bg = c.createLinearGradient(0, -24, 0, 26);
+    bg.addColorStop(0, '#ffe684'); bg.addColorStop(0.55, '#ffcb4d'); bg.addColorStop(1, '#f0a52e');
+    c.fillStyle = bg; c.fill();
+    c.strokeStyle = '#7a4a00'; c.lineWidth = 2.5; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 3; c.lineCap = 'round';
+    c.beginPath(); c.arc(0, -2, 17, Math.PI * 1.12, Math.PI * 1.55); c.stroke();
+    // eyes
+    const tip = state.arm.pts[state.arm.pts.length - 1] || L.anchor;
+    const ex = tip.x - (x + 10), ey = tip.y - (y - 6);
+    const ed = Math.hypot(ex, ey) || 1;
+    const lx = ex / ed, ly = ey / ed;
+    const blink = Math.sin(state.t * 1.3 + 1.1) > 0.985 ? 0.15 : 1;
+    if (failing) {
+      c.strokeStyle = '#3b2400'; c.lineWidth = 2.6; c.lineCap = 'round';
+      for (const sx of [-9, 10]) {
+        c.beginPath(); c.moveTo(sx - 5, -9); c.lineTo(sx + 5, 1); c.moveTo(sx + 5, -9); c.lineTo(sx - 5, 1); c.stroke();
+      }
+    } else if (clearing) {
+      c.strokeStyle = '#3b2400'; c.lineWidth = 2.8; c.lineCap = 'round';
+      for (const sx of [-9, 10]) { c.beginPath(); c.arc(sx, -3, 5, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+    } else {
+      for (const sx of [-9, 10]) {
+        c.beginPath(); c.ellipse(sx, -5, 6.5, 7.5 * blink, 0, 0, Math.PI * 2);
+        c.fillStyle = '#fff'; c.fill();
+        c.strokeStyle = '#3b2400'; c.lineWidth = 1.6; c.stroke();
+        if (blink > 0.5) {
+          c.beginPath(); c.arc(sx + lx * 2.4, -5 + ly * 2.6, 3, 0, Math.PI * 2);
+          c.fillStyle = '#241a08'; c.fill();
+          c.beginPath(); c.arc(sx + lx * 2.4 - 1, -6 + ly * 2.6, 1, 0, Math.PI * 2);
+          c.fillStyle = '#fff'; c.fill();
+        }
+      }
+    }
+    // mouth
+    c.strokeStyle = '#3b2400'; c.lineWidth = 2.2; c.lineCap = 'round';
+    c.beginPath();
+    if (failing) c.arc(1, 15, 5, Math.PI * 1.1, Math.PI * 1.9);
+    else if (clearing) c.arc(1, 8, 6, 0.15, Math.PI - 0.15);
+    else c.arc(1, 10, 5, 0.15, Math.PI - 0.15);
+    c.stroke();
+    // cheeks
+    c.fillStyle = 'rgba(255,120,90,0.35)';
+    c.beginPath(); c.arc(-17, 6, 3.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(18, 6, 3.5, 0, Math.PI * 2); c.fill();
+    // hand socket
+    c.beginPath(); c.arc(26, -4, 6, 0, Math.PI * 2);
+    c.fillStyle = th.hand; c.fill();
+    c.strokeStyle = '#7a4a00'; c.lineWidth = 2; c.stroke();
+    c.restore();
+  }
+
+  function drawHand(c, x, y, ang, th) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(ang);
+    c.fillStyle = th.hand;
+    c.strokeStyle = 'rgba(12,12,28,0.65)';
+    c.lineWidth = 2.2;
+    for (const off of [-0.62, 0, 0.62]) {
+      c.beginPath();
+      c.arc(Math.cos(off) * 12, Math.sin(off) * 12, 4.6, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+    }
+    c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2);
+    c.fill(); c.stroke();
+    c.beginPath(); c.arc(-2, -3, 4, 0, Math.PI * 2);
+    c.fillStyle = th.handHi; c.fill();
+    c.restore();
+  }
+
+  function drawArm(c, th) {
+    const a = state.arm, pts = a.pts;
+    if (pts.length < 2) return;
+    const path = [];
+    let acc = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (i > 0) acc += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+      let ox = 0, oy = 0;
+      if (i > 0 && i < pts.length - 1 && acc > 16) {
+        const prev = pts[i - 1], next = pts[i + 1];
+        const dx = next.x - prev.x, dy = next.y - prev.y;
+        const dl = Math.hypot(dx, dy) || 1;
+        const w = Math.sin(acc * 0.055 - state.t * 9) * 1.8 * Math.min(1, acc / 70);
+        ox = (-dy / dl) * w; oy = (dx / dl) * w;
+      }
+      path.push({ x: p.x + ox, y: p.y + oy });
+    }
+    c.save();
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    const trace = function () {
+      c.beginPath(); c.moveTo(path[0].x, path[0].y);
+      for (let i = 1; i < path.length; i++) c.lineTo(path[i].x, path[i].y);
+    };
+    if (state.phase === 'playing' && state.maxPulse > 0) {
+      trace(); c.strokeStyle = 'rgba(255,95,115,0.45)'; c.lineWidth = 20; c.stroke();
+    }
+    trace(); c.strokeStyle = 'rgba(10,10,25,0.55)'; c.lineWidth = 16; c.stroke();
+    trace(); c.strokeStyle = th.hand; c.lineWidth = 11; c.stroke();
+    trace(); c.strokeStyle = th.handHi; c.lineWidth = 3.6; c.globalAlpha = 0.75; c.stroke(); c.globalAlpha = 1;
+    c.restore();
+    const tip = pts[pts.length - 1];
+    const back = pts[Math.max(0, pts.length - 9)];
+    const ang = Math.atan2(tip.y - back.y, tip.x - back.x);
+    drawHand(c, tip.x, tip.y, ang, th);
+  }
+
+  function drawParticles(c) {
+    for (const p of state.particles) {
+      const al = clamp(p.life / 0.45, 0, 1);
+      c.save();
+      c.globalAlpha = al;
+      c.fillStyle = p.color;
+      c.translate(p.x, p.y);
+      c.rotate(p.rot);
+      if (p.rect) c.fillRect(-p.size, -p.size * 0.6, p.size * 2, p.size * 1.2);
+      else { c.beginPath(); c.arc(0, 0, p.size * 0.7, 0, Math.PI * 2); c.fill(); }
+      c.restore();
+    }
+  }
+  function drawPopups(c) {
+    for (const q of state.popups) {
+      const al = clamp(q.life / 0.55, 0, 1);
+      c.save();
+      c.globalAlpha = al;
+      c.font = '800 15px "Segoe UI", system-ui, Arial, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 4; c.strokeStyle = 'rgba(8,10,20,0.85)';
+      c.strokeText(q.text, q.x, q.y);
+      c.fillStyle = q.color;
+      c.fillText(q.text, q.x, q.y);
+      c.restore();
+    }
+  }
+
+  function drawHint(c, th, L) {
+    const txt = AR ? (L.n === 1 ? 'اسحب في أي مكان لتمديد ذراعك  ·  التقط المفتاح ثم المس الباب' : 'المفاتيح تفتح الباب  ·  أفلت لسحب ذراعك') : (L.n === 1 ? 'DRAG anywhere to stretch your hand  ·  grab the key, then touch the door' : 'Keys unlock the door  ·  release to pull your hand back');
+    c.save();
+    c.font = '700 11px "Segoe UI", system-ui, Arial, sans-serif';
+    const tw = c.measureText(txt).width;
+    const bw = tw + 34, bx = RW / 2 - bw / 2, by = RH - 54;
+    roundRect(c, bx, by, bw, 28, 14);
+    c.fillStyle = 'rgba(7,9,18,0.78)'; c.fill();
+    c.strokeStyle = hexA(th.accent, 0.35); c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = '#dfe5ff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(txt, RW / 2, by + 14.5);
+    c.restore();
+  }
+
+  function render() {
+    const L = state.level;
+    if (!L) return;
+    const th = THEMES[L.theme];
+    const c = ctx;
+    c.setTransform(PX, 0, 0, PX, 0, 0);
+    let sx = 0, sy = 0;
+    if (state.shake > 0.15) { sx = (Math.random() - 0.5) * state.shake; sy = (Math.random() - 0.5) * state.shake; }
+    // background covers the whole view, margins included
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, th.bgTop); g.addColorStop(1, th.bgBot);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const rg = c.createRadialGradient(W * 0.5, H * 0.32, 40, W * 0.5, H * 0.32, Math.max(W, H) * 0.75);
+    rg.addColorStop(0, hexA(th.glow, 0.15)); rg.addColorStop(1, hexA(th.glow, 0));
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    // grid
+    c.strokeStyle = th.grid; c.lineWidth = 1;
+    c.beginPath();
+    for (let x = 0; x <= W; x += 60) { c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, H); }
+    for (let y = 0; y <= H; y += 60) { c.moveTo(0, y + 0.5); c.lineTo(W, y + 0.5); }
+    c.stroke();
+    // giant room number behind the room
+    c.save();
+    c.font = '900 300px "Arial Black", Impact, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = th.num;
+    c.fillText(String(L.n), W * 0.5, H * 0.53);
+    c.restore();
+    c.save();
+    c.translate(OX + sx, OY + sy);
+    drawMotes(c, th);
+
+    // max reach ring
+    const an = L.anchor;
+    const dragging = state.arm.pts.length > 1;
+    c.save();
+    c.beginPath(); c.arc(an.x, an.y, L.maxLen, 0, Math.PI * 2);
+    c.setLineDash([3, 11]); c.lineWidth = 1.5;
+    c.strokeStyle = state.maxPulse > 0 ? 'rgba(255,95,115,' + (0.45 + state.maxPulse * 0.4) + ')' : hexA(th.accent, dragging ? 0.3 : 0.13);
+    c.stroke();
+    c.setLineDash([]);
+    c.restore();
+
+    // button -> gate dotted connectors
+    for (const b of state.buttons) {
+      if (b.gate < 0 || b.gate >= L.gates.length) continue;
+      const gt = L.gates[b.gate];
+      c.save();
+      c.setLineDash([3, 8]);
+      c.strokeStyle = hexA(th.accent, b.pressed ? 0.34 : 0.14);
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(b.x, b.y);
+      c.lineTo(gt.x + gt.w / 2, gt.y + gt.h / 2);
+      c.stroke();
+      c.restore();
+    }
+
+    // walls
+    for (let i = 0; i < L.walls.length; i++) {
+      const w = L.walls[i];
+      const border = i < 4;
+      drawWall(c, w, th, border);
+    }
+    // gates
+    for (let i = 0; i < L.gates.length; i++) drawGate(c, L.gates[i], state.gateAnim[i], th);
+    // door
+    drawDoor(c, L, th);
+    // buttons
+    for (const b of state.buttons) drawButton(c, b, th);
+    // hazards
+    for (const h of L.hazards) drawHazard(c, h, th);
+    // keys
+    for (const k of state.keys) drawKey(c, k);
+    // hero + arm
+    drawHero(c, th);
+    drawArm(c, th);
+    // particles & popups
+    drawParticles(c);
+    drawPopups(c);
+    if (state.hintT > 0 && state.phase === 'playing') drawHint(c, th, L);
+    if (state.flash > 0.01) { c.fillStyle = 'rgba(255,60,90,' + (state.flash * 0.3) + ')'; c.fillRect(-OX - 24, -OY - 24, W + 48, H + 48); }
+    c.restore();
+    // vignette across the full view
+    const v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.38, W / 2, H / 2, Math.max(W, H) * 0.72);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)');
+    c.fillStyle = v; c.fillRect(0, 0, W, H);
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Main loop + boot
+   * ------------------------------------------------------------------ */
+
+  let lastT = performance.now();
+  function frame(now) {
+    let dt = (now - lastT) / 1000;
+    lastT = now;
+    dt = Math.min(dt, 1 / 30);
+    state.t += dt;
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  if (DEBUG) {
+    window.__rg = {
+      state: state, ROOMS: RM, THEMES: THEMES,
+      start: startLevel, retry: retryRoom, menu: showStart, toLogical: toLogical,
+      fullscreen: toggleFullscreen,
+    };
+  }
+
+  if (AR) {
+    try {
+      const ks = document.querySelectorAll('.hud-right .k');
+      if (ks[0]) ks[0].textContent = 'المفاتيح';
+      if (ks[1]) ks[1].textContent = 'المحاولات';
+      if (ks[2]) ks[2].textContent = 'الزمن';
+      const gt = document.querySelector('.gate-title'), gs = document.querySelector('.gate-sub');
+      if (gt) gt.textContent = 'أدر هاتفك';
+      if (gs) gs.textContent = 'لعبة روبَر غراب تُلعب بالوضع الأفقي.';
+    } catch (e) {}
+  }
+  setMuteIcon();
+  setFsIcon();
+  showStart();
+  requestAnimationFrame(frame);
+})();
+
+/* Ask the arcade page for full screen on the first touch (same-origin). */
+(function () {
+  try {
+    if (window.parent && window.parent !== window && screen.width < 1100) {
+      var once = function () {
+        window.removeEventListener('pointerdown', once, true);
+        try { if (window.parent.arcadeFs) window.parent.arcadeFs(); } catch (e) {}
+      };
+      window.addEventListener('pointerdown', once, true);
+    }
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

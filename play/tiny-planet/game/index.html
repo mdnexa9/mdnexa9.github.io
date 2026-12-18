@@ -46,7 +46,7 @@ canvas{display:block;width:100%;height:100%}
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const cv=$('c'),ctx=cv.getContext('2d'),ui=$('ui'),bn=$('banner');
+const cv=$('c'),ctx=cv.getContext('2d',{desynchronized:true}),ui=$('ui'),bn=$('banner');
 
 /* Language: Arabic when the arcade page is Arabic or ?lang=ar. */
 const LANG=(()=>{try{const q=new URLSearchParams(location.search);if(q.get('lang'))return q.get('lang')==='ar'?'ar':'en';if(window.parent!==window&&window.parent.document.documentElement.lang)return window.parent.document.documentElement.lang.indexOf('ar')===0?'ar':'en';}catch(e){}return (navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en';})();
@@ -78,8 +78,9 @@ const keys={};
 try{best=+localStorage.getItem('tp3d_best')||0}catch(e){}
 $('bs').textContent=best;
 
+const HD=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2)*qd;W=window.innerWidth;H=window.innerHeight;
+  DPR=Math.min(window.devicePixelRatio||1,HD?1.5:2)*qd;W=window.innerWidth;H=window.innerHeight;
   cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
   Rpx=Math.min(W*.46,H*.36);F=Rpx*Math.sqrt(D*D-1);cx=W/2;cy=H*(W<H?.44:.47);
   stars=[];for(let i=0;i<90;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.5+.3,Math.random()*6]);

@@ -545,7 +545,7 @@ html,body{height:100%;overflow:hidden}
 body{padding:0!important;display:block!important;min-height:0;background:#04040c!important}
 .app{position:relative;width:100vw!important;height:100vh;height:100dvh!important;max-width:none!important;padding:0!important;margin:0!important;display:block!important}
 .frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:#04040c!important}
-#game{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh * 16 / 9));width:min(100vw,calc(100dvh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));height:min(100dvh,calc(100vw * 9 / 16));touch-action:none}
+#game{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(100vh * 16 / 9));width:max(100vw,calc(100dvh * 16 / 9));height:max(100vh,calc(100vw * 9 / 16));height:max(100dvh,calc(100vw * 9 / 16));touch-action:none}
 .hud{padding:max(10px,env(safe-area-inset-top)) 12px 26px}
 .foot,.rotate-gate{display:none!important}
 @media (pointer:coarse){
@@ -1175,7 +1175,8 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
 
   let qScale = 1;
   function fitCanvas() {
-    const dprCap = Math.min(window.devicePixelRatio || 1, 2);
+    const coarse = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const dprCap = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
     const frameEl = document.querySelector('.frame');
     const rect = canvas.getBoundingClientRect();
     const dispW = rect.width || frameEl.clientWidth || W;
@@ -1508,6 +1509,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     const key = btn.getAttribute('data-key');
     const press = (e) => {
       e.preventDefault();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
       audio();
       if (state.phase === 'dying') { respawn(); return; }
       if (key === 'jump') {

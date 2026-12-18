@@ -38,6 +38,7 @@ PLAY_CSS = css_from('play/shapez/play/index.html') + """
 
 PLAY_EXTRA = """
 /* arcade-full: the game owns the whole window */
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
 .playbody{height:100dvh;height:100svh;overflow:hidden;background:#04040c}
 .pshell{position:relative;flex:1 1 auto;min-height:0;padding:0;gap:0;display:block;background:#04040c}
 .pstage.bx{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;overflow:hidden}

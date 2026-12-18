@@ -559,32 +559,6 @@
   "own": true
  },
  {
-  "title": "Beatline",
-  "slug": "beatline",
-  "url": "/play/beatline/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "rhythm",
-  "score": 4.8,
-  "blurb": "A four-lane rhythm game where the chart is the melody: three tracks, two difficulties, and music synthesised as you play.",
-  "own": true
- },
- {
-  "title": "Gloam",
-  "slug": "gloam",
-  "url": "/play/gloam/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "stealth",
-  "score": 4.8,
-  "blurb": "A top-down stealth game where lantern light stops at walls and shrinks in shadow: three floors, two sigils, one door.",
-  "own": true
- },
- {
   "title": "Vellum",
   "slug": "vellum",
   "url": "/play/vellum/",
@@ -634,32 +608,6 @@
   "category": "idle",
   "score": 4.7,
   "blurb": "An idle game with eight machines, a tap upgrade and ore that keeps arriving while the page is closed.",
-  "own": true
- },
- {
-  "title": "Rampart",
-  "slug": "rampart",
-  "url": "/play/rampart/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "tower",
-  "score": 4.8,
-  "blurb": "Tower defence on one fixed road: twelve waves, three towers, two upgrades each and a boss with four thousand hit points.",
-  "own": true
- },
- {
-  "title": "Inklands",
-  "slug": "inklands",
-  "url": "/play/inklands/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "territory",
-  "score": 4.8,
-  "blurb": "Claim the map against three bots: close a loop of ink and the ground inside it is yours, but any line you touch bursts you.",
   "own": true
  },
  {
@@ -871,19 +819,6 @@
   "own": false
  },
  {
-  "title": "Prism Reaper",
-  "slug": "prism-reaper",
-  "url": "/play/prism-reaper/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "shooter",
-  "score": 4.9,
-  "blurb": "A 2026 auto-aim arena shooter: steer, dash and fill the prism to wipe a wave. Endless, one thumb, no install.",
-  "own": true
- },
- {
   "title": "Orbit Hook",
   "slug": "orbit-hook",
   "url": "/play/orbit-hook/",
@@ -959,6 +894,19 @@
   "category": "puzzle",
   "score": 4.7,
   "blurb": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
+  "own": true
+ },
+ {
+  "title": "Rubber Grab",
+  "slug": "rubber-grab",
+  "url": "/play/rubber-grab/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A stretchy-arm puzzle platformer with 100 rooms: fling your rubber hand to grab keys, hit switches and reach the door without touching the spikes.",
   "own": true
  }
 ]

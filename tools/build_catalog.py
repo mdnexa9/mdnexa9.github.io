@@ -21,7 +21,8 @@ BASE = "https://mdnexa.online"
 # Games retired from the arcade (see arcade_games/retire.py). They are dropped
 # here as well so play/games.json — which the index and the Arabic build read —
 # never lists a game that has no page any more.
-RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree', 'night-circuit'}
+RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree', 'night-circuit',
+           'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands'}
 
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),
@@ -79,6 +80,7 @@ ALIASES = {
     "level-liar": "level devil trap troll liar fake floor 100 rooms trap",
     "echo-survivors": "echo survivors survival neon arena shooter auto fire swarm",
     "echo-cosmos": "echo cosmos planet merge suika drop jar sun",
+    "rubber-grab": "rubber grab stretchy arm elastic hand grab key 100 rooms",
 }
 
 

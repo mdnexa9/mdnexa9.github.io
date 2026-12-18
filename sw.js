@@ -15,7 +15,7 @@
  */
 'use strict';
 
-var VERSION = 'mdn-arcade-v1';
+var VERSION = 'mdn-arcade-v2';
 var SHELL = 'mdn-shell-' + VERSION;
 var RUNTIME = 'mdn-runtime-' + VERSION;
 var OFFLINE_URL = '/offline/';
@@ -116,6 +116,20 @@ self.addEventListener('fetch', function (event) {
         }).then(function (hit) {
           return hit || new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
         });
+      })
+    );
+    return;
+  }
+
+  // Shared arcade scripts: newest copy first, so a fix lands on the next
+  // load instead of one visit later; saved copy when the network is gone.
+  if (/^\/play\/[^/]+\.js$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request).then(function (res) {
+        cachePut(SHELL, request, res.clone());
+        return res;
+      }).catch(function () {
+        return caches.match(request).then(function (hit) { return hit || caches.match('/offline/'); });
       })
     );
     return;

@@ -72,6 +72,7 @@ h1 span{{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .week-rows{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}}
 .wrow{{display:flex;align-items:center;gap:10px;border:1px solid rgba(27,34,54,.9);border-radius:12px;padding:8px 11px;background:#0b0f1c;font-size:13.5px}}
 .wrow .m{{font-size:15px;width:20px;text-align:center}}
+.wrow .av{{width:26px;height:26px;border-radius:50%;flex:0 0 auto;background:#131a2e}}
 .wrow .nm{{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .wrow .pt{{margin-inline-start:auto;color:#8ef0c0;font-variant-numeric:tabular-nums;font-weight:650}}
 .week .empty{{margin:0;color:#7c87a4;font-size:13px}}

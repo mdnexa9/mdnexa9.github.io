@@ -81,7 +81,9 @@
     if (score === lastScore && now - lastAt < 2500) return;
     lastScore = score; lastAt = now;
 
-    try { if (W.MDNPoints) W.MDNPoints.award(slug, score); } catch (e) {}
+    var xpRes = null;
+    try { if (W.MDNPoints) xpRes = W.MDNPoints.award(slug, score); } catch (e) {}
+    if (xpRes && xpRes.xp && W.MDNPoints && W.MDNPoints.fx) { try { W.MDNPoints.fx(xpRes); } catch (e) {} }
     try { if (W.MDNAnalytics) W.MDNAnalytics.event('game_score', { slug: slug, score: score }); } catch (e) {}
 
     var ar = isAr();
@@ -128,6 +130,14 @@
     handle(d.score, d.game);
   }
   W.addEventListener('message', onMessage);
+
+  // Opening a game gives its small daily play bonus once.
+  try {
+    var s0 = slugOf();
+    if (s0 && W.MDNPoints && typeof W.MDNPoints.play === 'function') {
+      setTimeout(function () { try { W.MDNPoints.play(s0); } catch (e) {} }, 1500);
+    }
+  } catch (e) {}
 
   W.MDNBridge = { score: handle, slug: slugOf };
 })();

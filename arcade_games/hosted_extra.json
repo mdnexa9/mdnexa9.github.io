@@ -759,5 +759,86 @@
     "Pipeworks 3D"
    ]
   ]
+ },
+ {
+  "slug": "rubber-grab",
+  "ld_genre": [
+   "Puzzle",
+   "Platformer",
+   "Arcade"
+  ],
+  "title": "Rubber Grab",
+  "meta_title": "Rubber Grab — 100 stretchy rooms in the browser | MD Nexa",
+  "desc": "Rubber Grab is a free puzzle platformer made by MD Nexa with 100 rooms. Drag to stretch your rubber arm, grab the keys, press the switches and reach the door without touching the spikes. One finger, phone or desktop, no install.",
+  "og_title": "Rubber Grab — stretch, grab the key, do not touch the spikes",
+  "og_desc": "A 100-room stretchy-arm puzzle game. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - 100 rooms - drag with one finger",
+  "tagline": "Your arm is a rubber band. Stretch it across the room, grab what you need, and let go before the sharp things find it.",
+  "about": "Rubber Grab is a puzzle platformer built around one silly, clever toy: a stretchy rubber arm. Drag anywhere on the screen and the hand shoots out from the hero, bends around walls and grabs whatever it touches first — a key, a switch, a lever. Let go and the arm snaps back, pulling the hero or the object with it. The first rooms ask you to reach a key across a gap; later rooms add spikes, moving gates, crates and switches that only open while you hold them.\n\nThere are 100 rooms across five worlds, each with a new theme and a new trick to learn. Every room keeps your best time, lets you retry in one tap and shows how many fails it took. The game is our own code, drawn in one canvas with synthesised sound: nothing is loaded from another server, and it runs at full screen on a phone with one thumb. It is the newest game in our arcade, and the fastest to pick up.",
+  "meta": [
+   "Puzzle",
+   "1 player",
+   "100 rooms",
+   "One finger"
+  ],
+  "accent": "#ff4d6d",
+  "accent2": "#221a3f",
+  "controls": "Drag anywhere to stretch the arm, release to snap back; keyboard: WASD or arrows, R restarts the room, M mutes",
+  "own_tag": "New - made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/rubber-grab/",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A stretchy-arm puzzle platformer with 100 rooms: fling your rubber hand to grab keys, hit switches and reach the door without touching the spikes.",
+  "howto": [
+   "<b>Stretch the arm.</b> Press and drag anywhere on the screen. The hand shoots toward your finger, bends around walls and grabs the first thing it touches.",
+   "<b>Let go to snap back.</b> Releasing the pointer pulls the hand home. Use that to grab keys out of reach, flick switches and pull the hero past gaps.",
+   "<b>Avoid the sharp edges.</b> Spikes and blades burst the hand and cost a life. A fail sends you back to the start of the room in one second.",
+   "<b>Take your time.</b> Each room is a small puzzle, not a race. The game remembers your best time, and you can jump to any room you have reached."
+  ],
+  "tips": [
+   "The arm can bend around a corner: aim past the wall edge, not at the key itself.",
+   "Buttons and gates only stay open while the hand holds them — stretch, press, then move fast.",
+   "A short snap is faster than a long drag when the key is close to a spike.",
+   "Stuck? Go back to the room list and skip a room. You can return to it later."
+  ],
+  "faq": [
+   [
+    "Is Rubber Grab free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid room."
+   ],
+   [
+    "How many rooms are there?",
+    "100 rooms across five worlds. Each world adds a new hazard or trick, from spikes and moving gates to switches and crates."
+   ],
+   [
+    "How do I play on a phone?",
+    "Hold your thumb anywhere on the screen and drag to aim the hand. Let go to pull it back. Play in landscape for the biggest view."
+   ],
+   [
+    "Who made Rubber Grab?",
+    "It is our own game: code, rooms, art and sound are made by MD Nexa for this arcade."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/level-liar/",
+    "Level Liar"
+   ],
+   [
+    "/play/tiny-planet/",
+    "Tiny Planet"
+   ],
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/echo-survivors/",
+    "ECHO: Survivors"
+   ]
+  ]
  }
 ]

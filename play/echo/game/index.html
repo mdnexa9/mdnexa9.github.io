@@ -61,7 +61,7 @@ c=WC*(g+.22)*(.5+.5*sin(vW.x*5.+uT*2.)*sin(vW.z*5.-uT*1.7));
 vec4 tx=texture2D(uTex,vUv);if(tx.a<.15)discard;c=tx.rgb*(g*1.8+.03);
 #endif
 gl_FragColor=vec4(c,1.);}`});
-const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,(innerWidth<900||(window.matchMedia&&matchMedia('(pointer:coarse)').matches))?1.25:2));
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(75,1,.05,80);C.rotation.order='YXZ';
 function rs(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
 const im=new THREE.InstancedMesh(new THREE.BoxGeometry(2,3,2),mat,G*G),m4=new THREE.Matrix4();im.frustumCulled=false;S.add(im);

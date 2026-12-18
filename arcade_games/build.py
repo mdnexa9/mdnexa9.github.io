@@ -531,7 +531,7 @@ setTimeout(off,25000);}})();</script>
       setTimeout(function(){{busy=false;}},2000);
     }};
     new MutationObserver(grant).observe(ov,{{attributes:true,attributeFilter:['class']}});
-    setTimeout(function(){{if(window.MDNPoints)MDNPoints.play('{slug}');}},90000);
+    setTimeout(function(){{if(window.MDNPoints)MDNPoints.play('{slug}');}},1500);
   }}
 }})();
 </script>

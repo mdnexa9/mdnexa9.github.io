@@ -123,12 +123,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mdnexa.online/ar/play/beatline/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mdnexa.online/ar/play/brick-breaker/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -195,12 +189,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mdnexa.online/ar/play/gloam/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mdnexa.online/ar/play/gravity-well/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -232,12 +220,6 @@
   </url>
   <url>
     <loc>https://mdnexa.online/ar/play/idle-games/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/inklands/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -382,12 +364,6 @@
   </url>
   <url>
     <loc>https://mdnexa.online/ar/play/rainline/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/ar/play/rampart/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1113,14 +1089,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/baron/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/beatline/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/beatline/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/beatline/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/brick-breaker/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1209,14 +1177,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/foundry/"/>
   </url>
   <url>
-    <loc>https://mdnexa.online/play/gloam/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/gloam/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/gloam/"/>
-  </url>
-  <url>
     <loc>https://mdnexa.online/play/gravity-well/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1263,14 +1223,6 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/idle-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/idle-games/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/inklands/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/inklands/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/inklands/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/kalima/</loc>
@@ -1479,14 +1431,6 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/rainline/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/rainline/"/>
-  </url>
-  <url>
-    <loc>https://mdnexa.online/play/rampart/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/rampart/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/rampart/"/>
   </url>
   <url>
     <loc>https://mdnexa.online/play/regolith/</loc>

@@ -31,7 +31,7 @@ p{max-width:460px;line-height:1.5;margin:6px 0;color:#a9c4e0}.s{font-size:12px;o
 <div id="hud"><div id="xp"><div id="xpf"></div></div><div id="hp"><div id="hpf"></div></div><div id="tm">0:00</div><div id="st"></div><div id="bb"><div id="bbf"></div></div><button type="button" class="ib" id="pz" onclick="tpause()" aria-label="Pause" title="Pause (P)">II</button><button type="button" class="ib" id="sd" onclick="tmute()" aria-label="Sound" title="Sound">♪</button></div>
 <div id="bn"></div><button type="button" id="pb" onclick="pulse()" aria-label="Sonar pulse">PULSE</button><div id="ov"></div>
 <script>
-const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),TAU=Math.PI*2,R=Math.random,fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
+const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d',{desynchronized:true}),TAU=Math.PI*2,R=Math.random,fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
 /* Language: Arabic when the arcade page is Arabic or ?lang=ar. */
 const LANG=(()=>{try{const q=new URLSearchParams(location.search);if(q.get('lang'))return q.get('lang')==='ar'?'ar':'en';if(window.parent!==window&&window.parent.document.documentElement.lang)return window.parent.document.documentElement.lang.indexOf('ar')===0?'ar':'en';}catch(e){}return (navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en';})();
 const AR=LANG==='ar';
@@ -39,7 +39,8 @@ const T=(en,ar)=>AR?ar:en;
 function mdnScore(n){try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'mdn:score',score:n,game:'echo-survivors'},'*');}catch(e){}}
 if(AR){document.documentElement.lang='ar';document.documentElement.dir='rtl';try{$('pb').textContent='نبضة';$('pz').setAttribute('aria-label','إيقاف مؤقت');$('sd').setAttribute('aria-label','الصوت');}catch(e){}}
 let lowq=0,fa=.016,W,H,D=1,Z=1,G=null,run=false,pause=false,seed=1,AC,mg,nt=0,stp=0,jx=0,jy=0,tj=null,shake=0,bgT=0,prev=performance.now()/1000,kt=0;const K={};
-function rs(){D=Math.min(window.devicePixelRatio||1,lowq?1.25:2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';Z=Math.max(.7,Math.min(W,H)/620)}addEventListener('resize',rs);rs();
+const HD=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function rs(){D=Math.min(window.devicePixelRatio||1,lowq?1.25:(HD?1.5:2));W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';Z=Math.max(.7,Math.min(W,H)/620)}addEventListener('resize',rs);rs();
 let SV={gold:0,best:0,mute:0,m:{hp:0,dmg:0,spd:0},daily:{}};try{Object.assign(SV,JSON.parse(localStorage.getItem('echoSV2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('echoSV2',JSON.stringify(SV))}catch(e){}},today=new Date().toISOString().slice(0,10);
 function rnd(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
@@ -164,11 +165,11 @@ if(g.sh>0){x.strokeStyle='rgba(90,200,255,'+(.5+.4*Math.sin(g.t*10))+')';x.lineW
 if(g.pcd<=0){x.strokeStyle='rgba(94,240,255,.35)';x.lineWidth=2;x.beginPath();x.arc(g.px,g.py,22+Math.sin(g.t*6)*2,0,TAU);x.stroke()}
 x.font='bold 15px system-ui';x.textAlign='center';for(const t of g.tx){x.globalAlpha=Math.min(1,t.t*3);x.fillStyle='#fff';x.fillText(t.s,t.x,t.y)}x.globalAlpha=1;
 x.restore();arrows();if(g.hurt>0){const hv=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);hv.addColorStop(0,'rgba(255,0,60,0)');hv.addColorStop(1,'rgba(255,0,60,'+Math.min(.6,g.hurt*1.6)+')');x.fillStyle=hv;x.fillRect(0,0,W,H)}
-if(tj){x.strokeStyle='rgba(150,230,255,.45)';x.lineWidth=2;x.beginPath();x.arc(tj.x,tj.y,50,0,TAU);x.stroke();x.fillStyle='rgba(150,230,255,.35)';x.beginPath();x.arc(tj.x+jx*50,tj.y+jy*50,22,0,TAU);x.fill()}}
+if(tj){x.strokeStyle='rgba(150,230,255,.45)';x.lineWidth=2;x.beginPath();x.arc(tj.x,tj.y,56,0,TAU);x.stroke();x.fillStyle='rgba(150,230,255,.35)';x.beginPath();x.arc(tj.x+jx*56,tj.y+jy*56,22,0,TAU);x.fill()}}
 addEventListener('keydown',e=>{K[e.code]=1;if(e.code=='Space'){e.preventDefault();pulse()}if(e.code=='KeyP'||e.code=='Escape')tpause()});addEventListener('keyup',e=>K[e.code]=0);
 const cl=v=>Math.max(-1,Math.min(1,v));
 addEventListener('pointerdown',e=>{aud();const t=e.target;if(!run||pause||tj||(t&&(t.id=='pb'||t.id=='pz'||t.id=='sd')))return;tj={id:e.pointerId,x:e.clientX,y:e.clientY}});
-addEventListener('pointermove',e=>{if(tj&&e.pointerId==tj.id){jx=cl((e.clientX-tj.x)/50);jy=cl((e.clientY-tj.y)/50)}});
+addEventListener('pointermove',e=>{if(tj&&e.pointerId==tj.id){const dx=(e.clientX-tj.x)/56,dy=(e.clientY-tj.y)/56,m=Math.hypot(dx,dy);if(m<.12){jx=jy=0}else{const k=Math.min(1,(m-.12)/.88)/m;jx=dx*k;jy=dy*k}}});
 const up=e=>{if(tj&&e.pointerId==tj.id){tj=null;jx=jy=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('contextmenu',e=>e.preventDefault());if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!pause)tpause()});
 function loop(){requestAnimationFrame(loop);const n=performance.now()/1000,dt=Math.min(.05,n-prev);prev=n;fa=fa*.95+dt*.05;if(!lowq&&bgT>4&&fa>.03){lowq=1;try{rs()}catch(e){}}bgT+=dt;shake*=.88;if(run&&!pause)upd(dt);draw()}
