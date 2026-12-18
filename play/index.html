@@ -383,6 +383,11 @@ footer a{color:#a8b8ff}
  .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.7}
  footer{margin-top:22px;font-size:13.5px;line-height:1.8}
 }
+/* Install button in the hero: same shape as the links next to it. */
+.hero .cta button{font:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03)}
+.hero .cta button:hover{border-color:#8fa0ff;color:#fff}
+.hero .cta button[hidden]{display:none}
+@media(max-width:760px){.hero .cta button{padding:10px 16px;font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 <script src="/play/api.js"></script>
@@ -403,7 +408,7 @@ footer a{color:#a8b8ff}
 <p class="hero-sub">41 made by MD Nexa · 33 open-source games we host · one tab, nothing to install.</p>
 </div>
 </div>
-<div class="cta"><a class="go" href="#our-games">Play something now</a><a class="alt" href="#hosted-games">Open-source games</a><a class="rand" href="#games" id="random-game">Surprise me</a></div>
+<div class="cta"><a class="go" href="#our-games">Play something now</a><a class="alt" href="#hosted-games">Open-source games</a><a class="rand" href="#games" id="random-game">Surprise me</a><button class="alt" type="button" data-install-arcade hidden>Install arcade</button></div>
 </div>
 <span class="hero-url" aria-hidden="true">mdnexa.online/play</span>
 </header>
@@ -448,6 +453,7 @@ footer a{color:#a8b8ff}
 <div class="search"><input id="q" type="search" placeholder="Search 74 games — name, genre, author, Arabic words…" aria-label="Search the arcade" autocomplete="off"><span class="count" id="count" role="status" aria-live="polite">74 games</span></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by genre">
 <button class="chip" data-cat="all" type="button" aria-pressed="true">All<b>74</b></button>
+<button class="chip" data-cat="own" type="button">Made by MD Nexa<b>41</b></button>
 <button class="chip" data-cat="action" type="button">Action & reflex<b>18</b></button><button class="chip" data-cat="shooter" type="button">Shooters<b>4</b></button><button class="chip" data-cat="platformer" type="button">Platformers<b>2</b></button><button class="chip" data-cat="racing" type="button">Racing<b>7</b></button><button class="chip" data-cat="horror" type="button">Horror<b>3</b></button><button class="chip" data-cat="puzzle" type="button">Puzzles<b>8</b></button><button class="chip" data-cat="strategy" type="button">Strategy & simulation<b>10</b></button><button class="chip" data-cat="match3" type="button">Match-3<b>1</b></button><button class="chip" data-cat="rhythm" type="button">Rhythm & music<b>1</b></button><button class="chip" data-cat="stealth" type="button">Stealth & tactics<b>1</b></button><button class="chip" data-cat="rpg" type="button">RPG & roguelike<b>4</b></button><button class="chip" data-cat="cards" type="button">Cards & board<b>4</b></button><button class="chip" data-cat="idle" type="button">Idle & clicker<b>3</b></button><button class="chip" data-cat="trivia" type="button">Trivia & quiz<b>1</b></button><button class="chip" data-cat="tower" type="button">Tower defence<b>1</b></button><button class="chip" data-cat="territory" type="button">Territory<b>1</b></button><button class="chip" data-cat="merge" type="button">Merge<b>1</b></button><button class="chip" data-cat="runner" type="button">Runners<b>1</b></button><button class="chip" data-cat="tycoon" type="button">Tycoons<b>1</b></button><button class="chip" data-cat="sports" type="button">Sports<b>2</b></button>
 </div>
 <div class="gl" aria-label="Browse by genre"><a href="/play/action-games/">Action & reflex <b>18</b></a><a href="/play/shooting-games/">Shooters <b>4</b></a><a href="/play/platform-games/">Platformers <b>2</b></a><a href="/play/racing-games/">Racing <b>7</b></a><a href="/play/horror-games/">Horror <b>3</b></a><a href="/play/puzzle-games/">Puzzles <b>8</b></a><a href="/play/strategy-games/">Strategy & simulation <b>10</b></a><a href="/play/match-3-games/">Match-3 <b>1</b></a><a href="/play/music-games/">Rhythm & music <b>1</b></a><a href="/play/stealth-games/">Stealth & tactics <b>1</b></a><a href="/play/rpg-games/">RPG & roguelike <b>4</b></a><a href="/play/card-games/">Cards & board <b>4</b></a><a href="/play/idle-games/">Idle & clicker <b>3</b></a><a href="/play/trivia-games/">Trivia & quiz <b>1</b></a><a href="/play/tower-defence-games/">Tower defence <b>1</b></a><a href="/play/territory-games/">Territory <b>1</b></a><a href="/play/merge-games/">Merge <b>1</b></a><a href="/play/runner-games/">Runners <b>1</b></a><a href="/play/tycoon-games/">Tycoons <b>1</b></a><a href="/play/sports-games/">Sports <b>2</b></a></div>
@@ -1106,6 +1112,8 @@ footer a{color:#a8b8ff}
 </footer>
 </main>
 <script src="/play/points.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 <script>
 (function(){
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
@@ -1129,13 +1137,13 @@ var HAY=cards.map(function(el){return norm(el.getAttribute('data-name')||'');});
 function render(){
   var t=norm(q.value),words=t?t.split(' ').filter(Boolean):[],n=0,near=[];
   cards.forEach(function(el,idx){
-    var okCat=(cat==='all'||el.getAttribute('data-cat')===cat);
+    var okCat=(cat==='all'||(cat==='own'?el.getAttribute('data-own')==='1':el.getAttribute('data-cat')===cat));
     var ok=okCat&&(!words.length||words.every(function(w){return HAY[idx].indexOf(w)>-1;}));
     el.hidden=!ok; if(ok)n++;
   });
   if(!n&&t){
     cards.forEach(function(el,idx){
-      if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
+      if(cat!=='all'&&(cat==='own'?el.getAttribute('data-own')!=='1':el.getAttribute('data-cat')!==cat))return;
       var sc=close(t,HAY[idx]);
       if(sc>=.45)near.push([sc,el]);
     });
@@ -1152,9 +1160,19 @@ function render(){
     empty.firstChild.nodeValue='Nothing matches that — try a shorter word, another genre or “All”.';
   }
   count.textContent=n+(n===1?' game':' games');
+  try{
+    var u=new URL(location.href);
+    if(q.value.trim())u.searchParams.set('q',q.value.trim());else u.searchParams.delete('q');
+    if(cat!=='all')u.searchParams.set('cat',cat);else u.searchParams.delete('cat');
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch(e){}
 }
 q.addEventListener('input',render);
 q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';render();}});
+document.addEventListener('keydown',function(e){
+  var tag=((document.activeElement||{}).tagName||'');
+  if(e.key==='/'&&document.activeElement!==q&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag)){e.preventDefault();q.focus();}
+});
 chips.forEach(function(c){c.addEventListener('click',function(){
   cat=c.getAttribute('data-cat');
   chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
@@ -1168,6 +1186,15 @@ if(rnd)rnd.addEventListener('click',function(e){
   var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');
   if(a)location.href=a.href;
 });
+try{
+  var sp=new URLSearchParams(location.search);
+  if(sp.get('q'))q.value=sp.get('q');
+  var pc=sp.get('cat');
+  if(pc&&chips.some(function(x){return x.getAttribute('data-cat')===pc;})){
+    cat=pc;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-cat')===pc?'true':'false');});
+  }
+}catch(e){}
 render();
 })();
 (function(){

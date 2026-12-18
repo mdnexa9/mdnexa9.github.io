@@ -13,7 +13,12 @@
  */
 
 const MAX_BODY = 2 * 1024;
-const ALLOWED_EVENTS = new Set(['page', 'buy_click']);
+const ALLOWED_EVENTS = new Set([
+  'page', 'buy_click',
+  // Arcade events (play/arcade-events.js, play/arcade-pwa.js, play/bridge.js).
+  'arcade_search', 'arcade_filter', 'arcade_install', 'arcade_offline',
+  'game_open', 'game_start', 'game_exit', 'game_score'
+]);
 
 function cors(origin, allowed) {
   const ok = allowed.includes(origin);

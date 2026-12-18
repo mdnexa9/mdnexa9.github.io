@@ -1,0 +1,105 @@
+/* MD Nexa arcade — what players do, in one small file.
+ *
+ * Load it on the arcade index and on every play page. It sends a few named
+ * events to the same counter that /assets/track.js already uses, and to the
+ * GTM dataLayer when present:
+ *
+ *   arcade_search   a search was typed        {q_len, results}
+ *   arcade_filter   a genre chip was pressed  {cat}
+ *   game_open       the play page was opened  {slug}
+ *   game_start      the game finished loading {slug, ms}
+ *   game_exit       the player left the game  {slug, seconds}
+ *   game_score      a game sent a score       {slug, score}
+ *   arcade_install  the install button        {how}
+ *   arcade_offline  the connection dropped    {state}
+ *
+ * No personal data. No query text: only its length and how many games it
+ * matched. The counter endpoint is the same worker as track.js builds.
+ */
+(function () {
+  'use strict';
+  var W = window, D = document;
+  if (W.MDNAnalytics) return;
+
+  function hitUrl() {
+    if (W.MDNEXA_HIT_URL) return W.MDNEXA_HIT_URL;
+    var meta = D.querySelector('meta[name="mdnexa-hit"]');
+    return (meta && meta.getAttribute('content')) || 'https://md-nexa-ndryar-preview.freebuff.site/api/hit';
+  }
+  function event(name, params) {
+    params = params || {};
+    try {
+      if (W.MDNEXA && typeof W.MDNEXA.track === 'function') W.MDNEXA.track(name, params);
+    } catch (e) {}
+    try {
+      var payload = JSON.stringify({ e: name, p: location.pathname, d: params });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(hitUrl(), new Blob([payload], { type: 'text/plain' }));
+      } else {
+        fetch(hitUrl(), { method: 'POST', body: payload, keepalive: true, headers: { 'content-type': 'text/plain' } }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function slugOf() {
+    var m = /^\/play\/([a-z0-9][a-z0-9-]*)\/play\/?/.exec(location.pathname);
+    return m ? m[1] : '';
+  }
+
+  function hookIndex() {
+    var q = D.getElementById('q');
+    var chips = [].slice.call(D.querySelectorAll('.chip'));
+    if (!q && !chips.length) return;
+    var timer = null, lastQ = '';
+    function results() {
+      var n = D.querySelectorAll('.card:not([hidden])').length;
+      return n;
+    }
+    function pushSearch() {
+      var v = String(q && q.value || '').trim();
+      if (v === lastQ) return;
+      lastQ = v;
+      event('arcade_search', { q_len: v.length, results: results() });
+    }
+    if (q) {
+      q.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(pushSearch, 900);
+      });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        event('arcade_filter', { cat: String(c.getAttribute('data-cat') || c.getAttribute('data-own') || '') });
+      });
+    });
+  }
+
+  function hookPlay() {
+    var slug = slugOf();
+    if (!slug) return;
+    var opened = Date.now(), loadAt = 0, closed = false;
+    event('game_open', { slug: slug });
+    var frame = D.getElementById('frame') || D.querySelector('.pstage iframe');
+    if (frame) {
+      frame.addEventListener('load', function () {
+        if (!loadAt) loadAt = Date.now();
+        event('game_start', { slug: slug, ms: Math.max(0, loadAt - opened) });
+      });
+    }
+    function bye() {
+      if (closed) return;
+      closed = true;
+      event('game_exit', { slug: slug, seconds: Math.round((Date.now() - opened) / 1000) });
+    }
+    W.addEventListener('pagehide', bye);
+    D.addEventListener('visibilitychange', function () {
+      if (D.visibilityState === 'hidden') bye();
+    });
+  }
+
+  function start() { hookIndex(); hookPlay(); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  W.MDNAnalytics = { event: event };
+})();

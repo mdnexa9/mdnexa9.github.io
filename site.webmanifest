@@ -1,16 +1,24 @@
 {
-  "name": "MD Nexa",
+  "name": "MD Nexa Arcade",
   "short_name": "MD Nexa",
+  "description": "74 free browser games made by MD Nexa and open-source authors. No install, no account. Open the arcade, pick a game and play — works offline after the first visit.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/play/",
+  "scope": "/",
+  "id": "/play/",
   "icons": [
     {
       "src": "/assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/assets/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/assets/icon-512-rounded.png",
@@ -22,5 +30,29 @@
   "theme_color": "#05060c",
   "background_color": "#05060c",
   "display": "standalone",
-  "start_url": "/"
+  "orientation": "any",
+  "categories": ["games", "entertainment"],
+  "shortcuts": [
+    {
+      "name": "All games",
+      "short_name": "Arcade",
+      "description": "Open the arcade list",
+      "url": "/play/",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Our games",
+      "short_name": "Our games",
+      "description": "Games made by MD Nexa",
+      "url": "/play/#our-games",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Leaderboard",
+      "short_name": "Board",
+      "description": "This week's top players",
+      "url": "/play/leaderboard/",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
 }

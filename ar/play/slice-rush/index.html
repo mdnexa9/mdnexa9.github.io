@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/slice-rush/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#05060f">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="MD Nexa">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
@@ -350,6 +351,11 @@ footer a{color:#a8b8ff}
  .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.8}
  footer{margin-top:22px;font-size:13.5px}
 }
+/* Install button in the hero: same shape as the links next to it. */
+.hero .cta button{font:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03)}
+.hero .cta button:hover{border-color:#8fa0ff;color:#fff}
+.hero .cta button[hidden]{display:none}
+@media(max-width:760px){.hero .cta button{padding:10px 16px;font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"تقطيع سريع","alternateName":"Slice Rush","url":"https://mdnexa.online/ar/play/slice-rush/","description":"مرّر إصبعك عبر الفواكه المتطايرة، واصنع سلاسل من القطع، وأبعد النصل عن القنابل. كل سلسلة ترفع النقاط وكل قنبلة تنهيها.","inLanguage":"ar","genre":"أكشن وحركة","gamePlatform":["متصفح الويب","متصفح الجوال"],"applicationCategory":"Game","operatingSystem":"أي نظام","playMode":"SinglePlayer","author":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"publisher":{"@type":"Organization","name":"MD Nexa","url":"https://mdnexa.online/"},"image":"https://mdnexa.online/play/covers/slice-rush.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
@@ -394,5 +400,7 @@ footer a{color:#a8b8ff}
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/">الأركيد بالعربية</a> · <a href="/play/slice-rush/">Read this page in English</a></footer>
 </main>
 <script src="/play/points.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>

@@ -367,6 +367,18 @@ GAMES = [
     },
 ]
 
+# Guides written for our own games: slug -> (article path, link text).
+GUIDES = {
+    'level-liar': ('/articles/level-liar-trap-design/',
+                   'Read the design story: 100 rooms that lie and still play fair'),
+    'tiny-planet': ('/articles/tiny-planet-webgl-phone/',
+                    'Read how a whole 3D planet fits on one phone screen'),
+    'echo-survivors': ('/articles/own-games-arcade-guide/',
+                       'Read the guide to our own games'),
+    'echo-cosmos': ('/articles/own-games-arcade-guide/',
+                    'Read the guide to our own games'),
+}
+
 RELATED = {
     'shattered-pixel-dungeon': [('/play/slay-the-web/', 'Slay the Web'),
                                 ('/play/rpg-games/', 'RPG & roguelike games'),
@@ -466,6 +478,9 @@ def landing(g):
         % (href, href.strip('/').split('/')[-1], title) for href, title in RELATED[g['slug']]
         if not LIVE or href.strip('/').split('/')[-1] in LIVE)
     lds = '\n'.join('<script type="application/ld+json">%s</script>' % x for x in ld_json(g))
+    guide = GUIDES.get(g['slug'])
+    guide_html = ('<p class="guide-link" style="margin:14px 0 0"><a href="%s" style="color:var(--a);font-weight:650">%s →</a></p>'
+                  % guide) if guide else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -479,6 +494,7 @@ def landing(g):
 <link rel="alternate" hreflang="ar" href="{ORIGIN}/ar/play/{g['slug']}/">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta name="theme-color" content="#060511">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
 <meta property="og:title" content="{g['og_title']}">
@@ -541,6 +557,7 @@ def landing(g):
     <section class="panel">
       <h2>About the game</h2>
       <p>{g['about']}</p>
+      {guide_html}
       <h2 style="margin-top:22px">How to play {g['title']}?</h2>
       <ul>
         {howto}
@@ -596,6 +613,8 @@ def landing(g):
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>
 '''
@@ -613,6 +632,7 @@ def play(g):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
@@ -657,8 +677,13 @@ def play(g):
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
+<script src="/play/bridge.js" defer></script>
 <script>
 (function(){{
+  /* Arabic page: the game opens in Arabic too. */
+  try{{var qq=new URLSearchParams(location.search);if(qq.get('lang')==='ar'){{var fr=document.getElementById('frame');if(fr&&fr.getAttribute('src').indexOf('lang=')<0)fr.src=fr.getAttribute('src')+'&lang=ar';}}}}catch(e){{}}
   var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');
   var v=st.querySelector('.pload');
   var off=function(){{if(!v)return;v.classList.add('off');setTimeout(function(){{if(v.parentNode)v.parentNode.removeChild(v)}},400)}};

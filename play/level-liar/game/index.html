@@ -560,7 +560,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
   .pad-btn.jump.active,.pad-btn.jump:active{background:rgba(255,95,125,.85)!important}
 }
 </style>
-<script src="/assets/track.js" defer></script></head>
+</head>
 <body>
   <main class="app">
     <div class="frame">
@@ -1204,6 +1204,38 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     retryBtn: document.getElementById('retryBtn'),
     pad: document.getElementById('pad'),
   };
+
+  /* Language: Arabic when the arcade page is Arabic or ?lang=ar. */
+  const LANG = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get('lang')) return q.get('lang') === 'ar' ? 'ar' : 'en';
+      if (window.parent !== window && window.parent.document.documentElement.lang) {
+        return window.parent.document.documentElement.lang.indexOf('ar') === 0 ? 'ar' : 'en';
+      }
+    } catch (e) {}
+    return (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  })();
+  const AR = LANG === 'ar';
+  const T = (en, ar) => (AR ? ar : en);
+  function mdnScore(n) {
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'mdn:score', score: n, game: 'level-liar' }, '*'); } catch (e) {}
+  }
+  if (AR) {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    el.overlay.dir = 'rtl';
+    el.retryBtn.setAttribute('aria-label', 'إعادة هذه الغرفة');
+    el.retryBtn.title = 'إعادة هذه الغرفة (R)';
+    el.muteBtn.setAttribute('aria-label', 'الصوت');
+    const ks = document.querySelectorAll('.hud-right .stat .k');
+    if (ks[0]) ks[0].textContent = 'السقطات';
+    if (ks[1]) ks[1].textContent = 'الوقت';
+    document.querySelectorAll('#pad [data-key]').forEach((b) => {
+      const k = b.getAttribute('data-key');
+      b.setAttribute('aria-label', k === 'jump' ? 'قفز' : k === 'left' ? 'يسار' : 'يمين');
+    });
+  }
 
   /* ------------------------------------------------------------------ *
    *  State
@@ -2254,6 +2286,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
       state.best[state.levelIndex] = state.time;
       writeJSON(BEST_KEY, state.best);
     }
+    mdnScore(Object.keys(state.best).length);
     sfx.win();
   }
 
@@ -3438,8 +3471,8 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
   function updateHud() {
     if (state.phase === 'menu') return;
     const L = state.level;
-    el.hudLevel.textContent = 'LEVEL ' + L.n + ' · ' + L.name.toUpperCase();
-    el.hudHint.textContent = 'WORLD ' + (L.chapter + 1) + ' · ' + L.doorName;
+    el.hudLevel.textContent = T('LEVEL ', 'المستوى ') + L.n + ' · ' + L.name.toUpperCase();
+    el.hudHint.textContent = T('WORLD ', 'العالم ') + (L.chapter + 1) + ' · ' + L.doorName;
     el.hudDeaths.textContent = String(state.deaths);
     el.hudTime.textContent = fmt(state.time);
   }
@@ -3463,11 +3496,11 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     el.overlay.innerHTML =
       '<div class="panel">' +
         '<div class="credit" lang="ar" dir="rtl">العاب نيت بواسطة <b dir="ltr">mdnexa.online</b></div>' +
-        '<div class="kicker">100 rooms · every one is a lie</div>' +
-        '<h1>LEVEL <span>LIAR</span></h1>' +
-        '<p class="tag">One screen. One door. The floor is not on your side.</p>' +
+        '<div class="kicker">' + T('100 rooms · every one is a lie', '100 غرفة · كل واحدة منها كذبة') + '</div>' +
+        '<h1>' + T('LEVEL <span>LIAR</span>', 'LEVEL <span>LIAR</span>') + '</h1>' +
+        '<p class="tag">' + T('One screen. One door. The floor is not on your side.', 'شاشة واحدة. باب واحد. الأرض ليست في صفك.') + '</p>' +
         '<div class="levels">' +
-          '<div class="levels-head"><span>Jump to a room</span><b>' + done + ' / ' + LEVEL_COUNT + ' cleared</b></div>' +
+          '<div class="levels-head"><span>' + T('Jump to a room', 'انتقل إلى غرفة') + '</span><b>' + done + ' / ' + LEVEL_COUNT + ' ' + T('cleared', 'مكتملة') + '</b></div>' +
           '<div class="chapters">' + THEMES.map((t) => '<span style="background:' + t.accent + '"></span>').join('') + '</div>' +
           '<div class="grid" id="grid">' + LEVELS.map((L, i) =>
             '<button type="button" class="cell' + (state.best[i] !== undefined ? ' done' : '') +
@@ -3476,11 +3509,11 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
         '</div>' +
         '<div class="row">' +
           '<button type="button" class="btn" id="continueBtn">' +
-            (done >= LEVEL_COUNT ? 'PLAY AGAIN — LEVEL 1' : 'CONTINUE — LEVEL ' + (cont + 1)) +
+            (done >= LEVEL_COUNT ? T('PLAY AGAIN — LEVEL 1', 'العب مجددًا — المستوى 1') : T('CONTINUE — LEVEL ', 'متابعة — المستوى ') + (cont + 1)) +
           '</button>' +
-          '<button type="button" class="btn ghost" id="startBtn">START FROM ROOM 1</button>' +
+          '<button type="button" class="btn ghost" id="startBtn">' + T('START FROM ROOM 1', 'ابدأ من الغرفة 1') + '</button>' +
         '</div>' +
-        '<p class="keyhint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>SPACE</kbd> jump · <kbd>R</kbd> restart · <kbd>M</kbd> mute</p>' +
+        '<p class="keyhint">' + T('<kbd>←</kbd> <kbd>→</kbd> move · <kbd>SPACE</kbd> jump · <kbd>R</kbd> restart · <kbd>M</kbd> mute', '<kbd>←</kbd> <kbd>→</kbd> حركة · <kbd>SPACE</kbd> قفز · <kbd>R</kbd> إعادة · <kbd>M</kbd> كتم الصوت') + '</p>' +
       '</div>';
 
     const grid = el.overlay.querySelector('#grid');
@@ -3517,22 +3550,22 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     el.overlay.classList.remove('hidden');
     el.overlay.innerHTML =
       '<div class="panel">' +
-        '<div class="kicker">' + (last ? 'All rooms' : 'Room ' + L.n + ' cleared') + '</div>' +
-        '<h2>' + (last ? 'You beat all 100 rooms.' : 'The room lost.') + '</h2>' +
+        '<div class="kicker">' + (last ? T('All rooms', 'كل الغرف') : T('Room ', 'الغرفة ') + L.n + T(' cleared', ' مكتملة')) + '</div>' +
+        '<h2>' + (last ? T('You beat all 100 rooms.', 'أكملت كل الغرف المئة.') : T('The room lost.', 'الغرفة خسرت.')) + '</h2>' +
         '<p class="note">' + L.name + ' — ' + THEMES[L.chapter].name + '</p>' +
         '<div class="statline">' +
-          '<div><b>' + fmt(state.time) + '</b>Time</div>' +
-          '<div><b>' + state.deaths + '</b>Falls</div>' +
-          '<div><b>' + (best !== undefined ? fmt(best) : '—') + '</b>Best</div>' +
+          '<div><b>' + fmt(state.time) + '</b>' + T('Time', 'الوقت') + '</div>' +
+          '<div><b>' + state.deaths + '</b>' + T('Falls', 'السقطات') + '</div>' +
+          '<div><b>' + (best !== undefined ? fmt(best) : '—') + '</b>' + T('Best', 'الأفضل') + '</div>' +
         '</div>' +
         '<div class="row">' +
           (last
-            ? '<button type="button" class="btn" id="againBtn">Play again</button>'
-            : '<button type="button" class="btn" id="nextBtn">Next room</button>') +
-          '<button type="button" class="btn ghost" id="replayBtn">Retry room</button>' +
-          '<button type="button" class="btn ghost" id="menuBtn">Rooms</button>' +
+            ? '<button type="button" class="btn" id="againBtn">' + T('Play again', 'العب مجددًا') + '</button>'
+            : '<button type="button" class="btn" id="nextBtn">' + T('Next room', 'الغرفة التالية') + '</button>') +
+          '<button type="button" class="btn ghost" id="replayBtn">' + T('Retry room', 'أعد الغرفة') + '</button>' +
+          '<button type="button" class="btn ghost" id="menuBtn">' + T('Rooms', 'الغرف') + '</button>' +
         '</div>' +
-        (last ? '<p class="keyhint">Total falls on this run: ' + state.runDeaths + '</p>' : '') +
+        (last ? '<p class="keyhint">' + T('Total falls on this run: ', 'مجموع السقطات في هذه الجولة: ') + state.runDeaths + '</p>' : '') +
       '</div>';
 
     const nextBtn = el.overlay.querySelector('#nextBtn');

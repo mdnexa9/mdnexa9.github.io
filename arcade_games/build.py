@@ -315,6 +315,7 @@ def render(g):
 <link rel="alternate" hreflang="ar" href="{ORIGIN}/ar/play/{slug}/">
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta name="theme-color" content="#060511">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
 <meta property="og:title" content="{g['og_title']}">
@@ -426,6 +427,8 @@ def render(g):
 <script src="/play/points.js" defer></script>
 <script src="/play/ratings.js" defer></script>
 <script src="/play/player.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>
 '''
@@ -440,6 +443,7 @@ def render(g):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
@@ -531,6 +535,8 @@ setTimeout(off,25000);}})();</script>
   }}
 }})();
 </script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>
 '''

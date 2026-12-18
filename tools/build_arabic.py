@@ -381,6 +381,11 @@ footer a{color:#a8b8ff}
  .note{margin-top:20px;padding:14px 15px;font-size:14px;line-height:1.8}
  footer{margin-top:22px;font-size:13.5px}
 }
+/* Install button in the hero: same shape as the links next to it. */
+.hero .cta button{font:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03)}
+.hero .cta button:hover{border-color:#8fa0ff;color:#fff}
+.hero .cta button[hidden]{display:none}
+@media(max-width:760px){.hero .cta button{padding:10px 16px;font-size:13.5px}}
 """.replace("__FONT__", FONT)
 
 
@@ -414,6 +419,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 {alts and alt}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#05060f">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="MD Nexa">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MD Nexa">
@@ -532,7 +538,7 @@ def index_page(rows):
 <p class="hero-sub">{len(ours)} لعبة من تطوير MD Nexa · {len(hosted)} لعبة مفتوحة المصدر نستضيفها · تبويب واحد وبلا تثبيت.</p>
 </div>
 </div>
-<div class="cta"><a class="go" href="#our-games">ابدأ اللعب الآن</a><a class="alt" href="#hosted-games">ألعاب مستضافة</a><a class="rand" href="#list" id="random-game">لعبة عشوائية</a></div>
+<div class="cta"><a class="go" href="#our-games">ابدأ اللعب الآن</a><a class="alt" href="#hosted-games">ألعاب مستضافة</a><a class="rand" href="#list" id="random-game">لعبة عشوائية</a><button class="alt" type="button" data-install-arcade hidden>ثبّت الأركيد</button></div>
 </div>
 <span class="hero-url" aria-hidden="true">mdnexa.online/ar/play</span>
 </header>
@@ -545,7 +551,7 @@ def index_page(rows):
 <div class="tools" id="games">
 <div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع أو المؤلف أو كلمة عربية…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button>{chips}
+<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button><button class="chip" data-cat="own" type="button">من صنع MD Nexa<b>{len(ours)}</b></button>{chips}
 </div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
 
 <div id="list">{body}</div>
@@ -579,13 +585,13 @@ var HAY=cards.map(function(el){{return norm(el.getAttribute('data-name')||'');}}
 function render(){{
   var t=norm(q.value),words=t?t.split(' ').filter(Boolean):[],n=0,near=[];
   cards.forEach(function(el,idx){{
-    var okCat=(cat==='all'||el.getAttribute('data-cat')===cat);
+    var okCat=(cat==='all'||(cat==='own'?el.getAttribute('data-own')==='1':el.getAttribute('data-cat')===cat));
     var ok=okCat&&(!words.length||words.every(function(w){{return HAY[idx].indexOf(w)>-1;}}));
     el.hidden=!ok;if(ok)n++;
   }});
   if(!n&&t){{
     cards.forEach(function(el,idx){{
-      if(cat!=='all'&&el.getAttribute('data-cat')!==cat)return;
+      if(cat!=='all'&&(cat==='own'?el.getAttribute('data-own')!=='1':el.getAttribute('data-cat')!==cat))return;
       var sc=close(t,HAY[idx]);
       if(sc>=.45)near.push([sc,el]);
     }});
@@ -601,12 +607,22 @@ function render(){{
     empty.hidden=n>0;
     empty.firstChild.nodeValue='لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». ';
   }}
+  try{{
+    var u=new URL(location.href);
+    if(q.value.trim())u.searchParams.set('q',q.value.trim());else u.searchParams.delete('q');
+    if(cat!=='all')u.searchParams.set('cat',cat);else u.searchParams.delete('cat');
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }}catch(e){{}}
 }};
-q.addEventListener('input',render);q.addEventListener('keydown',function(e){{if(e.key==='Escape'){{q.value='';render();}}}});chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});
-var rnd=document.getElementById('random-game');if(rnd)rnd.addEventListener('click',function(e){{e.preventDefault();var vis=cards.filter(function(c){{return !c.hidden;}});if(!vis.length)return;var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');if(a)location.href=a.href;}});render();}})();
+q.addEventListener('input',render);q.addEventListener('keydown',function(e){{if(e.key==='Escape'){{q.value='';render();}}}});document.addEventListener('keydown',function(e){{var tag=((document.activeElement||{{}}).tagName||'');if(e.key==='/'&&document.activeElement!==q&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag)){{e.preventDefault();q.focus();}}}});chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});
+var rnd=document.getElementById('random-game');if(rnd)rnd.addEventListener('click',function(e){{e.preventDefault();var vis=cards.filter(function(c){{return !c.hidden;}});if(!vis.length)return;var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');if(a)location.href=a.href;}});
+try{{var sp=new URLSearchParams(location.search);if(sp.get('q'))q.value=sp.get('q');var pc=sp.get('cat');if(pc&&chips.some(function(x){{return x.getAttribute('data-cat')===pc;}})){{cat=pc;chips.forEach(function(x){{x.setAttribute('aria-pressed',x.getAttribute('data-cat')===pc?'true':'false');}});}}}}catch(e){{}}
+render();}})();
 </script>
 {week_script}
 <script src="/play/points.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>"""
 
@@ -713,6 +729,8 @@ def game_page(g, rows):
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/">الأركيد بالعربية</a> · <a href="/play/{slug}/">Read this page in English</a></footer>
 </main>
 <script src="/play/points.js" defer></script>
+<script src="/play/arcade-pwa.js" defer></script>
+<script src="/play/arcade-events.js" defer></script>
 </body>
 </html>"""
 

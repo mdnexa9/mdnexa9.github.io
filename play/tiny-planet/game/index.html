@@ -31,11 +31,11 @@ canvas{display:block;width:100%;height:100%}
 @media(max-height:470px){#ui{justify-content:flex-start}#ui h1{font-size:clamp(30px,9vh,56px)}#ui h2{font-size:clamp(22px,7vh,40px)}#ui p{margin-top:6px;font-size:clamp(13px,3.2vh,17px)}#ui .stat{font-size:clamp(15px,4vh,22px);margin-top:2px}#ui .go{margin-top:12px;padding:10px 34px;font-size:clamp(16px,4.4vh,22px)}}
 :root{touch-action:none}
 </style>
-<script src="/assets/track.js" defer></script></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud">
-  <div class="s"><span id="sc">0</span><small>Best <span id="bs">0</span></small></div>
+  <div class="s"><span id="sc">0</span><small><span id="bl">Best</span> <span id="bs">0</span></small></div>
   <div class="s m">&#9670; <span id="cn">0</span><small id="sh"></small></div>
   <div class="b"><button id="mute" aria-label="Sound">&#128266;</button><button id="pause" aria-label="Pause">&#10074;&#10074;</button></div>
 </div>
@@ -47,6 +47,13 @@ canvas{display:block;width:100%;height:100%}
 "use strict";
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d'),ui=$('ui'),bn=$('banner');
+
+/* Language: Arabic when the arcade page is Arabic or ?lang=ar. */
+const LANG=(()=>{try{const q=new URLSearchParams(location.search);if(q.get('lang'))return q.get('lang')==='ar'?'ar':'en';if(window.parent!==window&&window.parent.document.documentElement.lang)return window.parent.document.documentElement.lang.indexOf('ar')===0?'ar':'en';}catch(e){}return (navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en';})();
+const AR=LANG==='ar';
+const T=(en,ar)=>AR?ar:en;
+function mdnScore(n){try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'mdn:score',score:n,game:'tiny-planet'},'*');}catch(e){}}
+if(AR){document.documentElement.lang='ar';document.documentElement.dir='rtl';}
 
 /* ---------- constants ---------- */
 const D=3.6,DTH=0.1,DU=Math.PI/16,TH_P=-0.5,LN=0.28,UMAX=0.42;
@@ -157,7 +164,7 @@ function reset(){
   pl={u:0,uT:0,h:0,vy:0,shield:false};objs=[];cr=[];parts=[];
   palIdx=0;cur=JSON.parse(JSON.stringify(PALS[0]));
   while(nextA<phi+1.9){spawnRow(nextA);nextA+=.95+Math.random()*.5;}
-  $('sc').textContent='0';$('cn').textContent='0';$('sh').textContent='';
+  $('sc').textContent='0';$('cn').textContent='0';$('sh').textContent='';if(AR){$('bl').textContent='الأفضل';$('mute').setAttribute('aria-label','الصوت');$('pause').setAttribute('aria-label','إيقاف مؤقت');}
 }
 function crystalLine(a,lane,h){for(let i=-2;i<=2;i++)cr.push({a:a+i*.12,u:lane*LN,h:h===undefined?.06:h,got:false});}
 function spawnRow(a){
@@ -180,9 +187,9 @@ function spawnRow(a){
 function burst(x,y,col,n,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.3,life:.5+Math.random()*.5,col});}}
 function plScreen(){const q=pr(S(pl.u,TH_P,1+.04+pl.h));return q;}
 
-function start(){initAudio();reset();state='play';uiOpen=false;ui.style.display='none';banner('Planet '+PALS[0].n);snd(440,.15,'triangle',.06,400);}
+function start(){initAudio();reset();state='play';uiOpen=false;ui.style.display='none';banner(T('Planet ','كوكب ')+PALS[0].n);snd(440,.15,'triangle',.06,400);}
 function jump(){if(state==='play'&&pl.h<=.001){pl.vy=.95;snd(260,.22,'square',.05,420);}}
-function setPause(p){if(p&&state==='play'){state='pause';show('<h2>Paused</h2><button class="go" id="go">Resume</button>',()=>{state='play';uiOpen=false;ui.style.display='none';});}}
+function setPause(p){if(p&&state==='play'){state='pause';show('<h2>'+T('Paused','إيقاف مؤقت')+'</h2><button class="go" id="go">'+T('Resume','متابعة')+'</button>',()=>{state='play';uiOpen=false;ui.style.display='none';});}}
 let uiOpen=false;
 function show(html,fn){render();uiOpen=true;ui.innerHTML=html+'<div class="credit">MD Nexa</div>';ui.style.display='flex';const g=$('go');if(g){g.onclick=fn;g.focus();}}
 function die(){
@@ -190,8 +197,9 @@ function die(){
   const q=plScreen();burst(q[0],q[1],'#5af0ff',34,380);burst(q[0],q[1],'#ff5c78',22,300);
   let nb=false;if(score()>best){best=score();nb=true;try{localStorage.setItem('tp3d_best',best)}catch(e){}$('bs').textContent=best;}
   const reached=PALS[palFor(phi)].n;
+  if(score()>0)mdnScore(score());
   setTimeout(()=>{if(state!=='dead')return;
-    show('<h2>Crashed</h2><div class="stat">Score '+score()+'</div><div class="stat">Crystals '+gems+'</div><div class="stat">Reached planet '+reached+'</div><div class="stat">'+(nb?'New best score!':'Best '+best)+'</div><button class="go" id="go">Run again</button>',start);},850);
+    show('<h2>'+T('Crashed','تحطمت!')+'</h2><div class="stat">'+T('Score ','النتيجة ')+score()+'</div><div class="stat">'+T('Crystals ','البلورات ')+gems+'</div><div class="stat">'+T('Reached planet ','وصلت إلى كوكب ')+reached+'</div><div class="stat">'+(nb?T('New best score!','أفضل نتيجة جديدة!'):T('Best ','الأفضل ')+best)+'</div><button class="go" id="go">'+T('Run again','العب مرة أخرى')+'</button>',start);},850);
 }
 
 function update(dt){
@@ -199,7 +207,7 @@ function update(dt){
   for(const k of KEYS)for(let i=0;i<3;i++)cur[k][i]+=(PALS[palIdx][k][i]-cur[k][i])*Math.min(1,dt*1.6);
   if(state==='play'){
     omega=Math.min(1.5,.85+phi*.01);phi+=omega*dt;
-    const ni=palFor(phi);if(ni!==palIdx){palIdx=ni;banner('Planet '+PALS[ni].n);snd(520,.3,'triangle',.06,500);}
+    const ni=palFor(phi);if(ni!==palIdx){palIdx=ni;banner(T('Planet ','كوكب ')+PALS[ni].n);snd(520,.3,'triangle',.06,500);}
     if(keys.l)pl.uT-=1.6*dt;if(keys.r)pl.uT+=1.6*dt;
     pl.uT=clamp(pl.uT,-UMAX,UMAX);pl.u+=(pl.uT-pl.u)*Math.min(1,dt*11);
     if(pl.h>0||pl.vy>0){pl.vy-=3*dt;pl.h+=pl.vy*dt;if(pl.h<=0){pl.h=0;pl.vy=0;}}
@@ -220,7 +228,7 @@ function update(dt){
         c.got=true;gems++;combo++;comboT=1.2;
         snd(Math.min(1500,600+combo*70),.12,'square',.05,400);
         const q=pr(S(c.u,TH_P,1+c.h));burst(q[0],q[1],'#ffe35a',9,170);
-        if(gems%10===0){pl.shield=true;$('sh').textContent='Shield ready';snd(700,.35,'triangle',.07,600);}
+        if(gems%10===0){pl.shield=true;$('sh').textContent=T('Shield ready','الدرع جاهز');snd(700,.35,'triangle',.07,600);}
       }
     }
     $('sc').textContent=score();$('cn').textContent=gems;
@@ -354,7 +362,7 @@ $('mute').onclick=toggleMute;$('pause').onclick=()=>setPause(true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);});
 window.addEventListener('blur',()=>{keys.l=keys.r=false;setPause(true);});
 
-show('<h1>Tiny Planet</h1><p>Run around a small world that spins beneath you. Dodge the spikes, hop over the ridges and collect crystals. Every 10 crystals charge a shield.</p><p>Left and Right arrows (or A / D) to steer, Up or Space to jump.<br>On a phone: drag to steer, tap or swipe up to jump.</p><button class="go" id="go">Play</button>',start);
+show('<h1>'+T('Tiny Planet','كوكب صغير')+'</h1><p>'+T('Run around a small world that spins beneath you. Dodge the spikes, hop over the ridges and collect crystals. Every 10 crystals charge a shield.','اركض حول عالم صغير يدور تحتك. تجنّب الأشواك، واقفز فوق الحواجز، واجمع البلورات. كل 10 بلورات تشحن لك درعًا.')+'</p><p>'+T('Left and Right arrows (or A / D) to steer, Up or Space to jump.<br>On a phone: drag to steer, tap or swipe up to jump.','السهمان الأيسر والأيمن (أو A / D) للتوجيه، والأعلى أو المسافة للقفز.<br>على الجوال: اسحب للتوجيه، واضغط أو اسحب للأعلى للقفز.')+'</p><button class="go" id="go">'+T('Play','العب')+'</button>',start);
 reset();requestAnimationFrame(loop);
 })();
 </script>
