@@ -1872,4 +1872,100 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/tools/closed-test-date/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/tools/closed-test-date/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/__SLUG__/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/__SLUG__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/__SLUG__/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/level-liar/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/level-liar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/level-liar/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/tiny-planet/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/tiny-planet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/tiny-planet/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/echo-survivors/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/echo-survivors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/echo-survivors/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/echo-cosmos/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/echo-cosmos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/echo-cosmos/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/echo-universe-bundle/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/echo-universe-bundle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/echo-universe-bundle/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/products/arcade-bundle/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/arcade-bundle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/products/arcade-bundle/"/>
+  </url>
 </urlset>
