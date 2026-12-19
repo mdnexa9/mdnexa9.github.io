@@ -439,6 +439,7 @@ def ld_json(g):
         'publisher': {'@type': 'Organization', 'name': 'MD Nexa', 'url': ORIGIN + '/'},
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
         'inLanguage': 'en', 'image': COVER % g['slug'],
+        'isAccessibleForFree': True, 'license': g.get('repo') or '',
     }
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
@@ -479,9 +480,12 @@ def landing(g):
         % (href, href.strip('/').split('/')[-1], title) for href, title in RELATED[g['slug']]
         if not LIVE or href.strip('/').split('/')[-1] in LIVE)
     lds = '\n'.join('<script type="application/ld+json">%s</script>' % x for x in ld_json(g))
-    guide = GUIDES.get(g['slug'])
-    guide_html = ('<p class="guide-link" style="margin:14px 0 0"><a href="%s" style="color:var(--a);font-weight:650">%s →</a></p>'
-                  % guide) if guide else ''
+    import seo_links
+    _arts = seo_links.en_articles(g)
+    guide_html = ('<p class="guide-link" style="margin:14px 0 0;line-height:1.9"><b style="display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9691bd">Read more</b>'
+                  + ' · '.join('<a href="%s" style="color:var(--a);font-weight:650">%s →</a>'
+                                   % (h, tt.replace('&', '&amp;')) for h, tt in _arts)
+                  + '</p>') if _arts else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>

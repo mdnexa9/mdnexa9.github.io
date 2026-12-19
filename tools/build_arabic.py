@@ -31,6 +31,8 @@ from genres import CATS as GENRE_CATS  # noqa: E402
 from i18n_ar import GAMES as AR_GAMES, GENRES  # noqa: E402
 
 from build_catalog import ALIASES  # noqa: E402  same alias table as the English page
+from minify_html import minify, take_style  # noqa: E402
+from seo_links import ar_articles  # noqa: E402
 
 # Arabic names people search for. Kept here, next to the other Arabic copy.
 AR_ALIAS = {
@@ -463,7 +465,7 @@ def index_page(rows):
                       % (esc(g.get('author') or ''), esc(g.get('license') or ''), esc(g.get('author') or ''), esc(g.get('license') or '')))
             alias += ' ' + (g.get('author') or '') + ' ' + (g.get('license') or '')
         return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
-<a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
+<a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
 <div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
 
     stats = ('<div class="stats">'
@@ -691,6 +693,12 @@ def game_page(g, rows):
     keywords = "%s, %s, %s, لعبة %s, ألعاب مجانية أونلاين, ألعاب بدون تحميل, ألعاب جوال, ألعاب عربية, MD Nexa" % (
         name, g["title"], genre, genre)
     fav = "".join('<p><b>%s</b>%s</p>' % (esc(q), esc(a)) for q, a in faq)
+    arts = ar_articles(g)
+    art_html = ""
+    if arts:
+        art_html = ('<section class="panel"><h2>مقالات ذات صلة</h2><ul>'
+                    + "".join('<li><a href="%s">%s</a></li>' % (h, esc(t)) for h, t in arts)
+                    + '</ul></section>\n\n')
     return head(title=title, desc=desc, keywords=keywords, canonical=url,
                 image=BASE + "/play/covers/" + slug + ".jpg",
                 alts=[("ar", url), ("en", en), ("x-default", en)], ld=ld) + f"""
@@ -722,7 +730,7 @@ def game_page(g, rows):
 <p>{credit} إذا أعجبتك، جرّب لعبة أخرى من نفس التصنيف بالأسفل.</p>
 </section>
 
-<section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
+{art_html}<section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
 
 <section class="panel"><h2>ألعاب مشابهة</h2><div class="rel">{rel}</div>
 <p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية →</a></p>
@@ -741,11 +749,14 @@ def main():
     rows = [g for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
             if g["slug"] in AR_GAMES]
     AR.mkdir(parents=True, exist_ok=True)
-    (AR / "index.html").write_text(index_page(rows), encoding="utf-8")
+    idx, css = take_style(index_page(rows), '/assets/play-index-ar.css')
+    if css:
+        (ROOT / 'assets' / 'play-index-ar.css').write_text(css, encoding='utf-8')
+    (AR / "index.html").write_text(minify(idx), encoding="utf-8")
     for g in rows:
         d = AR / g["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(game_page(g, rows), encoding="utf-8")
+        (d / "index.html").write_text(minify(game_page(g, rows)), encoding="utf-8")
     print("arabic arcade:", len(rows), "games + index")
     missing = [g["slug"] for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
                if g["slug"] not in AR_GAMES]

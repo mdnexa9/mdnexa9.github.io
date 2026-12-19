@@ -236,6 +236,7 @@ def common_head(g):
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
         'inLanguage': g['lang'],
         'image': COVER % g['slug'],
+        'isAccessibleForFree': True,
     }, ensure_ascii=False)
     faq_json = json.dumps({
         '@context': 'https://schema.org',
@@ -301,6 +302,14 @@ def render(g):
     keywords = ', '.join([
         name, g['slug'], cat_words, g['arcade'], 'free browser game',
         'play ' + name + ' online', 'no download', 'mobile game', 'HTML5 game', 'MD Nexa'])
+
+    import seo_links
+    _arts = seo_links.en_articles(g)
+    _arts_html = ''
+    if _arts:
+        _arts_html = ('\n  <section class="panel">\n    <h2>Read more</h2>\n    <ul>\n      '
+                      + '\n      '.join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in _arts)
+                      + '\n    </ul>\n  </section>\n')
 
     landing = f'''<!doctype html>
 <html{lang_attr}>
@@ -414,7 +423,7 @@ def render(g):
     <div class="rel">
       {related(g)}
     </div>
-  </section>
+  </section>{_arts_html}
 </main>
 
 <footer class="site">

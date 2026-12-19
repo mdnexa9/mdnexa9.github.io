@@ -12,6 +12,7 @@ import pathlib
 import sys
 
 from index_template import TEMPLATE
+from minify_html import minify, take_style
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "arcade_games"))
@@ -97,9 +98,9 @@ def card(g):
     plain = html.escape(g["title"], quote=True)
     byline = (f'\n<p class="byline" title="by {author} · {lic}"><span class="ba">by {author}</span> <b class="bl">{lic}</b></p>'
               if hosted else "")
-    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-title="{plain}" data-cat="{g["category"]}" data-score="{g["score"]}" data-own="{"1" if g.get("own") else "0"}">
+    return f'''<article class="card" style="--c:{c}" data-name="{name}" data-cat="{g["category"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{g["url"]}" aria-label="Play {title}">
-<img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="420" height="420" onerror="this.closest('.cover').classList.add('noimg')">
+<img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" width="420" height="420">
 <span class="ph" aria-hidden="true">{html.escape(g["title"][:1].upper())}</span>
 <span class="go" aria-hidden="true">▶</span>
 </a>
@@ -161,6 +162,10 @@ def main():
                            genres=genre_row, own_total=len(ours), hosted_total=len(hosted),
                            sections=body_sections, spot=spot,
                            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
+    page, css = take_style(page, '/assets/play-index.css')
+    if css:
+        (ROOT / 'assets' / 'play-index.css').write_text(css, encoding='utf-8')
+    page = minify(page)
     (PLAY / "index.html").write_text(page, encoding="utf-8")
     (PLAY / "games.json").write_text(json.dumps(own, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("games:", total, "own:", len(ours), "hosted:", len(hosted), "genres:", len(cats), "bytes:", len(page))

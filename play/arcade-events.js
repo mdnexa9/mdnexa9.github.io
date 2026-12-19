@@ -42,7 +42,7 @@
   }
 
   function slugOf() {
-    var m = /^\/play\/([a-z0-9][a-z0-9-]*)\/play\/?/.exec(location.pathname);
+    var m = /^(?:\/ar)?\/play\/([a-z0-9][a-z0-9-]*)\/play\/?/.exec(location.pathname);
     return m ? m[1] : '';
   }
 
