@@ -271,18 +271,21 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   .pfloat b{display:none}
   .pfloat{padding:0 5px;width:32px;justify-content:center}
 }
+/* Full screen: the stage fills the whole window, so the game centres itself
+   with no bar on one side. The game has its own full-screen button that
+   leaves full screen, so the floating exit button is not needed. */
+.pshell:fullscreen .pstage.bx{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;margin:0;box-shadow:none}
+.pshell:fullscreen .pfsx{display:none}
 </style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 <script src="/assets/track.js" defer></script>
-<style id="src-pill-css">.srcpill{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--a);color:var(--a);background:rgba(6,5,17,.6);font-weight:800;font-size:12.5px;white-space:nowrap;text-decoration:none;letter-spacing:.01em}.srcpill:hover{background:var(--a);color:#050311}@media(max-width:420px){.srcpill{padding:0 9px;font-size:11.5px}}</style></head>
+</head>
 <body class="playbody wide arcade" style="--a:#ff8a5c;--b:#24112c" data-pad="off">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
   <a class="pback pexit" href="/play/" aria-label="Exit to all games" title="Exit to all games (Esc)"><span aria-hidden="true">←</span><b>Exit</b></a>
   <div class="ptitle">Level Liar <s>Made by MD Nexa</s></div>
   <div class="pactions">
-    <a class="srcpill" data-src-pill href="https://nexa1.gumroad.com/l/level-liar?utm_source=mdnexa&utm_medium=play&utm_campaign=level-liar&utm_content=level-liar-wrapper&wanted=true&code=LAUNCH20" title="Get the source code of this game">Source $7</a>
-    
     <button id="re" class="ico" type="button" title="Reload the game" aria-label="Reload">↺</button>
     <button id="fs" class="ico" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
   </div>
@@ -292,7 +295,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   <button class="pfsx" type="button" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">✕</button>
   <div class="pstage bx">
     <a class="pfloat" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
-    <iframe class="bx-frame" id="frame" src="/play/level-liar/game/index.html?v=6" title="Level Liar" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
+    <iframe class="bx-frame" id="frame" src="/play/level-liar/game/index.html?v=7" title="Level Liar" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
   </div>
 </div>
@@ -330,13 +333,14 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
      game goes full screen without an extra press. */
   var asked=false;
   window.arcadeFs=function(){
-    if(asked||document.fullscreenElement||!shell||!shell.requestFullscreen)return;
+    if(document.fullscreenElement||!shell||!shell.requestFullscreen)return;
     asked=true;
     try{
       var p=shell.requestFullscreen({navigationUI:'hide'});
       if(p&&p.then)p.then(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){});
     }catch(e){}
   };
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)asked=false;});
   var rot=document.getElementById('rot'),skip=false;
   try{skip=sessionStorage.getItem('nowide')==='1'}catch(e){}
   function widecheck(){if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}

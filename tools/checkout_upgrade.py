@@ -32,8 +32,7 @@ SKIP_DIRS = {".git", "node_modules", ".product-source", "site", "build", "shots"
 PAID = {
     "echo", "game-kit", "landing-kit", "launch-copy-pack", "nexa-dodge",
     "play-launch-kit", "play-rejections", "press-kit", "trailer-kit",
-    "level-liar", "tiny-planet", "echo-survivors", "echo-cosmos",
-    "echo-universe-bundle", "arcade-bundle",
+    "play-launch-kit",
 }
 FREE = {
     "launch-audit": "futpcc",

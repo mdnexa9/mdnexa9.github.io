@@ -540,27 +540,29 @@ h2 {
 }
 
 
-/* ---------- MD Nexa arcade: full-bleed phone play ---------- */
+/* ---------- MD Nexa arcade: full-screen phone play ---------- */
 html,body{height:100%;overflow:hidden}
 body{padding:0!important;display:block!important;min-height:0;background:#04040c!important}
 .app{position:relative;width:100vw!important;height:100vh;height:100dvh!important;max-width:none!important;padding:0!important;margin:0!important;display:block!important}
 .frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:#04040c!important}
-#game{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(100vh * 16 / 9));width:max(100vw,calc(100dvh * 16 / 9));height:max(100vh,calc(100vw * 9 / 16));height:max(100dvh,calc(100vw * 9 / 16));touch-action:none}
+/* The 16:9 board is centred and fully visible. On a wide phone the free side
+   columns hold the touch buttons; on a 16:9 screen a bottom strip does.
+   --gw and --gh are set in placePad() from the real window size. */
+#game{position:absolute;left:50%;top:calc(50% - var(--padh, 0px) / 2);transform:translate(-50%,-50%);width:var(--gw,100vw);height:var(--gh,100dvh);touch-action:none}
 .hud{padding:max(10px,env(safe-area-inset-top)) 12px 26px}
 .foot,.rotate-gate{display:none!important}
-@media (pointer:coarse){
-  .overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,9,17,.9)}
-  .pad{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;justify-content:space-between;align-items:flex-end;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;border-radius:0!important}
-  .pad-group{gap:12px}
-  .pad-btn{pointer-events:auto;width:62px!important;height:62px!important;border-radius:19px!important;background:rgba(20,25,48,.5)!important;border:1px solid rgba(170,190,255,.34)!important;box-shadow:0 5px 16px rgba(0,0,0,.3)!important;color:#fff!important}
-  .pad-btn svg{width:25px;height:25px}
-  .pad-btn.jump{width:106px!important;height:62px!important;border-radius:21px!important;background:rgba(255,77,109,.52)!important;border-color:rgba(255,160,180,.55)!important;box-shadow:0 5px 18px rgba(255,77,109,.25)!important;color:#fff!important}
-  .pad-btn.jump svg{width:30px;height:30px}
-  .pad-btn.active,.pad-btn:active{transform:translateY(2px);background:rgba(105,125,210,.8)!important}
-  .pad-btn.jump.active,.pad-btn.jump:active{background:rgba(255,95,125,.85)!important}
-}
+body.touch .overlay{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,9,17,.9)}
+body.touch .pad{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important;justify-content:space-between;align-items:center;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;border-radius:0!important;-webkit-user-select:none;user-select:none}
+body.pad-bar .pad{background:linear-gradient(180deg,rgba(4,4,12,0),rgba(4,4,12,.92))!important;padding-top:10px!important}
+body.touch .pad-group{display:flex;gap:12px}
+body.touch .pad-btn{pointer-events:auto;touch-action:none;display:grid;place-items:center;padding:0;width:60px!important;height:60px!important;border-radius:19px!important;background:rgba(18,22,44,.72)!important;border:1px solid rgba(180,198,255,.42)!important;box-shadow:0 5px 16px rgba(0,0,0,.35)!important;color:#fff!important}
+body.touch .pad-btn svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;width:26px;height:26px}
+body.touch .pad-btn.jump{width:104px!important;height:60px!important;border-radius:21px!important;background:rgba(255,77,109,.72)!important;border-color:rgba(255,170,188,.7)!important;box-shadow:0 5px 18px rgba(255,77,109,.3)!important;color:#fff!important}
+body.touch .pad-btn.jump svg{width:30px;height:30px}
+body.touch .pad-btn.active,body.touch .pad-btn:active{transform:translateY(2px);background:rgba(105,125,210,.9)!important}
+body.touch .pad-btn.jump.active,body.touch .pad-btn.jump:active{background:rgba(255,95,125,.95)!important}
 </style>
-<script src="/assets/track.js" defer></script></head>
+</head>
 <body>
   <main class="app">
     <div class="frame">
@@ -1179,16 +1181,36 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
   const COARSE = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
   let qScale = 1;
+  /* Size the 16:9 board inside the window. On touch screens the buttons must
+     never cover the floor or the door: use free side columns if that leaves
+     a bigger board than a bottom strip. */
+  function placePad() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const ASPECT = 16 / 9;
+    let gw = Math.min(vw, vh * ASPECT), gh = gw / ASPECT;
+    let padh = 0, bar = false;
+    if (COARSE) {
+      document.body.classList.add('touch');
+      const sideW = Math.min(vw - 272, vh * ASPECT), sideH = sideW / ASPECT;
+      const barH = vh - 80, barW = Math.min(vw, barH * ASPECT), barHH = barW / ASPECT;
+      if (sideW > 240 && sideW * sideH > barW * barHH) { gw = sideW; gh = sideH; }
+      else if (barW > 240 && barHH > 120) { gw = barW; gh = barHH; bar = true; padh = vh - gh; }
+      document.body.classList.toggle('pad-bar', bar);
+    }
+    document.documentElement.style.setProperty('--padh', padh + 'px');
+    document.documentElement.style.setProperty('--gw', gw + 'px');
+    document.documentElement.style.setProperty('--gh', gh + 'px');
+  }
   function fitCanvas() {
-    const coarse = COARSE;
-    /* Phones paint at 1x and let CSS scale: 2x-3x fill rate was the lag. */
-    const dprCap = Math.min(window.devicePixelRatio || 1, coarse ? 1 : 2);
+    placePad();
     const frameEl = document.querySelector('.frame');
     const rect = canvas.getBoundingClientRect();
     const dispW = rect.width || frameEl.clientWidth || W;
-    /* Backing store matches the real screen pixels (never more than 2x the
-       board), so a 2x phone does not paint 1920x1080 every frame. */
-    const s = Math.max(0.5, Math.min(2, (dispW * dprCap) / W)) * qScale;
+    /* Backing store follows the real screen pixels (cap 2.5x), so text and
+       edges stay sharp on phones. The adaptive qScale lowers it when a phone
+       cannot hold 30 fps. */
+    const dprCap = Math.min(window.devicePixelRatio || 1, 3);
+    const s = Math.max(0.5, Math.min(2.5, (dispW * dprCap) / W)) * qScale;
     canvas.width = Math.round(W * s);
     canvas.height = Math.round(H * s);
     ctx.setTransform(s, 0, 0, s, 0, 0);
@@ -1247,17 +1269,37 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     });
   }
 
-  /* Full screen: use the arcade page button when inside the play page,
-     otherwise ask the browser directly. */
+  /* Full screen: inside the arcade play page the parent goes full screen.
+     Check both documents so the same button also leaves full screen. */
   function inFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    try {
+      if (window.parent && window.parent !== window) {
+        var pd = window.parent.document;
+        return !!(pd.fullscreenElement || pd.webkitFullscreenElement);
+      }
+    } catch (e) {}
+    return false;
+  }
+  function syncFs() {
+    var on = inFullscreen();
+    el.fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!AR) el.fsBtn.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+    else el.fsBtn.title = on ? 'خروج من ملء الشاشة (F)' : 'ملء الشاشة (F)';
   }
   function toggleFs() {
     audio();
     try {
       if (inFullscreen()) {
-        var exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) exit.call(document);
+        var target = document;
+        try {
+          if (window.parent && window.parent !== window && window.parent.document.fullscreenElement) target = window.parent.document;
+        } catch (e) {}
+        var exit = target.exitFullscreen || target.webkitExitFullscreen;
+        if (exit) {
+          var q = exit.call(target);
+          if (q && q.catch) q.catch(function () {});
+        }
         return;
       }
       if (window.parent && window.parent !== window && typeof window.parent.arcadeFs === 'function') {
@@ -1273,12 +1315,12 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     } catch (e) {}
   }
   el.fsBtn.addEventListener('click', toggleFs);
-  document.addEventListener('fullscreenchange', function () {
-    var on = inFullscreen();
-    el.fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (!AR) el.fsBtn.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
-    else el.fsBtn.title = on ? 'خروج من ملء الشاشة (F)' : 'ملء الشاشة (F)';
-  });
+  document.addEventListener('fullscreenchange', syncFs);
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.document.addEventListener('fullscreenchange', syncFs);
+    }
+  } catch (e) {}
 
   /* ------------------------------------------------------------------ *
    *  State
@@ -3652,7 +3694,7 @@ body{padding:0!important;display:block!important;min-height:0;background:#04040c
     /* If the phone cannot hold 30 fps, lower the drawing resolution once. */
     slowT += raw; slowN++;
     if (slowN >= 24) {
-      if (slowT / slowN > 0.031 && qScale > 0.56 && qStep < 2) {
+      if (slowT / slowN > 0.031 && qScale > 0.46 && qStep < 3) {
         qStep++; qScale *= 0.76; fitCanvas();
       }
       slowT = 0; slowN = 0;
