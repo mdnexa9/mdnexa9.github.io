@@ -389,3 +389,19 @@ footer.site a{margin:0 0 7px;line-height:1.5}
   footer.site .social{display:none}
   footer.site .bottom{flex-direction:column;align-items:flex-start;gap:6px;margin-top:20px;padding-top:16px;font-size:12.8px;line-height:1.55}
 }
+
+/* ============================================================
+   Mobile nav v6 — language pill on the brand row, links always fit
+   ============================================================ */
+@media(max-width:760px){
+  header.site .bar{position:relative;padding:9px 18px 8px}
+  header.site nav.main{width:100%;margin-left:0;flex-wrap:wrap;overflow:visible;gap:6px 12px;
+    font-size:12.8px;padding:0;line-height:1.2;align-items:center}
+  header.site nav.main a{font-size:12.8px;font-weight:650;padding:3px 0;white-space:nowrap;letter-spacing:-.01em}
+  header.site nav.main a[hreflang]{position:absolute;top:11px;inset-inline-end:18px;margin:0;padding:6px 13px;
+    border:1px solid rgba(123,140,248,.42);border-radius:999px;
+    background:linear-gradient(90deg,rgba(95,227,255,.14),rgba(192,132,255,.16));
+    color:#e6f1ff;font-size:12.8px;font-weight:750;line-height:1.15;
+    box-shadow:0 8px 22px -14px rgba(123,140,248,.9)}
+  header.site nav.main a[hreflang]::after{display:none}
+}
