@@ -129,7 +129,7 @@ body.store .btn:not(.ghost){background:linear-gradient(105deg,#ffd27a 0%,#ff9a4d
 .shelfcover{aspect-ratio:16/9;overflow:hidden;background:#070a14;line-height:0;border-bottom:1px solid rgba(140,160,255,.1)}
 .shelfcover .storecover{border-radius:0;border:0;box-shadow:none;width:100%;height:100%}
 .shelfcover img{width:100%;height:100%;object-fit:cover;display:block}
-.shelfbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.shelfbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
 .shelftag{margin:0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#ffcf7a}
 .shelfcard h3{margin:0;font-size:20px;letter-spacing:-.015em;color:#f5f7ff;line-height:1.25}
 .shelfline{margin:0;font-size:14.2px;line-height:1.58;color:#b9c3da}
@@ -176,10 +176,10 @@ body.store .hero-store{padding-bottom:24px}
   .shelftag{font-size:9.5px;letter-spacing:.08em}
   .shelfcard h3{font-size:16.5px}
   .shelfline{font-size:12.8px;line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .shelfrow{padding-top:4px;justify-content:space-between;flex-wrap:nowrap;margin-top:auto;gap:8px}
+  .shelfrow{padding-top:4px;justify-content:space-between;flex-wrap:wrap;margin-top:auto;gap:8px}
   .shelfrow .price b{font-size:18px}
   .shelfrow .price span{display:none}
-  .shelfrow .btn{min-height:34px;padding:7px 12px;font-size:12px}
+  .shelfrow .btn{min-height:34px;padding:7px 11px;font-size:11.8px;flex:0 0 auto}
   .shelfmore{padding-top:7px;font-size:12.8px;border-top:0}
   .shelfmore summary{font-size:12.5px}
   .echo-launch{padding:8px 10px;font-size:12.2px}
