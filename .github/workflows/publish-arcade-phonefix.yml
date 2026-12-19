@@ -1,0 +1,25 @@
+name: Publish arcade phone fixes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply publish bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/p.bundle.gz "https://filebin.net/arcade-phonefix-1219/publish8.bundle.gz"
+          gunzip -c /tmp/p.bundle.gz > /tmp/p.bundle
+          git fetch /tmp/p.bundle main:incoming
+          git read-tree -u --reset incoming
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "Arcade phone fixes: fullscreen and controls on all games"
+          git push origin HEAD:main
