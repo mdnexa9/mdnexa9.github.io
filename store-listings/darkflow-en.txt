@@ -1,0 +1,56 @@
+Applied in Play Console (in review): MD Darkflow: Arrow Puzzle, com.mdnexa.Darkflow
+
+TITLE (30): MD Darkflow: Arrow Puzzle
+SHORT (80): Arrow puzzle: 100 levels, daily challenge, hints. Plays offline, no wifi.
+
+FULL (4000):
+MD Darkflow is an arrow puzzle game about the order of your moves, not your speed. Neon arrows sit on a black board, and an arrow can leave only when nothing blocks its path. Clear every arrow, keep your three hearts, and finish 100 hand-made levels.
+
+One rule, taught in ten seconds: tap an arrow, and it slides off the board in the direction it points if the way is clear. Tap a blocked arrow and it bounces back, and you lose a heart.
+
+HOW TO PLAY
+- Tap an arrow whose path to the edge is free, and it leaves the board.
+- A blocked arrow bounces back and costs one heart. You start with three.
+- Hint shows an arrow that can leave right now.
+- Undo gives back the heart lost to your last bounce, twice per level.
+- Pinch to zoom and drag to pan when the board gets crowded.
+
+WHY IT FEELS DIFFERENT
+- 100 authored levels, each solved backwards first, so every board has a solution.
+- The board is fully visible. Nothing is hidden, so a mistake is something you can see coming.
+- Difficulty comes from the layout, never from a clock. No timer, no energy, no lives to wait for.
+- Stars come from mistakes, not speed: a clean board earns three stars.
+- A level map shows your stars and lets you replay any open level to turn one star into three.
+
+DAILY CHALLENGE
+- One shared board every day: the same puzzle for every player in the world.
+- Eight neon shapes (heart, diamond, dog, star, skull, crown, cross, flower) fill with arrows as you clear them.
+- The daily board is the hardest in the game: two hearts, no free hints, more arrows.
+- Finish it day after day to build a streak. An optional reminder helps you keep it.
+
+FREE, WITH HONEST ADS
+A banner below the board, an optional reward video for one more heart or hint, and an ad between levels that appears only after 90 seconds and three solved levels. No ad interrupts a board mid-solve or hides an arrow under your finger.
+
+WORKS OFFLINE, NO ACCOUNT
+Level, stars and hints stay on your device, so you continue exactly where you stopped. No sign-up, no email, no personal data collected. Every level plays without a connection; only the optional ads need one.
+
+USEFUL TO KNOW
+- Small download that opens in a second and runs well on older phones.
+- A night-neon look that is easy on the eyes, with soft sound you can mute.
+- A board often takes under a minute, and the daily challenge is the longer sit.
+
+THREE TIPS
+- Start at the edges: an arrow pointing outside the frame is free forever.
+- Count blockers, not taps: when two arrows share one exit, the one nearer the edge leaves first.
+- Save the hint for a board where you cleared three arrows and still feel stuck.
+
+If you are looking for an arrow puzzle, an arrow escape game, an untangle or slide puzzle, a logic puzzle, a brain teaser, or a calm offline puzzle with no timer and no wifi, this is built for exactly that: one clear rule, and nothing depends on luck.
+
+QUESTIONS
+Is it free? Yes, free with optional ads.
+Does it need internet? No, every level plays offline.
+Can a level be impossible? No, every board is built from a reverse solve.
+How many levels? 100 levels plus a new daily board.
+Do you collect my data? No account and no personal tracking.
+
+Tap the first arrow. The rest is order, not luck.

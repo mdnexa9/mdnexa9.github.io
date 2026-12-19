@@ -322,3 +322,286 @@ footer.site a:hover{color:#fff}
   .arcade-band a.hr-tile span{font-size:12.5px}
   .arcade-band .hb-all{padding:9px 15px;font-size:13px}
 }
+
+/* ============================================================
+   Home theme v3 — full-width free pane, glow on cards, arcade
+   ============================================================ */
+body{background:
+  radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/30px 30px,
+  radial-gradient(1200px 640px at 8% -10%,rgba(78,213,255,.22),transparent 62%),
+  radial-gradient(1150px 700px at 96% 0%,rgba(158,109,247,.26),transparent 64%),
+  radial-gradient(950px 640px at 50% 112%,rgba(255,95,210,.12),transparent 70%),
+  radial-gradient(760px 760px at -8% 48%,rgba(95,227,255,.11),transparent 68%),
+  radial-gradient(820px 820px at 106% 64%,rgba(192,132,255,.14),transparent 68%),
+  #04050b;background-attachment:fixed}
+
+.pane{transition:border-color .25s ease,box-shadow .25s ease}
+.pane:hover{border-color:rgba(123,140,248,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 90px -60px rgba(95,130,255,.8)}
+
+/* the free pane takes the full row, four cards across */
+#free-stuff .bento{grid-template-columns:1fr}
+#free-stuff .pane .pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
+main[data-home="doors"] .agame{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+main[data-home="doors"] .agame:hover{transform:translateY(-3px);border-color:rgba(95,227,255,.6);box-shadow:0 22px 44px -24px rgba(95,227,255,.55)}
+main[data-home="doors"] .scard:hover{border-color:rgba(95,227,255,.55);box-shadow:0 22px 44px -28px rgba(95,227,255,.5)}
+
+/* arcade band: slow glow behind the row */
+.arcade-band .hw{position:relative;overflow:hidden}
+.arcade-band .hw::before{content:"";position:absolute;z-index:0;inset:-70% -6% auto auto;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(95,227,255,.22),transparent 65%);pointer-events:none;
+  animation:home-drift 10s ease-in-out infinite alternate}
+.arcade-band .hw>*{position:relative;z-index:1}
+
+@media(max-width:1180px){#free-stuff .pane .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#free-stuff .pane .pgrid{grid-template-columns:1fr;gap:14px}}
+
+/* ============================================================
+   Home theme v4 — bright aurora, moving buttons, light ring on panes
+   ============================================================ */
+body{
+  background:
+    radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.5px) 0 0/28px 28px,
+    radial-gradient(46vmax 38vmax at 10% 2%,rgba(72,214,255,.50),transparent 60%),
+    radial-gradient(50vmax 42vmax at 92% 8%,rgba(156,102,255,.58),transparent 62%),
+    radial-gradient(44vmax 38vmax at 82% 94%,rgba(255,92,210,.36),transparent 64%),
+    radial-gradient(40vmax 34vmax at 8% 90%,rgba(90,227,255,.32),transparent 64%),
+    #03040a;background-attachment:fixed;animation:mx-drift 24s ease-in-out infinite alternate}
+@media(max-width:760px){
+  body{background-attachment:scroll;animation:none}
+}
+main[data-home="doors"] .cta .btn:not(.ghost){background:linear-gradient(105deg,#5fe3ff 0%,#7b8cf8 30%,#c084ff 55%,#ff7ad9 78%,#5fe3ff 100%);
+  background-size:240% 100%;animation:mx-btn 6s linear infinite}
+
+/* pane titles keep the gradient (home.css sets a flat colour on them) */
+h2.sec,.pane h2.sec,#free-stuff h2.sec,body .arcade-band .hb-head h2.sec{background:linear-gradient(92deg,#fff 0%,#d3e9ff 40%,#c3b0ff 72%,#ffd0f0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* a ring of light runs around a pane while the pointer is on it */
+.pane{position:relative}
+.pane::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:6;
+  background:conic-gradient(from var(--mx-ang),transparent 0 52%,#5fe3ff 68%,#c084ff 80%,#ff7ad9 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s ease}
+.pane:hover::after{opacity:1;animation:mx-spin 2.6s linear infinite}
+@keyframes mx-spin{to{--mx-ang:360deg}}
+
+/* arcade band: a soft bright edge and a stronger hover lift on the tiles */
+.arcade-band .hw{border-color:rgba(123,140,248,.4);box-shadow:0 0 0 1px rgba(95,227,255,.14),0 26px 70px -40px rgba(123,140,248,.9)}
+.arcade-band a.hr-tile:hover img{transform:translateY(-5px) scale(1.04)}
+@media(max-width:760px){
+  .pane::after{display:none}
+}
+
+/* ============================================================
+   Home mobile v5 — compact, calm, nothing towering (<= 620px)
+   ============================================================ */
+@media(max-width:620px){
+  .hero.split.home-hero{padding:6px 0 16px}
+  .home-hero .wrap.hgrid{padding:20px 15px 18px;gap:18px}
+  .home-hero h1.display{font-size:clamp(32px,9.6vw,44px);margin-bottom:14px}
+  .home-hero p.lead{font-size:15.5px;line-height:1.62}
+  .cta.three{gap:8px;margin-top:18px}
+  .cta.three .btn{padding:12px 10px;font-size:13.2px}
+  .hero .trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .trust span{justify-content:center;justify-content:center;text-align:center;font-size:12.5px;padding:8px 6px;line-height:1.25}
+  .hmosaic{gap:8px}
+  .tile.span2{aspect-ratio:1024/560}
+  .bento-blk{padding:8px 0 34px}
+  .bento{gap:14px}
+  .pane{padding:18px 15px 20px;border-radius:20px}
+  .pane h2.sec{font-size:21px}
+  .pane p.sec{font-size:14.6px;line-height:1.6;margin-bottom:14px}
+  .arcade-band{margin:4px auto 14px}
+
+  /* store cards on home: two across, promise only */
+  main[data-home] .sgrid{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  main[data-home] .scard{padding:13px 13px 12px;border-radius:16px;gap:4px}
+  main[data-home] .scard .pr{font-size:21px}
+  main[data-home] .scard h3{font-size:14px;line-height:1.35}
+  main[data-home] .scard p{display:none}
+  main[data-home] .scard .go{padding-top:6px;font-size:11.5px}
+
+  /* apps 2 x 2: cover, name, price */
+  main[data-home] .pane .pgrid.four{grid-template-columns:1fr 1fr;gap:10px}
+  main[data-home] .pane .pgrid.four .pitem .body{padding:11px 12px 12px;gap:5px}
+  main[data-home] .pane .pgrid.four .pitem h3{font-size:15px}
+  main[data-home] .pane .pgrid.four .pitem .body p:not(.meta):not(.price){display:none}
+  main[data-home] .pane .pgrid.four .pitem .meta{font-size:10.5px}
+  main[data-home] .pane .pgrid.four .pitem .price{font-size:12.5px}
+
+  /* free pane 2 x 2 */
+  #free-stuff .pane .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  #free-stuff .pitem .body{padding:11px 12px 12px;gap:5px}
+  #free-stuff .pitem h3{font-size:15px}
+  #free-stuff .pitem .body p:not(.meta):not(.price){display:none}
+  #free-stuff .pitem .meta{font-size:10.5px}
+  #free-stuff .pitem .price{font-size:12.5px}
+
+  /* studio cards: short blocks, not walls */
+  .pane .grid3{gap:10px}
+  .pane .grid3 .card{padding:14px 15px}
+  .pane .grid3 .card h3{font-size:16px;margin-bottom:4px}
+  .pane .grid3 .card p{font-size:13.8px;line-height:1.55}
+  .pane .grid3 .card .num{font-size:11px;margin-bottom:7px}
+  .pane .cta{gap:8px;margin-top:16px}
+  .pane .cta .btn{padding:10px 14px;font-size:13px}
+}
+
+/* hero buttons: let a long label wrap instead of clipping (Arabic "Google Play · تطبيقات مجانا") */
+main[data-home="doors"] .cta.three .btn{white-space:normal;line-height:1.25;text-align:center;padding-inline:14px}
+@media(max-width:430px){
+  main[data-home="doors"] .cta.three .btn{font-size:12.6px;padding:11px 8px}
+}
+
+/* ============================================================
+   Home v6 — mobile nav fix, own-game showcase cards, featured MD Darkflow
+   ============================================================ */
+@media(max-width:760px){
+  header.site.home .bar{position:relative;padding:9px 18px 8px;gap:4px}
+  header.site.home nav.main{width:100%;margin-left:0;flex-wrap:wrap;overflow:visible;gap:6px 11px;padding:0;line-height:1.2}
+  header.site.home nav.main a{font-size:12.8px;font-weight:650;padding:3px 0;white-space:nowrap;letter-spacing:-.01em}
+  header.site.home nav.main a[hreflang]{position:absolute;top:11px;inset-inline-end:18px;margin:0;padding:6px 13px;
+    border:1px solid rgba(123,140,248,.42);border-radius:999px;
+    background:linear-gradient(90deg,rgba(95,227,255,.14),rgba(192,132,255,.16));
+    color:#e6f1ff;font-size:12.8px;font-weight:750;line-height:1.15;
+    box-shadow:0 8px 22px -14px rgba(123,140,248,.9)}
+  header.site.home nav.main a[hreflang]::after{display:none}
+}
+
+/* our own games as published cards: cover, play pill, genre, title, one line */
+main[data-home] .showgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 18px}
+main[data-home] a.showcard{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;
+  background:linear-gradient(180deg,rgba(20,26,48,.92),rgba(9,12,24,.96));border:1px solid rgba(123,140,248,.26);
+  box-shadow:0 24px 50px -34px rgba(8,10,24,.9);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+main[data-home] a.showcard:hover{transform:translateY(-4px);border-color:rgba(95,227,255,.62);box-shadow:0 30px 60px -30px rgba(95,180,255,.62)}
+main[data-home] .showcover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0e1c}
+main[data-home] .showcover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+main[data-home] a.showcard:hover .showcover img{transform:scale(1.06)}
+main[data-home] .showcover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 52%,rgba(4,6,14,.74))}
+main[data-home] .showplay{position:absolute;z-index:2;inset-inline-start:12px;bottom:11px;display:inline-flex;align-items:center;gap:6px;
+  padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;color:#04121a;line-height:1.15;
+  background:linear-gradient(96deg,#5fe3ff,#c084ff);box-shadow:0 10px 24px -12px rgba(95,227,255,.9)}
+main[data-home] .showbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+main[data-home] .showmeta{margin:0;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:#8fd8ff}
+main[data-home] .showbody h3{margin:0;font-size:19px;letter-spacing:-.02em;color:#f4f7ff}
+main[data-home] .showbody p:last-child{margin:4px 0 0;font-size:14px;line-height:1.55;color:#aeb9d4}
+[lang="ar"] main[data-home] .showmeta{letter-spacing:0;text-transform:none;font-size:12.5px}
+[lang="ar"] main[data-home] .showbody h3{letter-spacing:0}
+main[data-home] .blk-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+main[data-home] .blk-foot .btn{padding:11px 18px;font-size:14px}
+
+@media(max-width:980px){
+  main[data-home] .showgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:620px){
+  main[data-home] .showgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 12px}
+  main[data-home] a.showcard{border-radius:15px}
+  main[data-home] .showcover{aspect-ratio:16/10}
+  main[data-home] .showplay{inset-inline-start:8px;bottom:8px;padding:5px 10px;font-size:11px}
+  main[data-home] .showbody{padding:10px 11px 11px;gap:2px}
+  main[data-home] .showmeta{font-size:10px;letter-spacing:.08em}
+  [lang="ar"] main[data-home] .showmeta{font-size:11px}
+  main[data-home] .showbody h3{font-size:15px;line-height:1.3}
+  main[data-home] .showbody p:last-child{display:none}
+  main[data-home] .blk-foot{gap:8px;margin-top:12px}
+  main[data-home] .blk-foot .btn{padding:10px 14px;font-size:13px}
+  main[data-home] .blk-foot span{font-size:12.5px}
+}
+
+/* featured app: MD Darkflow leads the row on desktop and phones */
+@media(min-width:761px){
+  main[data-home] .pane .pgrid.four{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  main[data-home] .pane .pgrid.four .pitem:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    align-items:stretch;border-color:rgba(95,227,255,.42);border-radius:22px;
+    background:radial-gradient(120% 170% at 100% 0%,rgba(158,109,247,.24),transparent 60%),linear-gradient(180deg,rgba(18,24,46,.96),rgba(8,11,22,.97));
+    box-shadow:0 34px 80px -46px rgba(95,180,255,.8)}
+  main[data-home] .pane .pgrid.four .pitem:first-child:hover{border-color:rgba(95,227,255,.75);transform:translateY(-2px)}
+  main[data-home] .pane .pgrid.four .pitem:first-child .thumb{aspect-ratio:auto;height:100%;min-height:270px;border-radius:0}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body{padding:28px 30px;gap:8px;justify-content:center}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body h3{font-size:34px;letter-spacing:-.03em;line-height:1.1}
+  [lang="ar"] main[data-home] .pane .pgrid.four .pitem:first-child .body h3{letter-spacing:0}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body p:not(.meta):not(.price){font-size:15.5px;line-height:1.6}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body .meta{font-size:12px}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body .price{font-size:16px;margin-top:4px}
+  main[data-home] .pane .pgrid.four .pitem:first-child:hover h3{color:#f4f7ff}
+}
+@media(max-width:620px){
+  main[data-home] .pane .pgrid.four .pitem:first-child{grid-column:1/-1;display:grid;grid-template-columns:44% minmax(0,1fr);align-items:stretch;
+    border-color:rgba(95,227,255,.42);border-radius:16px;
+    background:radial-gradient(120% 170% at 100% 0%,rgba(158,109,247,.22),transparent 60%),linear-gradient(180deg,rgba(18,24,46,.96),rgba(8,11,22,.97));
+    box-shadow:0 22px 50px -34px rgba(95,180,255,.75)}
+  main[data-home] .pane .pgrid.four .pitem:first-child .thumb{aspect-ratio:auto;height:100%;min-height:128px;border-radius:0}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body{display:flex;flex-direction:column;justify-content:center;padding:12px 13px;gap:4px}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body h3{font-size:20px;letter-spacing:-.02em}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body p:not(.meta):not(.price){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;margin:0}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body .price{padding-top:4px;font-size:13px}
+}
+
+/* product/app cards on home carry their own frame (home does not load products.css) */
+main[data-home] .pane .pitem{display:flex;flex-direction:column;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2)}
+main[data-home] .pane .pitem:hover,main[data-home] .pane .pitem:focus-visible{text-decoration:none}
+main[data-home] .pane .pitem h3,main[data-home] .pane .pitem p,main[data-home] .pane .pitem .price,main[data-home] .pane .pitem .price em{text-decoration:none}
+main[data-home] .pane .pitem .thumb{aspect-ratio:16/10;overflow:hidden;background:#0a0e1a}
+main[data-home] .pane .pitem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+main[data-home] .pane .pitem .body{display:flex;flex-direction:column;gap:8px;min-width:0}
+main[data-home] .pane .pitem .meta{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+main[data-home] .pane .pitem h3{margin:0}
+main[data-home] .pane .pitem p{margin:0}
+main[data-home] .pane .pitem .price{margin-top:auto}
+main[data-home] .pane .pgrid.four .pitem:first-child .thumb{aspect-ratio:auto}
+
+/* phones: tighter app cards, last app as a full-width strip (no empty hole) */
+@media(max-width:620px){
+  main[data-home] .pane .pgrid.four{gap:9px}
+  main[data-home] .pane .pgrid.four .pitem{border-radius:14px}
+  main[data-home] .pane .pgrid.four .pitem .body{padding:9px 10px 10px;gap:3px}
+  main[data-home] .pane .pgrid.four .pitem h3{font-size:14.5px;line-height:1.25}
+  main[data-home] .pane .pgrid.four .pitem .meta{font-size:9.5px;letter-spacing:.04em;white-space:nowrap;gap:5px}
+  main[data-home] .pane .pgrid.four .pitem .meta:before{width:5px;height:5px}
+  [lang="ar"] main[data-home] .pane .pgrid.four .pitem .meta{font-size:10.5px;letter-spacing:0}
+  main[data-home] .pane .pgrid.four .pitem .price{padding-top:3px;font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main[data-home] .pane .pgrid.four .pitem .price em{font-size:10.5px}
+  main[data-home] .pane .pgrid.four .pitem:last-child{grid-column:1/-1;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:stretch}
+  main[data-home] .pane .pgrid.four .pitem:last-child .thumb{aspect-ratio:auto;height:100%;min-height:104px}
+  main[data-home] .pane .pgrid.four .pitem:last-child .body{justify-content:center;padding:10px 12px;gap:4px}
+  main[data-home] .pane .pgrid.four .pitem:last-child .body p:not(.meta):not(.price){display:none}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body .meta{font-size:11px;letter-spacing:.05em}
+  [lang="ar"] main[data-home] .pane .pgrid.four .pitem:first-child .body .meta{font-size:12px}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body h3{font-size:19px}
+  main[data-home] .pane .pgrid.four .pitem:first-child .body .price{font-size:12.5px}
+  main[data-home] .pane .pgrid.four .pitem:first-child .thumb{min-height:120px}
+}
+
+/* ============================================================
+   Home hero v7 — a wall of our works: 1 wide key art + 3 posters
+   ============================================================ */
+main[data-home] .hmosaic{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main[data-home] .hmosaic .tile{border-radius:16px;border:1px solid rgba(123,140,248,.3);background:#0a0e1c;
+  box-shadow:0 20px 42px -28px rgba(0,0,0,.95);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+main[data-home] .hmosaic .tile:hover{transform:translateY(-3px);border-color:rgba(95,227,255,.62);box-shadow:0 28px 56px -28px rgba(95,180,255,.68)}
+main[data-home] .hmosaic .tile.span2{grid-column:1/-1;aspect-ratio:16/9}
+main[data-home] .hmosaic .tile.small{aspect-ratio:1;grid-column:auto}
+main[data-home] .hmosaic .tile img{object-fit:cover}
+main[data-home] .hmosaic .tile.span2 img{object-position:center}
+main[data-home] .hmosaic .tile span{background:rgba(5,7,15,.82);border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.35;padding:8px 12px 9px}
+main[data-home] .hmosaic .tile.small span{font-size:12px;padding:22px 9px 8px;background:linear-gradient(to top,rgba(5,6,12,.96),rgba(5,6,12,.5) 62%,transparent);border-top:0}
+main[data-home] .hmosaic .tile span.tag{position:absolute;top:10px;inset-inline-start:10px;inset-inline-end:auto;bottom:auto;z-index:2;
+  padding:4px 10px;border:0;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;
+  color:#04121a;background:linear-gradient(96deg,#5fe3ff,#c084ff);box-shadow:0 8px 18px -10px rgba(95,227,255,.95)}
+[lang="ar"] main[data-home] .hmosaic .tile span.tag{letter-spacing:0;text-transform:none;font-size:11.5px}
+main[data-home] .hmosaic .tile.small span.tag{top:8px;inset-inline-start:8px;padding:3px 8px;font-size:9.5px;background:linear-gradient(96deg,#5fe3ff,#c084ff)}
+[lang="ar"] main[data-home] .hmosaic .tile.small span.tag{font-size:10.5px}
+@media(max-width:980px){
+  main[data-home] .hmosaic .tile.span2{grid-column:1/-1;aspect-ratio:16/9}
+}
+@media(max-width:620px){
+  main[data-home] .hmosaic{gap:8px}
+  main[data-home] .hmosaic .tile{border-radius:13px}
+  main[data-home] .hmosaic .tile.span2{aspect-ratio:16/9}
+  main[data-home] .hmosaic .tile span{font-size:12px;padding:7px 10px 8px}
+  main[data-home] .hmosaic .tile.small span{font-size:11px;padding:20px 7px 7px}
+  main[data-home] .hmosaic .tile span.tag{top:8px;inset-inline-start:8px;font-size:9.5px;padding:3px 8px}
+  [lang="ar"] main[data-home] .hmosaic .tile span.tag{font-size:10.5px}
+}

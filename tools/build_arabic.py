@@ -30,8 +30,7 @@ sys.path.insert(0, str(ROOT / "arcade_games"))
 from genres import CATS as GENRE_CATS  # noqa: E402
 from i18n_ar import GAMES as AR_GAMES, GENRES  # noqa: E402
 
-from arcade_index_css import FONT_AR, HERO_COVERS, INDEX_CSS  # noqa: E402
-from build_catalog import ALIASES, COLORS  # noqa: E402  same alias and colour table as the English page
+from build_catalog import ALIASES  # noqa: E402  same alias table as the English page
 from minify_html import minify, take_style  # noqa: E402
 from seo_links import ar_articles  # noqa: E402
 
@@ -406,7 +405,7 @@ def ar_count(n):
     return "%d لعبة" % n
 
 
-def head(*, title, desc, keywords, canonical, alts, ld, image, css=None):
+def head(*, title, desc, keywords, canonical, alts, ld, image):
     alt = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, u)
                     for l, u in alts)
     blocks = "\n".join('<script type="application/ld+json">%s</script>'
@@ -438,7 +437,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image, css=None):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<style>{css if css is not None else CSS}</style>
+<style>{CSS}</style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 {blocks}
 <script src="/assets/track.js" defer></script>
@@ -462,29 +461,24 @@ def index_page(rows):
         alias = ALIASES.get(g['slug'], '') + ' ' + AR_ALIAS.get(g['slug'], '')
         byline = ''
         if not g.get('own'):
-            byline = ('<p class="byline" title="بواسطة %s — رخصة %s"><span class="ba">بواسطة %s</span><b class="bl">رخصة %s</b></p>'
+            byline = ('<p class="byline" title="بواسطة %s — رخصة %s"><span class="ba">بواسطة %s</span> <b class="bl">رخصة %s</b></p>'
                       % (esc(g.get('author') or ''), esc(g.get('license') or ''), esc(g.get('author') or ''), esc(g.get('license') or '')))
             alias += ' ' + (g.get('author') or '') + ' ' + (g.get('license') or '')
-        own = '<span class="own">من صنعنا</span>' if g.get('own') else ''
-        c = COLORS.get(g['category'], '#7b8cf8')
-        return f'''<article class="card" style="--c:{c}" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
-<a class="cover" href="/ar/play/{g['slug']}/" aria-label="العب {esc(name)}"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="512" height="512">{own}<span class="rate">★ {g['score']:.1f}</span><span class="go" aria-hidden="true">▶</span></a>
-<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p></div></article>'''
+        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
+<a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
+<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
+
+    stats = ('<div class="stats">'
+             '<div class="stat"><b>%d</b><span>لعبة لنا</span></div>'
+             '<div class="stat"><b>%d</b><span>لعبة مستضافة</span></div>'
+             '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
+             '<div class="stat"><b>0</b><span>تحميل</span></div>'
+             '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
+             '</div>') % (len(ours), len(hosted), len(cats))
 
     def grid_for(items):
         group = sorted(items, key=lambda g: -g["score"])
         return '<div class="grid">%s</div>' % "".join(card(g) for g in group)
-
-    screens = {g["slug"]: g for g in rows}
-    spot = "\n".join(
-        f'''<a class="spot" href="/ar/play/{g['slug']}/" style="--c:{COLORS.get(g['category'], '#7b8cf8')}">
-<span class="sp"><img src="/play/covers/{g['slug']}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"><span class="sn">{i + 1}</span></span>
-<span class="st"><b>{esc(AR_GAMES[g['slug']][0])}</b><em>{esc(GENRES[g['category']])} · ★ {g['score']:.1f}</em></span>
-</a>''' for i, g in enumerate(sorted(rows, key=lambda g: -g["score"])[:8]))
-    hero_slugs = [s for s in HERO_COVERS if s in screens] or [g["slug"] for g in sorted(rows, key=lambda g: -g["score"])[:6]]
-    hero_stack = "".join(
-        f'<span class="hs"><img src="/play/covers/{s}.jpg" alt="" width="160" height="160" decoding="async"></span>'
-        for s in hero_slugs[:6])
 
     parts = (
         '<section class="part" id="our-games">'
@@ -493,13 +487,13 @@ def index_page(rows):
         '%s</section>'
         '<section class="part" id="hosted-games">'
         '<div class="part-head"><h2>ألعاب مستضافة <span>من مشاريع مفتوحة المصدر</span></h2>'
-        '<p>%d لعبة مفتوحة المصدر، تحت كل بطاقة اسم المؤلف والرخصة.</p></div>'
+        '<p>%d لعبة مفتوحة المصدر، تحت كل بلاطة اسم المؤلف والرخصة.</p></div>'
         '%s</section>'
     ) % (len(ours), grid_for(ours), len(hosted), grid_for(hosted))
-    body = parts
+    body = parts + stats
     genre_row = "".join(
-        '<a href="/ar/play/%s/">%s<b>%d</b></a>'
-        % (GENRE_CATS[k][0], GENRES[k], counts[k])
+        '<a href="/ar/play/%s/">%s</a>'
+        % (GENRE_CATS[k][0], GENRES[k])
         for k in cats if k in GENRE_CATS)
 
     ld = [{
@@ -532,8 +526,7 @@ def index_page(rows):
                 canonical=BASE + "/ar/play/",
                 image=BASE + "/assets/og-card-v4.jpg",
                 alts=[("ar", BASE + "/ar/play/"), ("en", BASE + "/play/"),
-                      ("x-default", BASE + "/play/")], ld=ld,
-                css=INDEX_CSS.replace("__FONT__", FONT_AR)) + f"""
+                      ("x-default", BASE + "/play/")], ld=ld) + f"""
 <body class="arcade arcade-index">
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a>
@@ -542,38 +535,31 @@ def index_page(rows):
 <header class="hero">
 <div class="hero-copy">
 <p class="eyebrow"><i></i>ألعاب متصفح · مجانية · بلا تثبيت</p>
+<div class="hero-row">
+<img class="hero-logo" src="/assets/logo-badge.svg" alt="MD Nexa" width="76" height="76">
+<div>
 <h1>{total} لعبة. <span>بلا أي تحميل.</span></h1>
-<p class="hero-sub">{len(ours)} لعبة من تطوير MD Nexa و{len(hosted)} لعبة مفتوحة المصدر نستضيفها. تبويب واحد، بلا تثبيت وبلا حساب.</p>
-<div class="hero-pills"><span><b>{total}</b>لعبة</span><span><b>{len(ours)}</b>من صنعنا</span><span><b>{len(hosted)}</b>مفتوحة المصدر</span><span><b>{len(cats)}</b>تصنيف</span><span><b>0</b>تثبيت</span></div>
+<p class="hero-sub">{len(ours)} لعبة من تطوير MD Nexa · {len(hosted)} لعبة مفتوحة المصدر نستضيفها · تبويب واحد وبلا تثبيت.</p>
+</div>
+</div>
 <div class="cta"><a class="go" href="#our-games">ابدأ اللعب الآن</a><a class="alt" href="#hosted-games">ألعاب مستضافة</a><a class="rand" href="#list" id="random-game">لعبة عشوائية</a><button class="alt" type="button" data-install-arcade hidden>ثبّت الأركيد</button></div>
 </div>
-<div class="hero-stack" aria-hidden="true">{hero_stack}</div>
+<span class="hero-url" aria-hidden="true">mdnexa.online/ar/play</span>
 </header>
 
-<section class="trend" aria-labelledby="trend-h">
-<div class="rowhead"><h2 id="trend-h">الأعلى تقييمًا الآن</h2><span>اضغط على أي لعبة وابدأ فورًا</span></div>
-<div class="spot-row">{spot}</div>
-</section>
-
-<div class="tools">
-<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
-<div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button><button class="chip" data-cat="own" type="button">من صنع MD Nexa<b>{len(ours)}</b></button>{chips}
-</div>
-</div>
-
-<div id="list">{body}</div>
-<p class="empty" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
-
-<section class="genres" aria-labelledby="genres-h">
-<h2 id="genres-h">تصفّح حسب التصنيف</h2>
-<div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div>
-</section>
 
 <section class="week" id="week" aria-labelledby="week-h">
 <div class="week-head"><h2 id="week-h">متصدرو الأسبوع</h2><a href="/play/leaderboard/">اللوحة كاملة ←</a></div>
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
+<div class="tools" id="games">
+<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع أو المؤلف أو كلمة عربية…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
+<div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
+<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button><button class="chip" data-cat="own" type="button">من صنع MD Nexa<b>{len(ours)}</b></button>{chips}
+</div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
+
+<div id="list">{body}</div>
+<p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
 
 <p class="note"><b>كيف يعمل الأركيد.</b> ألعابنا من تطوير MD Nexa، والألعاب المستضافة من مشاريع مفتوحة المصدر مكتوب عليها اسم مؤلفها ورخصتها. كل شيء يُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
 أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة، حتى لا تتفوق لعبة على أخرى لمجرد أنها تعطي أرقامًا أكبر.
