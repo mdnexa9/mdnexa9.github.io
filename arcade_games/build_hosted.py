@@ -57,11 +57,16 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
 .pfsx{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));inset-inline-end:8px;z-index:70;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,7,20,.6);color:#eef1f9;font:700 14px/1 system-ui,sans-serif;cursor:pointer;padding:0}
 .pshell:fullscreen .pfsx{display:inline-flex}
 .pshell:fullscreen .pfloat{opacity:.8}
-/* Phone / touch: the game gets the whole screen with no bar over it. A small
-   pill at the bottom centre goes back to the arcade. No backdrop blur over the
-   canvas: it costs a frame on phones. */
+/* Phone / touch: a slim bar stays at the top so the full-screen and restart
+   buttons are always one tap away; in full screen the bar is outside the
+   full-screen element and disappears by itself. A small pill at the bottom
+   centre goes back to the arcade. */
 @media (max-width:900px),(pointer:coarse) and (max-width:1100px){
-  .pbar{display:none}
+  .pbar{display:flex;padding:6px 9px;gap:7px}
+  .ptitle{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ptitle s{display:none}
+  .pactions{gap:6px}
+  .ico,.pback:not(.pexit){width:34px;height:34px;font-size:15px}
   .pfloat{display:inline-flex;position:absolute;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));inset-inline-start:50%;inset-inline-end:auto;transform:translateX(-50%);height:30px;padding:0 10px 0 5px;background:rgba(8,7,20,.62);border-color:rgba(255,255,255,.16);opacity:.55;font-size:11px;z-index:20}
   .pfloat:hover,.pfloat:active{opacity:1}
   .pshell:fullscreen .pfloat{display:none}
@@ -627,6 +632,14 @@ def landing(g):
 
 def play(g):
     url = '%s/play/%s/' % (BASE, g['slug'])
+    # Level Liar handles full screen itself: its board fills the window and its
+    # own button leaves full screen, so the shared floating exit is hidden.
+    # The query bump makes phones that cached the old game file fetch the fix.
+    liar = g['slug'] == 'level-liar'
+    cache_v = '7' if liar else '6'
+    extra_css = ('\n.pshell:fullscreen .pstage.bx{position:absolute;inset:0;width:100%;height:100%;'
+                 'aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;margin:0;box-shadow:none}'
+                 '\n.pshell:fullscreen .pfsx,.pshell:fullscreen #mdn-exit{display:none!important}\n') if liar else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -645,7 +658,7 @@ def play(g):
 <meta property="og:image" content="{COVER % g['slug']}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{COVER % g['slug']}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>{PLAY_CSS}{PLAY_EXTRA}</style>
+<style>{PLAY_CSS}{PLAY_EXTRA}{extra_css}</style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 <script src="/assets/track.js" defer></script>
 </head>
@@ -664,7 +677,7 @@ def play(g):
   <button class="pfsx" type="button" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">✕</button>
   <div class="pstage bx">
     <a class="pfloat" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
-    <iframe class="bx-frame" id="frame" src="/play/{g['slug']}/game/index.html?v=6" title="{g['title']}" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
+    <iframe class="bx-frame" id="frame" src="/play/{g['slug']}/game/index.html?v={cache_v}" title="{g['title']}" allow="fullscreen; autoplay; clipboard-write; gamepad" loading="eager"></iframe>
     <div class="pload" aria-hidden="true"><span>Loading…</span></div>
   </div>
 </div>
@@ -709,6 +722,7 @@ def play(g):
       if(p&&p.then)p.then(function(){{try{{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){{}})}}catch(e){{}}}}).catch(function(){{}});
     }}catch(e){{}}
   }};
+  document.addEventListener('fullscreenchange',function(){{if(!document.fullscreenElement)asked=false;}});
   var rot=document.getElementById('rot'),skip=false;
   try{{skip=sessionStorage.getItem('nowide')==='1'}}catch(e){{}}
   function widecheck(){{if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}}
