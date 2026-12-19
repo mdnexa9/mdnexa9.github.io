@@ -311,3 +311,62 @@ footer.site>.wrap,footer.site>.social{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   .btn::after{display:none}
 }
+
+/* ============================================================
+   Site theme v5 — bright moving aurora, glow frames, live gradients
+   ============================================================ */
+@property --mx-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+html{background:#03040a}
+body{
+  background:
+    radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.5px) 0 0/28px 28px,
+    radial-gradient(46vmax 38vmax at 10% 2%,rgba(72,214,255,.50),transparent 60%),
+    radial-gradient(50vmax 42vmax at 92% 8%,rgba(156,102,255,.58),transparent 62%),
+    radial-gradient(44vmax 38vmax at 82% 94%,rgba(255,92,210,.36),transparent 64%),
+    radial-gradient(40vmax 34vmax at 8% 90%,rgba(90,227,255,.32),transparent 64%),
+    #03040a;background-attachment:fixed;animation:mx-drift 24s ease-in-out infinite alternate}
+@keyframes mx-drift{
+  0%{background-position:0 0,0% 0%,100% 0%,100% 100%,0% 100%,0 0}
+  100%{background-position:0 0,14% 10%,86% 14%,68% 78%,22% 76%,0 0}}
+@media(max-width:760px){
+  body{background-attachment:scroll;animation:none}
+}
+
+/* header: a moving light line and a breathing logo */
+header.site::after{content:"";position:absolute;inset:auto 0 -1px 0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#4ee1ff,#a98bff,#ff7ad9,#4ee1ff,transparent);background-size:200% 100%;
+  animation:mx-line 7s linear infinite;box-shadow:0 0 16px rgba(95,227,255,.75)}
+@keyframes mx-line{to{background-position:200% 0}}
+.brand img{animation:mx-pulse 4.5s ease-in-out infinite}
+@keyframes mx-pulse{0%,100%{filter:drop-shadow(0 0 8px rgba(123,140,248,.55))}50%{filter:drop-shadow(0 0 22px rgba(95,227,255,.95))}}
+
+/* titles: living gradient text */
+h1.display{background:linear-gradient(100deg,#fff 0%,#c9ecff 30%,#a99cff 60%,#e9a6ff 85%,#fff 100%);
+  background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:mx-flow 9s linear infinite}
+@keyframes mx-flow{to{background-position:180% 0}}
+h2.sec{background:linear-gradient(92deg,#fff 0%,#d3e9ff 40%,#c3b0ff 72%,#ffd0f0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* small labels become glowing pills; the hero facts become glass chips */
+.eyebrow{background:linear-gradient(90deg,rgba(95,227,255,.16),rgba(192,132,255,.16));border:1px solid rgba(123,140,248,.36);
+  border-radius:999px;padding:6px 15px;color:#d9ecff;font-weight:750;box-shadow:0 10px 26px -18px rgba(95,227,255,.9)}
+.trust{gap:10px}
+.trust span{background:rgba(10,16,34,.62);border:1px solid rgba(123,140,248,.3);border-radius:999px;padding:6px 14px;color:#cfdcf8}
+.trust span + span:before{display:none}
+
+/* primary buttons: the gradient itself moves */
+.btn:not(.ghost){background:linear-gradient(105deg,#5fe3ff 0%,#7b8cf8 30%,#c084ff 55%,#ff7ad9 78%,#5fe3ff 100%);
+  background-size:240% 100%;animation:mx-btn 6s linear infinite}
+@keyframes mx-btn{to{background-position:240% 0}}
+
+/* hero light breathes; frames glow brighter */
+.hero:before{animation:mx-float 16s ease-in-out infinite alternate}
+@keyframes mx-float{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-3%,4%,0) scale(1.12)}}
+.phead .pcover{box-shadow:0 0 0 1px rgba(123,140,248,.4),0 34px 90px -40px rgba(123,140,248,.85),0 0 90px -30px rgba(95,227,255,.5)}
+.shot{box-shadow:0 0 0 1px rgba(123,140,248,.22),0 34px 80px -44px rgba(123,140,248,.85)}
+.card:hover{box-shadow:0 0 0 1px rgba(123,140,248,.5),0 30px 70px -36px rgba(95,160,255,.85)}
+
+@media(max-width:760px){
+  .hero:before{animation:none}
+}

@@ -355,3 +355,40 @@ main[data-home="doors"] .scard:hover{border-color:rgba(95,227,255,.55);box-shado
 
 @media(max-width:1180px){#free-stuff .pane .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#free-stuff .pane .pgrid{grid-template-columns:1fr;gap:14px}}
+
+/* ============================================================
+   Home theme v4 — bright aurora, moving buttons, light ring on panes
+   ============================================================ */
+body{
+  background:
+    radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.5px) 0 0/28px 28px,
+    radial-gradient(46vmax 38vmax at 10% 2%,rgba(72,214,255,.50),transparent 60%),
+    radial-gradient(50vmax 42vmax at 92% 8%,rgba(156,102,255,.58),transparent 62%),
+    radial-gradient(44vmax 38vmax at 82% 94%,rgba(255,92,210,.36),transparent 64%),
+    radial-gradient(40vmax 34vmax at 8% 90%,rgba(90,227,255,.32),transparent 64%),
+    #03040a;background-attachment:fixed;animation:mx-drift 24s ease-in-out infinite alternate}
+@media(max-width:760px){
+  body{background-attachment:scroll;animation:none}
+}
+main[data-home="doors"] .cta .btn:not(.ghost){background:linear-gradient(105deg,#5fe3ff 0%,#7b8cf8 30%,#c084ff 55%,#ff7ad9 78%,#5fe3ff 100%);
+  background-size:240% 100%;animation:mx-btn 6s linear infinite}
+
+/* pane titles keep the gradient (home.css sets a flat colour on them) */
+h2.sec,.pane h2.sec,#free-stuff h2.sec,body .arcade-band .hb-head h2.sec{background:linear-gradient(92deg,#fff 0%,#d3e9ff 40%,#c3b0ff 72%,#ffd0f0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* a ring of light runs around a pane while the pointer is on it */
+.pane{position:relative}
+.pane::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:6;
+  background:conic-gradient(from var(--mx-ang),transparent 0 52%,#5fe3ff 68%,#c084ff 80%,#ff7ad9 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s ease}
+.pane:hover::after{opacity:1;animation:mx-spin 2.6s linear infinite}
+@keyframes mx-spin{to{--mx-ang:360deg}}
+
+/* arcade band: a soft bright edge and a stronger hover lift on the tiles */
+.arcade-band .hw{border-color:rgba(123,140,248,.4);box-shadow:0 0 0 1px rgba(95,227,255,.14),0 26px 70px -40px rgba(123,140,248,.9)}
+.arcade-band a.hr-tile:hover img{transform:translateY(-5px) scale(1.04)}
+@media(max-width:760px){
+  .pane::after{display:none}
+}
