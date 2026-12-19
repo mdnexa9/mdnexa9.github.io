@@ -1,0 +1,23 @@
+name: Publish arcade v3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pull bundle and push tree
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://filebin.net/arcade-redesign-1219/publish10.bundle.gz" -o /tmp/p.bundle.gz
+          gunzip -c /tmp/p.bundle.gz > /tmp/p.bundle
+          git fetch /tmp/p.bundle main:incoming
+          git read-tree -u --reset incoming
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git add -A
+          git -c user.name="MD Nexa Bot" -c user.email="bot@mdnexa.online" commit -m "Arcade v3: big hero, leaders showcase with new covers, weekly podium with avatars"
+          git push origin HEAD:main
