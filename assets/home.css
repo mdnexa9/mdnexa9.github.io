@@ -447,3 +447,9 @@ h2.sec,.pane h2.sec,#free-stuff h2.sec,body .arcade-band .hb-head h2.sec{backgro
   .pane .cta{gap:8px;margin-top:16px}
   .pane .cta .btn{padding:10px 14px;font-size:13px}
 }
+
+/* hero buttons: let a long label wrap instead of clipping (Arabic "Google Play · تطبيقات مجانا") */
+main[data-home="doors"] .cta.three .btn{white-space:normal;line-height:1.25;text-align:center;padding-inline:14px}
+@media(max-width:430px){
+  main[data-home="doors"] .cta.three .btn{font-size:12.6px;padding:11px 8px}
+}
