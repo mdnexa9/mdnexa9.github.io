@@ -1,9 +1,9 @@
 /* MD Nexa — Arcade theme (shared)
  *
- * Loaded after the inline rules on /play/, /ar/play/ and every game landing
- * page. The inline CSS keeps the layout; this file adds the visual theme:
- * deep-space glass panels, neon gradient accents, clearer focus rings and
- * touch-friendly play buttons.
+ * Loaded after the page styles on /play/, /ar/play/, the game landing pages
+ * and the genre hubs. It gives the whole arcade one night-sky backdrop,
+ * neon focus rings, and the extra polish for the game and genre pages.
+ * The arcade index itself is styled by /assets/play-index.css (play-index-ar.css).
  */
 
 body.arcade{
@@ -38,240 +38,6 @@ body.arcade a:focus-visible,body.arcade button:focus-visible,body.arcade input:f
 }
 body.arcade ::selection{background:rgba(95,227,255,.3);color:#fff}
 
-/* ------------------------------------------------------------------ index */
-.arcade-index .top{
-  background:rgba(10,14,28,.72);border:1px solid var(--aq-line);border-radius:999px;
-  padding:9px 16px;margin:0 0 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 18px 40px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
-}
-.arcade-index .top a.brand{color:#f4f7ff;font-weight:800}
-.arcade-index .top a.brand img{border-radius:9px;box-shadow:0 0 18px rgba(95,227,255,.45)}
-.arcade-index .top nav a{color:#b9c6ea;padding:6px 12px;border-radius:999px;transition:background .18s,color .18s}
-.arcade-index .top nav a:hover{background:rgba(123,140,248,.16);color:#fff}
-
-.arcade-index .hero{
-  border:1px solid rgba(123,140,248,.36);border-radius:30px;min-height:266px;padding:34px 34px;
-  background:
-    linear-gradient(100deg,rgba(4,5,11,.97) 0%,rgba(4,5,11,.87) 44%,rgba(6,9,24,.62) 100%),
-    radial-gradient(62% 130% at 8% 0%,rgba(78,213,255,.30),transparent 62%),
-    radial-gradient(58% 130% at 94% 110%,rgba(158,109,247,.36),transparent 64%),
-    url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;
-  box-shadow:0 36px 90px -48px rgba(78,213,255,.55),0 28px 90px -44px rgba(158,109,247,.65),inset 0 1px 0 rgba(255,255,255,.09);
-}
-.arcade-index .hero::before{
-  content:"";position:absolute;z-index:0;inset:-35% -12% auto auto;width:380px;height:380px;border-radius:50%;
-  background:radial-gradient(circle,rgba(95,227,255,.34),transparent 66%);filter:blur(10px);pointer-events:none;
-  animation:aq-drift 10s ease-in-out infinite alternate;
-}
-.arcade-index .hero::after{
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px),
-    linear-gradient(180deg,transparent 62%,rgba(5,7,16,.55));
-}
-.arcade-index .hero .eyebrow{
-  background:linear-gradient(90deg,rgba(95,227,255,.14),rgba(192,132,255,.14));
-  border:1px solid rgba(123,140,248,.32);border-radius:999px;padding:6px 14px;margin:0 0 14px;
-  font-size:11px;letter-spacing:.16em;color:#d7e9ff;font-weight:700;
-}
-.arcade-index .hero .eyebrow i{width:18px;height:2px;border-radius:2px}
-.arcade-index h1{font-size:clamp(30px,4.4vw,52px)!important;letter-spacing:-.04em;line-height:1.04;
-  text-shadow:0 14px 44px rgba(0,0,0,.55);color:#f7f9ff}
-.arcade-index h1 span{
-  background:linear-gradient(100deg,#6be6ff,#8b9bff 45%,#d39bff 75%,#6be6ff);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(123,140,248,.35));
-  animation:aq-shift 9s linear infinite;
-}
-.arcade-index .hero-logo{
-  border:1px solid rgba(157,180,255,.4);box-shadow:0 0 0 6px rgba(123,140,248,.10),0 20px 44px -16px rgba(123,140,248,.95);
-}
-.arcade-index .hero-sub{color:#c3cfe8;font-size:14px}
-.arcade-index .hero .cta a{
-  font-weight:750;letter-spacing:.01em;border-radius:999px;transition:transform .18s,box-shadow .18s,filter .18s,background .18s,border-color .18s;
-}
-.arcade-index .hero .cta .go{
-  background:var(--aq-grad);color:#050812;box-shadow:0 16px 36px -14px rgba(95,227,255,.85),inset 0 1px 0 rgba(255,255,255,.45);
-}
-.arcade-index .hero .cta .go:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 20px 44px -14px rgba(155,123,255,.9)}
-.arcade-index .hero .cta .alt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24);color:#eef3ff}
-.arcade-index .hero .cta .alt:hover{background:rgba(123,140,248,.18);border-color:rgba(123,140,248,.6);transform:translateY(-2px)}
-.arcade-index .hero .cta .rand{border-color:rgba(95,227,255,.45);color:#d6e6ff;background:rgba(10,14,28,.72)}
-.arcade-index .hero .cta .rand:hover{border-color:#5fe3ff;color:#fff;background:rgba(95,227,255,.14);transform:translateY(-2px)}
-.arcade-index .hero-url{color:rgba(214,233,255,.6)}
-
-.arcade-index .week{
-  background:linear-gradient(180deg,rgba(15,20,40,.88),rgba(8,11,22,.88));
-  border:1px solid var(--aq-line);border-radius:18px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 48px -36px rgba(0,0,0,.9);
-}
-.arcade-index .wrow{
-  background:rgba(10,14,28,.78);border:1px solid rgba(140,160,255,.14);border-radius:12px;
-  transition:border-color .16s,transform .16s,background .16s;
-}
-.arcade-index .wrow:hover{border-color:rgba(95,227,255,.5);background:rgba(15,22,44,.92);transform:translateY(-1px)}
-.arcade-index .wrow .m{filter:drop-shadow(0 0 8px rgba(255,209,102,.35))}
-.arcade-index .wrow .pt{color:var(--aq-mint)}
-.week-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:#8f9dbe}
-.week-retry{
-  font:inherit;font-size:12.5px;font-weight:750;color:#06101f;background:var(--aq-grad);
-  border:0;border-radius:999px;padding:5px 13px;margin-inline-start:6px;cursor:pointer;
-}
-.week-retry:hover{filter:brightness(1.08)}
-
-.arcade-index .spot{
-  background:linear-gradient(180deg,rgba(16,22,44,.9),rgba(8,11,22,.9));
-  border-color:rgba(140,160,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-.arcade-index .spot:hover{border-color:var(--c);box-shadow:0 16px 36px -24px var(--c)}
-.arcade-index .spot .sn{color:#8ea0ca;font-weight:900}
-
-.arcade-index .tools{
-  position:sticky;top:8px;z-index:20;margin:18px -12px 4px;padding:12px 12px 10px;
-  border:1px solid var(--aq-line);border-radius:18px;
-  background:linear-gradient(180deg,rgba(6,9,20,.90),rgba(6,9,20,.80));
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:0 22px 50px -34px #000,inset 0 1px 0 rgba(255,255,255,.06);
-}
-.arcade-index .search input{
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2398a6c8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center,
-    rgba(10,14,28,.92);
-  padding-inline-start:44px;padding-inline-end:14px;border-color:rgba(140,160,255,.24);border-radius:14px;
-  transition:border-color .18s,box-shadow .18s,background-color .18s;
-}
-html[dir="rtl"] .arcade-index .search input{background-position:calc(100% - 15px) center}
-.arcade-index .search input:focus{
-  border-color:rgba(95,227,255,.7);box-shadow:0 0 0 4px rgba(95,227,255,.14);background-color:rgba(10,14,28,1);
-}
-.arcade-index .count{color:#9fb0d4}
-.arcade-index .chip{
-  background:rgba(12,16,32,.86);border-color:rgba(140,160,255,.18);color:#ccd7ef;
-  transition:border-color .16s,background .16s,color .16s,transform .16s;
-}
-.arcade-index .chip:hover{border-color:rgba(95,227,255,.55);color:#fff;transform:translateY(-1px)}
-.arcade-index .chip[aria-pressed="true"]{
-  background:var(--aq-grad);color:#050812;border-color:transparent;font-weight:750;
-  box-shadow:0 12px 26px -12px rgba(95,227,255,.85);
-}
-.arcade-index .chip[aria-pressed="true"] b{color:rgba(5,8,18,.65)}
-.arcade-index .gl a{background:rgba(10,14,28,.6);border-color:rgba(140,160,255,.14);color:#b8c6e6;transition:border-color .16s,color .16s}
-.arcade-index .gl a:hover{border-color:rgba(95,227,255,.5);color:#fff}
-
-.arcade-index .part{margin:30px 0 0}
-.arcade-index .part-head{
-  position:relative;padding:4px 0 14px 18px;margin:0 0 18px;
-  border-bottom:1px solid rgba(123,140,248,.22);
-}
-html[dir="rtl"] .arcade-index .part-head{padding:4px 18px 14px 0}
-.arcade-index .part-head::before{
-  content:"";position:absolute;inset-inline-start:0;top:8px;bottom:18px;width:4px;border-radius:4px;
-  background:var(--aq-grad);box-shadow:0 0 18px rgba(95,227,255,.6);
-}
-.arcade-index .part-head h2{font-size:clamp(22px,2.8vw,28px);letter-spacing:-.03em;color:#f5f8ff}
-.arcade-index .part-head h2 span{
-  color:#d4e4ff;background:rgba(95,227,255,.12);border:1px solid rgba(95,227,255,.34);
-  padding:4px 11px;border-radius:999px;font-size:12px;letter-spacing:.01em;
-}
-.arcade-index .part-head p{color:#a3b1d0;font-size:13.5px}
-#hosted-games .part-head::before{background:linear-gradient(180deg,#ffb454,#ff5fd2)}
-.arcade-index .stats{gap:10px}
-.arcade-index .stat{
-  background:linear-gradient(180deg,rgba(16,22,44,.86),rgba(8,11,22,.86));
-  border-color:rgba(140,160,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-.arcade-index .note{
-  background:linear-gradient(180deg,rgba(14,18,36,.88),rgba(8,11,22,.88));
-  border-color:rgba(140,160,255,.16);color:#a9b5d1;
-}
-.arcade-index footer{border-top-color:rgba(140,160,255,.16);color:#8b97b5}
-
-/* ------------------------------------------------------------------ cards */
-body.arcade .part .card{--c:#7b8cf8;position:relative}
-body.arcade .part .card .cover{
-  border-radius:16px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(150deg,#11162c,#070a16);
-  box-shadow:0 16px 36px -24px #000;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-body.arcade .part .card:hover .cover,
-body.arcade .part .card:focus-within .cover{
-  transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 68%,transparent);
-  box-shadow:0 24px 48px -22px var(--c),0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent);
-}
-body.arcade .part .card .cover img{transition:transform .45s ease}
-body.arcade .part .card:hover .cover img{transform:scale(1.055)}
-body.arcade .part .card .cover::after{
-  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(180deg,rgba(5,7,16,0) 52%,rgba(5,7,16,.52));
-  opacity:.85;transition:opacity .2s;
-}
-body.arcade .part .card .cover .rate{
-  z-index:4;top:9px;inset-inline-end:9px;font-size:11.5px;padding:4px 9px;
-  background:rgba(5,8,18,.74);border:1px solid rgba(255,255,255,.16);color:var(--aq-gold);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-}
-body.arcade .part .card .go{
-  z-index:4;inset-inline-end:10px;bottom:10px;width:38px;height:38px;font-size:13px;
-  background:var(--aq-grad);color:#050812;opacity:0;transform:translateY(6px);
-  box-shadow:0 10px 24px -8px rgba(95,227,255,.9);transition:opacity .18s,transform .18s;
-}
-body.arcade .part .card:hover .go,body.arcade .part .card:focus-within .go{opacity:1;transform:none}
-body.arcade .part .card h3{padding:10px 2px 0;font-size:15px;line-height:1.35;font-weight:700;color:#f2f6ff}
-body.arcade .part .card:hover h3{color:color-mix(in srgb,var(--c) 55%,#fff)}
-body.arcade .part .card .body{background:transparent}
-body.arcade .part .card .kind{color:#7fe6ff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
-body.arcade .part .card .byline{color:#aab7d3}
-body.arcade .part .card .byline .ba{
-  display:-webkit-box;color:#aebbd7;white-space:normal;overflow:hidden;text-overflow:unset;
-  -webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45;
-  font-size:12px;
-}
-body.arcade .part .card .byline .bl{
-  margin-top:4px;font-size:12px;line-height:1.55;padding:2px 9px;color:#dbe6ff;
-  background:rgba(123,140,248,.2);border-color:rgba(123,140,248,.42);
-}
-body.arcade .part .card .playline{color:var(--aq-mint);font-size:12.5px}
-body.arcade .part .card .d{color:#a6b2cf}
-.arcade-index .empty{color:#a5b3d2}
-
-/* Focus ring on the whole tile, so keyboard users see where they are. */
-body.arcade .part .card a:focus-visible{outline:2px solid #7be7ff;outline-offset:4px;border-radius:12px}
-body.arcade .part .card h3 a::after{z-index:5}
-
-/* On touch screens there is no hover to reveal the play button. */
-@media(hover:none){
-  body.arcade .part .card .go{display:grid!important;opacity:1!important;transform:none!important}
-  body.arcade .part .card .cover::after{opacity:.95}
-}
-
-/* ----------------------------------------------------------- small screens */
-@media(max-width:760px){
-  .arcade-index .top{border-radius:18px;padding:9px 12px;gap:8px 12px}
-  .arcade-index .top nav a{padding:4px 8px}
-  .arcade-index .hero{min-height:0;border-radius:22px;padding:22px 18px 22px;
-    background:
-      linear-gradient(180deg,rgba(4,5,11,.9),rgba(4,5,11,.68)),
-      radial-gradient(70% 120% at 8% 110%,rgba(78,213,255,.24),transparent 62%),
-      radial-gradient(60% 120% at 95% -10%,rgba(158,109,247,.3),transparent 64%),
-      url('/assets/arcade-hands.jpg') center/cover no-repeat,#05060f;
-  }
-  .arcade-index .hero .eyebrow{font-size:10.5px;letter-spacing:.09em;padding:5px 10px}
-  .arcade-index .tools{top:6px;margin:14px -2px 2px;padding:10px 10px 8px;border-radius:16px}
-  .arcade-index .search input{font-size:15px;padding-inline-start:42px}
-  .arcade-index .part-head{padding:2px 0 11px 12px;margin-bottom:14px}
-  html[dir="rtl"] .arcade-index .part-head{padding:2px 12px 11px 0}
-  .arcade-index .part-head::before{top:5px;bottom:14px;width:3px}
-  .arcade-index .part-head h2{font-size:21px}
-  body.arcade .part .card h3{font-size:14.5px;padding-top:8px}
-  body.arcade .part .card .byline .ba{font-size:11.5px}
-  body.arcade .part .card .byline .bl{font-size:11.5px}
-  body.arcade .part .card .cover .rate{font-size:11px;padding:3px 8px;top:7px;inset-inline-end:7px}
-  body.arcade .part .card .go{width:34px;height:34px;font-size:12px;inset-inline-end:8px;bottom:8px}
-}
-@media(max-width:420px){
-  .arcade-index .part-head h2{font-size:19.5px}
-  body.arcade .part .card h3{font-size:14px}
-}
-
 /* ------------------------------------------------------- game landing pages */
 .arcade-game .panel{
   background:linear-gradient(180deg,rgba(15,20,40,.86),rgba(8,11,22,.86));
@@ -280,8 +46,8 @@ body.arcade .part .card h3 a::after{z-index:5}
 }
 .arcade-game .panel h2{color:#c9d6f2}
 .arcade-game .art{
-  background:linear-gradient(150deg,var(--a),var(--b));
-  box-shadow:0 34px 80px -44px var(--a),0 0 0 1px rgba(255,255,255,.06);
+  background:linear-gradient(150deg,var(--a,rgba(78,213,255,.7)),var(--b,rgba(158,109,247,.7)));
+  box-shadow:0 34px 80px -44px var(--a,#4ed5ff),0 0 0 1px rgba(255,255,255,.06);
 }
 .arcade-game .art .inner img{transition:transform .5s ease}
 .arcade-game .art:hover .inner img{transform:scale(1.035)}
@@ -289,31 +55,60 @@ body.arcade .part .card h3 a::after{z-index:5}
   background:rgba(5,8,18,.78);border-color:rgba(255,255,255,.16);color:#eef3ff;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-.arcade-game .kicker{color:var(--a)}
+.arcade-game .kicker{color:var(--a,#5fe3ff)}
 .arcade-game h1{text-shadow:0 16px 44px rgba(0,0,0,.55);color:#f8faff}
 .arcade-game .tagline{color:#cbd4ea}
 .arcade-game .btn{
-  background:linear-gradient(105deg,var(--a),var(--b));color:#050812;
-  box-shadow:0 18px 40px -16px var(--a),inset 0 1px 0 rgba(255,255,255,.4);
+  background:linear-gradient(105deg,#5fe3ff,#7b8cf8 50%,#c084ff);color:#050812;
+  box-shadow:0 18px 40px -16px rgba(95,227,255,.7),inset 0 1px 0 rgba(255,255,255,.4);
   transition:transform .18s,filter .18s,box-shadow .18s;
 }
-.arcade-game .btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 22px 46px -16px var(--b)}
+.arcade-game .btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 22px 46px -16px rgba(192,132,255,.85)}
 .arcade-game .meta li{background:rgba(12,16,32,.76);border-color:rgba(140,160,255,.18);color:#d3def5}
-.arcade-game .ratebox{background:rgba(10,14,28,.72);border-color:rgba(140,160,255,.16);border-radius:18px}
+.arcade-game .ratebox,.arcade-game .xp{background:rgba(10,14,28,.72);border-color:rgba(140,160,255,.16);border-radius:18px}
 .arcade-game .relcard{background:rgba(10,14,28,.72);border-color:rgba(140,160,255,.14);transition:border-color .16s,transform .16s,background .16s}
-.arcade-game .relcard:hover{border-color:var(--a);background:rgba(16,22,44,.9);transform:translateY(-2px)}
-.arcade-game .crumbs a:hover{color:var(--a)}
+.arcade-game .relcard:hover{border-color:var(--a,#5fe3ff);background:rgba(16,22,44,.9);transform:translateY(-2px)}
+.arcade-game .crumbs a:hover{color:var(--a,#5fe3ff)}
 .arcade-game footer.site{border-top-color:rgba(140,160,255,.16);color:#8f9bb9}
 
-@keyframes aq-drift{
-  from{transform:translate3d(0,0,0) scale(1);opacity:.75}
-  to{transform:translate3d(-26px,18px,0) scale(1.12);opacity:1}
+/* ------------------------------------------------------------- genre hubs */
+.arcade-genre .top{
+  padding:8px 14px;border:1px solid rgba(140,160,255,.16);border-radius:999px;
+  background:rgba(10,14,28,.68);margin:0 0 16px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
-@keyframes aq-shift{
-  from{background-position:0% 50%}
-  to{background-position:220% 50%}
+.arcade-genre .top .blogo{border-radius:9px;box-shadow:0 0 16px rgba(95,227,255,.4)}
+.arcade-genre .hero{
+  border-color:rgba(123,140,248,.3);
+  box-shadow:0 34px 84px -50px rgba(78,213,255,.5),0 26px 84px -46px rgba(158,109,247,.6),inset 0 1px 0 rgba(255,255,255,.07);
 }
+.arcade-genre h1 span,h1 span{
+  background:linear-gradient(100deg,#6be6ff,#8b9bff 45%,#d39bff 75%,#6be6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.arcade-genre .pick,.arcade-genre .card{
+  border-color:rgba(140,160,255,.14);
+  background:linear-gradient(180deg,rgba(15,20,42,.78),rgba(8,11,22,.86));
+  box-shadow:0 14px 34px -26px #000;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.arcade-genre .pick:hover,.arcade-genre .card:hover{
+  transform:translateY(-4px);border-color:rgba(95,227,255,.55);
+  box-shadow:0 24px 48px -26px rgba(95,227,255,.7);
+}
+.arcade-genre .pick img,.arcade-genre .card img{transition:transform .45s ease}
+.arcade-genre .pick:hover img,.arcade-genre .card:hover img{transform:scale(1.05)}
+.arcade-genre .card b,.arcade-genre .pick b{color:#f2f6ff}
+.arcade-genre .card p,.arcade-genre .pick em{color:#98a6c6}
+.arcade-genre .card .lic{border-color:rgba(123,140,248,.36);background:rgba(123,140,248,.18);color:#d2ddf7}
+.arcade-genre .faq{border-color:rgba(140,160,255,.16);background:linear-gradient(180deg,rgba(14,18,36,.82),rgba(8,11,22,.86))}
+.arcade-genre .faq b{color:#f2f6ff}
+.arcade-genre .genres a{border-color:rgba(140,160,255,.18);background:rgba(10,14,28,.7);color:#c3cde4}
+.arcade-genre .genres a:hover{border-color:rgba(95,227,255,.5);color:#fff}
+.arcade-genre .genres a[aria-current]{background:linear-gradient(100deg,#5fe3ff,#7b8cf8 50%,#c084ff);color:#050812;border-color:transparent;font-weight:750}
+.arcade-genre footer{border-top-color:rgba(140,160,255,.16);color:#8b97b5}
+
 @media(prefers-reduced-motion:reduce){
   body.arcade *{animation:none!important}
-  body.arcade .part .card .cover,body.arcade .part .card .cover img{transition:none!important}
+  .arcade-game .art .inner img,.arcade-genre .pick img,.arcade-genre .card img{transition:none!important}
 }

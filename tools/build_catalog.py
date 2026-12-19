@@ -11,6 +11,7 @@ import json
 import pathlib
 import sys
 
+from arcade_index_css import FONT_EN, HERO_COVERS, INDEX_CSS
 from index_template import TEMPLATE
 from minify_html import minify, take_style
 
@@ -96,15 +97,15 @@ def card(g):
     name = html.escape((g["title"] + " " + cat_label + " " + g["blurb"] + " " + extra + " "
                         + ALIASES.get(g["slug"], "")).lower(), quote=True)
     plain = html.escape(g["title"], quote=True)
-    byline = (f'\n<p class="byline" title="by {author} · {lic}"><span class="ba">by {author}</span> <b class="bl">{lic}</b></p>'
+    byline = (f'<p class="byline" title="by {author} · {lic}"><span class="ba">by {author}</span><b class="bl">{lic}</b></p>'
               if hosted else "")
+    own = '<span class="own">MD Nexa</span>' if g.get("own") else ""
     return f'''<article class="card" style="--c:{c}" data-name="{name}" data-cat="{g["category"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{g["url"]}" aria-label="Play {title}">
-<img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" width="420" height="420">
-<span class="ph" aria-hidden="true">{html.escape(g["title"][:1].upper())}</span>
-<span class="go" aria-hidden="true">▶</span>
+<img src="/play/covers/{g["slug"]}.jpg" alt="Screenshot of {title}" loading="lazy" decoding="async" width="512" height="512">
+{own}<span class="rate">★ {g["score"]:.1f}</span><span class="go" aria-hidden="true">▶</span>
 </a>
-<h3><a href="{g["url"]}">{title}</a></h3>{byline}
+<div class="body"><p class="kind">{cat_label}</p><h3><a href="{g["url"]}">{title}</a></h3>{byline}<p class="d">{html.escape(g["blurb"])}</p></div>
 </article>'''
 
 
@@ -126,10 +127,14 @@ def main():
         for k, label in cats if k in GENRE_CATS)
     spot = "\n".join(
         f'''<a class="spot" href="{g['url']}" style="--c:{COLORS[g['category']]}">
-<span class="sn">{i + 1}</span>
-<span class="sp"><img src="/play/covers/{g['slug']}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180" onerror="this.style.display='none'"></span>
+<span class="sp"><img src="/play/covers/{g['slug']}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"><span class="sn">{i + 1}</span></span>
 <span class="st"><b>{html.escape(g['title'])}</b><em>{dict(CATS)[g['category']]} · ★ {g['score']:.1f}</em></span>
-</a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:6]))
+</a>''' for i, g in enumerate(sorted(own, key=lambda g: -g["score"])[:8]))
+    screens = {g["slug"]: g for g in own}
+    hero_slugs = [s for s in HERO_COVERS if s in screens] or [g["slug"] for g in sorted(own, key=lambda g: -g["score"])[:6]]
+    hero_stack = "".join(
+        f'<span class="hs"><img src="/play/covers/{s}.jpg" alt="" width="160" height="160" decoding="async"></span>'
+        for s in hero_slugs[:6])
 
     def grid_for(items):
         group = sorted(items, key=lambda g: -g["score"])
@@ -148,19 +153,11 @@ def main():
           "numberOfItems": total,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"],
                                "url": BASE + g["url"]} for i, g in enumerate(own)]}
-    # The counters sit after the two sections, not in the hero: on a phone
-    # the first Play button then lands in the first screen, not a screen and a
-    # half down.
-    stats = (f'<div class="stats">\n'
-             f'<div class="stat"><b>{len(ours)}</b><span>our games</span></div>\n'
-             f'<div class="stat"><b>{len(hosted)}</b><span>hosted games</span></div>\n'
-             f'<div class="stat"><b>{len(cats)}</b><span>genres</span></div>\n'
-             f'<div class="stat"><b>0</b><span>installs</span></div>\n'
-             f'</div>')
-    body_sections = parts + "\n\n" + stats
+    body_sections = parts
     page = TEMPLATE.format(total=total, cat_count=len(cats), chips=chips,
                            genres=genre_row, own_total=len(ours), hosted_total=len(hosted),
-                           sections=body_sections, spot=spot,
+                           sections=body_sections, spot=spot, hero_stack=hero_stack,
+                           css=INDEX_CSS.replace("__FONT__", FONT_EN),
                            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
     page, css = take_style(page, '/assets/play-index.css')
     if css:
