@@ -322,3 +322,36 @@ footer.site a:hover{color:#fff}
   .arcade-band a.hr-tile span{font-size:12.5px}
   .arcade-band .hb-all{padding:9px 15px;font-size:13px}
 }
+
+/* ============================================================
+   Home theme v3 — full-width free pane, glow on cards, arcade
+   ============================================================ */
+body{background:
+  radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/30px 30px,
+  radial-gradient(1200px 640px at 8% -10%,rgba(78,213,255,.22),transparent 62%),
+  radial-gradient(1150px 700px at 96% 0%,rgba(158,109,247,.26),transparent 64%),
+  radial-gradient(950px 640px at 50% 112%,rgba(255,95,210,.12),transparent 70%),
+  radial-gradient(760px 760px at -8% 48%,rgba(95,227,255,.11),transparent 68%),
+  radial-gradient(820px 820px at 106% 64%,rgba(192,132,255,.14),transparent 68%),
+  #04050b;background-attachment:fixed}
+
+.pane{transition:border-color .25s ease,box-shadow .25s ease}
+.pane:hover{border-color:rgba(123,140,248,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 90px -60px rgba(95,130,255,.8)}
+
+/* the free pane takes the full row, four cards across */
+#free-stuff .bento{grid-template-columns:1fr}
+#free-stuff .pane .pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
+main[data-home="doors"] .agame{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+main[data-home="doors"] .agame:hover{transform:translateY(-3px);border-color:rgba(95,227,255,.6);box-shadow:0 22px 44px -24px rgba(95,227,255,.55)}
+main[data-home="doors"] .scard:hover{border-color:rgba(95,227,255,.55);box-shadow:0 22px 44px -28px rgba(95,227,255,.5)}
+
+/* arcade band: slow glow behind the row */
+.arcade-band .hw{position:relative;overflow:hidden}
+.arcade-band .hw::before{content:"";position:absolute;z-index:0;inset:-70% -6% auto auto;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(95,227,255,.22),transparent 65%);pointer-events:none;
+  animation:home-drift 10s ease-in-out infinite alternate}
+.arcade-band .hw>*{position:relative;z-index:1}
+
+@media(max-width:1180px){#free-stuff .pane .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#free-stuff .pane .pgrid{grid-template-columns:1fr;gap:14px}}
