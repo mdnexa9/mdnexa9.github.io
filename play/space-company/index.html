@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">S</span>
-        <img src="/play/covers/space-company.jpg" alt="Space Company gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/space-company.webp" alt="Space Company gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">Open source · MIT · hosted here</span>
       </div>
@@ -299,10 +299,10 @@ It is a browser game in the old sense: a left-hand column of resources, a middle
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/foundry/"><span class="rimg"><img src="/play/covers/foundry.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Foundry</span></a>
-      <a class="relcard" href="/play/kiosk/"><span class="rimg"><img src="/play/covers/kiosk.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Kiosk</span></a>
-      <a class="relcard" href="/play/dark-room/"><span class="rimg"><img src="/play/covers/dark-room.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>A Dark Room</span></a>
-      <a class="relcard" href="/play/chess/"><span class="rimg"><img src="/play/covers/chess.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Chess</span></a>
+      <a class="relcard" href="/play/foundry/"><span class="rimg"><img src="/play/covers/foundry.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Foundry</span></a>
+      <a class="relcard" href="/play/kiosk/"><span class="rimg"><img src="/play/covers/kiosk.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Kiosk</span></a>
+      <a class="relcard" href="/play/dark-room/"><span class="rimg"><img src="/play/covers/dark-room.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>A Dark Room</span></a>
+      <a class="relcard" href="/play/chess/"><span class="rimg"><img src="/play/covers/chess.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Chess</span></a>
     </div>
   </section>
   <section class="panel">
@@ -321,12 +321,13 @@ It is a browser game in the old sense: a left-hand column of resources, a middle
   · <a href="/ar/play/space-company/" hreflang="ar" lang="ar">العب Space Company بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

@@ -214,8 +214,17 @@
     };
   }
 
+  // A default name ("Player XXX") so automatic score posts need no click.
+  // The player can still change it from the play bar or the name dialog.
+  function autoName() {
+    var cur = current();
+    if (cur) return cur;
+    return save(suggest());
+  }
+
   MDN.askName = ask;
   MDN.playerName = current;
+  MDN.autoName = autoName;
 
   /* ---------------------------------------------------------------- *
    * The strip in the play bar: who you are, and posting a run from a

@@ -391,11 +391,11 @@ HERO_COVERS = ["level-liar", "echo-cosmos", "sky-isles", "neon-vortex",
 
 # Bump when the index CSS changes: the link gets ?v=N, so a browser that
 # saved an older copy (service worker) asks for the new one right away.
-CSS_V = "4"
+CSS_V = "5"
 
 # Bump when a shared script in /play/ changes (ratings, events, play shell...).
 # Every generated page links /play/<name>.js?v=JS_V so cached copies refresh.
-JS_V = "5"
+JS_V = "6"
 
 # Bump when a cover file is replaced, so browsers do not show the old one.
-COVER_V = "3"
+COVER_V = "4"

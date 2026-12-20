@@ -141,7 +141,7 @@ footer a{color:#9fb0ff}
 @media(max-width:900px){.gl{display:none}}
 @media(max-width:620px){
  .wrap{display:flex;flex-direction:column}
- .top{order:1}.hero{order:2}.tools{order:3}#list{order:4}.week{order:5}.note{order:6}footer{order:7}
+ .top{order:1}.hero{order:2}.tools{order:3}#list{order:4}#daily{order:5}.week{order:6}.note{order:7}footer{order:8}
  .hero{padding:20px 16px 18px;border-radius:18px}
  h1{font-size:26px}
  .lead{font-size:14px}
@@ -152,8 +152,8 @@ footer a{color:#9fb0ff}
 
 /* Arcade look: rows of big tiles, one after the other. */
 .wrap{display:flex;flex-direction:column}
-.top{order:1}.hero{order:2}.tools{order:3}#games{order:4}#list{order:4}
-.week{order:5}.spot-row{order:6}.note{order:7}#empty{order:4}footer{order:8}
+.top{order:1}.hero{order:2}.tools{order:3}#games{order:5}#list{order:5}#daily{order:4}
+.week{order:6}.spot-row{order:7}.note{order:8}#empty{order:5}footer{order:9}
 .hero{padding:16px 18px;border-radius:18px}
 .hero .eyebrow{margin:0 0 6px}
 h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
@@ -481,7 +481,7 @@ def index_page(rows):
         play = f"/play/{slug}/play/?lang=ar"
         info = f"/ar/play/{slug}/"
         return f'''<article class="card" style="--c:{c}" data-slug="{slug}" data-score="{g['score']:.1f}" data-fav="0" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
-<a class="cover" href="{play}" aria-label="العب {esc(name)}" data-play="{slug}"><img src="/play/covers/{slug}.jpg?v={COVER_V}" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="512" height="512">{own}<span class="score">★ {g['score']:.1f}</span><span class="go" aria-hidden="true">▶</span></a>
+<a class="cover" href="{play}" aria-label="العب {esc(name)}" data-play="{slug}"><img src="/play/covers/{slug}.webp?v={COVER_V}" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="512" height="512" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">{own}<span class="score">★ {g['score']:.1f}</span><span class="go" aria-hidden="true">▶</span></a>
 <div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="{play}">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p>
 <div class="card-foot"><a class="about" href="{info}">التفاصيل</a><button class="fav" type="button" data-favbtn="{slug}" aria-pressed="false" aria-label="أضف {esc(name)} إلى قائمتي" title="أضف إلى قائمتي">♥</button></div></div></article>'''
 
@@ -495,12 +495,12 @@ def index_page(rows):
         return AR_GAMES[g["slug"]][0]
     champs = "\n".join(
         f'''<a class="champ c{i + 1}" href="/play/{g['slug']}/play/?lang=ar" style="--c:{COLORS.get(g['category'], '#7b8cf8')}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
-<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="512" height="512"><span class="medal">{i + 1}</span></span>
+<span class="art"><img src="/play/covers/{g['slug']}.webp?v={COVER_V}" alt="" loading="lazy" decoding="async" width="512" height="512" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"><span class="medal">{i + 1}</span></span>
 <span class="info"><span class="kind">{esc(GENRES[g['category']])} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></span><b>{esc(ar_name(g))}</b><em>{esc(AR_GAMES[g['slug']][1] if len(AR_GAMES[g['slug']]) > 1 else '')}</em><span class="play">العب الآن ◀</span></span></a>'''
         for i, g in enumerate(ranked[:3]))
     challs = "\n".join(
         f'''<a class="chall" href="/play/{g['slug']}/play/?lang=ar" style="--c:{COLORS.get(g['category'], '#7b8cf8')}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
-<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="256" height="256"><span class="rank">{i + 4}</span></span>
+<span class="art"><img src="/play/covers/{g['slug']}.webp?v={COVER_V}" alt="" loading="lazy" decoding="async" width="256" height="256" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"><span class="rank">{i + 4}</span></span>
 <span class="meta"><b>{esc(ar_name(g))}</b><em>{esc(GENRES[g['category']])} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></em></span></a>'''
         for i, g in enumerate(ranked[3:10]))
     spot = f'<div class="champs">{champs}</div>\n<div class="challengers">{challs}</div>'
@@ -508,11 +508,11 @@ def index_page(rows):
              "b": AR_GAMES[g["slug"]][1] if len(AR_GAMES[g["slug"]]) > 1 else "",
              "r": round(float(g["score"]), 1), "o": 1 if g.get("own") else 0,
              "u": f"/play/{g['slug']}/play/?lang=ar", "v": COLORS.get(g["category"], "#7b8cf8"),
-             "i": f"/play/covers/{g['slug']}.jpg?v={COVER_V}"} for g in ranked]
+             "i": f"/play/covers/{g['slug']}.webp?v={COVER_V}"} for g in ranked]
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     hero_slugs = [s for s in HERO_COVERS if s in screens] or [g["slug"] for g in sorted(rows, key=lambda g: -g["score"])[:6]]
     hero_stack = "".join(
-        f'<span class="hs"><img src="/play/covers/{s}.jpg?v={COVER_V}" alt="" width="160" height="160" decoding="async"></span>'
+        f'<span class="hs"><img src="/play/covers/{s}.webp?v={COVER_V}" alt="" width="160" height="160" decoding="async" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"></span>'
         for s in hero_slugs[:6])
 
     parts = (
@@ -554,7 +554,7 @@ def index_page(rows):
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
     week_script = '''
 <script>
-(function(){var box=document.getElementById('week-rows');if(!box)return;if(window.MDNAPI&&MDNAPI.renderWeek){MDNAPI.renderWeek(box,{lang:'ar',limit:3,href:'/play/leaderboard/'});return;}box.innerHTML='<p class="empty">تعذّر تحميل لوحة الأسبوع الآن.</p>';})();
+(function(){var box=document.getElementById('week-rows');if(!box)return;if(window.MDNAPI&&MDNAPI.renderWeek){MDNAPI.renderWeek(box,{lang:'ar',limit:3,href:'/ar/play/leaderboard/'});return;}box.innerHTML='<p class="empty">تعذّر تحميل لوحة الأسبوع الآن.</p>';})();
 </script>
 '''
     return head(title=title, desc=desc, keywords=keywords,
@@ -566,7 +566,7 @@ def index_page(rows):
 <body class="arcade arcade-index">
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a>
-<nav><a href="/ar/play/">كل الألعاب</a><a href="/">الرئيسية</a><a href="/play/">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
+<nav><a href="/ar/play/">كل الألعاب</a><a href="/">الرئيسية</a><a href="/play/">English</a><a href="/ar/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <header class="hero">
 <div class="hero-copy">
@@ -585,7 +585,7 @@ def index_page(rows):
 </section>
 
 <section class="week" id="week" aria-labelledby="week-h">
-<div class="week-head"><h2 id="week-h">أبطال الأسبوع</h2><a href="/play/leaderboard/">اللوحة كاملة ←</a></div>
+<div class="week-head"><h2 id="week-h">أبطال الأسبوع</h2><a href="/ar/play/leaderboard/">اللوحة كاملة ←</a></div>
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
 
@@ -613,9 +613,10 @@ def index_page(rows):
 <p class="note"><b>كيف يعمل الأركيد.</b> ألعابنا من تطوير MD Nexa، والألعاب المستضافة من مشاريع مفتوحة المصدر مكتوب عليها اسم مؤلفها ورخصتها. كل شيء يُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
 لكل لعبة درجة من MD Nexa من اختباراتنا، وتقييمك بالنجوم من 1 إلى 5 يُضاف إليها؛ المتصدّرون يجمعون الاثنين فلا تكفي نجمة واحدة لرفع لعبة. أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة.
 اضغط ♥ لتحفظ اللعبة في قائمتي، والألعاب التي تفتحها تظهر في «تابع اللعب».
+<br>مقالات عن ألعاب المتصفح: <a href="/ar/articles/arabic-browser-games-guide/">دليل الألعاب العربية المجانية</a> · <a href="/ar/articles/kalima-word-game-guide/">كيف تلعب «كلمة» وتفوز</a>.
 <br>النسخة الإنجليزية من القسم: <a href="/play/">/play/</a> — وألعابنا على <a href="/products/">صفحة التطبيقات</a>.</p>
 
-<footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">لوحة الصدارة الأسبوعية</a> · <a href="/play/">Arcade (English)</a></footer>
+<footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/leaderboard/">لوحة الصدارة الأسبوعية</a> · <a href="/play/">Arcade (English)</a></footer>
 </main>
 <script>
 (function(){{var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';
@@ -716,7 +717,7 @@ def game_page(g, rows):
         same += [x for x in rows if x["slug"] != slug and x not in same
                  and x["category"] != g["category"]][:4 - len(same)]
     rel = "".join(
-        '<a class="relcard" href="/ar/play/%s/"><img src="/play/covers/%s.jpg" alt="" loading="lazy" width="50" height="50"><span>%s</span></a>'
+        '<a class="relcard" href="/ar/play/%s/"><img src="/play/covers/%s.webp" alt="" loading="lazy" width="50" height="50" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>%s</span></a>'
         % (x["slug"], x["slug"], esc(AR_GAMES[x["slug"]][0])) for x in same)
 
     faq = [
@@ -749,6 +750,17 @@ def game_page(g, rows):
     ]
     title = "%s — العب مجانًا أونلاين بدون تحميل | MD Nexa" % name
     desc = "%s %s" % (blurb, "لعبة %s مجانية في المتصفح، بالعربية، تعمل على الجوال والكمبيوتر بدون تحميل أو تسجيل." % genre)
+    try:
+        import pathlib as _pl, sys as _sys
+        _ag = str(_pl.Path(__file__).resolve().parent.parent / "arcade_games")
+        if _ag not in _sys.path:
+            _sys.path.insert(0, _ag)
+        from seo_tune import game_ar
+        _ov = game_ar(slug)
+        if _ov:
+            title, desc = _ov
+    except Exception:
+        pass
     keywords = "%s, %s, %s, لعبة %s, ألعاب مجانية أونلاين, ألعاب بدون تحميل, ألعاب جوال, ألعاب عربية, MD Nexa" % (
         name, g["title"], genre, genre)
     fav = "".join('<p><b>%s</b>%s</p>' % (esc(q), esc(a)) for q, a in faq)
@@ -764,12 +776,12 @@ def game_page(g, rows):
 <body class="arcade arcade-game">
 <main class="wrap">
 <div class="top"><a class="brand" href="/ar/play/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">الأركيد</a>
-<nav><a href="/ar/">الرئيسية</a><a href="{en}">English</a><a href="/play/leaderboard/">لوحة الصدارة</a></nav></div>
+<nav><a href="/ar/">الرئيسية</a><a href="{en}">English</a><a href="/ar/play/leaderboard/">لوحة الصدارة</a></nav></div>
 
 <nav class="crumbs" aria-label="مسار التصفح"><a href="/">MD Nexa</a><span>·</span><a href="/ar/play/">ألعاب مجانية</a><span>·</span><span>{esc(name)}</span></nav>
 
 <section class="hero-game">
-<div class="art"><div class="inner"><img src="/play/covers/{slug}.jpg" alt="{esc(name)} — لقطة من اللعبة" width="480" height="480" fetchpriority="high"></div></div>
+<div class="art"><div class="inner"><img src="/play/covers/{slug}.webp" alt="{esc(name)} — لقطة من اللعبة" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></div></div>
 <div>
 <p class="eyebrow"><i></i><a href="/ar/play/{GENRE_CATS[g['category']][0]}/" style="color:inherit">{esc(genre)}</a> · مجانية بالكامل</p>
 <h1>{esc(name)}</h1>
@@ -802,6 +814,7 @@ def game_page(g, rows):
 </main>
 <script src="/play/points.js?v={JS_V}" defer></script>
 <script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/share-score.js?v={JS_V}" defer></script>
 <script src="/play/reviews.js?v={JS_V}" defer></script>
 <script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>

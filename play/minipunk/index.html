@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">M</span>
-        <img src="/play/covers/minipunk.jpg" alt="MINIPUNK gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/minipunk.webp" alt="MINIPUNK gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">Open source · MIT · hosted here</span>
       </div>
@@ -298,7 +298,7 @@ It is short — one sitting — but every room is designed rather than generated
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>HexGL</span></a>
+      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>HexGL</span></a>
     </div>
   </section>
   <section class="panel">
@@ -317,12 +317,13 @@ It is short — one sitting — but every room is designed rather than generated
   · <a href="/ar/play/minipunk/" hreflang="ar" lang="ar">العب MINIPUNK بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

@@ -77,8 +77,8 @@ def tile(g, lang="en"):
         url = g["url"]
         name = g["title"]
     title = name.replace('"', "&quot;")
-    return ('<a class="hr-tile" href="%s"><img src="/play/covers/%s.jpg" alt="%s" loading="lazy" '
-            'decoding="async" width="160" height="160"><span>%s</span></a>'
+    return ('<a class="hr-tile" href="%s"><img src="/play/covers/%s.webp" alt="%s" loading="lazy" '
+            'decoding="async" width="160" height="160" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>%s</span></a>'
             % (url, g["slug"], title, name))
 
 

@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">N</span>
-        <img src="/play/covers/node-nine.jpg" alt="Node Nine gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/node-nine.webp" alt="Node Nine gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">New · made by MD Nexa</span>
       </div>
@@ -302,11 +302,11 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/emberhold/"><span class="rimg"><img src="/play/covers/emberhold.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Emberhold</span></a>
-      <a class="relcard" href="/play/night-ward/"><span class="rimg"><img src="/play/covers/night-ward.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Night Ward</span></a>
-      <a class="relcard" href="/play/kart-royale/"><span class="rimg"><img src="/play/covers/kart-royale.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Kart Royale</span></a>
-      <a class="relcard" href="/play/cinderwatch/"><span class="rimg"><img src="/play/covers/cinderwatch.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Cinderwatch</span></a>
-      <a class="relcard" href="/play/hole-city/"><span class="rimg"><img src="/play/covers/hole-city.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Hole City</span></a>
+      <a class="relcard" href="/play/emberhold/"><span class="rimg"><img src="/play/covers/emberhold.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Emberhold</span></a>
+      <a class="relcard" href="/play/night-ward/"><span class="rimg"><img src="/play/covers/night-ward.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Night Ward</span></a>
+      <a class="relcard" href="/play/kart-royale/"><span class="rimg"><img src="/play/covers/kart-royale.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Kart Royale</span></a>
+      <a class="relcard" href="/play/cinderwatch/"><span class="rimg"><img src="/play/covers/cinderwatch.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Cinderwatch</span></a>
+      <a class="relcard" href="/play/hole-city/"><span class="rimg"><img src="/play/covers/hole-city.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Hole City</span></a>
     </div>
   </section>
   <section class="panel">
@@ -325,12 +325,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   · <a href="/ar/play/node-nine/" hreflang="ar" lang="ar">العب Node Nine بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

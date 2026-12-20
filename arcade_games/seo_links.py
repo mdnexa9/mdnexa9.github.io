@@ -22,7 +22,10 @@ EN = {
 
 AR = {
     'level-liar': [('/play/platform-games/', 'ألعاب المنصات في الأركيد')],
+    'kalima': [('/ar/articles/kalima-word-game-guide/', 'كيف تلعب «كلمة»: دليل الحروف الستة')],
 }
+
+AR_GUIDE = ('/ar/articles/arabic-browser-games-guide/', 'دليل الألعاب العربية المجانية في المتصفح')
 
 AR_PUZZLE = [
     ('/articles/best-offline-puzzle-games/', 'أفضل ألعاب ألغاز تعمل بدون إنترنت'),
@@ -41,4 +44,6 @@ def ar_articles(g):
     links = list(AR.get(g['slug'], []))
     if g.get('category') == 'puzzle':
         links = AR_PUZZLE + links
+    if AR_GUIDE not in links:
+        links.append(AR_GUIDE)
     return links[:4]

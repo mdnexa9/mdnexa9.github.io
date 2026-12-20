@@ -89,32 +89,27 @@
     var ar = isAr();
     var shown = score.toLocaleString('en-US');
     var who = '';
-    try { if (W.MDN && typeof W.MDN.playerName === 'function') who = W.MDN.playerName(); } catch (e) {}
+    try {
+      if (W.MDN && typeof W.MDN.autoName === 'function') who = W.MDN.autoName() || '';
+      if (!who && W.MDN && typeof W.MDN.playerName === 'function') who = W.MDN.playerName() || '';
+    } catch (e) {}
 
-    if (W.MDN && typeof W.MDN.postScore === 'function' && who) {
+    /* Always post to the shared board by itself: a default name is saved on
+       the first run, so the player never has to press "Post it". */
+    if (W.MDN && typeof W.MDN.postScore === 'function') {
       toast([{ text: ar ? 'نتيجتك ' : 'Score ' }, { b: shown }, { text: ar ? ' — جارٍ النشر…' : ' — posting…' }]);
       W.MDN.postScore(slug, score, who).then(function (r) {
         if (r && r.shared) {
-          toast([{ text: ar ? 'نُشرت النتيجة ' : 'Posted ' }, { b: shown }, { text: ar ? ' · ترتيبك #' + r.rank : ' · you are #' + r.rank }]);
+          if (W.MDNShare && W.MDNShare.auto) W.MDNShare.auto(slug, score, who, r.rank);
+          else toast([{ text: ar ? 'نُشرت النتيجة ' : 'Posted ' }, { b: shown }, { text: ar ? ' · ترتيبك #' + r.rank : ' · you are #' + r.rank }]);
         } else {
           toast([{ text: ar ? 'حُفظت على جهازك ' : 'Saved on this device ' }, { b: shown }]);
         }
+        if (W.MDNShare && W.MDNShare.promptRate) W.MDNShare.promptRate(slug, 3300);
       }).catch(function () {
         toast([{ text: ar ? 'حُفظت على جهازك ' : 'Saved on this device ' }, { b: shown }]);
+        if (W.MDNShare && W.MDNShare.promptRate) W.MDNShare.promptRate(slug, 3000);
       });
-      return;
-    }
-
-    if (W.MDN && typeof W.MDN.postScore === 'function' && !who) {
-      toast([
-        { text: ar ? 'نتيجتك ' : 'Score ' }, { b: shown },
-        { btn: ar ? 'انشرها' : 'Post it', onClick: function () {
-          lastScore = 0;
-          W.MDN.postScore(slug, score, '').then(function (r) {
-            if (r && r.shared) toast([{ text: ar ? 'نُشرت النتيجة ' : 'Posted ' }, { b: shown }, { text: ar ? ' · ترتيبك #' + r.rank : ' · you are #' + r.rank }]);
-          }).catch(function () {});
-        } }
-      ]);
       return;
     }
 

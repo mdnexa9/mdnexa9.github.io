@@ -219,8 +219,8 @@ def related(g):
         if len(cards) >= 6:
             break
         cards.append(
-            '<a class="relcard" href="%s"><span class="rimg"><img src="/play/covers/%s.jpg" alt="" '
-            'loading="lazy" onerror="this.remove()"></span><span>%s</span></a>'
+            "<a class=\"relcard\" href=\"%s\"><span class=\"rimg\"><img src=\"/play/covers/%s.webp\" alt=\"\" "
+            "loading=\"lazy\" onerror=\"if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')\"></span><span>%s</span></a>"
             % (href, rel_slug(href), title))
     return '\n      '.join(cards)
 
@@ -280,6 +280,11 @@ def common_head(g):
 
 
 def render(g):
+    try:
+        import seo_tune
+        seo_tune.apply_game(g)
+    except Exception:
+        pass
     slug = g['slug']
     base = float((_LIVE_META.get(slug) or {}).get('score') or 0)
     name = g['title']
@@ -369,7 +374,7 @@ def render(g):
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">{name[:1]}</span>
-        <img src="/play/covers/{slug}.jpg" alt="{name} gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/{slug}.webp" alt="{name} gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">{g['own_tag']}</span>
       </div>

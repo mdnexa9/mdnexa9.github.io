@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">S</span>
-        <img src="/play/covers/sky-hop.jpg" alt="Sky Hop gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/sky-hop.webp" alt="Sky Hop gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">Made by MD Nexa</span>
       </div>
@@ -298,12 +298,12 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/slice-rush/"><span class="rimg"><img src="/play/covers/slice-rush.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Slice Rush</span></a>
-      <a class="relcard" href="/play/neon-stack/"><span class="rimg"><img src="/play/covers/neon-stack.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Stack</span></a>
-      <a class="relcard" href="/play/neon-snake/"><span class="rimg"><img src="/play/covers/neon-snake.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Snake</span></a>
-      <a class="relcard" href="/play/brick-breaker/"><span class="rimg"><img src="/play/covers/brick-breaker.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Brick Breaker</span></a>
-      <a class="relcard" href="/play/kalima/"><span class="rimg"><img src="/play/covers/kalima.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Kalima</span></a>
-      <a class="relcard" href="/play/dodge/"><span class="rimg"><img src="/play/covers/dodge.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Neon Dodge</span></a>
+      <a class="relcard" href="/play/slice-rush/"><span class="rimg"><img src="/play/covers/slice-rush.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Slice Rush</span></a>
+      <a class="relcard" href="/play/neon-stack/"><span class="rimg"><img src="/play/covers/neon-stack.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Neon Stack</span></a>
+      <a class="relcard" href="/play/neon-snake/"><span class="rimg"><img src="/play/covers/neon-snake.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Neon Snake</span></a>
+      <a class="relcard" href="/play/brick-breaker/"><span class="rimg"><img src="/play/covers/brick-breaker.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Brick Breaker</span></a>
+      <a class="relcard" href="/play/kalima/"><span class="rimg"><img src="/play/covers/kalima.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Kalima</span></a>
+      <a class="relcard" href="/play/dodge/"><span class="rimg"><img src="/play/covers/dodge.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Neon Dodge</span></a>
     </div>
   </section>
   <section class="panel">
@@ -322,12 +322,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   · <a href="/ar/play/sky-hop/" hreflang="ar" lang="ar">العب Sky Hop بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

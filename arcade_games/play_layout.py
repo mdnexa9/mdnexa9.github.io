@@ -47,7 +47,7 @@ def rails(g):
     pairs = [(href, title) for href, title in g['links']
              if not live or href.strip('/').split('/')[-1] in live]
     links = ''.join(
-        '<a href="%s"><img src="/play/covers/%s.jpg" alt="" loading="lazy" onerror="this.remove()">'
+        '<a href="%s"><img src="/play/covers/%s.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)">'
         '<span>%s</span></a>' % (href, href.strip('/').split('/')[-1], title)
         for href, title in pairs[:4])
     left = (

@@ -114,7 +114,7 @@ def card(g):
     own = '<span class="own">MD Nexa</span>' if g.get("own") else ""
     return f'''<article class="card" style="--c:{c}" data-slug="{slug}" data-score="{g["score"]:.1f}" data-fav="0" data-name="{name}" data-cat="{g["category"]}" data-own="{"1" if g.get("own") else "0"}">
 <a class="cover" href="{play}" aria-label="Play {title}" data-play="{slug}">
-<img src="/play/covers/{slug}.jpg?v={COVER_V}" alt="Cover of {title}" loading="lazy" decoding="async" width="512" height="512">
+<img src="/play/covers/{slug}.webp?v={COVER_V}" alt="Cover of {title}" loading="lazy" decoding="async" width="512" height="512" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
 {own}<span class="score">★ {g["score"]:.1f}</span><span class="go" aria-hidden="true">▶</span>
 </a>
 <div class="body"><p class="kind">{cat_label}</p><h3><a href="{play}">{title}</a></h3>{byline}<p class="d">{html.escape(g["blurb"])}</p>
@@ -141,23 +141,23 @@ def main():
     ranked = sorted(own, key=lambda g: -g["score"])
     champs = "\n".join(
         f'''<a class="champ c{i + 1}" href="{play_url(g)}" style="--c:{COLORS[g['category']]}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
-<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="512" height="512"><span class="medal">{i + 1}</span></span>
+<span class="art"><img src="/play/covers/{g['slug']}.webp?v={COVER_V}" alt="" loading="lazy" decoding="async" width="512" height="512" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"><span class="medal">{i + 1}</span></span>
 <span class="info"><span class="kind">{dict(CATS)[g['category']]} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></span><b>{html.escape(g['title'])}</b><em>{html.escape(g['blurb'])}</em><span class="play">Play now ▶</span></span></a>'''
         for i, g in enumerate(ranked[:3]))
     challs = "\n".join(
         f'''<a class="chall" href="{play_url(g)}" style="--c:{COLORS[g['category']]}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
-<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="256" height="256"><span class="rank">{i + 4}</span></span>
+<span class="art"><img src="/play/covers/{g['slug']}.webp?v={COVER_V}" alt="" loading="lazy" decoding="async" width="256" height="256" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"><span class="rank">{i + 4}</span></span>
 <span class="meta"><b>{html.escape(g['title'])}</b><em>{dict(CATS)[g['category']]} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></em></span></a>'''
         for i, g in enumerate(ranked[3:10]))
     spot = f'<div class="champs">{champs}</div>\n<div class="challengers">{challs}</div>'
     data = [{"s": g["slug"], "t": g["title"], "c": dict(CATS)[g["category"]], "b": g["blurb"],
              "r": round(float(g["score"]), 1), "o": 1 if g.get("own") else 0,
              "u": play_url(g), "v": COLORS[g["category"]],
-             "i": f"/play/covers/{g['slug']}.jpg?v={COVER_V}"} for g in ranked]
+             "i": f"/play/covers/{g['slug']}.webp?v={COVER_V}"} for g in ranked]
     screens = {g["slug"]: g for g in own}
     hero_slugs = [s for s in HERO_COVERS if s in screens] or [g["slug"] for g in sorted(own, key=lambda g: -g["score"])[:6]]
     hero_stack = "".join(
-        f'<span class="hs"><img src="/play/covers/{s}.jpg?v={COVER_V}" alt="" width="160" height="160" decoding="async"></span>'
+        f'<span class="hs"><img src="/play/covers/{s}.webp?v={COVER_V}" alt="" width="160" height="160" decoding="async" onerror="if(this.src.endsWith(\'.jpg\'))this.remove();else this.src=this.src.replace(\'.webp\',\'.jpg\')"></span>'
         for s in hero_slugs[:6])
 
     def grid_for(items):

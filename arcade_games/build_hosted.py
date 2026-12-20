@@ -463,6 +463,11 @@ def ld_json(g):
 
 
 def landing(g):
+    try:
+        import seo_tune
+        seo_tune.apply_game(g)
+    except Exception:
+        pass
     url = '%s/play/%s/' % (BASE, g['slug'])
     if g.get('own'):
         who = ('%s is our own code: every screen, level and sound in it is made at MD Nexa '
@@ -480,8 +485,8 @@ def landing(g):
     faq = '\n      '.join('<p><b>%s</b>%s</p>' % tuple(qa) for qa in g['faq'])
     meta = '\n        '.join('<li>%s</li>' % m for m in g['meta'])
     rel = '\n      '.join(
-        '<a class="relcard" href="%s"><span class="rimg"><img src="/play/covers/%s.jpg" alt="" '
-        'loading="lazy" onerror="this.remove()"></span><span>%s</span></a>'
+        "<a class=\"relcard\" href=\"%s\"><span class=\"rimg\"><img src=\"/play/covers/%s.webp\" alt=\"\" "
+        "loading=\"lazy\" onerror=\"if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')\"></span><span>%s</span></a>"
         % (href, href.strip('/').split('/')[-1], title) for href, title in RELATED[g['slug']]
         if not LIVE or href.strip('/').split('/')[-1] in LIVE)
     lds = '\n'.join('<script type="application/ld+json">%s</script>' % x for x in ld_json(g))
@@ -538,7 +543,7 @@ def landing(g):
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">{g['title'][:1]}</span>
-        <img src="/play/covers/{g['slug']}.jpg" alt="{g['title']} cover" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/{g['slug']}.webp" alt="{g['title']} cover" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">{g.get('own_tag') or g['license'] + ' licensed'}</span>
       </div>

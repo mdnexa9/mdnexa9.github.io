@@ -181,8 +181,8 @@ def card(g, lang, ar_names):
     lic = ""
     if not g.get("own") and g.get("license"):
         lic = f'<span class="lic">{esc(g["license"])}</span>'
-    return (f'<a class="card" href="{href}"><img src="/play/covers/{g["slug"]}.jpg" alt="{esc(name)}" '
-            f'loading="lazy" decoding="async" width="480" height="360">'
+    return (f'<a class="card" href="{href}"><img src="/play/covers/{g["slug"]}.webp" alt="{esc(name)}" '
+            f'loading="lazy" decoding="async" width="480" height="360" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)">'
             f'<span class="t"><b>{esc(name)}<span class="badge">★ {g["score"]:.1f}</span>{lic}</b>'
             f'<p>{esc(blurb)}</p></span></a>')
 
@@ -247,6 +247,18 @@ def page(lang, cat, rows_all, ar_names):
         crumb2 = "Free games"
         all_label = f"All {n} {en_label.lower()}"
 
+    try:
+        import pathlib as _pl, sys as _sys
+        _ag = str(_pl.Path(__file__).resolve().parent.parent / "arcade_games")
+        if _ag not in _sys.path:
+            _sys.path.insert(0, _ag)
+        from seo_tune import genre
+        _ov = genre(lang, slug)
+        if _ov:
+            title, desc = _ov
+    except Exception:
+        pass
+
     ld = [
         {"@context": "https://schema.org", "@type": "CollectionPage",
          "name": label, "description": desc, "url": canonical, "inLanguage": lang,
@@ -284,7 +296,7 @@ def page(lang, cat, rows_all, ar_names):
         for k, (s, e, a) in C.items()
         if any(g["category"] == k for g in rows_all))
     picks_html = "".join(
-        '<a class="pick" href="%s%s/"><img src="/play/covers/%s.jpg" alt="%s" loading="lazy" width="480" height="360">'
+        '<a class="pick" href="%s%s/"><img src="/play/covers/%s.webp" alt="%s" loading="lazy" width="480" height="360" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)">'
         '<span class="n">%d</span><span class="t"><b>%s</b><em>★ %.1f</em></span></a>'
         % (("/ar/play/" if lang == "ar" else "/play/"), g["slug"], g["slug"],
            esc(ar_names.get(g["slug"], g["title"])), i + 1,
@@ -295,7 +307,7 @@ def page(lang, cat, rows_all, ar_names):
     out.append(f"""<body class="arcade arcade-genre">
 <main class="wrap">
 <div class="top"><a class="brand" href="{arcade}" title="Back to the arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
-<nav><a href="{arcade}">{t['arcade']}</a><a href="/play/leaderboard/">{'لوحة الصدارة' if lang == 'ar' else 'Leaderboard'}</a>
+<nav><a href="{arcade}">{t['arcade']}</a><a href="{'/ar/play/leaderboard/' if lang == 'ar' else '/play/leaderboard/'}">{'لوحة الصدارة' if lang == 'ar' else 'Leaderboard'}</a>
 <a href="{other}" hreflang="{cross_lang}" lang="{cross_lang}">{cross_label}</a></nav></div>
 
 <nav class="crumbs" aria-label="breadcrumb"><a href="/">MD Nexa</a><span>·</span>
@@ -327,7 +339,7 @@ def page(lang, cat, rows_all, ar_names):
 
 <footer><a href="/">{t['home']}</a> · <a href="{arcade}">{t['arcade']}</a> ·
 <a href="{other}" hreflang="{cross_lang}" lang="{cross_lang}">{cross_label}</a> ·
-<a href="/play/leaderboard/">{'لوحة الصدارة' if lang == 'ar' else 'Weekly leaderboard'}</a></footer>
+<a href="{'/ar/play/leaderboard/' if lang == 'ar' else '/play/leaderboard/'}">{'لوحة الصدارة' if lang == 'ar' else 'Weekly leaderboard'}</a></footer>
 </main>
 <script src="/play/points.js" defer></script>
 </body>

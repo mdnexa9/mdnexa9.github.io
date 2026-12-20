@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">C</span>
-        <img src="/play/covers/cayley.jpg" alt="Cayley gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/cayley.webp" alt="Cayley gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">Open source · MIT · hosted here</span>
       </div>
@@ -304,11 +304,11 @@ What makes it work in a tab is the world. The airports come from the OurAirports
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/cinderwatch/"><span class="rimg"><img src="/play/covers/cinderwatch.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Cinderwatch</span></a>
-      <a class="relcard" href="/play/loststorm/"><span class="rimg"><img src="/play/covers/loststorm.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Lost Storm</span></a>
-      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>HexGL</span></a>
-      <a class="relcard" href="/play/kart-royale/"><span class="rimg"><img src="/play/covers/kart-royale.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Kart Royale</span></a>
-      <a class="relcard" href="/play/voxel-musou/"><span class="rimg"><img src="/play/covers/voxel-musou.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Voxel Musou</span></a>
+      <a class="relcard" href="/play/cinderwatch/"><span class="rimg"><img src="/play/covers/cinderwatch.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Cinderwatch</span></a>
+      <a class="relcard" href="/play/loststorm/"><span class="rimg"><img src="/play/covers/loststorm.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Lost Storm</span></a>
+      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>HexGL</span></a>
+      <a class="relcard" href="/play/kart-royale/"><span class="rimg"><img src="/play/covers/kart-royale.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Kart Royale</span></a>
+      <a class="relcard" href="/play/voxel-musou/"><span class="rimg"><img src="/play/covers/voxel-musou.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Voxel Musou</span></a>
     </div>
   </section>
   <section class="panel">
@@ -327,12 +327,13 @@ What makes it work in a tab is the world. The airports come from the OurAirports
   · <a href="/ar/play/cayley/" hreflang="ar" lang="ar">العب Cayley بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

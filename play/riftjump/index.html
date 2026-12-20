@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">R</span>
-        <img src="/play/covers/riftjump.jpg" alt="Riftjump gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/riftjump.webp" alt="Riftjump gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">New · made by MD Nexa</span>
       </div>
@@ -303,8 +303,8 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/prismfall/"><span class="rimg"><img src="/play/covers/prismfall.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Prismfall</span></a>
-      <a class="relcard" href="/play/kiosk/"><span class="rimg"><img src="/play/covers/kiosk.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Kiosk</span></a>
+      <a class="relcard" href="/play/prismfall/"><span class="rimg"><img src="/play/covers/prismfall.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Prismfall</span></a>
+      <a class="relcard" href="/play/kiosk/"><span class="rimg"><img src="/play/covers/kiosk.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Kiosk</span></a>
     </div>
   </section>
   <section class="panel">
@@ -323,12 +323,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   · <a href="/ar/play/riftjump/" hreflang="ar" lang="ar">العب Riftjump بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>

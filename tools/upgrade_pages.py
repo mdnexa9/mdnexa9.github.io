@@ -25,7 +25,7 @@ from arcade_index_css import JS_V  # noqa: E402
 
 PLAY = ROOT / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
-          "arcade-events", "arcade-home", "bridge", "play-shell")
+          "arcade-events", "arcade-home", "bridge", "play-shell", "share-score")
 VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 
 
@@ -56,7 +56,8 @@ def landing(h: str, slug: str, score: float) -> str:
         h = h[:m.start()] + m.group(1) + f' data-base="{score:.1f}"' + m.group(2) + h[m.end():]
     if not has(h, "api"):
         h = add_head(h, "api")
-    missing = [n for n in ("points", "ratings", "player", "reviews", "arcade-pwa", "arcade-events") if not has(h, n)]
+    missing = [n for n in ("points", "ratings", "player", "reviews", "arcade-pwa", "arcade-events",
+                           "share-score") if not has(h, n)]
     if missing:
         h = add_end(h, missing)
     if "data-reviews" not in h and "</main>" in h:
@@ -70,7 +71,7 @@ def play(h: str) -> str:
     h = version(h)
     if not has(h, "api"):
         h = add_head(h, "api")
-    missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events") if not has(h, n)]
+    missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events", "share-score") if not has(h, n)]
     if "<iframe" in h and not has(h, "play-shell"):
         missing.append("play-shell")
     if missing:

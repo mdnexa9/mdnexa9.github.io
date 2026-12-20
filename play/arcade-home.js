@@ -19,11 +19,17 @@
   var T = AR ? {
     recent: 'تابع اللعب', recentSub: 'آخر ألعاب فتحتها على هذا الجهاز', resume: 'تابع ▶',
     play: 'العب الآن ◀', players: 'اللاعبون', favAdd: 'أضف إلى قائمتي', favOn: 'في قائمتي — اضغط للإزالة',
-    recentAria: 'تابع {t}', prefetch: false
+    recentAria: 'تابع {t}', prefetch: false,
+    dailyKicker: 'لعبة اليوم', dailyPlay: 'العب ▶', streak0: 'ابدأ سلسلة أيامك اليوم',
+    streakN: '🔥 {n} أيام متتالية', todayXp: '+{n} نقطة اليوم',
+    levelLine: 'المستوى {l} · {t} نقطة', dailyAria: 'لعبة اليوم: {t}'
   } : {
     recent: 'Continue playing', recentSub: 'The last games you opened on this device', resume: 'Resume ▶',
     play: 'Play now ▶', players: 'Players', favAdd: 'Save to My list', favOn: 'In My list — press to remove',
-    recentAria: 'Continue {t}', prefetch: true
+    recentAria: 'Continue {t}', prefetch: true,
+    dailyKicker: "Today's game", dailyPlay: 'Play ▶', streak0: 'Play today to start a streak',
+    streakN: '🔥 {n}-day streak', todayXp: '+{n} points today',
+    levelLine: 'Level {l} · {t} points', dailyAria: "Today's game: {t}"
   };
 
   function esc(v) {
@@ -205,9 +211,79 @@
     if (a) prefetch(a.getAttribute('href'));
   });
 
+  /* ------------------------------------------------------- daily pick + streak */
+  function dayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function dailyPick() {
+    if (!DATA.length) return null;
+    var own = DATA.filter(function (g) { return g.o; });
+    var pool = own.length >= 5 ? own : DATA;
+    return pool[hashStr('daily:' + dayKey()) % pool.length];
+  }
+  function dailyCss() {
+    if (D.getElementById('mdn-daily-css')) return;
+    var st = D.createElement('style');
+    st.id = 'mdn-daily-css';
+    st.textContent =
+      '.daily{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;margin:16px 0 6px;font-family:inherit}' +
+      '.daily-pick{display:flex;align-items:center;gap:13px;padding:11px 13px;border:1px solid rgba(123,140,248,.3);border-radius:18px;' +
+      'background:radial-gradient(120% 160% at 0% 0%,rgba(78,213,255,.16),transparent 55%),linear-gradient(180deg,#0a0e1b,#080b14);color:#eef1f9;text-decoration:none;min-width:0}' +
+      '.daily-pick:hover,.daily-pick:focus-visible{border-color:#5fe3ff}' +
+      '.daily-pick img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:#0d0b22}' +
+      '.daily-pick .dp-copy{display:flex;flex-direction:column;min-width:0;gap:2px}' +
+      '.daily-pick em{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ef0c0;font-weight:750}' +
+      '.daily-pick b{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.daily-pick small{color:#a7b2cc;font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+      '.daily-pick .dp-go{margin-inline-start:auto;flex:0 0 auto;font-size:12px;font-weight:750;border-radius:999px;padding:8px 13px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#071021;white-space:nowrap}' +
+      '.daily-me{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:11px 15px;border:1px solid var(--line,#1b2236);border-radius:18px;background:#0a0d18;min-width:0}' +
+      '.daily-me b{font-size:14px;font-weight:750;color:#fff}' +
+      '.daily-me span{font-size:12px;color:#8ef0c0;font-weight:650}' +
+      '.daily-me small{font-size:11.5px;color:#8791ad}' +
+      '@media(max-width:640px){.daily{grid-template-columns:1fr}.daily-pick img{width:64px;height:64px}.daily-pick b{font-size:15px}.daily-pick small{display:none}.daily-me{padding:9px 13px}}';
+    (D.head || D.documentElement).appendChild(st);
+  }
+  function renderDaily() {
+    if (!DATA.length) return;
+    var week = D.getElementById('week');
+    if (!week || !week.parentNode) return;
+    var box = D.getElementById('daily');
+    if (!box) {
+      dailyCss();
+      box = D.createElement('section');
+      box.id = 'daily';
+      box.className = 'daily';
+      box.setAttribute('aria-label', T.dailyKicker);
+      week.parentNode.insertBefore(box, week);
+    }
+    var g = dailyPick();
+    if (!g) return;
+    var st = null;
+    try { st = W.MDNPoints ? W.MDNPoints.stats() : null; } catch (e) { st = null; }
+    var streak = st ? (Number(st.streak) || 0) : 0;
+    var todayXp = st ? (Number(st.todayXp) || 0) : 0;
+    var streakTxt = streak > 1 ? T.streakN.replace('{n}', streak) : T.streak0;
+    var xpTxt = todayXp > 0 ? T.todayXp.replace('{n}', todayXp) : '';
+    var lvl = st ? T.levelLine.replace('{l}', st.level).replace('{t}', Number(st.total || 0).toLocaleString('en-US')) : '';
+    box.innerHTML =
+      '<a class="daily-pick" href="' + esc(g.u) + '" data-play="' + esc(g.s) + '" aria-label="' + esc(T.dailyAria.replace('{t}', g.t)) + '">' +
+      '<img src="' + esc(g.i) + '" alt="" width="84" height="84" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'.webp\',\'.jpg\')">' +
+      '<span class="dp-copy"><em>' + esc(T.dailyKicker) + '</em><b>' + esc(g.t) + '</b><small>' + esc(g.b) + '</small></span>' +
+      '<span class="dp-go">' + T.dailyPlay + '</span></a>' +
+      '<div class="daily-me"><b>' + esc(streakTxt) + '</b>' + (xpTxt ? '<span>' + esc(xpTxt) + '</span>' : '') +
+      (lvl ? '<small>' + esc(lvl) + '</small>' : '') + '</div>';
+  }
+
   function start() {
     paintFavs();
     renderRecent();
+    renderDaily();
     fillPl();
     if (W.MDN && W.MDN._ratings) setTimeout(rankLeaders, 400);
   }

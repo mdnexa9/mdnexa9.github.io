@@ -226,7 +226,7 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
     <div class="art">
       <div class="inner">
         <span class="letter" aria-hidden="true">V</span>
-        <img src="/play/covers/voidsea.jpg" alt="Voidsea Odyssey gameplay" width="480" height="480" fetchpriority="high" onerror="this.remove()">
+        <img src="/play/covers/voidsea.webp" alt="Voidsea Odyssey gameplay" width="480" height="480" fetchpriority="high" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')">
         <span class="glare"></span>
         <span class="tag">Open source · MIT · hosted here</span>
       </div>
@@ -296,10 +296,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <section class="panel">
     <h2>More from the studio</h2>
     <div class="rel">
-      <a class="relcard" href="/play/ring-battle/"><span class="rimg"><img src="/play/covers/ring-battle.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Ring Battle</span></a>
-      <a class="relcard" href="/play/skyline/"><span class="rimg"><img src="/play/covers/skyline.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Skyline Flight</span></a>
-      <a class="relcard" href="/play/sunforge/"><span class="rimg"><img src="/play/covers/sunforge.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>Sunforge</span></a>
-      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span>HexGL</span></a>
+      <a class="relcard" href="/play/ring-battle/"><span class="rimg"><img src="/play/covers/ring-battle.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Ring Battle</span></a>
+      <a class="relcard" href="/play/skyline/"><span class="rimg"><img src="/play/covers/skyline.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Skyline Flight</span></a>
+      <a class="relcard" href="/play/sunforge/"><span class="rimg"><img src="/play/covers/sunforge.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>Sunforge</span></a>
+      <a class="relcard" href="/play/hexgl/"><span class="rimg"><img src="/play/covers/hexgl.webp" alt="" loading="lazy" onerror="if(this.src.endsWith('.jpg'))this.remove();else this.src=this.src.replace('.webp','.jpg')"></span><span>HexGL</span></a>
     </div>
   </section>
   <section class="panel">
@@ -318,12 +318,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   · <a href="/ar/play/voidsea/" hreflang="ar" lang="ar">العب Voidsea Odyssey بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v=5" defer></script>
-<script src="/play/points.js?v=5" defer></script>
-<script src="/play/ratings.js?v=5" defer></script>
-<script src="/play/player.js?v=5" defer></script>
-<script src="/play/arcade-pwa.js?v=5" defer></script>
-<script src="/play/arcade-events.js?v=5" defer></script>
-<script src="/play/reviews.js?v=5" defer></script>
+<script src="/play/api.js?v=6" defer></script>
+<script src="/play/points.js?v=6" defer></script>
+<script src="/play/ratings.js?v=6" defer></script>
+<script src="/play/player.js?v=6" defer></script>
+<script src="/play/arcade-pwa.js?v=6" defer></script>
+<script src="/play/arcade-events.js?v=6" defer></script>
+<script src="/play/reviews.js?v=6" defer></script>
+<script src="/play/share-score.js?v=6" defer></script>
 </body>
 </html>
