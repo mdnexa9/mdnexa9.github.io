@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var API = (window.MDNAPI && window.MDNAPI.base) || 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+  var API = (window.MDNAPI && window.MDNAPI.base) || 'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
   var VKEY = 'mdn:vid';
   var CACHE_KEY = 'mdn:ratings:v2';
   var CACHE_TTL = 10 * 60 * 1000;
@@ -136,7 +136,12 @@
     var local = rows.indexOf(row) + 1;
     return api('/api/score', { slug: slug, voter: voter(), score: row.score, name: row.name })
       .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [] }; })
-      .catch(function () { return { shared: false, rank: local, scores: rows.slice(0, 10) }; });
+      .catch(function () {
+        var q = pending(PEND_SCORE);
+        q.push({ id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), slug: slug, score: row.score, name: row.name });
+        savePending(PEND_SCORE, q);
+        return { shared: false, rank: local, scores: rows.slice(0, 10) };
+      });
   }
 
   /* ------------------------------------------------------------ rating cache */
@@ -187,15 +192,56 @@
         return out;
       });
   }
+  var PEND_RATE = 'mdn:pend:rate';
+  var PEND_SCORE = 'mdn:pend:score';
+  function pending(k) {
+    try { var v = JSON.parse(ls(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function savePending(k, v) { try { ls(k, JSON.stringify(v.slice(0, 40))); } catch (e) {} }
+  function dropPending(k, match) { savePending(k, pending(k).filter(function (x) { return !match(x); })); }
+
   function postRate(slug, stars) {
     ls('mdn:v:' + slug, String(stars));
+    var q = pending(PEND_RATE).filter(function (x) { return x.slug !== slug; });
+    q.push({ slug: slug, stars: stars });
+    savePending(PEND_RATE, q);
     return api('/api/rate', { slug: slug, voter: voter(), stars: stars })
       .then(function (j) {
         var d = { avg: Number(j.avg) || stars, count: Number(j.count) || 1 };
+        dropPending(PEND_RATE, function (x) { return x.slug === slug && x.stars === stars; });
         noteLive(slug, d, true);
+        [].forEach.call(document.querySelectorAll('[data-rate="' + slug + '"]'), function (b) {
+          if (b._setVote) b._setVote(stars);
+          if (b._setAvg) b._setAvg(d);
+        });
         return { shared: true, avg: d.avg, count: d.count };
       })
       .catch(function () { return { shared: false, avg: stars, count: 1 }; });
+  }
+
+  /* Ratings and scores written while the API is unreachable wait here and post
+     as soon as the connection is back. */
+  function flushPending() {
+    pending(PEND_RATE).forEach(function (x) {
+      if (!x || !x.slug || !x.stars) return;
+      api('/api/rate', { slug: x.slug, voter: voter(), stars: x.stars }).then(function (j) {
+        var d = { avg: Number(j.avg) || x.stars, count: Number(j.count) || 1 };
+        dropPending(PEND_RATE, function (y) { return y.slug === x.slug && y.stars === x.stars; });
+        noteLive(x.slug, d, true);
+        [].forEach.call(document.querySelectorAll('[data-rate="' + x.slug + '"]'), function (b) {
+          if (b._setVote) b._setVote(x.stars);
+          if (b._setAvg) b._setAvg(d);
+        });
+      }).catch(function () {});
+    });
+    pending(PEND_SCORE).forEach(function (x) {
+      if (!x || !x.slug || !x.score) return;
+      api('/api/score', { slug: x.slug, voter: voter(), score: x.score, name: x.name || 'Player' }).then(function (j) {
+        dropPending(PEND_SCORE, function (y) { return y.id === x.id; });
+        var b = document.querySelector('[data-scores="' + x.slug + '"]');
+        if (b && b._mdnReload && j && j.scores) b._mdnReload(j.scores);
+      }).catch(function () {});
+    });
   }
 
   /* Weighted score used by the Leaders list: our own score plus the crowd.
@@ -313,6 +359,7 @@
     }
     paint();
     box._setAvg = paintAvg;
+    box._setVote = function (v) { mineNow = v; paint(); };
     box._ratingSlug = slug;
     var seeded = live[slug] || null;
     paintAvg(seeded);
@@ -449,7 +496,9 @@
     [].forEach.call(document.querySelectorAll('[data-scores]'), buildScores);
     [].forEach.call(document.querySelectorAll('[data-submit-score]'), buildSubmit);
     loadAvg();
+    flushPending();
   }
+  window.addEventListener('online', function () { flushPending(); });
 
   window.MDN = Object.assign(window.MDN || {}, {
     shared: true, api: API, voter: voter,

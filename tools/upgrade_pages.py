@@ -26,7 +26,7 @@ from arcade_index_css import JS_V  # noqa: E402
 PLAY = ROOT / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
           "arcade-events", "arcade-home", "bridge", "play-shell")
-VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?=[\"'])")
+VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 
 
 def version(h: str) -> str:

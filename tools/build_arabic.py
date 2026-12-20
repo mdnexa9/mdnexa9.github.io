@@ -55,6 +55,11 @@ AR_ALIAS = {
     "echo-survivors": "ايكو الناجون نجاة بقاء نييون",
     "echo-cosmos": "ايكو الكون كواكب دمج كون مرطبان",
     "rubber-grab": "رببر غراب ذراع مطاطية مطاط تمتد غرف",
+    "ink-road": "إنك رود طريق الحبر رسم الخط الكرة",
+    "merge-lab": "مختبر الدمج دمج كريات سويكا",
+    "echo-blocks": "إيكو المكعبات مكعبات نيون تتريس",
+    "md-corpses": "مد كوربسس الجثث تسلق بئر قفز",
+    "md-darkflow": "مد دارك فلو دارك فلو الأسهم سهام سهم ألغاز أسهم",
 }
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
@@ -445,7 +450,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image, css=None):
 <link rel="stylesheet" href="/assets/arcade-theme.css?v={CSS_V}">
 {blocks}
 <script src="/assets/track.js" defer></script>
-<link rel="preconnect" href="https://md-nexa-arcade-api-ogvayp-preview.freebuff.site" crossorigin>
+<link rel="preconnect" href="https://md-nexa-arcade-hub-cyd50b.freebuff.site" crossorigin>
 <script src="/play/api.js?v={JS_V}"></script></head>"""
 
 

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#07080b" />
+<title>MD CORPSES</title>
+<meta name="description" content="You die, the corpse stays. Every bridge you climb is built from your previous attempts." />
+<!-- The entry module and everything it imports, fetched in parallel instead of
+     one level at a time: the title screen is interactive sooner. -->
+<link rel="modulepreload" href="./src/main.js" />
+<link rel="modulepreload" href="./src/world.js" />
+<link rel="modulepreload" href="./src/stage.js" />
+<link rel="modulepreload" href="./src/render.js" />
+<link rel="modulepreload" href="./src/i18n.js" />
+<link rel="modulepreload" href="./src/ads.js" />
+<link rel="modulepreload" href="./src/store.js" />
+<link rel="modulepreload" href="./src/audio.js" />
+<link rel="modulepreload" href="./src/records.js" />
+<link rel="modulepreload" href="./src/rng.js" />
+<link rel="stylesheet" href="./styles.css" />
+<!-- Enough of the title screen to paint it correctly on the very first frame,
+     before styles.css has been parsed. Matches the final layout, so nothing jumps. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #06070a; overflow: hidden; }
+  #title { position: absolute; inset: 0; display: grid; place-items: center; }
+  .title-inner { text-align: center; padding: 0 8vw; }
+  #tTitle, #tTag { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: #e7e2d4; }
+  #tTitle { font-size: clamp(30px, min(12vw, 8.4vh), 72px); line-height: 1; letter-spacing: 0.08em; }
+  #tTag { margin-top: 22px; font-size: clamp(12px, 1.8vh, 14px); color: rgba(231, 226, 212, 0.52); }
+</style>
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="game"></canvas>
+
+    <!-- Floating joystick: hidden until a finger lands, then it blooms
+         wherever the touch started, so the thumb steers without covering
+         the climb. Purely visual — the canvas pointer does the work. -->
+    <div id="joy" aria-hidden="true"><i id="joyKnob"></i></div>
+
+    <div id="hud" aria-hidden="false">
+      <div id="stageMark"><span id="stageNum">1</span><div id="campaignProgress" aria-hidden="true"><span id="campaignCount" dir="ltr">01 / 12</span><div id="campaignRoad"></div></div><i></i><div id="chain" aria-hidden="true"></div><span id="rec" dir="ltr"></span></div>
+      <button id="settingsBtn" type="button" aria-label="settings" aria-expanded="false" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.15"/>
+          <path d="M12 3.4v2.3M12 18.3v2.3M3.4 12h2.3M18.3 12h2.3M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="shopBtn" type="button" aria-label="shop">✦</button>
+      <button id="sealBtn" type="button" aria-label="seal a spiked shelf">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M3.4 9.2h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M6.4 12.6l1.5 3.1M12 12.6l1.5 3.1M17.6 12.6l1.5 3.1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </button>
+      <button id="jumpBtn" type="button" aria-label="jump">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 19.4V6.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7.4 10.8 12 6.2l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div id="toast" role="status"></div>
+    </div>
+
+    <section id="shopPanel" class="shop-panel" aria-labelledby="shopTitle" hidden>
+      <div class="shop-card">
+        <button id="shopClose" class="shop-close" type="button" aria-label="close">×</button>
+        <div class="shop-kicker">THE WELL KEEPS WHAT YOU EARN</div>
+        <h2 id="shopTitle">THE RELIQUARY</h2>
+        <p id="shopHint" class="shop-hint">Two ads unlock each cloak color.</p>
+        <div id="shopItems" class="shop-items"></div>
+      </div>
+    </section>
+
+    <!-- Sound, language and the privacy policy in one place: the climb only
+         needs the shop, the seal and the jump under the thumb. -->
+    <section id="settingsPanel" class="shop-panel" aria-labelledby="settingsTitle" hidden>
+      <div class="shop-card">
+        <button id="settingsClose" class="shop-close" type="button" aria-label="close">×</button>
+        <div id="settingsKicker" class="shop-kicker">SOUND · LANGUAGE · PRIVACY</div>
+        <h2 id="settingsTitle">SETTINGS</h2>
+
+        <div class="settings-group">
+          <h3 id="soundLabel">SOUND</h3>
+          <div class="settings-row">
+            <span id="soundName">Sound</span>
+            <button id="soundToggle" class="settings-toggle on" type="button" aria-pressed="true">ON</button>
+          </div>
+          <div class="settings-row">
+            <span id="rainName">Rain</span>
+            <button id="rainToggle" class="settings-toggle on" type="button" aria-pressed="true">ON</button>
+          </div>
+          <div class="settings-row">
+            <span id="ambName">Cave ambience</span>
+            <button id="ambToggle" class="settings-toggle on" type="button" aria-pressed="true">ON</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 id="languageLabel">LANGUAGE</h3>
+          <div id="langList" class="lang-list"></div>
+        </div>
+
+        <div class="settings-group">
+          <h3 id="privacyLabel">PRIVACY</h3>
+          <a id="privacyLink" class="settings-link" href="https://privacy-policy-md-corpses-1.vercel.app/" target="_blank" rel="noopener">PRIVACY POLICY</a>
+          <button id="privacyBtn" class="settings-link" type="button" aria-label="Privacy options" hidden>PRIVACY OPTIONS</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="title" class="hidden">
+      <div class="title-inner">
+        <div class="mark" id="tMark">†</div>
+        <canvas id="heroArt" aria-hidden="true"></canvas>
+        <h1 id="tTitle">CORPSES</h1>
+        <div class="rule"><i></i></div>
+        <p id="tTag">DRAG. DIE. RISE.</p>
+        <p id="storyText" class="story-copy"></p>
+        <div class="journey-progress" aria-hidden="true">
+          <span id="roadCount" dir="ltr">01 / 12</span>
+          <div id="roadPieces"></div>
+        </div>
+        <button id="journeyBtn" type="button" class="journey-button">BEGIN THE CLIMB</button>
+        <div class="journey-actions">
+          <button id="replayBtn" type="button" class="journey-replay" hidden>REPLAY THE JOURNEY</button>
+          <button id="endlessBtn" type="button" class="journey-replay" hidden>KEEP CLIMBING</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="rotate" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="36" height="36">
+        <rect x="18" y="10" width="13" height="24" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".85"/>
+        <path d="M35 24c0 5.6-4.4 10-10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+        <path d="M32.6 19.6 35.8 24l-4.9.9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+      </svg>
+    </div>
+
+    <div id="flash"></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

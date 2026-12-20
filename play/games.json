@@ -13,19 +13,6 @@
   "own": false
  },
  {
-  "title": "Almost There",
-  "slug": "almost-there",
-  "url": "/play/almost-there/",
-  "license": "MIT",
-  "license_full": "MIT — baysaI/almost-there",
-  "repo": "https://github.com/baysaI/almost-there",
-  "author": "Mehmet Baysal",
-  "category": "horror",
-  "score": 4.7,
-  "blurb": "A free PS1-style psychological horror story we host here: five mornings in a house that rearranges itself, told through notes and voicemail that disagree.",
-  "own": false
- },
- {
   "title": "Cayley",
   "slug": "cayley",
   "url": "/play/cayley/",
@@ -115,19 +102,6 @@
   "score": 4.6,
   "blurb": "An open-source 3D sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle.",
   "own": true
- },
- {
-  "title": "TinyWorld",
-  "slug": "tiny-world",
-  "url": "/play/tiny-world/",
-  "license": "MIT",
-  "license_full": "MIT — TinyWorld contributors (zann06)",
-  "repo": "https://github.com/zann06/TinyWorld",
-  "author": "TinyWorld contributors (zann06)",
-  "category": "action",
-  "score": 4.5,
-  "blurb": "An open-source 3D island world we build and host here: walk three islands, use the landmarks, and collect what is hidden along the way.",
-  "own": false
  },
  {
   "title": "Neon Vortex",
@@ -377,19 +351,6 @@
   "own": true
  },
  {
-  "title": "Voxelcraft",
-  "slug": "voxelcraft",
-  "url": "/play/voxelcraft/",
-  "license": "MIT",
-  "license_full": "MIT — bridge-mind",
-  "repo": "https://github.com/bridge-mind/voxelcraft",
-  "author": "bridge-mind",
-  "category": "strategy",
-  "score": 4.6,
-  "blurb": "An open-source voxel sandbox we host here: a world that generates as you walk, mining, crafting and a night that sends mobs after you.",
-  "own": false
- },
- {
   "title": "Voxel Musou",
   "slug": "voxel-musou",
   "url": "/play/voxel-musou/",
@@ -429,19 +390,6 @@
   "own": false
  },
  {
-  "title": "Little City",
-  "slug": "littlecity",
-  "url": "/play/littlecity/",
-  "license": "MIT",
-  "license_full": "MIT — yaoderek/littlecity",
-  "repo": "https://github.com/yaoderek/littlecity",
-  "author": "Derek Yao",
-  "category": "strategy",
-  "score": 4.9,
-  "blurb": "A free hand-drawn 3D city builder we host here: place a few blocks and they turn into a town, then people move in and live there.",
-  "own": false
- },
- {
   "title": "Baron",
   "slug": "baron",
   "url": "/play/baron/",
@@ -465,19 +413,6 @@
   "category": "rpg",
   "score": 4.8,
   "blurb": "A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.",
-  "own": false
- },
- {
-  "title": "Rainline",
-  "slug": "rainline",
-  "url": "/play/rainline/",
-  "license": "MIT",
-  "license_full": "MIT — marginsystems/rainline",
-  "repo": "https://github.com/marginsystems/rainline",
-  "author": "Marginsystems",
-  "category": "racing",
-  "score": 4.9,
-  "blurb": "A free 3D drift racer we host here: a wet coast road, night traffic, a handbrake that slides, and points for every second you hold it sideways.",
   "own": false
  },
  {
@@ -907,6 +842,71 @@
   "category": "puzzle",
   "score": 4.7,
   "blurb": "A stretchy-arm puzzle platformer with 100 rooms: fling your rubber hand to grab keys, hit switches and reach the door without touching the spikes.",
+  "own": true
+ },
+ {
+  "title": "Ink Road",
+  "slug": "ink-road",
+  "url": "/play/ink-road/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A physics drawing puzzle: draw an ink road with your finger or mouse and guide the ball to the goal.",
+  "own": true
+ },
+ {
+  "title": "Merge Lab",
+  "slug": "merge-lab",
+  "url": "/play/merge-lab/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "merge",
+  "score": 4.6,
+  "blurb": "A physics merge puzzle: drop blobs into a tilting bowl, merge identical ones from Mote to Nova, and keep the pile under the line.",
+  "own": true
+ },
+ {
+  "title": "ECHO: Blocks",
+  "slug": "echo-blocks",
+  "url": "/play/echo-blocks/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
+  "own": true
+ },
+ {
+  "title": "MD Corpses",
+  "slug": "md-corpses",
+  "url": "/play/md-corpses/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "platformer",
+  "score": 4.8,
+  "blurb": "A one-finger vertical climber: every fall leaves a corpse that becomes your next shelf until it melts, on the way to the light at the top.",
+  "own": true
+ },
+ {
+  "title": "MD Darkflow",
+  "slug": "md-darkflow",
+  "url": "/play/md-darkflow/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.8,
+  "blurb": "A neon arrow puzzle: tap arrows with a clear path to send them off the board, avoid blocked bounces, and solve 100 levels with a daily challenge.",
   "own": true
  }
 ]

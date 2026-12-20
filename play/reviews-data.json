@@ -1,0 +1,341 @@
+{
+ "ok": true,
+ "service": "MD Nexa Arcade Hub",
+ "version": 3,
+ "exportedAt": 1797769947835,
+ "reviews": [],
+ "ratings": {
+  "dodge": {
+   "avg": 5,
+   "count": 1
+  },
+  "echo-cosmos": {
+   "avg": 4,
+   "count": 1
+  },
+  "mdnexa-site": {
+   "avg": 5,
+   "count": 1
+  },
+  "pelican-ride": {
+   "avg": 5,
+   "count": 1
+  },
+  "sky-isles": {
+   "avg": 4,
+   "count": 1
+  },
+  "tiny-world": {
+   "avg": 4,
+   "count": 1
+  }
+ },
+ "scores": [
+  {
+   "slug": "pelican-ride",
+   "name": "Buffy QA",
+   "score": 17,
+   "at": 1796501309965
+  },
+  {
+   "slug": "pelican-ride",
+   "name": "mmmm",
+   "score": 1603,
+   "at": 1796504364364
+  },
+  {
+   "slug": "pelican-ride",
+   "name": "mmmm",
+   "score": 33584,
+   "at": 1796504469076
+  },
+  {
+   "slug": "pelican-ride",
+   "name": "nax",
+   "score": 725,
+   "at": 1796504567946
+  },
+  {
+   "slug": "neon-vortex",
+   "name": "Buffy QA",
+   "score": 43,
+   "at": 1796505782973
+  },
+  {
+   "slug": "tiny-world",
+   "name": "Explorer",
+   "score": 3,
+   "at": 1796508556463
+  },
+  {
+   "slug": "sky-isles",
+   "name": "Explorer",
+   "score": 100,
+   "at": 1796547566355
+  },
+  {
+   "slug": "kilnheart",
+   "name": "Potter",
+   "score": 10,
+   "at": 1796552768037
+  },
+  {
+   "slug": "hole-city",
+   "name": "Player",
+   "score": 738,
+   "at": 1796658892029
+  },
+  {
+   "slug": "slice-rush",
+   "name": "Mohamed",
+   "score": 350,
+   "at": 1796683919901
+  },
+  {
+   "slug": "riftjump",
+   "name": "xx",
+   "score": 571,
+   "at": 1796748744051
+  },
+  {
+   "slug": "rainline",
+   "name": "xx",
+   "score": 5240,
+   "at": 1796836882001
+  },
+  {
+   "slug": "pulse-fighter",
+   "name": "xx",
+   "score": 1000,
+   "at": 1796840888185
+  },
+  {
+   "slug": "trivault",
+   "name": "xx",
+   "score": 175,
+   "at": 1796919922894
+  },
+  {
+   "slug": "trivault",
+   "name": "xx",
+   "score": 175,
+   "at": 1796919923750
+  },
+  {
+   "slug": "hole-city",
+   "name": "xx",
+   "score": 928,
+   "at": 1796929910300
+  },
+  {
+   "slug": "emberhold",
+   "name": "xx",
+   "score": 1176,
+   "at": 1797088841029
+  },
+  {
+   "slug": "sunforge",
+   "name": "Player 910",
+   "score": 370,
+   "at": 1797445879165
+  },
+  {
+   "slug": "sunforge",
+   "name": "Player 910",
+   "score": 370,
+   "at": 1797445883979
+  },
+  {
+   "slug": "node-nine",
+   "name": "Kaiskibidi67",
+   "score": 43440,
+   "at": 1797595569087
+  },
+  {
+   "slug": "node-nine",
+   "name": "Kaiskibidi67",
+   "score": 43440,
+   "at": 1797595570433
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 6,
+   "at": 1797625322417
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 7,
+   "at": 1797631742896
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 8,
+   "at": 1797631757959
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 9,
+   "at": 1797631764759
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 10,
+   "at": 1797657488526
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 11,
+   "at": 1797657493377
+  },
+  {
+   "slug": "foundry",
+   "name": "Kaiskibidi67",
+   "score": 356,
+   "at": 1797685694040
+  },
+  {
+   "slug": "neon-stack",
+   "name": "Jkfjjdfnjffjn",
+   "score": 10,
+   "at": 1797685803295
+  },
+  {
+   "slug": "neon-stack",
+   "name": "Jkfjjdfnjffjn",
+   "score": 10,
+   "at": 1797685804564
+  },
+  {
+   "slug": "chess",
+   "name": "Kaiskibidi67",
+   "score": 1,
+   "at": 1797685996341
+  },
+  {
+   "slug": "chess",
+   "name": "Kaiskibidi67",
+   "score": 1,
+   "at": 1797685997728
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 12,
+   "at": 1797689298017
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 13,
+   "at": 1797689303956
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 100,
+   "at": 1797689360528
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 200,
+   "at": 1797689366131
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 300,
+   "at": 1797689370763
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 400,
+   "at": 1797689378820
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 500,
+   "at": 1797689388138
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 600,
+   "at": 1797689394931
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 685,
+   "at": 1797689421546
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 800,
+   "at": 1797689434740
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 900,
+   "at": 1797689440563
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 1000,
+   "at": 1797689450092
+  },
+  {
+   "slug": "rubber-grab",
+   "name": "Mohamed",
+   "score": 1000,
+   "at": 1797689476731
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 14,
+   "at": 1797695340488
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 15,
+   "at": 1797695347586
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 16,
+   "at": 1797695365663
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 16,
+   "at": 1797695389286
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 17,
+   "at": 1797695438033
+  },
+  {
+   "slug": "level-liar",
+   "name": "Mohamed",
+   "score": 17,
+   "at": 1797706360909
+  }
+ ]
+}

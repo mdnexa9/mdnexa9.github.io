@@ -34,7 +34,7 @@ TEMPLATE = r'''<!doctype html>
 <style>{css}</style>
 <link rel="stylesheet" href="/assets/arcade-theme.css?v={css_v}">
 <script src="/play/api.js?v={js_v}"></script>
-<link rel="preconnect" href="https://md-nexa-arcade-api-ogvayp-preview.freebuff.site" crossorigin>
+<link rel="preconnect" href="https://md-nexa-arcade-hub-cyd50b.freebuff.site" crossorigin>
 <script type="application/ld+json">{ld}</script>
 <script src="/assets/track.js" defer></script>
 </head>

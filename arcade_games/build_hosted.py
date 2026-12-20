@@ -640,6 +640,8 @@ def play(g):
     extra_css = ('\n.pshell:fullscreen .pstage.bx{position:absolute;inset:0;width:100%;height:100%;'
                  'aspect-ratio:auto;max-width:none;max-height:none;border-radius:0;margin:0;box-shadow:none}'
                  '\n.pshell:fullscreen .pfsx,.pshell:fullscreen #mdn-exit{display:none!important}\n') if liar else ''
+    if g.get('portrait'):
+        extra_css += '\n.rot{display:none!important}\n'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -682,7 +684,7 @@ def play(g):
   </div>
 </div>
 
-<div class="rot" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
+  <div class="rot{' off' if g.get('portrait') else ''}" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
   <div>
     <div class="ic" aria-hidden="true">▭</div>
     <b id="rot-t">Turn the phone sideways</b>
@@ -725,6 +727,7 @@ def play(g):
   document.addEventListener('fullscreenchange',function(){{if(!document.fullscreenElement)asked=false;}});
   var rot=document.getElementById('rot'),skip=false;
   try{{skip=sessionStorage.getItem('nowide')==='1'}}catch(e){{}}
+  if(rot&&rot.classList.contains('off'))return;
   function widecheck(){{if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}}
   var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
   function hide(){{skip=true;try{{sessionStorage.setItem('nowide','1')}}catch(e){{}}rot.classList.remove('on')}}

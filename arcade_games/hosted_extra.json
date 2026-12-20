@@ -840,5 +840,414 @@
     "ECHO: Survivors"
    ]
   ]
+ },
+ {
+  "slug": "ink-road",
+  "ld_genre": [
+   "Puzzle",
+   "Physics",
+   "Drawing"
+  ],
+  "title": "Ink Road",
+  "meta_title": "Ink Road - draw the way home, free physics puzzle | MD Nexa",
+  "desc": "Ink Road is a free draw-the-way physics puzzle made by MD Nexa: draw an ink line and the ball rolls, bounces and flies along it to the goal. Dozens of hand-built levels, stars, hints, a daily puzzle and touch or mouse controls. No install, no account.",
+  "og_title": "Ink Road - draw a line and bring the ball home",
+  "og_desc": "A physics drawing puzzle where your ink is the road. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - draw the road - mouse, keys or touch",
+  "tagline": "You do not control the ball. You draw the road it rolls on, and then physics decides the rest.",
+  "about": "Ink Road is a physics puzzle where the only thing you control is the ink. Draw a line from the pen to guide a bouncing ball across each level, using slopes, ramps, portals and walls to reach the goal. Every level gives you a fixed ink budget, so the shortest clever line beats the obvious one.\n\nThe levels are hand-built and each one has three stars to earn, a hint button, a reset for the ball and a best time to beat. A daily puzzle gives everyone the same board. The game is our own code, works with a mouse or a finger, and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "1 player",
+   "Daily puzzle",
+   "Mouse or touch"
+  ],
+  "accent": "#38e8ff",
+  "accent2": "#0b2244",
+  "controls": "Draw with the mouse or a finger; on-screen buttons for hint, reset, sound and fullscreen",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/ink-road/",
+  "category": "puzzle",
+  "score": 4.7,
+  "blurb": "A physics drawing puzzle: draw an ink road with your finger or mouse and guide the ball to the goal.",
+  "howto": [
+   "<b>Draw ink.</b> Drag from the pen to draw a line on the level. The ball follows your ink like a road; you do not push it directly.",
+   "<b>Watch the physics.</b> Slopes speed the ball up, ramps launch it, walls turn it and portals move it across the board. The dotted guide shows the idea behind the level.",
+   "<b>Spend less ink for more stars.</b> Every level gives you a fixed ink budget. A short clean line earns the stars, and a messy one still finishes.",
+   "<b>Use the buttons.</b> Hint shows where to start, Reset returns the ball to its start, and a daily puzzle gives everyone the same board."
+  ],
+  "tips": [
+   "Start from the goal and work backwards: the last slope tells you where the ball needs to arrive and how fast.",
+   "A steep drop adds speed you can spend on the next ramp; a flat line only wastes ink.",
+   "If the ball keeps missing, change the angle of the last stroke before you change the first.",
+   "Portals and pads keep the ball moving for free. Draw to them first and let the level do the work."
+  ],
+  "faq": [
+   [
+    "Is Ink Road free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Draw with one finger; the game plays in landscape, so turn the phone sideways and the board fills the screen."
+   ],
+   [
+    "Can I play offline?",
+    "After the first visit the page is saved on your device, so the game opens without a connection. Your stars and best times are saved in this browser."
+   ],
+   [
+    "Who made Ink Road?",
+    "MD Nexa. Every level, line and sound is our own code and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/rubber-grab/",
+    "Rubber Grab"
+   ],
+   [
+    "/play/orbit-hook/",
+    "Orbit Hook"
+   ],
+   [
+    "/play/level-liar/",
+    "Level Liar"
+   ],
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ]
+  ]
+ },
+ {
+  "slug": "merge-lab",
+  "ld_genre": [
+   "Puzzle",
+   "Physics",
+   "Merge"
+  ],
+  "title": "Merge Lab",
+  "meta_title": "Merge Lab - drop, merge, evolve free physics puzzle | MD Nexa",
+  "desc": "Merge Lab is a free drop-and-merge physics puzzle made by MD Nexa: drop blobs into a tilting bowl, merge matching ones into bigger creatures, use flask bombs and keep the pile under the line. No install, no account.",
+  "og_title": "Merge Lab - drop a blob, merge two, evolve the bowl",
+  "og_desc": "A physics merge puzzle with a tilting bowl and eleven tiers to reach. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - physics merge - tap or click to drop",
+  "tagline": "Drop one blob, watch it roll, merge two and something bigger rolls back. The bowl tilts, the pile grows, and the line stays where it is.",
+  "about": "Merge Lab is a physics merge puzzle. You drop small blobs into a glass bowl; two identical blobs merge into the next tier up, and the chain runs from Mote and Droplet through Sprout, Lemon, Amber, Coral, Gum, Violet, Indigo and Plasma to Nova. The bowl tilts left and right as the pile shifts, so every drop changes the balance.\n\nA red danger line marks the top of the bowl. Keep the pile under it, use flask bombs when the bowl fills, and build long merge chains for a bigger score. A best score is saved in this browser. The game is our own code, built for portrait screens, and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "Physics",
+   "1 player",
+   "Eleven tiers"
+  ],
+  "accent": "#2bc79b",
+  "accent2": "#0c2036",
+  "controls": "Tap or click to drop the next blob; the bowl tilts on its own as the pile shifts",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/merge-lab/",
+  "category": "merge",
+  "score": 4.6,
+  "portrait": true,
+  "blurb": "A physics merge puzzle: drop blobs into a tilting bowl, merge identical ones from Mote to Nova, and keep the pile under the line.",
+  "howto": [
+   "<b>Drop a blob.</b> Tap or click (or tap on a phone) to release the next blob into the bowl.",
+   "<b>Merge matching blobs.</b> Two blobs of the same kind touch and become one of the next tier, which is bigger and worth more.",
+   "<b>Watch the tilt.</b> The bowl leans with the weight of the pile, so a lopsided stack rolls toward the low side.",
+   "<b>Respect the line.</b> If the pile rises above the red line the run is over. A flask bomb can clear space when it gets tight."
+  ],
+  "tips": [
+   "Keep the big pieces in the middle and drop small ones on both sides so the bowl stays level.",
+   "Plan two merges ahead: a Coral next to an Amber is one drop away from a big chain.",
+   "Merge low: a merge near the bottom lifts the whole pile clear of the line.",
+   "Save a flask for the moment the line disappears; it is worth more as a rescue than as a score bonus."
+  ],
+  "faq": [
+   [
+    "Is Merge Lab free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "How many blobs are there?",
+    "Eleven tiers, from the tiny Mote to the huge Nova."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. It plays in portrait, so one thumb is enough; on a computer tap or click drops the blob."
+   ],
+   [
+    "Who made Merge Lab?",
+    "MD Nexa. Every piece, tier and sound is our own code and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/2048/",
+    "2048"
+   ],
+   [
+    "/play/doubloon/",
+    "Doubloon"
+   ],
+   [
+    "/play/hexapipes/",
+    "Hexapipes"
+   ]
+  ]
+ },
+ {
+  "slug": "echo-blocks",
+  "ld_genre": [
+   "Puzzle",
+   "Blocks",
+   "Casual"
+  ],
+  "title": "ECHO: Blocks",
+  "meta_title": "ECHO: Blocks - free neon block puzzle with 80 levels | MD Nexa",
+  "desc": "ECHO: Blocks is a free neon block puzzle made by MD Nexa: drag pieces onto an 8x8 board, fill rows and columns, chain musical combos, use the echo pulse and undo, and unlock styles. 80 adventure levels and daily quests, in the browser with no install.",
+  "og_title": "ECHO: Blocks - an 8x8 neon block puzzle that answers in music",
+  "og_desc": "Drag pieces, clear rows and columns, chain musical combos and unlock new styles. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - neon blocks - drag or tap",
+  "tagline": "An 8 by 8 board, a queue of neon pieces and a soundtrack that answers every clear. Place, clear, chain, repeat.",
+  "about": "ECHO: Blocks is a block-placement puzzle on an 8 by 8 board. Pieces arrive three at a time: drag each one into place, fill a whole row or column to clear it, and chain clears for combos that play back through the music.\n\nWhen the board gets tight, an echo pulse clears a 3 by 3 area, a hold slot parks a piece for later, and undo takes back the last placement. The adventure mode has 80 hand-built levels with stars and gems to collect, daily quests add a short goal each day, and coins unlock new visual styles. The game is our own code, works with mouse or touch, and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "Blocks",
+   "1 player",
+   "80 levels"
+  ],
+  "accent": "#5ef0ff",
+  "accent2": "#2c0a3c",
+  "controls": "Drag pieces onto the board, or tap a piece and tap a cell; on-screen buttons for hold, echo pulse, undo and sound",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/echo-blocks/",
+  "category": "puzzle",
+  "score": 4.7,
+  "portrait": true,
+  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
+  "howto": [
+   "<b>Drag a piece to the board.</b> Three pieces wait at the bottom; drag one onto an empty group of cells.",
+   "<b>Fill a row or column.</b> A full line clears and frees space. Clear several in a row for a combo and a bigger score.",
+   "<b>Use the tools.</b> Hold parks a piece for later, the echo pulse clears a 3 by 3 area, and undo takes back the last move.",
+   "<b>Play adventure or daily quests.</b> Adventure has 80 levels with stars and gems; daily quests give a new goal every day."
+  ],
+  "tips": [
+   "Keep the middle of the board open. Corners are where pieces go to die.",
+   "Park the piece that does not fit instead of forcing it into the first gap.",
+   "Save the echo pulse for a board with no legal move left; it clears a 3 by 3 hole and resets the shape.",
+   "Look for two lines at once: a double clear clears more cells and builds the combo faster."
+  ],
+  "faq": [
+   [
+    "Is ECHO: Blocks free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "How many levels are there?",
+    "80 adventure levels, plus daily quests that change each day."
+   ],
+   [
+    "Can I play on a phone?",
+    "Yes. It plays in portrait and supports drag with one finger; tap a piece and a cell if dragging is awkward."
+   ],
+   [
+    "Who made ECHO: Blocks?",
+    "MD Nexa. Every piece, clear and sound is our own code and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/2048/",
+    "2048"
+   ],
+   [
+    "/play/hexapipes/",
+    "Hexapipes"
+   ],
+   [
+    "/play/prismfall/",
+    "Prismfall"
+   ],
+   [
+    "/play/neon-stack/",
+    "Neon Stack"
+   ]
+  ]
+ },
+ {
+  "slug": "md-corpses",
+  "ld_genre": [
+   "Platformer",
+   "Climbing",
+   "Arcade"
+  ],
+  "title": "MD Corpses",
+  "meta_title": "MD Corpses - one-finger climb built on your own attempts | MD Nexa",
+  "desc": "MD Corpses is a free one-finger vertical climbing game made by MD Nexa: swipe to jump, and every fall leaves a corpse that becomes the next platform until it melts. A story climb, then endless mode, in the browser with no install.",
+  "og_title": "MD Corpses - drag, die, rise, and climb what you left behind",
+  "og_desc": "A vertical one-finger climber where your fallen corpses become the bridge. Made by MD Nexa, free in the browser.",
+  "kicker": "Platformer - vertical climb - swipe or click",
+  "tagline": "You die. The corpse stays. Every ledge above you is built from the last fall you took, and it will not wait forever.",
+  "about": "MD Corpses is a vertical climbing game played with one finger. Swipe to aim a jump, release to fly, and if you miss, your corpse stays where you land. Corpses are shelves you can stand on next time, but standing wears them down and they slowly melt through ribs and skull to dust. The fog at the bottom takes whatever falls.\n\nEach stage is a tall shaft of ledges, gaps and weather, built so that the height is reached by the trail you leave rather than by one perfect jump. There is a story climb to the light at the top, then an endless mode, unlockable cloak colours, rain and cave ambience, and a full Arabic and English interface. The game is our own code and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Platformer",
+   "Climbing",
+   "1 player",
+   "Arabic and English"
+  ],
+  "accent": "#9fb6c9",
+  "accent2": "#161b22",
+  "controls": "Swipe in any direction and release to jump; tap to hop up; drag sideways to shuffle along a shelf",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/md-corpses/",
+  "category": "platformer",
+  "score": 4.8,
+  "portrait": true,
+  "blurb": "A one-finger vertical climber: every fall leaves a corpse that becomes your next shelf until it melts, on the way to the light at the top.",
+  "howto": [
+   "<b>Swipe to jump.</b> Drag in the direction you want to go and release. A dotted line shows the real path before you commit.",
+   "<b>Die well.</b> When you miss, your corpse stays where it lands and becomes a shelf. The next jump starts from it.",
+   "<b>Do not linger.</b> Standing on a corpse wears it down: it passes from body to ribs to skull to dust. Cross quickly.",
+   "<b>Use the shelves.</b> Bone shelves bite from above only; you can pass under them or climb through from below."
+  ],
+  "tips": [
+   "A short hop and a full swipe use the same swipe: the angle matters more than the power.",
+   "Leave a corpse on a shelf you could not reach before; that is the real checkpoint.",
+   "If a corpse is nearly dust, jump before it fades, even if the jump is not perfect.",
+   "Wind and rain change the arc a little. Read the dotted line before you release."
+  ],
+  "faq": [
+   [
+    "Is MD Corpses free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "Does it work in Arabic?",
+    "Yes. The interface has Arabic and English; the language button switches between them, and the game opens in Arabic from the Arabic arcade page."
+   ],
+   [
+    "How does the climb end?",
+    "There is a story climb to the light at the top, and after it an endless mode keeps going."
+   ],
+   [
+    "Who made MD Corpses?",
+    "MD Nexa. Every shelf, sound and stage is our own code and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/level-liar/",
+    "Level Liar"
+   ],
+   [
+    "/play/rubber-grab/",
+    "Rubber Grab"
+   ],
+   [
+    "/play/riftjump/",
+    "Riftjump"
+   ],
+   [
+    "/play/echo-survivors/",
+    "ECHO: Survivors"
+   ]
+  ]
+ },
+ {
+  "slug": "md-darkflow",
+  "ld_genre": [
+   "Puzzle",
+   "Arrows",
+   "Strategy"
+  ],
+  "title": "MD Darkflow",
+  "meta_title": "MD Darkflow - free neon arrow escape puzzle, 100 levels | MD Nexa",
+  "desc": "MD Darkflow is a free arrow puzzle made by MD Nexa: tap a neon arrow with a clear path to send it off the board; a blocked arrow bounces back and costs a heart. 100 levels, three difficulties, three stars each and a daily challenge. No install.",
+  "og_title": "MD Darkflow - tap the arrow, clear the path, free the board",
+  "og_desc": "A 100-level neon arrow puzzle with three hearts, hints, a daily challenge and Arabic. Made by MD Nexa, free in the browser.",
+  "kicker": "Puzzle - neon arrows - tap or click",
+  "tagline": "Every arrow wants to leave the board. Some are in the way of others. Find the order and the whole board clears itself.",
+  "about": "MD Darkflow is an arrow puzzle on a dark glass board. Every arrow is a path of cells ending in a sharp head: tap a cell and the whole arrow slides out in the direction of its head. If another arrow blocks the path, it bounces back and you lose one of three hearts. Find the order in which the arrows can leave.\n\nThere are 100 levels across Easy, Normal and Hard, each with three stars for a clean run, three hints and an undo button. A shared daily puzzle draws a picture for everyone, and progress saves automatically. The interface speaks Arabic, English, French and Spanish. The game is our own code and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "Arrows",
+   "1 player",
+   "100 levels"
+  ],
+  "accent": "#4d7cfe",
+  "accent2": "#1c1046",
+  "controls": "Tap or click an arrow to send it off the board; on-screen buttons for hint, undo and zoom; pinch to zoom on a phone",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/md-darkflow/",
+  "category": "puzzle",
+  "score": 4.8,
+  "portrait": true,
+  "blurb": "A neon arrow puzzle: tap arrows with a clear path to send them off the board, avoid blocked bounces, and solve 100 levels with a daily challenge.",
+  "howto": [
+   "<b>Tap an arrow.</b> Touch any arrow with a clear path in front of its head and it slides off the board.",
+   "<b>Do not hit a block.</b> An arrow that is blocked by another arrow bounces back and costs one of your three hearts.",
+   "<b>Use the helpers.</b> The bulb marks an arrow that can leave right now, Hint spends one of three hints, and Undo restores the last heart you lost.",
+   "<b>Earn three stars.</b> A level with no mistakes gives three stars; one or two mistakes give two stars; more give one."
+  ],
+  "tips": [
+   "Start with arrows that have nothing in front of their heads; removing them opens paths for others.",
+   "Look along the arrow own line of travel: the whole path to the edge has to be free, not only the next cell.",
+   "On dense boards, clear the edge arrows first; the middle opens up after.",
+   "Save a hint for the last few arrows, and remember Undo can bring back a heart twice per level."
+  ],
+  "faq": [
+   [
+    "Is MD Darkflow free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "Does it work in Arabic?",
+    "Yes. The interface switches between Arabic, English, French and Spanish, and the Arabic arcade page opens it in Arabic."
+   ],
+   [
+    "How long is the game?",
+    "100 levels across Easy, Normal and Hard, plus a daily puzzle that is the same for everyone."
+   ],
+   [
+    "Who made MD Darkflow?",
+    "MD Nexa. The puzzle, art and sound are our own code and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/2048/",
+    "2048"
+   ],
+   [
+    "/play/hexapipes/",
+    "Hexapipes"
+   ],
+   [
+    "/play/kalima/",
+    "Kalima"
+   ]
+  ]
  }
 ]

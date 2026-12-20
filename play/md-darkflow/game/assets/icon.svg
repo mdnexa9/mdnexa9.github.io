@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MD Darkflow">
+  <defs>
+    <linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="96" y1="452" x2="470" y2="112">
+      <stop offset="0" stop-color="#22D3EE" />
+      <stop offset="0.42" stop-color="#4D7CFE" />
+      <stop offset="1" stop-color="#A855F7" />
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="softHead" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="88" fill="#0A0F2E" />
+
+  <!-- quiet corner marks, like the reference art -->
+  <g fill="none" stroke-linecap="round" stroke-width="8" opacity="0.9">
+    <path d="M44 56H104" stroke="#1E3A5C" />
+    <path d="M204 88V44H250" stroke="#1E3A5C" />
+    <path d="M416 44H466V94" stroke="#1E3A5C" />
+    <path d="M30 250H88" stroke="#16424F" />
+    <path d="M62 306H120" stroke="#1E3A5C" />
+    <path d="M434 238H482V290" stroke="#1E3A5C" />
+    <path d="M38 374H96" stroke="#16424F" />
+    <path d="M152 424V472H200" stroke="#1E3A5C" />
+    <path d="M400 470V428H450" stroke="#1E3A5C" />
+    <path d="M266 434V476" stroke="#16424F" />
+  </g>
+
+  <!-- glow pass -->
+  <g filter="url(#soft)" opacity="0.65">
+    <path
+      d="M112 436V144Q112 132 124 132H212Q224 132 224 144V336Q224 348 236 348H324Q336 348 336 336V188Q336 176 348 176H352"
+      fill="none"
+      stroke="url(#neon)"
+      stroke-width="54"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M372 110L468 176L372 242Z" fill="url(#neon)" />
+  </g>
+
+  <!-- crisp neon -->
+  <path
+    d="M112 436V144Q112 132 124 132H212Q224 132 224 144V336Q224 348 236 348H324Q336 348 336 336V188Q336 176 348 176H352"
+    fill="none"
+    stroke="url(#neon)"
+    stroke-width="44"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M372 110L468 176L372 242Z" fill="url(#neon)" />
+</svg>

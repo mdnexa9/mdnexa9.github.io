@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var W = window;
-  var DEFAULT_BASE = 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
+  var DEFAULT_BASE = 'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
   var BASE = String(W.MDN_API_BASE || DEFAULT_BASE).replace(/\/+$/, '');
   var WEEK_KEY = 'mdn:week:v1';
   var WEEK_MAX_AGE = 7 * 24 * 60 * 60 * 1000;

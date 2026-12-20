@@ -1,16 +1,21 @@
-/* MD Nexa arcade — player reviews and comments.
+/* MD Nexa arcade — player reviews and comments (shared server).
  *
- * A review is a 1-5 star rating, a name and a few lines of text. It is kept
- * per game in localStorage, so it works today with no server and the author
- * can delete it. The module is written against one small remote contract, so
- * shared reviews switch on the day an endpoint exists:
+ * A review is a 1-5 star rating, a name and a few lines of text. Reviews are
+ * saved on our own Arcade Hub Worker (D1 database + R2 backup), so every
+ * visitor sees them, and the author can delete their own review.
  *
- *   window.MDN_REVIEWS_API = 'https://<reviews-worker>';
- *   GET  <api>/api/reviews?slug=<slug>  ->  {ok:true, reviews:[{id?, name, stars, text, at}]}
- *   POST <api>/api/reviews              ->  {ok:true, review:{id?, name, stars, text, at}}
- *        body: {slug, voter, name, stars, text}
+ *   window.MDN_REVIEWS_API = 'https://<hub>';          (optional override)
+ *   GET    <api>/api/reviews?slug=<slug>&voter=<id> -> {ok:true, reviews:[{id, name, stars, text, at, own}]}
+ *   POST   <api>/api/reviews  {slug, voter, name, stars, text} -> {ok:true, review:{id, name, stars, text, at}}
+ *   DELETE <api>/api/reviews?id=<id>&voter=<id> -> {ok:true, deleted}
  *
- * Until then the form says plainly that the review is saved on this device.
+ * Reliability:
+ *   - The last list seen from the server is cached in localStorage, so the
+ *     page still shows reviews when the network is slow or gone.
+ *   - A review written offline (or while the API is down) waits in a local
+ *     queue and posts itself as soon as the connection returns.
+ *   - A review is also a star vote: after it posts, MDN.postRate() records the
+ *     stars in the shared rating so the game average moves with the reviews.
  *
  * Markup: <div data-reviews="<slug>"></div>   (one per page)
  */
@@ -18,41 +23,49 @@
   'use strict';
   var D = document, W = window;
   var AR = (D.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0;
-  var API = W.MDN_REVIEWS_API || null;
-  var KEY = 'mdn:reviews:v1:';
+  var FALLBACK = 'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
+  var API = W.MDN_REVIEWS_API || (W.MDNAPI && W.MDNAPI.base) || FALLBACK;
+  var CACHE = 'mdn:rv:cache:v2:';
+  var QUEUE = 'mdn:rv:queue:v1';
+  var DELQ = 'mdn:rv:del:v1';
+  var OLD = 'mdn:reviews:v1:';
   var S = AR ? {
-    intro: 'رأيك يساعد اللاعب التالي على اختيار لعبة.',
-    local: 'تعليقاتك تُحفظ على هذا الجهاز فقط، ويمكنك حذفها في أي وقت.',
+    intro: 'رأيك يساعد اللاعب التالي على اختيار لعبة. التعليقات تُحفظ على خادم MD Nexa وتظهر لكل الزوار.',
     empty: 'لا تعليقات بعد — كن أول من يكتب رأيه.',
     stars: 'تقييمك', name: 'اسمك (اختياري)', namePh: 'لاعب',
     text: 'تعليقك', textPh: 'اكتب رأيك في اللعبة…',
-    post: 'انشر التعليق', posting: 'جارٍ النشر…',
-    done: 'شكرًا — نُشر تعليقك.', saved: 'حُفظ تعليقك على هذا الجهاز.',
+    post: 'انشر التعليق', posting: 'جارٍ النشر…', done: 'شكرًا — نُشر تعليقك وظهر للجميع.',
+    saved: 'حُفظ تعليقك على هذا الجهاز.', queued: 'حُفظ تعليقك على هذا الجهاز وسيُنشر تلقائيًا عند عودة الاتصال.',
+    offline: 'دون اتصال: نعرض آخر تعليقات محفوظة على هذا الجهاز.',
     need: 'اختر عدد النجوم واكتب سطرًا أو سطرين أولًا.',
-    del: 'احذف تعليقك', anon: 'لاعب', starsAria: '{n} من 5'
+    nolinks: 'لا تضع روابط في التعليق.',
+    del: 'احذف تعليقك', anon: 'لاعب', starsAria: '{n} من 5', waiting: 'بانتظار النشر'
   } : {
-    intro: 'Your review helps the next player pick a game.',
-    local: 'Reviews are saved on this device only, and you can delete yours at any time.',
+    intro: 'Your review helps the next player pick a game. Reviews are saved on the MD Nexa server and shown to every visitor.',
     empty: 'No reviews yet — be the first to write one.',
     stars: 'Your rating', name: 'Your name (optional)', namePh: 'Player',
     text: 'Your review', textPh: 'Write what you think of the game…',
-    post: 'Post review', posting: 'Posting…',
-    done: 'Thanks — your review is posted.', saved: 'Your review is saved on this device.',
+    post: 'Post review', posting: 'Posting…', done: 'Thanks — your review is posted for everyone.',
+    saved: 'Your review is saved on this device.', queued: 'Saved on this device — it will post by itself when you are back online.',
+    offline: 'Offline: showing the last reviews saved on this device.',
     need: 'Pick a star rating and write a line or two first.',
-    del: 'Delete your review', anon: 'Player', starsAria: '{n} out of 5'
+    nolinks: 'Please do not put links in a review.',
+    del: 'Delete your review', anon: 'Player', starsAria: '{n} out of 5', waiting: 'waiting to post'
   };
 
   var CSS = [
     '.rv{font-size:13.5px;line-height:1.6;color:#b6b1d6}',
     '.rv-intro{margin:0 0 4px}',
-    '.rv-flag{margin:0 0 12px;font-size:12px;color:#817da6}',
+    '.rv-flag{margin:0 0 12px;font-size:12px;color:#8ea6d8}',
     '.rv-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}',
     '.rv-empty{margin:0 0 12px;color:#817da6;font-size:13px}',
     '.rv-item{border:1px solid #1e1c3d;border-radius:13px;background:rgba(9,8,22,.6);padding:10px 13px}',
+    '.rv-item.wait{border-style:dashed}',
     '.rv-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}',
     '.rv-head b{color:#fff;font-size:13px}',
     '.rv-stars{color:#ffd166;letter-spacing:1px;font-size:12.5px}.rv-stars i{color:#3d4560;font-style:normal}',
     '.rv-when{color:#6f6b96;font-size:11.5px;margin-inline-start:auto}',
+    '.rv-wait{color:#ffd166;font-size:11px}',
     '.rv-del{background:none;border:0;color:#817da6;cursor:pointer;font:inherit;font-size:16px;line-height:1;padding:2px 4px;border-radius:6px}',
     '.rv-del:hover,.rv-del:focus-visible{color:#ff9bab;outline:none}',
     '.rv-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}',
@@ -73,24 +86,24 @@
     '.rv-msg{font-size:12.5px;color:#8ef0c0}.rv-msg.err{color:#ff9bab}'
   ].join('\n');
 
+  var boxes = {};
+
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
   function ls(k, v) {
-    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    } catch (e) {}
     return null;
   }
-  function read(slug) {
-    try {
-      var a = JSON.parse(ls(KEY + slug) || '[]');
-      return Array.isArray(a) ? a.filter(function (r) { return r && r.text && r.stars; }) : [];
-    } catch (e) { return []; }
+  function jget(k, d) {
+    try { var v = JSON.parse(ls(k) || 'null'); return v == null ? d : v; } catch (e) { return d; }
   }
-  function write(slug, list) {
-    try { ls(KEY + slug, JSON.stringify(list.slice(0, 40))); } catch (e) {}
-  }
+  function jset(k, v) { try { ls(k, JSON.stringify(v)); } catch (e) {} }
   function date(ts) {
     try { return new Date(ts).toLocaleDateString(AR ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }); }
     catch (e) { return ''; }
@@ -106,10 +119,112 @@
   function clean(v, max) {
     return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
   }
+  function voter() {
+    try { if (W.MDN && W.MDN.voter) return W.MDN.voter(); } catch (e) {}
+    return '';
+  }
+  function rid() {
+    return 'q' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+  }
+  function apiGet(path, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, ms || 6000);
+    return fetch(API + path, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (!j || j.ok === false) throw new Error('api'); return j; })
+      .catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function apiPost(path, body, method, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, ms || 8000);
+    return fetch(API + path, {
+      method: method || 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+      keepalive: true,
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { if (timer) clearTimeout(timer); return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j || j.ok === false) { var er = new Error(j && j.error || r.status); er.status = r.status; throw er; } return j; }); })
+      .catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
 
+  /* ------------------------------------------------------------ local state */
+  function queue() { var q = jget(QUEUE, []); return Array.isArray(q) ? q.filter(function (r) { return r && r.slug && r.text && r.stars; }) : []; }
+  function saveQueue(q) { jset(QUEUE, q.slice(0, 40)); }
+  function delQueue() { var q = jget(DELQ, []); return Array.isArray(q) ? q : []; }
+  function saveDel(q) { jset(DELQ, q.slice(0, 80)); }
+  function cache(slug) { var c = jget(CACHE + slug, null); return c && Array.isArray(c.list) ? c : { at: 0, list: [] }; }
+  function saveCache(slug, list) { jset(CACHE + slug, { at: Date.now(), list: list.slice(0, 60) }); }
+
+  function merge(slug) {
+    var c = cache(slug), q = queue().filter(function (r) { return r.slug === slug; });
+    var seen = {}, out = [];
+    q.forEach(function (r) {
+      out.push({ id: r.id, name: r.name || S.anon, stars: +r.stars, text: r.text, at: r.at || Date.now(), own: true, pending: true });
+      seen[r.id] = 1;
+    });
+    c.list.forEach(function (r) {
+      if (!r || !r.text || !r.stars || seen[r.id]) return;
+      seen[r.id] = 1;
+      out.push({ id: r.id, name: r.name || S.anon, stars: +r.stars, text: r.text, at: r.at || 0, own: !!r.own });
+    });
+    out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+
+  function paintBoxes(slug) {
+    (boxes[slug] || []).forEach(function (fn) { fn(); });
+  }
+
+  /* ---------------------------------------------------------- push pending */
+  var flushing = false;
+  function flush(mounted) {
+    if (flushing) return Promise.resolve();
+    flushing = true;
+    var v = voter();
+    var q = queue();
+    var chain = Promise.resolve();
+    q.forEach(function (row) {
+      if (!v) return;
+      chain = chain.then(function () {
+        return apiPost('/api/reviews', { slug: row.slug, voter: v, name: row.name || S.anon, stars: +row.stars, text: row.text })
+          .then(function (j) {
+            var q2 = queue().filter(function (x) { return x.id !== row.id; });
+            saveQueue(q2);
+            var got = j.review || {};
+            var c = cache(row.slug);
+            var list = c.list.filter(function (x) { return x.id !== got.id && x.id !== row.id; });
+            list.unshift({ id: got.id || row.id, name: got.name || row.name, stars: got.stars || +row.stars, text: got.text || row.text, at: got.at || Date.now(), own: true });
+            saveCache(row.slug, list);
+            try { if (W.MDN && W.MDN.postRate) W.MDN.postRate(row.slug, +row.stars); } catch (e) {}
+            paintBoxes(row.slug);
+            say('review_post', { slug: row.slug, stars: +row.stars, shared: true, queued: true });
+          })
+          .catch(function () {});
+      });
+    });
+    var dq = delQueue();
+    dq.forEach(function (d) {
+      if (!v || !d.id) return;
+      chain = chain.then(function () {
+        return apiPost('/api/reviews?id=' + encodeURIComponent(d.id) + '&voter=' + encodeURIComponent(v), null, 'DELETE')
+          .then(function () {
+            saveDel(delQueue().filter(function (x) { return x.id !== d.id; }));
+            var c = cache(d.slug);
+            saveCache(d.slug, c.list.filter(function (x) { return x.id !== d.id; }));
+            paintBoxes(d.slug);
+          })
+          .catch(function () {});
+      });
+    });
+    return chain.then(function () { flushing = false; }, function () { flushing = false; });
+  }
+
+  /* -------------------------------------------------------------- the widget */
   function itemHtml(r, i) {
-    return '<div class="rv-item" data-i="' + i + '"><div class="rv-head"><b>' + esc(r.name || S.anon) + '</b>' +
+    return '<div class="rv-item' + (r.pending ? ' wait' : '') + '" data-i="' + i + '"><div class="rv-head"><b>' + esc(r.name || S.anon) + '</b>' +
       '<span class="rv-stars" aria-label="' + esc(S.starsAria.replace('{n}', r.stars)) + '">' + starsHtml(+r.stars) + '</span>' +
+      (r.pending ? '<span class="rv-wait">' + esc(S.waiting) + '</span>' : '') +
       '<span class="rv-when">' + esc(date(r.at)) + '</span>' +
       (r.own ? '<button class="rv-del" type="button" data-del="' + i + '" aria-label="' + esc(S.del) + '" title="' + esc(S.del) + '">×</button>' : '') +
       '</div><p class="rv-text">' + esc(r.text) + '</p></div>';
@@ -118,13 +233,33 @@
   function mount(box) {
     var slug = box.getAttribute('data-reviews');
     if (!slug || box.getAttribute('data-ready')) return;
+    /* the server-rendered copy is only for crawlers; the live list replaces it */
+    var stat = document.querySelector('[data-static-reviews="' + slug + '"]');
+    if (stat && stat.parentNode) stat.parentNode.removeChild(stat);
     box.setAttribute('data-ready', '1');
     box.className = (box.className ? box.className + ' ' : '') + 'rv';
-    var list = read(slug), pick = 0;
+    var list = merge(slug), pick = 0, flag = '';
+
+    /* Old device-only reviews (from before the shared server) move into the queue. */
+    try {
+      var old = JSON.parse(ls(OLD + slug) || '[]');
+      if (Array.isArray(old) && old.length) {
+        var q = queue();
+        old.forEach(function (r) {
+          if (!r || !r.text || !r.stars) return;
+          if (!q.some(function (x) { return x.slug === slug && x.text === r.text; })) {
+            q.push({ id: r.id || rid(), slug: slug, name: clean(r.name, 24) || S.anon, stars: +r.stars, text: clean(r.text, 600), at: r.at || Date.now() });
+          }
+        });
+        saveQueue(q);
+        ls(OLD + slug, null);
+        list = merge(slug);
+      }
+    } catch (e) {}
 
     box.innerHTML =
       '<p class="rv-intro">' + S.intro + '</p>' +
-      (API ? '' : '<p class="rv-flag">' + S.local + '</p>') +
+      '<p class="rv-flag" hidden></p>' +
       '<div class="rv-list" aria-live="polite"></div>' +
       '<form class="rv-form" novalidate>' +
         '<div class="rv-row"><span class="rv-lab">' + S.stars + '</span><span class="rv-pick" role="group" aria-label="' + esc(S.stars) + '">' +
@@ -144,10 +279,12 @@
     var textEl = box.querySelector('.rv-textarea');
     var sendEl = box.querySelector('.rv-send');
     var msgEl = box.querySelector('.rv-msg');
+    var flagEl = box.querySelector('.rv-flag');
     var formEl = box.querySelector('.rv-form');
     nameEl.value = ls('mdn:name') || '';
 
     function paintList() {
+      list = merge(slug);
       listEl.innerHTML = list.length ? list.map(itemHtml).join('') : '<p class="rv-empty" style="margin:0">' + S.empty + '</p>';
     }
     function paintPick() {
@@ -157,6 +294,8 @@
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }
+    (boxes[slug] = boxes[slug] || []).push(paintList);
+
     pickEl.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-v]') : null;
       if (!b) return;
@@ -167,12 +306,33 @@
       var b = e.target.closest ? e.target.closest('[data-del]') : null;
       if (!b) return;
       var i = +b.getAttribute('data-del');
-      var gone = list.splice(i, 1)[0];
-      write(slug, list);
+      var gone = list[i];
+      if (!gone || !gone.own) return;
+      if (gone.pending) {
+        saveQueue(queue().filter(function (x) { return x.id !== gone.id; }));
+        paintList();
+        say('review_delete', { slug: slug });
+        return;
+      }
+      var c = cache(slug);
+      saveCache(slug, c.list.filter(function (x) { return x.id !== gone.id; }));
       paintList();
       say('review_delete', { slug: slug });
-      if (API && gone && gone.id) {
-        try { fetch(API + '/api/reviews?id=' + encodeURIComponent(gone.id), { method: 'DELETE', keepalive: true }); } catch (er) {}
+      var v = voter();
+      if (v && gone.id) {
+        apiPost('/api/reviews?id=' + encodeURIComponent(gone.id) + '&voter=' + encodeURIComponent(v), null, 'DELETE')
+          .then(function () {
+            saveDel(delQueue().filter(function (x) { return x.id !== gone.id; }));
+            var cc = cache(slug);
+            saveCache(slug, cc.list.filter(function (x) { return x.id !== gone.id; }));
+          })
+          .catch(function () {
+            var dq = delQueue();
+            if (!dq.some(function (x) { return x.id === gone.id; })) {
+              dq.push({ id: gone.id, slug: slug });
+              saveDel(dq);
+            }
+          });
       }
     });
     formEl.addEventListener('submit', function (e) {
@@ -184,62 +344,72 @@
         (pick ? textEl : pickEl.querySelector('button')).focus();
         return;
       }
+      if (/(https?:\/\/|www\.)/i.test(text)) {
+        msgEl.className = 'rv-msg err';
+        msgEl.textContent = S.nolinks;
+        textEl.focus();
+        return;
+      }
       var who = clean(nameEl.value, 20);
       if (who) { try { ls('mdn:name', who); } catch (er) {} }
-      var row = { id: 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), name: who || S.anon, stars: pick, text: text, at: Date.now(), own: true };
+      var row = { id: rid(), slug: slug, name: who || S.anon, stars: pick, text: text, at: Date.now() };
+      var q = queue(); q.unshift(row); saveQueue(q);
       sendEl.disabled = true;
       msgEl.className = 'rv-msg';
       msgEl.textContent = S.posting;
-      function finish(saved, shared) {
+      paintList();
+      paintPick();
+      pick = 0;
+      textEl.value = '';
+      var v = voter();
+      function finish(shared) {
         sendEl.disabled = false;
-        list.unshift(saved);
-        write(slug, list);
-        paintList();
-        paintPick();
-        pick = 0;
-        textEl.value = '';
-        msgEl.textContent = shared && !saved._local ? S.done : S.saved;
-        say('review_post', { slug: slug, stars: saved.stars, shared: !!shared });
+        msgEl.className = 'rv-msg';
+        msgEl.textContent = shared ? S.done : S.queued;
+        say('review_post', { slug: slug, stars: row.stars, shared: shared });
       }
-      if (API) {
-        fetch(API + '/api/reviews', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ slug: slug, voter: (W.MDN && W.MDN.voter && W.MDN.voter()) || '', name: row.name, stars: row.stars, text: row.text })
-        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (j) {
-            if (!j || j.ok === false) throw new Error('api');
-            var got = j.review || {};
-            finish({ id: got.id || row.id, name: got.name || row.name, stars: got.stars || row.stars, text: got.text || row.text, at: got.at || row.at, own: true }, true);
-          })
-          .catch(function () { row._local = true; finish(row, false); });
-      } else {
-        row._local = true;
-        setTimeout(function () { finish(row, false); }, 150);
-      }
+      if (!v) { finish(false); return; }
+      apiPost('/api/reviews', { slug: slug, voter: v, name: row.name, stars: row.stars, text: row.text })
+        .then(function (j) {
+          saveQueue(queue().filter(function (x) { return x.id !== row.id; }));
+          var got = j.review || {};
+          var c = cache(slug);
+          saveCache(slug, c.list.filter(function (x) { return x.id !== (got.id || row.id); }).concat([{
+            id: got.id || row.id, name: got.name || row.name, stars: got.stars || row.stars,
+            text: got.text || row.text, at: got.at || row.at, own: true
+          }]));
+          try { if (W.MDN && W.MDN.postRate) W.MDN.postRate(slug, +row.stars); } catch (er) {}
+          paintList();
+          finish(true);
+        })
+        .catch(function () {
+          paintList();
+          finish(false);
+        });
     });
 
     paintList();
     paintPick();
+    flagEl.hidden = true;
 
+    /* Pull the shared list from the server and cache it. */
     if (API) {
-      fetch(API + '/api/reviews?slug=' + encodeURIComponent(slug))
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      var v = voter();
+      apiGet('/api/reviews?slug=' + encodeURIComponent(slug) + (v ? '&voter=' + encodeURIComponent(v) : ''))
         .then(function (j) {
           var remote = (j && j.reviews) || [];
-          if (!remote.length) return;
-          var seen = {}, merged = [];
-          list.concat(remote).forEach(function (r) {
-            if (!r || !r.text || !r.stars) return;
-            var k = String(r.id || '') + '|' + r.text;
-            if (seen[k]) return;
-            seen[k] = 1;
-            merged.push({ id: r.id, name: r.name || S.anon, stars: +r.stars, text: r.text, at: r.at || Date.now(), own: !!r.own || (r.id && list.some(function (x) { return x.id === r.id; })) });
-          });
-          merged.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
-          list = merged;
+          saveCache(slug, remote.map(function (r) {
+            return { id: r.id, name: r.name || S.anon, stars: +r.stars, text: r.text, at: r.at || Date.now(), own: !!r.own };
+          }));
+          flagEl.hidden = true;
           paintList();
         })
-        .catch(function () {});
+        .catch(function () {
+          if (cache(slug).at) {
+            flagEl.textContent = S.offline;
+            flagEl.hidden = false;
+          }
+        });
     }
   }
 
@@ -250,7 +420,9 @@
       (D.head || D.documentElement).appendChild(s);
     }
     [].forEach.call(D.querySelectorAll('[data-reviews]'), mount);
+    flush();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else boot();
+  W.addEventListener('online', function () { flush(); });
 })();

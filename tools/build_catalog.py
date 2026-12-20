@@ -83,6 +83,11 @@ ALIASES = {
     "echo-survivors": "echo survivors survival neon arena shooter auto fire swarm",
     "echo-cosmos": "echo cosmos planet merge suika drop jar sun",
     "rubber-grab": "rubber grab stretchy arm elastic hand grab key 100 rooms",
+    "ink-road": "ink road draw line physics ball puzzle draw the way home",
+    "merge-lab": "merge lab drop merge evolve suika merge blobs bowl",
+    "echo-blocks": "echo blocks neon block puzzle tetris 8x8 80 levels blocks",
+    "md-corpses": "md corpses corpses climb vertical one finger jump bones well",
+    "md-darkflow": "md darkflow darkflow sihem siham sahm arrows arrow escape neon puzzle 100 levels",
 }
 
 
