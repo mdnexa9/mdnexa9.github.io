@@ -14,12 +14,12 @@ jobs:
       - name: Apply bundle and push
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/publish.bundle "https://filebin.net/mdnhub-20261220-1717/publish.bundle"
+          curl -fsSL -o /tmp/publish.bundle "https://filebin.net/mdnhub-20261220-1723/publish.bundle"
           git fetch /tmp/publish.bundle refs/heads/publish-tmp:refs/heads/incoming
           git config user.name "MD Nexa Bot"
           git config user.email "bot@mdnexa.online"
           git read-tree -u --reset incoming
-          rm -f .github/workflows/publish-bundle-tmp.yml
+          git checkout HEAD -- .github/workflows/publish-bundle-tmp.yml
           git add -A
-          git commit -m "Arcade: auto score sharing, rating prompt, daily pick, Arabic leaderboard, SEO titles, WebP covers, weekly audit"
+          git commit -m "Arcade: auto score sharing, rating prompt, daily pick, Arabic leaderboard, SEO titles, WebP covers"
           git push origin HEAD:main
