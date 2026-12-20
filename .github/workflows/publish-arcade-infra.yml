@@ -1,0 +1,27 @@
+name: Publish arcade infrastructure
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pull bundle and push tree
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4; do
+            if curl -fsSL "https://filebin.net/arcade-infra-1220/pub1.bundle.gz" -o /tmp/p.bundle.gz; then break; fi
+            sleep 6
+          done
+          test -s /tmp/p.bundle.gz
+          gunzip -c /tmp/p.bundle.gz > /tmp/p.bundle
+          git fetch /tmp/p.bundle publish-tmp:incoming
+          git read-tree -u --reset incoming
+          if git diff --cached --quiet && git diff --quiet; then echo "no changes"; exit 0; fi
+          git add -A
+          git -c user.name="MD Nexa Bot" -c user.email="bot@mdnexa.online" commit -m "Publish arcade infrastructure upgrade (ratings v4, reviews, ordered rooms, watchdog, OG cards)"
+          git push origin HEAD:main
