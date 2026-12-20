@@ -6,7 +6,35 @@
     <description>An independent software company. MD Work for work records, MD Corpses for one-finger climbing.</description>
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+      <title>Flip Rush: one button, two floors and no finish line</title>
+      <link>https://mdnexa.online/articles/flip-rush-gravity-runner/</link>
+      <guid>https://mdnexa.online/articles/flip-rush-gravity-runner/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Flip Rush is an endless gravity-flip runner in one HTML file of about 75 KB. How the flip physics, the spikes and the four palettes work, and what the $7 source file lets you change.</description>
+    </item>
     <item>
+      <title>ECHO: Blocks: an 8x8 puzzle that answers in music</title>
+      <link>https://mdnexa.online/articles/echo-blocks-music-puzzle/</link>
+      <guid>https://mdnexa.online/articles/echo-blocks-music-puzzle/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>ECHO: Blocks is a neon block puzzle in one HTML file of about 420 KB with its instrument samples inside. How the combos, the echo pulse and the soundtrack work, and what the $9 source file lets you change.</description>
+    </item>
+    <item>
+      <title>Merge Lab: eleven tiers in a bowl that tilts</title>
+      <link>https://mdnexa.online/articles/merge-lab-tilt-physics/</link>
+      <guid>https://mdnexa.online/articles/merge-lab-tilt-physics/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Merge Lab is a drop-and-merge physics puzzle in one HTML file of about 75 KB. How the tilting bowl, the eleven tiers and the merge chains work, and what the $7 source file lets you change.</description>
+    </item>
+    <item>
+      <title>Ink Road: a physics puzzle where you draw the road</title>
+      <link>https://mdnexa.online/articles/ink-road-draw-physics/</link>
+      <guid>https://mdnexa.online/articles/ink-road-draw-physics/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Ink Road is a 100-level draw-the-road physics puzzle in one HTML file of about 145 KB. How the ink ball, the ink budget and the 10 worlds work, and what the $7 source file lets you change.</description>
+    </item>
+<item>
       <title>Level Liar: 100 trap rooms that still play fair</title>
       <link>https://mdnexa.online/articles/level-liar-trap-design/</link>
       <guid>https://mdnexa.online/articles/level-liar-trap-design/</guid>

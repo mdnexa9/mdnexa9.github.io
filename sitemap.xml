@@ -697,4 +697,52 @@
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/work-hours/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/work-hours/"/>
     </url>
+<url>
+      <loc>https://mdnexa.online/products/ink-road/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/ink-road/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/products/merge-lab/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/merge-lab/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/products/echo-blocks/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/echo-blocks/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/products/flip-rush/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/flip-rush/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
 </urlset>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merge Lab: eleven tiers in a bowl that tilts | MD Nexa</title>
+<meta name="description" content="Merge Lab is a drop-and-merge physics puzzle in one HTML file of about 75 KB. How the tilting bowl, the eleven tiers and the merge chains work, and what the $7 source file lets you change.">
+<link rel="canonical" href="https://mdnexa.online/articles/merge-lab-tilt-physics/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/merge-lab-tilt-physics/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/merge-lab-tilt-physics/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/merge-lab-tilt-physics/">
+<meta property="og:title" content="Merge Lab: eleven tiers in a bowl that tilts | MD Nexa">
+<meta property="og:description" content="Merge Lab is a drop-and-merge physics puzzle in one HTML file of about 75 KB. How the tilting bowl, the eleven tiers and the merge chains work, and what the $7 source file lets you change.">
+<meta property="og:image" content="https://mdnexa.online/assets/og/merge-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Merge Lab cover: smiling lab creatures stacked in a glass beaker under a dropper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og/merge-lab.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Merge Lab: eleven tiers in a bowl that tilts", "description": "Merge Lab is a drop-and-merge physics puzzle in one HTML file of about 75 KB. How the tilting bowl, the eleven tiers and the merge chains work, and what the $7 source file lets you change.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/merge-lab-tilt-physics/"}, "image": "https://mdnexa.online/assets/og/merge-lab.jpg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mdnexa.online/articles/"}, {"@type": "ListItem", "position": 3, "name": "Merge Lab: eleven tiers in a bowl that tilts", "item": "https://mdnexa.online/articles/merge-lab-tilt-physics/"}]}]</script>
+<script src="/assets/track.js" defer></script>
+</head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="MD Nexa logo" decoding="async" loading="eager" width="34" height="34">MD NEXA</a><nav class="main" aria-label="Main"><a href="/products/">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · 6 min</p>
+<h1 class="display">Merge Lab: eleven tiers<br>in a bowl that <em>tilts</em></h1>
+<p class="lead">Merge Lab drops small lab creatures into a glass bowl. Two of a kind that touch fuse into the next tier up, and the bowl leans with the weight of the pile, so every drop changes the balance. It is free in the browser and one HTML file of about 75 KB. This is how that file works, and what $7 lets you change.</p>
+<div class="cta"><a class="btn" href="/play/merge-lab/">Play Merge Lab free</a>
+<a class="btn ghost" href="https://nexa1.gumroad.com/l/merge-lab?utm_source=mdnexa&amp;utm_medium=article&amp;utm_campaign=merge-lab&amp;utm_content=merge-lab-tilt-physics&amp;wanted=true&amp;code=LAUNCH20">Buy the source — $7</a></div>
+<div class="trust"><span>6 minutes</span><span>Written by the maker</span>
+<span>20 Dec 2026</span></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">One file, one beaker</h2>
+<p class="sec">Everything is in <code>index.html</code>, about 75 KB: plain HTML, CSS and JavaScript on a 2D canvas, no engine library, no CDN and no network call. It runs from a folder, offline, and it is built for a portrait phone screen first.</p>
+<p class="sec">The physics engine is a closed block called <code>MLEngine</code>. It holds the bowl, the circles and the merging rules, and it draws nothing. That split is why the balance could be tuned quickly: change a constant, reload, drop a few blobs.</p>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The tilt is the whole twist</h2>
+<p class="sec">Most drop-and-merge games give you a straight jar. Here the bowl is a cup of width <code>BOWL.w = 472</code> and height <code>BOWL.h = 552</code> that rotates up to <code>maxTilt = 12°</code> toward the heavier side. Gravity is <code>GRAV = 2200</code>, run in fixed substeps of 1/180 s with 5 constraint iterations per step so stacks stay steady.</p>
+<p class="sec">Two numbers keep it calm. Terminal fall speed is capped at <code>MAX_FALL = 1050</code> so drops land softly, and touching creatures damp each other's velocity. Without those, a bowl that tilts becomes a blender.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">Eleven tiers, two of a kind</h2>
+<p class="sec">The chain runs from Mote and Droplet through Sprout, Lemon, Amber, Coral, Gum, Violet, Indigo and Plasma to Nova. Each tier has its own radius, colour and points in the <code>TIERS</code> array. Two friends that touch merge into the next one, and quick follow-up merges inside a short window score more.</p>
+<p class="sec">When the bowl fills, a flask bomb clears a patch of the pile and can knock neighbours into a chain. The red overflow line near the lip is the end of the run; keep the pile under it for as long as you can.</p>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">Small decisions that keep a run readable</h2>
+<p class="sec">The next creature is always shown at the top, so a drop is a choice and not a surprise. Left and right buttons tilt the bowl by hand on a phone, and the whole game reads in one glance: pile, line, next.</p>
+<p class="sec">The best score stays in the browser. There is no timer and no lives: the only way a run ends is the pile crossing the line.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">What $7 buys</h2>
+<p class="sec">You get the same single <code>index.html</code> that runs on this site, a README and a commercial licence. The README points at the <code>TIERS</code> array for names, sizes and points, the bowl and physics constants at the top of <code>MLEngine</code>, and the colours in <code>:root</code>.</p>
+<p class="sec">The licence lets you ship the game inside apps and sites of your own, for clients or for yourself, free or paid, with ads or without, and rebrand it. It does not let you resell the file itself as a template.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">One last thing</h2>
+<p class="sec">A tilting bowl turns a simple merge rule into a balance problem: the pile you build on one side is the reason the next drop rolls the other way. That is the one idea in Merge Lab, and the file keeps it in a few hundred readable lines.</p>
+<p class="sec">The game is free to play in the browser: <a class="link" href="/play/merge-lab/">Merge Lab</a>.
+If you want the file to edit and ship, the source is <a class="link" href="/products/merge-lab/">$7 on Gumroad</a> with a README and a commercial licence.</p>
+<p><a class="link" href="/articles/">← All writing</a></p>
+<div class="related"><b>Keep going</b><ul><li><a href="/products/merge-lab/">Merge Lab product page</a></li><li><a href="/store/#merge-lab">Merge Lab in the store</a></li><li><a href="/play/merge-lab/">Play Merge Lab free</a></li><li><a href="/articles/own-games-arcade-guide/">Arcade source notes</a></li></ul></div>
+</div></section>
+<p style="max-width:820px;margin:0 auto;padding:0 22px 30px"><a class="link" href="https://bsky.app/intent/compose?text=Merge%20Lab%3A%20eleven%20tiers%20in%20a%20bowl%20that%20tilts%0Ahttps%3A//mdnexa.online/articles/merge-lab-tilt-physics/" target="_blank" rel="noopener">Share this on Bluesky &rarr;</a></p>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/merge-lab/">Merge Lab — $7</a><a href="/store/">Store</a><a href="/play/merge-lab/">Play Merge Lab</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="social"><span style="margin:0 14px 0 0">Follow</span> <a rel="me" style="margin:0 14px 0 0" href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a> <a rel="me" style="margin:0 14px 0 0" href="https://x.com/mdnexastudio">X</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.linkedin.com/in/md-nexa-a30631453/">LinkedIn</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.reddit.com/user/MD_NEXA/">Reddit</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.hashnode.dev/">Hashnode</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.itch.io/">itch.io</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.instagram.com/mdnexa.studio/">Instagram</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.facebook.com/p/MD-Nexa-61596090351733">Facebook</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.youtube.com/@mdnexa.studio">YouTube</a> <a rel="me" style="margin:0 14px 0 0" href="https://mastodon.social/@mdnexa">Mastodon</a></div>
+<div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>

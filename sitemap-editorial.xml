@@ -203,4 +203,28 @@
       <changefreq>monthly</changefreq>
       <priority>0.6</priority>
     </url>
+<url>
+      <loc>https://mdnexa.online/articles/ink-road-draw-physics/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/articles/merge-lab-tilt-physics/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/articles/echo-blocks-music-puzzle/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/articles/flip-rush-gravity-runner/</loc>
+      <lastmod>2026-12-20</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+    </url>
 </urlset>

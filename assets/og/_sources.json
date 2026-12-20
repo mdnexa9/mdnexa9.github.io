@@ -9,7 +9,7 @@
 },
 "antimatter-dimensions": {
 "src": "play/covers/antimatter-dimensions.jpg",
-"title": "Antimatter Dimensions"
+"title": "\u0623\u0628\u0639\u0627\u062f \u0627\u0644\u0645\u0627\u062f\u0629 \u0627\u0644\u0645\u0636\u0627\u062f\u0629"
 },
 "arcade-source-bundle": {
 "src": "assets/covers/arcade-source-bundle.jpg",
@@ -17,31 +17,31 @@
 },
 "baron": {
 "src": "play/covers/baron.jpg",
-"title": "Baron"
+"title": "\u0628\u0627\u0631\u0648\u0646"
 },
 "brick-breaker": {
 "src": "play/covers/brick-breaker.jpg",
-"title": "Brick Breaker"
+"title": "\u0643\u0627\u0633\u0631 \u0627\u0644\u0637\u0648\u0628"
 },
 "cayley": {
 "src": "play/covers/cayley.jpg",
-"title": "Cayley"
+"title": "\u0643\u0627\u064a\u0644\u064a"
 },
 "chess": {
 "src": "play/covers/chess.jpg",
-"title": "Chess"
+"title": "\u0634\u0637\u0631\u0646\u062c"
 },
 "cinderwatch": {
 "src": "play/covers/cinderwatch.jpg",
-"title": "Cinderwatch"
+"title": "\u062d\u0631\u0627\u0633\u0629 \u0627\u0644\u062c\u0645\u0631"
 },
 "classic-pool": {
 "src": "play/covers/classic-pool.jpg",
-"title": "Classic Pool"
+"title": "\u0628\u0644\u064a\u0627\u0631\u062f\u0648 \u0643\u0644\u0627\u0633\u064a\u0643\u064a"
 },
 "dark-room": {
 "src": "play/covers/dark-room.jpg",
-"title": "A Dark Room"
+"title": "\u063a\u0631\u0641\u0629 \u0645\u0638\u0644\u0645\u0629"
 },
 "dodge": {
 "src": "assets/covers/dodge.png",
@@ -57,11 +57,19 @@
 },
 "doubloon": {
 "src": "play/covers/doubloon.jpg",
-"title": "Doubloon"
+"title": "\u062f\u0628\u0644\u0648\u0646"
 },
 "echo": {
 "src": "play/covers/echo.jpg",
 "title": "ECHO"
+},
+"echo-blocks": {
+"src": "assets/covers/echo-blocks.jpg",
+"title": "ECHO: Blocks \u2014 $9"
+},
+"echo-blocks-c80de": {
+"src": "play/covers/echo-blocks.jpg",
+"title": "ECHO: Blocks"
 },
 "echo-cosmos": {
 "src": "assets/covers/echo-cosmos.jpg",
@@ -89,11 +97,19 @@
 },
 "emberhold": {
 "src": "play/covers/emberhold.jpg",
-"title": "Emberhold"
+"title": "\u0625\u0645\u0628\u0631\u0647\u0648\u0644\u062f"
+},
+"flip-rush": {
+"src": "assets/covers/flip-rush.jpg",
+"title": "Flip Rush \u2014 $7"
+},
+"flip-rush-59243": {
+"src": "play/covers/flip-rush.jpg",
+"title": "Flip Rush"
 },
 "foundry": {
 "src": "play/covers/foundry.jpg",
-"title": "Foundry"
+"title": "\u0627\u0644\u0645\u0633\u0628\u0643"
 },
 "game-kit": {
 "src": "assets/covers/game-kit.png",
@@ -101,23 +117,23 @@
 },
 "gravity-well": {
 "src": "play/covers/gravity-well.jpg",
-"title": "Gravity Well"
+"title": "\u0628\u0626\u0631 \u0627\u0644\u062c\u0627\u0630\u0628\u064a\u0629"
 },
 "hexapipes": {
 "src": "play/covers/hexapipes.jpg",
-"title": "Pipeworks 3D"
+"title": "\u0623\u0646\u0627\u0628\u064a\u0628 \u0633\u062f\u0627\u0633\u064a\u0629"
 },
 "hexgl": {
 "src": "play/covers/hexgl.jpg",
-"title": "HexGL"
+"title": "\u0647\u064a\u0643\u0633 \u062c\u064a \u0625\u0644"
 },
 "hextris": {
 "src": "play/covers/hextris.jpg",
-"title": "Hextris"
+"title": "\u0647\u064a\u0643\u0633\u062a\u0631\u064a\u0633"
 },
 "hole-city": {
 "src": "play/covers/hole-city.jpg",
-"title": "Hole City"
+"title": "\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u062b\u0642\u0628"
 },
 "img-4e386b8307": {
 "src": "assets/mirror/img-4e386b8307.png",
@@ -135,21 +151,29 @@
 "src": "assets/mirror/img-efe4d4b366.png",
 "title": "\u062d\u0632\u0645\u0629 \u0627\u0644\u0623\u0644\u0639\u0627\u0628"
 },
+"ink-road": {
+"src": "assets/covers/ink-road.jpg",
+"title": "Ink Road \u2014 $7"
+},
+"ink-road-14542": {
+"src": "play/covers/ink-road.jpg",
+"title": "Ink Road"
+},
 "kalima": {
 "src": "play/covers/kalima.jpg",
 "title": "\u0643\u0644\u0645\u0629"
 },
 "kart-royale": {
 "src": "play/covers/kart-royale.jpg",
-"title": "Kart Royale"
+"title": "\u0643\u0627\u0631\u062a \u0631\u0648\u064a\u0627\u0644"
 },
 "kilnheart": {
 "src": "play/covers/kilnheart.jpg",
-"title": "Kilnheart"
+"title": "\u0642\u0644\u0628 \u0627\u0644\u0637\u064a\u0646"
 },
 "kiosk": {
 "src": "play/covers/kiosk.jpg",
-"title": "Kiosk"
+"title": "\u0627\u0644\u0643\u0634\u0643"
 },
 "landing-kit": {
 "src": "assets/covers/landing-kit.png",
@@ -177,59 +201,75 @@
 },
 "loststorm": {
 "src": "play/covers/loststorm.jpg",
-"title": "The Lost Storm"
+"title": "\u0627\u0644\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u062a\u0627\u0626\u0647\u0629"
 },
 "mahjong-solitaire": {
 "src": "play/covers/mahjong-solitaire.jpg",
-"title": "Mahjong Solitaire"
+"title": "\u0645\u0627\u0647\u062c\u0648\u0646\u063a \u0633\u0648\u0644\u064a\u062a\u064a\u0631"
+},
+"md-corpses": {
+"src": "play/covers/md-corpses.jpg",
+"title": "MD Corpses"
+},
+"md-darkflow": {
+"src": "play/covers/md-darkflow.jpg",
+"title": "MD Darkflow"
 },
 "memory-grid": {
 "src": "play/covers/memory-grid.jpg",
-"title": "Memory Grid 3D"
+"title": "\u0634\u0628\u0643\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629"
+},
+"merge-lab": {
+"src": "assets/covers/merge-lab.jpg",
+"title": "Merge Lab \u2014 $7"
+},
+"merge-lab-1c19c": {
+"src": "play/covers/merge-lab.jpg",
+"title": "Merge Lab"
 },
 "micropolis": {
 "src": "play/covers/micropolis.jpg",
-"title": "MicropolisJS"
+"title": "\u0645\u064a\u0643\u0631\u0648\u0628\u0648\u0644\u064a\u0633"
 },
 "minipunk": {
 "src": "play/covers/minipunk.jpg",
-"title": "MINIPUNK"
+"title": "\u0645\u064a\u0646\u064a \u0628\u0627\u0646\u0643"
 },
 "neon-bowling": {
 "src": "play/covers/neon-bowling.jpg",
-"title": "Neon Bowling"
+"title": "\u0628\u0648\u0644\u064a\u0646\u062c \u0627\u0644\u0646\u064a\u0648\u0646"
 },
 "neon-runner": {
 "src": "play/covers/neon-runner.jpg",
-"title": "Neon Runner"
+"title": "\u0639\u062f\u0651\u0627\u0621 \u0627\u0644\u0646\u064a\u0648\u0646"
 },
 "neon-snake": {
 "src": "play/covers/neon-snake.jpg",
-"title": "Neon Snake"
+"title": "\u0627\u0644\u062b\u0639\u0628\u0627\u0646 \u0627\u0644\u0646\u064a\u0648\u0646"
 },
 "neon-stack": {
 "src": "play/covers/neon-stack.jpg",
-"title": "Neon Stack"
+"title": "\u0627\u0644\u0645\u0643\u062f\u0651\u0633 \u0627\u0644\u0646\u064a\u0648\u0646"
 },
 "neon-vortex": {
 "src": "play/covers/neon-vortex.jpg",
-"title": "Neon Vortex"
+"title": "\u0627\u0644\u062f\u0648\u0651\u0627\u0645\u0629 \u0627\u0644\u0646\u064a\u0648\u0646"
 },
 "night-ward": {
 "src": "play/covers/night-ward.jpg",
-"title": "Night Ward"
+"title": "\u062c\u0646\u0627\u062d \u0627\u0644\u0644\u064a\u0644"
 },
 "node-nine": {
 "src": "play/covers/node-nine.jpg",
-"title": "Node Nine"
+"title": "\u0627\u0644\u0639\u0642\u062f\u0629 \u0627\u0644\u062a\u0627\u0633\u0639\u0629"
 },
 "orbit-hook": {
 "src": "play/covers/orbit-hook.jpg",
-"title": "Orbit Hook"
+"title": "\u062e\u0637\u0651\u0627\u0641 \u0627\u0644\u0645\u062f\u0627\u0631"
 },
 "pelican-ride": {
 "src": "play/covers/pelican-ride.jpg",
-"title": "Pelican Coast Ride"
+"title": "\u0631\u062d\u0644\u0629 \u0627\u0644\u0628\u062c\u0639"
 },
 "play-graphics-cover": {
 "src": "assets/covers/play-graphics-cover.png",
@@ -249,11 +289,11 @@
 },
 "prismfall": {
 "src": "play/covers/prismfall.jpg",
-"title": "Prismfall"
+"title": "\u0628\u0631\u064a\u0632\u0645\u0641\u0648\u0644"
 },
 "pulse-fighter": {
 "src": "play/covers/pulse-fighter.jpg",
-"title": "Pulse Fighter"
+"title": "\u0645\u0642\u0627\u062a\u0644 \u0627\u0644\u0646\u0628\u0636"
 },
 "rainline": {
 "src": "play/covers/rainline.jpg",
@@ -261,15 +301,15 @@
 },
 "regolith": {
 "src": "play/covers/regolith.jpg",
-"title": "REGOLITH"
+"title": "\u0631\u064a\u062c\u0648\u0644\u064a\u062b"
 },
 "riftjump": {
 "src": "play/covers/riftjump.jpg",
-"title": "Riftjump"
+"title": "\u0642\u0641\u0632\u0629 \u0627\u0644\u0635\u062f\u0639"
 },
 "ring-battle": {
 "src": "play/covers/ring-battle.jpg",
-"title": "Ring Battle"
+"title": "\u0645\u0639\u0631\u0643\u0629 \u0627\u0644\u062d\u0644\u0628\u0629"
 },
 "rubber-grab": {
 "src": "play/covers/rubber-grab.jpg",
@@ -277,7 +317,7 @@
 },
 "shapez": {
 "src": "play/covers/shapez.jpg",
-"title": "shapez"
+"title": "\u0634\u0627\u064a\u0628\u0632"
 },
 "shattered-pixel-dungeon": {
 "src": "play/covers/shattered-pixel-dungeon.jpg",
@@ -285,39 +325,39 @@
 },
 "sky-hop": {
 "src": "play/covers/sky-hop.jpg",
-"title": "Sky Hop"
+"title": "\u0642\u0641\u0632\u0629 \u0627\u0644\u0633\u0645\u0627\u0621"
 },
 "sky-isles": {
 "src": "play/covers/sky-isles.jpg",
-"title": "Sky Isles"
+"title": "\u062c\u0632\u0631 \u0627\u0644\u0633\u0645\u0627\u0621"
 },
 "skyline": {
 "src": "play/covers/skyline.jpg",
-"title": "Skyline"
+"title": "\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u062f\u064a\u0646\u0629"
 },
 "slay-the-web": {
 "src": "play/covers/slay-the-web.jpg",
-"title": "Slay the Web"
+"title": "\u0627\u0633\u0644\u0627\u064a \u0630\u0627 \u0648\u064a\u0628"
 },
 "slice-rush": {
 "src": "play/covers/slice-rush.jpg",
-"title": "Slice Rush"
+"title": "\u062a\u0642\u0637\u064a\u0639 \u0633\u0631\u064a\u0639"
 },
 "solitaire": {
 "src": "play/covers/solitaire.jpg",
-"title": "Solitaire"
+"title": "\u0633\u0648\u0644\u064a\u062a\u064a\u0631"
 },
 "space-company": {
 "src": "play/covers/space-company.jpg",
-"title": "Space Company"
+"title": "\u0634\u0631\u0643\u0629 \u0627\u0644\u0641\u0636\u0627\u0621"
 },
 "sunforge": {
 "src": "play/covers/sunforge.jpg",
-"title": "Sunforge"
+"title": "\u0635\u0646 \u0641\u0648\u0631\u062c"
 },
 "tic-tac-tactics": {
 "src": "play/covers/tic-tac-tactics.jpg",
-"title": "Tic Tac Tactics"
+"title": "\u062a\u0643\u062a\u064a\u0643 \u0625\u0643\u0633 \u0623\u0648"
 },
 "tiny-planet": {
 "src": "assets/covers/tiny-planet.jpg",
@@ -337,27 +377,27 @@
 },
 "trivault": {
 "src": "play/covers/trivault.jpg",
-"title": "Trivault"
+"title": "\u062a\u0631\u064a\u0641\u0648\u0644\u062a"
 },
 "turbo-drift": {
 "src": "play/covers/turbo-drift.jpg",
-"title": "Turbo Drift"
+"title": "\u062f\u0631\u064a\u0641\u062a \u062a\u064a\u0631\u0628\u0648"
 },
 "vellum": {
 "src": "play/covers/vellum.jpg",
-"title": "Vellum"
+"title": "\u0641\u064a\u0644\u0648\u0645"
 },
 "void-patrol": {
 "src": "play/covers/void-patrol.jpg",
-"title": "Void Patrol"
+"title": "\u062f\u0648\u0631\u064a\u0629 \u0627\u0644\u0641\u0631\u0627\u063a"
 },
 "voidsea": {
 "src": "play/covers/voidsea.jpg",
-"title": "Voidsea Odyssey"
+"title": "\u0628\u062d\u0631 \u0627\u0644\u0641\u0631\u0627\u063a"
 },
 "voxel-musou": {
 "src": "play/covers/voxel-musou.jpg",
-"title": "Voxel Musou"
+"title": "\u0641\u0648\u0643\u0633\u0644 \u0645\u0648\u0633\u0648"
 },
 "voxelcraft": {
 "src": "play/covers/voxelcraft.jpg",

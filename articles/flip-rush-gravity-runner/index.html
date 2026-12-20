@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flip Rush: one button, two floors and no finish line | MD Nexa</title>
+<meta name="description" content="Flip Rush is an endless gravity-flip runner in one HTML file of about 75 KB. How the flip physics, the spikes and the four palettes work, and what the $7 source file lets you change.">
+<link rel="canonical" href="https://mdnexa.online/articles/flip-rush-gravity-runner/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/flip-rush-gravity-runner/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/articles/flip-rush-gravity-runner/">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Nexa">
+<meta property="og:url" content="https://mdnexa.online/articles/flip-rush-gravity-runner/">
+<meta property="og:title" content="Flip Rush: one button, two floors and no finish line | MD Nexa">
+<meta property="og:description" content="Flip Rush is an endless gravity-flip runner in one HTML file of about 75 KB. How the flip physics, the spikes and the four palettes work, and what the $7 source file lets you change.">
+<meta property="og:image" content="https://mdnexa.online/assets/og/flip-rush.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flip Rush cover: a small blue runner flying upside down along a neon ceiling">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mdnexa.online/assets/og/flip-rush.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Flip Rush: one button, two floors and no finish line", "description": "Flip Rush is an endless gravity-flip runner in one HTML file of about 75 KB. How the flip physics, the spikes and the four palettes work, and what the $7 source file lets you change.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"}, "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mdnexa.online/articles/flip-rush-gravity-runner/"}, "image": "https://mdnexa.online/assets/og/flip-rush.jpg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": "https://mdnexa.online/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://mdnexa.online/articles/"}, {"@type": "ListItem", "position": 3, "name": "Flip Rush: one button, two floors and no finish line", "item": "https://mdnexa.online/articles/flip-rush-gravity-runner/"}]}]</script>
+<script src="/assets/track.js" defer></script>
+</head><body>
+<header class="site"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/logo.svg" alt="MD Nexa logo" decoding="async" loading="eager" width="34" height="34">MD NEXA</a><nav class="main" aria-label="Main"><a href="/products/">Products</a><a href="/play/">Browser games</a><a href="/store/">Store</a><a href="/studio/">Studio</a><a href="/contact/">Contact</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow"><i></i>Build notes · 6 min</p>
+<h1 class="display">Flip Rush: one button,<br><em>two floors</em></h1>
+<p class="lead">Flip Rush asks for one thing: tap, and gravity turns over. Zip runs on his own and the floor becomes the ceiling. It is free in the browser and it is one HTML file of about 75 KB. This is how the runner works inside, and what $7 lets you change.</p>
+<div class="cta"><a class="btn" href="/play/flip-rush/">Play Flip Rush free</a>
+<a class="btn ghost" href="https://nexa1.gumroad.com/l/flip-rush?utm_source=mdnexa&amp;utm_medium=article&amp;utm_campaign=flip-rush&amp;utm_content=flip-rush-gravity-runner&amp;wanted=true&amp;code=LAUNCH20">Buy the source — $7</a></div>
+<div class="trust"><span>6 minutes</span><span>Written by the maker</span>
+<span>20 Dec 2026</span></div>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+<h2 class="sec">A runner with one verb</h2>
+<p class="sec">Zip never stops and never changes speed by choice. He runs forward, the track scrolls, and the only input is a flip: tap, click or Space swaps gravity so he falls to the other side of the track. It works in mid-air too, which turns a simple switch into a rhythm game.</p>
+<p class="sec">The game is built for one thumb in portrait. The same engine also takes the arrow keys, W and S, and P pauses while R restarts after a run. The file is plain HTML and JavaScript, with no engine library and no network call.</p>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">The physics of one flip</h2>
+<p class="sec">The track lives between <code>CEIL_Y = 128</code> and <code>FLOOR_Y = 1005</code>. Gravity is <code>GRAV = 5400</code> and a flip applies a kick of <code>KICK = 700</code> toward the new floor, so a flip from rest lands with a satisfying snap. The run starts at <code>V0 = 330</code> and accelerates slowly to <code>VMAX = 640</code>.</p>
+<p class="sec">The physics is a closed module called <code>FREngine</code>, stepped in fixed substeps so it feels the same on every device. Collision is deliberately kind: the runner is drawn with radius 24 but only hits things with a radius of 17.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">Spikes on both sides, sparks in the middle</h2>
+<p class="sec">Pink spikes bite on the floor and the ceiling, so the ceiling is not a safe place, just another floor. Neon blocks can be hopped over and their top is safe to stand on. Golden sparks add ten points each and a small streak bonus builds when you collect them in a row.</p>
+<p class="sec">The track changes look every 533 metres through four neon palettes, and a banner marks every 250-metre milestone. There is no finish line and no timer: only distance, sparks and the best score saved in the browser.</p>
+</div></section>
+<section class="blk alt"><div class="wrap">
+<h2 class="sec">Why one button is hard to balance</h2>
+<p class="sec">A one-button runner lives or dies on fairness. A spike must be visible early enough at the top speed, and the gaps between hazards must leave room for a flip and a recovery flip. The forgiving hit radius and the capped top speed exist for that reason.</p>
+<p class="sec">The speed ramp does the rest: early seconds feel like a warm-up, and a long run turns into a steady drum of flips. That is the whole difficulty curve, and it is a handful of constants.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">What $7 buys</h2>
+<p class="sec">You get the same single <code>index.html</code> that runs on this site, a README and a commercial licence. The README points at the lane and speed constants at the top of <code>FREngine</code> and at <code>ZONE_LEN</code>, which sets how often the palette changes.</p>
+<p class="sec">The licence lets you ship the game inside apps and sites of your own, for clients or for yourself, free or paid, with ads or without, and rebrand it. It does not let you resell the file itself as a template.</p>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2 class="sec">One last thing</h2>
+<p class="sec">Flip Rush fits in about 75 KB because it refuses to add a second verb. One button, two floors, and a score that keeps pulling you into one more run.</p>
+<p class="sec">The game is free to play in the browser: <a class="link" href="/play/flip-rush/">Flip Rush</a>.
+If you want the file to edit and ship, the source is <a class="link" href="/products/flip-rush/">$7 on Gumroad</a> with a README and a commercial licence.</p>
+<p><a class="link" href="/articles/">← All writing</a></p>
+<div class="related"><b>Keep going</b><ul><li><a href="/products/flip-rush/">Flip Rush product page</a></li><li><a href="/store/#flip-rush">Flip Rush in the store</a></li><li><a href="/play/flip-rush/">Play Flip Rush free</a></li><li><a href="/articles/own-games-arcade-guide/">Arcade source notes</a></li></ul></div>
+</div></section>
+<p style="max-width:820px;margin:0 auto;padding:0 22px 30px"><a class="link" href="https://bsky.app/intent/compose?text=Flip%20Rush%3A%20one%20button%2C%20two%20floors%20and%20no%20finish%20line%0Ahttps%3A//mdnexa.online/articles/flip-rush-gravity-runner/" target="_blank" rel="noopener">Share this on Bluesky &rarr;</a></p>
+</main>
+<footer class="site"><div class="wrap"><div class="cols">
+<div><h4>Studio</h4><a href="/studio/">About</a><a href="/brand/">Brand</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
+<div><h4>Products</h4><a href="/products/">All products</a><a href="/products/flip-rush/">Flip Rush — $7</a><a href="/store/">Store</a><a href="/play/flip-rush/">Play Flip Rush</a></div>
+<div><h4>Languages</h4><a href="/">English</a><a href="/ar/">العربية</a></div>
+</div><div class="social"><span style="margin:0 14px 0 0">Follow</span> <a rel="me" style="margin:0 14px 0 0" href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a> <a rel="me" style="margin:0 14px 0 0" href="https://x.com/mdnexastudio">X</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.linkedin.com/in/md-nexa-a30631453/">LinkedIn</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.reddit.com/user/MD_NEXA/">Reddit</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.hashnode.dev/">Hashnode</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.itch.io/">itch.io</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.instagram.com/mdnexa.studio/">Instagram</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.facebook.com/p/MD-Nexa-61596090351733">Facebook</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.youtube.com/@mdnexa.studio">YouTube</a> <a rel="me" style="margin:0 14px 0 0" href="https://mastodon.social/@mdnexa">Mastodon</a></div>
+<div class="bottom"><span>© 2026 MD Nexa — independent software studio.</span><span>Free on Google Play · kits on Gumroad · games in the browser.</span></div></div></footer>
+</body></html>
