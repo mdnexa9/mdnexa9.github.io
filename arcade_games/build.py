@@ -27,6 +27,7 @@ OUT = SITE / 'play'
 BASE = 'https://mdnexa.online/play/'
 ORIGIN = 'https://mdnexa.online'
 COVER = ORIGIN + '/play/covers/%s.jpg'
+OG = ORIGIN + '/assets/og/%s.jpg'
 
 CSS = """:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
 *{box-sizing:border-box}
@@ -330,15 +331,15 @@ def render(g):
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{COVER % slug}">
+<meta property="og:image" content="{OG % slug}">
 <meta property="og:image:alt" content="{name} gameplay screenshot">
 <meta name="twitter:description" content="{g['og_desc']}">
 <meta name="robots" content="max-image-preview:large">
-<meta property="og:image:width" content="480">
-<meta property="og:image:height" content="480">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{g['og_title']}">
-<meta name="twitter:image" content="{COVER % slug}">
+<meta name="twitter:image" content="{OG % slug}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{CSS}</style>
@@ -457,7 +458,7 @@ def render(g):
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
 <meta property="og:url" content="{play_url}">
-<meta property="og:image" content="{COVER % slug}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{COVER % slug}">
+<meta property="og:image" content="{OG % slug}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{OG % slug}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{CSS}</style>

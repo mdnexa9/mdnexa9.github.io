@@ -163,8 +163,8 @@ def head(lang, *, title, desc, keywords, canonical, alts, ld, indexable):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}/assets/og-card-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/og-card-v4.jpg">
+<meta property="og:image" content="{BASE}/assets/og-card-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/assets/og-card-v5.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <style>{CSS.replace('__FONT__', ARtext['font'] if lang == 'ar' else EN['font'])}</style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">

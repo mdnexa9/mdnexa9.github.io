@@ -28,8 +28,8 @@ TEMPLATE = r'''<!doctype html>
 <meta property="og:title" content="The MD Nexa arcade — {total} free browser games">
 <meta property="og:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play.">
 <meta property="og:url" content="https://mdnexa.online/play/">
-<meta property="og:image" content="https://mdnexa.online/assets/og-card-v4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The MD Nexa arcade — {total} free browser games"><meta name="twitter:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play."><meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v4.jpg">
+<meta property="og:image" content="https://mdnexa.online/assets/og-card-v5.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The MD Nexa arcade — {total} free browser games"><meta name="twitter:description" content="{total} games in one tab. No installs, no account, no ads inside the game. Pick one and play."><meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v5.jpg">
 <style>
 :root{{--ink:#04050b;--panel:#0a0d18;--panel2:#0e1324;--line:#1b2236;--text:#eef1f9;--muted:#98a3bf;--grad:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7)}}
 *{{box-sizing:border-box}}

@@ -431,7 +431,7 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{image}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if image.endswith('og-card-v4.jpg') else ''}
+<meta property="og:image" content="{image}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if image.endswith('og-card-v5.jpg') else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -524,7 +524,7 @@ def index_page(rows):
 '''
     return head(title=title, desc=desc, keywords=keywords,
                 canonical=BASE + "/ar/play/",
-                image=BASE + "/assets/og-card-v4.jpg",
+                image=BASE + "/assets/og-card-v5.jpg",
                 alts=[("ar", BASE + "/ar/play/"), ("en", BASE + "/play/"),
                       ("x-default", BASE + "/play/")], ld=ld) + f"""
 <body class="arcade arcade-index">
