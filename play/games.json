@@ -908,5 +908,18 @@
   "score": 4.8,
   "blurb": "A neon arrow puzzle: tap arrows with a clear path to send them off the board, avoid blocked bounces, and solve 100 levels with a daily challenge.",
   "own": true
+ },
+ {
+  "title": "Flip Rush",
+  "slug": "flip-rush",
+  "url": "/play/flip-rush/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "runner",
+  "score": 4.7,
+  "blurb": "A one-tap endless gravity-flip runner: tap to swap floor and ceiling, dodge neon spikes, grab sparks and chase your best score.",
+  "own": true
  }
 ]

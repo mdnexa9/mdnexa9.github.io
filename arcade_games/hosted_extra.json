@@ -1249,5 +1249,87 @@
     "Kalima"
    ]
   ]
+ },
+ {
+  "slug": "flip-rush",
+  "ld_genre": [
+   "Runner",
+   "Arcade",
+   "Endless"
+  ],
+  "title": "Flip Rush",
+  "meta_title": "Flip Rush - one-tap gravity flip runner, endless | MD Nexa",
+  "desc": "Flip Rush is a free endless runner made by MD Nexa: tap or press Space to flip gravity, run on the floor or the ceiling, dodge pink spikes, hop neon blocks and grab sparks. One thumb, no install, no account, best score saved in your browser.",
+  "og_title": "Flip Rush - tap to flip gravity and run forever",
+  "og_desc": "An endless gravity-flip runner: one tap swaps floor and ceiling, speed rises non-stop, and your best score saves in the browser.",
+  "kicker": "Runner - endless - one tap or Space",
+  "tagline": "Zip runs on his own. One tap flips gravity and the ceiling becomes the floor. Keep flipping, keep moving, and do not blink.",
+  "about": "Flip Rush is an endless runner built around one button: gravity. Zip runs forward on his own, and every tap, click or press of Space flips gravity so he drops to the other side of the track, even in mid-air. Pink spikes bite on both sides, neon blocks can be hopped over, and golden sparks add ten points each. The longer you last, the faster the run gets.\n\nThe track changes look every 533 metres through four neon palettes, with a banner at every 250-metre milestone. There is no finish line and no timer to fight, only your best score, which stays in this browser. The game is our own code, plays in portrait with one thumb, and runs from this site with nothing loaded from another server.",
+  "meta": [
+   "Runner",
+   "1 player",
+   "Endless",
+   "Portrait"
+  ],
+  "accent": "#39e8ff",
+  "accent2": "#1b0b45",
+  "controls": "Tap, click or press Space (also arrow keys, W or S) to flip gravity; P pauses, R restarts, M mutes, F opens fullscreen",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/flip-rush/",
+  "category": "runner",
+  "score": 4.7,
+  "portrait": true,
+  "blurb": "A one-tap endless gravity-flip runner: tap to swap floor and ceiling, dodge neon spikes, grab sparks and chase your best score.",
+  "howto": [
+   "<b>Tap to flip gravity.</b> Zip runs on his own. Tap, click or press Space to swap between the floor and the ceiling; you can flip again in mid-air.",
+   "<b>Dodge the spikes.</b> Pink spikes line both sides. Flip before you reach them, and remember the ceiling is just another floor.",
+   "<b>Use the blocks and sparks.</b> Hop over glowing neon blocks; the top of a block is safe. Collect golden sparks for ten points each.",
+   "<b>Stay alive for speed.</b> The run gets faster non-stop. Pause with P if you need a second, and restart with R when the run ends."
+  ],
+  "tips": [
+   "Do not wait for the last moment. Flip early, then flip back as soon as the spike is behind you.",
+   "The top of a neon block is safe to land on; spikes are the only thing that ends a run.",
+   "Hold a steady rhythm: many flips in quick succession beat one late panic flip.",
+   "Sparks are worth ten points, so a clean line through a row of sparks can beat a hundred metres of running."
+  ],
+  "faq": [
+   [
+    "Is Flip Rush free?",
+    "Yes. It is our own game, runs in the browser, and has no account, install or paid level."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. It plays in portrait with one thumb: tap anywhere to flip gravity. Turn the phone upright; in landscape a gate asks you to rotate back."
+   ],
+   [
+    "What is my best score?",
+    "The best score is saved in this browser, so it is there when you come back on the same device."
+   ],
+   [
+    "Who made Flip Rush?",
+    "MD Nexa. Every sprite, sound and line of code is built at MD Nexa and served from this site."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/rubber-grab/",
+    "Rubber Grab"
+   ],
+   [
+    "/play/ink-road/",
+    "Ink Road"
+   ],
+   [
+    "/play/md-corpses/",
+    "MD Corpses"
+   ],
+   [
+    "/play/riftjump/",
+    "Riftjump"
+   ]
+  ]
  }
 ]

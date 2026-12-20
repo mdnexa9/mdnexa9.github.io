@@ -398,4 +398,4 @@ CSS_V = "4"
 JS_V = "5"
 
 # Bump when a cover file is replaced, so browsers do not show the old one.
-COVER_V = "2"
+COVER_V = "3"

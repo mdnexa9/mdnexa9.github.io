@@ -88,6 +88,7 @@ ALIASES = {
     "echo-blocks": "echo blocks neon block puzzle tetris 8x8 80 levels blocks",
     "md-corpses": "md corpses corpses climb vertical one finger jump bones well",
     "md-darkflow": "md darkflow darkflow sihem siham sahm arrows arrow escape neon puzzle 100 levels",
+    "flip-rush": "flip rush fliprush gravity flip runner endless one tap ceiling floor zip",
 }
 
 

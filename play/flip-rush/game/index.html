@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0524" />
+<title>Flip Rush — flip gravity, run forever</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b0b45'/%3E%3Cpath d='M11 5l7 8H4z' fill='%2339e8ff'/%3E%3Cpath d='M21 27l-7-8h14z' fill='%23ff3d8b'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23ffe14d'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #070318;
+  --ink: #eef0ff;
+  --muted: #9b93c9;
+  --accent: #39e8ff;
+  --accent2: #ff3d8b;
+  --gold: #ffe14d;
+  --line: rgba(150, 170, 255, 0.22);
+  --u: 1;
+}
+
+* { box-sizing: border-box; }
+
+html { margin: 0; height: 100%; }
+body { margin: 0; min-height: 100%; min-height: 100svh; }
+
+body {
+  background:
+    radial-gradient(900px 620px at 50% -8%, #2a1470 0%, rgba(7, 3, 24, 0) 62%),
+    radial-gradient(700px 520px at 90% 110%, rgba(255, 61, 139, 0.12) 0%, rgba(7, 3, 24, 0) 60%),
+    radial-gradient(600px 480px at 8% 102%, rgba(57, 232, 255, 0.09) 0%, rgba(7, 3, 24, 0) 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, Tahoma, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: min(100vw - 12px, calc((100vh - 44px) * 2 / 3));
+  width: min(100vw - 12px, calc((100svh - 44px) * 2 / 3));
+  max-width: 560px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0b0524;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(150, 170, 255, 0.2),
+    0 0 90px rgba(255, 61, 139, 0.12),
+    0 0 90px rgba(57, 232, 255, 0.08);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: calc(var(--u) * 12px) calc(var(--u) * 12px) 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+.hud.hidden { opacity: 0; }
+.hud.hidden .hud-btns { pointer-events: none; }
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  min-width: 0;
+}
+.score-box .k {
+  font-size: calc(9px + var(--u) * 2.5px);
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  color: #8fd8ff;
+}
+.score-box b#hudScore {
+  font-size: calc(22px + var(--u) * 20px);
+  font-weight: 900;
+  line-height: 1.02;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.score-box .best {
+  font-size: calc(9px + var(--u) * 2px);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #a79ee0;
+  white-space: nowrap;
+}
+.score-box .best b { color: var(--gold); font-weight: 800; }
+.score-box .best .sep { font-style: normal; opacity: 0.5; margin: 0 0.35em; }
+.score-box .best .spark { font-style: normal; color: var(--gold); margin-right: 0.25em; }
+
+.hud-btns {
+  display: flex;
+  gap: calc(4px + var(--u) * 4px);
+  pointer-events: auto;
+}
+
+.icon {
+  width: calc(31px + var(--u) * 15px);
+  height: calc(31px + var(--u) * 15px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: calc(7px + var(--u) * 4px);
+  background: rgba(18, 10, 48, 0.72);
+  color: #e6e1ff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.icon svg { width: 58%; height: 58%; display: block; }
+.icon:hover { background: rgba(40, 24, 92, 0.92); }
+.icon:active { transform: scale(0.93); }
+
+/* ---------- Overlay ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(10px + var(--u) * 14px);
+  background:
+    linear-gradient(180deg, rgba(8, 4, 28, 0.5) 0%, rgba(8, 4, 28, 0.72) 45%, rgba(8, 4, 28, 0.88) 100%);
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.overlay.hidden { display: none; }
+
+.panel {
+  width: 100%;
+  margin: auto;
+  text-align: center;
+  font-size: calc(10px + var(--u) * 6.5px);
+  line-height: 1.45;
+  animation: pop 0.26s ease-out;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.credit {
+  display: inline-block;
+  margin: 0 auto 0.85em;
+  padding: 0.36em 1.15em;
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffe3f0;
+  background: linear-gradient(180deg, rgba(255, 61, 139, 0.22), rgba(57, 232, 255, 0.08));
+  border: 1px solid rgba(255, 110, 170, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 6px 22px rgba(255, 61, 139, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+.credit b { color: #fff; font-weight: 800; letter-spacing: 0.02em; direction: ltr; unicode-bidi: isolate; }
+
+.kicker {
+  font-size: 0.64em;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fd8ff;
+  margin-bottom: 0.4em;
+}
+
+h1 {
+  margin: 0 0 0.3em;
+  font-size: 2.7em;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6px 28px rgba(255, 61, 139, 0.4), 0 3px 0 #2a0f55;
+}
+h1 span { color: var(--accent2); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 span {
+    background: linear-gradient(180deg, #ffd1e2 0%, #ff6aa6 45%, #ff3d8b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 18px rgba(255, 61, 139, 0.45));
+  }
+}
+
+h2 {
+  margin: 0 0 0.2em;
+  font-size: 1.9em;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.tag {
+  margin: 0 auto 0.85em;
+  max-width: 27em;
+  color: #c8c4ea;
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1em;
+  margin: 0 auto 0.75em;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #b8b1e6;
+}
+.legend i {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-right: 0.4em;
+}
+.legend .lg-spike {
+  width: 0; height: 0;
+  border-left: 0.55em solid transparent;
+  border-right: 0.55em solid transparent;
+  border-bottom: 0.95em solid var(--accent2);
+  filter: drop-shadow(0 0 6px rgba(255, 61, 139, 0.7));
+}
+.legend .lg-block {
+  width: 0.95em; height: 0.95em;
+  border-radius: 0.2em 0.2em 0 0;
+  background: linear-gradient(180deg, var(--gold) 0 24%, #4b2bb8 24%);
+  box-shadow: 0 0 8px rgba(255, 225, 77, 0.45);
+}
+.legend .lg-spark {
+  width: 0.8em; height: 0.8em;
+  border-radius: 0.15em;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #fffbe0, var(--gold));
+  box-shadow: 0 0 9px rgba(255, 225, 77, 0.8);
+}
+
+.how {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.42em;
+  margin: 0 auto 1.15em;
+  max-width: 30em;
+}
+.how span {
+  font-size: 0.7em;
+  font-weight: 700;
+  padding: 0.42em 0.78em;
+  border-radius: 0.7em;
+  background: rgba(24, 14, 64, 0.8);
+  border: 1px solid rgba(150, 170, 255, 0.22);
+  color: #d9d5f7;
+  white-space: nowrap;
+}
+.how b { color: var(--accent); }
+
+.row { display: flex; flex-wrap: wrap; gap: 0.7em; justify-content: center; align-items: center; }
+
+.btn {
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #30041a;
+  background: linear-gradient(180deg, #ff8dbb, #ff3d8b);
+  border: 0;
+  border-radius: 0.95em;
+  padding: 0.74em 1.7em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(255, 61, 139, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255, 61, 139, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.btn:active { transform: translateY(0); }
+.btn.ghost {
+  background: rgba(24, 14, 62, 0.84);
+  color: #e2ddff;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn.ghost:hover { background: rgba(44, 28, 100, 0.92); }
+
+.bestline {
+  margin: 1em 0 0;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #a79ee0;
+}
+.bestline b { color: var(--gold); font-size: 1.4em; margin-left: 0.3em; letter-spacing: 0; }
+
+.keyhint {
+  margin: 0.9em 0 0;
+  color: #7f78ab;
+  font-size: 0.66em;
+  letter-spacing: 0.04em;
+}
+.keyhint kbd {
+  font-family: inherit;
+  background: rgba(30, 18, 72, 0.9);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: #eeeaff;
+  font-size: 0.95em;
+}
+
+.big-score {
+  display: block;
+  font-size: 3em;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 26px rgba(255, 61, 139, 0.4);
+  margin: 0.08em 0 0.1em;
+}
+.newbest {
+  display: inline-block;
+  padding: 0.24em 0.85em;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #3a2a00;
+  font-weight: 800;
+  font-size: 0.68em;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35em;
+  transform: rotate(-2deg);
+}
+.over-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.4em;
+  margin: 0.7em 0 1.2em;
+}
+.over-stats div {
+  font-size: 0.64em;
+  letter-spacing: 0.14em;
+  color: #a79ee0;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.over-stats b {
+  display: block;
+  font-size: 1.55em;
+  letter-spacing: 0;
+  color: #fff;
+  margin-top: 0.2em;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+
+.foot {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #5d5788;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Landscape lock for phones ---------- */
+
+.rotate-gate { display: none; }
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(-90deg); }
+  50% { transform: rotate(0deg); }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(700px 520px at 50% 0%, #2a1470 0%, #070318 72%);
+  }
+  .rotate-inner { max-width: 300px; }
+  .rotate-icon {
+    width: 72px;
+    height: 72px;
+    color: var(--accent);
+    animation: tilt 2.6s ease-in-out infinite;
+  }
+  .rotate-icon rect,
+  .rotate-icon path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .gate-title {
+    margin: 16px 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .gate-sub { margin: 0; color: #b3acd8; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .rotate-icon { animation: none; }
+}
+
+</style>
+</head>
+<body>
+  <main class="app">
+    <div class="frame" id="frame">
+      <canvas id="game" width="1440" height="2160" aria-label="Flip Rush game"></canvas>
+
+      <div class="hud hidden" id="hud">
+        <div class="score-box">
+          <span class="k">SCORE</span>
+          <b id="hudScore">0</b>
+          <span class="best">BEST <b id="hudBest">0</b><i class="sep">·</i><i class="spark">◆</i> <b id="hudOrbs">0</b></span>
+        </div>
+        <div class="hud-btns">
+          <button class="icon" id="pauseBtn" type="button" title="Pause (P)" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.3" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.3" fill="currentColor"/></svg>
+          </button>
+          <button class="icon" id="muteBtn" type="button" title="Sound (M)" aria-label="Sound"></button>
+          <button class="icon" id="fsBtn" type="button" title="Fullscreen (F)" aria-label="Enter fullscreen"></button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay"></div>
+    </div>
+
+    <p class="foot">Flip Rush — one tap, endless gravity flips.</p>
+  </main>
+
+  <div class="rotate-gate" id="rotateGate">
+    <div class="rotate-inner">
+      <svg class="rotate-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="21" y="6" width="22" height="38" rx="5" />
+        <path d="M12 46a22 22 0 0 0 40 0" />
+        <path d="M52 39v9h-9" />
+      </svg>
+      <p class="gate-title">Turn your phone upright</p>
+      <p class="gate-sub">Flip Rush plays in portrait.</p>
+    </div>
+  </div>
+
+  <script>
+/* Flip Rush — endless gravity-flip runner engine (pure logic, no DOM).
+   Works in the browser (window.FREngine) and in Node (require). */
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
+  else root.FREngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var W = 720, H = 1080;
+  var CEIL_Y = 128, FLOOR_Y = 1005;     // inner surfaces of the ceiling and the floor
+  var PR = 24;                          // runner draw radius
+  var HIT_R = 17;                       // runner hit radius (forgiving)
+  var RX = 176;                         // runner screen x
+  var V0 = 330, VMAX = 640, ACC = 0.0097; // speed grows with distance, capped at VMAX
+  var GRAV = 5400, KICK = 700, VY_MAX = 3600;
+  var D_FLIP = (FLOOR_Y - PR) - (CEIL_Y + PR);
+  var T_FLIP = (Math.sqrt(KICK * KICK + 2 * GRAV * D_FLIP) - KICK) / GRAV; // ~0.439 s
+  var T_FREE = 760;                     // first obstacle starts after this much track
+  var GAP_T0 = 1.36, GAP_TMIN = 0.84, GAP_DECAY = 0.00001733; // seconds between obstacles on switch
+  var SAME_MIN = 0.42, SAME_VAR = 0.14; // seconds between obstacles on the same side
+  var ZONE_LEN = 16000;                 // track length per visual zone (~533 m)
+  var AHEAD = 2600;                     // generate this far ahead of the runner
+  var ORB_R = 13, ORB_PTS = 10, ORB_GRAB = 31;
+  var M_PER_PX = 1 / 30;
+  var MILESTONE = 250;                  // meters per milestone banner
+  var SUPPORT_OVER = 8;                 // how far the runner may overhang a block edge
+  var SUB = 1 / 120;
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function speedAt(x) { x = x > 0 ? x : 0; var v = V0 + x * ACC; return v > VMAX ? VMAX : v; }
+  function gapTimeAt(x) { x = x > 0 ? x : 0; return Math.max(GAP_TMIN, GAP_T0 - x * GAP_DECAY); }
+  function meterOf(x) { return Math.floor(x * M_PER_PX); }
+
+  // Deterministic RNG (mulberry32) kept in the sim so a seed always gives the same track.
+  function rnd(sim) {
+    sim.rng = (sim.rng + 0x6D2B79F5) >>> 0;
+    var t = sim.rng;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function create(seed) {
+    var sd = ((seed >>> 0) || 1) >>> 0;
+    var sim = {
+      seed: sd, rng: sd,
+      s: 0, time: 0, acc: 0,
+      y: FLOOR_Y - PR, vy: 0, gdir: 1, grounded: true, airT: 0,
+      flips: 0, orbs: 0, orbStreak: 0, orbStreakT: 0,
+      score: 0, meters: 0, over: false, hitInfo: null,
+      events: [],
+      obstacles: [], orbsList: [], nextId: 1,
+      gen: { x: 0, lastSide: 0, sinceBreather: 0 },
+      nextMile: MILESTONE, zone: 0,
+    };
+    ensureTrack(sim);
+    return sim;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Track generation (fair by construction)
+   *  - Obstacles never overlap in x.
+   *  - When the next obstacle is on the other side, the gap is at least
+   *    0.86 * gapTimeAt(x) seconds; the minimum (0.72 s) is well above
+   *    T_FLIP (0.44 s), so a flip always fits with reaction time to spare.
+   *  - Spikes kill on contact. Blocks are solid: their top face can be
+   *    landed on, their side face is deadly.
+   * ------------------------------------------------------------------ */
+
+  function addOrb(sim, x, y) {
+    sim.orbsList.push({ id: sim.nextId++, x: x, y: y, taken: false, phase: rnd(sim) * 6.283 });
+  }
+
+  function spikeSpec(sim) {
+    return { kind: 'spike', w: 34 * (2 + Math.floor(rnd(sim) * 3)), h: rnd(sim) < 0.5 ? 84 : 94 };
+  }
+  function blockSpec(sim, x) {
+    var ws = [64, 78, 92];
+    var hs = [150, 220];
+    if (x > 5000) hs.push(300);
+    if (x > 11000) hs.push(380);
+    return { kind: 'block', w: ws[Math.floor(rnd(sim) * ws.length)], h: hs[Math.floor(rnd(sim) * hs.length)] };
+  }
+  function anySpec(sim, x) { return rnd(sim) < 0.56 ? spikeSpec(sim) : blockSpec(sim, x); }
+
+  function place(sim, side, spec) {
+    var g = sim.gen;
+    var x = g.x;
+    var v = speedAt(x);
+    var start, switched = false, prevEnd = x;
+    if (g.lastSide === 0) {
+      start = Math.max(x, T_FREE) + v * 0.85;
+    } else if (side === g.lastSide) {
+      start = x + v * (SAME_MIN + rnd(sim) * SAME_VAR);
+    } else {
+      start = x + v * gapTimeAt(x) * (0.86 + rnd(sim) * 0.26);
+      switched = true;
+    }
+    var o = { id: sim.nextId++, side: side, kind: spec.kind, x0: start, x1: start + spec.w, w: spec.w, h: spec.h };
+    sim.obstacles.push(o);
+
+    // Flip-arc orbs: reward a well-timed flip across the gap.
+    if (switched && rnd(sim) < 0.6) {
+      var sA = g.lastSide;
+      var y0 = sA > 0 ? CEIL_Y + PR : FLOOR_Y - PR;
+      var ts = [0.09, 0.2, 0.31];
+      for (var i = 0; i < ts.length; i++) {
+        var t = ts[i];
+        var oy = y0 + sA * (KICK * t + 0.5 * GRAV * t * t);
+        var ox = prevEnd + v * t;
+        if (oy > CEIL_Y + 42 && oy < FLOOR_Y - 42 && ox < start - 26) addOrb(sim, ox, oy);
+      }
+    }
+
+    // Orbs at the obstacle: top-of-block reward, or a safe-lane row.
+    var rr = rnd(sim);
+    if (spec.kind === 'block') {
+      if (rr < 0.42) {
+        var py = side > 0 ? FLOOR_Y - spec.h - 50 : CEIL_Y + spec.h + 50;
+        addOrb(sim, start + spec.w * 0.3, py);
+        addOrb(sim, start + spec.w * 0.7, py);
+      } else if (rr < 0.68 && spec.w >= 78) {
+        var ly0 = side > 0 ? CEIL_Y + 46 : FLOOR_Y - 46;
+        addOrb(sim, start + spec.w * 0.3, ly0);
+        addOrb(sim, start + spec.w * 0.7, ly0);
+      }
+    } else if (rr < 0.55) {
+      var ly = side > 0 ? CEIL_Y + 46 : FLOOR_Y - 46;
+      var n = spec.w >= 102 ? 3 : 2;
+      for (var j = 0; j < n; j++) addOrb(sim, start + spec.w * (0.25 + (0.5 * j) / (n - 1)), ly);
+    }
+
+    g.x = o.x1;
+    g.lastSide = side;
+    g.sinceBreather++;
+    return o;
+  }
+
+  function firstSide(sim) {
+    var g = sim.gen;
+    if (g.lastSide === 0) return rnd(sim) < 0.5 ? 1 : -1;
+    return rnd(sim) < 0.68 ? -g.lastSide : g.lastSide;
+  }
+
+  function zig(sim, n) {
+    var s0 = firstSide(sim);
+    for (var i = 0; i < n; i++) place(sim, i % 2 === 0 ? s0 : -s0, anySpec(sim, sim.gen.x));
+  }
+
+  function emitPattern(sim) {
+    var g = sim.gen;
+    var x = g.x;
+    var wSingle = 26, wDouble = 18, wZig3 = 22;
+    var wZig4 = x > 4200 ? 18 : 0, wTall = x > 8000 ? 12 : 0, wZig5 = x > 14000 ? 12 : 0;
+    var wBreath = g.lastSide !== 0 && g.sinceBreather >= 2 ? 11 : 0;
+    var total = wSingle + wDouble + wZig3 + wZig4 + wTall + wZig5 + wBreath;
+    var r = rnd(sim) * total;
+    if ((r -= wSingle) < 0) {
+      place(sim, firstSide(sim), anySpec(sim, x));
+    } else if ((r -= wDouble) < 0) {
+      var s1 = firstSide(sim);
+      place(sim, s1, anySpec(sim, x));
+      place(sim, s1, anySpec(sim, g.x));
+    } else if ((r -= wZig3) < 0) {
+      zig(sim, 3);
+    } else if ((r -= wZig4) < 0) {
+      zig(sim, 4);
+    } else if ((r -= wTall) < 0) {
+      var sT = firstSide(sim);
+      place(sim, sT, { kind: 'block', w: 92, h: rnd(sim) < 0.5 ? 300 : 380 });
+      place(sim, -sT, anySpec(sim, g.x));
+      place(sim, sT, anySpec(sim, g.x));
+    } else if ((r -= wZig5) < 0) {
+      zig(sim, 5);
+    } else {
+      // Breather: an empty stretch with a wave of orbs in the middle.
+      var bx = g.x;
+      var v = speedAt(bx);
+      var dur = 0.9 + rnd(sim) * 0.5;
+      var xA = bx + v * 0.22, xB = bx + v * (dur - 0.2);
+      var mid = (CEIL_Y + FLOOR_Y) / 2, amp = 96 + rnd(sim) * 60;
+      for (var i = 0; i < 5; i++) {
+        var f = i / 4;
+        addOrb(sim, xA + (xB - xA) * f, mid + Math.sin(f * Math.PI * 2.2) * amp);
+      }
+      g.x = bx + v * dur;
+      g.sinceBreather = 0;
+    }
+  }
+
+  function ensureTrack(sim) {
+    var guard = 0;
+    while (sim.gen.x < sim.s + AHEAD && guard < 40) { emitPattern(sim); guard++; }
+  }
+
+  function prune(sim) {
+    var obs = sim.obstacles;
+    while (obs.length && obs[0].x1 < sim.s - 320) obs.shift();
+    var orbs = sim.orbsList;
+    for (var i = orbs.length - 1; i >= 0; i--) if (orbs[i].x < sim.s - 200) orbs.splice(i, 1);
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Runner
+   * ------------------------------------------------------------------ */
+
+  function flip(sim) {
+    if (!sim || sim.over) return false;
+    var wasG = sim.grounded;
+    sim.gdir = -sim.gdir;
+    if (wasG) {
+      sim.vy = sim.gdir * KICK;
+      sim.grounded = false;
+      sim.airT = 0;
+    }
+    sim.flips++;
+    sim.events.push({ type: 'flip', dir: sim.gdir, air: !wasG, y: sim.y });
+    return true;
+  }
+
+  // Resting y of the support nearest to `fromY` along the gravity direction.
+  function supportAt(sim, sx, gdir, fromY) {
+    var best = gdir > 0 ? Infinity : -Infinity;
+    var base = gdir > 0 ? FLOOR_Y - PR : CEIL_Y + PR;
+    if (gdir > 0) { if (base >= fromY - 0.5 && base < best) best = base; }
+    else { if (base <= fromY + 0.5 && base > best) best = base; }
+    var obs = sim.obstacles;
+    for (var i = 0; i < obs.length; i++) {
+      var o = obs[i];
+      if (o.kind !== 'block' || o.side !== gdir) continue;
+      if (sx < o.x0 - SUPPORT_OVER || sx > o.x1 + SUPPORT_OVER) continue;
+      var ry = o.side > 0 ? FLOOR_Y - o.h - PR : CEIL_Y + o.h + PR;
+      if (gdir > 0) { if (ry >= fromY - 0.5 && ry < best) best = ry; }
+      else { if (ry <= fromY + 0.5 && ry > best) best = ry; }
+    }
+    return best;
+  }
+
+  function hitsObstacle(o, sx, sy) {
+    var rx0, rx1, ry0, ry1;
+    if (o.kind === 'spike') {
+      rx0 = o.x0 + 4; rx1 = o.x1 - 4;
+      if (o.side > 0) { ry0 = FLOOR_Y - o.h + 14; ry1 = FLOOR_Y; }
+      else { ry0 = CEIL_Y; ry1 = CEIL_Y + o.h - 14; }
+    } else {
+      rx0 = o.x0 + 6; rx1 = o.x1 - 6;
+      if (o.side > 0) { ry0 = FLOOR_Y - o.h + 8; ry1 = FLOOR_Y; }
+      else { ry0 = CEIL_Y; ry1 = CEIL_Y + o.h - 8; }
+    }
+    var cx = sx < rx0 ? rx0 : (sx > rx1 ? rx1 : sx);
+    var cy = sy < ry0 ? ry0 : (sy > ry1 ? ry1 : sy);
+    var dx = sx - cx, dy = sy - cy;
+    return dx * dx + dy * dy < HIT_R * HIT_R;
+  }
+
+  function substep(sim, h) {
+    sim.time += h;
+    var v = speedAt(sim.s);
+    sim.s += v * h;
+
+    // 1. Vertical motion
+    if (sim.grounded) {
+      var sup0 = supportAt(sim, sim.s, sim.gdir, sim.y);
+      if (sim.gdir > 0 ? sup0 > sim.y + 0.25 : sup0 < sim.y - 0.25) {
+        sim.grounded = false; sim.vy = 0; sim.airT = 0; // ran off the edge of a block
+      }
+    }
+    if (!sim.grounded) {
+      sim.vy += sim.gdir * GRAV * h;
+      if (sim.vy > VY_MAX) sim.vy = VY_MAX; else if (sim.vy < -VY_MAX) sim.vy = -VY_MAX;
+      var prevY = sim.y;
+      sim.y += sim.vy * h;
+      sim.airT += h;
+      var sup = supportAt(sim, sim.s, sim.gdir, prevY);
+      if (sim.gdir > 0) {
+        if (sim.y >= sup) {
+          sim.y = sup; sim.vy = 0; sim.grounded = true;
+          if (sim.airT > 0.07) sim.events.push({ type: 'land', side: 1, y: sup });
+          sim.airT = 0;
+        } else if (sim.y < CEIL_Y + PR) { sim.y = CEIL_Y + PR; if (sim.vy < 0) sim.vy = 0; }
+      } else {
+        if (sup !== -Infinity && sim.y <= sup) {
+          sim.y = sup; sim.vy = 0; sim.grounded = true;
+          if (sim.airT > 0.07) sim.events.push({ type: 'land', side: -1, y: sup });
+          sim.airT = 0;
+        } else if (sim.y > FLOOR_Y - PR) { sim.y = FLOOR_Y - PR; if (sim.vy > 0) sim.vy = 0; }
+      }
+    }
+
+    // 2. Obstacle collisions
+    var obs = sim.obstacles;
+    for (var i = 0; i < obs.length; i++) {
+      var o = obs[i];
+      if (o.x1 + HIT_R < sim.s) continue;
+      if (o.x0 - HIT_R > sim.s) break;
+      if (hitsObstacle(o, sim.s, sim.y)) {
+        sim.over = true;
+        var cx = clamp(sim.s, o.x0, o.x1);
+        sim.hitInfo = { kind: o.kind, side: o.side, y: sim.y, ox: RX + (cx - sim.s) };
+        sim.events.push({ type: 'hit', kind: o.kind, side: o.side, y: sim.y, ox: sim.hitInfo.ox, x: sim.s });
+        return;
+      }
+    }
+
+    // 3. Orbs
+    var orbs = sim.orbsList;
+    for (var j = 0; j < orbs.length; j++) {
+      var b = orbs[j];
+      if (b.taken) continue;
+      var dx = b.x - sim.s;
+      if (dx > ORB_GRAB || dx < -ORB_GRAB) continue;
+      var dy = b.y - sim.y;
+      if (dx * dx + dy * dy < ORB_GRAB * ORB_GRAB) {
+        b.taken = true;
+        sim.orbs++;
+        sim.orbStreak = sim.orbStreakT > 0 ? sim.orbStreak + 1 : 1;
+        sim.orbStreakT = 1.8;
+        sim.events.push({ type: 'orb', x: RX + dx, y: b.y, n: sim.orbs, streak: sim.orbStreak });
+      }
+    }
+
+    // 4. Streak timer, score, milestones, zone
+    if (sim.orbStreakT > 0) {
+      sim.orbStreakT -= h;
+      if (sim.orbStreakT <= 0) { sim.orbStreakT = 0; sim.orbStreak = 0; }
+    }
+    sim.meters = meterOf(sim.s);
+    sim.score = sim.meters + sim.orbs * ORB_PTS;
+    while (sim.meters >= sim.nextMile) {
+      sim.events.push({ type: 'mile', m: sim.nextMile });
+      sim.nextMile += MILESTONE;
+    }
+    var z = Math.floor(sim.s / ZONE_LEN);
+    if (z !== sim.zone) { sim.zone = z; sim.events.push({ type: 'zone', zone: z }); }
+  }
+
+  // Events collect in sim.events until the caller drains them (set length = 0).
+  function step(sim, dt) {
+    if (!(dt > 0) || sim.over) return sim.events;
+    if (dt > 0.05) dt = 0.05;
+    sim.acc += dt;
+    var guard = 0;
+    while (sim.acc >= SUB && guard < 12) {
+      substep(sim, SUB);
+      sim.acc -= SUB;
+      guard++;
+      if (sim.over) { sim.acc = 0; break; }
+    }
+    if (guard >= 12) sim.acc = 0;
+    ensureTrack(sim);
+    prune(sim);
+    return sim.events;
+  }
+
+  // Safe-side autopilot (menu demo + tests). `lag` is a simulated reaction delay.
+  function autopilot(sim, lag) {
+    if (!sim || sim.over) return false;
+    var tgt = null;
+    var obs = sim.obstacles;
+    for (var i = 0; i < obs.length; i++) {
+      if (obs[i].x1 + HIT_R + 2 < sim.s) continue;
+      tgt = obs[i]; break;
+    }
+    if (!tgt) return false;
+    var safe = -tgt.side;
+    if (sim.gdir === safe) return false;
+    var v = speedAt(sim.s);
+    var hx0 = tgt.x0 + (tgt.kind === 'spike' ? 4 : 6) - HIT_R; // runner-center contact x
+    var dist = hx0 - sim.s;
+    var need = v * (T_FLIP + (lag || 0) + 0.012) + 10;
+    if (dist <= need) return flip(sim);
+    return false;
+  }
+
+  return {
+    W: W, H: H, CEIL_Y: CEIL_Y, FLOOR_Y: FLOOR_Y, PR: PR, HIT_R: HIT_R, RX: RX,
+    V0: V0, VMAX: VMAX, ACC: ACC, GRAV: GRAV, KICK: KICK, VY_MAX: VY_MAX,
+    T_FLIP: T_FLIP, T_FREE: T_FREE, ZONE_LEN: ZONE_LEN, ORB_R: ORB_R, ORB_PTS: ORB_PTS,
+    ORB_GRAB: ORB_GRAB, M_PER_PX: M_PER_PX, MILESTONE: MILESTONE, SUB: SUB,
+    GAP_TMIN: GAP_TMIN, GAP_T0: GAP_T0,
+    create: create, step: step, flip: flip, autopilot: autopilot,
+    speedAt: speedAt, gapTimeAt: gapTimeAt, meterOf: meterOf, supportAt: supportAt,
+  };
+});
+
+</script>
+<script>
+/* Flip Rush — endless gravity-flip runner (UI, render, audio, input).
+   Physics and track generation live in engine.js (window.FREngine). */
+(function () {
+  'use strict';
+
+  const FR = window.FREngine;
+  const W = FR.W, H = FR.H, CEIL_Y = FR.CEIL_Y, FLOOR_Y = FR.FLOOR_Y, PR = FR.PR, RX = FR.RX;
+  const BEST_KEY = 'flipRush.best.v1';
+  const MUTE_KEY = 'flipRush.mute.v1';
+  const DEBUG = /(^|[#&])debug/.test(location.hash);
+  const TAU = Math.PI * 2;
+  const FONT = '"Segoe UI", system-ui, Tahoma, Arial, sans-serif';
+  const SUN = { x: 470, y: 552, r: 188 };
+  const SPR_PAD = 22;
+
+  const PALETTES = [
+    { name: 'NEON DUSK',    sky: ['#0b0524', '#1d0b45', '#3c1160'], sun: ['#ffe45c', '#ff9f3d', '#ff3d8b'], a1: '#39e8ff', a2: '#ff3d8b', band: ['#0a0520', '#170b3a'], star: '#cdeaff' },
+    { name: 'CYBER TIDE',   sky: ['#031426', '#082a4a', '#0e4470'], sun: ['#b6ffd9', '#3ee8c4', '#2f8bff'], a1: '#ffd84d', a2: '#38e8ff', band: ['#04111f', '#0a263e'], star: '#d6fff4' },
+    { name: 'MAGMA GRID',   sky: ['#1c0616', '#3a0a24', '#661236'], sun: ['#ffe27a', '#ff8a3d', '#ff2f6d'], a1: '#ffd84d', a2: '#ff5d8f', band: ['#170511', '#2c0a1f'], star: '#ffd9c2' },
+    { name: 'ULTRA VIOLET', sky: ['#0d0426', '#241060', '#4a1fa8'], sun: ['#7df9ff', '#a56bff', '#ff4fd8'], a1: '#7df9ff', a2: '#ff7ae0', band: ['#0a0320', '#1e0c4e'], star: '#e6dcff' },
+  ];
+
+  /* ------------------------------------------------------------------ *
+   *  Helpers
+   * ------------------------------------------------------------------ */
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeOutBack(t) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function rgba(hex, a) {
+    const h = hex.replace('#', '');
+    return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')';
+  }
+  function readBest() { try { const v = parseFloat(localStorage.getItem(BEST_KEY)); return v > 0 ? Math.floor(v) : 0; } catch (e) { return 0; } }
+  function writeBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) { /* ignore */ } }
+  function readMuted() { try { return localStorage.getItem(MUTE_KEY) === '1'; } catch (e) { return false; } }
+  function writeMuted(v) { try { localStorage.setItem(MUTE_KEY, v ? '1' : '0'); } catch (e) { /* ignore */ } }
+  function newSeed() { return ((Math.random() * 0xffffffff) >>> 0) || 1; }
+
+  /* ------------------------------------------------------------------ *
+   *  DOM
+   * ------------------------------------------------------------------ */
+
+  const el = {
+    frame: document.getElementById('frame'),
+    canvas: document.getElementById('game'),
+    hud: document.getElementById('hud'),
+    overlay: document.getElementById('overlay'),
+    hudScore: document.getElementById('hudScore'),
+    hudBest: document.getElementById('hudBest'),
+    hudOrbs: document.getElementById('hudOrbs'),
+    pauseBtn: document.getElementById('pauseBtn'),
+    muteBtn: document.getElementById('muteBtn'),
+    fsBtn: document.getElementById('fsBtn'),
+  };
+  const ctx = el.canvas.getContext('2d');
+
+  const SVG_MUTE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const SVG_MUTE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/></svg>';
+  const SVG_FS_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>';
+  const SVG_FS_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></svg>';
+
+  function fitUnit() {
+    const w = el.frame.clientWidth || 360;
+    document.documentElement.style.setProperty('--u', String(w / 720));
+  }
+  fitUnit();
+  if (window.ResizeObserver) new ResizeObserver(fitUnit).observe(el.frame);
+  window.addEventListener('resize', fitUnit);
+
+  /* ------------------------------------------------------------------ *
+   *  State
+   * ------------------------------------------------------------------ */
+
+  const state = {
+    phase: 'menu',            // menu | playing | paused | over
+    sim: null,
+    demo: null,
+    best: readBest(),
+    muted: readMuted(),
+    newBest: false,
+    lastScore: -1,
+    lastOrbs: -1,
+    squash: 0,
+    rot: 0,
+    shake: 0,
+    flash: 0,
+    flashCol: '255,255,255',
+    overT: 0,
+    overShown: false,
+    t: 0,
+    last: 0,
+    emitT: 0,
+    particles: [],
+    popups: [],
+    rings: [],
+    banner: null,
+    bannerQ: [],
+    stars: [],
+    streaks: [],
+    keys: {},
+  };
+
+  function initStars() {
+    state.stars = [];
+    for (let i = 0; i < 64; i++) {
+      state.stars.push({
+        x: Math.random() * W,
+        y: rand(CEIL_Y + 16, FLOOR_Y - 16),
+        r: rand(0.8, 2.3),
+        sp: rand(0.02, 0.09),
+        ph: Math.random() * TAU,
+      });
+    }
+    state.streaks = [];
+    for (let i = 0; i < 26; i++) {
+      state.streaks.push({
+        y: rand(CEIL_Y + 24, FLOOR_Y - 24),
+        x: Math.random() * (W + 240),
+        len: rand(60, 190),
+        sp: rand(1.5, 2.4),
+        a: rand(0.35, 1),
+      });
+    }
+  }
+  initStars();
+
+  function resetFx() {
+    state.particles.length = 0;
+    state.popups.length = 0;
+    state.rings.length = 0;
+    state.shake = 0;
+    state.flash = 0;
+    state.squash = 0;
+    state.rot = 0;
+    state.emitT = 0;
+    state.banner = null;
+    state.bannerQ.length = 0;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Audio (WebAudio, no files)
+   * ------------------------------------------------------------------ */
+
+  let ac = null, noiseBuf = null;
+
+  function audioInit() {
+    if (!ac) {
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+    }
+    if (ac && ac.state === 'suspended') { try { ac.resume(); } catch (e) { /* ignore */ } }
+  }
+  function getNoise() {
+    if (!noiseBuf && ac) {
+      noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.5), ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return noiseBuf;
+  }
+  function tone(freq, dur, type, vol, when, slideTo) {
+    if (!ac || state.muted) return;
+    try {
+      const t0 = ac.currentTime + (when || 0);
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.15), t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.04);
+    } catch (e) { /* ignore */ }
+  }
+  function noiseHit(dur, vol, when, cutoff) {
+    if (!ac || state.muted) return;
+    try {
+      const buf = getNoise();
+      if (!buf) return;
+      const t0 = ac.currentTime + (when || 0);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff || 1600;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(vol, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(ac.destination);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    } catch (e) { /* ignore */ }
+  }
+  const ORB_NOTES = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
+  function sfx(name, arg) {
+    if (state.muted) return;
+    audioInit();
+    if (!ac) return;
+    if (name === 'flip') {
+      tone(arg ? 500 : 450, 0.085, 'triangle', 0.11, 0, 900);
+      tone(1300, 0.05, 'sine', 0.045, 0.012, 1800);
+    } else if (name === 'land') {
+      tone(175, 0.07, 'sine', 0.10, 0, 68);
+      noiseHit(0.05, 0.04, 0, 800);
+    } else if (name === 'orb') {
+      const st = clamp((arg || 1) - 1, 0, ORB_NOTES.length - 1);
+      const f = 880 * Math.pow(2, ORB_NOTES[st] / 12);
+      tone(f, 0.09, 'sine', 0.11);
+      tone(f * 2, 0.12, 'triangle', 0.045, 0.012);
+    } else if (name === 'hit') {
+      noiseHit(0.34, 0.2, 0, 1400);
+      tone(230, 0.42, 'sawtooth', 0.18, 0, 44);
+      tone(110, 0.3, 'square', 0.09, 0.03, 40);
+    } else if (name === 'mile') {
+      [660, 880, 1100].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.09, i * 0.07); });
+    } else if (name === 'zone') {
+      [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.2, 'triangle', 0.085, i * 0.06); });
+    } else if (name === 'click') {
+      tone(640, 0.05, 'square', 0.05);
+    } else if (name === 'start') {
+      [520, 660, 880].forEach(function (f, i) { tone(f, 0.12, 'triangle', 0.09, i * 0.06); });
+    } else if (name === 'best') {
+      [660, 880, 1320, 1760].forEach(function (f, i) { tone(f, 0.2, 'triangle', 0.1, i * 0.085); });
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Effects
+   * ------------------------------------------------------------------ */
+
+  function addParticle(p) { if (state.particles.length < 260) state.particles.push(p); }
+
+  function burst(x, y, n, opt) {
+    const o = opt || {};
+    const cols = o.cols || ['255,255,255'];
+    for (let i = 0; i < n; i++) {
+      const a = o.angle != null ? o.angle + rand(-(o.spread || Math.PI), o.spread || Math.PI) : Math.random() * TAU;
+      const v = (o.speed || 300) * rand(0.3, 1);
+      const life = (o.life || 0.5) * rand(0.6, 1);
+      addParticle({
+        kind: o.kind || 'glow',
+        x: x + rand(-(o.jx || 0), o.jx || 0), y: y + rand(-(o.jy || 0), o.jy || 0),
+        vx: Math.cos(a) * v + (o.vx || 0), vy: Math.sin(a) * v + (o.vy || 0),
+        life: life, max: o.life || 0.5,
+        size: (o.size || 4) * rand(0.6, 1.35),
+        col: cols[Math.floor(Math.random() * cols.length)],
+        grav: o.grav || 0, drag: o.drag == null ? 0.985 : o.drag,
+        rot: Math.random() * TAU, vr: rand(-9, 9),
+      });
+    }
+  }
+  function ring(x, y, r0, r1, col, life, width) {
+    state.rings.push({ x: x, y: y, r0: r0, r1: r1, col: col, life: life || 0.32, max: life || 0.32, w: width || 4 });
+  }
+  function popup(text, x, y, col, size) {
+    state.popups.push({ text: text, x: clamp(x, 70, W - 70), y: Math.max(120, y), col: col || '#fff', size: size || 24, life: 0.85, max: 0.85 });
+  }
+  function pushBanner(text, sub, col) {
+    const b = { text: text, sub: sub || '', col: col || '#ffffff', life: 1.25, max: 1.25, pop: 0 };
+    if (!state.banner) state.banner = b; else if (state.bannerQ.length < 3) state.bannerQ.push(b);
+  }
+  function addShake(v) { state.shake = Math.max(state.shake, v); }
+  function flash(col, v) { state.flashCol = col; state.flash = Math.max(state.flash, v); }
+
+  function updateFx(dt) {
+    state.shake = Math.max(0, state.shake - dt * 46);
+    state.flash = Math.max(0, state.flash - dt * 2.6);
+    state.squash = Math.max(0, state.squash - dt * 5.6);
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vy += p.grav * dt;
+      p.vx *= Math.pow(p.drag, dt * 60);
+      p.vy *= Math.pow(p.drag, dt * 60);
+      p.rot += p.vr * dt;
+      if (p.kind === 'dust' || p.kind === 'shard') {
+        if (p.x < -30) { p.x = -30; p.vx = Math.abs(p.vx) * 0.2; }
+      }
+    }
+    for (let i = state.popups.length - 1; i >= 0; i--) {
+      const p = state.popups[i];
+      p.life -= dt;
+      if (p.life <= 0) { state.popups.splice(i, 1); continue; }
+      p.y -= dt * 54 * (p.life / p.max + 0.35);
+    }
+    for (let i = state.rings.length - 1; i >= 0; i--) {
+      state.rings[i].life -= dt;
+      if (state.rings[i].life <= 0) state.rings.splice(i, 1);
+    }
+    if (state.banner) {
+      state.banner.life -= dt;
+      state.banner.pop = Math.min(1, state.banner.pop + dt * 7);
+      if (state.banner.life <= 0) state.banner = state.bannerQ.shift() || null;
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Game flow
+   * ------------------------------------------------------------------ */
+
+  function easeRot(gdir, dt) {
+    const target = gdir > 0 ? 0 : Math.PI;
+    let d = target - state.rot;
+    while (d > Math.PI) d -= TAU;
+    while (d < -Math.PI) d += TAU;
+    state.rot += d * Math.min(1, dt * 15);
+  }
+
+  function emitTrail(sim, dt) {
+    if (sim.over) return;
+    state.emitT += dt;
+    const iv = sim.grounded ? 0.027 : 0.013;
+    let guard = 0;
+    while (state.emitT >= iv && guard++ < 6) {
+      state.emitT -= iv;
+      const hot = Math.random() < 0.45;
+      addParticle({
+        kind: 'trail',
+        x: RX - 12 - Math.random() * 8, y: sim.y + rand(-5, 5),
+        vx: -rand(90, 190), vy: rand(-22, 22),
+        life: rand(0.26, 0.42), max: 0.42,
+        size: rand(6, 12) * (sim.grounded ? 0.85 : 1.1),
+        col: hot ? '255,120,195' : '86,226,255',
+      });
+    }
+  }
+
+  function updateHud(sim) {
+    if (!sim) return;
+    if (sim.score !== state.lastScore) {
+      state.lastScore = sim.score;
+      el.hudScore.textContent = fmt(sim.score);
+    }
+    if (sim.orbs !== state.lastOrbs) {
+      state.lastOrbs = sim.orbs;
+      el.hudOrbs.textContent = String(sim.orbs);
+    }
+    el.hudBest.textContent = fmt(state.best);
+  }
+
+  function startGame(seed) {
+    audioInit();
+    state.sim = FR.create(seed != null ? (seed >>> 0) : newSeed());
+    state.phase = 'playing';
+    state.newBest = false;
+    state.overT = 0;
+    state.overShown = false;
+    state.lastScore = -1; state.lastOrbs = -1;
+    resetFx();
+    el.overlay.classList.add('hidden');
+    el.hud.classList.remove('hidden');
+    updateHud(state.sim);
+    sfx('start');
+  }
+
+  function pauseGame() {
+    if (state.phase !== 'playing' || !state.sim) return;
+    state.phase = 'paused';
+    state.keys = {};
+    renderPause();
+    el.overlay.classList.remove('hidden');
+    sfx('click');
+  }
+  function resumeGame() {
+    if (state.phase !== 'paused') return;
+    state.phase = 'playing';
+    el.overlay.classList.add('hidden');
+    sfx('click');
+  }
+
+  function showMenu() {
+    state.phase = 'menu';
+    state.sim = null;
+    state.demo = FR.create(newSeed());
+    resetFx();
+    el.hud.classList.add('hidden');
+    renderMenu();
+    el.overlay.classList.remove('hidden');
+  }
+
+  function doFlip() {
+    if (state.phase !== 'playing' || !state.sim) return;
+    audioInit();
+    FR.flip(state.sim);
+  }
+
+  function triggerHit(e) {
+    const sim = state.sim;
+    state.phase = 'over';
+    state.overT = 0;
+    state.overShown = false;
+    state.keys = {};
+    sfx('hit');
+    addShake(17);
+    flash('255,70,120', 0.55);
+    // explosion
+    const x = e.ox, y = e.y;
+    burst(x, y, 30, { kind: 'glow', cols: ['86,226,255', '255,120,195', '255,228,110', '255,255,255'], speed: 560, life: 0.7, size: 5.5, grav: 420, jx: 8, jy: 8 });
+    burst(x, y, 16, { kind: 'shard', cols: ['255,90,150', '255,226,110', '120,240,255'], speed: 480, life: 0.75, size: 7, grav: 720, jx: 6, jy: 6 });
+    ring(x, y, 16, 150, 'rgba(255,120,190,0.95)', 0.5, 6);
+    ring(x, y, 10, 96, 'rgba(255,232,140,0.95)', 0.38, 4);
+    const score = sim.score;
+    if (score > state.best) {
+      state.best = score;
+      state.newBest = true;
+      writeBest(state.best);
+    }
+    updateHud(sim);
+  }
+
+  function handleEvents(evts, isDemo) {
+    for (let i = 0; i < evts.length; i++) {
+      const e = evts[i];
+      if (e.type === 'flip') {
+        if (!isDemo) sfx('flip', e.air);
+        const py = e.y;
+        ring(RX, py, 12, 62, e.dir > 0 ? 'rgba(86,226,255,0.85)' : 'rgba(255,110,190,0.85)', 0.28, 4);
+        burst(RX, py, 5, { kind: 'glow', cols: ['160,236,255', '255,255,255'], speed: 190, life: 0.3, size: 4 });
+        if (!e.air) {
+          // takeoff puff at the surface we just left
+          const sy = py - e.dir * PR;
+          burst(RX, sy, 7, { kind: 'dust', cols: ['200,190,255', '255,255,255'], speed: 120, life: 0.4, size: 4.5, angle: -Math.PI / 2, spread: 1.1, vx: -60, vy: e.dir * 110, grav: e.dir * 220 });
+        }
+      } else if (e.type === 'land') {
+        if (!isDemo) sfx('land');
+        state.squash = 1;
+        addShake(2.2);
+        const sy = e.y + e.side * PR;
+        burst(RX, sy, 9, { kind: 'dust', cols: ['210,200,255', '255,255,255', '150,230,255'], speed: 150, life: 0.42, size: 5, angle: -Math.PI / 2, spread: 1.25, vx: -70, vy: -e.side * 95, grav: e.side * 300 });
+        ring(RX, sy, 10, 46, 'rgba(255,255,255,0.5)', 0.25, 3);
+      } else if (e.type === 'orb') {
+        if (!isDemo) sfx('orb', e.streak);
+        ring(e.x, e.y, 8, 52, 'rgba(255,226,110,0.95)', 0.3, 4);
+        burst(e.x, e.y, 10, { kind: 'glow', cols: ['255,232,120', '255,255,255', '255,180,90'], speed: 260, life: 0.42, size: 4.5 });
+        if (!isDemo) {
+          const nearCeil = e.y < 240;
+          const py = nearCeil ? Math.max(226, e.y + 58) : e.y - 26;
+          popup('+' + FR.ORB_PTS, e.x, py, '#ffe14d', 26);
+          if (e.streak >= 3) popup('×' + e.streak + ' STREAK', e.x, nearCeil ? py + 36 : py - 38, '#ffffff', 18);
+          flash('255,230,140', 0.08);
+        }
+      } else if (e.type === 'mile') {
+        if (!isDemo) {
+          sfx('mile');
+          pushBanner(fmt(e.m) + ' m', e.m % 1000 === 0 ? 'SPEED ZONE' : 'MILESTONE', '#ffffff');
+          flash('120,230,255', 0.12);
+        }
+      } else if (e.type === 'zone') {
+        if (!isDemo) {
+          const pal = PALETTES[e.zone % PALETTES.length];
+          pushBanner('ZONE ' + (e.zone + 1), pal.name, pal.a1);
+          sfx('zone');
+          flash(pal.a1.replace('#', '').match(/../g).map(function (h) { return parseInt(h, 16); }).join(','), 0.22);
+        }
+      } else if (e.type === 'hit') {
+        if (isDemo) {
+          burst(e.ox, e.y, 24, { kind: 'glow', cols: ['86,226,255', '255,120,195', '255,228,110'], speed: 480, life: 0.6, size: 5, grav: 420 });
+          addShake(12);
+        } else {
+          triggerHit(e);
+        }
+      }
+    }
+    evts.length = 0;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Overlays
+   * ------------------------------------------------------------------ */
+
+  function renderMenu() {
+    el.overlay.innerHTML =
+      '<div class="panel">' +
+        '<div class="credit">العاب نيت بواسطة <b>mdnexa.online</b></div>' +
+        '<div class="kicker">ONE TAP · FLIP GRAVITY · RUN FOREVER</div>' +
+        '<h1>FLIP <span>RUSH</span></h1>' +
+        '<p class="tag">Zip runs on his own. Tap to flip gravity and race along the ceiling or the floor. Dodge the pink spikes, hop over the neon blocks, and grab sparks — the run gets faster the longer you last.</p>' +
+        '<div class="legend" aria-hidden="true">' +
+          '<span><i class="lg-spike"></i>SPIKES = DODGE</span>' +
+          '<span><i class="lg-block"></i>BLOCK TOP = SAFE</span>' +
+          '<span><i class="lg-spark"></i>SPARK = +10</span>' +
+        '</div>' +
+        '<div class="how">' +
+          '<span><b>Tap</b> / click / <b>Space</b> to flip</span>' +
+          '<span>Flip back anytime, even mid-air</span>' +
+          '<span>Speed rises non-stop</span>' +
+        '</div>' +
+        '<div class="row"><button class="btn" type="button" data-action="start">START</button></div>' +
+        '<p class="bestline">BEST <b>' + fmt(state.best) + '</b></p>' +
+        '<p class="keyhint"><kbd>Space</kbd> flip · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> sound</p>' +
+      '</div>';
+  }
+
+  function renderPause() {
+    el.overlay.innerHTML =
+      '<div class="panel">' +
+        '<div class="kicker">PAUSED</div>' +
+        '<h2>Take a breath</h2>' +
+        '<p class="tag">Zip will wait right here. Score so far: <b>' + fmt(state.sim ? state.sim.score : 0) + '</b></p>' +
+        '<div class="row">' +
+          '<button class="btn" type="button" data-action="resume">RESUME</button>' +
+          '<button class="btn ghost" type="button" data-action="restart">RESTART</button>' +
+          '<button class="btn ghost" type="button" data-action="menu">MENU</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function showOver() {
+    const sim = state.sim;
+    state.overShown = true;
+    if (state.newBest) sfx('best');
+    el.overlay.innerHTML =
+      '<div class="panel">' +
+        '<div class="kicker">RUN OVER</div>' +
+        '<h2>Gravity got you!</h2>' +
+        (state.newBest ? '<div class="newbest">NEW BEST</div>' : '') +
+        '<span class="big-score">' + fmt(sim.score) + '</span>' +
+        '<div class="over-stats">' +
+          '<div>BEST<b>' + fmt(state.best) + '</b></div>' +
+          '<div>SPARKS<b>◆ ' + sim.orbs + '</b></div>' +
+          '<div>FLIPS<b>' + sim.flips + '</b></div>' +
+        '</div>' +
+        '<div class="row">' +
+          '<button class="btn" type="button" data-action="again">PLAY AGAIN</button>' +
+          '<button class="btn ghost" type="button" data-action="menu">MENU</button>' +
+        '</div>' +
+      '</div>';
+    el.overlay.classList.remove('hidden');
+  }
+
+  el.overlay.addEventListener('click', function (e) {
+    const b = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!b) return;
+    const act = b.getAttribute('data-action');
+    audioInit();
+    if (act === 'start' || act === 'again' || act === 'restart') { sfx('click'); startGame(); }
+    else if (act === 'menu') { sfx('click'); showMenu(); }
+    else if (act === 'resume') resumeGame();
+  });
+
+  /* ------------------------------------------------------------------ *
+   *  Obstacle sprites (cached per kind/side/size)
+   * ------------------------------------------------------------------ */
+
+  const spriteCache = new Map();
+
+  function getSprite(o) {
+    const key = o.kind + '|' + o.side + '|' + o.w + '|' + o.h;
+    let c = spriteCache.get(key);
+    if (c) return c;
+    const SS = 2, PAD = SPR_PAD;
+    const cw = o.w + PAD * 2, ch = o.h + PAD * 2;
+    c = document.createElement('canvas');
+    c.width = Math.round(cw * SS); c.height = Math.round(ch * SS);
+    const g = c.getContext('2d');
+    g.scale(SS, SS);
+    g.translate(PAD, PAD);
+    if (o.side < 0) { g.translate(0, o.h); g.scale(1, -1); }
+    // Local frame: x 0..w, y 0 = corridor-facing edge, y = h at the surface.
+    const w = o.w, h = o.h;
+    if (o.kind === 'spike') {
+      const n = Math.max(1, Math.round(w / 34));
+      const tw = w / n;
+      g.save();
+      g.shadowColor = 'rgba(255,45,125,0.85)'; g.shadowBlur = 12;
+      for (let i = 0; i < n; i++) {
+        const x = i * tw;
+        const gr = g.createLinearGradient(0, 0, 0, h);
+        gr.addColorStop(0, '#ffe6f0'); gr.addColorStop(0.28, '#ff6aa6'); gr.addColorStop(1, '#b3125a');
+        g.fillStyle = gr;
+        g.beginPath(); g.moveTo(x + 1.5, h); g.lineTo(x + tw / 2, 0); g.lineTo(x + tw - 1.5, h); g.closePath(); g.fill();
+        g.lineWidth = 2; g.strokeStyle = 'rgba(255,200,224,0.75)'; g.lineJoin = 'round'; g.stroke();
+        // inner shine
+        g.fillStyle = 'rgba(255,255,255,0.32)';
+        g.beginPath(); g.moveTo(x + tw / 2, 8); g.lineTo(x + tw / 2 + 3.2, h - 10); g.lineTo(x + tw / 2 - 1.5, h - 10); g.closePath(); g.fill();
+      }
+      g.restore();
+      // base plate
+      g.save();
+      g.shadowColor = 'rgba(255,60,140,0.8)'; g.shadowBlur = 10;
+      const pg = g.createLinearGradient(0, h - 10, 0, h + 4);
+      pg.addColorStop(0, '#ff5b9c'); pg.addColorStop(1, '#8f0d48');
+      g.fillStyle = pg;
+      roundRect(g, -3, h - 10, w + 6, 15, 4.5); g.fill();
+      g.restore();
+      g.fillStyle = 'rgba(255,255,255,0.35)';
+      g.fillRect(2, h - 8, w - 4, 2);
+    } else {
+      // block: neon pillar with a glowing gold top lip (land here)
+      g.save();
+      g.shadowColor = 'rgba(120,90,255,0.6)'; g.shadowBlur = 12;
+      const body = g.createLinearGradient(0, 0, 0, h);
+      body.addColorStop(0, '#5e3cdc'); body.addColorStop(0.3, '#4122a8'); body.addColorStop(1, '#1f0e57');
+      g.fillStyle = body;
+      roundRect(g, 0, 0, w, h, [13, 13, 0, 0]); g.fill();
+      g.restore();
+      // diagonal stripes inside the body
+      g.save();
+      roundRect(g, 0, 0, w, h, [13, 13, 0, 0]); g.clip();
+      g.strokeStyle = 'rgba(255,255,255,0.075)'; g.lineWidth = 9;
+      for (let k = -h; k < w + h; k += 30) {
+        g.beginPath(); g.moveTo(k, h + 6); g.lineTo(k + h, -6); g.stroke();
+      }
+      // dark foot + side edge shading
+      const sh = g.createLinearGradient(0, 0, w, 0);
+      sh.addColorStop(0, 'rgba(0,0,0,0.22)'); sh.addColorStop(0.18, 'rgba(0,0,0,0)'); sh.addColorStop(0.82, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.3)');
+      g.fillStyle = sh; g.fillRect(0, 0, w, h);
+      g.restore();
+      // outline
+      g.lineWidth = 2.5; g.strokeStyle = 'rgba(170,140,255,0.85)';
+      roundRect(g, 0, 0, w, h, [13, 13, 0, 0]); g.stroke();
+      // gold top lip
+      g.save();
+      g.shadowColor = 'rgba(255,220,80,0.95)'; g.shadowBlur = 14;
+      const lip = g.createLinearGradient(0, -4, 0, 12);
+      lip.addColorStop(0, '#fff8bc'); lip.addColorStop(0.5, '#ffe14d'); lip.addColorStop(1, '#ffab1f');
+      g.fillStyle = lip;
+      roundRect(g, -4, -4, w + 8, 16, 7.5); g.fill();
+      g.restore();
+      g.fillStyle = 'rgba(255,255,255,0.72)';
+      roundRect(g, 2, -1.5, w - 10, 3.4, 1.7); g.fill();
+      // little rivet lights
+      g.save();
+      g.shadowColor = 'rgba(255,225,120,0.9)'; g.shadowBlur = 8; g.fillStyle = 'rgba(255,232,150,0.95)';
+      g.beginPath(); g.arc(11, 28, 3.2, 0, TAU); g.fill();
+      g.beginPath(); g.arc(w - 11, 28, 3.2, 0, TAU); g.fill();
+      g.restore();
+      // inner panel line
+      g.strokeStyle = 'rgba(190,165,255,0.28)'; g.lineWidth = 1.6;
+      roundRect(g, 7, 40, w - 14, Math.max(8, h - 54), 5); g.stroke();
+    }
+    spriteCache.set(key, c);
+    return c;
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    let r0, r1, r2, r3;
+    if (typeof r === 'number') { r0 = r1 = r2 = r3 = r; } else { r0 = r[0]; r1 = r[1]; r2 = r[2]; r3 = r[3]; }
+    g.beginPath();
+    g.moveTo(x + r0, y);
+    g.lineTo(x + w - r1, y); g.quadraticCurveTo(x + w, y, x + w, y + r1);
+    g.lineTo(x + w, y + h - r2); g.quadraticCurveTo(x + w, y + h, x + w - r2, y + h);
+    g.lineTo(x + r3, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r3);
+    g.lineTo(x, y + r0); g.quadraticCurveTo(x, y, x + r0, y);
+    g.closePath();
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Render
+   * ------------------------------------------------------------------ */
+
+  function drawSky(pal) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, pal.sky[0]);
+    g.addColorStop(0.52, pal.sky[1]);
+    g.addColorStop(1, pal.sky[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    return g;
+  }
+
+  function drawSun(pal, sky, s) {
+    const cx = SUN.x - (s * 0.012) % 90, cy = SUN.y, R = SUN.r;
+    // halo
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R * 1.75);
+    halo.addColorStop(0, rgba(pal.sun[2], 0.3));
+    halo.addColorStop(1, rgba(pal.sun[2], 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.75, 0, TAU); ctx.fill();
+    // disc
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip();
+    const g = ctx.createLinearGradient(0, cy - R, 0, cy + R);
+    g.addColorStop(0, pal.sun[0]); g.addColorStop(0.5, pal.sun[1]); g.addColorStop(1, pal.sun[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    // retro stripes cut with the sky gradient
+    ctx.fillStyle = sky;
+    for (let k = 0; k < 8; k++) {
+      const y = cy + 4 + k * 25;
+      ctx.fillRect(cx - R, y, R * 2, 5 + k * 2.1);
+    }
+    ctx.restore();
+  }
+
+  function drawStars(pal, s) {
+    ctx.save();
+    for (let i = 0; i < state.stars.length; i++) {
+      const st = state.stars[i];
+      let x = (st.x - s * st.sp) % (W + 40);
+      if (x < -20) x += W + 40;
+      const a = 0.3 + 0.3 * Math.sin(state.t * 2.2 + st.ph);
+      ctx.globalAlpha = Math.max(0.05, a);
+      ctx.fillStyle = pal.star;
+      ctx.beginPath(); ctx.arc(x, st.y, st.r, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawStreaks(pal, s) {
+    const v = FR.speedAt(s);
+    const n = clamp((v - FR.V0) / (FR.VMAX - FR.V0), 0, 1);
+    const a0 = 0.04 + 0.13 * n;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < state.streaks.length; i++) {
+      const st = state.streaks[i];
+      let x = (st.x - s * st.sp) % (W + 240);
+      if (x < -220) x += W + 240;
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (a0 * st.a).toFixed(3) + ')';
+      ctx.lineWidth = 2 + n * 1.6;
+      ctx.beginPath(); ctx.moveTo(x, st.y); ctx.lineTo(x + st.len * (0.55 + n * 0.8), st.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBands(pal, s) {
+    // ceiling band
+    const cg = ctx.createLinearGradient(0, 0, 0, CEIL_Y);
+    cg.addColorStop(0, pal.band[0]); cg.addColorStop(1, pal.band[1]);
+    ctx.fillStyle = cg; ctx.fillRect(0, 0, W, CEIL_Y);
+    // floor band
+    const fg = ctx.createLinearGradient(0, FLOOR_Y, 0, H);
+    fg.addColorStop(0, pal.band[1]); fg.addColorStop(1, pal.band[0]);
+    ctx.fillStyle = fg; ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+
+    // scrolling ticks (track markers)
+    const tick = 150;
+    let x0 = RX - (((s % tick) + tick) % tick);
+    ctx.save();
+    for (let pass = 0; pass < 2; pass++) {
+      for (let x = x0; x < W + 30; x += tick) {
+        if (pass === 0) {
+          ctx.fillStyle = rgba(pal.a1, 0.4);
+          roundRect(ctx, x, CEIL_Y - 25, 34, 5, 2.5); ctx.fill();
+        } else {
+          ctx.fillStyle = rgba(pal.a2, 0.4);
+          roundRect(ctx, x, FLOOR_Y + 21, 34, 5, 2.5); ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+
+    // slanted vents on the floor band
+    ctx.save();
+    ctx.fillStyle = rgba(pal.a2, 0.09);
+    const step = 170;
+    let vx = RX - (((s % step) + step) % step) - step;
+    for (let x = vx; x < W + 60; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, FLOOR_Y + 12); ctx.lineTo(x + 34, FLOOR_Y + 12);
+      ctx.lineTo(x + 18, H); ctx.lineTo(x - 16, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    // inner edge glow
+    let eg = ctx.createLinearGradient(0, CEIL_Y, 0, CEIL_Y + 46);
+    eg.addColorStop(0, rgba(pal.a1, 0.18)); eg.addColorStop(1, rgba(pal.a1, 0));
+    ctx.fillStyle = eg; ctx.fillRect(0, CEIL_Y, W, 46);
+    let eg2 = ctx.createLinearGradient(0, FLOOR_Y - 46, 0, FLOOR_Y);
+    eg2.addColorStop(0, rgba(pal.a2, 0)); eg2.addColorStop(1, rgba(pal.a2, 0.18));
+    ctx.fillStyle = eg2; ctx.fillRect(0, FLOOR_Y - 46, W, 46);
+
+    // neon edge lines
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.fillRect(0, CEIL_Y - 15, W, 2);
+    ctx.fillRect(0, FLOOR_Y + 10, W, 2);
+    ctx.save();
+    ctx.shadowColor = pal.a1; ctx.shadowBlur = 16; ctx.fillStyle = pal.a1;
+    ctx.fillRect(0, CEIL_Y - 3, W, 4);
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = pal.a2; ctx.shadowBlur = 16; ctx.fillStyle = pal.a2;
+    ctx.fillRect(0, FLOOR_Y - 1, W, 4);
+    ctx.restore();
+
+    // ceiling top highlight
+    const tg = ctx.createLinearGradient(0, 0, 0, 22);
+    tg.addColorStop(0, rgba(pal.a1, 0.16)); tg.addColorStop(1, rgba(pal.a1, 0));
+    ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 22);
+  }
+
+  function drawObstacles(sim) {
+    const obs = sim.obstacles, s = sim.s;
+    for (let i = 0; i < obs.length; i++) {
+      const o = obs[i];
+      const sx = RX + (o.x0 - s);
+      if (sx > W + SPR_PAD || sx + o.w + SPR_PAD < -10) continue;
+      const topY = o.side > 0 ? FLOOR_Y - o.h : CEIL_Y;
+      const spr = getSprite(o);
+      ctx.drawImage(spr, sx - SPR_PAD, topY - SPR_PAD, o.w + SPR_PAD * 2, o.h + SPR_PAD * 2);
+    }
+  }
+
+  function drawOrbs(sim, pal) {
+    const orbs = sim.orbsList, s = sim.s;
+    for (let i = 0; i < orbs.length; i++) {
+      const b = orbs[i];
+      if (b.taken) continue;
+      const x = RX + (b.x - s);
+      if (x < -34 || x > W + 34) continue;
+      const pulse = 0.5 + 0.5 * Math.sin(state.t * 5 + b.phase);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const gl = ctx.createRadialGradient(x, b.y, 2, x, b.y, 26 + pulse * 6);
+      gl.addColorStop(0, 'rgba(255,224,110,0.65)');
+      gl.addColorStop(0.5, 'rgba(255,180,70,0.22)');
+      gl.addColorStop(1, 'rgba(255,160,60,0)');
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.arc(x, b.y, 32 + pulse * 6, 0, TAU); ctx.fill();
+      ctx.restore();
+      // diamond
+      ctx.save();
+      ctx.translate(x, b.y);
+      ctx.rotate(Math.PI / 4 + Math.sin(state.t * 2.4 + b.phase) * 0.28);
+      const sz = 8.2 + pulse * 1.2;
+      const dg = ctx.createLinearGradient(-sz, -sz, sz, sz);
+      dg.addColorStop(0, '#fffbe2'); dg.addColorStop(0.55, '#ffe14d'); dg.addColorStop(1, '#ffa51f');
+      ctx.fillStyle = dg;
+      roundRect(ctx, -sz, -sz, sz * 2, sz * 2, 3); ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,250,220,0.9)'; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      roundRect(ctx, -sz + 3.5, -sz + 3.5, 5, 5, 1.5); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawPlayer(sim) {
+    const x = RX, y = sim.y;
+    // soft aura
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createRadialGradient(x, y, 4, x, y, 74);
+    gr.addColorStop(0, 'rgba(80,228,255,0.32)'); gr.addColorStop(1, 'rgba(80,228,255,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(x, y, 74, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    // exhaust flame behind
+    const flick = 0.72 + 0.28 * Math.sin(state.t * 44 + y * 0.05);
+    const len = (sim.grounded ? 26 : 46) * flick + 8;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const eg = ctx.createLinearGradient(x - 16, y, x - 18 - len, y);
+    eg.addColorStop(0, 'rgba(255,246,160,0.95)');
+    eg.addColorStop(0.4, 'rgba(255,120,200,0.62)');
+    eg.addColorStop(1, 'rgba(80,200,255,0)');
+    ctx.fillStyle = eg;
+    ctx.beginPath();
+    ctx.moveTo(x - 14, y - 9); ctx.lineTo(x - 18 - len, y); ctx.lineTo(x - 14, y + 9);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    const sq = state.squash;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(state.rot);
+    ctx.scale(1 + 0.24 * sq, 1 - 0.3 * sq);
+
+    // ears
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,61,139,0.9)'; ctx.shadowBlur = 10;
+    ctx.fillStyle = '#ff4d94';
+    for (let i = 0; i < 2; i++) {
+      const sd = i === 0 ? -1 : 1;
+      ctx.beginPath();
+      ctx.moveTo(sd * 7, -20);
+      ctx.lineTo(sd * 17, -36);
+      ctx.lineTo(sd * 20, -16);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    // body
+    const bg = ctx.createRadialGradient(-7, -9, 3, 0, 0, 27);
+    bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.34, '#9af3ff'); bg.addColorStop(0.72, '#38b6ff'); bg.addColorStop(1, '#1a6fe0');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0, 0, PR, 0, TAU); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(236,252,255,0.92)'; ctx.stroke();
+
+    // eyes
+    const air = !sim.grounded;
+    const eh = air ? 6.5 : 5;
+    for (let i = 0; i < 2; i++) {
+      const ex = i === 0 ? 5 : 15;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(ex, -4, 4.6, eh, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#0b1a3a';
+      ctx.beginPath(); ctx.arc(ex + 1.3, air ? -3.4 : -3.6, 2.4, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ex + 2.0, -4.6, 0.9, 0, TAU); ctx.fill();
+    }
+    // cheeks + mouth
+    ctx.fillStyle = 'rgba(255,90,160,0.5)';
+    ctx.beginPath(); ctx.ellipse(0, 3.2, 3.4, 2.1, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(19.5, 3.2, 2, 1.9, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(11,26,58,0.8)'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(10, 4, 3.4, 0.25, Math.PI - 0.25); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFx() {
+    // rings
+    for (let i = 0; i < state.rings.length; i++) {
+      const r = state.rings[i];
+      const k = 1 - r.life / r.max;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - k) * 0.9;
+      ctx.strokeStyle = r.col;
+      ctx.lineWidth = r.w * (1 - k * 0.7);
+      ctx.beginPath(); ctx.arc(r.x, r.y, lerp(r.r0, r.r1, easeOut(k)), 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+    // glow particles (additive)
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < state.particles.length; i++) {
+      const p = state.particles[i];
+      if (p.kind !== 'trail' && p.kind !== 'glow') continue;
+      const a = Math.max(0, p.life / p.max);
+      const rr = p.size * (p.kind === 'trail' ? 0.55 + 0.75 * a : 0.5 + 0.5 * a);
+      ctx.fillStyle = 'rgba(' + p.col + ',' + (a * (p.kind === 'trail' ? 0.42 : 0.9)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    // dust + shards
+    for (let i = 0; i < state.particles.length; i++) {
+      const p = state.particles[i];
+      if (p.kind === 'trail' || p.kind === 'glow') continue;
+      const a = Math.max(0, p.life / p.max);
+      ctx.save();
+      ctx.globalAlpha = a * 0.75;
+      ctx.fillStyle = 'rgb(' + p.col + ')';
+      if (p.kind === 'shard') {
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.5 + 0.5 * a), 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
+    // popups
+    for (let i = 0; i < state.popups.length; i++) {
+      const p = state.popups[i];
+      const a = Math.max(0, Math.min(1, p.life / (p.max * 0.55)));
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.font = '900 ' + p.size + 'px ' + FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(12,6,36,0.85)'; ctx.lineJoin = 'round';
+      ctx.strokeText(p.text, p.x, p.y);
+      ctx.fillStyle = p.col;
+      ctx.fillText(p.text, p.x, p.y);
+      ctx.restore();
+    }
+  }
+
+  function drawBanner() {
+    const b = state.banner;
+    if (!b) return;
+    const k = 1 - b.life / b.max;
+    const sc = easeOutBack(Math.min(1, b.pop));
+    const a = b.life < 0.32 ? b.life / 0.32 : 1;
+    const y = 430 - k * 26;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.translate(W / 2, y);
+    ctx.scale(sc, sc);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 74px ' + FONT;
+    ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(10,5,32,0.78)'; ctx.lineJoin = 'round';
+    ctx.strokeText(b.text, 0, 0);
+    ctx.shadowColor = b.col; ctx.shadowBlur = 26;
+    ctx.fillStyle = b.col;
+    ctx.fillText(b.text, 0, 0);
+    if (b.sub) {
+      ctx.shadowBlur = 0;
+      ctx.font = '800 22px ' + FONT;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillText(b.sub.split('').join(String.fromCharCode(8202)), 0, 54);
+    }
+    ctx.restore();
+  }
+
+  function drawHint(sim, isDemo) {
+    if (isDemo || sim.flips > 0 || sim.s > FR.T_FREE + 60 || sim.over) return;
+    const pulse = 0.6 + 0.4 * Math.sin(state.t * 6);
+    const y = 286;
+    ctx.save();
+    ctx.globalAlpha = pulse;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 56px ' + FONT;
+    ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(10,5,32,0.7)'; ctx.lineJoin = 'round';
+    ctx.strokeText('TAP TO FLIP', W / 2 + 30, y);
+    ctx.shadowColor = '#39e8ff'; ctx.shadowBlur = 22;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('TAP TO FLIP', W / 2 + 30, y);
+    ctx.shadowBlur = 0;
+    ctx.font = '800 22px ' + FONT;
+    ctx.fillStyle = 'rgba(210,235,255,0.9)';
+    ctx.fillText('click or press SPACE', W / 2 + 30, y + 46);
+    // up/down arrows next to the runner
+    const ax = RX, ay = sim.y - 62;
+    ctx.shadowColor = '#39e8ff'; ctx.shadowBlur = 14;
+    ctx.fillStyle = '#7deeff';
+    ctx.beginPath(); ctx.moveTo(ax, ay - 14); ctx.lineTo(ax + 13, ay + 4); ctx.lineTo(ax - 13, ay + 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ff6aa6';
+    ctx.beginPath(); ctx.moveTo(ax, sim.y + 66); ctx.lineTo(ax + 13, sim.y + 48); ctx.lineTo(ax - 13, sim.y + 48); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawVignette() {
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.34)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+
+  function render(sim, isDemo) {
+    const pal = PALETTES[sim.zone % PALETTES.length];
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    const sky = drawSky(pal);
+    ctx.save();
+    if (state.shake > 0.2) ctx.translate(rand(-1, 1) * state.shake, rand(-1, 1) * state.shake);
+    drawSun(pal, sky, sim.s);
+    drawStars(pal, sim.s);
+    drawStreaks(pal, sim.s);
+    drawBands(pal, sim.s);
+    drawObstacles(sim);
+    drawOrbs(sim, pal);
+
+    // trail behind the player
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < state.particles.length; i++) {
+      const p = state.particles[i];
+      if (p.kind !== 'trail') continue;
+      const a = Math.max(0, p.life / p.max);
+      ctx.fillStyle = 'rgba(' + p.col + ',' + (a * 0.38).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.5 + 0.7 * a), 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+
+    // ground / ceiling contact glow under the runner when grounded
+    if (sim.grounded) {
+      const gy = sim.y + sim.gdir * PR;
+      const cgl = ctx.createRadialGradient(RX, gy, 2, RX, gy, 46);
+      cgl.addColorStop(0, 'rgba(255,255,255,0.34)'); cgl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = cgl;
+      ctx.beginPath(); ctx.ellipse(RX, gy, 46, 12, 0, 0, TAU); ctx.fill(); ctx.restore();
+    }
+
+    drawPlayer(sim);
+    drawFx();
+    drawHint(sim, isDemo);
+    drawBanner();
+    ctx.restore();
+
+    drawVignette();
+    if (state.flash > 0.01) {
+      ctx.fillStyle = 'rgba(' + state.flashCol + ',' + Math.min(0.85, state.flash).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Main loop
+   * ------------------------------------------------------------------ */
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, Math.max(0, (now - state.last) / 1000));
+    state.last = now;
+    state.t += dt;
+
+    if (state.phase === 'playing' && state.sim) {
+      FR.step(state.sim, dt);
+      handleEvents(state.sim.events, false);
+      if (state.phase === 'playing') {
+        emitTrail(state.sim, dt);
+        easeRot(state.sim.gdir, dt);
+        updateHud(state.sim);
+      }
+    } else if (state.phase === 'over' && state.sim) {
+      state.overT += dt;
+      if (!state.overShown && state.overT >= 0.62) showOver();
+    } else if (state.phase === 'menu') {
+      const d = state.demo;
+      if (d) {
+        FR.autopilot(d, 0.06);
+        FR.step(d, dt);
+        handleEvents(d.events, true);
+        emitTrail(d, dt);
+        easeRot(d.gdir, dt);
+        if (d.over) {
+          state.demo = FR.create(newSeed());
+          // keep particles around briefly, then let them fade
+        }
+      }
+    }
+
+    updateFx(dt);
+
+    const rsim = state.phase === 'menu' ? state.demo : state.sim;
+    if (rsim) render(rsim, state.phase === 'menu');
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Input
+   * ------------------------------------------------------------------ */
+
+  el.canvas.addEventListener('pointerdown', function (e) {
+    if (state.phase !== 'playing') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    doFlip();
+  });
+  el.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  el.pauseBtn.addEventListener('click', function () {
+    if (state.phase === 'playing') pauseGame();
+    else if (state.phase === 'paused') resumeGame();
+  });
+
+  function toggleMute() {
+    state.muted = !state.muted;
+    writeMuted(state.muted);
+    updateMuteIcon();
+    if (!state.muted) sfx('click');
+  }
+  function updateMuteIcon() { el.muteBtn.innerHTML = state.muted ? SVG_MUTE_OFF : SVG_MUTE_ON; }
+  function toggleFullscreen() {
+    const d = document;
+    if (!d.fullscreenElement) {
+      const t = el.frame.requestFullscreen && el.frame.requestFullscreen();
+      if (t && t.catch) t.catch(function () { /* ignore */ });
+    } else if (d.exitFullscreen) {
+      const t = d.exitFullscreen();
+      if (t && t.catch) t.catch(function () { /* ignore */ });
+    }
+  }
+  function updateFsIcon() { el.fsBtn.innerHTML = document.fullscreenElement ? SVG_FS_OFF : SVG_FS_ON; }
+  document.addEventListener('fullscreenchange', updateFsIcon);
+  el.fsBtn.addEventListener('click', toggleFullscreen);
+  el.muteBtn.addEventListener('click', toggleMute);
+  updateMuteIcon();
+  updateFsIcon();
+
+  window.addEventListener('keydown', function (e) {
+    const k = e.key.toLowerCase();
+    const isSpace = k === ' ' || k === 'spacebar';
+    if (isSpace || k === 'arrowup' || k === 'arrowdown' || k === 'w' || k === 's') {
+      if (e.target && e.target.tagName === 'BUTTON' && isSpace) return; // let buttons activate with Space
+      if (e.repeat) { e.preventDefault(); return; }
+      if (state.phase === 'playing') { e.preventDefault(); doFlip(); }
+      else if (state.phase === 'menu') { e.preventDefault(); startGame(); }
+      else if (state.phase === 'paused') { e.preventDefault(); resumeGame(); }
+      else if (state.phase === 'over' && state.overShown) { e.preventDefault(); startGame(); }
+    } else if (k === 'enter') {
+      if (e.target && e.target.tagName === 'BUTTON') return;
+      if (state.phase === 'menu' || (state.phase === 'over' && state.overShown)) { e.preventDefault(); startGame(); }
+      else if (state.phase === 'paused') { e.preventDefault(); resumeGame(); }
+    } else if (k === 'p' || k === 'escape') {
+      e.preventDefault();
+      if (state.phase === 'playing') pauseGame();
+      else if (state.phase === 'paused') resumeGame();
+      else if (state.phase === 'over' && k === 'escape') showMenu();
+    } else if (k === 'r') {
+      if (state.phase !== 'menu') startGame();
+    } else if (k === 'm') {
+      toggleMute();
+    } else if (k === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  window.addEventListener('blur', function () {
+    if (state.phase === 'playing') pauseGame();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && state.phase === 'playing') pauseGame();
+  });
+
+  /* ------------------------------------------------------------------ *
+   *  Boot
+   * ------------------------------------------------------------------ */
+
+  window.__fr = {
+    FR: FR, state: state, el: el,
+    ready: false,
+    start: startGame, flip: doFlip, pause: pauseGame, resume: resumeGame, menu: showMenu,
+    get sim() { return state.sim; },
+    debug: DEBUG,
+  };
+
+  showMenu();
+  state.last = performance.now();
+  requestAnimationFrame(loop);
+  if (DEBUG) window.__fr.ready = true;
+})();
+
+</script>
+</body>
+</html>

@@ -2,8 +2,17 @@
  "ok": true,
  "service": "MD Nexa Arcade Hub",
  "version": 3,
- "exportedAt": 1797769947835,
- "reviews": [],
+ "exportedAt": 1797772921549,
+ "reviews": [
+  {
+   "id": "2e1e03fc-ba97-447a-9647-ce730fc9c3d4",
+   "slug": "mdnexa-site",
+   "name": "xx",
+   "stars": 5,
+   "text": "good",
+   "at": 1797771526286
+  }
+ ],
  "ratings": {
   "dodge": {
    "avg": 5,
@@ -15,7 +24,7 @@
   },
   "mdnexa-site": {
    "avg": 5,
-   "count": 1
+   "count": 2
   },
   "pelican-ride": {
    "avg": 5,

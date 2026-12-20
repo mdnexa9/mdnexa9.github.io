@@ -60,6 +60,7 @@ AR_ALIAS = {
     "echo-blocks": "إيكو المكعبات مكعبات نيون تتريس",
     "md-corpses": "مد كوربسس الجثث تسلق بئر قفز",
     "md-darkflow": "مد دارك فلو دارك فلو الأسهم سهام سهم ألغاز أسهم",
+    "flip-rush": "فلب رش فليب راش قلب الجاذبية جري لا نهائي سقف أرض",
 }
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
