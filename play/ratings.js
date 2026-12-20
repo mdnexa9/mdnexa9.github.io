@@ -5,14 +5,64 @@
  * If the API cannot be reached the widget falls back to the copy kept in
  * localStorage, so the page never shows an error where a number should be.
  *
- *   <div data-rate="dodge"></div>                       five clickable stars
- *   <div data-scores="dodge" data-limit="10"></div>     shared top runs
+ * Rating method (v2):
+ *   - Every game has an MD Nexa score (1-5) from our own play tests, stored
+ *     in play/games.json and shown as "MD Nexa ★ 4.9".
+ *   - Visitors give 1-5 stars. The shared average and the number of votes are
+ *     shown next to it, and the same widget works on the index cards, the
+ *     game pages and the site itself (slug "mdnexa-site").
+ *   - MDN.weighted() blends both into one number for the Leaders list:
+ *     W = (8 * editorial + avg * votes) / (8 + votes). The 8-vote weight
+ *     means a single 5-star vote cannot push a game to the top; it takes a
+ *     real crowd to move the order.
+ *
+ * Widgets:
+ *   <div data-rate="dodge" data-base="4.6"></div>        five clickable stars
+ *   <div data-rate="mdnexa-site" data-site="1"></div>    site rating, no editorial score
+ *   <div data-scores="dodge" data-limit="10"></div>      shared top runs
  *   <div data-submit-score="dodge" data-over="#ov" data-score-src="#ovScore"></div>
  */
 (function () {
   'use strict';
   var API = (window.MDNAPI && window.MDNAPI.base) || 'https://md-nexa-arcade-api-ogvayp-preview.freebuff.site';
   var VKEY = 'mdn:vid';
+  var CACHE_KEY = 'mdn:ratings:v2';
+  var CACHE_TTL = 10 * 60 * 1000;
+  var BATCH = 80;
+  var PRIOR = 8; // votes needed before the crowd outweighs our own score
+
+  var AR = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0;
+  var S = AR ? {
+    editor: 'MD Nexa', players: 'اللاعبون', noneYet: 'لا تقييمات من اللاعبين بعد',
+    noRatings: 'لا تقييمات بعد', yours: 'تقييمك', rateThis: 'قيّم',
+    saving: 'جارٍ الحفظ…',
+    thanks: 'شكرًا — تقييمك ظهر لجميع اللاعبين.',
+    thanksSite: 'شكرًا — تقييمك للموقع ظهر للجميع.',
+    savedLocal: 'حُفظ على جهازك؛ سيظهر للجميع عند عودة الاتصال.',
+    rateAria: 'قيّم {n} من 5',
+    name: 'اسمك', post: 'انشر النتيجة', needRound: 'العب جولة أولًا.', posting: 'جارٍ النشر…',
+    posted: 'نُشرت — ترتيبك #{n} على اللوحة المشتركة.',
+    savedScore: 'حُفظت على جهازك — تُنشر عند عودة الاتصال.',
+    emptyBoard: 'لا أحد نشر نتيجة بعد — كن أول اسم على اللوحة.',
+    sharedBoard: 'لوحة مشتركة — كل اللاعبين على MD Nexa، وتتحدث مباشرة.',
+    localBoard: 'دون اتصال: نعرض النتائج المحفوظة على هذا الجهاز.',
+    loading: 'جارٍ تحميل اللوحة…', boardName: 'اسم لوحة الصدارة'
+  } : {
+    editor: 'MD Nexa', players: 'Players', noneYet: 'No player ratings yet',
+    noRatings: 'No ratings yet', yours: 'Your rating', rateThis: 'Rate',
+    saving: 'Saving…',
+    thanks: 'Thanks — your rating is in for everyone playing this game.',
+    thanksSite: 'Thanks — your rating is in for everyone visiting the arcade.',
+    savedLocal: 'Saved on this device; it will show for everyone once you are back online.',
+    rateAria: 'Rate {n} out of 5',
+    name: 'Your name', post: 'Post score', needRound: 'Play a round first.', posting: 'Posting…',
+    posted: 'Posted — you are #{n} on the shared board.',
+    savedScore: 'Saved on this device — it posts when you are back online.',
+    emptyBoard: 'Nobody has posted a run yet — be the first on the board.',
+    sharedBoard: 'Shared board — every player on MD Nexa, updated live.',
+    localBoard: 'Offline: showing the runs saved on this device.',
+    loading: 'Loading the board…', boardName: 'Name for the leaderboard'
+  };
 
   function ls(k, v) {
     try {
@@ -36,6 +86,11 @@
   }
   function mine(slug) { return parseInt(ls('mdn:v:' + slug) || '0', 10) || 0; }
   function name() { return ls('mdn:name') || ''; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   function api(path, body) {
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -83,29 +138,94 @@
       .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [] }; })
       .catch(function () { return { shared: false, rank: local, scores: rows.slice(0, 10) }; });
   }
+
+  /* ------------------------------------------------------------ rating cache */
+  function readCache() {
+    try {
+      var box = JSON.parse(ls(CACHE_KEY) || 'null');
+      if (!box || !box.map || !box.at) return null;
+      return box;
+    } catch (e) { return null; }
+  }
+  function writeCache(map) {
+    try { ls(CACHE_KEY, JSON.stringify({ at: Date.now(), map: map })); } catch (e) {}
+  }
+  var live = {};
+  (function seed() {
+    var c = readCache();
+    if (c && Date.now() - c.at < CACHE_TTL) {
+      for (var k in c.map) if (Object.prototype.hasOwnProperty.call(c.map, k)) live[k] = c.map[k];
+    }
+  })();
+
+  function noteLive(slug, d, shared) {
+    if (!slug || !d) return;
+    live[slug] = { avg: Number(d.avg) || 0, count: Number(d.count) || 0 };
+    try {
+      MDN._ratings = live;
+      document.dispatchEvent(new CustomEvent('mdn:ratings', { detail: { slug: slug, rating: live[slug], shared: shared !== false } }));
+    } catch (e) {}
+  }
+
   function getRatings(slugs) {
     if (!slugs.length) return Promise.resolve({});
     return api('/api/ratings?slugs=' + encodeURIComponent(slugs.join(',')))
-      .then(function (j) { return j.ratings || {}; })
+      .then(function (j) {
+        var map = j.ratings || {};
+        var merged = {};
+        for (var k in live) if (Object.prototype.hasOwnProperty.call(live, k)) merged[k] = live[k];
+        for (var s in map) if (Object.prototype.hasOwnProperty.call(map, s)) {
+          merged[s] = { avg: Number(map[s].avg) || 0, count: Number(map[s].count) || 0 };
+          live[s] = merged[s];
+        }
+        writeCache(merged);
+        return map;
+      })
       .catch(function () {
         var out = {};
-        slugs.forEach(function (s) { if (mine(s)) out[s] = { avg: mine(s), count: 1 }; });
+        slugs.forEach(function (s) { if (live[s] && mine(s)) out[s] = live[s]; });
         return out;
       });
   }
   function postRate(slug, stars) {
     ls('mdn:v:' + slug, String(stars));
     return api('/api/rate', { slug: slug, voter: voter(), stars: stars })
-      .then(function (j) { return { shared: true, avg: j.avg, count: j.count }; })
+      .then(function (j) {
+        var d = { avg: Number(j.avg) || stars, count: Number(j.count) || 1 };
+        noteLive(slug, d, true);
+        return { shared: true, avg: d.avg, count: d.count };
+      })
       .catch(function () { return { shared: false, avg: stars, count: 1 }; });
   }
 
+  /* Weighted score used by the Leaders list: our own score plus the crowd.
+     With no votes it is the editorial score; a few votes move it a little;
+     a large crowd moves it to the real average. */
+  function weighted(base, d) {
+    var b = Number(base) || 0;
+    var count = d && d.count ? Number(d.count) : 0;
+    var avg = d && d.avg ? Number(d.avg) : 0;
+    if (!count || !avg) return b;
+    return (PRIOR * b + avg * count) / (PRIOR + count);
+  }
+
   var CSS = [
-    '.rate{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:#8791ad}',
-    '.rate .rb{background:none;border:0;padding:0 1px;margin:0;cursor:pointer;color:#39415c;font-size:15px;line-height:1.2;font-family:inherit;transition:color .12s,transform .12s}',
-    '.rate .rb.on{color:#ffd166}.rate .rb:hover,.rate .rb:focus-visible{color:#ffd166;transform:scale(1.18)}',
-    '.rate .rt-avg{margin-inline-start:auto;color:#a7b2cc;white-space:nowrap}.rate .rt-avg b{color:#ffd166;font-weight:650}',
-    '.rate .rt-note{flex-basis:100%;color:#7c87a4;font-size:11px}',
+    '.rate-w{display:flex;align-items:center;gap:3px 4px;flex-wrap:wrap;font-size:12.5px;line-height:1.5;color:#8791ad;font-family:inherit}',
+    '.rate-w .rb{background:none;border:0;padding:0 1px;margin:0;cursor:pointer;color:#3d4560;font-size:17px;line-height:1.2;font-family:inherit;transition:color .12s,transform .12s}',
+    '.rate-w .rb.on{color:#ffd166}.rate-w .rb:hover,.rate-w .rb:focus-visible{color:#ffd166;transform:scale(1.18)}',
+    '.rate-w .rb:focus-visible{outline:2px solid #5fe3ff;outline-offset:2px;border-radius:6px}',
+    '.rate-w .rt-avg{margin-inline-start:auto;display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 6px;color:#a7b2cc;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}',
+    '.rate-w .rt-avg b{color:#ffd166;font-weight:750}',
+    '.rate-w .rt-avg .ed{color:#9aa6c4}.rate-w .rt-avg .ed b{color:#ffd166}',
+    '.rate-w .rt-avg .pl{color:#a7b2cc}.rate-w .rt-avg .pl b{color:#ffd166}',
+    '.rate-w .rt-avg .n{color:#7c87a4;font-size:11px}',
+    '.rate-w .rt-avg .sep{color:#4b5574}',
+    '.rate-w .rt-avg .dim{color:#6b7590}',
+    '.rate-w .rt-note{flex-basis:100%;color:#7c87a4;font-size:11px}.rate-w .rt-note:empty{display:none}',
+    '.rate-w.rate-compact{padding-top:7px;margin-top:3px;border-top:1px solid rgba(123,140,248,.16);gap:1px 3px;position:relative;z-index:7}',
+    '.rate-w.rate-compact .rb{font-size:15px;padding:0}',
+    '.rate-w.rate-compact .rt-avg{font-size:11.5px;gap:2px 3px}',
+    '.rate-w.rate-compact .rt-note{font-size:10.5px}',
     '.lb{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}',
     '.lb li{display:flex;gap:10px;align-items:baseline;padding:7px 11px;border:1px solid #1b2236;border-radius:10px;background:#0a0d18}',
     '.lb li b{color:#7c87a4;font-weight:600;min-width:1.4em}',
@@ -117,9 +237,7 @@
     '.post{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}',
     '.post input{background:#0a0d18;border:1px solid #1b2236;color:#eef1f9;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;width:9.5rem}',
     '.post button{font:inherit;font-size:13px;font-weight:650;border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#08101f;cursor:pointer}',
-    '.post .msg{font-size:12.5px;color:#8ef0c0}.post .msg.err{color:#ff9bab}',
-    '.card .rate{padding-top:8px;margin-top:2px;border-top:1px solid rgba(27,34,54,.7);gap:3px}',
-    '.card .rate .rb{font-size:14px}.card .rate .rt-avg{font-size:11.5px;color:#8b96b4}'
+    '.post .msg{font-size:12.5px;color:#8ef0c0}.post .msg.err{color:#ff9bab}'
   ].join('\n');
 
   function el(tag, cls, text) {
@@ -129,51 +247,83 @@
     return n;
   }
 
+  /* ------------------------------------------------------------- star widget */
   function buildRate(box) {
     var slug = box.getAttribute('data-rate');
     if (!slug || box.getAttribute('data-ready')) return;
     box.setAttribute('data-ready', '1');
-    box.classList.add('rate');
+    var compact = box.hasAttribute('data-compact');
+    var site = !!box.getAttribute('data-site');
+    var base = parseFloat(box.getAttribute('data-base')) || 0;
+    box.classList.add('rate-w');
+    if (compact) box.classList.add('rate-compact');
     var stars = [], mineNow = mine(slug);
     for (var i = 1; i <= 5; i++) {
       var b = el('button', 'rb', '★');
       b.type = 'button';
       b.setAttribute('data-v', String(i));
-      b.setAttribute('aria-label', 'Rate ' + i + ' out of 5');
+      b.setAttribute('aria-label', S.rateAria.replace('{n}', i));
+      b.addEventListener('click', rate);
       box.appendChild(b);
       stars.push(b);
     }
-    var avg = el('span', 'rt-avg'); box.appendChild(avg);
-    var note = el('span', 'rt-note'); box.appendChild(note);
+    var avg = el('span', 'rt-avg');
+    box.appendChild(avg);
+    var note = el('span', 'rt-note');
+    box.appendChild(note);
+
     function paint() {
-      stars.forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-v') <= mineNow); });
+      stars.forEach(function (b) {
+        var on = +b.getAttribute('data-v') <= mineNow;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    function paintAvg(d) {
+      var count = d && d.count ? Number(d.count) : 0;
+      var a = count ? Number(d.avg) || 0 : 0;
+      var html = '';
+      if (compact) {
+        if (count) html = '<b>★ ' + a.toFixed(1) + '</b> <span class="n">(' + count + ')</span>';
+        else html = '<span class="dim">' + (mineNow ? S.yours : S.rateThis) + '</span>';
+      } else if (site || !base) {
+        if (count) html = '<span class="pl">' + S.players + ' <b>★ ' + a.toFixed(1) + '</b> <span class="n">(' + count + ')</span></span>';
+        else html = '<span class="dim">' + (mineNow ? S.yours : S.noRatings) + '</span>';
+      } else {
+        html = '<span class="ed">' + S.editor + ' <b>★ ' + base.toFixed(1) + '</b></span>';
+        if (count) html += '<span class="sep">·</span><span class="pl">' + S.players + ' <b>★ ' + a.toFixed(1) + '</b> <span class="n">(' + count + ')</span></span>';
+        else html += '<span class="sep">·</span><span class="dim">' + S.noneYet + '</span>';
+      }
+      avg.innerHTML = html;
+    }
+    function rate(ev) {
+      var btn = ev && ev.currentTarget;
+      mineNow = +btn.getAttribute('data-v');
+      paint();
+      note.textContent = S.saving;
+      postRate(slug, mineNow).then(function (r) {
+        paintAvg(r);
+        note.textContent = r.shared ? (site ? S.thanksSite : S.thanks) : S.savedLocal;
+        try {
+          if (window.MDNAnalytics && window.MDNAnalytics.event) {
+            window.MDNAnalytics.event('game_rate', { slug: slug, stars: mineNow, shared: r.shared });
+          }
+        } catch (e) {}
+      });
     }
     paint();
-    box._setAvg = function (d) {
-      if (d && d.count) avg.innerHTML = '<b>' + Number(d.avg).toFixed(1) + '</b> · ' + d.count + (d.count === 1 ? ' rating' : ' ratings');
-      else if (mineNow) avg.innerHTML = '<b>' + mineNow + '</b> / 5';
-      else avg.innerHTML = '<span style="color:#6b7590">No ratings yet</span>';
-    };
-    box._setAvg(null);
-    stars.forEach(function (b) {
-      b.addEventListener('click', function () {
-        mineNow = +b.getAttribute('data-v');
-        paint();
-        note.textContent = 'Saving…';
-        postRate(slug, mineNow).then(function (r) {
-          box._setAvg(r);
-          note.textContent = r.shared ? 'Thanks — your rating is in for everyone playing this game.'
-            : 'Saved on this device; it will show for everyone once you are back online.';
-        });
-      });
-    });
+    box._setAvg = paintAvg;
+    box._ratingSlug = slug;
+    var seeded = live[slug] || null;
+    paintAvg(seeded);
   }
 
+  /* --------------------------------------------------------- scores widgets */
   function renderScores(box, res) {
     box.innerHTML = '';
     var rows = (res && res.scores) || [];
     if (!rows.length) {
-      box.appendChild(el('p', 'lb-empty', 'Nobody has posted a run yet — be the first on the board.'));
+      box.appendChild(el('p', 'lb-empty', S.emptyBoard));
     } else {
       var ol = el('ol', 'lb');
       rows.forEach(function (r, i) {
@@ -185,9 +335,7 @@
       });
       box.appendChild(ol);
     }
-    box.appendChild(el('p', 'lb-note', res && res.shared
-      ? 'Shared board — every player on MD Nexa, updated live.'
-      : 'Offline: showing the runs saved on this device.'));
+    box.appendChild(el('p', 'lb-note', res && res.shared ? S.sharedBoard : S.localBoard));
   }
 
   function buildScores(box) {
@@ -195,7 +343,7 @@
     if (!slug || box.getAttribute('data-ready')) return;
     box.setAttribute('data-ready', '1');
     box.innerHTML = '';
-    box.appendChild(el('p', 'lb-note', 'Loading the board…'));
+    box.appendChild(el('p', 'lb-note', S.loading));
     getScores(slug, parseInt(box.getAttribute('data-limit') || '10', 10) || 10)
       .then(function (res) { renderScores(box, res); });
     box._mdnReload = function (rows) { renderScores(box, { scores: rows, shared: true }); };
@@ -207,16 +355,14 @@
     box.setAttribute('data-ready', '1');
     box.classList.add('post');
     var input = document.createElement('input');
-    input.type = 'text'; input.maxLength = 14; input.placeholder = 'Your name';
-    input.value = name(); input.setAttribute('aria-label', 'Name for the leaderboard');
-    var btn = el('button', null, 'Post score'); btn.type = 'button';
+    input.type = 'text'; input.maxLength = 14; input.placeholder = S.name;
+    input.value = name(); input.setAttribute('aria-label', S.boardName);
+    var btn = el('button', null, S.post); btn.type = 'button';
     var msg = el('span', 'msg');
     box.appendChild(input); box.appendChild(btn); box.appendChild(msg);
 
     var src = document.querySelector(box.getAttribute('data-score-src') || '');
     var over = document.querySelector(box.getAttribute('data-over') || '');
-    /* The form ships hidden on some pages. Show it as soon as the page has a
-       score to read, or the board invites a run nobody can post. */
     if (src) box.style.display = '';
     box._mdnScore = 0;
     function score() {
@@ -228,14 +374,13 @@
     }
     btn.addEventListener('click', function () {
       var s = score();
-      if (!s) { msg.className = 'msg err'; msg.textContent = 'Play a round first.'; return; }
+      if (!s) { msg.className = 'msg err'; msg.textContent = S.needRound; return; }
       var who = (input.value || '').trim().slice(0, 14);
       ls('mdn:name', who);
-      msg.className = 'msg'; msg.textContent = 'Posting…';
+      msg.className = 'msg'; msg.textContent = S.posting;
       postScore(slug, s, who).then(function (r) {
         msg.className = 'msg';
-        msg.textContent = r.shared ? 'Posted — you are #' + r.rank + ' on the shared board.'
-          : 'Saved on this device — it posts when you are back online.';
+        msg.textContent = r.shared ? S.posted.replace('{n}', r.rank) : S.savedScore;
         var b = document.querySelector('[data-scores="' + slug + '"]');
         if (b && b._mdnReload) b._mdnReload(r.scores);
       });
@@ -250,6 +395,7 @@
     }
   }
 
+  /* ------------------------------------------------ index cards: star widget */
   function autoCards() {
     [].forEach.call(document.querySelectorAll('.card'), function (card) {
       if (card.querySelector('.rate')) return;
@@ -259,26 +405,36 @@
       var h = card.querySelector('h3');
       var box = el('div', 'rate');
       box.setAttribute('data-rate', m[1]);
-      box.setAttribute('aria-label', 'Rate ' + (h ? h.textContent.trim() : m[1]) + ' from 1 to 5');
-      (card.querySelector('.body') || card).appendChild(box);
+      box.setAttribute('data-compact', '1');
+      var base = card.getAttribute('data-score');
+      if (base) box.setAttribute('data-base', base);
+      box.setAttribute('aria-label', (AR ? 'قيّم ' : 'Rate ') + (h ? h.textContent.trim() : m[1]) + (AR ? ' من 1 إلى 5' : ' from 1 to 5'));
+      var foot = card.querySelector('.card-foot');
+      var body = card.querySelector('.body') || card;
+      if (foot) body.insertBefore(box, foot); else body.appendChild(box);
     });
   }
 
+  /* ------------------------------------------------------------- averages */
+  function boxes() { return [].slice.call(document.querySelectorAll('[data-rate]:not([data-sitedup])')); }
   function loadAvg() {
-    var boxes = [].slice.call(document.querySelectorAll('[data-rate]')), slugs = [];
-    boxes.forEach(function (b) {
+    var list = boxes(), slugs = [];
+    list.forEach(function (b) {
       var s = b.getAttribute('data-rate');
       if (s && slugs.indexOf(s) < 0) slugs.push(s);
     });
-    for (var i = 0; i < slugs.length; i += 60) {
+    for (var i = 0; i < slugs.length; i += BATCH) {
       (function (batch) {
         getRatings(batch).then(function (map) {
-          boxes.forEach(function (b) {
+          list.forEach(function (b) {
             var s = b.getAttribute('data-rate');
-            if (batch.indexOf(s) > -1 && b._setAvg) b._setAvg(map[s] || null);
+            if (batch.indexOf(s) > -1 && b._setAvg) b._setAvg(map[s] || live[s] || null);
           });
+          try {
+            document.dispatchEvent(new CustomEvent('mdn:ratings', { detail: { batch: batch, ratings: map } }));
+          } catch (e) {}
         });
-      })(slugs.slice(i, i + 60));
+      })(slugs.slice(i, i + BATCH));
     }
   }
 
@@ -298,8 +454,10 @@
   window.MDN = Object.assign(window.MDN || {}, {
     shared: true, api: API, voter: voter,
     getRatings: getRatings, postRate: postRate,
-    getScores: getScores, postScore: postScore
+    getScores: getScores, postScore: postScore,
+    weighted: weighted, prior: PRIOR
   });
+  window.MDN._ratings = live;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

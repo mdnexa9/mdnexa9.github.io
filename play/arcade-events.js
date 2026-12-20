@@ -72,6 +72,24 @@
         event('arcade_filter', { cat: String(c.getAttribute('data-cat') || c.getAttribute('data-own') || '') });
       });
     });
+    /* Direct play links on the cards: tells us how many opens came from the
+       index and which game, so a drop between click and game_start is visible. */
+    D.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-play]') : null;
+      if (!a) return;
+      event('play_click', { slug: String(a.getAttribute('data-play') || ''), from: 'index' });
+    });
+  }
+
+  var RECENT_KEY = 'mdn:recent:v1';
+  function remember(slug) {
+    try {
+      var list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (!Array.isArray(list)) list = [];
+      list = list.filter(function (s) { return typeof s === 'string' && s && s !== slug; });
+      list.unshift(slug);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 12)));
+    } catch (e) {}
   }
 
   function hookPlay() {
@@ -79,10 +97,16 @@
     if (!slug) return;
     var opened = Date.now(), loadAt = 0, closed = false;
     event('game_open', { slug: slug });
+    remember(slug);
     var frame = D.getElementById('frame') || D.querySelector('.pstage iframe');
+    var slow = 0;
     if (frame) {
+      slow = setTimeout(function () {
+        if (!loadAt) event('game_slow', { slug: slug, seconds: Math.round((Date.now() - opened) / 1000) });
+      }, 15000);
       frame.addEventListener('load', function () {
         if (!loadAt) loadAt = Date.now();
+        clearTimeout(slow);
         event('game_start', { slug: slug, ms: Math.max(0, loadAt - opened) });
       });
     }

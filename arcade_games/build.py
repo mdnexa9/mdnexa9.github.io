@@ -28,6 +28,11 @@ BASE = 'https://mdnexa.online/play/'
 ORIGIN = 'https://mdnexa.online'
 COVER = ORIGIN + '/play/covers/%s.jpg'
 OG = ORIGIN + '/assets/og/%s.jpg'
+JS_V = '4'
+_LIVE_META = {}
+if (OUT / 'games.json').exists():
+    for _x in json.loads((OUT / 'games.json').read_text(encoding='utf-8')):
+        _LIVE_META[_x['slug']] = _x
 
 CSS = """:root{--ink:#060511;--panel:#0b0a1c;--panel2:#100e26;--line:#241f45;--text:#f4f2ff;--muted:#a7a3c8;--a:#38e8ff;--b:#a06bff}
 *{box-sizing:border-box}
@@ -236,7 +241,7 @@ def common_head(g):
         'publisher': {'@type': 'Organization', 'name': 'MD Nexa', 'url': ORIGIN + '/'},
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
         'inLanguage': g['lang'],
-        'image': COVER % g['slug'],
+        'image': OG % g['slug'],
         'isAccessibleForFree': True,
     }, ensure_ascii=False)
     faq_json = json.dumps({
@@ -276,6 +281,7 @@ def common_head(g):
 
 def render(g):
     slug = g['slug']
+    base = float((_LIVE_META.get(slug) or {}).get('score') or 0)
     name = g['title']
     url = BASE + slug + '/'
     play_url = url + 'play/'
@@ -382,7 +388,7 @@ def render(g):
       </ul>
       <div class="ratebox">
         <span class="rate-label">{g['rate_label']}</span>
-        <div class="rate" data-rate="{slug}"></div>
+        <div class="rate" data-rate="{slug}" data-base="{base:.1f}"></div>
       </div>
       <div data-xp style="margin:14px 0 0;max-width:430px"></div>
     </div>
@@ -425,6 +431,7 @@ def render(g):
       {related(g)}
     </div>
   </section>{_arts_html}
+<section class="panel" id="reviews"><h2>Player reviews &amp; comments</h2><div data-reviews="{slug}"></div></section>
 </main>
 
 <footer class="site">
@@ -433,16 +440,18 @@ def render(g):
   · <a href="/ar/play/{slug}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 
-<script src="/play/api.js" defer></script>
-<script src="/play/points.js" defer></script>
-<script src="/play/ratings.js" defer></script>
-<script src="/play/player.js" defer></script>
-<script src="/play/arcade-pwa.js" defer></script>
-<script src="/play/arcade-events.js" defer></script>
+<script src="/play/api.js?v={JS_V}" defer></script>
+<script src="/play/points.js?v={JS_V}" defer></script>
+<script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/player.js?v={JS_V}" defer></script>
+<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
+<script src="/play/arcade-events.js?v={JS_V}" defer></script>
+<script src="/play/reviews.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
 
+    psh = f'<script src="/play/play-shell.js?v={JS_V}" defer></script>\n' if '<iframe' in g['stage'] else ''
     play = f'''<!doctype html>
 <html{lang_attr}>
 <head>
@@ -494,10 +503,10 @@ def render(g):
   <p class="phint">{g['hint']}</p>
 </div>
 
-<script src="/play/api.js" defer></script>
-<script src="/play/points.js" defer></script>
-<script src="/play/ratings.js" defer></script>
-<script src="/play/player.js" defer></script>
+<script src="/play/api.js?v={JS_V}" defer></script>
+<script src="/play/points.js?v={JS_V}" defer></script>
+<script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/player.js?v={JS_V}" defer></script>
 <script>(function(){{var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading\u2026</span>';st.appendChild(v);
 var off=function(){{v.classList.add('off');setTimeout(function(){{if(v.parentNode)v.parentNode.removeChild(v)}},400)}};
@@ -545,9 +554,9 @@ setTimeout(off,25000);}})();</script>
   }}
 }})();
 </script>
-<script src="/play/arcade-pwa.js" defer></script>
-<script src="/play/arcade-events.js" defer></script>
-</body>
+<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
+<script src="/play/arcade-events.js?v={JS_V}" defer></script>
+{psh}</body>
 </html>
 '''
     d = OUT / slug

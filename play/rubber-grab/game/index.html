@@ -272,6 +272,14 @@ h2 {
   box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.55), 0 0 14px rgba(255, 77, 109, 0.25);
   color: #fff;
 }
+.cell.locked {
+  background: rgba(18, 22, 40, 0.5);
+  border-color: rgba(130, 150, 255, 0.08);
+  color: #4f587c;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.cell.locked:hover { background: rgba(18, 22, 40, 0.5); color: #4f587c; transform: none; }
 
 .btn {
   font-family: inherit;
@@ -893,10 +901,19 @@ canvas#game { width: 100% !important; height: 100% !important; display: block; t
     for (let i = 0; i < state.keys.length; i++) if (state.keys[i].got) n++;
     return n;
   }
+  /* Rooms open one at a time: the next room is the first room not yet
+     cleared, so nobody can jump ahead of the order. */
   function nextLevel() {
+    for (let i = 0; i < LEVEL_COUNT; i++) if (state.best[i] === undefined) return i;
+    return 0; // all 100 cleared: play again from room 1
+  }
+  function clearedInOrder() {
     let n = 0;
-    for (let i = 0; i < LEVEL_COUNT; i++) if (state.best[i] !== undefined) n = i + 1;
-    return Math.min(LEVEL_COUNT - 1, n);
+    for (let i = 0; i < LEVEL_COUNT; i++) {
+      if (state.best[i] === undefined) break;
+      n++;
+    }
+    return n;
   }
   function resetArm() {
     const a = state.arm, L = state.level;
@@ -1326,13 +1343,14 @@ canvas#game { width: 100% !important; height: 100% !important; display: block; t
 
   function showStart() {
     if (AR) { el.overlay.dir = 'rtl'; }
-    loadRoom(nextLevel());
+    const done = clearedInOrder();
+    const allDone = done >= LEVEL_COUNT;
+    const cont = nextLevel();
+    loadRoom(cont);
     state.phase = 'menu';
     updateHud();
     el.hud.classList.add('hidden');
     el.overlay.classList.remove('hidden');
-    const done = Object.keys(state.best).length;
-    const cont = nextLevel();
     el.overlay.innerHTML =
       '<div class="panel">' +
         '<div class="credit" lang="ar" dir="rtl">العاب نيت بواسطة <b dir="ltr">mdnexa.online</b></div>' +
@@ -1340,23 +1358,27 @@ canvas#game { width: 100% !important; height: 100% !important; display: block; t
         '<h1>RUBBER <span>GRAB</span></h1>' +
         '<p class="tag">' + T('Stretch. Grab the keys. Don\'t touch the sharp stuff.', 'امدد ذراعك، التقط المفاتيح، ولا تلمس الأشياء الحادة.') + '</p>' +
         '<div class="levels">' +
-          '<div class="levels-head"><span>' + T('Jump to a room', 'انتقل إلى غرفة') + '</span><b>' + done + ' / ' + LEVEL_COUNT + T(' cleared', ' مكتملة') + '</b></div>' +
+          '<div class="levels-head"><span>' + T('Room by room', 'غرفة بعد غرفة') + '</span><b>' + done + ' / ' + LEVEL_COUNT + T(' cleared', ' مكتملة') + '</b></div>' +
           '<div class="chapters">' + THEMES.map(function (t) { return '<span style="background:' + t.accent + '"></span>'; }).join('') + '</div>' +
           '<div class="grid" id="grid">' + RM.map(function (L, i) {
-            return '<button type="button" class="cell' + (state.best[i] !== undefined ? ' done' : '') +
-              (i === cont ? ' now' : '') + '" data-lvl="' + i + '" title="Room ' + L.n + ' — ' + L.name + '">' + L.n + '</button>';
+            const cleared = i < done;
+            const open = cleared || i === cont;
+            const now = i === cont && !allDone;
+            return '<button type="button" class="cell' + (cleared ? ' done' : '') + (now ? ' now' : '') + (open ? '' : ' locked') +
+              '" data-lvl="' + i + '"' + (open ? '' : ' disabled aria-disabled="true"') +
+              ' title="' + (open ? 'Room ' + L.n + ' — ' + L.name : T('Clear the room before this one first', 'أكمل الغرفة السابقة أولًا')) + '">' + L.n + '</button>';
           }).join('') + '</div>' +
         '</div>' +
         '<div class="row">' +
           '<button type="button" class="btn" id="continueBtn">' +
-            T(done >= LEVEL_COUNT ? 'PLAY AGAIN — ROOM 1' : 'CONTINUE — ROOM ' + (cont + 1), done >= LEVEL_COUNT ? 'العب مجددًا — الغرفة ١' : 'متابعة — الغرفة ' + (cont + 1)) +
+            T(allDone ? 'PLAY AGAIN — ROOM 1' : 'CONTINUE — ROOM ' + (cont + 1), allDone ? 'العب مجددًا — الغرفة ١' : 'متابعة — الغرفة ' + (cont + 1)) +
           '</button>' +
-          '<button type="button" class="btn ghost" id="startBtn">' + T('START FROM ROOM 1', 'ابدأ من الغرفة ١') + '</button>' +
+          (!allDone && done > 0 ? '<button type="button" class="btn ghost" id="startBtn">' + T('START FROM ROOM 1', 'ابدأ من الغرفة ١') + '</button>' : '') +
         '</div>' +
-        '<p class="keyhint">' + T('DRAG to stretch · or <kbd>WASD</kbd> <kbd>ARROWS</kbd> · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen', 'اسحب لتمديد الذراع · أو <kbd>WASD</kbd> <kbd>الأسهم</kbd> · <kbd>R</kbd> إعادة · <kbd>M</kbd> كتم · <kbd>F</kbd> ملء الشاشة') + '</p>' +
+        '<p class="keyhint">' + T('Rooms unlock in order: clear one room to open the next. DRAG to stretch · or <kbd>WASD</kbd> <kbd>ARROWS</kbd> · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen', 'الغرف تُفتح بالترتيب: أكمل غرفة لتفتح التالية. اسحب لتمديد الذراع · أو <kbd>WASD</kbd> <kbd>الأسهم</kbd> · <kbd>R</kbd> إعادة · <kbd>M</kbd> كتم · <kbd>F</kbd> ملء الشاشة') + '</p>' +
       '</div>';
     const grid = el.overlay.querySelector('#grid');
-    grid.querySelectorAll('[data-lvl]').forEach(function (b) {
+    grid.querySelectorAll('[data-lvl]:not([disabled])').forEach(function (b) {
       b.addEventListener('click', function () {
         audioInit(); sfx('click');
         startLevel(Number(b.getAttribute('data-lvl')));
@@ -1368,7 +1390,8 @@ canvas#game { width: 100% !important; height: 100% !important; display: block; t
       audioInit(); sfx('click');
       startLevel(cont);
     });
-    el.overlay.querySelector('#startBtn').addEventListener('click', function () {
+    const startBtn = el.overlay.querySelector('#startBtn');
+    if (startBtn) startBtn.addEventListener('click', function () {
       audioInit(); sfx('click');
       startLevel(0);
     });
@@ -1398,7 +1421,7 @@ canvas#game { width: 100% !important; height: 100% !important; display: block; t
             ? '<button type="button" class="btn" id="againBtn">' + T('Play again', 'العب مجددًا') + '</button>'
             : '<button type="button" class="btn" id="nextBtn">' + T('Next room', 'الغرفة التالية') + '</button>') +
           '<button type="button" class="btn ghost" id="replayBtn">' + T('Retry room', 'أعد الغرفة') + '</button>' +
-          '<button type="button" class="btn ghost" id="menuBtn">' + T('Rooms', 'الغرف') + '</button>' +
+          '<button type="button" class="btn ghost" id="menuBtn">' + T('Progress', 'تقدّمك') + '</button>' +
         '</div>' +
         (last ? '<p class="keyhint">' + T('Total rooms cleared: ', 'الغرف المكتملة: ') + Object.keys(state.best).length + ' / ' + LEVEL_COUNT + '</p>' : '') +
       '</div>';

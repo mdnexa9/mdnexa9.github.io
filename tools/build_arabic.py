@@ -30,7 +30,8 @@ sys.path.insert(0, str(ROOT / "arcade_games"))
 from genres import CATS as GENRE_CATS  # noqa: E402
 from i18n_ar import GAMES as AR_GAMES, GENRES  # noqa: E402
 
-from build_catalog import ALIASES  # noqa: E402  same alias table as the English page
+from arcade_index_css import COVER_V, CSS_V, FONT_AR, HERO_COVERS, INDEX_CSS, JS_V  # noqa: E402
+from build_catalog import ALIASES, COLORS  # noqa: E402  same alias and colour table as the English page
 from minify_html import minify, take_style  # noqa: E402
 from seo_links import ar_articles  # noqa: E402
 
@@ -203,6 +204,9 @@ h1{font-size:clamp(22px,3.2vw,32px)!important;margin:0!important}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:15px 28px;border-radius:999px;color:#050311;background:var(--grad)}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
 .meta li{font-size:11.5px;color:#c9c5e6;border:1px solid var(--line);background:rgba(12,10,30,.7);border-radius:999px;padding:5px 12px}
+.ratebox{margin:16px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(10,9,24,.66);max-width:440px}
+.ratebox .rate-label{display:block;margin:0 0 4px;font-size:12.5px;color:#9b96bf}
+.ratebox .rate{font-size:13.5px;justify-content:flex-start}
 .panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(16,20,38,.8),rgba(9,12,22,.8));padding:22px 24px;margin:0 0 16px}
 .panel h2{font-size:14px;margin:0 0 12px;font-weight:750;color:#cfd8f2}
 .panel p,.panel li{color:#bdb8da}
@@ -405,7 +409,7 @@ def ar_count(n):
     return "%d لعبة" % n
 
 
-def head(*, title, desc, keywords, canonical, alts, ld, image):
+def head(*, title, desc, keywords, canonical, alts, ld, image, css=None):
     alt = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, u)
                     for l, u in alts)
     blocks = "\n".join('<script type="application/ld+json">%s</script>'
@@ -437,11 +441,12 @@ def head(*, title, desc, keywords, canonical, alts, ld, image):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{image}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<style>{CSS}</style>
-<link rel="stylesheet" href="/assets/arcade-theme.css">
+<style>{css if css is not None else CSS}</style>
+<link rel="stylesheet" href="/assets/arcade-theme.css?v={CSS_V}">
 {blocks}
 <script src="/assets/track.js" defer></script>
-<script src="/play/api.js"></script></head>"""
+<link rel="preconnect" href="https://md-nexa-arcade-api-ogvayp-preview.freebuff.site" crossorigin>
+<script src="/play/api.js?v={JS_V}"></script></head>"""
 
 
 def index_page(rows):
@@ -461,24 +466,48 @@ def index_page(rows):
         alias = ALIASES.get(g['slug'], '') + ' ' + AR_ALIAS.get(g['slug'], '')
         byline = ''
         if not g.get('own'):
-            byline = ('<p class="byline" title="بواسطة %s — رخصة %s"><span class="ba">بواسطة %s</span> <b class="bl">رخصة %s</b></p>'
+            byline = ('<p class="byline" title="بواسطة %s — رخصة %s"><span class="ba">بواسطة %s</span><b class="bl">رخصة %s</b></p>'
                       % (esc(g.get('author') or ''), esc(g.get('license') or ''), esc(g.get('author') or ''), esc(g.get('license') or '')))
             alias += ' ' + (g.get('author') or '') + ' ' + (g.get('license') or '')
-        return f'''<article class="card" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
-<a class="cover" href="/ar/play/{g['slug']}/"><img src="/play/covers/{g['slug']}.jpg" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" width="480" height="360"><span class="rate">★ {g['score']:.1f}</span></a>
-<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="/ar/play/{g['slug']}/">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p><span class="playline">العب مجانًا ←</span></div></article>'''
-
-    stats = ('<div class="stats">'
-             '<div class="stat"><b>%d</b><span>لعبة لنا</span></div>'
-             '<div class="stat"><b>%d</b><span>لعبة مستضافة</span></div>'
-             '<div class="stat"><b>%d</b><span>تصنيف</span></div>'
-             '<div class="stat"><b>0</b><span>تحميل</span></div>'
-             '<div class="stat"><b>1</b><span>نقرة للعب</span></div>'
-             '</div>') % (len(ours), len(hosted), len(cats))
+        own = '<span class="own">من صنعنا</span>' if g.get('own') else ''
+        c = COLORS.get(g['category'], '#7b8cf8')
+        slug = g['slug']
+        play = f"/play/{slug}/play/?lang=ar"
+        info = f"/ar/play/{slug}/"
+        return f'''<article class="card" style="--c:{c}" data-slug="{slug}" data-score="{g['score']:.1f}" data-fav="0" data-name="{esc(g['title'] + ' ' + name + ' ' + GENRES[g['category']] + ' ' + blurb + ' ' + alias)}" data-cat="{g['category']}" data-own="{'1' if g.get('own') else '0'}">
+<a class="cover" href="{play}" aria-label="العب {esc(name)}" data-play="{slug}"><img src="/play/covers/{slug}.jpg?v={COVER_V}" alt="{esc(name)} — {esc(GENRES[g['category']])}" loading="lazy" decoding="async" width="512" height="512">{own}<span class="score">★ {g['score']:.1f}</span><span class="go" aria-hidden="true">▶</span></a>
+<div class="body"><p class="kind">{esc(GENRES[g['category']])}</p><h3><a href="{play}">{esc(name)}</a></h3>{byline}<p class="d">{esc(blurb)}</p>
+<div class="card-foot"><a class="about" href="{info}">التفاصيل</a><button class="fav" type="button" data-favbtn="{slug}" aria-pressed="false" aria-label="أضف {esc(name)} إلى قائمتي" title="أضف إلى قائمتي">♥</button></div></div></article>'''
 
     def grid_for(items):
         group = sorted(items, key=lambda g: -g["score"])
         return '<div class="grid">%s</div>' % "".join(card(g) for g in group)
+
+    screens = {g["slug"]: g for g in rows}
+    ranked = sorted(rows, key=lambda g: -g["score"])
+    def ar_name(g):
+        return AR_GAMES[g["slug"]][0]
+    champs = "\n".join(
+        f'''<a class="champ c{i + 1}" href="/play/{g['slug']}/play/?lang=ar" style="--c:{COLORS.get(g['category'], '#7b8cf8')}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
+<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="512" height="512"><span class="medal">{i + 1}</span></span>
+<span class="info"><span class="kind">{esc(GENRES[g['category']])} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></span><b>{esc(ar_name(g))}</b><em>{esc(AR_GAMES[g['slug']][1] if len(AR_GAMES[g['slug']]) > 1 else '')}</em><span class="play">العب الآن ◀</span></span></a>'''
+        for i, g in enumerate(ranked[:3]))
+    challs = "\n".join(
+        f'''<a class="chall" href="/play/{g['slug']}/play/?lang=ar" style="--c:{COLORS.get(g['category'], '#7b8cf8')}" data-slug="{g['slug']}" data-base="{g['score']:.1f}" data-play="{g['slug']}">
+<span class="art"><img src="/play/covers/{g['slug']}.jpg?v={COVER_V}" alt="" loading="lazy" decoding="async" width="256" height="256"><span class="rank">{i + 4}</span></span>
+<span class="meta"><b>{esc(ar_name(g))}</b><em>{esc(GENRES[g['category']])} · <span class="ed">MD Nexa ★ {g['score']:.1f}</span><span class="pl"></span></em></span></a>'''
+        for i, g in enumerate(ranked[3:10]))
+    spot = f'<div class="champs">{champs}</div>\n<div class="challengers">{challs}</div>'
+    data = [{"s": g["slug"], "t": ar_name(g), "c": GENRES[g["category"]],
+             "b": AR_GAMES[g["slug"]][1] if len(AR_GAMES[g["slug"]]) > 1 else "",
+             "r": round(float(g["score"]), 1), "o": 1 if g.get("own") else 0,
+             "u": f"/play/{g['slug']}/play/?lang=ar", "v": COLORS.get(g["category"], "#7b8cf8"),
+             "i": f"/play/covers/{g['slug']}.jpg?v={COVER_V}"} for g in ranked]
+    data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    hero_slugs = [s for s in HERO_COVERS if s in screens] or [g["slug"] for g in sorted(rows, key=lambda g: -g["score"])[:6]]
+    hero_stack = "".join(
+        f'<span class="hs"><img src="/play/covers/{s}.jpg?v={COVER_V}" alt="" width="160" height="160" decoding="async"></span>'
+        for s in hero_slugs[:6])
 
     parts = (
         '<section class="part" id="our-games">'
@@ -487,13 +516,13 @@ def index_page(rows):
         '%s</section>'
         '<section class="part" id="hosted-games">'
         '<div class="part-head"><h2>ألعاب مستضافة <span>من مشاريع مفتوحة المصدر</span></h2>'
-        '<p>%d لعبة مفتوحة المصدر، تحت كل بلاطة اسم المؤلف والرخصة.</p></div>'
+        '<p>%d لعبة مفتوحة المصدر، تحت كل بطاقة اسم المؤلف والرخصة.</p></div>'
         '%s</section>'
     ) % (len(ours), grid_for(ours), len(hosted), grid_for(hosted))
-    body = parts + stats
+    body = parts
     genre_row = "".join(
-        '<a href="/ar/play/%s/">%s</a>'
-        % (GENRE_CATS[k][0], GENRES[k])
+        '<a href="/ar/play/%s/">%s<b>%d</b></a>'
+        % (GENRE_CATS[k][0], GENRES[k], counts[k])
         for k in cats if k in GENRE_CATS)
 
     ld = [{
@@ -526,7 +555,8 @@ def index_page(rows):
                 canonical=BASE + "/ar/play/",
                 image=BASE + "/assets/og-card-v5.jpg",
                 alts=[("ar", BASE + "/ar/play/"), ("en", BASE + "/play/"),
-                      ("x-default", BASE + "/play/")], ld=ld) + f"""
+                      ("x-default", BASE + "/play/")], ld=ld,
+                css=INDEX_CSS.replace("__FONT__", FONT_AR)) + f"""
 <body class="arcade arcade-index">
 <main class="wrap">
 <div class="top"><a class="brand" href="/"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="28" height="28">MD Nexa</a>
@@ -535,34 +565,48 @@ def index_page(rows):
 <header class="hero">
 <div class="hero-copy">
 <p class="eyebrow"><i></i>ألعاب متصفح · مجانية · بلا تثبيت</p>
-<div class="hero-row">
-<img class="hero-logo" src="/assets/logo-badge.svg" alt="MD Nexa" width="76" height="76">
-<div>
 <h1>{total} لعبة. <span>بلا أي تحميل.</span></h1>
-<p class="hero-sub">{len(ours)} لعبة من تطوير MD Nexa · {len(hosted)} لعبة مفتوحة المصدر نستضيفها · تبويب واحد وبلا تثبيت.</p>
-</div>
-</div>
+<p class="hero-sub">{len(ours)} لعبة من تطوير MD Nexa و{len(hosted)} لعبة مفتوحة المصدر نستضيفها. تبويب واحد، بلا تثبيت وبلا حساب.</p>
+<div class="hero-pills"><span><b>{total}</b>لعبة</span><span><b>{len(ours)}</b>من صنعنا</span><span><b>{len(hosted)}</b>مفتوحة المصدر</span><span><b>{len(cats)}</b>تصنيف</span><span><b>0</b>تثبيت</span></div>
 <div class="cta"><a class="go" href="#our-games">ابدأ اللعب الآن</a><a class="alt" href="#hosted-games">ألعاب مستضافة</a><a class="rand" href="#list" id="random-game">لعبة عشوائية</a><button class="alt" type="button" data-install-arcade hidden>ثبّت الأركيد</button></div>
 </div>
-<span class="hero-url" aria-hidden="true">mdnexa.online/ar/play</span>
+<div class="hero-stack" aria-hidden="true">{hero_stack}</div>
 </header>
 
+<section class="trend" aria-labelledby="trend-h">
+<div class="rowhead"><h2 id="trend-h">المتصدّرون الآن</h2><span>أفضل 10 ألعاب تقييمًا في الأركيد</span></div>
+{spot}
+</section>
 
 <section class="week" id="week" aria-labelledby="week-h">
-<div class="week-head"><h2 id="week-h">متصدرو الأسبوع</h2><a href="/play/leaderboard/">اللوحة كاملة ←</a></div>
+<div class="week-head"><h2 id="week-h">أبطال الأسبوع</h2><a href="/play/leaderboard/">اللوحة كاملة ←</a></div>
 <div class="week-rows" id="week-rows"><p class="empty">جارٍ تحميل لوحة الأسبوع…</p></div>
 </section>
-<div class="tools" id="games">
-<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع أو المؤلف أو كلمة عربية…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
+
+<div class="tools">
+<div class="search"><input id="q" type="search" placeholder="ابحث في {total} لعبة — الاسم أو النوع…" aria-label="ابحث في الألعاب" autocomplete="off"></div>
 <div class="chips" id="chips" role="group" aria-label="تصفية حسب التصنيف">
-<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button><button class="chip" data-cat="own" type="button">من صنع MD Nexa<b>{len(ours)}</b></button>{chips}
-</div><div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div></div>
+<button class="chip" data-cat="all" type="button" aria-pressed="true">الكل<b>{total}</b></button><button class="chip" data-cat="own" type="button">من صنع MD Nexa<b>{len(ours)}</b></button><button class="chip" data-cat="fav" type="button">♥ قائمتي<b id="fav-count">0</b></button>{chips}
+</div>
+</div>
 
 <div id="list">{body}</div>
-<p class="note" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
+<p class="empty" id="empty" hidden>لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». <a href="mailto:mdnexa9@gmail.com?subject=لعبة%20ناقصة%20في%20الأركيد">لعبة ناقصة؟ اقترحها ←</a></p>
+
+<section class="genres" aria-labelledby="genres-h">
+<h2 id="genres-h">تصفّح حسب التصنيف</h2>
+<div class="gl" aria-label="تصفح حسب التصنيف">{genre_row}</div>
+</section>
+
+<section class="siterate" aria-labelledby="siterate-h">
+<div class="sr-copy"><h2 id="siterate-h">قيّم الأركيد</h2><p>ضغطة واحدة منك تخبرنا ماذا نبني بعد ذلك. النجوم على كل بطاقة هي تقييمات اللاعبين المباشرة.</p></div>
+<div class="rate" data-rate="mdnexa-site" data-site="1"></div>
+<details class="site-rev"><summary>اكتب تعليقًا عن الأركيد</summary><div data-reviews="mdnexa-site"></div></details>
+</section>
 
 <p class="note"><b>كيف يعمل الأركيد.</b> ألعابنا من تطوير MD Nexa، والألعاب المستضافة من مشاريع مفتوحة المصدر مكتوب عليها اسم مؤلفها ورخصتها. كل شيء يُقدَّم من هذا الموقع، فليس هناك ما تثبّته ولا ما ينقطع بك في منتصف اللعب.
-أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة، حتى لا تتفوق لعبة على أخرى لمجرد أنها تعطي أرقامًا أكبر.
+لكل لعبة درجة من MD Nexa من اختباراتنا، وتقييمك بالنجوم من 1 إلى 5 يُضاف إليها؛ المتصدّرون يجمعون الاثنين فلا تكفي نجمة واحدة لرفع لعبة. أفضل نتيجة تُحفظ على جهازك، وإذا نشرتها دخلت لوحة الصدارة الأسبوعية. النقاط موحّدة بين الألعاب: تُحسب بأدائك أنت لا برقم النتيجة.
+اضغط ♥ لتحفظ اللعبة في قائمتي، والألعاب التي تفتحها تظهر في «تابع اللعب».
 <br>النسخة الإنجليزية من القسم: <a href="/play/">/play/</a> — وألعابنا على <a href="/products/">صفحة التطبيقات</a>.</p>
 
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">لوحة الصدارة الأسبوعية</a> · <a href="/play/">Arcade (English)</a></footer>
@@ -586,16 +630,17 @@ function close(t,hay){{
   return n?hit/n:0;
 }}
 var HAY=cards.map(function(el){{return norm(el.getAttribute('data-name')||'');}});
+function okCatOf(el){{return cat==='all'||(cat==='own'?el.getAttribute('data-own')==='1':cat==='fav'?el.getAttribute('data-fav')==='1':el.getAttribute('data-cat')===cat);}}
 function render(){{
   var t=norm(q.value),words=t?t.split(' ').filter(Boolean):[],n=0,near=[];
   cards.forEach(function(el,idx){{
-    var okCat=(cat==='all'||(cat==='own'?el.getAttribute('data-own')==='1':el.getAttribute('data-cat')===cat));
+    var okCat=okCatOf(el);
     var ok=okCat&&(!words.length||words.every(function(w){{return HAY[idx].indexOf(w)>-1;}}));
     el.hidden=!ok;if(ok)n++;
   }});
   if(!n&&t){{
     cards.forEach(function(el,idx){{
-      if(cat!=='all'&&(cat==='own'?el.getAttribute('data-own')!=='1':el.getAttribute('data-cat')!==cat))return;
+      if(!okCatOf(el))return;
       var sc=close(t,HAY[idx]);
       if(sc>=.45)near.push([sc,el]);
     }});
@@ -607,6 +652,9 @@ function render(){{
   if(near.length){{
     empty.hidden=false;
     empty.firstChild.nodeValue='لا يوجد تطابق تام لـ«'+q.value.trim()+'» — أقرب الألعاب:';
+  }}else if(cat==='fav'&&!t){{
+    empty.hidden=false;
+    empty.firstChild.nodeValue='قائمتك فارغة — اضغط ♥ على أي لعبة لتحفظها هنا.';
   }}else{{
     empty.hidden=n>0;
     empty.firstChild.nodeValue='لا يوجد شيء بهذا الاسم — جرّب كلمة أقصر أو اختر «الكل». ';
@@ -621,12 +669,17 @@ function render(){{
 q.addEventListener('input',render);q.addEventListener('keydown',function(e){{if(e.key==='Escape'){{q.value='';render();}}}});document.addEventListener('keydown',function(e){{var tag=((document.activeElement||{{}}).tagName||'');if(e.key==='/'&&document.activeElement!==q&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag)){{e.preventDefault();q.focus();}}}});chips.forEach(function(c){{c.addEventListener('click',function(){{cat=c.getAttribute('data-cat');chips.forEach(function(x){{x.setAttribute('aria-pressed',x===c?'true':'false');}});render();}});}});
 var rnd=document.getElementById('random-game');if(rnd)rnd.addEventListener('click',function(e){{e.preventDefault();var vis=cards.filter(function(c){{return !c.hidden;}});if(!vis.length)return;var a=vis[Math.floor(Math.random()*vis.length)].querySelector('h3 a');if(a)location.href=a.href;}});
 try{{var sp=new URLSearchParams(location.search);if(sp.get('q'))q.value=sp.get('q');var pc=sp.get('cat');if(pc&&chips.some(function(x){{return x.getAttribute('data-cat')===pc;}})){{cat=pc;chips.forEach(function(x){{x.setAttribute('aria-pressed',x.getAttribute('data-cat')===pc?'true':'false');}});}}}}catch(e){{}}
+window.MDNIndex={{render:render}};
 render();}})();
 </script>
 {week_script}
-<script src="/play/points.js" defer></script>
-<script src="/play/arcade-pwa.js" defer></script>
-<script src="/play/arcade-events.js" defer></script>
+<script id="arcade-data" type="application/json">{data_json}</script>
+<script src="/play/points.js?v={JS_V}" defer></script>
+<script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/arcade-home.js?v={JS_V}" defer></script>
+<script src="/play/reviews.js?v={JS_V}" defer></script>
+<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
+<script src="/play/arcade-events.js?v={JS_V}" defer></script>
 </body>
 </html>"""
 
@@ -718,6 +771,7 @@ def game_page(g, rows):
 <div class="cta"><a class="btn" href="{play}">العب الآن <span>▶</span></a></div>
 <ul class="meta"><li>بدون تحميل</li><li>بدون حساب</li><li>جوال وكمبيوتر</li><li>{'مستضافة برخصة ' + esc(lic) if hosted else 'من تطوير MD Nexa'}</li></ul>
 <div class="xp" data-xp></div>
+<div class="ratebox"><span class="rate-label">قيّم {esc(name)}</span><div class="rate" data-rate="{slug}" data-base="{g['score']:.1f}"></div></div>
 </div>
 </section>
 
@@ -730,7 +784,9 @@ def game_page(g, rows):
 <p>{credit} إذا أعجبتك، جرّب لعبة أخرى من نفس التصنيف بالأسفل.</p>
 </section>
 
-{art_html}<section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
+{art_html}<section class="panel" id="reviews"><h2>تقييمات اللاعبين وتعليقاتهم</h2><div data-reviews="{slug}"></div></section>
+
+<section class="panel"><h2>أسئلة شائعة</h2><div class="faq">{fav}</div></section>
 
 <section class="panel"><h2>ألعاب مشابهة</h2><div class="rel">{rel}</div>
 <p style="margin:12px 0 0;font-size:13px"><a href="/ar/play/" style="color:#9fb0ff">كل الألعاب العربية →</a></p>
@@ -738,9 +794,11 @@ def game_page(g, rows):
 
 <footer>صُنع بواسطة <a href="/">MD Nexa</a> · <a href="/ar/play/">الأركيد بالعربية</a> · <a href="/play/{slug}/">Read this page in English</a></footer>
 </main>
-<script src="/play/points.js" defer></script>
-<script src="/play/arcade-pwa.js" defer></script>
-<script src="/play/arcade-events.js" defer></script>
+<script src="/play/points.js?v={JS_V}" defer></script>
+<script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/reviews.js?v={JS_V}" defer></script>
+<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
+<script src="/play/arcade-events.js?v={JS_V}" defer></script>
 </body>
 </html>"""
 
@@ -749,7 +807,7 @@ def main():
     rows = [g for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
             if g["slug"] in AR_GAMES]
     AR.mkdir(parents=True, exist_ok=True)
-    idx, css = take_style(index_page(rows), '/assets/play-index-ar.css')
+    idx, css = take_style(index_page(rows), '/assets/play-index-ar.css?v=' + CSS_V)
     if css:
         (ROOT / 'assets' / 'play-index-ar.css').write_text(css, encoding='utf-8')
     (AR / "index.html").write_text(minify(idx), encoding="utf-8")

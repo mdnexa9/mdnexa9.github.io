@@ -285,10 +285,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <p class="phint">W and S pitch, A and D roll, Q and E rudder, the number keys set the throttle and B is the brake. F and V move the flaps, T trims for the speed you are flying, C swaps between the chase and the cockpit view, and X bails out. On a phone, the stick in the corner flies and the buttons work the throttle.</p>
 </div>
 
-<script src="/play/api.js" defer></script>
-<script src="/play/points.js" defer></script>
-<script src="/play/ratings.js" defer></script>
-<script src="/play/player.js" defer></script>
+<script src="/play/api.js?v=4" defer></script>
+<script src="/play/points.js?v=4" defer></script>
+<script src="/play/ratings.js?v=4" defer></script>
+<script src="/play/player.js?v=4" defer></script>
 <script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
 var off=function(){v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
@@ -608,8 +608,9 @@ setTimeout(off,25000);})();</script>
   }
 })();
 </script>
-<script src="/play/arcade-pwa.js" defer></script>
-<script src="/play/arcade-events.js" defer></script>
+<script src="/play/arcade-pwa.js?v=4" defer></script>
+<script src="/play/arcade-events.js?v=4" defer></script>
+<script src="/play/play-shell.js?v=4" defer></script>
 <script>
 (function(){
   var p=document.getElementById('prot'),g=document.getElementById('prot-go');
