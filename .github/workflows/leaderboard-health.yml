@@ -1,0 +1,102 @@
+name: Leaderboard health check
+
+# Checks the leaderboard API every 15 minutes and records the result on the
+# health-log branch (leaderboard-health.jsonl, summary.json and README.md).
+# It never changes the site files on main.
+# Exit codes from tools/leaderboard_health.py: 0 = ok, 2 = slow, 1 = down.
+# A slow or down check fails the run so it is visible in the Actions tab and
+# GitHub sends a notice.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaderboard-health
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HEALTH_LOG_DIR: ${{ runner.temp }}/health-log
+    steps:
+      - name: Checkout main (for the check script)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Prepare the health-log branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf "$HEALTH_LOG_DIR"
+          if git ls-remote --exit-code --heads "$AUTH_URL" health-log >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch health-log "$AUTH_URL" "$HEALTH_LOG_DIR"
+          else
+            mkdir -p "$HEALTH_LOG_DIR"
+            git -C "$HEALTH_LOG_DIR" init -q
+            git -C "$HEALTH_LOG_DIR" checkout -q --orphan health-log
+            git -C "$HEALTH_LOG_DIR" remote add origin "$AUTH_URL"
+          fi
+          git -C "$HEALTH_LOG_DIR" config user.name "MD Nexa Bot"
+          git -C "$HEALTH_LOG_DIR" config user.email "mdnexa9@gmail.com"
+
+      - name: Probe the leaderboard API
+        id: probe
+        run: |
+          set +e
+          python3 tools/leaderboard_health.py \
+            --json-out "$RUNNER_TEMP/probe.json" \
+            --append-dir "$HEALTH_LOG_DIR" \
+            --summary "$GITHUB_STEP_SUMMARY"
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Probe exit code: $code (0 = ok, 2 = slow, 1 = down)"
+
+      - name: Save the result to the health-log branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d "$HEALTH_LOG_DIR/.git" ]; then
+            echo "health-log checkout is missing" >&2
+            exit 1
+          fi
+          git -C "$HEALTH_LOG_DIR" add -A
+          if git -C "$HEALTH_LOG_DIR" diff --cached --quiet; then
+            echo "nothing to save"
+            exit 0
+          fi
+          git -C "$HEALTH_LOG_DIR" commit -q -m "Health log: $(date -u +%Y-%m-%dT%H:%MZ) [health-bot]"
+          for attempt in 1 2 3 4 5; do
+            if git -C "$HEALTH_LOG_DIR" push -q origin HEAD:refs/heads/health-log; then
+              echo "health log pushed"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            sleep $((attempt * 5))
+            git -C "$HEALTH_LOG_DIR" pull --rebase --autostash -q origin health-log || { git -C "$HEALTH_LOG_DIR" rebase --abort || true; }
+          done
+          echo "could not push the health log" >&2
+          exit 1
+
+      - name: Report slow or down
+        if: always()
+        env:
+          CODE: ${{ steps.probe.outputs.code }}
+        run: |
+          case "${CODE:-1}" in
+            0) echo "Leaderboard API is healthy."; exit 0 ;;
+            2) echo "Leaderboard API is slow."; exit 2 ;;
+            *) echo "Leaderboard API is down or the check did not finish."; exit 1 ;;
+          esac
