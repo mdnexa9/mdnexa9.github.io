@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      HEALTH_LOG_DIR: ${{ runner.temp }}/health-log
+      HEALTH_LOG_DIR: /tmp/health-log
     steps:
       - name: Checkout main (for the check script)
         uses: actions/checkout@v4
