@@ -32,7 +32,7 @@
   var S = AR ? {
     intro: 'رأيك يساعد اللاعب التالي على اختيار لعبة. التعليقات تُحفظ على خادم MD Nexa وتظهر لكل الزوار.',
     empty: 'لا تعليقات بعد — كن أول من يكتب رأيه.',
-    stars: 'تقييمك', name: 'اسمك (اختياري)', namePh: 'لاعب',
+    stars: 'تقييمك', name: 'اسمك', namePh: 'لاعب', change: 'تغيير',
     text: 'تعليقك', textPh: 'اكتب رأيك في اللعبة…',
     post: 'انشر التعليق', posting: 'جارٍ النشر…', done: 'شكرًا — نُشر تعليقك وظهر للجميع.',
     saved: 'حُفظ تعليقك على هذا الجهاز.', queued: 'حُفظ تعليقك على هذا الجهاز وسيُنشر تلقائيًا عند عودة الاتصال.',
@@ -43,7 +43,7 @@
   } : {
     intro: 'Your review helps the next player pick a game. Reviews are saved on the MD Nexa server and shown to every visitor.',
     empty: 'No reviews yet — be the first to write one.',
-    stars: 'Your rating', name: 'Your name (optional)', namePh: 'Player',
+    stars: 'Your rating', name: 'Your name', namePh: 'Player', change: 'Change',
     text: 'Your review', textPh: 'Write what you think of the game…',
     post: 'Post review', posting: 'Posting…', done: 'Thanks — your review is posted for everyone.',
     saved: 'Your review is saved on this device.', queued: 'Saved on this device — it will post by itself when you are back online.',
@@ -78,6 +78,8 @@
     '.rv-pick button:hover,.rv-pick button:focus-visible{transform:scale(1.15);color:#ffd166}',
     '.rv-pick button:focus-visible{outline:2px solid #5fe3ff;outline-offset:2px;border-radius:6px}',
     '.rv input[type=text],.rv textarea{width:100%;box-sizing:border-box;background:#090818;border:1px solid #262350;color:#eef1f9;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px}',
+    '.rv input.rv-name[readonly]{opacity:.9;cursor:default;background:#0b0c1d}',
+    '.rv-ren{background:none;border:0;color:#9fb0ff;font:inherit;font-size:12px;cursor:pointer;padding:8px 2px;text-decoration:underline;text-decoration-color:#33405e;white-space:nowrap}',
     '.rv textarea{min-height:76px;resize:vertical}',
     '.rv input:focus-visible,.rv textarea:focus-visible{outline:2px solid #5fe3ff;outline-offset:1px}',
     '.rv-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
@@ -122,6 +124,55 @@
   function voter() {
     try { if (W.MDN && W.MDN.voter) return W.MDN.voter(); } catch (e) {}
     return '';
+  }
+  function playerName() {
+    var n = clean(ls('mdn:name') || '', 14);
+    if (!n && W.MDN && typeof W.MDN.autoName === 'function') {
+      try { n = clean(W.MDN.autoName() || '', 14); } catch (e) {}
+    }
+    if (!n) {
+      var vid = ls('mdn:vid') || '';
+      if (!vid && W.MDN && W.MDN.voter) { try { vid = W.MDN.voter() || ''; } catch (e) {} }
+      n = clean('Player ' + (String(vid).slice(-3) || 'X').toUpperCase(), 14);
+      try { ls('mdn:name', n); } catch (e) {}
+    }
+    return n || 'Player';
+  }
+  function saveLocalName(n) {
+    n = clean(n, 14);
+    if (!n) return;
+    try { ls('mdn:name', n); } catch (e) {}
+    try { D.dispatchEvent(new CustomEvent('mdn:name', { detail: { name: n } })); } catch (e) {}
+  }
+  function renameCached() {
+    var n = playerName();
+    if (!n) return;
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(CACHE) === 0) keys.push(k);
+      }
+    } catch (e) {}
+    keys.forEach(function (k) {
+      var slug = k.slice(CACHE.length);
+      var c = cache(slug), touched = false;
+      var list = c.list.map(function (r) {
+        if (r && r.own && r.name !== n) { touched = true; r.name = n; }
+        return r;
+      });
+      if (touched) { saveCache(slug, list); paintBoxes(slug); }
+    });
+    var q = queue(), qTouched = false;
+    q.forEach(function (r) { if (r && r.name !== n) { r.name = n; qTouched = true; } });
+    if (qTouched) {
+      saveQueue(q);
+      q.forEach(function (r) { paintBoxes(r.slug); });
+    }
+  }
+  function refreshNames() {
+    [].forEach.call(D.querySelectorAll('.rv-name'), function (el) { el.value = playerName(); });
+    try { renameCached(); } catch (e) {}
   }
   function rid() {
     return 'q' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
@@ -267,7 +318,8 @@
             return '<button type="button" data-v="' + n + '" aria-label="' + esc(S.starsAria.replace('{n}', n)) + '" aria-pressed="false">★</button>';
           }).join('') + '</span></div>' +
         '<div class="rv-row"><label class="rv-lab" style="flex:1;min-width:150px">' + S.name +
-          '<input type="text" class="rv-name" maxlength="20" placeholder="' + esc(S.namePh) + '" autocomplete="nickname"></label></div>' +
+          '<input type="text" class="rv-name" maxlength="14" readonly aria-readonly="true" placeholder="' + esc(S.namePh) + '" autocomplete="nickname"></label>' +
+          '<button type="button" class="rv-ren">' + S.change + '</button></div>' +
         '<label class="rv-lab">' + S.text +
           '<textarea class="rv-textarea" maxlength="600" placeholder="' + esc(S.textPh) + '" required></textarea></label>' +
         '<div class="rv-actions"><button class="rv-send" type="submit">' + S.post + '</button><span class="rv-msg" role="status"></span></div>' +
@@ -281,7 +333,13 @@
     var msgEl = box.querySelector('.rv-msg');
     var flagEl = box.querySelector('.rv-flag');
     var formEl = box.querySelector('.rv-form');
-    nameEl.value = ls('mdn:name') || '';
+    var renEl = box.querySelector('.rv-ren');
+    nameEl.value = playerName();
+    nameEl.addEventListener('focus', function () { nameEl.value = playerName(); });
+    if (!(W.MDN && typeof W.MDN.askName === 'function')) renEl.hidden = true;
+    else renEl.addEventListener('click', function () {
+      W.MDN.askName(function () { nameEl.value = playerName(); });
+    });
 
     function paintList() {
       list = merge(slug);
@@ -350,8 +408,9 @@
         textEl.focus();
         return;
       }
-      var who = clean(nameEl.value, 20);
-      if (who) { try { ls('mdn:name', who); } catch (er) {} }
+      var who = playerName();
+      nameEl.value = who;
+      if ((ls('mdn:name') || '') !== who) saveLocalName(who);
       var row = { id: rid(), slug: slug, name: who || S.anon, stars: pick, text: text, at: Date.now() };
       var q = queue(); q.unshift(row); saveQueue(q);
       sendEl.disabled = true;
@@ -373,9 +432,12 @@
         .then(function (j) {
           saveQueue(queue().filter(function (x) { return x.id !== row.id; }));
           var got = j.review || {};
+          var finalName = clean(got.name || row.name, 14) || row.name;
+          if (finalName && (ls('mdn:name') || '') !== finalName) saveLocalName(finalName);
+          nameEl.value = finalName;
           var c = cache(slug);
           saveCache(slug, c.list.filter(function (x) { return x.id !== (got.id || row.id); }).concat([{
-            id: got.id || row.id, name: got.name || row.name, stars: got.stars || row.stars,
+            id: got.id || row.id, name: finalName, stars: got.stars || row.stars,
             text: got.text || row.text, at: got.at || row.at, own: true
           }]));
           try { if (W.MDN && W.MDN.postRate) W.MDN.postRate(slug, +row.stars); } catch (er) {}
@@ -419,6 +481,10 @@
       s.id = 'mdn-rv-css'; s.textContent = CSS;
       (D.head || D.documentElement).appendChild(s);
     }
+    D.addEventListener('mdn:name', refreshNames);
+    W.addEventListener('storage', function (e) {
+      if (e.key === 'mdn:name' || e.key === 'mdn:vid') refreshNames();
+    });
     [].forEach.call(D.querySelectorAll('[data-reviews]'), mount);
     flush();
   }

@@ -63,6 +63,7 @@ li.p1{background:linear-gradient(100deg,rgba(255,209,102,.08),transparent 60%)}
 .pts em{font-style:normal;color:#7c87a4;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
 .state{color:#8b96b4;font-size:13.5px;padding:22px 14px;margin:0}
 .state.err{color:#ffb3a7}
+.state .retry{margin-inline-start:6px;font:inherit;font-size:12.5px;font-weight:700;color:#08101f;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);border:0;border-radius:999px;padding:5px 13px;cursor:pointer}
 .note{margin:26px 0 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:#93a0bd;font-size:13px;line-height:1.7}
 .note b{color:#dfe6f8}
 footer{margin-top:28px;color:#6b7183;font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
@@ -112,7 +113,15 @@ footer a{color:#9fb0ff}
 <script>
 (function(){
 var rows=document.getElementById('rows'),state=document.getElementById('state'),meName=document.getElementById('me-name'),meEdit=document.getElementById('me-edit'),tabs=[].slice.call(document.querySelectorAll('.tab'));
-var titles={},days=7,API=(window.MDNAPI&&window.MDNAPI.base)||'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
+var titles={},days=7,lastPlayers=null,seq=0,API=(window.MDNAPI&&window.MDNAPI.base)||'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
+var T={
+  loading:'Loading the board…',
+  cached:'Showing the last saved board while we reconnect.',
+  emptyWeek:'No runs posted this week yet. Open a game, play a round, post your score — the board is one click away.',
+  empty:'No runs posted yet in this period.',
+  err:'The board could not be reached just now. Check your connection, then try again — your own best scores are still saved on this device.',
+  retry:'Try again'
+};
 fetch('/play/games.json').then(function(r){return r.json();}).then(function(list){
   (list||[]).forEach(function(g){titles[g.slug]=g.title;});
 }).catch(function(){});
@@ -125,13 +134,15 @@ function paintMe(){
 function fmt(n){return Number(n||0).toLocaleString('en-US');}
 function medal(i){return i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);}
 function render(players){
+  lastPlayers=players;
   rows.innerHTML='';
   if(!players.length){
     state.hidden=false;state.className='state';
-    state.textContent=days===7?'No runs posted this week yet. Open a game, play a round, post your score — the board is one click away.':'No runs posted yet in this period.';
+    state.textContent=days===7?T.emptyWeek:T.empty;
     return;
   }
   state.hidden=true;
+  var mine=(window.MDN&&((MDN.playerName&&MDN.playerName())||(MDN.name&&MDN.name())))||'';
   players.forEach(function(p,i){
     var li=document.createElement('li');
     if(i<3) li.className='p'+(i+1);
@@ -149,19 +160,36 @@ function render(players){
     var em=document.createElement('em');em.textContent='points';
     pts.appendChild(b);pts.appendChild(em);
     li.appendChild(r);li.appendChild(av);li.appendChild(box);li.appendChild(pts);
-    if(li.querySelector('.nm').textContent===(window.MDN&&((MDN.playerName&&MDN.playerName())||(MDN.name&&MDN.name())))) li.style.borderColor='#3d4d78';
+    if(nm.textContent===mine) li.style.borderColor='#3d4d78';
     rows.appendChild(li);
   });
 }
-function load(){
-  state.hidden=false;state.className='state';state.textContent='Loading the board…';
-  var p=(window.MDN&&MDN.getWeek)?MDN.getWeek(50,days):fetch(API+'/api/week?limit=50&days='+days).then(function(r){return r.json();});
+function note(text, isErr){
+  state.hidden=false;state.className='state'+(isErr?' err':'');
+  state.textContent=text;
+  if(isErr){
+    var b=document.createElement('button');
+    b.type='button';b.className='retry';b.textContent=T.retry;
+    b.addEventListener('click',function(){load();});
+    state.appendChild(document.createTextNode(' '));state.appendChild(b);
+  }
+}
+function load(quiet){
+  var my=++seq;
+  if(!quiet) note(T.loading,false);
+  var p=(window.MDNAPI&&MDNAPI.week)?MDNAPI.week(50,days):((window.MDN&&MDN.getWeek)?MDN.getWeek(50,days):fetch(API+'/api/week?limit=50&days='+days).then(function(r){return r.json();}));
   Promise.resolve(p).then(function(res){
+    if(my!==seq) return;
     if(res&&res.shared===false) throw new Error('offline');
-    render((res&&res.players)||[]);
+    var players=(res&&res.players)||[];
+    render(players);
+    if(res&&res.cached&&players.length) note(T.cached,false);
   }).catch(function(){
-    rows.innerHTML='';state.hidden=false;state.className='state err';
-    state.textContent='The board could not be reached just now. Check your connection and reload — your own best scores are still saved on this device.';
+    if(my!==seq) return;
+    if(quiet&&lastPlayers&&lastPlayers.length) return;
+    if(lastPlayers) render(lastPlayers);
+    if(!(lastPlayers&&lastPlayers.length)) rows.innerHTML='';
+    note(T.err,true);
   });
 }
 tabs.forEach(function(t){
@@ -174,6 +202,10 @@ tabs.forEach(function(t){
 meEdit.addEventListener('click',function(){
   if(window.MDN&&MDN.askName) MDN.askName(function(){paintMe();});
 });
+document.addEventListener('mdn:name',paintMe);
+window.addEventListener('online',function(){load(true);});
+setInterval(function(){ if(!document.hidden) load(true); }, 30000);
+if(window.MDN&&MDN.syncName) MDN.syncName();
 paintMe();load();
 if(window.addEventListener)window.addEventListener('load',function(){paintMe();});
 })();

@@ -16,6 +16,7 @@
   MDN.__player = true;
 
   var KEY = 'mdn:name';
+  var AUTO_KEY = 'mdn:name:auto';
   var CSS = [
     '.mdn-modal{position:fixed;inset:0;z-index:9999;background:rgba(4,5,11,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}',
     '.mdn-modal-card{width:min(100%,410px);background:#0b0f1c;border:1px solid #26304a;border-radius:18px;padding:22px 22px 18px;box-shadow:0 30px 80px -30px #000;color:#eef1f9;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}',
@@ -91,21 +92,33 @@
     });
   }
 
-  // Ask the API to claim a name. Resolves to {ok, name} or {ok:false, suggestion}.
+  // Ask the API to claim a name. Resolves to {ok, name} or {ok:false, taken, suggestion}.
   function claim(name) {
     return req('/api/name', { voter: MDN.voter(), name: clean(name) }).then(function (r) {
       var j = r.json || {};
-      if (r.status === 409) return { ok: false, suggestion: clean(j.suggestion || ''), name: clean(name) };
+      if (r.status === 409) return { ok: false, taken: true, suggestion: clean(j.suggestion || ''), name: clean(name) };
       if (r.status >= 200 && r.status < 300 && j.ok !== false) return { ok: true, name: clean(j.name || name) };
       if (r.status === 0) return { ok: true, name: clean(name), offline: true };
-      return { ok: false, suggestion: '', name: clean(name), error: j.error || r.status };
+      return { ok: false, taken: false, suggestion: '', name: clean(name), error: String(j.error || ('HTTP ' + r.status)).slice(0, 80) };
     });
   }
 
-  function save(v) {
+  function emit(v) {
+    try { document.dispatchEvent(new CustomEvent('mdn:name', { detail: { name: v || current() } })); } catch (e) {}
+  }
+  function isAuto(v) {
+    var flag = '';
+    try { flag = ls(AUTO_KEY) || ''; } catch (e) {}
+    if (flag === '1') return true;
+    if (flag === '0') return false;
+    return /^Player [A-Z0-9]{2,4}$/.test(v || '');
+  }
+  function save(v, auto) {
     v = clean(v);
     if (!v) return '';
     ls(KEY, v);
+    ls(AUTO_KEY, auto ? '1' : '0');
+    emit(v);
     return v;
   }
 
@@ -141,6 +154,11 @@
       msg.className = 'mdn-msg' + (ok ? ' ok' : '');
       msg.innerHTML = html;
     }
+    function skip() {
+      var cur = current();
+      if (cur) return cur;
+      return save(suggest(), true);
+    }
     function submit() {
       var v = clean(input.value);
       if (!v) { note('Type a name first.'); input.focus(); return; }
@@ -148,8 +166,13 @@
       note('Checking&hellip;', true);
       claim(v).then(function (r) {
         pri.disabled = false;
-        if (r.ok) { close(save(r.name)); return; }
+        if (r.ok) { close(save(r.name, false)); return; }
         input.classList.add('bad');
+        if (!r.taken) {
+          note('Could not save the name right now. Check your connection and try again.');
+          input.focus();
+          return;
+        }
         var alt = clean(r.suggestion);
         note((alt ? 'That name is taken by another player. Try <b>' + alt + '</b>.' : 'That name is taken by another player.') +
           (alt ? '<button type="button" class="mdn-use">Use it</button>' : ''));
@@ -163,12 +186,12 @@
       });
     }
     pri.addEventListener('click', submit);
-    wrap.querySelector('.gho').addEventListener('click', function () { close(usable(input.value)); });
-    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(usable(input.value)); });
+    wrap.querySelector('.gho').addEventListener('click', function () { close(skip()); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(skip()); });
     input.addEventListener('input', function () { input.classList.remove('bad'); note(''); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submit(); }
-      if (e.key === 'Escape') close('');
+      if (e.key === 'Escape') close(skip());
     });
   }
   function ensure() {
@@ -186,8 +209,15 @@
     var given = usable(nameIn);
     return ensure().then(function (who) {
       var name = usable(who) || given;
+      if (!name) name = autoName();
       if (!name) throw new Error('no name');
-      return post.call(MDN, slug, score, name).catch(function (err) {
+      return post.call(MDN, slug, score, name).then(function (res) {
+        if (res && res.name) {
+          var fresh = usable(res.name);
+          if (fresh && current() === name) save(fresh, isAuto(name));
+        }
+        return res;
+      }).catch(function (err) {
         if (!/taken|409/i.test(String((err && err.message) || ''))) throw err;
         ls(KEY, '');
         return new Promise(function (resolve, reject) {
@@ -204,6 +234,7 @@
   // The shared weekly board, when this build of ratings.js does not carry it.
   if (!MDN.getWeek) {
     MDN.getWeek = function (limit, days) {
+      if (window.MDNAPI && typeof window.MDNAPI.week === 'function') return window.MDNAPI.week(limit || 25, days || 7);
       return req('/api/week?limit=' + (limit || 25) + '&days=' + (days || 7))
         .then(function (r) {
           var j = r.json || {};
@@ -214,17 +245,50 @@
     };
   }
 
+  // Keep the saved name in sync with the name table on the server. A default
+  // name taken on another device switches to the free name the API offers.
+  var syncing = '';
+  function syncName() {
+    var cur = current();
+    if (!cur || syncing === cur) return;
+    syncing = cur;
+    claim(cur).then(function (r) {
+      if (syncing === cur) syncing = '';
+      if (current() !== cur) return;
+      if (r.ok) {
+        if (r.name && r.name !== cur) save(r.name, isAuto(cur));
+        return;
+      }
+      if (!r.taken) return;
+      var tries = 0;
+      function retry(alt) {
+        alt = clean(alt);
+        if (!alt || tries >= 3 || current() !== cur) return;
+        tries++;
+        claim(alt).then(function (r2) {
+          if (current() !== cur) return;
+          if (r2.ok) { save(r2.name, isAuto(cur)); return; }
+          if (r2.taken) retry(r2.suggestion || suggest());
+        });
+      }
+      retry(r.suggestion || suggest());
+    });
+  }
+
   // A default name ("Player XXX") so automatic score posts need no click.
   // The player can still change it from the play bar or the name dialog.
   function autoName() {
     var cur = current();
-    if (cur) return cur;
-    return save(suggest());
+    if (cur) { syncName(); return cur; }
+    var name = save(suggest(), true);
+    syncName();
+    return name;
   }
 
   MDN.askName = ask;
   MDN.playerName = current;
   MDN.autoName = autoName;
+  MDN.syncName = syncName;
 
   /* ---------------------------------------------------------------- *
    * The strip in the play bar: who you are, and posting a run from a
@@ -248,14 +312,10 @@
       var runBtn = hasOwnPostButton(bar) ? null : postButton();
       if (runBtn) who.appendChild(runBtn);
     }
-    function revision() {
-      // A renamed device keeps one name on the board: push it to the API too.
-      paint();
-      var cur = current();
-      if (cur) req('/api/name', { voter: MDN.voter(), name: cur });
-    }
+    function revision() { paint(); syncName(); }
     paint();
     bar.insertBefore(who, bar.firstChild);
+    document.addEventListener('mdn:name', paint);
 
     // A game with no end screen never shows its game-over card, so the strip
     // keeps itself up to date and offers the number on screen for posting.
@@ -475,9 +535,8 @@
     }, 2500);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { style(); strip(); frameKeys(); touchPad(); });
-  } else {
-    style(); strip(); frameKeys(); touchPad();
-  }
+  function start() { style(); strip(); frameKeys(); touchPad(); syncName(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+  window.addEventListener('online', syncName);
 })();

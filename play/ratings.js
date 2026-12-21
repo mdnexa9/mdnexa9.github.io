@@ -135,12 +135,12 @@
     var rows = board(slug); rows.push(row); saveBoard(slug, rows);
     var local = rows.indexOf(row) + 1;
     return api('/api/score', { slug: slug, voter: voter(), score: row.score, name: row.name })
-      .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [] }; })
+      .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [], name: j.name || row.name }; })
       .catch(function () {
         var q = pending(PEND_SCORE);
         q.push({ id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), slug: slug, score: row.score, name: row.name });
         savePending(PEND_SCORE, q);
-        return { shared: false, rank: local, scores: rows.slice(0, 10) };
+        return { shared: false, rank: local, scores: rows.slice(0, 10), name: row.name };
       });
   }
 
@@ -403,7 +403,12 @@
     box.classList.add('post');
     var input = document.createElement('input');
     input.type = 'text'; input.maxLength = 14; input.placeholder = S.name;
-    input.value = name(); input.setAttribute('aria-label', S.boardName);
+    input.value = name() || (window.MDN && window.MDN.autoName ? window.MDN.autoName() || '' : '');
+    input.readOnly = true; input.setAttribute('aria-label', S.boardName);
+    document.addEventListener('mdn:name', function (e) {
+      var n = (e && e.detail && e.detail.name) || name();
+      if (n) input.value = n;
+    });
     var btn = el('button', null, S.post); btn.type = 'button';
     var msg = el('span', 'msg');
     box.appendChild(input); box.appendChild(btn); box.appendChild(msg);
@@ -422,10 +427,13 @@
     btn.addEventListener('click', function () {
       var s = score();
       if (!s) { msg.className = 'msg err'; msg.textContent = S.needRound; return; }
-      var who = (input.value || '').trim().slice(0, 14);
-      ls('mdn:name', who);
+      var M = window.MDN;
+      var who = (M && M.autoName ? M.autoName() : '') || (input.value || '').trim().slice(0, 14);
+      if (!who) { msg.className = 'msg err'; msg.textContent = S.name + '?'; return; }
+      input.value = who;
       msg.className = 'msg'; msg.textContent = S.posting;
       postScore(slug, s, who).then(function (r) {
+        if (r && r.name) { try { ls('mdn:name', r.name); } catch (e) {} input.value = r.name; }
         msg.className = 'msg';
         msg.textContent = r.shared ? S.posted.replace('{n}', r.rank) : S.savedScore;
         var b = document.querySelector('[data-scores="' + slug + '"]');
