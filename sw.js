@@ -15,7 +15,7 @@
  */
 'use strict';
 
-var VERSION = 'mdn-arcade-2026-12-20e';
+var VERSION = 'mdn-arcade-2026-12-21a';
 var SHELL = 'mdn-shell-' + VERSION;
 var RUNTIME = 'mdn-runtime-' + VERSION;
 var OFFLINE_URL = '/offline/';
@@ -34,6 +34,7 @@ var CORE = [
   '/play/ratings.js',
   '/play/player.js',
   '/play/share-score.js',
+  '/play/hosted-auto.js',
   '/play/reviews.js',
   '/play/arcade-home.js',
   '/play/play-shell.js',

@@ -705,6 +705,7 @@ def play(g):
 <script src="/play/arcade-pwa.js" defer></script>
 <script src="/play/arcade-events.js" defer></script>
 <script src="/play/bridge.js" defer></script>
+<script src="/play/hosted-auto.js" defer></script>
 <script>
 (function(){{
   /* Arabic page: the game opens in Arabic too. */

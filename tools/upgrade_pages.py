@@ -25,7 +25,8 @@ from arcade_index_css import JS_V  # noqa: E402
 
 PLAY = ROOT / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
-          "arcade-events", "arcade-home", "bridge", "play-shell", "share-score")
+          "arcade-events", "arcade-home", "bridge", "play-shell", "share-score",
+          "hosted-auto")
 VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 
 
@@ -67,13 +68,15 @@ def landing(h: str, slug: str, score: float) -> str:
     return h
 
 
-def play(h: str) -> str:
+def play(h: str, hosted: bool = False) -> str:
     h = version(h)
     if not has(h, "api"):
         h = add_head(h, "api")
     missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events", "share-score") if not has(h, n)]
     if "<iframe" in h and not has(h, "play-shell"):
         missing.append("play-shell")
+    if "<iframe" in h and hosted and not has(h, "hosted-auto"):
+        missing.append("hosted-auto")
     if missing:
         h = add_end(h, missing)
     return h
@@ -94,7 +97,7 @@ def main() -> None:
         pp = PLAY / slug / "play" / "index.html"
         if pp.exists():
             old = pp.read_text(encoding="utf-8")
-            new = play(old)
+            new = play(old, not g.get("own", True))
             if new != old:
                 pp.write_text(new, encoding="utf-8")
                 changed_p += 1
