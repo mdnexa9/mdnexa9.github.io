@@ -14,6 +14,48 @@ BASE = "https://mdnexa.online"
 
 ARTICLES = [
     dict(
+        slug="rubber-grab-stretchy-arm-puzzle", play="rubber-grab", product="rubber-grab", name="Rubber Grab", price="7", mins=5,
+        date="2026-12-21", human="21 Dec 2026", rss="Mon, 21 Dec 2026 00:00:00 +0000",
+        title="Rubber Grab: a rubber arm, 100 rooms and no engine",
+        desc="Rubber Grab is a 100-room stretchy-arm puzzle in one HTML file of about 190 KB. How the arm bends around walls, why each room is a small puzzle, and what the $7 source file lets you change.",
+        h1='Rubber Grab: one arm,<br>100 <em>rooms</em>',
+        lead="Rubber Grab gives you one silly toy: a hand on a rubber arm. Drag anywhere and the arm shoots out from the hero, bends around a wall and grabs the first thing it touches. "
+             "It is free in the browser and one HTML file of about 190 KB. This is how that file works, and what $7 lets you change.",
+        sections=[
+            ("One file, one canvas, no engine", [
+                "The whole game is <code>index.html</code>, about 190 KB: plain HTML, CSS and JavaScript on one canvas, with sound synthesised in the browser. "
+                "No npm install, no bundler, no engine library, no CDN and no network call. It runs from a folder, offline, and it is built for one thumb on a phone.",
+                "Nothing on screen is loaded from another server. Walls, spikes, keys, crates, the hero and the hand are all drawn by the same code that simulates them, which keeps the file small and the look consistent.",
+            ]),
+            ("The arm is the whole game", [
+                "Press anywhere and the hand travels toward your pointer. If a wall is between the hero and your finger, the arm bends around the corner instead of passing through it. "
+                "The first object the hand touches is the one it takes: a key, a lever, a switch, a crate.",
+                "Let go and the arm snaps back. That pull is the second half of the idea: grab a key that hangs across a gap and the hero comes with it, or pull a crate under your feet. "
+                "Some switches stay open only while the hand holds them, so a room can ask you to stretch, press and move fast before the gate closes again.",
+            ]),
+            ("Rooms that stay fair", [
+                "There are 100 rooms across five worlds. The first ones ask you to reach a key across a gap; later worlds add moving gates, crates, blades and spikes, and one new trick at a time. "
+                "Each room is a small puzzle, not a race.",
+                "Sharp edges burst the hand and cost a life. A failed attempt restarts the room in about a second, so a wrong idea costs almost nothing. "
+                "Every room remembers your best time and how many fails it took, and the room list lets you jump back to any room you have reached. Progress lives in the browser save.",
+            ]),
+            ("What the file shows you", [
+                "The rooms are data, not code spread through the file. The <code>ROOMS</code> array holds each room: where the hero starts, where the walls, hazards and pickups are, and which theme it uses. "
+                "The five world palettes are in <code>THEMES</code>. The best time is stored under <code>rubberGrab.best.v1</code> and the mute flag under <code>rubberGrab.mute.v1</code>.",
+                "That layout makes the game easy to retheme. Change <code>THEMES</code> and the whole world changes colour. Add a room object at the end of <code>ROOMS</code> and it appears in the room list with the rest.",
+            ]),
+            ("What $7 buys", [
+                "You get the same single <code>index.html</code> that runs on this site, a README and a commercial licence. "
+                "The README points at the rooms, the palettes and the two save keys so an edit takes a minute instead of an afternoon.",
+                "The licence lets you ship the game inside apps and sites of your own, for clients or for yourself, free or paid, with ads or without, and rebrand or translate it. "
+                "It does not let you resell the file itself as a template or source product.",
+            ]),
+        ],
+        closer="A stretchy arm is one rule, and one rule is enough for a hundred rooms: reach, bend, grab, snap back. The file keeps that rule in plain JavaScript and a canvas, so a buyer can read it in an evening and change it the same night.",
+        related=[("Rubber Grab product page", "/products/rubber-grab/"), ("Rubber Grab in the store", "/store/#rubber-grab"),
+                 ("Play Rubber Grab free", "/play/rubber-grab/"), ("Arcade source notes", "/articles/own-games-arcade-guide/")],
+    ),
+    dict(
         slug="ink-road-draw-physics", play="ink-road", product="ink-road", name="Ink Road", price="7", mins=6,
         title="Ink Road: a physics puzzle where you draw the road",
         desc="Ink Road is a 100-level draw-the-road physics puzzle in one HTML file of about 145 KB. How the ink ball, the ink budget and the 10 worlds work, and what the $7 source file lets you change.",
@@ -258,6 +300,7 @@ ALT = {
     "merge-lab": "Merge Lab cover: smiling lab creatures stacked in a glass beaker under a dropper",
     "echo-blocks": "ECHO: Blocks cover: colourful neon blocks on an 8x8 board",
     "flip-rush": "Flip Rush cover: a small blue runner flying upside down along a neon ceiling",
+    "rubber-grab": "Rubber Grab cover: a stretchy rubber arm reaching across a puzzle room toward a key",
 }
 
 
@@ -278,7 +321,7 @@ def page(a):
            "&amp;utm_content=%s&amp;wanted=true&amp;code=LAUNCH20" % (a["product"], a["product"], slug))
     ld = json.dumps([
         {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
-         "datePublished": DATE, "dateModified": DATE, "inLanguage": "en",
+         "datePublished": a.get("date", DATE), "dateModified": a.get("date", DATE), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"},
          "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}},
          "mainEntityOfPage": {"@type": "WebPage", "@id": f"{BASE}/articles/{slug}/"},
@@ -297,7 +340,7 @@ def page(a):
 <div class="cta"><a class="btn" href="/play/{a['product']}/">Play {a['name']} free</a>
 <a class="btn ghost" href="{buy}">Buy the source — ${a['price']}</a></div>
 <div class="trust"><span>{mins} minutes</span><span>Written by the maker</span>
-<span>20 Dec 2026</span></div>
+<span>{a.get('human', '20 Dec 2026')}</span></div>
 </div></section>"""]
     for i, (head, paras) in enumerate(a["sections"]):
         cls = ' class="blk alt"' if i % 2 else ' class="blk"'
@@ -342,7 +385,7 @@ def main():
     assert first != -1, "articles list anchor not found"
     ins = first + len('<section class="blk"><div class="wrap">\n')
     new_cards = ""
-    for num, a in zip((33, 32, 31, 30), ARTICLES):
+    for num, a in zip(range(29 + len(ARTICLES), 29, -1), ARTICLES):
         if f'/articles/{a["slug"]}/' in t:
             continue
         cls = "prod flip" if num % 2 == 0 else "prod"
@@ -366,7 +409,7 @@ def main():
                   f"      <title>{esc(a['title'])}</title>\n"
                   f"      <link>{BASE}/articles/{a['slug']}/</link>\n"
                   f"      <guid>{BASE}/articles/{a['slug']}/</guid>\n"
-                  f"      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>\n"
+                  f"      <pubDate>{a.get('rss', 'Sun, 20 Dec 2026 00:00:00 +0000')}</pubDate>\n"
                   f"      <description>{esc(a['desc'])}</description>\n"
                   f"    </item>\n")
     if items:

@@ -19,6 +19,7 @@ GAMES = {
     "merge-lab": dict(name="Merge Lab", price="7", ar_price="٧ دولار"),
     "echo-blocks": dict(name="ECHO: Blocks", price="9", ar_price="٩ دولارات"),
     "flip-rush": dict(name="Flip Rush", price="7", ar_price="٧ دولار"),
+    "rubber-grab": dict(name="Rubber Grab", price="7", ar_price="٧ دولار"),
 }
 
 CSS = ('<style id="src-cta-css">'

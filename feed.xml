@@ -6,7 +6,14 @@
     <description>An independent software company. MD Work for work records, MD Corpses for one-finger climbing.</description>
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
-        <item>
+            <item>
+      <title>Rubber Grab: a rubber arm, 100 rooms and no engine</title>
+      <link>https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/</link>
+      <guid>https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Rubber Grab is a 100-room stretchy-arm puzzle in one HTML file of about 190 KB. How the arm bends around walls, why each room is a small puzzle, and what the $7 source file lets you change.</description>
+    </item>
+<item>
       <title>Flip Rush: one button, two floors and no finish line</title>
       <link>https://mdnexa.online/articles/flip-rush-gravity-runner/</link>
       <guid>https://mdnexa.online/articles/flip-rush-gravity-runner/</guid>

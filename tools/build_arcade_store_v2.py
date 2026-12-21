@@ -120,6 +120,30 @@ GAMES = [
         ],
         blurb_ar="المس لقلب الجاذبية واجرِ على الأرض أو السقف، وتفادَ الأشواك الوردية واجمع الشرر. نحو ٧٥ كيلوبايت وزرّ واحد. ترخيص تجاري.",
     ),
+    dict(
+        slug="rubber-grab", name="Rubber Grab", price="7", price_ar="٧",
+        desc="Rubber Grab is a 100-room stretchy-arm physics puzzle in one HTML file, about 190 KB of plain HTML and JavaScript with no engine: drag anywhere to throw a rubber hand around walls, grab keys and switches and pull the hero past spikes. Commercial licence for $7. Play it free first.",
+        lead="One stretchy-arm puzzle, 100 rooms, no engine: $7 with the source.",
+        og_alt="Rubber Grab cover: a stretchy rubber arm reaching across a puzzle room toward a key",
+        specs=[
+            ("One file", "<code>index.html</code>, about 190 KB. Plain HTML, CSS and JavaScript on one canvas with synthesised sound. No build step, no npm, no engine, no CDN, no network calls: it runs from a folder, offline, on desktop and on a phone."),
+            ("The same build as this site", 'Not a demo: this is the game in <a class="link" href="/play/rubber-grab/">/play/rubber-grab/</a>, all 100 rooms across five worlds.'),
+            ("A README that shows the knobs", 'The <code>ROOMS</code> array (hero start, walls, hazards and pickups for every room), the five palettes in <code>THEMES</code>, and the save keys <code>rubberGrab.best.v1</code> and <code>rubberGrab.mute.v1</code>.'),
+            ("The commercial licence", "Ship it inside unlimited apps and sites of your own, charge for them, ads or not, modify it and rebrand it. Not resale of the game as a template."),
+        ],
+        blurb="Stretch a rubber arm around walls, grab keys and switches and pull the hero past spikes across 100 rooms. About 190 KB, no engine. Commercial licence.",
+        name_key="rubber grab يد مطاطية ألغاز فيزياء 100 غرفة كود مصدر لعبة html5 gumroad",
+        desc_ar="Rubber Grab لعبة ألغاز فيزيائية من ١٠٠ غرفة: ذراعك شريط مطاطي، اسحب في أي مكان لتنطلق اليد حول الجدران وتلتقط المفاتيح والمقابض وتشدّ البطل فوق الأشواك. ملف HTML واحد نحو ١٩٠ كيلوبايت بجافاسكربت خالصة بلا محرّك. ترخيص تجاري بـ٧ دولارات. جرّبها مجاناً أولاً.",
+        lead_ar="لغز الذراع المطاطية، ١٠٠ غرفة، بلا محرّك: ٧ دولارات مع الكود المصدري.",
+        og_alt_ar="غلاف Rubber Grab: ذراع مطاطية ممتدة عبر غرفة ألغاز نحو مفتاح",
+        specs_ar=[
+            ("ملف واحد", "<code>index.html</code>، نحو ١٩٠ كيلوبايت. HTML وCSS وجافاسكربت خالصة على لوحة رسم واحدة بصوت مُصنّع داخلياً. بلا خطوة بناء ولا npm ولا محرّك ولا CDN ولا أي طلب شبكة: تعمل من مجلد، دون إنترنت، على الحاسب والهاتف."),
+            ("النسخة نفسها التي على هذا الموقع", 'ليست عرضاً تجريبياً: هذه هي اللعبة في <a class="link" href="/play/rubber-grab/">/play/rubber-grab/</a>، بالمائة غرفة في خمسة عوالم.'),
+            ("README يشرح الإعدادات", "مصفوفة <code>ROOMS</code> (بداية البطل والجدران والأخطار والغنائم في كل غرفة)، والألوان الخمسة في <code>THEMES</code>، ومفتاحا الحفظ <code>rubberGrab.best.v1</code> و<code>rubberGrab.mute.v1</code>."),
+            ("الترخيص التجاري", "ضمّنها داخل عدد غير محدود من تطبيقاتك ومواقعك، واشترِ منها، بإعلانات أو بلا إعلانات، وعدّلها وأعد تسميتها. لا إعادة بيع اللعبة كقالب."),
+        ],
+        blurb_ar="اسحب ذراعاً مطاطية حول الجدران والتقط المفاتيح والمقابض واشدد البطل فوق الأشواك في ١٠٠ غرفة. نحو ١٩٠ كيلوبايت بلا محرّك. ترخيص تجاري.",
+    ),
 ]
 
 HEAD_EN = """<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -392,10 +416,10 @@ def main():
     added = [g["slug"] for g in GAMES if f'id="{g["slug"]}"' not in t]
     if added:
         block = "\n".join(gcard_en(g) for g in GAMES if g["slug"] in added)
-        t = insert_after_article(t, "echo-universe-bundle", block)
-        t = t.replace("New &mdash; four games from our own arcade", "New &mdash; eight games from our own arcade")
-        t = t.replace("Level Liar, Tiny Planet, ECHO: Survivors and ECHO: Cosmos came out of our own arcade this week.",
-                      "Level Liar, Tiny Planet, ECHO: Survivors and ECHO: Cosmos came out of our own arcade this week, joined by Ink Road, Merge Lab, ECHO: Blocks and Flip Rush.")
+        t = insert_after_article(t, "flip-rush", block)
+        t = t.replace("New &mdash; eight games from our own arcade", "New &mdash; nine games from our own arcade")
+        t = t.replace("joined by Ink Road, Merge Lab, ECHO: Blocks and Flip Rush.",
+                      "joined by Ink Road, Merge Lab, ECHO: Blocks, Flip Rush and Rubber Grab.")
         sp.write_text(t, encoding="utf-8")
     print("store EN added", added)
 
@@ -405,10 +429,10 @@ def main():
     added = [g["slug"] for g in GAMES if f'id="{g["slug"]}"' not in t]
     if added:
         block = "\n".join(gcard_ar(g) for g in GAMES if g["slug"] in added)
-        t = insert_after_article(t, "echo-universe-bundle", block)
-        t = t.replace("جديد &mdash; أربع ألعاب من أركيدنا", "جديد &mdash; ثماني ألعاب من أركيدنا")
-        t = t.replace("Level Liar و Tiny Planet و ECHO: Survivors و ECHO: Cosmos خرجت من أركيدنا هذا الأسبوع.",
-                      "Level Liar و Tiny Planet و ECHO: Survivors و ECHO: Cosmos خرجت من أركيدنا هذا الأسبوع، وانضمّت إليها Ink Road و Merge Lab و ECHO: Blocks و Flip Rush.")
+        t = insert_after_article(t, "flip-rush", block)
+        t = t.replace("جديد &mdash; ثماني ألعاب من أركيدنا", "جديد &mdash; تسع ألعاب من أركيدنا")
+        t = t.replace("وانضمّت إليها Ink Road و Merge Lab و ECHO: Blocks و Flip Rush.",
+                      "وانضمّت إليها Ink Road و Merge Lab و ECHO: Blocks و Flip Rush و Rubber Grab.")
         sp.write_text(t, encoding="utf-8")
     print("store AR added", added)
 
@@ -420,8 +444,8 @@ def main():
         block = "".join(pitem_en(g) for g in GAMES if g["slug"] in added)
         assert "<!-- arcade-new:end -->" in t
         t = t.replace("<!-- arcade-new:end -->", block + "<!-- arcade-new:end -->", 1)
-        t = t.replace("<span>26 products</span>", "<span>30 products</span>")
-        t = t.replace(">All 26</button>", ">All 30</button>")
+        t = t.replace("<span>30 products</span>", "<span>31 products</span>")
+        t = t.replace(">All 30</button>", ">All 31</button>")
         pp.write_text(t, encoding="utf-8")
     print("products EN added", added)
 
@@ -433,8 +457,8 @@ def main():
         block = "".join(pitem_ar(g) for g in GAMES if g["slug"] in added)
         assert "<!-- arcade-new-ar:end -->" in t
         t = t.replace("<!-- arcade-new-ar:end -->", block + "<!-- arcade-new-ar:end -->", 1)
-        t = t.replace("٢٥ منتجاً", "٢٩ منتجاً")
-        t = t.replace("الكل ٢٥", "الكل ٢٩")
+        t = t.replace("٢٩ منتجاً", "٣٠ منتجاً")
+        t = t.replace("الكل ٢٩", "الكل ٣٠")
         pp.write_text(t, encoding="utf-8")
     print("products AR added", added)
 
