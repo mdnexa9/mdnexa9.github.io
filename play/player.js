@@ -121,6 +121,14 @@
     emit(v);
     return v;
   }
+  // The server accepted or returned this name (first score or review). Mark it
+  // as real so it can sync, and tell every widget on the page.
+  function confirmName(v) {
+    v = usable(v);
+    if (!v) return '';
+    if (current() === v && !isAuto(v)) return v;
+    return save(v, false);
+  }
 
   var box = null;
   function ask(done) {
@@ -214,7 +222,9 @@
       return post.call(MDN, slug, score, name).then(function (res) {
         if (res && res.name) {
           var fresh = usable(res.name);
-          if (fresh && current() === name) save(fresh, isAuto(name));
+          // Offline posts wait in the queue, so the name stays a local default
+          // until the queued score really reaches the server.
+          if (fresh && current() === name) save(fresh, res.shared === false ? isAuto(name) : false);
         }
         return res;
       }).catch(function (err) {
@@ -245,12 +255,13 @@
     };
   }
 
-  // Keep the saved name in sync with the name table on the server. A default
-  // name taken on another device switches to the free name the API offers.
+  // Keep a real (player-chosen or server-confirmed) name in sync with the name
+  // table on the server. Local default names ("Player XXX") are never sent:
+  // they are claimed on the server by the first posted score or review only.
   var syncing = '';
   function syncName() {
     var cur = current();
-    if (!cur || syncing === cur) return;
+    if (!cur || syncing === cur || isAuto(cur)) return;
     syncing = cur;
     claim(cur).then(function (r) {
       if (syncing === cur) syncing = '';
@@ -275,20 +286,21 @@
     });
   }
 
-  // A default name ("Player XXX") so automatic score posts need no click.
-  // The player can still change it from the play bar or the name dialog.
+  // A local default name ("Player XXX") so automatic score posts need no
+  // click. It stays in localStorage only; the server hears about it when the
+  // first score or review is posted. The player can still change it from the
+  // play bar or the name dialog.
   function autoName() {
     var cur = current();
-    if (cur) { syncName(); return cur; }
-    var name = save(suggest(), true);
-    syncName();
-    return name;
+    if (cur) return cur;
+    return save(suggest(), true);
   }
 
   MDN.askName = ask;
   MDN.playerName = current;
   MDN.autoName = autoName;
   MDN.syncName = syncName;
+  MDN.confirmName = confirmName;
 
   /* ---------------------------------------------------------------- *
    * The strip in the play bar: who you are, and posting a run from a
@@ -312,7 +324,7 @@
       var runBtn = hasOwnPostButton(bar) ? null : postButton();
       if (runBtn) who.appendChild(runBtn);
     }
-    function revision() { paint(); syncName(); }
+    function revision() { paint(); }
     paint();
     bar.insertBefore(who, bar.firstChild);
     document.addEventListener('mdn:name', paint);

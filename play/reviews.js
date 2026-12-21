@@ -141,7 +141,10 @@
   function saveLocalName(n) {
     n = clean(n, 14);
     if (!n) return;
-    try { ls('mdn:name', n); } catch (e) {}
+    if (W.MDN && typeof W.MDN.confirmName === 'function') {
+      try { if (W.MDN.confirmName(n)) return; } catch (e) {}
+    }
+    try { ls('mdn:name', n); ls('mdn:name:auto', '0'); } catch (e) {}
     try { D.dispatchEvent(new CustomEvent('mdn:name', { detail: { name: n } })); } catch (e) {}
   }
   function renameCached() {
@@ -243,6 +246,7 @@
             var q2 = queue().filter(function (x) { return x.id !== row.id; });
             saveQueue(q2);
             var got = j.review || {};
+            if (got.name) saveLocalName(got.name);
             var c = cache(row.slug);
             var list = c.list.filter(function (x) { return x.id !== got.id && x.id !== row.id; });
             list.unshift({ id: got.id || row.id, name: got.name || row.name, stars: got.stars || +row.stars, text: got.text || row.text, at: got.at || Date.now(), own: true });
@@ -410,7 +414,9 @@
       }
       var who = playerName();
       nameEl.value = who;
-      if ((ls('mdn:name') || '') !== who) saveLocalName(who);
+      // Local display only here: the name becomes real on this device when the
+      // server accepts the review (or when the queued review posts later).
+      if ((ls('mdn:name') || '') !== who) { try { ls('mdn:name', who); } catch (e) {} }
       var row = { id: rid(), slug: slug, name: who || S.anon, stars: pick, text: text, at: Date.now() };
       var q = queue(); q.unshift(row); saveQueue(q);
       sendEl.disabled = true;
@@ -433,7 +439,7 @@
           saveQueue(queue().filter(function (x) { return x.id !== row.id; }));
           var got = j.review || {};
           var finalName = clean(got.name || row.name, 14) || row.name;
-          if (finalName && (ls('mdn:name') || '') !== finalName) saveLocalName(finalName);
+          if (finalName) saveLocalName(finalName);
           nameEl.value = finalName;
           var c = cache(slug);
           saveCache(slug, c.list.filter(function (x) { return x.id !== (got.id || row.id); }).concat([{

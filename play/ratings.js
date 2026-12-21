@@ -86,6 +86,19 @@
   }
   function mine(slug) { return parseInt(ls('mdn:v:' + slug) || '0', 10) || 0; }
   function name() { return ls('mdn:name') || ''; }
+  // Save the name the server accepted with a score (a first post may get a
+  // free alternative). Uses player.js when it is on the page so the name
+  // stops being a local-only default and all widgets update.
+  function rememberName(n) {
+    n = String(n == null ? '' : n).replace(/\s+/g, ' ').trim().slice(0, 14);
+    if (!n) return;
+    var M = window.MDN;
+    if (M && typeof M.confirmName === 'function') {
+      try { if (M.confirmName(n)) return; } catch (e) {}
+    }
+    try { ls('mdn:name', n); ls('mdn:name:auto', '0'); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mdn:name', { detail: { name: n } })); } catch (e) {}
+  }
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -238,6 +251,7 @@
       if (!x || !x.slug || !x.score) return;
       api('/api/score', { slug: x.slug, voter: voter(), score: x.score, name: x.name || 'Player' }).then(function (j) {
         dropPending(PEND_SCORE, function (y) { return y.id === x.id; });
+        if (j && j.name) rememberName(j.name);
         var b = document.querySelector('[data-scores="' + x.slug + '"]');
         if (b && b._mdnReload && j && j.scores) b._mdnReload(j.scores);
       }).catch(function () {});
@@ -433,7 +447,11 @@
       input.value = who;
       msg.className = 'msg'; msg.textContent = S.posting;
       postScore(slug, s, who).then(function (r) {
-        if (r && r.name) { try { ls('mdn:name', r.name); } catch (e) {} input.value = r.name; }
+        if (r && r.name) {
+          if (r.shared !== false) rememberName(r.name);
+          else { try { ls('mdn:name', r.name); } catch (e) {} }
+          input.value = r.name;
+        }
         msg.className = 'msg';
         msg.textContent = r.shared ? S.posted.replace('{n}', r.rank) : S.savedScore;
         var b = document.querySelector('[data-scores="' + slug + '"]');
