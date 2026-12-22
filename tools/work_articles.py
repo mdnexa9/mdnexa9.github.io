@@ -533,7 +533,7 @@ CODE5 = "Hourly pay           =(F9-G9)*rate + G9*rate*overtime_multiplier\nExamp
 PAGES = [
     dict(
         lang="en", path="en/timesheet-template", name="Timesheet template",
-        title="Free timesheet template: printable or for Excel and Google Sheets | MD Nexa",
+        title="Free timesheet template: printable, Excel, Google Sheets | MD Nexa",
         desc="A one-week timesheet template to print or paste into Excel or Google Sheets: the eight columns to keep, an example week worked out, and the totals that turn into pay.",
         og_desc="The eight columns, an example week and the totals that turn into pay.",
         main=EN_MAIN.replace("__CSS__", TABLE_CSS).replace("__TABLE__", EN_TABLE).replace("__PLAY__", PLAY)
@@ -573,7 +573,7 @@ PAGES = [
     ),
     dict(
         lang="it", path="it/modello-ore-lavorate", name="Modello ore lavorate",
-        title="Modello ore lavorate: registro settimanale da stampare o Excel | MD Nexa",
+        title="Modello ore lavorate: registro da stampare o Excel | MD Nexa",
         desc="Un modello per le ore lavorate in una settimana: le otto colonne da tenere, una settimana di esempio calcolata e le formule per Excel e Google Sheets.",
         og_desc="Il registro settimanale, una settimana di esempio e le formule per Excel.",
         main=IT_MAIN.replace("__CSS__", TABLE_CSS).replace("__TABLE__", IT_TABLE).replace("__PLAY__", PLAY)
