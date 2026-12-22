@@ -47,6 +47,15 @@ Nine files, one problem each, one payment — no subscription, no bundle, no car
 - Italian: https://mdnexa.online/it/ · privacy https://mdnexa.online/it/privacy/
 - German: https://mdnexa.online/de/ · Spanish: https://mdnexa.online/es/ · French: https://mdnexa.online/fr/
 
+## New guides (December 2026)
+
+- [Work hours calculator](https://mdnexa.online/en/work-hours-calculator/): start, end and unpaid break to decimal hours, overtime and pay, in the browser.
+- [Freelance invoice](https://mdnexa.online/en/freelance-invoice/): the ten fields a client cannot dispute and how to send it.
+- [حاسبة الأجر الإضافي](https://mdnexa.online/hasab-al-ajr-al-idafi/): overtime pay calculator in Arabic.
+- [Busta paga](https://mdnexa.online/it/busta-paga/): how to read an Italian payslip, in plain words.
+- [Timesheet template](https://mdnexa.online/en/timesheet-template/) · [Hours worked in Excel](https://mdnexa.online/en/hours-worked-in-excel/) · [نموذج سجل ساعات العمل](https://mdnexa.online/namadhaj-saat-al-amal/) · [ساعات العمل في Excel](https://mdnexa.online/hasab-saat-al-amal-excel/) · [Modello ore lavorate](https://mdnexa.online/it/modello-ore-lavorate/)
+- French: [Heures travaillées](https://mdnexa.online/fr/heures-travaillees/) · German: [Arbeitsstunden berechnen](https://mdnexa.online/de/arbeitsstunden-berechnen/) · Spanish: [Horas trabajadas](https://mdnexa.online/es/horas-trabajadas/)
+
 ## Reference
 
 - [Full text for assistants](https://mdnexa.online/llms-full.txt) · [Sitemap](https://mdnexa.online/sitemap.xml) · [Feed](https://mdnexa.online/feed.xml)

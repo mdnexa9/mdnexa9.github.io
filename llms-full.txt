@@ -65,7 +65,34 @@ A: Yes. The games and MD Work run without a connection once installed; progress 
 
 MD Nexa («مك نكسا») استوديو برمجيات مستقل يبني تطبيقات وألعاباً صغيرة وينشرها على Google Play. الموقع بالإنجليزية على https://mdnexa.online/ وبالعربية على https://mdnexa.online/ar/. المنتجات: MD Work (دفتر أجر يومي مجاني، بلا حساب، والبيانات على جهازك)، MD Corpses (لعبة تسلّق بإصبع واحد، ١٢ فصلاً ووضع لا نهائي و٢١ لغة)، MD Bolt Master (ألغاز فرز الصواميل، ١٤ لغة)، وMD Darkflow (ألغاز الأسهم، قيد المراجعة على Google Play). التواصل: واتساب ‎+39 376 144 3811 أو mdnexa9@gmail.com.
 
+## Work hours guides added December 2026
+
+- https://mdnexa.online/en/work-hours-calculator/
+- https://mdnexa.online/en/freelance-invoice/
+- https://mdnexa.online/hasab-al-ajr-al-idafi/
+- https://mdnexa.online/it/busta-paga/
+- https://mdnexa.online/fr/heures-travaillees/
+- https://mdnexa.online/de/arbeitsstunden-berechnen/
+- https://mdnexa.online/es/horas-trabajadas/
+- https://mdnexa.online/en/timesheet-template/
+- https://mdnexa.online/en/hours-worked-in-excel/
+- https://mdnexa.online/namadhaj-saat-al-amal/
+- https://mdnexa.online/hasab-saat-al-amal-excel/
+- https://mdnexa.online/it/modello-ore-lavorate/
+
 ## All URLs
+- https://mdnexa.online/it/modello-ore-lavorate/
+- https://mdnexa.online/hasab-saat-al-amal-excel/
+- https://mdnexa.online/namadhaj-saat-al-amal/
+- https://mdnexa.online/en/hours-worked-in-excel/
+- https://mdnexa.online/en/timesheet-template/
+- https://mdnexa.online/es/horas-trabajadas/
+- https://mdnexa.online/de/arbeitsstunden-berechnen/
+- https://mdnexa.online/fr/heures-travaillees/
+- https://mdnexa.online/it/busta-paga/
+- https://mdnexa.online/hasab-al-ajr-al-idafi/
+- https://mdnexa.online/en/freelance-invoice/
+- https://mdnexa.online/en/work-hours-calculator/
 
 - https://mdnexa.online/ (English home)
 - https://mdnexa.online/ar/ (Arabic home)

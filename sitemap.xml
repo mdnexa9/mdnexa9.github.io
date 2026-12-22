@@ -244,6 +244,14 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/de/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/de/arbeitsstunden-berechnen/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="de" href="https://mdnexa.online/de/arbeitsstunden-berechnen/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/de/arbeitsstunden-berechnen/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/en/articles/</loc>
       <lastmod>2026-12-08</lastmod>
       <changefreq>weekly</changefreq>
@@ -266,6 +274,14 @@
       <priority>0.7</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/day-rate-vs-hourly-rate/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/day-rate-vs-hourly-rate/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/en/freelance-invoice/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/freelance-invoice/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/freelance-invoice/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/en/guide/</loc>
@@ -332,6 +348,14 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/unpaid-wages/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/en/work-hours-calculator/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/work-hours-calculator/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/work-hours-calculator/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/en/work-hours-tracker/</loc>
       <lastmod>2026-12-08</lastmod>
       <changefreq>monthly</changefreq>
@@ -364,12 +388,28 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/es/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/es/horas-trabajadas/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://mdnexa.online/es/horas-trabajadas/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/es/horas-trabajadas/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/fr/</loc>
       <lastmod>2026-12-08</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/fr/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/fr/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/fr/heures-travaillees/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://mdnexa.online/fr/heures-travaillees/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/fr/heures-travaillees/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/free/</loc>
@@ -404,6 +444,14 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/guide/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/hasab-al-ajr-al-idafi/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/hasab-al-ajr-al-idafi/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/hasab-al-ajr-al-idafi/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/hasab-saat-al-amal-excel/</loc>
       <lastmod>2026-12-22</lastmod>
       <changefreq>monthly</changefreq>
@@ -434,6 +482,14 @@
       <priority>0.7</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/it/articoli/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/it/articoli/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/it/busta-paga/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="it" href="https://mdnexa.online/it/busta-paga/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/it/busta-paga/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/it/modello-ore-lavorate/</loc>
