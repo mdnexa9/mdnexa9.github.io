@@ -1,0 +1,45 @@
+# Keeps the "Get the source code" links on the own-game play pages and wrappers.
+# Page rebuilds sometimes drop them; this puts them back after every push and once a day.
+name: Keep the source-code links on the play pages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/source-cta.yml"
+      - "tools/play_source_cta.py"
+      - "tools/play_source_bundle.py"
+      - "tools/play_wrapper_source.py"
+permissions:
+  contents: write
+concurrency:
+  group: source-cta
+  cancel-in-progress: true
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python tools/play_source_cta.py
+          python tools/play_source_bundle.py
+          python tools/play_wrapper_source.py
+      - name: Commit
+        run: |-
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to do"; exit 0; fi
+          git commit -m "Keep the source-code links on the play pages [build-bot]"
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase --autostash origin/main || { git rebase --abort || true; }
+            sleep 10
+          done
+          exit 1

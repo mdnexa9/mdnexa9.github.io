@@ -15,6 +15,11 @@ GAMES = {
     "echo-survivors": "7",
     "echo-cosmos": "9",
     "echo": "19",
+    "rubber-grab": "7",
+    "ink-road": "7",
+    "merge-lab": "7",
+    "flip-rush": "7",
+    "echo-blocks": "9",
 }
 
 CSS = ('<style id="src-pill-css">'
