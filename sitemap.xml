@@ -284,6 +284,14 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/hourly-wage-calculator/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/en/hours-worked-in-excel/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/hours-worked-in-excel/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/hours-worked-in-excel/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/en/overtime-pay-calculator/</loc>
       <lastmod>2026-12-08</lastmod>
       <changefreq>monthly</changefreq>
@@ -306,6 +314,14 @@
       <priority>0.6</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/support/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/support/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/en/timesheet-template/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/en/timesheet-template/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/timesheet-template/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/en/unpaid-wages/</loc>
@@ -388,6 +404,14 @@
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/guide/"/>
     </url>
 <url>
+      <loc>https://mdnexa.online/hasab-saat-al-amal-excel/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/hasab-saat-al-amal-excel/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/hasab-saat-al-amal-excel/"/>
+    </url>
+<url>
       <loc>https://mdnexa.online/hisab-saat-al-amal/</loc>
       <lastmod>2026-12-08</lastmod>
       <changefreq>monthly</changefreq>
@@ -410,6 +434,14 @@
       <priority>0.7</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/it/articoli/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/it/articoli/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/it/modello-ore-lavorate/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="it" href="https://mdnexa.online/it/modello-ore-lavorate/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/it/modello-ore-lavorate/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/it/ore-non-pagate/</loc>
@@ -482,6 +514,14 @@
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/md-work/"/>
       <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/md-work/"/>
+    </url>
+<url>
+      <loc>https://mdnexa.online/namadhaj-saat-al-amal/</loc>
+      <lastmod>2026-12-22</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+      <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/namadhaj-saat-al-amal/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/namadhaj-saat-al-amal/"/>
     </url>
 <url>
       <loc>https://mdnexa.online/play/launch-kit/</loc>

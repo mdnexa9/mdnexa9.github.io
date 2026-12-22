@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كيف تحسب ساعات العمل في Excel؟ معادلات جاهزة | MD Nexa</title>
+  <meta name="description" content="معادلات حساب ساعات العمل في Excel وGoogle Sheets: الدخول والخروج، الراحة غير المدفوعة، الوردية الليلية، مجموع الأسبوع والإضافي، وخمسة أخطاء تغيّر الناتج.">
+<link rel="canonical" href="https://mdnexa.online/hasab-saat-al-amal-excel/">
+<link rel="alternate" hreflang="ar" href="https://mdnexa.online/hasab-saat-al-amal-excel/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/hasab-saat-al-amal-excel/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="MD Nexa">
+  <meta name="theme-color" content="#05070f">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=17">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MD Nexa">
+  <meta property="og:url" content="https://mdnexa.online/hasab-saat-al-amal-excel/">
+  <meta property="og:title" content="كيف تحسب ساعات العمل في Excel؟ معادلات جاهزة">
+  <meta property="og:description" content="معادلات الدخول والخروج والراحة والوردية الليلية والإضافي، مع خمسة أخطاء شائعة.">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:image" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta property="og:image:secure_url" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Nexa — Software Company">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta name="twitter:image:alt" content="MD Nexa — Software Company">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "كيف تحسب ساعات العمل في Excel؟ معادلات جاهزة",
+      "description": "معادلات حساب ساعات العمل في Excel وGoogle Sheets: الدخول والخروج، الراحة غير المدفوعة، الوردية الليلية، مجموع الأسبوع والإضافي، وخمسة أخطاء تغيّر الناتج.",
+      "inLanguage": "ar",
+      "url": "https://mdnexa.online/hasab-saat-al-amal-excel/",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Organization",
+        "name": "MD Nexa",
+        "url": "https://mdnexa.online/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MD Nexa",
+        "url": "https://mdnexa.online/",
+        "sameAs": [
+          "https://www.facebook.com/p/MD-Nexa-61596090351733",
+          "https://www.tiktok.com/@mdnexa.studio",
+          "https://www.youtube.com/@mdnexa.studio",
+          "https://www.instagram.com/mdnexa.studio/",
+          "https://mastodon.social/@mdnexa"
+        ]
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "MD Work",
+        "url": "https://mdnexa.online/md-work/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "لماذا يعطي =B2-A2 رقمًا عشريًا صغيرًا بدل الساعات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إكسل يخزّن الوقت كجزء من اليوم، فثماني ساعات ونصف تساوي 0.354. اضرب الفرق في 24 لتحصل على الساعات، واضبط تنسيق الخلية على رقم لا على وقت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أخصم الراحة غير المدفوعة في إكسل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اقسم الدقائق على 60 واطرحها: =MOD(D2-C2,1)*24-E2/60. اترك الراحة بالدقائق حتى تعمل معك 30 و45."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أحسب وردية تنتهي بعد منتصف الليل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غلّف الفرق بالدالة MOD: =MOD(D2-C2,1)*24. الطرح العادي يصبح سالبًا عندما يكون وقت الخروج أبكر من وقت الدخول."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أجمع الأسبوع وأحسب الإضافي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مجموع الأسبوع: =SUM(F2:F8). الإضافي لكل يوم: =MAX(0,F2-8)، ثم =SUM(G2:G8) لمجموع الأسبوع."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تعمل المعادلات نفسها في Google Sheets؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. الدوال MOD وSUM وMAX تتصرّف بالطريقة نفسها. إذا ظهرت المعادلة كنص فالخلية منسّقة كنص عادي، فغيّرها إلى تلقائي."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MD Nexa",
+          "item": "https://mdnexa.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://mdnexa.online/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ساعات العمل في Excel",
+          "item": "https://mdnexa.online/hasab-saat-al-amal-excel/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script></head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="/" aria-label="MD Nexa">
+        <img src="/assets/logo.svg" alt="MD Nexa logo" width="38" height="38" decoding="async" loading="eager">
+        <span class="wordmark"><span class="wm-light">MD</span><span class="wm-bold">NEXA</span></span>
+      </a>
+      <nav class="nav" aria-label="أقسام الموقع">
+        <a class="nav-link" href="/">الرئيسية</a>
+        <a class="nav-link" href="/#products">المنتجات</a>
+        <a class="nav-link" href="/services/">الخدمات</a>
+        <a class="nav-link" href="/company/">الشركة</a>
+        <a class="nav-link" href="/articles/">المقالات</a>
+        <a class="nav-link" href="/support/">الدعم</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn-ghost" href="/en/work-hours/">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>دليل عملي · ساعات العمل في Excel</p>
+        <h1 class="hero-title" style="max-width:24ch">
+          <span class="line-1">ساعات العمل في Excel</span>
+          <span class="line-2 grad-text">بلا معادلات معطوبة.</span>
+        </h1>
+        <p class="hero-sub">وقت الدخول ناقص وقت الخروج يبدو بسيطًا، ثم تظهر الخلية 0.354 أو رقمًا سالبًا. هذه هي المعادلات التي تعمل مع اليوم العادي، والراحة غير المدفوعة، والوردية الليلية، والأسبوع الذي فيه إضافي — في Excel وGoogle Sheets.</p>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <div class="about-copy">
+          <style>
+.tblwrap{overflow-x:auto;margin:18px 0 6px}
+table.ts{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+table.ts th,table.ts td{border:1px solid rgba(255,255,255,.16);padding:8px 10px;text-align:start;vertical-align:top}
+table.ts th{background:rgba(56,232,255,.10);font-weight:700}
+table.ts tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+table.ts td.num,table.ts th.num{text-align:center;white-space:nowrap}
+table.ts tr.total td{font-weight:700;background:rgba(56,232,255,.08)}
+.tsnote{font-size:.86rem;opacity:.75;margin:0 0 10px}
+.tscode{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto;font-size:.92rem;white-space:pre}
+</style>
+          <h2 class="section-title">ترتيب الأعمدة الذي تتوقعه المعادلات</h2>
+          <p>اليوم في العمود A، والدخول في C، والخروج في D، والراحة غير المدفوعة بالدقائق في E. أول يوم عمل في الصف 2. ساعات العمل في F، والإضافي في G.</p>
+          <pre class="tscode">A: day   C: start   D: end   E: break (minutes)   F: hours   G: overtime</pre>
+          <p>العمودان C وD يجب أن يكونا وقتين حقيقيين (08:00) مع النقطتين. النص مثل «8.00» أو «8 صباحًا» كلمة بالنسبة لإكسل، والكلمات لا تُطرح.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">لماذا يفشل الطرح العادي</h2>
+          <p>الوقت في إكسل جزء من اليوم: 08:00 تساوي 0.333 و16:30 تساوي 0.6875. لذلك يعطي <code dir="ltr">D2-C2</code> الناتج 0.354166… وهو 8.5 ساعات كجزء من 24. الحل بخطوتين، دائمًا معًا:</p>
+          <pre class="tscode">Hours in decimal     = (D2-C2)*24
+Format the cell as Number, not as Time.</pre>
+          <p>الضرب في 24 يعطي الساعات بالنظام العشري (8.5). واضبط تنسيق الخلية على <strong>رقم بخانة أو خانتين عشريتين</strong> لتظهر 8.5؛ وإذا بقي التنسيق وقتًا ظهرت 8:30، وهي القيمة نفسها بلباس آخر.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">إضافة الراحة غير المدفوعة</h2>
+          <p>اترك الراحة بالدقائق. اقسم على 60 لتحويل الدقائق إلى ساعات ثم اطرح:</p>
+          <pre class="tscode">Hours with break     =MOD(D2-C2,1)*24-E2/60</pre>
+          <p>من 08:00 إلى 16:30 مع راحة 30 دقيقة: 8.5 − 0.5 = 8.0 ساعات. ومع راحة 45 دقيقة: 7.75.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">الورديات التي تعبر منتصف الليل</h2>
+          <p>من 20:00 إلى 04:00 يعطي فرقًا سالبًا، لأن 04:00 «أبكر» من 20:00 في اليوم نفسه. الدالة <code>MOD</code> تعيد الناتج إلى اليوم الكامل:</p>
+          <pre class="tscode">Night shift          =MOD(D2-C2,1)*24</pre>
+          <p>من 20:00 إلى 04:00 = 8.0 ساعات. المعادلة نفسها تعمل مع اليوم العادي أيضًا، فاستخدمها في كل الصفوف.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">مجموع الأسبوع والإضافي</h2>
+          <p>الساعات في F2:F8 والإضافي في G2:G8، والدوام الكامل 8 ساعات:</p>
+          <pre class="tscode">Week hours           =SUM(F2:F8)
+Overtime per day     =MAX(0,F2-8)
+Week overtime        =SUM(G2:G8)</pre>
+
+          <h2 class="section-title" style="margin-block-start:34px">من الساعات إلى الأجر</h2>
+          <p>أجر الساعة في خلية — مثلًا 12.00 — ومعامل الإضافي في خلية أخرى (1.5):</p>
+          <pre class="tscode">Hourly pay           =(F9-G9)*rate + G9*rate*overtime_multiplier
+Example: (37-1)*12 + 1*12*1.5 = 450.00</pre>
+          <p>لأسبوع المثال (37.0 ساعة منها 1.0 إضافي) الناتج: 36 × 12 + 1 × 12 × 1.5 = 450.00. وإذا كنت تُدفع باليوم فاعدّ الأيام لا الساعات: <code dir="ltr">=COUNTIF(A2:A8,"full")*96+COUNTIF(A2:A8,"half")*48</code> لأربعة أيام كاملة ونصف يوم تعطي 432.00. وحساب أجر اليوم في <a href="/saat-al-amal-fi-al-shahr/">كم ساعة عمل في الشهر</a>.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">خمسة أخطاء تغيّر المجموع بصمت</h2>
+          <p><strong>1. أوقات مكتوبة كنص.</strong> إذا التصق 08:00 بحافة الخلية فهو غالبًا نص. أعد كتابته بالنقطتين في خلية منسّقة كوقت.</p>
+          <p><strong>2. تنسيق الناتج كوقت.</strong> 8.5 تظهر 8:30؛ ليست خطأ لكنها فخ عند القراءة. انسّق الساعات كرقم.</p>
+          <p><strong>3. خلط نظام 12 و24 ساعة.</strong> 4:30 قد تكون صباحًا أو مساءً بالنسبة لإكسل. اكتب 16:30 أو أضف ص/م.</p>
+          <p><strong>4. مجموع لا يشمل آخر صف.</strong> عند إضافة يوم جديد تأكد أن نطاق الجمع اتسع: <code dir="ltr">SUM(F2:F8)</code> لا تشمل F9.</p>
+          <p><strong>5. تقريب كل يوم.</strong> 7.75 ساعة تُقرّب إلى 8 كل يوم تضيف نصف ساعة وهمية في الأسبوع. قرّب المجموع مرة واحدة في النهاية.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">هل تعمل المعادلات نفسها في Google Sheets؟</h2>
+          <p>نعم. <code>MOD</code> و<code>SUM</code> و<code>MAX</code> و<code>COUNTIF</code> وقاعدة الضرب في 24 تعمل بالطريقة نفسها. وإذا كتبت معادلة في Sheets وظهرت كنص فالخلية منسّقة كنص عادي: غيّرها إلى تلقائي.</p>
+          <p><strong>ملاحظة عن إكسل العربي:</strong> في بعض نسخ إكسل تُكتب أسماء الدوال بالعربية. إذا لم تُقبل المعادلة، اكتبها بالإنجليزية كما هي هنا، أو بدّل لغة الدوال إلى الإنجليزية من خيارات البرنامج.</p>
+          <p>لكن الجدول لا ينفع إن لم تفتحه. إذا كُتب الصف عند نهاية الدوام على الهاتف الذي في جيبك، وُجدت الأرقام قبل أن تجلس إلى الحاسوب: <a href="/ar/md-work/">MD Work</a> يجري الحساب نفسه لكل يوم وللشهر، مجاني، بلا حساب، ويعمل دون إنترنت. والنسخة المطبوعة من هذا الجدول في <a href="/namadhaj-saat-al-amal/">نموذج سجل ساعات العمل</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>MD Work</p>
+          <h2 class="section-title">الحساب جاهز كل يوم</h2>
+          <p class="section-sub">أيام كاملة وأنصاف، ساعات وأجور، مصاريف بالفئات، وتقرير شهري جاهز للمشاركة — مجاني، بلا حساب، ويعمل دون إنترنت.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.mdwork.notebook" target="_blank" rel="noopener">حمّل MD Work من Google Play
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline" href="/namadhaj-saat-al-amal/">نموذج سجل ساعات العمل</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="MD Nexa">
+          <img src="/assets/logo.svg" alt="MD Nexa logo" width="34" height="34" decoding="async" loading="eager">
+          <span class="wordmark"><span class="wm-light">MD</span><span class="wm-bold">NEXA</span></span>
+        </a>
+        <p data-en="An independent software company. Simplicity is our strength.">شركة برمجيات مستقلة. البساطة قوّتنا.</p>
+        <p class="foot-social" dir="ltr">
+          <a href="https://www.facebook.com/p/MD-Nexa-61596090351733" target="_blank" rel="me noopener">Facebook</a>
+          <a href="https://www.tiktok.com/@mdnexa.studio" target="_blank" rel="me noopener">TikTok</a>
+          <a href="https://www.youtube.com/@mdnexa.studio" target="_blank" rel="me noopener">YouTube</a>
+          <a href="https://www.instagram.com/mdnexa.studio/" target="_blank" rel="me noopener">Instagram</a>
+        </p>
+      </div>
+
+      <nav class="foot-col" aria-labelledby="footProducts">
+        <h4 id="footProducts" data-en="Products">المنتجات</h4>
+        <ul>
+          <li><a href="/#products" data-open-tab="apps"><span data-en="Apps">التطبيقات</span></a></li>
+          <li><a href="/#products" data-open-tab="games"><span data-en="Games">الألعاب</span></a></li>
+          <li><a href="/ar/md-work/"><span data-en="MD Work page">صفحة MD Work</span></a></li>
+          <li><a href="/ar/md-corpses/"><span data-en="MD Corpses page">صفحة MD Corpses</span></a></li>
+          <li><a href="/#gallery"><span data-en="Store screenshots">لقطات المتجر</span></a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-labelledby="footCompany">
+        <h4 id="footCompany" data-en="Company">الشركة</h4>
+        <ul>
+          <li><a href="/company/"><span data-en="About us">من نحن</span></a></li>
+          <li><a href="/services/"><span data-en="Services">الخدمات</span></a></li>
+          <li><a href="/articles/"><span data-en="Articles">المقالات</span></a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-labelledby="footSupport">
+        <h4 id="footSupport" data-en="Support">الدعم</h4>
+        <ul>
+          <li><a href="/support/"><span data-en="Help centre">مركز المساعدة</span></a></li>
+          <li><a href="/#contact"><span data-en="Contact">تواصل</span></a></li>
+          <li><a href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a></li>
+          <li><a href="/ar/privacy/"><span data-en="Privacy policy">سياسة الخصوصية</span></a></li>
+          <li><a href="/app-ads.txt">app-ads.txt</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap foot-bar">
+      <p class="copy">© <span id="year">2026</span> MD Nexa · mdnexa.online</p>
+      <p class="copy" dir="ltr">MD NEXA — SOFTWARE COMPANY</p>
+    </div>
+  <div class="social"><span style="margin:0 14px 0 0">Follow</span> <a rel="me" style="margin:0 14px 0 0" href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a> <a rel="me" style="margin:0 14px 0 0" href="https://x.com/mdnexastudio">X</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.linkedin.com/in/md-nexa-a30631453/">LinkedIn</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.reddit.com/user/MD_NEXA/">Reddit</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.hashnode.dev/">Hashnode</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.itch.io/">itch.io</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.instagram.com/mdnexa.studio/">Instagram</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.facebook.com/p/MD-Nexa-61596090351733">Facebook</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.youtube.com/@mdnexa.studio">YouTube</a> <a rel="me" style="margin:0 14px 0 0" href="https://mastodon.social/@mdnexa">Mastodon</a></div>
+</footer>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href*="play.google.com"]');
+    if (!a) return;
+    var m = a.href.match(/id=([A-Za-z0-9_.]+)/);
+    if (typeof gtag === 'function') {
+      gtag('event', 'play_click', {
+        link_url: a.href,
+        app_id: m ? m[1] : '',
+        page_path: location.pathname
+      });
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

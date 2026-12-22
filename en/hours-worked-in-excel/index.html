@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to calculate hours worked in Excel and Google Sheets | MD Nexa</title>
+  <meta name="description" content="The formulas that work for timesheets: start and end time, unpaid breaks, overnight shifts, decimal hours, weekly totals and overtime, with example cells and five common mistakes.">
+<link rel="canonical" href="https://mdnexa.online/en/hours-worked-in-excel/">
+<link rel="alternate" hreflang="en" href="https://mdnexa.online/en/hours-worked-in-excel/">
+<link rel="alternate" hreflang="x-default" href="https://mdnexa.online/en/hours-worked-in-excel/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="MD Nexa">
+  <meta name="theme-color" content="#05070f">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=17">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MD Nexa">
+  <meta property="og:url" content="https://mdnexa.online/en/hours-worked-in-excel/">
+  <meta property="og:title" content="How to calculate hours worked in Excel and Google Sheets">
+  <meta property="og:description" content="Formulas for start and end time, unpaid breaks, overnight shifts, weekly totals and overtime.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta property="og:image:secure_url" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MD Nexa — Software Company">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mdnexa.online/assets/og-card-v5.jpg">
+  <meta name="twitter:image:alt" content="MD Nexa — Software Company">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to calculate hours worked in Excel and Google Sheets",
+      "description": "The formulas that work for timesheets: start and end time, unpaid breaks, overnight shifts, decimal hours, weekly totals and overtime, with example cells and five common mistakes.",
+      "inLanguage": "en",
+      "url": "https://mdnexa.online/en/hours-worked-in-excel/",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Organization",
+        "name": "MD Nexa",
+        "url": "https://mdnexa.online/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MD Nexa",
+        "url": "https://mdnexa.online/",
+        "sameAs": [
+          "https://www.facebook.com/p/MD-Nexa-61596090351733",
+          "https://www.tiktok.com/@mdnexa.studio",
+          "https://www.youtube.com/@mdnexa.studio",
+          "https://www.instagram.com/mdnexa.studio/",
+          "https://mastodon.social/@mdnexa"
+        ]
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "MD Work",
+        "url": "https://mdnexa.online/md-work/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does =B2-A2 give me a small decimal instead of hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Excel stores a time as a fraction of a day, so 8.5 hours is 0.354. Multiply the difference by 24 to get hours, and format the cell as Number, not Time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I subtract an unpaid break in Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the minutes by 60 and subtract them: =MOD(D2-C2,1)*24-E2/60. Keep the break in minutes so 30 and 45 both work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate a shift that ends after midnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrap the difference in MOD: =MOD(D2-C2,1)*24. A plain subtraction goes negative when the end time is earlier than the start time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I total a week and calculate overtime?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weekly hours: =SUM(F2:F8). Overtime per day: =MAX(0,F2-8), then =SUM(G2:G8) for the week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the same formulas work in Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. MOD, SUM and MAX behave the same in Google Sheets. Only the formatting menu is in a different place."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MD Nexa",
+          "item": "https://mdnexa.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://mdnexa.online/en/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hours worked in Excel",
+          "item": "https://mdnexa.online/en/hours-worked-in-excel/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script src="/assets/track.js" defer></script></head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="/" aria-label="MD Nexa">
+        <img src="/assets/logo.svg" alt="MD Nexa logo" width="38" height="38" decoding="async" loading="eager">
+        <span class="wordmark"><span class="wm-light">MD</span><span class="wm-bold">NEXA</span></span>
+      </a>
+      <nav class="nav" aria-label="Site sections">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/en/#products">Products</a>
+        <a class="nav-link" href="/en/services/">Services</a>
+        <a class="nav-link" href="/en/company/">Company</a>
+        <a class="nav-link" href="/en/articles/">Articles</a>
+        <a class="nav-link" href="/en/support/">Support</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn-ghost" href="/articles/" hreflang="ar" lang="ar">AR</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Guide · Hours worked in Excel</p>
+        <h1 class="hero-title" style="max-width:26ch">
+          <span class="line-1">Hours worked in Excel</span>
+          <span class="line-2 grad-text">without broken formulas.</span>
+        </h1>
+        <p class="hero-sub">Start time minus end time looks simple, and then the cell shows 0.354 or a negative number. Here are the formulas that work for a normal day, an unpaid break, a night shift and a week with overtime — in Excel and Google Sheets.</p>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <div class="about-copy">
+          <style>
+.tblwrap{overflow-x:auto;margin:18px 0 6px}
+table.ts{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+table.ts th,table.ts td{border:1px solid rgba(255,255,255,.16);padding:8px 10px;text-align:start;vertical-align:top}
+table.ts th{background:rgba(56,232,255,.10);font-weight:700}
+table.ts tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+table.ts td.num,table.ts th.num{text-align:center;white-space:nowrap}
+table.ts tr.total td{font-weight:700;background:rgba(56,232,255,.08)}
+.tsnote{font-size:.86rem;opacity:.75;margin:0 0 10px}
+.tscode{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 12px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto;font-size:.92rem;white-space:pre}
+</style>
+          <h2 class="section-title">The layout the formulas expect</h2>
+          <p>Put the day in column A, the start time in C, the end time in D and the unpaid break in minutes in E. The first working day is row 2. Hours worked go in F, overtime in G.</p>
+          <pre class="tscode">A: day   C: start   D: end   E: break (minutes)   F: hours   G: overtime</pre>
+          <p>Column C and D must be real times (08:00), entered with a colon. Text like “8.00” or “8am” is a word to Excel, and words cannot be subtracted.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Why the plain subtraction fails</h2>
+          <p>A time in Excel is a fraction of a day: 08:00 is 0.333, 16:30 is 0.6875. So <code>D2-C2</code> gives 0.354166…, which is 8.5 hours as a fraction of 24. Two fixes, always together:</p>
+          <pre class="tscode">Hours in decimal     = (D2-C2)*24
+Format the cell as Number, not as Time.</pre>
+          <p>Multiplying by 24 gives hours in decimal (8.5). Formatting the cell as <strong>Number with one or two decimals</strong> shows 8.5; if the cell is still formatted as Time, it shows 8:30 instead, which is the same number in a different costume.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Adding the unpaid break</h2>
+          <p>Keep breaks in minutes. Divide by 60 to turn minutes into hours, and subtract:</p>
+          <pre class="tscode">Hours with break     =MOD(D2-C2,1)*24-E2/60</pre>
+          <p>08:00 to 16:30 with a 30-minute unpaid break gives 8.5 − 0.5 = 8.0 hours. A 45-minute break gives 7.75.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Night shifts that cross midnight</h2>
+          <p>20:00 to 04:00 gives a negative difference, because 04:00 is “earlier” than 20:00 in the same day. <code>MOD</code> wraps the result back into a positive day:</p>
+          <pre class="tscode">Night shift          =MOD(D2-C2,1)*24</pre>
+          <p>20:00 to 04:00 is 8.0 hours. The same formula also handles the normal day, so you can use it in every row and never think about it again.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Weekly total and overtime</h2>
+          <p>Hours in F2:F8, overtime in G2:G8, with 8 hours as the agreed full day:</p>
+          <pre class="tscode">Week hours           =SUM(F2:F8)
+Overtime per day     =MAX(0,F2-8)
+Week overtime        =SUM(G2:G8)</pre>
+
+          <h2 class="section-title" style="margin-block-start:34px">From hours to pay</h2>
+          <p>With the rate in a cell — say 12.00 an hour — and the overtime multiplier in another (1.5):</p>
+          <pre class="tscode">Hourly pay           =(F9-G9)*rate + G9*rate*overtime_multiplier
+Example: (37-1)*12 + 1*12*1.5 = 450.00</pre>
+          <p>For the example week (37.0 hours, 1.0 of them overtime) this gives 36 × 12 + 1 × 12 × 1.5 = 450.00. If you are paid by the day instead, count the days rather than the hours: <code>=COUNTIF(A2:A8,"full")*96+COUNTIF(A2:A8,"half")*48</code> for 4 full days and 1 half day gives 432.00. The day-rate arithmetic is in <a href="/en/day-rate-vs-hourly-rate/">day rate or hourly rate</a>.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Five mistakes that quietly change the total</h2>
+          <p><strong>1. Times typed as text.</strong> If 08:00 sits on the left edge of the cell, it is usually text. Retype it with a colon in a time-formatted cell.</p>
+          <p><strong>2. Formatting the result as Time.</strong> 8.5 shown as 8:30 is not wrong, it is a trap when you read it back. Format hours as Number.</p>
+          <p><strong>3. Mixing 12-hour and 24-hour entry.</strong> 4:30 can be morning or afternoon to Excel. Type 16:30, or add AM/PM.</p>
+          <p><strong>4. A SUM that misses the last row.</strong> When you insert a new day, check that the total range grew. <code>SUM(F2:F8)</code> does not include F9.</p>
+          <p><strong>5. Rounding every day.</strong> 7.75 hours rounded to 8 every day adds a fake half hour a week. Round the total once, at the end.</p>
+
+          <h2 class="section-title" style="margin-block-start:34px">Do the same formulas work in Google Sheets?</h2>
+          <p>Yes. <code>MOD</code>, <code>SUM</code>, <code>MAX</code>, <code>COUNTIF</code> and the × 24 rule behave the same. If you type a formula in Sheets and the cell shows the formula as text, the cell is formatted as Plain text: change it to Automatic.</p>
+          <p>But a spreadsheet only helps if you open it. If the row is written when the shift ends, on the phone in your pocket, the numbers exist before you sit at a computer: <a href="/md-work/">MD Work</a> does the same sum per day and per month, free, no account, offline. The printable version of this sheet is in <a href="/en/timesheet-template/">the timesheet template</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>MD Work</p>
+          <h2 class="section-title">The sum, done for you every day</h2>
+          <p class="section-sub">Full days and half days, hours and rates, expenses by category, and a monthly summary ready to share — free, no account, offline.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.mdwork.notebook" target="_blank" rel="noopener">Get MD Work on Google Play
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline" href="/en/timesheet-template/">Timesheet template</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="MD Nexa">
+          <img src="/assets/logo.svg" alt="MD Nexa logo" width="34" height="34" decoding="async" loading="eager">
+          <span class="wordmark"><span class="wm-light">MD</span><span class="wm-bold">NEXA</span></span>
+        </a>
+        <p>An independent software company. Simplicity is our strength.</p>
+        <p class="foot-social" dir="ltr">
+          <a href="https://www.facebook.com/p/MD-Nexa-61596090351733" target="_blank" rel="me noopener">Facebook</a>
+          <a href="https://www.tiktok.com/@mdnexa.studio" target="_blank" rel="me noopener">TikTok</a>
+          <a href="https://www.youtube.com/@mdnexa.studio" target="_blank" rel="me noopener">YouTube</a>
+          <a href="https://www.instagram.com/mdnexa.studio/" target="_blank" rel="me noopener">Instagram</a>
+        </p>
+      </div>
+
+      <nav class="foot-col" aria-labelledby="footProducts">
+        <h4 id="footProducts">Products</h4>
+        <ul>
+          <li><a href="/en/#products">Products</a></li>
+          <li><a href="/en/md-work/">MD Work</a></li>
+          <li><a href="/en/md-corpses/">MD Corpses</a></li>
+          <li><a href="/en/#gallery">Store screenshots</a></li>
+          <li><a href="/en/articles/">Articles</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-labelledby="footCompany">
+        <h4 id="footCompany">Company</h4>
+        <ul>
+          <li><a href="/en/company/">About us</a></li>
+          <li><a href="/en/services/">Services</a></li>
+          <li><a href="/">العربية</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-labelledby="footSupport">
+        <h4 id="footSupport">Support</h4>
+        <ul>
+          <li><a href="/en/support/">Help centre</a></li>
+          <li><a href="/en/#contact">Contact</a></li>
+          <li><a href="mailto:mdnexa9@gmail.com">mdnexa9@gmail.com</a></li>
+          <li><a href="/en/privacy/">Privacy policy</a></li>
+          <li><a href="/app-ads.txt">app-ads.txt</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap foot-bar">
+      <p class="copy">© <span id="year">2026</span> MD Nexa · mdnexa.online</p>
+      <p class="copy" dir="ltr">MD NEXA — SOFTWARE COMPANY</p>
+    </div>
+  <div class="social"><span style="margin:0 14px 0 0">Follow</span> <a rel="me" style="margin:0 14px 0 0" href="https://bsky.app/profile/mdnexa.bsky.social">Bluesky</a> <a rel="me" style="margin:0 14px 0 0" href="https://x.com/mdnexastudio">X</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.linkedin.com/in/md-nexa-a30631453/">LinkedIn</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.reddit.com/user/MD_NEXA/">Reddit</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.hashnode.dev/">Hashnode</a> <a rel="me" style="margin:0 14px 0 0" href="https://mdnexa.itch.io/">itch.io</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.instagram.com/mdnexa.studio/">Instagram</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.facebook.com/p/MD-Nexa-61596090351733">Facebook</a> <a rel="me" style="margin:0 14px 0 0" href="https://www.youtube.com/@mdnexa.studio">YouTube</a> <a rel="me" style="margin:0 14px 0 0" href="https://mastodon.social/@mdnexa">Mastodon</a></div>
+</footer>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href*="play.google.com"]');
+    if (!a) return;
+    var m = a.href.match(/id=([A-Za-z0-9_.]+)/);
+    if (typeof gtag === 'function') {
+      gtag('event', 'play_click', {
+        link_url: a.href,
+        app_id: m ? m[1] : '',
+        page_path: location.pathname
+      });
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
