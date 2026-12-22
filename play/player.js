@@ -368,7 +368,7 @@
       b.disabled = true;
       b.textContent = 'Posting\u2026';
       MDN.postScore(location.pathname.split('/')[2] || 'arcade', n).then(function (r) {
-        b.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+        b.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : (r && r.rejected ? 'Score not accepted' : 'Saved on this device');
       }).catch(function (e) {
         b.disabled = false;
         b.textContent = /taken/i.test(String(e && e.message)) ? 'Name taken \u2014 change it' : 'Try again';

@@ -287,6 +287,8 @@
         if (pw) pw.style.display = 'none';
         if (r && r.shared) {
           auto(slug, score, name, r.rank);
+        } else if (r && r.rejected) {
+          toast((AR ? 'لم تُقبل النتيجة — ' : 'Score not accepted — ') + '<b>' + fmt(score) + '</b>', 3600);
         } else {
           toast((AR ? 'حُفظت نتيجتك على الجهاز ' : 'Score saved on this device ') + '<b>' + fmt(score) + '</b>', 3600);
         }
