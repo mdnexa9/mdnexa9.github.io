@@ -1,0 +1,115 @@
+name: Publish tracking fix v12
+
+# Temporary workflow: applies the tracking bundle (offline throttle, shared
+# game_score in postScore plus beacon coverage, JS v12) and pushes main.
+# Deleted right after the run.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-tracking
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the bundle from filebin
+        run: |
+          set -euo pipefail
+          BASE=15d28c1b70393c9a58fc4d2a0d00a79d21456aa2
+          git cat-file -e "$BASE^{commit}"
+          git merge-base --is-ancestor "$BASE" HEAD
+          extra=$(git diff --name-only "$BASE" HEAD | grep -v 'publish-tracking-tmp.yml' || true)
+          if [ -n "$extra" ]; then echo "main moved since BASE:"; echo "$extra"; exit 1; fi
+          curl -sSL --retry 5 --retry-delay 3 -o /tmp/tracking-fix.tgz \
+            "https://filebin.net/mdn-tracking-20261223-214440/tracking-fix.tgz"
+          echo "746a8918aa34eee2ff05347d62f56ed2ac9128b57ccdd1b771e5bdf3c6b695b8  /tmp/tracking-fix.tgz" | sha256sum -c -
+          tar tzf /tmp/tracking-fix.tgz > /tmp/tracking-fix.list
+          cat /tmp/tracking-fix.list
+          cat > /tmp/expected.list <<'LIST'
+play/arcade-pwa.js
+play/ratings.js
+play/bridge.js
+play/hosted-auto.js
+sw.js
+tools/arcade_index_css.py
+arcade_games/build.py
+LIST
+          sort -o /tmp/expected.list /tmp/expected.list
+          sort -o /tmp/actual.list /tmp/tracking-fix.list
+          diff -u /tmp/expected.list /tmp/actual.list
+          tar xzf /tmp/tracking-fix.tgz -C .
+
+      - name: Check and bump shared script version
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, subprocess
+          root = pathlib.Path('.')
+          pwa = (root / 'play/arcade-pwa.js').read_text(encoding='utf-8')
+          assert 'var OFFLINE_EVENT_GAP = 30 * 60 * 1000;' in pwa
+          assert 'if (!initial) trackOffline();' in pwa
+          assert 'netPaint(true, true)' in pwa
+          ratings = (root / 'play/ratings.js').read_text(encoding='utf-8')
+          assert 'function trackScore(slug, score)' in ratings
+          assert 'trackScore(slug, row.score);' in ratings
+          assert 'trackScore(x.slug, x.score);' in ratings
+          bridge = (root / 'play/bridge.js').read_text(encoding='utf-8')
+          assert 'game_score' not in bridge
+          hosted = (root / 'play/hosted-auto.js').read_text(encoding='utf-8')
+          assert 'game_score' in hosted and 'slug: SLUG, score: v' in hosted
+          assert len(hosted.splitlines()) > 250
+          sw = (root / 'sw.js').read_text(encoding='utf-8')
+          assert "var VERSION = 'mdn-arcade-2026-12-23c';" in sw
+          assert 'JS_V = "12"' in (root / 'tools/arcade_index_css.py').read_text(encoding='utf-8')
+          assert "JS_V = '12'" in (root / 'arcade_games/build.py').read_text(encoding='utf-8')
+          bumped = refs = 0
+          for p in root.rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8')
+              n = s.count('?v=11')
+              if n:
+                  p.write_text(s.replace('?v=11', '?v=12'), encoding='utf-8')
+                  bumped += 1
+                  refs += n
+          print('html bumped', bumped, 'refs', refs)
+          assert bumped >= 200 and refs >= 1600, (bumped, refs)
+          for p in root.rglob('*.html'):
+              if '.git' not in p.parts:
+                  assert '?v=11' not in p.read_text(encoding='utf-8', errors='ignore'), p
+          for f in ('play/arcade-pwa.js', 'play/ratings.js', 'play/bridge.js', 'play/hosted-auto.js', 'sw.js'):
+              subprocess.run(['node', '--check', f], check=True)
+          print('markers and syntax ok')
+          PY
+          python3 tools/audit.py --strict
+          python3 tools/build_seo.py --check
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Throttle offline events and count every accepted score; bump shared scripts to v12 [tracking-bot]"
+          for i in 1 2 3 4 5; do
+            if git push; then echo pushed; exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 4))
+          done
+          exit 1
