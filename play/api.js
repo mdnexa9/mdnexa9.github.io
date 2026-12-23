@@ -16,7 +16,7 @@
   var BASE = String(W.MDN_API_BASE || DEFAULT_BASE).replace(/\/+$/, '');
   var WEEK_KEY = 'mdn:week:v2:';
   var WEEK_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
-  var WEEK_LIMIT = 10;
+  var WEEK_LIMIT = 3;
 
   // The saved copy belongs to one board size and one period: a small cached
   // board must never stand in for the full one, and a 7-day copy must never

@@ -192,7 +192,7 @@ render();
 (function(){{
 var box=document.getElementById('week-rows');
 if(!box)return;
-if(window.MDNAPI&&MDNAPI.renderWeek){{MDNAPI.renderWeek(box,{{lang:'en',limit:10,href:'/play/leaderboard/'}});return;}}
+if(window.MDNAPI&&MDNAPI.renderWeek){{MDNAPI.renderWeek(box,{{lang:'en',limit:3,href:'/play/leaderboard/'}});return;}}
 box.innerHTML='<p class="empty">The weekly board could not load right now.</p>';
 }})();
 </script>
