@@ -28,7 +28,7 @@ BASE = 'https://mdnexa.online/play/'
 ORIGIN = 'https://mdnexa.online'
 COVER = ORIGIN + '/play/covers/%s.jpg'
 OG = ORIGIN + '/assets/og/%s.jpg'
-JS_V = '11'
+JS_V = '12'
 _LIVE_META = {}
 if (OUT / 'games.json').exists():
     for _x in json.loads((OUT / 'games.json').read_text(encoding='utf-8')):

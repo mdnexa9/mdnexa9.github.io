@@ -177,6 +177,14 @@
     try {
       var base = (W.MDN && typeof W.MDN.api === 'string') ? W.MDN.api : '';
       if (!base || !W.MDN.voter) return;
+      /* This leave path posts with a raw beacon, not MDN.postScore, so it
+         sends its own game_score. The visible post path goes through
+         MDN.postScore and gets the event from ratings.js there. */
+      try {
+        if (W.MDNAnalytics && typeof W.MDNAnalytics.event === 'function') {
+          W.MDNAnalytics.event('game_score', { slug: SLUG, score: v });
+        }
+      } catch (e) {}
       var body = JSON.stringify({ slug: SLUG, voter: W.MDN.voter(), score: v, name: name });
       var url = base.replace(/\/+$/, '') + '/api/score';
       if (navigator.sendBeacon) {

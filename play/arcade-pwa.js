@@ -7,7 +7,8 @@
  *      can be installed (Chrome, Edge, Android). It stays hidden otherwise.
  *   3. Tells the visitor, in one small line, when the connection drops, and
  *      offers a refresh when a new version is ready.
- *   4. Reports install and offline events to the arcade measurement.
+ *   4. Reports install and offline events to the arcade measurement. An
+ *      offline event is sent at most once every 30 minutes.
  *
  * No dependency. Safe on pages that do not have a service worker (http, old
  * browsers): everything is wrapped and does nothing in that case.
@@ -144,23 +145,38 @@
   }
 
   /* --------------------------------------------------------------- offline */
-  function netPaint(offline) {
+  var OFFLINE_EVENT_GAP = 30 * 60 * 1000;
+  var offlineEventAt = 0;
+  /* One offline event per 30 minutes across tabs. A sleep/wake cycle or a
+     flaky link can fire the browser event many times; the toast still shows
+     on every drop, but the count stays one. The first paint is only a toast:
+     it does not send an event. */
+  function trackOffline() {
+    var now = Date.now();
+    var last = offlineEventAt;
+    try { last = Math.max(last, Number(W.localStorage.getItem('mdn:offline:at')) || 0); } catch (e) {}
+    if (last && now - last < OFFLINE_EVENT_GAP) return;
+    offlineEventAt = now;
+    try { W.localStorage.setItem('mdn:offline:at', String(now)); } catch (e) {}
+    say('arcade_offline', { state: 'off' });
+  }
+  function netPaint(offline, initial) {
     var ar = isAr();
     if (offline) {
       toast(t('offline'), null, null, 5200);
-      say('arcade_offline', { state: 'off' });
+      if (!initial) trackOffline();
     } else {
       hideToast();
     }
     try { D.documentElement.setAttribute('data-net', offline ? 'off' : 'on'); } catch (e) {}
   }
-  W.addEventListener('offline', function () { netPaint(true); });
-  W.addEventListener('online', function () { netPaint(false); });
+  W.addEventListener('offline', function () { netPaint(true, false); });
+  W.addEventListener('online', function () { netPaint(false, false); });
 
   function start() {
     register();
     paintInstall();
-    if (navigator.onLine === false) netPaint(true);
+    if (navigator.onLine === false) netPaint(true, true);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
   else start();

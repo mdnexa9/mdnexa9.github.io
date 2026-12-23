@@ -146,6 +146,17 @@
       .then(function (j) { return { shared: true, scores: j.scores || [] }; })
       .catch(function () { return { shared: false, scores: board(slug).slice(0, limit) }; });
   }
+  /* Every accepted score comes through here or the offline queue below:
+     bridge.js, hosted-auto.js, the Post button and share-score.js all call
+     MDN.postScore. One game_score event therefore matches one score on the
+     shared board. Rejected and not-yet-posted scores send nothing. */
+  function trackScore(slug, score) {
+    try {
+      if (window.MDNAnalytics && typeof window.MDNAnalytics.event === 'function') {
+        window.MDNAnalytics.event('game_score', { slug: slug, score: Math.round(Number(score) || 0) });
+      }
+    } catch (e) {}
+  }
   function postScore(slug, score, nameIn) {
     var row = { name: (nameIn || '').slice(0, 14) || 'Player', score: Math.round(score) };
     /* One points currency for the whole arcade: the raw score is only ever
@@ -154,7 +165,10 @@
     var rows = board(slug); rows.push(row); saveBoard(slug, rows);
     var local = rows.indexOf(row) + 1;
     return api('/api/score', { slug: slug, voter: voter(), score: row.score, name: row.name })
-      .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [], name: j.name || row.name }; })
+      .then(function (j) {
+        trackScore(slug, row.score);
+        return { shared: true, rank: j.rank || local, scores: j.scores || [], name: j.name || row.name };
+      })
       .catch(function (e) {
         // A score the API refused (above the game cap, unusual, bad input)
         // will be refused again: do not queue it for endless retries.
@@ -261,6 +275,7 @@
     pending(PEND_SCORE).forEach(function (x) {
       if (!x || !x.slug || !x.score) return;
       api('/api/score', { slug: x.slug, voter: voter(), score: x.score, name: x.name || 'Player' }).then(function (j) {
+        trackScore(x.slug, x.score);
         dropPending(PEND_SCORE, function (y) { return y.id === x.id; });
         if (j && j.name) rememberName(j.name);
         var b = document.querySelector('[data-scores="' + x.slug + '"]');

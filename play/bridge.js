@@ -84,7 +84,6 @@
     var xpRes = null;
     try { if (W.MDNPoints) xpRes = W.MDNPoints.award(slug, score); } catch (e) {}
     if (xpRes && xpRes.xp && W.MDNPoints && W.MDNPoints.fx) { try { W.MDNPoints.fx(xpRes); } catch (e) {} }
-    try { if (W.MDNAnalytics) W.MDNAnalytics.event('game_score', { slug: slug, score: score }); } catch (e) {}
 
     var ar = isAr();
     var shown = score.toLocaleString('en-US');
