@@ -151,13 +151,12 @@ GAMES = [
         slug='ring-battle', title='Ring Battle',
         genre=['Shooter', 'Action'], accent='#62d2ff', accent2='#ff7a7a',
         kicker='Team shooter \u00b7 10 against 10',
-        meta_title='Ring Battle \u2014 a free 10v10 browser shooter on Three.js | MD Nexa',
-        desc=('Ring Battle is a free sci-fi team shooter that runs in the browser: you plus nine bot '
-              'teammates against ten enemies on a ring-shaped map, first to 50 kills, with recharging '
-              'shields, a jetpack, a machinegun and a scoped sniper. Open source under the MIT licence, '
-              'hosted here. No install, no account, nothing loaded from another site.'),
-        og_title='Ring Battle \u2014 ten against ten, first to fifty',
-        og_desc='Recharging shields, a jetpack and two weapons. A full bot-driven team shooter in a browser tab.',
+        meta_title='Ring Battle \u2014 Free 10v10 Browser Team Shooter | MD Nexa',
+        desc=('Play Ring Battle free: a 10v10 sci-fi team shooter in your browser with bot teammates, '
+              'recharging shields, a jetpack and two weapons. No download.'),
+        og_title='Ring Battle \u2014 Free 10v10 Browser Team Shooter',
+        og_desc=('Play Ring Battle free: a 10v10 sci-fi team shooter in your browser with bot teammates, '
+                 'recharging shields, a jetpack and two weapons. No download.'),
         h1='Ring Battle',
         tagline='Ten against ten on a ring-shaped map: you, nine bot teammates, and fifty kills to win it.',
         meta=['1 player', 'Touch &amp; keyboard', '3D \u00b7 team shooter'],

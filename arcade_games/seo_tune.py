@@ -35,14 +35,14 @@ EN = {
         "Pipeworks 3D (Hexapipes) — Free 3D Pipe Puzzle | MD Nexa",
         "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
     "sky-isles": (
-        "Sky Isles — Play a Free 3D Floating Islands Game Online | MD Nexa",
-        "Play Sky Isles free: explore nine pastel 3D islands above the clouds, cross rope bridges and find hidden jumps. Hosted open-source game, no download."),
+        "Sky Isles — Play Free 3D Floating Islands Game | MD Nexa",
+        "Explore nine pastel 3D islands above the clouds in Sky Isles, a free open-source browser game. Cross rope bridges, find hidden jumps, no download."),
     "kiosk": (
-        "Kiosk — Play the Free Shop Tycoon Game Online (No Download) | MD Nexa",
-        "Play Kiosk free: serve coffee, sandwiches and cake before the queue loses patience, then spend tips on upgrades. A quick shop tycoon in your browser."),
+        "Kiosk — Play a Free Shop Tycoon Game Online | MD Nexa",
+        "Run your own kiosk free in the browser: serve coffee, sandwiches and cake, keep the queue happy and spend tips on upgrades. No install, no account."),
     "night-ward": (
-        "Night Ward — Play a Free First-Person Horror Game Online | MD Nexa",
-        "Play Night Ward free: find four fuses in a dark ward, get the lift working and keep moving. A first-person horror game in your browser, no install."),
+        "Night Ward — Play a Free Browser Horror Game | MD Nexa",
+        "Play Night Ward free: search a dark ward for four fuses, restore the lift and keep moving. A first-person browser horror game with no install."),
     "skyline": (
         "Skyline — Play a Free Flight Simulator Game in Your Browser | MD Nexa",
         "Play Skyline free: fly a light plane through ten mountain gates, correct for crosswinds and land safely. An open-source flight sim, no download."),
@@ -56,8 +56,8 @@ EN = {
         "Baron — Play a Free 3D Flying Game Online (Planes & Jets) | MD Nexa",
         "Play Baron free: build a biplane, jet or glider in the hangar, take off, write a message in the sky and land safely. A cartoon 3D flying game, no download."),
     "sunforge": (
-        "Sunforge (Sun Forge) — Play a Free Action RPG Online | MD Nexa",
-        "Play Sunforge (Sun Forge) free: pick a class, dive into a new dungeon every run and fight elite packs and bosses. An open-source action RPG in your browser."),
+        "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
+        "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
     "loststorm": (
         "The Lost Storm — Play a Free Browser Action RPG | MD Nexa",
         "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
@@ -65,8 +65,8 @@ EN = {
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",
         "Play shapez free: mine shapes, cut, rotate, colour and merge them on conveyor belts until the hub gets what it asks for. No timer, no download."),
     "doom": (
-        "Freedoom / Doom — Play a Free FPS Online in Your Browser | MD Nexa",
-        "Play Freedoom free: a full first-person shooter with weapons, demons and levels running right in your browser. Keyboard on desktop, touch pad on phone."),
+        "Freedoom — Free Doom FPS Game in Your Browser | MD Nexa",
+        "Play Freedoom free: a free Doom-style FPS with weapons, demons and full levels in your browser. Keyboard on desktop, touch controls on phone. No install."),
     "kalima": (
         "Kalima — Play the Free Arabic Word Game Online (لعبة كلمة) | MD Nexa",
         "Play Kalima free: read the clue, pick Arabic letters one at a time and uncover the hidden word before six wrong guesses run out. No download, no account."),
@@ -240,8 +240,9 @@ GENRES = {
     "tower-defence-games": {
         "en": ("Free Tower Defence Games Online — Play in Your Browser, No Download | MD Nexa",
                "Play free tower defence games in your browser: build towers, place traps and stop every wave. No download, no account, works on phone and desktop."),
-        "ar": ("ألعاب دفاع الأبراج مجانية أونلاين — العب في المتصفح بدون تحميل | MD Nexa",
-               "العب ألعاب دفاع الأبراج مجانية في المتصفح: ابنِ الأبراج، ضع الفخاخ وأوقف كل موجة. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
+        "ar": ("ألعاب دفاع الأبراج: 4 ألعاب مجانية بدون تحميل | MD Nexa",
+               "العب 4 ألعاب دفاع أبراج مجانية في المتصفح: ابنِ الأبراج وطوّرها وأوقف كل موجة. "
+               "بدون تثبيت أو حساب، على الجوال والكمبيوتر."),
     },
     "runner-games": {
         "en": ("Free Runner Games Online — Play Endless Runners in Your Browser | MD Nexa",
