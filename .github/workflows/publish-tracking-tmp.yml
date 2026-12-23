@@ -41,14 +41,14 @@ jobs:
           tar tzf /tmp/tracking-fix.tgz > /tmp/tracking-fix.list
           cat /tmp/tracking-fix.list
           cat > /tmp/expected.list <<'LIST'
-play/arcade-pwa.js
-play/ratings.js
-play/bridge.js
-play/hosted-auto.js
-sw.js
-tools/arcade_index_css.py
-arcade_games/build.py
-LIST
+          play/arcade-pwa.js
+          play/ratings.js
+          play/bridge.js
+          play/hosted-auto.js
+          sw.js
+          tools/arcade_index_css.py
+          arcade_games/build.py
+          LIST
           sort -o /tmp/expected.list /tmp/expected.list
           sort -o /tmp/actual.list /tmp/tracking-fix.list
           diff -u /tmp/expected.list /tmp/actual.list
