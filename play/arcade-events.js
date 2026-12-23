@@ -7,7 +7,7 @@
  *   arcade_search   a search was typed        {q_len, results}
  *   arcade_filter   a genre chip was pressed  {cat}
  *   game_open       the play page was opened  {slug}
- *   game_start      the game finished loading {slug, ms}
+ *   game_start      the game loaded (iframe or inline page) {slug, ms}
  *   game_exit       the player left the game  {slug, seconds}
  *   game_score      a game sent a score       {slug, score}
  *   arcade_install  the install button        {how}
@@ -109,6 +109,15 @@
         clearTimeout(slow);
         event('game_start', { slug: slug, ms: Math.max(0, loadAt - opened) });
       });
+    } else {
+      /* Own games draw directly in the play page and have no iframe. Their
+         game script has already run when this deferred file runs, so report
+         game_start here; waiting for an iframe would drop the event. */
+      var ms = Math.max(0, Date.now() - opened);
+      try {
+        if (W.performance && typeof W.performance.now === 'function') ms = Math.max(0, Math.round(W.performance.now()));
+      } catch (e) {}
+      event('game_start', { slug: slug, ms: ms });
     }
     function bye() {
       if (closed) return;

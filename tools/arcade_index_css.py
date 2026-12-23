@@ -395,7 +395,7 @@ CSS_V = "5"
 
 # Bump when a shared script in /play/ changes (ratings, events, play shell...).
 # Every generated page links /play/<name>.js?v=JS_V so cached copies refresh.
-JS_V = "12"
+JS_V = "13"
 
 # Bump when a cover file is replaced, so browsers do not show the old one.
 COVER_V = "4"
