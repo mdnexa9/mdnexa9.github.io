@@ -2,7 +2,7 @@ name: Restore three weekly leaders on the home pages
 
 # Temporary workflow: restores the home weekly board to the top three,
 # keeps the per-board cache key and bumps shared scripts to v11.
-	on:
+on:
   workflow_dispatch:
 
 permissions:
