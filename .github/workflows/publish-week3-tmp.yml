@@ -1,0 +1,135 @@
+name: Restore three weekly leaders on the home pages
+
+# Temporary workflow: restores the home weekly board to the top three,
+# keeps the per-board cache key and bumps shared scripts to v11.
+	on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-week3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the bundle from filebin
+        run: |
+          set -euo pipefail
+          BASE=4cd2d86a80179486ea6ad7c86a4417a05b0de273
+          git cat-file -e "$BASE^{commit}"
+          git merge-base --is-ancestor "$BASE" HEAD
+          extra=$(git diff --name-only "$BASE" HEAD | grep -v '^\.github/workflows/publish-week3-tmp\.yml$' || true)
+          if [ -n "$extra" ]; then echo "main moved since BASE:"; echo "$extra"; exit 1; fi
+          curl -sSL --retry 5 --retry-delay 3 -o /tmp/week3-fix.tgz \
+            "https://filebin.net/mdn-week3-20261223-2118/week3-fix.tgz"
+          echo "0b3badac239b8491e0429854dbf16465cd7125d2eb6b24911100fca7c3922e59  /tmp/week3-fix.tgz" | sha256sum -c -
+          tar tzf /tmp/week3-fix.tgz > /tmp/week3-fix.list
+          cat /tmp/week3-fix.list
+          expected=$(printf '%s\n' play/api.js sw.js tools/index_template.py tools/build_arabic.py tools/arcade_index_css.py arcade_games/build.py | sort)
+          actual=$(sort /tmp/week3-fix.list)
+          test "$actual" = "$expected"
+          tar xzf /tmp/week3-fix.tgz -C .
+
+      - name: Bump shared script version and restore three weekly leaders
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          root = pathlib.Path('.')
+          htmls = [p for p in root.rglob('*.html') if '.git' not in p.parts]
+          bumped = 0
+          refs = 0
+          for p in htmls:
+              s = p.read_text(encoding='utf-8')
+              n = s.count('?v=10')
+              if n:
+                  p.write_text(s.replace('?v=10', '?v=11'), encoding='utf-8')
+                  bumped += 1
+                  refs += n
+          print('html files', len(htmls), 'bumped', bumped, 'refs', refs)
+          assert bumped >= 200, bumped
+          assert refs >= 1600, refs
+          for rel, old, new in [
+              ('play/index.html',
+               "renderWeek(box,{lang:'en',limit:10,href:'/play/leaderboard/'})",
+               "renderWeek(box,{lang:'en',limit:3,href:'/play/leaderboard/'})"),
+              ('ar/play/index.html',
+               "renderWeek(box,{lang:'ar',limit:10,href:'/ar/play/leaderboard/'})",
+               "renderWeek(box,{lang:'ar',limit:3,href:'/ar/play/leaderboard/'})"),
+          ]:
+              p = root / rel
+              s = p.read_text(encoding='utf-8')
+              assert s.count(old) == 1, (rel, s.count(old))
+              p.write_text(s.replace(old, new), encoding='utf-8')
+              print('home board back to 3:', rel)
+          PY
+
+      - name: Check the result before committing
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, subprocess
+          api = pathlib.Path('play/api.js').read_text(encoding='utf-8')
+          markers = [
+              "var WEEK_KEY = 'mdn:week:v2:'",
+              "var WEEK_LIMIT = 3",
+              "function weekKey(limit, days)",
+              "limit = limit || WEEK_LIMIT",
+              "days = days || 7",
+              "var limit = opts.limit || WEEK_LIMIT",
+              "readWeekCache(limit, days)",
+              "writeWeekCache(limit, days, j)",
+          ]
+          for m in markers:
+              assert m in api, m
+          sw = pathlib.Path('sw.js').read_text(encoding='utf-8')
+          assert "var VERSION = 'mdn-arcade-2026-12-23b';" in sw
+          for rel in ('play/index.html', 'ar/play/index.html'):
+              s = pathlib.Path(rel).read_text(encoding='utf-8')
+              assert 'limit:3' in s and 'limit:10' not in s, rel
+          left = []
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              if '?v=10' in p.read_text(encoding='utf-8', errors='ignore'):
+                  left.append(str(p))
+          assert not left, left[:5]
+          assert "limit:3,href:'/play/leaderboard/'" in pathlib.Path('tools/index_template.py').read_text(encoding='utf-8')
+          assert "limit:3,href:'/ar/play/leaderboard/'" in pathlib.Path('tools/build_arabic.py').read_text(encoding='utf-8')
+          assert 'JS_V = "11"' in pathlib.Path('tools/arcade_index_css.py').read_text(encoding='utf-8')
+          assert "JS_V = '11'" in pathlib.Path('arcade_games/build.py').read_text(encoding='utf-8')
+          subprocess.run(['node', '--check', 'play/api.js'], check=True)
+          print('publish checks ok')
+          PY
+          python3 tools/audit.py --strict
+          python3 tools/build_seo.py --check
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Show only three weekly leaders on the home pages and bump shared scripts to v11 [week-bot]"
+          for i in 1 2 3 4 5; do
+            if git push; then echo pushed; exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 4))
+          done
+          exit 1
