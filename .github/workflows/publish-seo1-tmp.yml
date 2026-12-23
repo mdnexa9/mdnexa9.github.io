@@ -1,0 +1,145 @@
+name: Publish SEO batch 1 titles
+
+# Temporary workflow: applies the SEO batch 1 bundle (15 titles/descriptions +
+# shorter /play/ meta description + source files) and pushes main.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-seo1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and verify the bundle
+        run: |
+          set -euo pipefail
+          BASE=189bc0fb8d091a4e239d50d87683ec267794ce3b
+          git cat-file -e "$BASE^{commit}"
+          git merge-base --is-ancestor "$BASE" HEAD
+          extra=$(git diff --name-only "$BASE" HEAD | grep -v 'publish-seo1-tmp.yml' || true)
+          if [ -n "$extra" ]; then echo "main moved since BASE:"; echo "$extra"; exit 1; fi
+          curl -sSL --retry 5 --retry-delay 3 -o /tmp/seo-batch1.tgz \
+            "https://filebin.net/mdn-seo1-20261223-224317/seo-batch1.tgz"
+          echo "3c2fe0a5f1a3fd50b67024095df4886175e487112c3a2430fbb086ef53be9ace  /tmp/seo-batch1.tgz" | sha256sum -c -
+          tar tzf /tmp/seo-batch1.tgz > /tmp/seo-batch1.list
+          cat > /tmp/expected.list <<'LIST'
+          arcade_games/seo_tune.py
+          articles/crazygames-review-checklist/index.html
+          en/company/index.html
+          en/guide/index.html
+          en/unpaid-wages/index.html
+          hisab-saat-al-amal/index.html
+          play/hexapipes/index.html
+          play/hole-city/index.html
+          play/index.html
+          play/loststorm/index.html
+          play/neon-runner/index.html
+          play/slay-the-web/index.html
+          play/vellum/index.html
+          privacy/index.html
+          saat-al-amal-fi-al-shahr/index.html
+          store/index.html
+          studio/index.html
+          tools/index_template.py
+          LIST
+          sort -o /tmp/expected.list /tmp/expected.list
+          diff -u /tmp/expected.list /tmp/seo-batch1.list
+          tar xzf /tmp/seo-batch1.tgz -C .
+          git diff --name-only | sort > /tmp/changed.list
+          diff -u /tmp/expected.list /tmp/changed.list
+          echo "bundle applied: $(wc -l < /tmp/changed.list) files"
+
+      - name: Validate SEO copy and run checks
+        run: |
+          set -euo pipefail
+          python3 -m py_compile arcade_games/seo_tune.py tools/index_template.py
+          python3 - <<'PY'
+          import pathlib, re, html, json, sys, importlib.util
+          expected = {
+              'saat-al-amal-fi-al-shahr': ('كم ساعة عمل في الشهر؟ 208 أم 174؟ | MD Nexa', 'لماذا يُقال إن الشهر 208 ساعات؟ ومن أين تأتي 174 و176 و240؟ قارن بينها، واختر الرقم الصحيح لعقدك، واحسب ساعات شهرك بجدول واضح.'),
+              'articles/crazygames-review-checklist': ('CrazyGames Review Checklist: What to Prepare First | MD Nexa', 'CrazyGames review checklist: the build, QA check, 5 mandatory details, exact cover sizes and 2 preview videos (16:9 landscape and 2:3 portrait).'),
+              'play/slay-the-web': ('Slay the Web — Play Free Deck-Building Game | MD Nexa', 'Play Slay the Web free in your browser: a deck-building roguelike. Pick a path, fight monsters with cards and add a new card after every win. No download.'),
+              'en/guide': ('How to Calculate Daily Pay: Half Days & Overtime | MD Nexa', 'Work out daily pay, hourly rate, a half day and overtime pay with three simple formulas and worked examples, plus a timesheet you can copy.'),
+              'studio': ('MD Nexa Studio — Games, Apps and Tools We Build', 'Inside MD Nexa: an independent software studio building puzzle games, browser games, Android apps and small tools, one finished product at a time.'),
+              'play/vellum': ('Vellum — Play a Free Deck-Building Card Game | MD Nexa', 'Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card after every win. No download.'),
+              'play/loststorm': ('The Lost Storm — Play a Free Browser Action RPG | MD Nexa', 'Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account.'),
+              'play/hole-city': ('Hole City — Swallow the City in 3 Minutes, Free | MD Nexa', 'Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download.'),
+              'play/neon-runner': ('Neon Runner — Free One-Tap Endless Runner Game | MD Nexa', 'Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download.'),
+              'en/unpaid-wages': ('Unpaid Wages: What to Do When Your Pay Is Late | MD Nexa', 'Wages late or unpaid? Follow these steps: confirm the facts, ask in writing, build an evidence file and escalate — plus mistakes that weaken a claim.'),
+              'en/company': ('About MD Nexa — Independent Games & Apps Studio', 'MD Nexa is an independent software company building browser games, Android apps, digital platforms and simple tools. See our principles and products.'),
+              'privacy': ('Privacy Policy — Data, Cookies and Ad Rules | MD Nexa', 'How MD Nexa handles data: the page-view counter, no accounts, no cookies on this site, and how ads work in our free Android apps.'),
+              'store': ('Store — Game Kits from $3 + Free Graphics Pack | MD Nexa', 'Game source code, templates and launch kits with a commercial licence. One-time price from $3, instant download, no subscription — plus a free pack.'),
+              'hisab-saat-al-amal': ('حساب ساعات العمل بالدقيقة: الدخول والخروج والأجر | MD Nexa', 'احسب ساعات عملك بدقة: اخصم وقت الراحة، حوّل الدقائق إلى كسر عشري، اجمع ساعات الأسبوع ثم اضربها في أجر الساعة — مع أمثلة رقمية.'),
+              'play/hexapipes': ('Pipeworks 3D (Hexapipes) — Free 3D Pipe Puzzle | MD Nexa', 'Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop.'),
+          }
+          errs = []
+          for u, (t, d) in expected.items():
+              p = pathlib.Path(u, 'index.html')
+              if not p.exists():
+                  errs.append((u, 'missing'))
+                  continue
+              s = p.read_text(encoding='utf-8')
+              m1 = re.search(r'<title[^>]*>(.*?)</title>', s, re.S | re.I)
+              m2 = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', s, re.S | re.I)
+              st = html.unescape(m1.group(1).strip()) if m1 else None
+              sd = html.unescape(m2.group(1).strip()) if m2 else None
+              if st != t: errs.append((u, 'title', st))
+              if sd != d: errs.append((u, 'desc', sd))
+              if len(t) > 60 or len(d) > 155: errs.append((u, 'length', len(t), len(d)))
+              if '?v=12' in s: errs.append((u, 'v12 left', ''))
+              for x in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', s, re.S | re.I):
+                  try:
+                      json.loads(x)
+                  except Exception as e:
+                      errs.append((u, 'ld json', str(e)))
+          play = pathlib.Path('play/index.html').read_text(encoding='utf-8')
+          m3 = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']', play, re.S | re.I)
+          pd = html.unescape(m3.group(1).strip()) if m3 else ''
+          if len(pd) != 145 or 'tower defence and more' not in pd or 'tycoons, runners' in pd:
+              errs.append(('play', 'desc', pd))
+          spec = importlib.util.spec_from_file_location('seo_tune', 'arcade_games/seo_tune.py')
+          seo_tune = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(seo_tune)
+          for slug in ['slay-the-web', 'hole-city', 'neon-runner', 'vellum', 'hexapipes', 'loststorm']:
+              if seo_tune.EN.get(slug) != expected['play/' + slug]:
+                  errs.append(('seo_tune', slug, seo_tune.EN.get(slug)))
+          tpl = pathlib.Path('tools/index_template.py').read_text(encoding='utf-8')
+          if 'tower defence and more. No installs, no account, no ads inside the game.' not in tpl or 'tycoons, runners' in tpl:
+              errs.append(('index_template', 'desc', ''))
+          print('checked', len(expected), 'pages + play + 2 source files; errors:', errs)
+          if errs:
+              sys.exit(1)
+          PY
+          python3 tools/audit.py --strict
+          python3 tools/build_seo.py --check
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Rewrite titles and meta descriptions for 15 low-CTR pages [seo-batch1]"
+          for i in 1 2 3 4 5; do
+            if git push; then echo pushed; exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 4))
+          done
+          exit 1
