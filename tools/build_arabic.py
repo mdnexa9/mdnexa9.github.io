@@ -554,7 +554,7 @@ def index_page(rows):
                 "ألعاب متصفح, ألعاب أكشن, ألعاب ألغاز, ألعاب سباق, ألعاب كلمات عربية, MD Nexa")
     week_script = '''
 <script>
-(function(){var box=document.getElementById('week-rows');if(!box)return;if(window.MDNAPI&&MDNAPI.renderWeek){MDNAPI.renderWeek(box,{lang:'ar',limit:3,href:'/ar/play/leaderboard/'});return;}box.innerHTML='<p class="empty">تعذّر تحميل لوحة الأسبوع الآن.</p>';})();
+(function(){var box=document.getElementById('week-rows');if(!box)return;if(window.MDNAPI&&MDNAPI.renderWeek){MDNAPI.renderWeek(box,{lang:'ar',limit:10,href:'/ar/play/leaderboard/'});return;}box.innerHTML='<p class="empty">تعذّر تحميل لوحة الأسبوع الآن.</p>';})();
 </script>
 '''
     return head(title=title, desc=desc, keywords=keywords,
