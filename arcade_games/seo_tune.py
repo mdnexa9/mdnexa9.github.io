@@ -20,20 +20,20 @@ applies it again, so nothing is lost on the next build.
 # slug -> (title, description) for English landing pages.
 EN = {
     "slay-the-web": (
-        "Slay the Web — Play Free Online Deck-Building Game (No Download) | MD Nexa",
-        "Play Slay the Web free in your browser: pick a path on the dungeon map, fight monsters with cards and add a new card after every win. No download, no account."),
+        "Slay the Web — Play Free Deck-Building Game | MD Nexa",
+        "Play Slay the Web free in your browser: a deck-building roguelike. Pick a path, fight monsters with cards and add a new card after every win. No download."),
     "hole-city": (
-        "Hole City — Play the Free Swallow-the-City Game Online | MD Nexa",
-        "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and whole buildings. Grow wide, clear the block, no download."),
+        "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
+        "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
     "neon-runner": (
-        "Neon Runner — Play Free Online Endless Runner (No Download) | MD Nexa",
-        "Play Neon Runner free: a one-tap rooftop runner over a neon city. Double jump, dodge spikes and drones and beat your distance record on phone or desk."),
+        "Neon Runner — Free One-Tap Endless Runner Game | MD Nexa",
+        "Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download."),
     "vellum": (
-        "Vellum — Play a Free Deckbuilding Card Game Online (No Install) | MD Nexa",
-        "Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card of your choice after every win. No download."),
+        "Vellum — Play a Free Deck-Building Card Game | MD Nexa",
+        "Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card after every win. No download."),
     "hexapipes": (
-        "Pipeworks 3D (Hexapipes) — Play the Free 3D Pipe Puzzle Online | MD Nexa",
-        "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm pipe puzzle for phone and desktop."),
+        "Pipeworks 3D (Hexapipes) — Free 3D Pipe Puzzle | MD Nexa",
+        "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
     "sky-isles": (
         "Sky Isles — Play a Free 3D Floating Islands Game Online | MD Nexa",
         "Play Sky Isles free: explore nine pastel 3D islands above the clouds, cross rope bridges and find hidden jumps. Hosted open-source game, no download."),
@@ -59,8 +59,8 @@ EN = {
         "Sunforge (Sun Forge) — Play a Free Action RPG Online | MD Nexa",
         "Play Sunforge (Sun Forge) free: pick a class, dive into a new dungeon every run and fight elite packs and bosses. An open-source action RPG in your browser."),
     "loststorm": (
-        "The Lost Storm — Play a Free Action RPG in Your Browser | MD Nexa",
-        "Play The Lost Storm free: click to move and fight, spend skill points and follow the story through a storm-swept world. No install and no account."),
+        "The Lost Storm — Play a Free Browser Action RPG | MD Nexa",
+        "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
     "shapez": (
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",
         "Play shapez free: mine shapes, cut, rotate, colour and merge them on conveyor belts until the hub gets what it asks for. No timer, no download."),

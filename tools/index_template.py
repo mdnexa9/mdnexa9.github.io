@@ -12,7 +12,7 @@ TEMPLATE = r'''<!doctype html>
 <meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{total} Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
-<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
+<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.">
 <meta name="keywords" content="free browser games, play games online, no download games, HTML5 games, mobile browser games, arcade games, racing games, puzzle games, shooting games, tower defence, tycoon games, Arabic word game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/">
 <link rel="alternate" hreflang="en" href="https://mdnexa.online/play/">
