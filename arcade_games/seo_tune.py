@@ -44,17 +44,17 @@ EN = {
         "Night Ward — Play a Free Browser Horror Game | MD Nexa",
         "Play Night Ward free: search a dark ward for four fuses, restore the lift and keep moving. A first-person browser horror game with no install."),
     "skyline": (
-        "Skyline — Play a Free Flight Simulator Game in Your Browser | MD Nexa",
-        "Play Skyline free: fly a light plane through ten mountain gates, correct for crosswinds and land safely. An open-source flight sim, no download."),
+        "Skyline Flight — Play a Free Flight Simulator | MD Nexa",
+        "Fly a light plane through ten mountain gates, correct for crosswinds and land safely in Skyline Flight, a free open-source browser flight sim. No download."),
     "classic-pool": (
-        "Classic Pool — Play Free 8-Ball Billiards Online (No Download) | MD Nexa",
-        "Play Classic Pool free: real cue physics, spin and a computer opponent on a full 8-ball table. Runs in your browser on phone and desktop, no account."),
+        "Classic Pool — Free 8-Ball Pool in Your Browser | MD Nexa",
+        "Play Classic Pool free: an 8-ball table with real cue physics, spin and a computer opponent. Runs in your browser on phone and desktop, no download."),
     "solitaire": (
         "Solitaire — Play Free Klondike Card Game Online (No Download) | MD Nexa",
         "Play free Klondike solitaire with undo, hints, auto-play and a timer. Draw one card at a time in your browser on phone or desktop, no install, no account."),
     "baron": (
-        "Baron — Play a Free 3D Flying Game Online (Planes & Jets) | MD Nexa",
-        "Play Baron free: build a biplane, jet or glider in the hangar, take off, write a message in the sky and land safely. A cartoon 3D flying game, no download."),
+        "Baron — Free 3D Plane, Jet and Glider Flying Game | MD Nexa",
+        "Build a cartoon biplane, jet or glider, take off, draw a message in the sky and land in Baron, a free 3D browser flying game. No download."),
     "sunforge": (
         "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
         "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
@@ -68,8 +68,8 @@ EN = {
         "Freedoom — Free Doom FPS Game in Your Browser | MD Nexa",
         "Play Freedoom free: a free Doom-style FPS with weapons, demons and full levels in your browser. Keyboard on desktop, touch controls on phone. No install."),
     "kalima": (
-        "Kalima — Play the Free Arabic Word Game Online (لعبة كلمة) | MD Nexa",
-        "Play Kalima free: read the clue, pick Arabic letters one at a time and uncover the hidden word before six wrong guesses run out. No download, no account."),
+        "Kalima — Free Arabic Word Game (لعبة كلمة) | MD Nexa",
+        "Play Kalima free: an Arabic word guessing game. Read the clue, pick letters one at a time and find the word before six wrong guesses. No download."),
     "flip-rush": (
         "Flip Rush — Play a Free Gravity-Flip Runner Game Online | MD Nexa",
         "Play Flip Rush free: tap to flip gravity, run on the ceiling and the floor and zip past obstacles. A fast one-tap endless runner, no download."),
