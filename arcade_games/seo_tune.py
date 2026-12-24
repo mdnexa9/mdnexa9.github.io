@@ -179,6 +179,15 @@ AR = {
     "md-darkflow": (
         "MD Darkflow — العب لعبة أسهم وألغاز مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب MD Darkflow مجانًا: انقر الأسهم بالترتيب الصحيح للخروج من 100 مستوى نيون. لعبة أسهم ذكية ومريحة في المتصفح بدون تثبيت."),
+    "one-shot": (
+        "ون شوت One Shot — العب لعبة تصويب وألغاز مجانًا أونلاين بدون تحميل | MD Nexa",
+        "العب One Shot مجانًا: اسحب للتصويب وأطلق سهمًا يرتد من الجدران ليقضي على وحوش الغابة. عشرون غرفة وترقيات وتحدٍّ يومي بدون تثبيت."),
+    "loop": (
+        "لوب Loop — العب لعبة ألغاز المعبد ثلاثية الأبعاد مجانًا أونلاين | MD Nexa",
+        "العب Loop مجانًا: سجّل حركتك واترك صدًى يكررها ليحمل ألواح الرُّون ويفتح الأبواب الحجرية. ألغاز ثلاثية الأبعاد في المعبد بدون تحميل."),
+    "bolt-master": (
+        "MD بولت ماستر — العب لعبة ترتيب الصواميل والألوان مجانًا أونلاين | MD Nexa",
+        "العب MD Bolt Master مجانًا: انقل الصواميل بين البراغي حتى تجتمع كل قطعة لون في عمودها. أكثر من 100 مستوى وتحدٍّ يومي بدون تثبيت."),
     "rubber-grab": (
         "Rubber Grab — العب لعبة ألغاز الذراع المطاطية مجانًا أونلاين | MD Nexa",
         "العب Rubber Grab مجانًا: مدّ ذراعًا مطاطية عبر 100 غرفة، التقط المفتاح ووصل إلى الباب. لعبة ألغاز فيزيائية في المتصفح بدون تحميل."),
@@ -252,9 +261,9 @@ GENRES = {
     },
     "card-games": {
         "en": ("Free Card Games Online — Solitaire, Deckbuilders & More | MD Nexa",
-               "Play free card games in your browser: Klondike solitaire, Vellum and Slay the Web deckbuilders. No download, no account, phone and desktop."),
+               "Play free card games in your browser: Klondike solitaire and the Slay the Web deckbuilder. No download, no account, phone and desktop."),
         "ar": ("ألعاب بطاقات مجانية أونلاين — سوليتير وبناء المجموعة | MD Nexa",
-               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك، فيلوم واسلاي ذا ويب. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
+               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك واسلاي ذا ويب. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
     },
     "horror-games": {
         "en": ("Free Horror Games Online — Play Scary Browser Games, No Download | MD Nexa",

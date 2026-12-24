@@ -1,5 +1,83 @@
 [
  {
+  "title": "MD Bolt Master",
+  "slug": "bolt-master",
+  "url": "/play/bolt-master/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A colour-sorting bolt puzzle: move nuts between bolts until every colour sits in its own column, across 100+ levels with mystery nuts, locks and a daily challenge.",
+  "own": true
+ },
+ {
+  "title": "ECHO: Cosmos",
+  "slug": "echo-cosmos",
+  "url": "/play/echo-cosmos/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
+  "own": true
+ },
+ {
+  "title": "MD Darkflow",
+  "slug": "md-darkflow",
+  "url": "/play/md-darkflow/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A neon arrow puzzle: tap arrows with a clear path to send them off the board, avoid blocked bounces, and solve 100 levels with a daily challenge.",
+  "own": true
+ },
+ {
+  "title": "ECHO: Blocks",
+  "slug": "echo-blocks",
+  "url": "/play/echo-blocks/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
+  "own": true
+ },
+ {
+  "title": "One Shot",
+  "slug": "one-shot",
+  "url": "/play/one-shot/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "shooter",
+  "score": 4.9,
+  "blurb": "A ricochet puzzle shooter in the forest: drag to aim, bounce arrows off the walls and clear every monster with a handful of shots.",
+  "own": true
+ },
+ {
+  "title": "Loop",
+  "slug": "loop",
+  "url": "/play/loop/",
+  "license": "MD Nexa",
+  "license_full": "Our own code",
+  "repo": "",
+  "author": "MD Nexa",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A 3D temple puzzle: record a run, leave an echo to hold the rune plates, and slip through the stone doors before the traps reset.",
+  "own": true
+ },
+ {
   "title": "Sunforge",
   "slug": "sunforge",
   "url": "/play/sunforge/",
@@ -153,19 +231,6 @@
   "category": "puzzle",
   "score": 4.6,
   "blurb": "A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains.",
-  "own": true
- },
- {
-  "title": "Memory Grid 3D",
-  "slug": "memory-grid",
-  "url": "/play/memory-grid/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.7,
-  "blurb": "Sixteen neon cards in a 3D vault: find the eight pairs, keep the streak alive, and clear the board in as few moves as you can.",
   "own": true
  },
  {
@@ -494,19 +559,6 @@
   "own": true
  },
  {
-  "title": "Vellum",
-  "slug": "vellum",
-  "url": "/play/vellum/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "cards",
-  "score": 4.8,
-  "blurb": "A deckbuilding card duel: nine fights against ink, three energy a turn, and one new card after every win.",
-  "own": true
- },
- {
   "title": "Prismfall",
   "slug": "prismfall",
   "url": "/play/prismfall/",
@@ -754,19 +806,6 @@
   "own": false
  },
  {
-  "title": "Orbit Hook",
-  "slug": "orbit-hook",
-  "url": "/play/orbit-hook/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "action",
-  "score": 4.8,
-  "blurb": "A 2026 one-tap swing game: hold to orbit a planet, release to fly, and catch the rings before the edge.",
-  "own": true
- },
- {
   "title": "ECHO",
   "slug": "echo",
   "url": "/play/echo/",
@@ -819,19 +858,6 @@
   "own": true
  },
  {
-  "title": "ECHO: Cosmos",
-  "slug": "echo-cosmos",
-  "url": "/play/echo-cosmos/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.7,
-  "blurb": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
-  "own": true
- },
- {
   "title": "Rubber Grab",
   "slug": "rubber-grab",
   "url": "/play/rubber-grab/",
@@ -871,19 +897,6 @@
   "own": true
  },
  {
-  "title": "ECHO: Blocks",
-  "slug": "echo-blocks",
-  "url": "/play/echo-blocks/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.7,
-  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
-  "own": true
- },
- {
   "title": "MD Corpses",
   "slug": "md-corpses",
   "url": "/play/md-corpses/",
@@ -894,19 +907,6 @@
   "category": "platformer",
   "score": 4.8,
   "blurb": "A one-finger vertical climber: every fall leaves a corpse that becomes your next shelf until it melts, on the way to the light at the top.",
-  "own": true
- },
- {
-  "title": "MD Darkflow",
-  "slug": "md-darkflow",
-  "url": "/play/md-darkflow/",
-  "license": "MD Nexa",
-  "license_full": "Our own code",
-  "repo": "",
-  "author": "MD Nexa",
-  "category": "puzzle",
-  "score": 4.8,
-  "blurb": "A neon arrow puzzle: tap arrows with a clear path to send them off the board, avoid blocked bounces, and solve 100 levels with a daily challenge.",
   "own": true
  },
  {

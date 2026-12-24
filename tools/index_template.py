@@ -91,7 +91,7 @@ TEMPLATE = r'''<!doctype html>
 <p class="note"><b>How this arcade works.</b> Every game here is served from this site — our own studio games and open-source games, each one credited with its licence — so there is nothing to install, no account, and nothing that can lead you off the site. Each game carries an <b>MD Nexa score</b> from our own play tests, and your 1–5 star rating joins it: the leaders blend both, so a single vote cannot lift a game on its own. Best scores stay on your device and join the shared weekly board when you post them. Tap ♥ to keep a game in <b>My list</b>; games you open appear under <b>Continue playing</b>.</p>
 
 <footer>
-  Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
+  Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa" rel="noopener">Google Play</a>.
 </footer>
 </main>
 <script id="arcade-data" type="application/json">{data}</script>

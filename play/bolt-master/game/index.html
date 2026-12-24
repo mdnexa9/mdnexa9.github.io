@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>MD Bolt Master — Sort the bolts</title><script>/* Arcade: open in the language chosen on the page */try{var q=new URLSearchParams(location.search).get('lang');if(q&&['en','ar','zh','hi','es','fr','pt','ru','ja','de','ko','it','tr','id'].indexOf(q)>=0){var k='md-bolt-master-settings-v3',s=JSON.parse(localStorage.getItem(k)||'{}');s.lang=q;localStorage.setItem(k,JSON.stringify(s));}}catch(e){}</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ad-h: 0px;
+      --ink: #253047;
+      --muted: #788195;
+      --paper: #f4f4f1;
+      --card: #fff;
+      --line: #e5e6e3;
+      --orange: #ff8a48;
+      --yellow: #ffd76b;
+      --blue: #93c8ff;
+      --green: #76c8a0;
+      --shadow: 0 16px 38px #34415c14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: linear-gradient(180deg, #f8f8f6 0%, var(--paper) 100%);
+      color: var(--ink);
+      font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { color: inherit; font: inherit; }
+    .app { width: min(100%, 520px); min-height: 100svh; margin: auto; padding: 16px 18px calc(24px + var(--ad-h)); }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:5px 1px 20px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand-mark { display:block; width:44px; height:44px; flex:0 0 auto; border:1px solid #ffffff; border-radius:15px; object-fit:cover; box-shadow:0 4px 12px #17203418; }
+    .brand-name { display:block; font-weight:950; letter-spacing:-.5px; font-size:16px; }
+    .brand-sub { display:block; color:var(--muted); font-size:11px; margin-top:1px; }
+    .icon-button { width:42px; height:42px; border:1px solid var(--line); border-radius:14px; background:#fffdf8c9; cursor:pointer; font-size:19px; }
+    .screen[hidden] { display:none; }
+    .hero { position:relative; overflow:hidden; padding:25px 22px 21px; border:1px solid #fff; border-radius:27px; background:linear-gradient(145deg,#fff 7%,#f9f8f4 100%); box-shadow:var(--shadow); }
+    .hero:after { content:""; position:absolute; width:132px; height:132px; left:-26px; bottom:-48px; border:17px solid #e8e8e240; border-radius:50%; pointer-events:none; }
+    .eyebrow { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:99px; background:#e9f4eb; color:#397857; font-size:11px; font-weight:850; }
+    h1 { max-width:330px; margin:16px 0 8px; font-size:clamp(31px,9vw,43px); line-height:1.12; letter-spacing:-1.7px; }
+    h1 .accent { color:#ed7840; }
+    .hero-copy { max-width:300px; margin:0 0 18px; color:#687185; font-size:14px; line-height:1.8; }
+    .primary-button { position:relative; z-index:1; display:flex; width:100%; align-items:center; justify-content:center; gap:9px; min-height:54px; padding:12px 18px; border:0; border-radius:17px; background:var(--orange); color:white; font-weight:900; font-size:16px; box-shadow:0 5px 0 #d96831,0 10px 18px #ef8b4b30; cursor:pointer; transition:transform .12s,box-shadow .12s; }
+    .primary-button:active { transform:translateY(3px); box-shadow:0 2px 0 #d96831; }
+    .daily-button { display:flex; width:100%; align-items:center; gap:12px; margin:13px 0 2px; padding:13px 15px; border:1px solid #e2e9e2; border-radius:18px; background:linear-gradient(110deg,#f4faf5,#f7f9f6); text-align:start; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+    .daily-button:active { transform:scale(.985); }
+    .daily-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 auto; border-radius:14px; background:#e5f2e8; font-size:21px; }
+    #daily-date { font-size:11px; font-weight:900; line-height:1.15; letter-spacing:.2px; text-transform:uppercase; text-align:center; }
+    .daily-copy { flex:1; }
+    .daily-copy strong,.daily-copy small { display:block; }
+    .daily-copy strong { font-size:14px; font-weight:900; }
+    .daily-copy small { margin-top:3px; color:var(--muted); font-size:10px; }
+    .daily-arrow { color:#679079; font-size:20px; }
+    .daily-button.completed { border-color:#dbe9dc; background:#f2f8f2; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:14px 0; }
+    .stats .stat-card { padding:11px 10px; gap:9px; }
+    .stats .stat-icon { width:32px; height:32px; border-radius:11px; font-size:16px; }
+    .stats .stat-card:nth-child(3) .stat-icon { background:#e6f8ef; }
+    .stat-note { margin:-4px 2px 0; color:var(--muted); font-size:11.5px; line-height:1.55; }
+    .modal-tip { margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+    .stat-card { display:flex; align-items:center; gap:11px; padding:13px 14px; border:1px solid #fff; border-radius:18px; background:#ffffffbd; box-shadow:0 6px 20px #34415c0b; }
+    .stat-icon { display:grid; place-items:center; width:37px; height:37px; flex:0 0 auto; border-radius:13px; background:#fff1ca; font-size:19px; }
+    .stat-card:nth-child(2) .stat-icon { background:#e5f2ff; }
+    .stat-label { display:block; color:var(--muted); font-size:11px; }
+    .stat-value { display:block; margin-top:2px; font-size:17px; font-weight:950; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; margin:22px 2px 11px; }
+    .section-heading h2 { margin:0; font-size:17px; font-weight:950; }
+    .section-heading span { color:var(--muted); font-size:11px; }
+    .level-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+    #home-level-list, #modal-level-list { max-height:252px; overflow-y:auto; padding:2px; -webkit-overflow-scrolling:touch; }
+    .level-chip { aspect-ratio:1; display:grid; place-items:center; border:1px solid var(--line); border-radius:14px; background:#fffdf8c9; color:#8b91a0; font-size:13px; font-weight:900; cursor:pointer; }
+    .level-chip.unlocked { border-color:#f3bd72; background:#fff1d4; color:#94602c; }
+    .level-chip.current { background:var(--ink); border-color:var(--ink); color:var(--yellow); box-shadow:0 4px 0 #172034; }
+    .level-chip.completed:after { content:"★"; position:absolute; top:3px; right:4px; color:#f4a837; font-size:9px; }
+    [dir="ltr"] .level-chip.completed:after { right:auto; left:4px; }
+    .level-chip { position:relative; }
+    .home-ad-slot { display:flex; min-height:54px; align-items:center; justify-content:center; flex-direction:column; gap:2px; margin-top:18px; border:1px dashed #d6cbbb; border-radius:15px; color:#9396a0; background:#ffffff55; text-align:center; }
+    .home-ad-slot strong { font-size:11px; }
+    .home-ad-slot span { font-size:9px; }
+    .game-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 15px; }
+    .back-button { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--line); border-radius:14px; background:#fffdf8; font-size:20px; cursor:pointer; }
+    .level-title { flex:1; text-align:center; }
+    .level-title strong { display:block; font-size:17px; }
+    .level-title span { display:block; margin-top:2px; color:var(--muted); font-size:11px; }
+    .round-info { display:flex; gap:7px; }
+    .pill { padding:8px 10px; border:1px solid #fff; border-radius:12px; background:#ffffffad; color:#626d82; font-size:11px; font-weight:800; white-space:nowrap; }
+    .progress-track { height:8px; overflow:hidden; margin:0 1px 17px; border-radius:99px; background:#e7e0d4; }
+    .progress-fill { width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#70c79d,#b6df83); transition:width .3s ease; }
+    .instruction { margin:0 0 16px; color:#687185; text-align:center; font-size:13px; }
+    .board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:center; align-items:center; gap:16px 8px; min-height:318px; padding:17px 8px 20px; border:1px solid #ffffff; border-radius:24px; background:#ffffff77; box-shadow:inset 0 2px 12px #34415c08; }
+    .bolt { position:relative; width:min(100%,88px); height:var(--bolt-h,180px); padding:0; border:0; border-radius:16px; background:transparent; cursor:pointer; transition:transform .18s,filter .18s; touch-action:manipulation; }
+    .bolt:focus-visible { outline:3px solid #6ba9ee; outline-offset:3px; }
+    .bolt.selected { transform:translateY(-8px); filter:drop-shadow(0 8px 8px #59647c30); }
+    .bolt.selected .bolt-base { background:linear-gradient(#ffe89e,#f0ad3d); }
+    .bolt.done .bolt-base { background:linear-gradient(#a9e6c7,#55b583); }
+    .bolt.completion-pop { animation:bolt-complete .58s ease-out; }
+    @keyframes bolt-complete { 0%,100% { transform:translateX(0) scale(1); filter:none; } 28% { transform:translateX(-3px) rotate(-2deg) scale(1.04); filter:drop-shadow(0 0 10px #65d59b); } 55% { transform:translateX(3px) rotate(2deg) scale(1.04); filter:drop-shadow(0 0 13px #65d59b); } 78% { transform:translateX(-1px) rotate(-1deg); } }
+    .bolt-shaft { position:absolute; z-index:0; top:9px; bottom:10px; left:calc(50% - 4px); width:8px; border-radius:9px; background:linear-gradient(90deg,#8995a4,#f8faff 42%,#748194); box-shadow:0 0 0 1px #64718580,0 1px 5px #52607835; }
+    .bolt-top { position:absolute; z-index:1; top:3px; left:50%; width:30px; height:17px; border-radius:50% 50% 5px 5px; transform:translateX(-50%); background:linear-gradient(#f5f7fb,#78869a); box-shadow:0 1px 3px #39465c65; }
+    .bolt.empty .bolt-shaft { width:10px; left:calc(50% - 5px); background:linear-gradient(90deg,#78869a,#f9fbff 42%,#667489); box-shadow:0 0 0 1px #536176a0,0 0 7px #8997aa55; }
+    .bolt.empty .bolt-top { width:33px; height:19px; background:linear-gradient(#ffffff,#758398); box-shadow:0 2px 5px #39465c70; }
+    .nut-stack { position:absolute; z-index:2; right:5px; bottom:17px; left:5px; display:flex; flex-direction:column-reverse; align-items:center; gap:3px; }
+    .nut { position:relative; display:block; width:100%; height:var(--nut-h,31px); border:max(2px,calc(var(--nut-h,31px) * .17)) solid var(--nut); border-radius:11px 11px 15px 15px; background:linear-gradient(155deg,#ffffff8c 0%,var(--nut) 40%,#00000014 100%); box-shadow:inset 0 -4px 0 #00000013,0 2px 2px #24314916; }
+    .nut:after { content:""; position:absolute; top:50%; left:50%; width:min(10px,52%); height:min(7px,42%); border-radius:50%; transform:translate(-50%,-50%); background:#546071; box-shadow:inset 0 1px 2px #19223480; }
+    .bolt-base { position:absolute; z-index:3; right:10px; bottom:5px; left:10px; height:12px; border-radius:5px 5px 10px 10px; background:linear-gradient(#c6ced5,#7f8b99); box-shadow:0 3px 0 #667382; }
+    .bolt-label { position:absolute; right:0; bottom:-15px; left:0; color:#99a0ad; font-size:9px; font-weight:800; text-align:center; }
+    .nut.hidden { --nut:#98a2b1; }
+    .nut-q { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:calc(var(--nut-h,31px) * .5); font-weight:950; line-height:1; text-shadow:0 1px 1px #00000045; }
+    .bolt.locked .nut-stack { filter:saturate(.35) brightness(.94); }
+    .bolt-lock { position:absolute; z-index:4; top:-6px; right:-4px; padding:2px 5px; border-radius:9px; background:#2b3448; color:#fff; font-size:10px; font-weight:900; box-shadow:0 2px 6px #00000033; }
+    [dir="rtl"] .bolt-lock { right:auto; left:-4px; }
+    .game-actions { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:19px; }
+    .game-actions #coin-button, .game-actions #ad-button { grid-column:1 / -1; font-size:12px; }
+    .head-spacer { width:42px; height:42px; flex:0 0 auto; }
+    .secondary-button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:47px; padding:8px; border:1px solid var(--line); border-radius:15px; background:#fffdf8; color:#59647a; font-size:12px; font-weight:850; cursor:pointer; }
+    .secondary-button:disabled { opacity:.42; cursor:default; }
+    .game-note { margin:13px 4px 0; color:#9299a7; font-size:10px; text-align:center; }
+    .overlay { position:fixed; z-index:20; inset:0; display:grid; place-items:center; padding:18px; background:#202b3c66; backdrop-filter:blur(5px); }
+    .overlay[hidden] { display:none; }
+    .modal { width:min(100%,380px); padding:23px 20px 19px; border:1px solid #fff; border-radius:26px; background:var(--card); box-shadow:0 24px 60px #14203340; text-align:center; animation:pop .18s ease-out; }
+    @keyframes pop { from { opacity:0; transform:scale(.94) translateY(8px); } to { opacity:1; transform:none; } }
+    .modal-icon { display:grid; place-items:center; width:64px; height:64px; margin:-1px auto 12px; border-radius:21px; background:#fff1ca; font-size:31px; }
+    .modal h2 { margin:0 0 7px; font-size:24px; }
+    .modal p { margin:0 0 16px; color:#737d90; font-size:13px; line-height:1.7; }
+    .modal-actions { display:grid; gap:9px; }
+    .modal .primary-button { min-height:49px; font-size:14px; }
+    .modal .secondary-button { width:100%; }
+    .modal-stars { color:#f2ad37; font-size:21px; letter-spacing:3px; margin:2px 0 10px; }
+    .toast { position:fixed; z-index:30; right:50%; bottom:calc(26px + var(--ad-h)); width:max-content; max-width:calc(100% - 32px); padding:12px 17px; border-radius:14px; transform:translate(50%,15px); background:var(--ink); color:white; opacity:0; pointer-events:none; font-size:13px; font-weight:800; box-shadow:0 8px 24px #17203438; transition:opacity .2s,transform .2s; }
+    .toast.show { opacity:1; transform:translate(50%,0); }
+    /* ---- Free hint -------------------------------------------------------- */
+    .bolt.hint-target:after { content:""; position:absolute; inset:1px; border:3px solid #ffb020; border-radius:18px; pointer-events:none; animation:hint-pulse 1.15s ease-in-out infinite; }
+    .bolt.hint-source .nut-stack { filter:drop-shadow(0 0 6px #ffb020cc); }
+    @keyframes hint-pulse { 0%,100% { opacity:.35; transform:scale(.985); } 50% { opacity:1; transform:scale(1.02); } }
+    /* ---- Daily streak ----------------------------------------------------- */
+    .streak-pill { flex:0 0 auto; padding:7px 9px; border-radius:11px; background:#ffe9d2; color:#a75a1d; font-size:11px; font-weight:900; white-space:nowrap; }
+    /* ---- Themes, earned by progress --------------------------------------- */
+    .theme-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin-top:10px; }
+    .theme-chip { display:flex; flex-direction:column; align-items:center; gap:6px; padding:9px 3px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); font-size:9.5px; font-weight:800; line-height:1.25; cursor:pointer; }
+    .theme-chip .theme-dot { width:26px; height:26px; border-radius:9px; box-shadow:inset 0 0 0 1px #0000001f; }
+    .theme-chip.active { border-color:#ff8a48; box-shadow:0 0 0 2px #ff8a4855; }
+    .theme-chip[disabled] { opacity:.55; cursor:default; }
+    /* ---- Theme palettes --------------------------------------------------- */
+    [data-theme="wood"] { --paper:#f4e9db; --ink:#3d2b1c; --muted:#8b7460; --card:#fffaf1; --line:#e4d5c2; --shadow:0 16px 38px #4a2f1a1f; }
+    [data-theme="wood"] body { background:linear-gradient(180deg,#fbf4e9,#efe2d1); }
+    [data-theme="steel"] { --paper:#edf1f5; --ink:#25303c; --muted:#78838f; --card:#ffffff; --line:#d9e0e7; --shadow:0 16px 38px #2b39470f; }
+    [data-theme="steel"] body { background:linear-gradient(180deg,#f7fafc,#e4eaf0); }
+    [data-theme="neon"] { --paper:#101427; --ink:#eaf0ff; --muted:#94a1c5; --card:#1a2138; --line:#2c3556; --shadow:0 16px 38px #00000066; }
+    [data-theme="neon"] body { background:radial-gradient(120% 80% at 50% 0%,#1d2c52 0%,#0c0f1c 62%); }
+    [data-theme="night"] { --paper:#171a24; --ink:#e8eaf3; --muted:#98a0b5; --card:#212633; --line:#343b4c; --shadow:0 16px 38px #00000066; }
+    [data-theme="night"] body { background:linear-gradient(180deg,#1d2231,#11141c); }
+    :root:not([data-theme="paper"]) .hero { background:linear-gradient(145deg,var(--card) 6%,var(--paper) 100%); border-color:var(--card); }
+    :root:not([data-theme="paper"]) .stat-card,
+    :root:not([data-theme="paper"]) .settings-card { background:var(--card); }
+    :root:not([data-theme="paper"]) .daily-button { background:linear-gradient(110deg,var(--card),var(--paper)); border-color:var(--line); }
+    [data-theme="neon"] .board, [data-theme="night"] .board { background:#ffffff0d; border-color:#ffffff17; box-shadow:none; }
+    [data-theme="neon"] .secondary-button, [data-theme="night"] .secondary-button,
+    [data-theme="neon"] .icon-button, [data-theme="night"] .icon-button,
+    [data-theme="neon"] .back-button, [data-theme="night"] .back-button,
+    [data-theme="neon"] .level-chip, [data-theme="night"] .level-chip,
+    [data-theme="neon"] .pill, [data-theme="night"] .pill,
+    [data-theme="neon"] .language-select, [data-theme="night"] .language-select,
+    [data-theme="neon"] .home-ad-slot, [data-theme="night"] .home-ad-slot { background:var(--card); border-color:var(--line); color:var(--ink); }
+    [data-theme="neon"] .nut, [data-theme="night"] .nut { box-shadow:0 2px 3px #00000066; }
+    [data-theme="neon"] .hero-copy, [data-theme="night"] .hero-copy,
+    [data-theme="neon"] .instruction, [data-theme="night"] .instruction,
+    [data-theme="neon"] .game-note, [data-theme="night"] .game-note,
+    [data-theme="neon"] .stat-note, [data-theme="night"] .stat-note,
+    [data-theme="neon"] .settings-note, [data-theme="night"] .settings-note,
+    [data-theme="neon"] .modal p, [data-theme="night"] .modal p { color:var(--muted); }
+    [data-theme="neon"] .toast, [data-theme="night"] .toast { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+    .topbar-actions { display:flex; gap:8px; }
+    .settings-card { padding:4px 15px 15px; border:1px solid #fff; border-radius:24px; background:#ffffffc4; box-shadow:var(--shadow); }
+    .settings-heading { margin:17px 3px 8px; color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.4px; }
+    .setting-row { display:flex; align-items:center; gap:12px; padding:13px 3px; border-bottom:1px solid #eceeea; }
+    .setting-row:last-of-type { border-bottom:0; }
+    .setting-row[hidden] { display:none; }
+    .setting-row .secondary-button { flex:0 0 auto; min-height:42px; padding:8px 14px; }
+    .setting-icon { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border-radius:13px; background:#fff1ca; font-size:18px; }
+    .setting-row + .setting-row .setting-icon { background:#e5f2ff; }
+    .setting-copy { flex:1; min-width:0; }
+    .setting-copy strong { display:block; font-size:14px; font-weight:900; }
+    .setting-copy small { display:block; margin-top:3px; color:var(--muted); font-size:11px; line-height:1.5; }
+    .switch { position:relative; display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; cursor:pointer; }
+    .switch input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+    .switch-track { position:relative; display:block; width:52px; height:30px; border-radius:99px; background:#dfe3df; transition:background .18s; }
+    .switch-track:after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 5px #23304a2e; transition:transform .18s; }
+    .switch input:checked + .switch-track { background:#65b98f; }
+    .switch input:checked + .switch-track:after { transform:translateX(22px); }
+    .switch input:focus-visible + .switch-track { outline:3px solid #6ba9ee; outline-offset:2px; }
+    .switch-text { min-width:24px; color:var(--muted); font-size:11px; font-weight:900; }
+    .setting-column { padding:13px 3px; }
+    .language-select { width:100%; min-height:47px; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:15px; background:#fffdf8; color:var(--ink); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+    .settings-note { margin:15px 3px 3px; color:#9299a7; font-size:10px; text-align:center; }
+    @media (min-width:440px) {
+      .app { padding-top:23px; }
+      .board { gap:17px 14px; }
+      .bolt { height:184px; }
+    }
+    @media (max-height:740px) and (max-width:440px) {
+      .app { padding-top:10px; }
+      .topbar { padding-bottom:10px; }
+      .board { min-height:275px; gap:10px 6px; padding:12px 6px 16px; }
+      .instruction { margin-bottom:10px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><img class="brand-mark" src="bolt-icon.svg" alt="" aria-hidden="true"><div><span class="brand-name">MD Bolt Master</span><span class="brand-sub" data-i18n="brandSub">A colorful bolt-sorting puzzle</span></div></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="open-levels" data-i18n-aria="levels" data-i18n-title="levels">▦</button>
+        <button class="icon-button" id="open-settings" data-i18n-aria="settings" data-i18n-title="settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="home-screen" class="screen">
+      <section class="hero">
+        <span class="eyebrow" data-i18n="eyebrow">🧩 A fresh color challenge</span>
+        <h1><span data-i18n="heroLead">Untangle it…</span><br><span class="accent" data-i18n="heroAccent">and sort the colors!</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Move nuts from bolt to bolt and gather every color in its own column. Plan your moves — and never let the board lock up!</p>
+        <button class="primary-button" id="play-button"><span data-i18n="play">Start playing</span><span aria-hidden="true" data-arrow="fwd">→</span></button>
+      </section>
+      <button class="daily-button" id="daily-button" type="button">
+        <span class="daily-icon" id="daily-date" aria-hidden="true"></span>
+        <span class="daily-copy"><strong data-i18n="daily">Daily challenge</strong><small id="daily-status" data-i18n="dailyNew">A new puzzle every day · daily reward</small></span>
+        <span class="streak-pill" id="streak-pill" hidden></span>
+        <span class="daily-arrow" aria-hidden="true" data-arrow="fwd">→</span>
+      </button>
+      <section class="stats" data-i18n-aria="statsAria">
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">🏆</span><div><span class="stat-label" data-i18n="nextLevelStat">Next level</span><span class="stat-value" id="home-level">1</span></div></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">⭐</span><div><span class="stat-label" data-i18n="starsStat">Your stars</span><span class="stat-value" id="home-stars">0</span></div></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">🪙</span><div><span class="stat-label" data-i18n="coinsStat">Your coins</span><span class="stat-value" id="home-coins">0</span></div></div>
+      </section>
+      <p class="stat-note" id="coins-note"></p>
+      <div class="section-heading"><h2 data-i18n="journey">Your journey</h2><span id="levels-caption"></span></div>
+      <div class="level-list" id="home-level-list" data-i18n-aria="levelsGroupAria"></div>
+    </main>
+
+    <main id="game-screen" class="screen" hidden>
+      <div class="game-head">
+        <span class="head-spacer" aria-hidden="true"></span>
+        <div class="level-title"><strong id="game-level-title"></strong><span data-i18n="hintSort">Gather every color into one bolt</span></div>
+        <div class="round-info"><span class="pill" id="obstacle-tag" hidden></span><span class="pill" id="move-pill">↔ 0</span></div>
+      </div>
+      <div class="progress-track" data-i18n-aria="progressAria"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="instruction" id="instruction" data-i18n="instructionIdle">Tap a bolt, then choose where to move</p>
+      <div class="board" id="board" role="group" data-i18n-aria="boardAria"></div>
+      <div class="game-actions">
+        <button class="secondary-button" id="undo-button"><span aria-hidden="true">↶</span><span data-i18n="undo">Undo</span></button>
+        <button class="secondary-button" id="restart-button"><span aria-hidden="true">⟳</span><span data-i18n="restart">Restart</span></button>
+        <button class="secondary-button" id="menu-button"><span aria-hidden="true">⌂</span><span data-i18n="menu">Menu</span></button>
+        <button class="secondary-button" id="hint-button">💡</button>
+        <button class="secondary-button" id="shuffle-button">🔀</button>
+        <button class="secondary-button" id="skip-button">⏭</button>
+        <button class="secondary-button" id="coin-button" hidden></button>
+        <button class="secondary-button" id="ad-button" hidden></button>
+      </div>
+      <p class="game-note" data-i18n="gameNote">One nut per move · empty bolts give you room to plan</p>
+    </main>
+
+    <main id="settings-screen" class="screen" hidden>
+      <div class="game-head">
+        <button class="back-button" id="settings-back" data-i18n-aria="back" data-i18n-title="back"><span data-arrow="back" aria-hidden="true">←</span></button>
+        <div class="level-title"><strong data-i18n="settingsTitle">Settings</strong><span data-i18n="settingsSub">Sound · Rain · Language</span></div>
+        <div class="round-info"></div>
+      </div>
+      <section class="settings-card">
+        <h2 class="settings-heading" data-i18n="audioSection">Sound</h2>
+        <div class="setting-row">
+          <span class="setting-icon" aria-hidden="true">🔊</span>
+          <div class="setting-copy"><strong data-i18n="gameSound">Game sound</strong><small data-i18n="gameSoundNote">Taps, moves and rewards</small></div>
+          <label class="switch" for="set-sfx"><input type="checkbox" id="set-sfx"><span class="switch-track" aria-hidden="true"></span><span class="switch-text" id="set-sfx-state">On</span></label>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon" aria-hidden="true">🌧️</span>
+          <div class="setting-copy"><strong data-i18n="rainSound">Rain sound</strong><small data-i18n="rainSoundNote">Soft rain in the background</small></div>
+          <label class="switch" for="set-rain"><input type="checkbox" id="set-rain"><span class="switch-track" aria-hidden="true"></span><span class="switch-text" id="set-rain-state">On</span></label>
+        </div>
+        <h2 class="settings-heading" data-i18n="languageSection">Language</h2>
+        <div class="setting-column">
+          <div class="setting-copy"><strong data-i18n="languageLabel">Game language</strong><small data-i18n="languageNote">English is the default</small></div>
+          <select id="set-lang" class="language-select" data-i18n-aria="languageLabel"></select>
+        </div>
+        <h2 class="settings-heading" data-i18n="themes">Themes</h2>
+        <div class="setting-column">
+          <div class="setting-copy"><strong data-i18n="themesLabel">Board theme</strong><small data-i18n="themesNote">New themes unlock as you play</small></div>
+          <div class="theme-grid" id="theme-grid" role="group" data-i18n-aria="themesLabel"></div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon" aria-hidden="true">⭐</span>
+          <div class="setting-copy"><strong data-i18n="rateUs">Rate the game</strong><small data-i18n="rateNote">It helps other players find it</small></div>
+          <button class="secondary-button" id="rate-button" data-i18n-aria="rateUs" data-i18n-title="rateUs">★</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon" aria-hidden="true">🛡️</span>
+          <div class="setting-copy"><strong data-i18n="privacyPolicy">Privacy policy</strong><small>privacy-policymdboltmaster.vercel.app</small></div>
+          <button class="secondary-button" id="open-policy" data-i18n-aria="privacyPolicy" data-i18n-title="privacyPolicy">↗</button>
+        </div>
+        <div class="setting-row" id="privacy-row" hidden>
+          <span class="setting-icon" aria-hidden="true">🔒</span>
+          <div class="setting-copy"><strong data-i18n="privacyLabel">Privacy options</strong><small data-i18n="privacyNote">Choose how ads may use your data</small></div>
+          <button class="secondary-button" id="privacy-options" data-i18n="privacyButton">Open</button>
+        </div>
+        <p class="settings-note" data-i18n="settingsNote">Settings are saved on this device</p>
+      </section>
+      <div class="game-actions" style="grid-template-columns:1fr;margin-top:19px">
+        <button class="primary-button" id="settings-done" data-i18n="done">Done</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="modal-overlay" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ---- Settings, languages and text ---------------------------------------
+      const SETTINGS_KEY = 'md-bolt-master-settings-v3';
+      const RTL_LANGS = {ar:1, fa:1, ur:1, he:1};
+      const LANG_NAMES = {
+        en:'English', ar:'العربية', zh:'中文', hi:'हिन्दी', es:'Español', fr:'Français',
+        pt:'Português', ru:'Русский', ja:'日本語', de:'Deutsch', ko:'한국어',
+        it:'Italiano', tr:'Türkçe', id:'Bahasa Indonesia'
+      };
+      const LANGS = ['en','ar','zh','hi','es','fr','pt','ru','ja','de','ko','it','tr','id'];
+      // Board themes are earned, not sold: each one opens at a level milestone.
+      const THEMES = [
+        {id:'paper', name:'themePaper', unlock:1, swatch:'#f4f4f1'},
+        {id:'wood', name:'themeWood', unlock:5, swatch:'#c79a68'},
+        {id:'steel', name:'themeSteel', unlock:12, swatch:'#9fb0c0'},
+        {id:'neon', name:'themeNeon', unlock:25, swatch:'#5b8cff'},
+        {id:'night', name:'themeNight', unlock:40, swatch:'#2b3350'}
+      ];
+      const STREAK_REWARDS = {3:20, 7:40, 14:80, 30:150};
+      const REVIEW_KEY = 'md-bolt-review-v1';
+      const STORE_URL = 'https://play.google.com/store/apps/details?id=com.mdboltmaster.game';
+      // Every language lists its lines in exactly this order, so TEXT_KEYS[i]
+      // always belongs to TEXT[lang][i]. Missing entries fall back to English.
+      const TEXT_KEYS = ['appTitle','brandSub','settingsTitle','settingsSub','settings','levels','back','done','eyebrow','heroLead','heroAccent','heroCopy','play','daily','dailyNew','dailyDone','statsAria','nextLevelStat','starsStat','journey','journeyDone','levelsGroupAria','level','locked','bannerTitle','bannerNote','hintSort','instructionIdle','instructionColor','progressAria','boardAria','boltAria','boltEmptyAria','emptyLabel','undo','restart','menu','gameNote','toastPickFirst','toastMoveHint','toastFillFull','toastNoUndo','toastAds','toastBonus','blockedTitle','blockedCopy','rewardSlot','rewardUndo','retry','winTitle','dailyWinTitle','winFirst','winAgain','dailyWin','dailyWinAgain','nextLevel','backHome','doubleReward','doubleRewardDone','replayDaily','replayLevel','pickLevelTitle','unlockedCount','close','audioSection','gameSound','gameSoundNote','rainSound','rainSoundNote','languageSection','languageLabel','languageNote','on','off','settingsNote','red','blue','yellow','purple','green','orange','pink','turquoise','privacyLabel','privacyNote','privacyButton','toastPrivacy','toastAdFailed'];
+      const TEXT = {
+        en: [
+          'MD Bolt Master — Sort the bolts','A colorful bolt-sorting puzzle','Settings','Sound · Rain · Language','Settings','Choose level','Back','Done',
+          '🧩 A fresh color challenge','Untangle it…','and sort the colors!','Move nuts from bolt to bolt and gather every color in its own column. Plan your moves — and never let the board lock up!','Start playing','Daily challenge','A new puzzle every day · daily reward','Today’s challenge is done · come back tomorrow',
+          'Game stats','Next level','Your stars','Your journey','{n} levels completed','Levels','Level {n}','Locked',
+          'Banner ad space','It appears here once ads are connected','Gather every color into one bolt','Tap a bolt, then choose where to move','Pick an empty bolt or a {color} one','Level progress','Bolt sorting board','Bolt {n}: {colors}',
+          'Bolt {n}: empty','empty','Undo','Restart','Menu','One nut per move · empty bolts give you room to plan','Pick a bolt that has a nut first','Move the nut to an empty bolt or to a matching color',
+          'That bolt is full or will not take this color','There is no move to undo','Ads are not connected yet — they will work once they are set up','An extra empty bolt! Try sorting again','The board is stuck!','No moves left. Restart the level, or use an ad reward once ads are connected.','Watch an ad and open a bolt','Watch an ad and undo two moves',
+          'Restart level','Nice! All sorted','Great job on today’s challenge!','First clear! You earned {stars} stars and {coins} coins.','You scored {stars} stars. Your best so far: {best}.','Challenge complete — {stars} stars and {coins} coins! A new puzzle waits tomorrow.','You replayed today’s challenge. Today’s reward is already yours.','Level {n}',
+          'Back to home','Watch an ad to double the reward','✓ Reward doubled to {coins} coins','Replay the challenge','Replay the level','Pick your level','Unlocked levels: {n}','Close',
+          'Sound','Game sound','Taps, moves and rewards','Rain sound','Soft rain in the background','Language','Game language','English is the default',
+          'On','Off','Settings are saved on this device','red','blue','yellow','purple','green',
+          'orange','pink','turquoise','Privacy options','Choose how ads may use your data','Open','Privacy settings are not connected yet — they will work once ads are set up','Could not load the ad — please try again in a moment'
+        ],
+        ar: [
+          'MD Bolt Master — رتّب البراغي','لعبة ترتيب البراغي الملونة','الإعدادات','الصوت · المطر · اللغة','الإعدادات','اختيار المستوى','رجوع','تم',
+          '🧩 تحدّي ألوان جديد','فكّها…','ورتّب الألوان!','انقل الصواميل من مسمار لمسمار، واجمع كل لون في عموده. خطّط لحركاتك ولا تترك اللوحة تنسدّ!','ابدأ اللعب','تحدي اليوم','لغز جديد كل يوم · مكافأة يومية','اكتمل تحدي اليوم · عُد غدًا لمكافأة جديدة',
+          'إحصائيات اللعب','المستوى التالي','نجومك','رحلتك','{n} مراحل مكتملة','المستويات','المستوى {n}','مقفل',
+          'مساحة البانر الإعلاني','ستظهر هنا عند ربط الإعلانات','رتّب كل لون مع بعضه','اضغط على مسمار، ثم اختر مكان النقل','اختر مسمارًا فارغًا أو بلون {color}','تقدم المرحلة','لوحة ترتيب الصواميل','مسمار {n}، {colors}',
+          'مسمار {n} فارغ','فارغ','تراجع','إعادة','القائمة','انقل صامولة واحدة في كل حركة · المساحة الفارغة تساعدك على التخطيط','اختر مسمارًا عليه صامولة أولًا','انقل الصامولة إلى مسمار فارغ أو إلى لون مطابق',
+          'هذا المسمار ممتلئ أو لا يقبل هذا اللون','لا توجد حركة للتراجع عنها','الإعلانات غير مفعّلة بعد — ستعمل عند ربطها','أُضيف مسمار فارغ! جرّب ترتيب الصواميل','اللوحة انسدّت!','ما عاد فيه حركة متاحة. تقدر تعيد المرحلة، أو تستخدم مكافأة إعلان بعد ربطها.','شاهد إعلانًا وافتح مسمارًا','شاهد إعلانًا وتراجع حركتين',
+          'أعد المرحلة','يا سلام! رتّبتها','أحسنت في تحدي اليوم!','أول مرة تكمّل المرحلة! ربحت {stars} نجوم و{coins} قطعة.','نتيجتك {stars} نجوم. أفضل نتيجة سابقة: {best}.','أكملت تحدي اليوم وربحت {stars} نجوم و{coins} قطعة! عُد غدًا إلى لغز جديد.','أعدت تحدي اليوم! مكافأة اليوم حصلت عليها بالفعل.','المستوى {n}',
+          'العودة للرئيسية','شاهد إعلانًا لمضاعفة المكافأة','✓ تمت مضاعفة المكافأة إلى {coins} قطعة','أعد التحدي','أعد المرحلة','اختر مرحلتك','المراحل المفتوحة: {n}','إغلاق',
+          'الصوت','صوت اللعبة','اللمسات والحركات والمكافآت','صوت المطر','مطر هادئ في الخلفية','اللغة','لغة اللعبة','الإنجليزية هي الافتراضية',
+          'مفعّل','موقوف','تُحفظ الإعدادات على هذا الجهاز','أحمر','أزرق','أصفر','بنفسجي','أخضر',
+          'برتقالي','وردي','تركوازي','إعدادات الخصوصية','اختر كيف تستخدم الإعلانات بياناتك','فتح','إعدادات الخصوصية غير مفعّلة بعد — ستعمل عند ربط الإعلانات','تعذّر تحميل الإعلان — جرّب بعد قليل'
+        ],
+        zh: [
+          'MD Bolt Master — 拧螺母排序','彩色螺帽排序益智游戏','设置','声音 · 雨声 · 语言','设置','选择关卡','返回','完成',
+          '🧩 全新的颜色挑战','解开它…','把颜色排整齐！','把螺母从一个螺栓移到另一个，让每种颜色回到同一根螺栓上。提前规划，别让棋盘卡死！','开始游戏','每日挑战','每天一个新谜题 · 每日奖励','今日挑战已完成 · 明天再来',
+          '游戏数据','下一关','你的星星','你的旅程','已完成 {n} 关','关卡','第 {n} 关','未解锁',
+          '横幅广告位','接入广告后会显示在这里','把每种颜色集中到一根螺栓','点击一根螺栓，再选择移动位置','选择空螺栓或{color}螺栓','关卡进度','螺母排序棋盘','第 {n} 根螺栓：{colors}',
+          '第 {n} 根螺栓：空','空','撤销','重玩','菜单','每次移动一个螺母 · 空螺栓给你规划空间','先选一根有螺母的螺栓','把螺母移到空螺栓或同色螺栓',
+          '这根螺栓已满，或不能放这个颜色','没有可撤销的移动','广告尚未接入 — 接入后即可使用','多了一根空螺栓！再试试排序','棋盘卡住了！','没有可用的移动。可以重玩本关，或在接入广告后使用广告奖励。','看广告并解锁一根螺栓','看广告并撤销两步',
+          '重玩本关','太好了！排好了','今天的挑战完成得很好！','首次通关！你获得了 {stars} 颗星和 {coins} 枚金币。','你获得 {stars} 颗星。历史最好：{best}。','挑战完成 — {stars} 颗星和 {coins} 枚金币！明天还有新谜题。','你重玩了今天的挑战，今天的奖励已经领取过了。','第 {n} 关',
+          '返回主页','看广告让奖励翻倍','✓ 奖励已翻倍为 {coins} 枚金币','重玩挑战','重玩本关','选择关卡','已解锁关卡：{n}','关闭',
+          '声音','游戏音效','点击、移动与奖励音效','雨声','轻柔的背景雨声','语言','游戏语言','默认英语',
+          '开','关','设置会保存在本设备上','红色','蓝色','黄色','紫色','绿色',
+          '橙色','粉色','青色','隐私设置','选择广告如何使用你的数据','打开','隐私设置尚未接入 — 接入广告后即可使用','无法加载广告 — 请稍后再试'
+        ],
+        hi: [
+          'MD Bolt Master — बोल्ट सजाओ','रंग-बिरंगे बोल्ट सजाने वाली पहेली','सेटिंग्स','आवाज़ · बारिश · भाषा','सेटिंग्स','लेवल चुनें','वापस','ठीक है',
+          '🧩 नई रंग चुनौती','इसे सुलझाओ…','और रंग सजाओ!','नट को एक बोल्ट से दूसरे पर ले जाएँ और हर रंग को उसके अपने बोल्ट में इकट्ठा करें। चालें सोच-समझकर चलें — बोर्ड को अटकने न दें!','खेलना शुरू करें','आज की चुनौती','हर दिन नई पहेली · रोज़ इनाम','आज की चुनौती पूरी · कल फिर आएँ',
+          'खेल के आँकड़े','अगला लेवल','आपके सितारे','आपका सफ़र','{n} लेवल पूरे','लेवल','लेवल {n}','बंद',
+          'बैनर विज्ञापन जगह','विज्ञापन जुड़ने पर यहाँ दिखेगा','हर रंग को एक ही बोल्ट में लाएँ','एक बोल्ट दबाएँ, फिर जगह चुनें','खाली बोल्ट या {color} बोल्ट चुनें','लेवल की प्रगति','नट सजाने का बोर्ड','बोल्ट {n}: {colors}',
+          'बोल्ट {n}: खाली','खाली','पीछे','दोबारा','मेन्यू','एक चाल में एक नट · खाली बोल्ट योजना बनाने देते हैं','पहले वह बोल्ट चुनें जिस पर नट हो','नट को खाली बोल्ट या एक ही रंग के बोल्ट पर ले जाएँ',
+          'यह बोल्ट भरा है या यह रंग नहीं ले सकता','पीछे हटाने के लिए कोई चाल नहीं','विज्ञापन अभी नहीं जुड़े — जुड़ते ही काम करेंगे','एक और खाली बोल्ट! फिर से सजाएँ','बोर्ड अटक गया!','कोई चाल नहीं बची। लेवल दोबारा शुरू करें, या विज्ञापन जुड़ने पर उसका इनाम लें।','विज्ञापन देखें और एक बोल्ट खोलें','विज्ञापन देखें और दो चालें पीछे जाएँ',
+          'लेवल दोबारा शुरू करें','बढ़िया! सब सज गया','आज की चुनौती में शानदार!','पहली बार पूरा! आपको {stars} सितारे और {coins} सिक्के मिले।','आपको {stars} सितारे मिले। अब तक का सर्वश्रेष्ठ: {best}।','चुनौती पूरी — {stars} सितारे और {coins} सिक्के! कल नई पहेली।','आपने आज की चुनौती दोबारा खेली। आज का इनाम पहले ही मिल चुका है।','लेवल {n}',
+          'होम पर वापस','इनाम दोगुना करने के लिए विज्ञापन देखें','✓ इनाम बढ़कर {coins} सिक्के हो गया','चुनौती दोबारा','लेवल दोबारा','अपना लेवल चुनें','खुले लेवल: {n}','बंद करें',
+          'आवाज़','गेम की आवाज़','टैप, चालें और इनाम','बारिश की आवाज़','पीछे हल्की बारिश','भाषा','गेम की भाषा','अंग्रेज़ी डिफ़ॉल्ट है',
+          'चालू','बंद','सेटिंग्स इस डिवाइस पर सेव होती हैं','लाल','नीला','पीला','बैंगनी','हरा',
+          'नारंगी','गुलाबी','फ़िरोज़ी','गोपनीयता विकल्प','चुनें कि विज्ञापन आपके डेटा का कैसे उपयोग करें','खोलें','गोपनीयता सेटिंग्स अभी जुड़ी नहीं हैं — विज्ञापन जुड़ने पर काम करेंगी','विज्ञापन लोड नहीं हो सका — कुछ देर बाद फिर कोशिश करें'
+        ],
+        es: [
+          'MD Bolt Master — Ordena los tornillos','Un puzle de tornillos de colores','Ajustes','Sonido · Lluvia · Idioma','Ajustes','Elegir nivel','Atrás','Listo',
+          '🧩 Un nuevo reto de colores','Desenrédalo…','¡y ordena los colores!','Mueve las tuercas de un tornillo a otro y junta cada color en su propia columna. ¡Planifica tus movimientos y no dejes que el tablero se bloquee!','Empezar a jugar','Reto diario','Un puzle nuevo cada día · recompensa diaria','Reto de hoy completado · vuelve mañana',
+          'Estadísticas de juego','Siguiente nivel','Tus estrellas','Tu recorrido','{n} niveles completados','Niveles','Nivel {n}','Bloqueado',
+          'Espacio para banner','Aparecerá aquí cuando se conecten los anuncios','Junta cada color en un tornillo','Toca un tornillo y elige dónde mover','Elige un tornillo vacío o uno {color}','Progreso del nivel','Tablero de ordenar tuercas','Tornillo {n}: {colors}',
+          'Tornillo {n}: vacío','vacío','Deshacer','Reiniciar','Menú','Una tuerca por movimiento · los tornillos vacíos te dan espacio','Primero elige un tornillo con tuerca','Mueve la tuerca a un tornillo vacío o del mismo color',
+          'Ese tornillo está lleno o no acepta este color','No hay movimiento que deshacer','Los anuncios aún no están conectados — funcionarán cuando lo estén','¡Un tornillo vacío extra! Vuelve a ordenar','¡El tablero se bloqueó!','No quedan movimientos. Reinicia el nivel o usa una recompensa de anuncio cuando se conecten.','Ver un anuncio y abrir un tornillo','Ver un anuncio y deshacer dos movimientos',
+          'Reiniciar nivel','¡Genial! Todo ordenado','¡Muy bien en el reto de hoy!','¡Primera vez! Ganaste {stars} estrellas y {coins} monedas.','Conseguiste {stars} estrellas. Tu mejor marca: {best}.','¡Reto completado — {stars} estrellas y {coins} monedas! Mañana hay un puzle nuevo.','Repetiste el reto de hoy. La recompensa de hoy ya es tuya.','Nivel {n}',
+          'Volver al inicio','Ver un anuncio para duplicar la recompensa','✓ Recompensa duplicada a {coins} monedas','Repetir el reto','Repetir el nivel','Elige tu nivel','Niveles desbloqueados: {n}','Cerrar',
+          'Sonido','Sonido del juego','Toques, movimientos y recompensas','Sonido de lluvia','Lluvia suave de fondo','Idioma','Idioma del juego','El inglés es el predeterminado',
+          'Activado','Desactivado','Los ajustes se guardan en este dispositivo','rojo','azul','amarillo','morado','verde',
+          'naranja','rosa','turquesa','Opciones de privacidad','Elige cómo pueden usar tus datos los anuncios','Abrir','Los ajustes de privacidad aún no están conectados — funcionarán al conectar los anuncios','No se pudo cargar el anuncio — inténtalo en un momento'
+        ],
+        fr: [
+          'MD Bolt Master — Range les boulons','Un puzzle de boulons colorés','Réglages','Son · Pluie · Langue','Réglages','Choisir un niveau','Retour','Terminé',
+          '🧩 Un nouveau défi de couleurs','Démêle-le…','et range les couleurs !','Déplace les écrous d’un boulon à l’autre et rassemble chaque couleur sur sa propre colonne. Prépare tes coups et ne bloque jamais le plateau !','Commencer à jouer','Défi du jour','Un nouveau puzzle chaque jour · récompense quotidienne','Défi du jour terminé · reviens demain',
+          'Statistiques','Niveau suivant','Tes étoiles','Ton parcours','{n} niveaux terminés','Niveaux','Niveau {n}','Verrouillé',
+          'Emplacement bannière','Il s’affichera ici quand les pubs seront connectées','Rassemble chaque couleur sur un boulon','Touche un boulon puis choisis la destination','Choisis un boulon vide ou un boulon {color}','Progression du niveau','Plateau de tri des écrous','Boulon {n} : {colors}',
+          'Boulon {n} : vide','vide','Annuler','Rejouer','Menu','Un écrou par coup · les boulons vides laissent de la place','Choisis d’abord un boulon avec un écrou','Déplace l’écrou vers un boulon vide ou de la même couleur',
+          'Ce boulon est plein ou n’accepte pas cette couleur','Aucun coup à annuler','Les pubs ne sont pas encore connectées — elles marcheront une fois configurées','Un boulon vide en plus ! Réessaie le tri','Le plateau est bloqué !','Plus aucun coup possible. Rejoue le niveau ou utilise une récompense pub quand elles seront connectées.','Regarder une pub et ouvrir un boulon','Regarder une pub et annuler deux coups',
+          'Rejouer le niveau','Bravo ! Tout est rangé','Bien joué au défi du jour !','Première victoire ! Tu gagnes {stars} étoiles et {coins} pièces.','Tu as obtenu {stars} étoiles. Ton meilleur score : {best}.','Défi terminé — {stars} étoiles et {coins} pièces ! Un nouveau puzzle demain.','Tu as rejoué le défi du jour. Sa récompense est déjà à toi.','Niveau {n}',
+          'Retour à l’accueil','Regarder une pub pour doubler la récompense','✓ Récompense doublée à {coins} pièces','Rejouer le défi','Rejouer le niveau','Choisis ton niveau','Niveaux débloqués : {n}','Fermer',
+          'Son','Son du jeu','Touches, coups et récompenses','Son de pluie','Pluie douce en fond','Langue','Langue du jeu','L’anglais par défaut',
+          'Activé','Désactivé','Les réglages sont enregistrés sur cet appareil','rouge','bleu','jaune','violet','vert',
+          'orange','rose','turquoise','Options de confidentialité','Choisissez l’usage de vos données par les pubs','Ouvrir','Les options de confidentialité ne sont pas encore connectées — elles marcheront avec les pubs','Impossible de charger la pub — réessaie dans un instant'
+        ],
+        pt: [
+          'MD Bolt Master — Organize os parafusos','Um quebra-cabeça de parafusos coloridos','Configurações','Som · Chuva · Idioma','Configurações','Escolher fase','Voltar','Pronto',
+          '🧩 Um novo desafio de cores','Desembaralhe…','e organize as cores!','Passe as porcas de um parafuso para outro e junte cada cor na sua própria coluna. Planeje os movimentos e não deixe o tabuleiro travar!','Começar a jogar','Desafio diário','Um quebra-cabeça novo por dia · recompensa diária','Desafio de hoje concluído · volte amanhã',
+          'Estatísticas do jogo','Próxima fase','Suas estrelas','Sua jornada','{n} fases concluídas','Fases','Fase {n}','Bloqueado',
+          'Espaço para banner','Aparece aqui quando os anúncios forem conectados','Junte cada cor em um parafuso','Toque em um parafuso e escolha o destino','Escolha um parafuso vazio ou {color}','Progresso da fase','Tabuleiro de organização','Parafuso {n}: {colors}',
+          'Parafuso {n}: vazio','vazio','Desfazer','Reiniciar','Menu','Uma porca por jogada · parafusos vazios dão espaço para planejar','Escolha primeiro um parafuso com porca','Leve a porca a um parafuso vazio ou da mesma cor',
+          'Esse parafuso está cheio ou não aceita esta cor','Não há jogada para desfazer','Os anúncios ainda não estão conectados — vão funcionar quando forem','Um parafuso vazio extra! Tente organizar de novo','O tabuleiro travou!','Sem jogadas. Reinicie a fase ou use a recompensa de anúncio quando os anúncios forem conectados.','Ver um anúncio e abrir um parafuso','Ver um anúncio e desfazer duas jogadas',
+          'Reiniciar fase','Boa! Tudo organizado','Mandou bem no desafio de hoje!','Primeira vitória! Você ganhou {stars} estrelas e {coins} moedas.','Você fez {stars} estrelas. Seu melhor resultado: {best}.','Desafio concluído — {stars} estrelas e {coins} moedas! Amanhã tem quebra-cabeça novo.','Você repetiu o desafio de hoje. A recompensa de hoje já é sua.','Fase {n}',
+          'Voltar ao início','Ver um anúncio para dobrar a recompensa','✓ Recompensa dobrada para {coins} moedas','Repetir o desafio','Repetir a fase','Escolha sua fase','Fases liberadas: {n}','Fechar',
+          'Som','Som do jogo','Toques, jogadas e recompensas','Som de chuva','Chuva suave ao fundo','Idioma','Idioma do jogo','O inglês é o padrão',
+          'Ligado','Desligado','As configurações ficam salvas neste aparelho','vermelho','azul','amarelo','roxo','verde',
+          'laranja','rosa','turquesa','Opções de privacidade','Escolha como os anúncios podem usar seus dados','Abrir','As opções de privacidade ainda não estão conectadas — vão funcionar quando os anúncios forem configurados','Não foi possível carregar o anúncio — tente de novo em instantes'
+        ],
+        ru: [
+          'MD Bolt Master — Разложи болты','Головоломка с цветными болтами','Настройки','Звук · Дождь · Язык','Настройки','Выбрать уровень','Назад','Готово',
+          '🧩 Новый цветной вызов','Распутай…','и разложи цвета!','Переносите гайки с болта на болт и собирайте каждый цвет в своей колонке. Планируйте ходы — не дайте доске зайти в тупик!','Начать игру','Задание дня','Новая головоломка каждый день · ежедневная награда','Задание дня выполнено · возвращайтесь завтра',
+          'Статистика игры','Следующий уровень','Ваши звёзды','Ваш путь','Пройдено уровней: {n}','Уровни','Уровень {n}','Закрыто',
+          'Место для баннера','Появится здесь, когда реклама будет подключена','Соберите каждый цвет на одном болте','Нажмите болт, затем выберите ход','Выберите пустой болт или болт {color}','Прогресс уровня','Доска для сортировки гаек','Болт {n}: {colors}',
+          'Болт {n}: пусто','пусто','Отменить','Заново','Меню','Одна гайка за ход · пустые болты дают место для манёвра','Сначала выберите болт с гайкой','Перенесите гайку на пустой болт или болт того же цвета',
+          'Этот болт заполнен или не принимает этот цвет','Нет хода для отмены','Реклама ещё не подключена — заработает после настройки','Добавлен пустой болт! Попробуйте снова','Доска в тупике!','Ходов больше нет. Начните уровень заново или возьмите награду за рекламу, когда она будет подключена.','Посмотреть рекламу и открыть болт','Посмотреть рекламу и отменить два хода',
+          'Начать уровень заново','Отлично! Всё разложено','Здорово справились с заданием дня!','Первое прохождение! Вы получили {stars} звёзд и {coins} монет.','Вы набрали {stars} звёзд. Лучший результат: {best}.','Задание выполнено — {stars} звёзд и {coins} монет! Завтра новая головоломка.','Вы повторили задание дня. Награда за сегодня уже получена.','Уровень {n}',
+          'В главное меню','Посмотреть рекламу и удвоить награду','✓ Награда удвоена до {coins} монет','Повторить задание','Повторить уровень','Выберите уровень','Открыто уровней: {n}','Закрыть',
+          'Звук','Звук игры','Нажатия, ходы и награды','Звук дождя','Тихий дождь на фоне','Язык','Язык игры','По умолчанию английский',
+          'Вкл','Выкл','Настройки сохраняются на этом устройстве','красный','синий','жёлтый','фиолетовый','зелёный',
+          'оранжевый','розовый','бирюзовый','Настройки конфиденциальности','Выберите, как реклама может использовать ваши данные','Открыть','Настройки конфиденциальности ещё не подключены — заработают после настройки рекламы','Не удалось загрузить рекламу — попробуйте через минуту'
+        ],
+        ja: [
+          'MD Bolt Master — ボルトをそろえる','カラフルなボルト整理パズル','設定','サウンド · 雨音 · 言語','設定','レベルを選ぶ','戻る','完了',
+          '🧩 新しい色のチャレンジ','ほどいて…','色をそろえよう！','ナットをボルトからボルトへ移し、同じ色を1本のボルトに集めましょう。手順を考えて、盤面が詰まらないように！','ゲームを始める','デイリーチャレンジ','毎日新しいパズル · デイリー報酬','今日のチャレンジは完了 · また明日',
+          'プレイ統計','次のレベル','あなたの星','あなたの歩み','{n} レベルクリア','レベル','レベル {n}','ロック中',
+          'バナー広告スペース','広告を接続するとここに表示されます','同じ色を1本のボルトに集める','ボルトをタップして移動先を選ぶ','空のボルトか{color}のボルトを選ぶ','レベルの進み具合','ナット整理ボード','ボルト {n}：{colors}',
+          'ボルト {n}：空','空','元に戻す','やり直す','メニュー','1手につきナット1つ · 空のボルトが作戦の余裕になります','まずナットのあるボルトを選んでください','ナットを空のボルトか同じ色のボルトへ移す',
+          'そのボルトは満杯か、この色を置けません','戻せる手がありません','広告はまだ未接続です — 設定すると使えます','空のボルトが増えました！もう一度そろえてみましょう','盤面が詰まりました！','動かせる手がありません。レベルをやり直すか、広告を接続してから報酬を使ってください。','広告を見てボルトを1本増やす','広告を見て2手戻す',
+          'レベルをやり直す','すごい！全部そろいました','今日のチャレンジ、お見事！','初クリア！{stars} 個の星と {coins} 枚のコインを獲得しました。','{stars} 個の星を獲得。これまでの最高: {best}。','チャレンジ達成 — {stars} 個の星と {coins} 枚のコイン！明日も新しいパズル。','今日のチャレンジを再挑戦しました。今日の報酬は受け取り済みです。','レベル {n}',
+          'ホームに戻る','広告を見て報酬を2倍にする','✓ 報酬が {coins} 枚のコインに倍増しました','チャレンジをやり直す','レベルをやり直す','レベルを選ぶ','解放済みレベル: {n}','閉じる',
+          'サウンド','ゲーム音','タップ・移動・報酬の効果音','雨音','静かな雨の環境音','言語','ゲームの言語','既定は英語です',
+          'オン','オフ','設定はこの端末に保存されます','赤','青','黄','紫','緑',
+          'オレンジ','ピンク','ターコイズ','プライバシー設定','広告によるデータ利用を選べます','開く','プライバシー設定はまだ未接続です — 広告を設定すると使えます','広告を読み込めませんでした — しばらくしてからお試しください'
+        ],
+        de: [
+          'MD Bolt Master — Schrauben sortieren','Ein farbenfrohes Schrauben-Puzzle','Einstellungen','Ton · Regen · Sprache','Einstellungen','Level wählen','Zurück','Fertig',
+          '🧩 Eine neue Farb-Herausforderung','Entwirre es…','und sortiere die Farben!','Bewege Muttern von Schraube zu Schraube und sammle jede Farbe in ihrer eigenen Spalte. Plane deine Züge — und lass das Brett nie blockieren!','Spiel starten','Tagesaufgabe','Jeden Tag ein neues Puzzle · Tagesbelohnung','Heutige Aufgabe geschafft · morgen wiederkommen',
+          'Spielstatistik','Nächstes Level','Deine Sterne','Dein Fortschritt','{n} Level abgeschlossen','Level','Level {n}','Gesperrt',
+          'Banner-Werbefläche','Erscheint hier, sobald Werbung verbunden ist','Sammle jede Farbe auf einer Schraube','Tippe eine Schraube an und wähle das Ziel','Wähle eine leere oder eine {color} Schraube','Level-Fortschritt','Brett zum Sortieren der Muttern','Schraube {n}: {colors}',
+          'Schraube {n}: leer','leer','Rückgängig','Neu starten','Menü','Eine Mutter pro Zug · leere Schrauben geben dir Platz','Wähle zuerst eine Schraube mit Mutter','Bewege die Mutter auf eine leere oder gleichfarbige Schraube',
+          'Diese Schraube ist voll oder nimmt diese Farbe nicht','Es gibt keinen Zug zum Rückgängigmachen','Werbung ist noch nicht verbunden — sie läuft, sobald sie eingerichtet ist','Eine zusätzliche leere Schraube! Sortiere noch einmal','Das Brett ist blockiert!','Keine Züge mehr. Starte das Level neu oder nutze eine Werbe-Belohnung, sobald Werbung verbunden ist.','Werbung ansehen und eine Schraube öffnen','Werbung ansehen und zwei Züge zurück',
+          'Level neu starten','Super! Alles sortiert','Stark bei der heutigen Aufgabe!','Erster Sieg! Du bekommst {stars} Sterne und {coins} Münzen.','Du hast {stars} Sterne erreicht. Bestwert: {best}.','Aufgabe geschafft — {stars} Sterne und {coins} Münzen! Morgen wartet ein neues Puzzle.','Du hast die heutige Aufgabe wiederholt. Die Belohnung hast du schon.','Level {n}',
+          'Zurück zur Startseite','Werbung ansehen und die Belohnung verdoppeln','✓ Belohnung auf {coins} Münzen verdoppelt','Aufgabe wiederholen','Level wiederholen','Wähle dein Level','Freigeschaltete Level: {n}','Schließen',
+          'Ton','Spielton','Tippen, Züge und Belohnungen','Regengeräusch','Sanfter Regen im Hintergrund','Sprache','Spielsprache','Englisch ist die Standardsprache',
+          'Ein','Aus','Einstellungen werden auf diesem Gerät gespeichert','rot','blau','gelb','violett','grün',
+          'orange','rosa','türkis','Datenschutz-Optionen','Lege fest, wie Werbung deine Daten nutzt','Öffnen','Datenschutz-Optionen sind noch nicht verbunden — sie laufen, sobald die Werbung eingerichtet ist','Werbung konnte nicht geladen werden — versuch es gleich noch einmal'
+        ],
+        ko: [
+          'MD Bolt Master — 볼트 정리','알록달록 볼트 정리 퍼즐','설정','소리 · 빗소리 · 언어','설정','레벨 선택','뒤로','완료',
+          '🧩 새로운 색깔 도전','풀어 보세요…','색깔을 정리해요!','너트를 볼트에서 볼트로 옮기며 같은 색을 한 볼트에 모으세요. 수를 미리 계획하고 판이 막히지 않게 하세요!','게임 시작','오늘의 도전','매일 새로운 퍼즐 · 매일 보상','오늘 도전 완료 · 내일 다시 오세요',
+          '게임 기록','다음 레벨','내 별','나의 여정','레벨 {n}개 완료','레벨','레벨 {n}','잠김',
+          '배너 광고 자리','광고를 연결하면 여기에 표시됩니다','같은 색을 한 볼트에 모으세요','볼트를 누르고 옮길 곳을 고르세요','빈 볼트나 {color} 볼트를 고르세요','레벨 진행','너트 정리 판','볼트 {n}: {colors}',
+          '볼트 {n}: 비어 있음','비어 있음','되돌리기','다시 시작','메뉴','한 수에 너트 하나 · 빈 볼트가 계획할 공간을 줍니다','먼저 너트가 있는 볼트를 고르세요','너트를 빈 볼트나 같은 색 볼트로 옮기세요',
+          '그 볼트는 가득 찼거나 이 색을 받지 않습니다','되돌릴 수 있는 수가 없습니다','광고가 아직 연결되지 않았습니다 — 연결되면 작동합니다','빈 볼트가 하나 늘었습니다! 다시 정리해 보세요','판이 막혔습니다!','움직일 수 있는 수가 없습니다. 레벨을 다시 시작하거나, 광고를 연결한 뒤 보상을 사용하세요.','광고를 보고 볼트 하나 열기','광고를 보고 두 수 되돌리기',
+          '레벨 다시 시작','좋아요! 다 정리했어요','오늘의 도전 잘했어요!','첫 클리어! 별 {stars}개와 코인 {coins}개를 받았습니다.','별 {stars}개를 얻었습니다. 최고 기록: {best}.','도전 완료 — 별 {stars}개와 코인 {coins}개! 내일 새 퍼즐이 기다립니다.','오늘의 도전을 다시 했습니다. 오늘 보상은 이미 받았습니다.','레벨 {n}',
+          '홈으로 돌아가기','광고를 보고 보상 두 배 받기','✓ 보상이 코인 {coins}개로 두 배가 되었습니다','도전 다시 하기','레벨 다시 하기','레벨을 고르세요','열린 레벨: {n}','닫기',
+          '소리','게임 소리','누르기, 이동, 보상 효과음','빗소리','잔잔한 배경 빗소리','언어','게임 언어','기본은 영어입니다',
+          '켜짐','꺼짐','설정은 이 기기에 저장됩니다','빨강','파랑','노랑','보라','초록',
+          '주황','분홍','청록','개인정보 설정','광고가 내 데이터를 어떻게 쓰는지 선택하세요','열기','개인정보 설정은 아직 연결되지 않았습니다 — 광고를 설정하면 작동합니다','광고를 불러오지 못했습니다 — 잠시 후 다시 시도하세요'
+        ],
+        it: [
+          'MD Bolt Master — Ordina i bulloni','Un puzzle di bulloni colorati','Impostazioni','Audio · Pioggia · Lingua','Impostazioni','Scegli livello','Indietro','Fatto',
+          '🧩 Una nuova sfida di colori','Districalo…','e ordina i colori!','Sposta i dadi da un bullone all’altro e raccogli ogni colore nella sua colonna. Pianifica le mosse e non bloccare mai il tabellone!','Inizia a giocare','Sfida del giorno','Un puzzle nuovo ogni giorno · premio giornaliero','Sfida di oggi completata · torna domani',
+          'Statistiche di gioco','Livello successivo','Le tue stelle','Il tuo percorso','{n} livelli completati','Livelli','Livello {n}','Bloccato',
+          'Spazio banner','Comparirà qui quando gli annunci saranno collegati','Raccogli ogni colore su un bullone','Tocca un bullone e scegli dove spostarlo','Scegli un bullone vuoto o uno {color}','Avanzamento del livello','Tabellone di ordinamento','Bullone {n}: {colors}',
+          'Bullone {n}: vuoto','vuoto','Annulla','Ricomincia','Menu','Un dado per mossa · i bulloni vuoti ti danno spazio','Scegli prima un bullone con un dado','Sposta il dado su un bullone vuoto o dello stesso colore',
+          'Quel bullone è pieno o non accetta questo colore','Non c’è nessuna mossa da annullare','Gli annunci non sono ancora collegati — funzioneranno quando lo saranno','Un bullone vuoto in più! Prova a riordinare','Il tabellone è bloccato!','Nessuna mossa disponibile. Ricomincia il livello o usa il premio pubblicitario quando gli annunci saranno collegati.','Guarda un annuncio e apri un bullone','Guarda un annuncio e annulla due mosse',
+          'Ricomincia il livello','Bravissimo! Tutto in ordine','Ottimo lavoro nella sfida di oggi!','Prima vittoria! Hai guadagnato {stars} stelle e {coins} monete.','Hai totalizzato {stars} stelle. Il tuo record: {best}.','Sfida completata — {stars} stelle e {coins} monete! Domani c’è un nuovo puzzle.','Hai rigiocato la sfida di oggi. Il premio di oggi è già tuo.','Livello {n}',
+          'Torna alla home','Guarda un annuncio per raddoppiare il premio','✓ Premio raddoppiato a {coins} monete','Rigioca la sfida','Rigioca il livello','Scegli il tuo livello','Livelli sbloccati: {n}','Chiudi',
+          'Audio','Audio di gioco','Tocchi, mosse e premi','Suono della pioggia','Pioggia leggera in sottofondo','Lingua','Lingua del gioco','L’inglese è la predefinita',
+          'Attivo','Disattivo','Le impostazioni si salvano su questo dispositivo','rosso','blu','giallo','viola','verde',
+          'arancione','rosa','turchese','Opzioni sulla privacy','Scegli come gli annunci possono usare i tuoi dati','Apri','Le opzioni sulla privacy non sono ancora collegate — funzioneranno con gli annunci','Impossibile caricare l’annuncio — riprova tra un momento'
+        ],
+        tr: [
+          'MD Bolt Master — Cıvataları dizle','Renkli cıvata dizme bulmacası','Ayarlar','Ses · Yağmur · Dil','Ayarlar','Seviye seç','Geri','Tamam',
+          '🧩 Yeni bir renk görevi','Çöz onu…','ve renkleri dizle!','Somunları cıvatadan cıvataya taşı ve her rengi kendi sütununda topla. Hamlelerini planla — tahtanın tıkanmasına izin verme!','Oynamaya başla','Günlük görev','Her gün yeni bulmaca · günlük ödül','Bugünün görevi tamam · yarın yine gel',
+          'Oyun istatistikleri','Sonraki seviye','Yıldızların','Yolculuğun','{n} seviye tamamlandı','Seviyeler','Seviye {n}','Kilitli',
+          'Banner reklam alanı','Reklamlar bağlandığında burada görünür','Her rengi tek cıvatada topla','Bir cıvataya dokun, sonra nereye taşıyacağını seç','Boş bir cıvata ya da {color} cıvata seç','Seviye ilerlemesi','Somun dizme tahtası','Cıvata {n}: {colors}',
+          'Cıvata {n}: boş','boş','Geri al','Yeniden','Menü','Her hamlede bir somun · boş cıvatalar plan yapmana alan açar','Önce üzerinde somun olan bir cıvata seç','Somunu boş ya da aynı renk bir cıvataya taşı',
+          'Bu cıvata dolu ya da bu rengi kabul etmiyor','Geri alınacak hamle yok','Reklamlar henüz bağlı değil — bağlanınca çalışacak','Bir boş cıvata daha eklendi! Yeniden dizlemeyi dene','Tahta tıkandı!','Hamle kalmadı. Seviyeyi yeniden başlat ya da reklamlar bağlanınca ödülünü kullan.','Reklam izle ve bir cıvata aç','Reklam izle ve iki hamle geri al',
+          'Seviyeyi yeniden başlat','Harika! Hepsi dizildi','Bugünün görevinde çok iyisin!','İlk bitirme! {stars} yıldız ve {coins} jeton kazandın.','{stars} yıldız topladın. En iyin: {best}.','Görev tamam — {stars} yıldız ve {coins} jeton! Yarın yeni bulmaca var.','Bugünün görevini tekrar oynadın. Bugünün ödülü zaten senin.','Seviye {n}',
+          'Ana sayfaya dön','Ödülü ikiye katlamak için reklam izle','✓ Ödül {coins} jetona katlandı','Görevi tekrar oyna','Seviyeyi tekrar oyna','Seviyeni seç','Açılan seviyeler: {n}','Kapat',
+          'Ses','Oyun sesi','Dokunma, hamle ve ödül sesleri','Yağmur sesi','Arka planda hafif yağmur','Dil','Oyun dili','Varsayılan İngilizce',
+          'Açık','Kapalı','Ayarlar bu cihazda saklanır','kırmızı','mavi','sarı','mor','yeşil',
+          'turuncu','pembe','turkuaz','Gizlilik seçenekleri','Reklamların verilerini nasıl kullanacağını seç','Aç','Gizlilik seçenekleri henüz bağlı değil — reklamlar kurulunca çalışacak','Reklam yüklenemedi — birazdan tekrar dene'
+        ],
+        id: [
+          'MD Bolt Master — Susun baut','Puzzle menyusun baut berwarna','Pengaturan','Suara · Hujan · Bahasa','Pengaturan','Pilih level','Kembali','Selesai',
+          '🧩 Tantangan warna baru','Uraikan…','dan susun warnanya!','Pindahkan mur dari satu baut ke baut lain dan kumpulkan setiap warna di kolomnya sendiri. Rencanakan langkahmu — jangan sampai papan terkunci!','Mulai bermain','Tantangan harian','Puzzle baru setiap hari · hadiah harian','Tantangan hari ini selesai · kembali besok',
+          'Statistik permainan','Level berikutnya','Bintangmu','Perjalananmu','{n} level selesai','Level','Level {n}','Terkunci',
+          'Ruang iklan banner','Akan muncul di sini setelah iklan terhubung','Kumpulkan tiap warna di satu baut','Ketuk baut, lalu pilih tujuan','Pilih baut kosong atau baut {color}','Kemajuan level','Papan penyusun mur','Baut {n}: {colors}',
+          'Baut {n}: kosong','kosong','Urungkan','Ulangi','Menu','Satu mur per langkah · baut kosong memberi ruang','Pilih dulu baut yang bermur','Pindahkan mur ke baut kosong atau sewarna',
+          'Baut itu penuh atau tidak menerima warna ini','Tidak ada langkah untuk diurungkan','Iklan belum terhubung — akan berfungsi setelah dipasang','Dapat satu baut kosong! Coba susun lagi','Papan terkunci!','Tidak ada langkah tersisa. Ulangi level, atau pakai hadiah iklan setelah iklan terhubung.','Tonton iklan dan buka satu baut','Tonton iklan dan urungkan dua langkah',
+          'Ulangi level','Hebat! Semua tersusun','Kerja bagus di tantangan hari ini!','Pertama kali selesai! Kamu dapat {stars} bintang dan {coins} koin.','Kamu dapat {stars} bintang. Rekor terbaikmu: {best}.','Tantangan selesai — {stars} bintang dan {coins} koin! Besok ada puzzle baru.','Kamu mengulang tantangan hari ini. Hadiah hari ini sudah kamu dapat.','Level {n}',
+          'Kembali ke beranda','Tonton iklan untuk menggandakan hadiah','✓ Hadiah jadi {coins} koin','Ulangi tantangan','Ulangi level','Pilih levelmu','Level terbuka: {n}','Tutup',
+          'Suara','Suara permainan','Ketukan, langkah, dan hadiah','Suara hujan','Hujan lembut di latar','Bahasa','Bahasa permainan','Bawaan adalah Inggris',
+          'Aktif','Nonaktif','Pengaturan disimpan di perangkat ini','merah','biru','kuning','ungu','hijau',
+          'oranye','merah muda','toska','Opsi privasi','Pilih bagaimana iklan memakai datamu','Buka','Opsi privasi belum terhubung — akan berfungsi setelah iklan dipasang','Iklan gagal dimuat — coba lagi sebentar lagi'
+        ]
+      };
+      // Keys added after the per-language arrays were written. They live here so the
+      // arrays stay aligned with TEXT_KEYS.
+      const EXTRA = {
+        en: {journeyDoneOne:'1 level completed', coinsStat:'Your coins', buySlot:'Open a bolt for {n} coins', coinsUse:'Coins buy an extra bolt, a shuffle, or a level skip', needCoins:'You have {m} · need {n} coins', privacyPolicy:'Privacy policy', instructionColor:'Pick any bolt that has space', toastFillFull:'That bolt is full — pick one with room', brown:'brown', navy:'navy', shuffle:'Shuffle', skip:'Skip level', toastShuffle:'Nuts reshuffled — {n} coins spent', themes:'Themes', themesLabel:'Board theme', themesNote:'New themes unlock as you play', themePaper:'Paper', themeWood:'Wood', themeSteel:'Steel', themeNeon:'Neon', themeNight:'Night', themeLocked:'Unlocks at level {n}', hint:'Hint', hintShown:'Move the glowing nut to the ringed bolt', hintNone:'No move to suggest — try shuffle', streakLine:'{n} days in a row', streakReward:'Day {n} reward: +{coins} coins', rateUs:'Rate the game', rateNote:'It helps other players find it', mysteryPill:'🧩 Mystery nuts', lockedPill:'🔒 Locked bolts', timedPill:'⏱ Timed locks', lockBlocked:'That bolt is locked — finish a colour to open it', lockOpened:'Lock opened!', boltLocked:'Locked', boltTimedLock:'Opens in {n} moves', instructionMystery:'A face-down nut — tap it to reveal its colour'},
+        ar: {journeyDoneOne:'مستوى واحد مكتمل', coinsStat:'قطعك', buySlot:'افتح مسمارًا بـ{n} قطعة', coinsUse:'القطع تشتري مسمارًا إضافيًا أو خلطًا أو تخطّي مستوى', needCoins:'لديك {m} · تحتاج {n} قطعة', privacyPolicy:'سياسة الخصوصية', instructionColor:'اختر أي مسمار فيه مساحة', toastFillFull:'هذا المسمار ممتلئ — اختر واحدًا فيه مساحة', brown:'بني', navy:'كحلي', shuffle:'خلط', skip:'تخطّي المستوى', toastShuffle:'تم خلط الصواميل — {n} قطعة', themes:'الثيمات', themesLabel:'ثيم اللوحة', themesNote:'ثيمات جديدة تُفتح مع تقدمك', themePaper:'ورقي', themeWood:'خشبي', themeSteel:'فولاذي', themeNeon:'نيون', themeNight:'ليلي', themeLocked:'يُفتح عند المستوى {n}', hint:'تلميح', hintShown:'انقل الصامولة المضيئة إلى المسمار المحاط بإطار', hintNone:'لا توجد حركة مقترحة — جرّب الخلط', streakLine:'{n} يوم متتالي', streakReward:'مكافأة اليوم {n}: +{coins} قطعة', rateUs:'قيّم اللعبة', rateNote:'يساعد لاعبين آخرين على الوصول إليها', mysteryPill:'🧩 صواميل مجهولة', lockedPill:'🔒 مسامير مقفلة', timedPill:'⏱ أقفال موقوتة', lockBlocked:'هذا المسمار مقفل — أكمل لونًا لفتحه', lockOpened:'انفتح القفل!', boltLocked:'مقفل', boltTimedLock:'يُفتح بعد {n} حركة', instructionMystery:'صامولة مجهولة — المسها لتكشف لونها'},
+        zh: {journeyDoneOne:'已完成 1 关', coinsStat:'你的金币', buySlot:'花 {n} 枚金币打开一根螺栓', coinsUse:'金币可多开一根螺栓、洗牌或跳过本关', needCoins:'你有 {m} · 需要 {n} 枚金币', privacyPolicy:'隐私政策', instructionColor:'选择还有空间的螺栓', toastFillFull:'这根螺栓已满 — 选一个有空位的', brown:'棕色', navy:'藏青色', shuffle:'洗牌', skip:'跳过本关', toastShuffle:'螺母已重新打乱 — 花费 {n} 枚金币', themes:'主题', themesLabel:'棋盘主题', themesNote:'新主题随进度解锁', themePaper:'纸感', themeWood:'木质', themeSteel:'钢铁', themeNeon:'霓虹', themeNight:'夜色', themeLocked:'第 {n} 关解锁', hint:'提示', hintShown:'把发光的螺母移到带光圈的螺栓', hintNone:'暂时没有建议的走法 — 试试洗牌', streakLine:'连续 {n} 天', streakReward:'第 {n} 天奖励：+{coins} 枚金币', rateUs:'评价游戏', rateNote:'帮助更多玩家发现它', mysteryPill:'🧩 神秘螺母', lockedPill:'🔒 上锁螺栓', timedPill:'⏱ 计时锁', lockBlocked:'这根螺栓已上锁 — 完成一种颜色即可打开', lockOpened:'锁已打开！', boltLocked:'已上锁', boltTimedLock:'{n} 步后打开', instructionMystery:'螺母未揭晓 — 点击查看颜色'},
+        hi: {journeyDoneOne:'1 लेवल पूरा', coinsStat:'आपके सिक्के', buySlot:'{n} सिक्कों में एक बोल्ट खोलें', coinsUse:'सिक्कों से अतिरिक्त बोल्ट, मिलाना या लेवल छोड़ना', needCoins:'आपके पास {m} · चाहिए {n} सिक्के', privacyPolicy:'गोपनीयता नीति', instructionColor:'कोई भी बोल्ट चुनें जिसमें जगह हो', toastFillFull:'यह बोल्ट भरा है — जगह वाला चुनें', brown:'भूरा', navy:'गहरा नीला', shuffle:'मिलाएँ', skip:'लेवल छोड़ें', toastShuffle:'नट फिर मिला दिए — {n} सिक्के खर्च', themes:'थीम', themesLabel:'बोर्ड थीम', themesNote:'नई थीम प्रगति के साथ खुलती हैं', themePaper:'कागज़ी', themeWood:'लकड़ी', themeSteel:'इस्पात', themeNeon:'नीयन', themeNight:'रात', themeLocked:'लेवल {n} पर खुलेगा', hint:'संकेत', hintShown:'चमकते नट को घेरे वाले बोल्ट पर ले जाएँ', hintNone:'कोई सुझाव नहीं — मिलाएँ आज़माएँ', streakLine:'{n} दिन लगातार', streakReward:'दिन {n} इनाम: +{coins} सिक्के', rateUs:'गेम को रेट करें', rateNote:'दूसरों को इसे खोजने में मदद करता है', mysteryPill:'🧩 रहस्यमय नट', lockedPill:'🔒 बंद बोल्ट', timedPill:'⏱ समयबद्ध ताले', lockBlocked:'यह बोल्ट बंद है — एक रंग पूरा करके खोलें', lockOpened:'ताला खुल गया!', boltLocked:'बंद', boltTimedLock:'{n} चालों में खुलेगा', instructionMystery:'छिपा नट — रंग देखने के लिए दबाएँ'},
+        es: {journeyDoneOne:'1 nivel completado', coinsStat:'Tus monedas', buySlot:'Abrir un tornillo por {n} monedas', coinsUse:'Las monedas compran un tornillo extra, una mezcla o saltar un nivel', needCoins:'Tienes {m} · necesitas {n} monedas', privacyPolicy:'Política de privacidad', instructionColor:'Elige cualquier tornillo con espacio', toastFillFull:'Ese tornillo está lleno: elige uno con espacio', brown:'marrón', navy:'azul marino', shuffle:'Mezclar', skip:'Saltar nivel', toastShuffle:'Tuercas mezcladas: {n} monedas gastadas', themes:'Temas', themesLabel:'Tema del tablero', themesNote:'Los temas nuevos se desbloquean jugando', themePaper:'Papel', themeWood:'Madera', themeSteel:'Acero', themeNeon:'Neón', themeNight:'Noche', themeLocked:'Se desbloquea en el nivel {n}', hint:'Pista', hintShown:'Lleva la tuerca brillante al tornillo con el aro', hintNone:'Sin sugerencias — prueba a mezclar', streakLine:'{n} días seguidos', streakReward:'Premio del día {n}: +{coins} monedas', rateUs:'Valora el juego', rateNote:'Ayuda a que otros jugadores lo encuentren', mysteryPill:'🧩 Tuercas misteriosas', lockedPill:'🔒 Tornillos bloqueados', timedPill:'⏱ Cierres con tiempo', lockBlocked:'Ese tornillo está bloqueado: completa un color para abrirlo', lockOpened:'¡Cierre abierto!', boltLocked:'Bloqueado', boltTimedLock:'Se abre en {n} movimientos', instructionMystery:'Tuerca boca abajo: tócala para ver su color'},
+        fr: {journeyDoneOne:'1 niveau terminé', coinsStat:'Tes pièces', buySlot:'Ouvrir un boulon pour {n} pièces', coinsUse:'Les pièces achètent un boulon, un mélange ou un saut de niveau', needCoins:'Tu as {m} · il faut {n} pièces', privacyPolicy:'Politique de confidentialité', instructionColor:'Choisis n’importe quel boulon avec de la place', toastFillFull:'Ce boulon est plein — choisis-en un avec de la place', brown:'marron', navy:'bleu marine', shuffle:'Mélanger', skip:'Sauter le niveau', toastShuffle:'Écrous mélangés — {n} pièces dépensées', themes:'Thèmes', themesLabel:'Thème du plateau', themesNote:'De nouveaux thèmes se débloquent en jouant', themePaper:'Papier', themeWood:'Bois', themeSteel:'Acier', themeNeon:'Néon', themeNight:'Nuit', themeLocked:'Se débloque au niveau {n}', hint:'Indice', hintShown:'Déplace l’écrou brillant vers le boulon cerclé', hintNone:'Aucun coup à proposer — essaie de mélanger', streakLine:'{n} jours d’affilée', streakReward:'Récompense du jour {n} : +{coins} pièces', rateUs:'Noter le jeu', rateNote:'Cela aide d’autres joueurs à le trouver', mysteryPill:'🧩 Écrous mystère', lockedPill:'🔒 Boulons verrouillés', timedPill:'⏱ Verrous minutés', lockBlocked:'Ce boulon est verrouillé — termine une couleur pour l’ouvrir', lockOpened:'Verrou ouvert !', boltLocked:'Verrouillé', boltTimedLock:'S’ouvre en {n} coups', instructionMystery:'Écrou face cachée — touche-le pour voir sa couleur'},
+        pt: {journeyDoneOne:'1 fase concluída', coinsStat:'Suas moedas', buySlot:'Abrir um parafuso por {n} moedas', coinsUse:'As moedas compram um parafuso extra, uma mistura ou pular uma fase', needCoins:'Você tem {m} · precisa de {n} moedas', privacyPolicy:'Política de privacidade', instructionColor:'Escolha qualquer parafuso com espaço', toastFillFull:'Esse parafuso está cheio — escolha um com espaço', brown:'marrom', navy:'azul-marinho', shuffle:'Misturar', skip:'Pular fase', toastShuffle:'Porcas misturadas — {n} moedas gastas', themes:'Temas', themesLabel:'Tema do tabuleiro', themesNote:'Temas novos são liberados ao jogar', themePaper:'Papel', themeWood:'Madeira', themeSteel:'Aço', themeNeon:'Néon', themeNight:'Noite', themeLocked:'Libera no nível {n}', hint:'Dica', hintShown:'Leve a porca brilhante ao parafuso com o anel', hintNone:'Sem sugestão — tente misturar', streakLine:'{n} dias seguidos', streakReward:'Prêmio do dia {n}: +{coins} moedas', rateUs:'Avaliar o jogo', rateNote:'Ajuda outros jogadores a encontrá-lo', mysteryPill:'🧩 Porcas misteriosas', lockedPill:'🔒 Parafusos trancados', timedPill:'⏱ Travas com tempo', lockBlocked:'Esse parafuso está trancado — complete uma cor para abrir', lockOpened:'Trava aberta!', boltLocked:'Trancado', boltTimedLock:'Abre em {n} jogadas', instructionMystery:'Porca virada — toque para ver a cor'},
+        ru: {journeyDoneOne:'Пройден 1 уровень', coinsStat:'Ваши монеты', buySlot:'Открыть болт за {n} монет', coinsUse:'Монеты дают болт, перемешивание или пропуск уровня', needCoins:'У вас {m} · нужно {n} монет', privacyPolicy:'Политика конфиденциальности', instructionColor:'Выберите любой болт, где есть место', toastFillFull:'Этот болт заполнен — выберите со свободным местом', brown:'коричневый', navy:'тёмно-синий', shuffle:'Перемешать', skip:'Пропустить уровень', toastShuffle:'Гайки перемешаны — потрачено {n} монет', themes:'Темы', themesLabel:'Тема доски', themesNote:'Новые темы открываются по мере игры', themePaper:'Бумага', themeWood:'Дерево', themeSteel:'Сталь', themeNeon:'Неон', themeNight:'Ночь', themeLocked:'Откроется на уровне {n}', hint:'Подсказка', hintShown:'Переместите светящуюся гайку на болт в рамке', hintNone:'Нет подсказки — попробуйте перемешать', streakLine:'{n} дней подряд', streakReward:'Награда за день {n}: +{coins} монет', rateUs:'Оценить игру', rateNote:'Это помогает другим игрокам найти её', mysteryPill:'🧩 Загадочные гайки', lockedPill:'🔒 Закрытые болты', timedPill:'⏱ Таймерные замки', lockBlocked:'Этот болт закрыт — соберите цвет, чтобы открыть', lockOpened:'Замок открыт!', boltLocked:'Закрыт', boltTimedLock:'Откроется через {n} ходов', instructionMystery:'Гайка рубашкой вверх — коснитесь, чтобы увидеть цвет'},
+        ja: {journeyDoneOne:'1 レベルクリア', coinsStat:'コイン', buySlot:'{n} 枚のコインでボルトを1本開ける', coinsUse:'コインでボルト追加・シャッフル・スキップができます', needCoins:'所持 {m} · 必要 {n} 枚', privacyPolicy:'プライバシーポリシー', instructionColor:'空きのあるボルトを選んでください', toastFillFull:'このボルトは満杯です — 空きのあるものを選んでください', brown:'茶色', navy:'紺色', shuffle:'シャッフル', skip:'レベルをスキップ', toastShuffle:'ナットを混ぜました — コイン {n} 枚使用', themes:'テーマ', themesLabel:'ボードテーマ', themesNote:'新しいテーマはプレイで解放', themePaper:'ペーパー', themeWood:'ウッド', themeSteel:'スチール', themeNeon:'ネオン', themeNight:'ナイト', themeLocked:'レベル {n} で解放', hint:'ヒント', hintShown:'光るナットを枠のあるボルトへ', hintNone:'提案できる手がありません — シャッフルを試してください', streakLine:'{n} 日連続', streakReward:'{n} 日目の報酬: +{coins} コイン', rateUs:'ゲームを評価', rateNote:'他のプレイヤーが見つけやすくなります', mysteryPill:'🧩 謎のナット', lockedPill:'🔒 ロックされたボルト', timedPill:'⏱ タイマーロック', lockBlocked:'このボルトはロック中 — 1色そろえると開きます', lockOpened:'ロック解除！', boltLocked:'ロック中', boltTimedLock:'あと {n} 手で開く', instructionMystery:'伏せられたナット — タップで色を確認'},
+        de: {journeyDoneOne:'1 Level abgeschlossen', coinsStat:'Deine Münzen', buySlot:'Eine Schraube für {n} Münzen öffnen', coinsUse:'Münzen kaufen eine Schraube, ein Mischen oder ein Überspringen', needCoins:'Du hast {m} · brauchst {n} Münzen', privacyPolicy:'Datenschutzerklärung', instructionColor:'Wähle eine Schraube mit Platz', toastFillFull:'Diese Schraube ist voll — wähle eine mit Platz', brown:'braun', navy:'marineblau', shuffle:'Mischen', skip:'Level überspringen', toastShuffle:'Muttern gemischt — {n} Münzen ausgegeben', themes:'Themes', themesLabel:'Brett-Design', themesNote:'Neue Designs werden beim Spielen freigeschaltet', themePaper:'Papier', themeWood:'Holz', themeSteel:'Stahl', themeNeon:'Neon', themeNight:'Nacht', themeLocked:'Ab Level {n}', hint:'Tipp', hintShown:'Ziehe die leuchtende Mutter auf die markierte Schraube', hintNone:'Kein Zug verfügbar — mische die Muttern', streakLine:'{n} Tage in Folge', streakReward:'Tag-{n}-Belohnung: +{coins} Münzen', rateUs:'Spiel bewerten', rateNote:'So finden es andere Spieler', mysteryPill:'🧩 Geheime Muttern', lockedPill:'🔒 Gesperrte Schrauben', timedPill:'⏱ Zeit-Schlösser', lockBlocked:'Diese Schraube ist gesperrt — schließe eine Farbe ab', lockOpened:'Schloss offen!', boltLocked:'Gesperrt', boltTimedLock:'Öffnet in {n} Zügen', instructionMystery:'Verdeckte Mutter — antippen, um die Farbe zu sehen'},
+        ko: {journeyDoneOne:'레벨 1개 완료', coinsStat:'내 코인', buySlot:'코인 {n}개로 볼트 하나 열기', coinsUse:'코인으로 볼트 추가, 섞기, 레벨 건너뛰기가 가능합니다', needCoins:'보유 {m} · 필요 {n}개', privacyPolicy:'개인정보 처리방침', instructionColor:'공간이 있는 볼트를 고르세요', toastFillFull:'이 볼트는 가득 찼어요 — 공간이 있는 볼트를 고르세요', brown:'갈색', navy:'남색', shuffle:'섞기', skip:'레벨 건너뛰기', toastShuffle:'너트를 섞었습니다 — 코인 {n}개 사용', themes:'테마', themesLabel:'보드 테마', themesNote:'새 테마는 플레이하며 해금됩니다', themePaper:'페이퍼', themeWood:'우드', themeSteel:'스틸', themeNeon:'네온', themeNight:'나이트', themeLocked:'레벨 {n}에서 해금', hint:'힌트', hintShown:'빛나는 너트를 테두리 볼트로 옮기세요', hintNone:'추천할 수가 없어요 — 섞기를 시도하세요', streakLine:'{n}일 연속', streakReward:'{n}일차 보상: +{coins} 코인', rateUs:'게임 평가하기', rateNote:'다른 사람들이 찾는 데 도움이 됩니다', mysteryPill:'🧩 미스터리 너트', lockedPill:'🔒 잠긴 볼트', timedPill:'⏱ 시간 잠금', lockBlocked:'이 볼트는 잠겨 있어요 — 한 색을 완성하면 열립니다', lockOpened:'잠금 해제!', boltLocked:'잠김', boltTimedLock:'{n}번 이동 후 열림', instructionMystery:'뒤집힌 너트 — 눌러서 색 확인'},
+        it: {journeyDoneOne:'1 livello completato', coinsStat:'Le tue monete', buySlot:'Apri un bullone per {n} monete', coinsUse:'Le monete comprano un bullone, un mescolamento o un salto di livello', needCoins:'Hai {m} · servono {n} monete', privacyPolicy:'Informativa sulla privacy', instructionColor:'Scegli un bullone con spazio', toastFillFull:'Questo bullone è pieno — scegline uno con spazio', brown:'marrone', navy:'blu navy', shuffle:'Mescola', skip:'Salta livello', toastShuffle:'Dadi mescolati — {n} monete spese', themes:'Temi', themesLabel:'Tema del tabellone', themesNote:'I nuovi temi si sbloccano giocando', themePaper:'Carta', themeWood:'Legno', themeSteel:'Acciaio', themeNeon:'Neon', themeNight:'Notte', themeLocked:'Si sblocca al livello {n}', hint:'Suggerimento', hintShown:'Porta il dado luminoso sul bullone cerchiato', hintNone:'Nessuna mossa da suggerire — prova a mescolare', streakLine:'{n} giorni di fila', streakReward:'Premio del giorno {n}: +{coins} monete', rateUs:'Valuta il gioco', rateNote:'Aiuta altri giocatori a trovarlo', mysteryPill:'🧩 Dadi misteriosi', lockedPill:'🔒 Bulloni bloccati', timedPill:'⏱ Serrature a tempo', lockBlocked:'Questo bullone è bloccato — completa un colore per aprirlo', lockOpened:'Serratura aperta!', boltLocked:'Bloccato', boltTimedLock:'Si apre in {n} mosse', instructionMystery:'Dado coperto — toccalo per vedere il colore'},
+        tr: {journeyDoneOne:'1 seviye tamamlandı', coinsStat:'Jetonların', buySlot:'{n} jetona bir cıvata aç', coinsUse:'Jetonlar fazladan cıvata, karıştırma veya seviye atlama alır', needCoins:'Sende {m} · gereken {n} jeton', privacyPolicy:'Gizlilik politikası', instructionColor:'Yeri olan herhangi bir cıvatayı seç', toastFillFull:'Bu cıvata dolu — yeri olanı seç', brown:'kahverengi', navy:'lacivert', shuffle:'Karıştır', skip:'Seviyeyi atla', toastShuffle:'Somunlar karıştırıldı — {n} jeton harcandı', themes:'Temalar', themesLabel:'Tahta teması', themesNote:'Yeni temalar oynadıkça açılır', themePaper:'Kağıt', themeWood:'Ahşap', themeSteel:'Çelik', themeNeon:'Neon', themeNight:'Gece', themeLocked:'Seviye {n}’de açılır', hint:'İpucu', hintShown:'Parlayan somunu halkalı cıvataya taşı', hintNone:'Önerilecek hamle yok — karıştırmayı dene', streakLine:'{n} gün üst üste', streakReward:'{n}. gün ödülü: +{coins} jeton', rateUs:'Oyunu değerlendir', rateNote:'Başka oyuncuların bulmasına yardımcı olur', mysteryPill:'🧩 Gizemli somunlar', lockedPill:'🔒 Kilitli cıvatalar', timedPill:'⏱ Süreli kilitler', lockBlocked:'Bu cıvata kilitli — bir rengi tamamlayınca açılır', lockOpened:'Kilit açıldı!', boltLocked:'Kilitli', boltTimedLock:'{n} hamlede açılır', instructionMystery:'Kapalı somun — rengi görmek için dokun'},
+        id: {journeyDoneOne:'1 level selesai', coinsStat:'Koinmu', buySlot:'Buka satu baut dengan {n} koin', coinsUse:'Koin membeli baut tambahan, acak, atau lewati level', needCoins:'Kamu punya {m} · butuh {n} koin', privacyPolicy:'Kebijakan privasi', instructionColor:'Pilih baut mana pun yang masih ada ruang', toastFillFull:'Baut ini penuh — pilih yang ada ruang', brown:'coklat', navy:'biru dongker', shuffle:'Acak', skip:'Lewati level', toastShuffle:'Mur diacak — {n} koin terpakai', themes:'Tema', themesLabel:'Tema papan', themesNote:'Tema baru terbuka seiring kemajuan', themePaper:'Kertas', themeWood:'Kayu', themeSteel:'Baja', themeNeon:'Neon', themeNight:'Malam', themeLocked:'Terbuka di level {n}', hint:'Petunjuk', hintShown:'Pindahkan mur bercahaya ke baut berlingkar', hintNone:'Tidak ada saran — coba acak', streakLine:'{n} hari berturut-turut', streakReward:'Hadiah hari {n}: +{coins} koin', rateUs:'Beri rating', rateNote:'Membantu pemain lain menemukannya', mysteryPill:'🧩 Mur misteri', lockedPill:'🔒 Baut terkunci', timedPill:'⏱ Kunci berwaktu', lockBlocked:'Baut ini terkunci — selesaikan satu warna untuk membukanya', lockOpened:'Kunci terbuka!', boltLocked:'Terkunci', boltTimedLock:'Terbuka dalam {n} langkah', instructionMystery:'Mur tertutup — ketuk untuk melihat warna'}
+      };
+      const I18N = {};
+      Object.keys(TEXT).forEach(code => {
+        const table = {};
+        TEXT_KEYS.forEach((key, index) => { table[key] = TEXT[code][index] || ''; });
+        const extra = EXTRA[code] || {};
+        Object.keys(extra).forEach(key => { table[key] = extra[key]; });
+        I18N[code] = table;
+      });
+      function loadSettings() {
+        const fallback = {lang:'en', sfx:true, rain:false, theme:'paper'};
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          return {
+            lang: LANGS.indexOf(saved.lang) >= 0 ? saved.lang : fallback.lang,
+            sfx: saved.sfx !== false,
+            rain: saved.rain === true,
+            theme: THEMES.some(theme => theme.id === saved.theme) ? saved.theme : fallback.theme
+          };
+        } catch (_) { return fallback; }
+      }
+      let settings = loadSettings();
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) { /* Settings live for this session. */ }
+      }
+      function t(key, vars) {
+        const table = I18N[settings.lang] || I18N.en;
+        let text = (table && table[key]) || I18N.en[key] || key;
+        if (vars) text = text.replace(/\{(\w+)\}/g, (whole, name) => (name in vars ? String(vars[name]) : whole));
+        return text;
+      }
+      function isRtl() { return Boolean(RTL_LANGS[settings.lang]); }
+      // Arrows point along the reading direction, so they mirror in LTR.
+      function arrowGlyph(direction) {
+        if (direction === 'back') return isRtl() ? '→' : '←';
+        return isRtl() ? '←' : '→';
+      }
+      function colorName(index) { return t(COLORS[index].id); }
+      function applyTheme() { document.documentElement.dataset.theme = settings.theme; }
+      function applyStaticText() {
+        applyTheme();
+        document.documentElement.lang = settings.lang;
+        document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
+        document.title = t('appTitle');
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.dataset.i18nTitle)); });
+        document.querySelectorAll('[data-arrow]').forEach(el => { el.textContent = arrowGlyph(el.dataset.arrow); });
+        const coinNote = $('coins-note');
+        if (coinNote) coinNote.textContent = t('coinsUse', {n:SLOT_PRICE});
+      }
+
+      const COLORS = [
+        {id:'red', value:'#f27662'}, {id:'blue', value:'#5c9fe8'},
+        {id:'yellow', value:'#f2bf45'}, {id:'purple', value:'#a681d8'},
+        {id:'green', value:'#55b98b'}, {id:'orange', value:'#ef914d'},
+        {id:'pink', value:'#e77ca4'}, {id:'turquoise', value:'#4fb9b7'},
+        {id:'brown', value:'#b07a4e'}, {id:'navy', value:'#5a6ea8'}
+      ];
+      // ---- Sound: game effects and rain ambience, all synthesised in place ---
+      const Sound = (() => {
+        const RAIN_LEVEL = 0.2;
+        let ctx = null, master = null, sfxBus = null, rainBus = null;
+        let rain = null, rainTimers = [], burstBuffer = null;
+        function noiseBuffer(seconds, smooth) {
+          const frames = Math.max(1, Math.floor(ctx.sampleRate * seconds));
+          const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let memory = 0;
+          for (let i = 0; i < frames; i++) {
+            const white = Math.random() * 2 - 1;
+            memory = smooth ? memory * 0.965 + white * 0.035 : white;
+            data[i] = smooth ? memory * 4.5 : white;
+          }
+          return buffer;
+        }
+        function ensure() {
+          if (ctx) return ctx;
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          try { ctx = new Ctor(); } catch (_) { return null; }
+          master = ctx.createGain();
+          master.gain.value = 0.9;
+          master.connect(ctx.destination);
+          sfxBus = ctx.createGain();
+          sfxBus.gain.value = settings.sfx ? 1 : 0;
+          sfxBus.connect(master);
+          rainBus = ctx.createGain();
+          rainBus.gain.value = 0;
+          rainBus.connect(master);
+          return ctx;
+        }
+        function ping(freq, duration, peak, type, toFreq, delay) {
+          if (!ensure() || !settings.sfx) return;
+          const start = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          if (toFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, toFreq), start + duration);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(peak, start + Math.min(0.02, duration / 3));
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          osc.connect(gain).connect(sfxBus);
+          osc.start(start);
+          osc.stop(start + duration + 0.03);
+        }
+        function knock(duration, cutoff, peak, delay) {
+          if (!ensure() || !settings.sfx) return;
+          if (!burstBuffer) burstBuffer = noiseBuffer(0.4, false);
+          const start = ctx.currentTime + (delay || 0);
+          const src = ctx.createBufferSource();
+          src.buffer = burstBuffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = cutoff;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(peak, start);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          src.connect(filter).connect(gain).connect(sfxBus);
+          src.start(start);
+          src.stop(start + duration + 0.03);
+        }
+        function drop() {
+          if (!ctx || !rain || !settings.rain || ctx.state !== 'running') return;
+          if (!burstBuffer) burstBuffer = noiseBuffer(0.4, false);
+          const start = ctx.currentTime + Math.random() * 0.06;
+          const src = ctx.createBufferSource();
+          src.buffer = burstBuffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400 + Math.random() * 1900;
+          filter.Q.value = 6 + Math.random() * 6;
+          const gain = ctx.createGain();
+          const peak = 0.02 + Math.random() * 0.05;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(peak, start + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.11);
+          src.connect(filter).connect(gain).connect(rainBus);
+          src.start(start);
+          src.stop(start + 0.18);
+        }
+        function queueDrops() {
+          rainTimers.push(setTimeout(function tick() {
+            if (!rain) return;
+            drop();
+            rainTimers.push(setTimeout(tick, 60 + Math.random() * 230));
+          }, 140));
+        }
+        function startRain() {
+          if (!ensure()) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          // The rain bus is created muted and is the single open/close gate for the
+          // hiss and the drop bursts, so it must be opened here — otherwise every
+          // rain sound is multiplied by zero.
+          rainBus.gain.setTargetAtTime(1, ctx.currentTime, 0.5);
+          if (rain) { rain.gain.gain.setTargetAtTime(RAIN_LEVEL, ctx.currentTime, 0.7); return; }
+          const hiss = ctx.createBufferSource();
+          hiss.buffer = noiseBuffer(4, false);
+          hiss.loop = true;
+          const high = ctx.createBiquadFilter();
+          high.type = 'highpass';
+          high.frequency.value = 520;
+          const low = ctx.createBiquadFilter();
+          low.type = 'lowpass';
+          low.frequency.value = 5200;
+          low.Q.value = 0.35;
+          const gain = ctx.createGain();
+          gain.gain.value = 0;
+          hiss.connect(high).connect(low).connect(gain).connect(rainBus);
+          // A slow swell keeps the hiss sounding like rain instead of static.
+          const sway = ctx.createOscillator();
+          sway.frequency.value = 0.055;
+          const swayDepth = ctx.createGain();
+          swayDepth.gain.value = 900;
+          sway.connect(swayDepth).connect(low.frequency);
+          hiss.start();
+          sway.start();
+          rain = {hiss, sway, gain};
+          gain.gain.setTargetAtTime(RAIN_LEVEL, ctx.currentTime, 1.6);
+          queueDrops();
+        }
+        function stopRain() {
+          rainTimers.forEach(clearTimeout);
+          rainTimers = [];
+          const nodes = rain;
+          rain = null;
+          if (!ctx) return;
+          rainBus.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+          if (!nodes) return;
+          nodes.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
+          setTimeout(() => {
+            try { nodes.hiss.stop(); nodes.sway.stop(); } catch (_) { /* already stopped */ }
+          }, 1800);
+        }
+        function syncRain() {
+          if (!ensure()) return;
+          if (settings.rain) startRain(); else stopRain();
+        }
+        const api = {
+          unlock() {
+            if (!ensure()) return;
+            if (ctx.state === 'suspended') ctx.resume();
+            syncRain();
+          },
+          tap() { ping(760, 0.05, 0.05, 'triangle', 620); },
+          pick() { ping(520, 0.1, 0.13, 'triangle', 780); knock(0.05, 1800, 0.05); },
+          place(nuts) { const base = 300 + Math.min(6, nuts || 1) * 26; ping(base, 0.13, 0.12, 'sine', base * 0.62); knock(0.07, 900, 0.06); },
+          deny() { ping(190, 0.17, 0.09, 'square', 140); },
+          undo() { ping(430, 0.12, 0.1, 'triangle', 300); },
+          complete() { [523.25, 659.25, 783.99].forEach((f, i) => ping(f, 0.2, 0.09, 'triangle', 0, i * 0.07)); },
+          win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => ping(f, 0.36, 0.1, 'sine', 0, i * 0.1)); },
+          bell() { ping(1046.5, 0.5, 0.09, 'sine'); ping(1567.98, 0.6, 0.05, 'sine', 0, 0.04); },
+          setSfx(on) {
+            if (!ensure()) return;
+            sfxBus.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.02);
+            syncRain();
+            if (on) ping(660, 0.08, 0.08, 'triangle', 880);
+          },
+          setRain(on) { if (!ensure()) return; if (on) startRain(); else stopRain(); },
+          pause() { if (ctx && ctx.state === 'running') ctx.suspend(); },
+          resume() { if (ctx && ctx.state === 'suspended' && (settings.sfx || settings.rain)) ctx.resume(); }
+        };
+        return api;
+      })();
+      // Every level has its own bolt capacity and colour count: small boards teach the
+      // rules, later ones open into long sorting puzzles that need real planning.
+      const MAX_CAPACITY = 6;
+      let capacity = 4;
+      let levelColors = 3;
+      let parMoves = 30;
+      let levelSpec = null;
+      const STORAGE_KEY = 'md-bolt-master-progress-v1';
+      const SESSION_KEY = 'md-bolt-master-session-v2';
+      const $ = (id) => document.getElementById(id);
+      const home = $('home-screen');
+      const game = $('game-screen');
+      const board = $('board');
+      const overlay = $('modal-overlay');
+      const modal = $('modal');
+      const toastEl = $('toast');
+      let profile = loadProfile();
+      let level = 1;
+      let isDailyChallenge = false;
+      let state = [];
+      let history = [];
+      let locks = [];
+      let selected = null;
+      let hint = null;
+      let moveCount = 0;
+      let extraBoltUsed = false;
+      let gameEnded = false;
+      let doubleRewardUsed = false;
+      let coinReward = 0;
+      let toastTimer;
+      const INTERSTITIAL_INTERVAL_MS = 105000;
+      // Coins buy the same one-per-round extra bolt the rewarded ad grants, so every
+      // coin the player earns is actually spendable.
+      const SLOT_PRICE = 45;
+      const SHUFFLE_PRICE = 20;
+      const SKIP_PRICE = 40;
+      // A first clear pays a few coins so each price stays a real goal, and the rewarded
+      // ad doubles it; the daily challenge pays a little more.
+      const COIN_PER_LEVEL = 8;
+      const COIN_PER_DAILY = 15;
+      // The daily board rotates through late-game levels, so its size and its obstacles
+      // (mystery nuts, locked bolts, timed locks) change from one day to the next.
+      function dailyLevelFor(key) {
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 9973;
+        return 38 + (hash % 34);
+      }
+      let lastInterstitialAt = Number(localStorage.getItem('md-bolt-last-interstitial') || 0);
+
+      function loadProfile() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            unlocked: Math.max(1, Number(saved.unlocked) || 1),
+            stars: Math.max(0, Number(saved.stars) || 0),
+            coins: Math.max(0, Number(saved.coins) || 0),
+            best: saved.best && typeof saved.best === 'object' ? saved.best : {},
+            dailyCompleted: typeof saved.dailyCompleted === 'string' ? saved.dailyCompleted : '',
+            streak: Math.max(0, Number(saved.streak) || 0),
+            streakDay: typeof saved.streakDay === 'string' ? saved.streakDay : ''
+          };
+        } catch (_) { return {unlocked:1, stars:0, coins:0, best:{}, dailyCompleted:'', streak:0, streakDay:''}; }
+      }
+      function saveProfile() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(profile)); } catch (_) { /* Progress still works for this session. */ }
+      }
+      // ---- Saved round -------------------------------------------------------
+      // The board is written after every move, so closing the app, a phone call or a
+      // dead battery never costs the player the level they were solving.
+      function saveSession() {
+        try {
+          if (!state.length || gameEnded || isSolved()) { localStorage.removeItem(SESSION_KEY); return; }
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            level: level,
+            daily: isDailyChallenge ? todayKey() : '',
+            state: state,
+            history: history,
+            moves: moveCount,
+            extraBolt: extraBoltUsed,
+            capacity: capacity,
+            colors: levelColors,
+            locks: copyLocks()
+          }));
+        } catch (_) { /* The round still plays when storage is unavailable. */ }
+      }
+      function clearSession() {
+        try { localStorage.removeItem(SESSION_KEY); } catch (_) { /* nothing stored */ }
+      }
+      // Only a board whose nuts are known colours and whose columns fit the capacity is
+      // trusted, so a corrupted or outdated save can never paint a broken board.
+      function loadSession() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          if (!saved || !Array.isArray(saved.state) || !saved.state.length) return null;
+          const savedCapacity = Math.max(2, Math.min(MAX_CAPACITY, Number(saved.capacity) || 0));
+          const valid = saved.state.every(stack => Array.isArray(stack) && stack.length <= savedCapacity &&
+            stack.every(nut => nut && Number.isInteger(nut.c) && nut.c >= 0 && nut.c < COLORS.length && (nut.h === 0 || nut.h === 1)));
+          if (!savedCapacity || !valid || isSolvedState(saved.state, savedCapacity)) return null;
+          saved.locks = Array.isArray(saved.locks) && saved.locks.length === saved.state.length
+            ? saved.locks.map(lock => lock && (lock.type === 'done' || lock.type === 'timed')
+                ? {type: lock.type, left: Math.max(0, Number(lock.left) || 0)}
+                : null)
+            : saved.state.map(() => null);
+          return saved;
+        } catch (_) { return null; }
+      }
+      // Difficulty keeps climbing instead of freezing: the bolt grows, colours keep
+      // arriving, and the board is scrambled far deeper than it used to be.
+      function specFor(n) {
+        const cap = n <= 10 ? 4 : n <= 40 ? 5 : 6;
+        const colors = n <= 4 ? 3 : n <= 10 ? 4 : Math.min(COLORS.length, 5 + Math.floor((n - 11) / 7));
+        const empties = n <= 10 ? 2 : 1;
+        const nuts = colors * cap;
+        const turns = Math.round(nuts * (n <= 10 ? 2.4 : 3));
+        // Obstacles arrive in rotation, so levels keep changing shape instead of only
+        // growing: mystery nuts, bolts that open when a colour is finished, and bolts
+        // whose lock counts down with moves.
+        const mystery = n >= 15 && n % 6 === 3 ? Math.max(2, Math.round(nuts * 0.2)) : 0;
+        const doneLocks = n >= 22 && n % 6 === 1 ? 1 : 0;
+        const timedLocks = n >= 35 && n % 6 === 5 ? 1 : 0;
+        return {colors: colors, capacity: cap, empties: empties, nuts: nuts, turns: turns,
+          par: Math.round(nuts * 1.45), mystery: mystery, doneLocks: doneLocks, timedLocks: timedLocks};
+      }
+      function applySpec(n) {
+        const spec = specFor(n);
+        levelSpec = spec;
+        capacity = spec.capacity;
+        levelColors = spec.colors;
+        parMoves = spec.par;
+        return spec;
+      }
+      function dayKey(offset) {
+        const now = new Date();
+        if (offset) now.setDate(now.getDate() + offset);
+        return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      }
+      function todayKey() { return dayKey(0); }
+      function yesterdayKey() { return dayKey(-1); }
+      // A streak stays alive while the last daily win was today or yesterday, so a player
+      // who opens the game at midnight does not lose it before playing.
+      function activeStreak() {
+        if (!profile.streakDay) return 0;
+        return (profile.streakDay === todayKey() || profile.streakDay === yesterdayKey()) ? profile.streak : 0;
+      }
+      function seededRandom(seed) {
+        let value = 2166136261;
+        for (let i = 0; i < seed.length; i++) value = Math.imul(value ^ seed.charCodeAt(i), 16777619);
+        return () => {
+          value += 0x6D2B79F5;
+          let t = value;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function countEmptyBolts(stacks) {
+        return stacks.reduce((total, stack) => total + (stack.length ? 0 : 1), 0);
+      }
+      function isSolvedState(stacks, cap = capacity) {
+        return stacks.every(stack => !stack.length || (stack.length === cap && stack.every(nut => nut.c === stack[0].c)));
+      }
+      // Mystery nuts start face down; locks start closed. Both are seeded with the board.
+      function applyObstacles(stacks, spec, random) {
+        const locks = stacks.map(() => null);
+        if (spec.mystery > 0) {
+          const spots = [];
+          stacks.forEach((stack, bolt) => stack.forEach((nut, index) => spots.push([bolt, index])));
+          for (let i = spots.length - 1; i > 0; i--) {
+            const j = Math.floor(random() * (i + 1));
+            const swap = spots[i]; spots[i] = spots[j]; spots[j] = swap;
+          }
+          spots.slice(0, Math.min(spec.mystery, spots.length)).forEach(spot => { stacks[spot[0]][spot[1]].h = 1; });
+        }
+        // Locks only ever sit on filled bolts, so the empty working bolts stay usable.
+        const filled = stacks.map((stack, i) => i).filter(i => stacks[i].length);
+        for (let i = filled.length - 1; i > 0; i--) {
+          const j = Math.floor(random() * (i + 1));
+          const swap = filled[i]; filled[i] = filled[j]; filled[j] = swap;
+        }
+        let picked = 0;
+        for (const bolt of filled) {
+          if (picked >= spec.doneLocks + spec.timedLocks) break;
+          locks[bolt] = picked < spec.doneLocks
+            ? {type: 'done', left: 0}
+            : {type: 'timed', left: Math.max(4, Math.round(spec.capacity * 1.5))};
+          picked++;
+        }
+        return locks;
+      }
+      // Builds a puzzle by walking a solved board through random legal moves. Every one
+      // is legal in the game's own rules — a nut may go to any bolt with room — so the
+      // reverse of the log is a guaranteed solution, however tangled the board looks.
+      // moveLog is a test hook.
+      function makeScrambledLevel(n, random = Math.random, moveLog = null) {
+        const spec = specFor(n);
+        let stacks = [];
+        for (let attempt = 0; attempt < 8; attempt++) {
+          // One spare bolt opens the scramble; the guard below keeps the player's own
+          // empty bolts untouched, so the handed-over board still has working room.
+          stacks = Array.from({length: spec.colors + spec.empties + 1},
+            (_, i) => i < spec.colors ? Array.from({length: spec.capacity}, () => ({c: i, h: 0})) : []);
+          const log = moveLog ? [] : null;
+          let previous = null;
+          for (let step = 0; step < spec.turns; step++) {
+            const options = [];
+            for (let from = 0; from < stacks.length; from++) {
+              if (!stacks[from].length) continue;
+              for (let to = 0; to < stacks.length; to++) {
+                if (to === from || stacks[to].length >= spec.capacity) continue;
+                if (previous && previous.from === to && previous.to === from) continue;
+                // The empty bolts are the player's working room, so never spend the last ones.
+                if (!stacks[to].length && countEmptyBolts(stacks) <= spec.empties) continue;
+                options.push({from: from, to: to});
+              }
+            }
+            if (!options.length) break;
+            const move = options[Math.floor(random() * options.length)];
+            stacks[move.to].push(stacks[move.from].pop());
+            previous = move;
+            if (log) log.push(move);
+          }
+          if (!isSolvedState(stacks, spec.capacity)) {
+            if (moveLog && log) log.forEach(move => moveLog.push(move));
+            return {state: stacks, locks: applyObstacles(stacks, spec, random)};
+          }
+        }
+        return {state: stacks, locks: stacks.map(() => null)};
+      }
+      function copyState(value = state) { return value.map(stack => stack.map(nut => ({c: nut.c, h: nut.h}))); }
+      function copyLocks(value = locks) { return value.map(lock => lock ? {type: lock.type, left: lock.left} : null); }
+      function revealTop(index) {
+        const nut = state[index] && state[index][state[index].length - 1];
+        if (!nut || !nut.h) return;
+        nut.h = 0;
+        if ('vibrate' in navigator) navigator.vibrate(12);
+      }
+      // A finished colour breaks one "done" lock; timed locks count down with every move.
+      function tickLocks(colourCompleted) {
+        let opened = false;
+        locks.forEach((lock, index) => {
+          if (!lock) return;
+          if (lock.type !== 'timed') return;
+          lock.left = (Number(lock.left) || 0) - 1;
+          if (lock.left <= 0) { locks[index] = null; opened = true; }
+        });
+        if (colourCompleted) {
+          const index = locks.findIndex(lock => lock && lock.type === 'done');
+          if (index >= 0) { locks[index] = null; opened = true; }
+        }
+        if (opened) { Sound.bell(); showToast(t('lockOpened')); }
+      }
+      function topOf(stack) { return stack[stack.length - 1]; }
+      // House rule: a nut may go onto ANY bolt that still has room, whatever colour sits
+      // underneath. Sorting is the goal, not a permission check.
+      function canMove(from, to) {
+        if (from === to || !state[from]?.length || state[to].length >= capacity) return false;
+        if (locks[from] || locks[to]) return false;
+        return true;
+      }
+      function hasMoves() {
+        for (let from = 0; from < state.length; from++)
+          for (let to = 0; to < state.length; to++) if (canMove(from, to)) return true;
+        return false;
+      }
+      // ---- Free hint ----------------------------------------------------------
+      // Scores every legal move: finishing a bolt wins, keeping matching colours
+      // together is good, and splitting a finished run is bad. No ad, no limit.
+      function hintScore(from, to) {
+        const src = state[from];
+        const dst = state[to];
+        // A face-down nut is a blind bet, so never suggest it as the next move.
+        if (topOf(src).h) return -60;
+        const color = topOf(src).c;
+        const same = dst.filter(nut => nut.c === color).length;
+        let score = 0;
+        if (!dst.length) {
+          score += 10 + (src.length === 1 ? 12 : 0);
+        } else if (topOf(dst) === color) {
+          score += 24 + (dst.length >= 2 ? 8 : 0);
+        } else {
+          score -= 30;
+        }
+        if (dst.length && dst.every(nut => nut.c === color)) {
+          score += 10 + same * 4;
+          if (dst.length + 1 === capacity) score += 90;
+        }
+        if (src.length >= 2 && src[src.length - 2].c === color) score -= 14;
+        if (src.length === 1) score += 6;
+        return score;
+      }
+      function bestHintMove() {
+        let best = null;
+        for (let from = 0; from < state.length; from++) {
+          for (let to = 0; to < state.length; to++) {
+            if (!canMove(from, to)) continue;
+            const score = hintScore(from, to) + Math.random() * 0.5;
+            if (!best || score > best.score) best = {from: from, to: to, score: score};
+          }
+        }
+        return best;
+      }
+      function giveHint() {
+        if (gameEnded || isSolved()) return;
+        const move = bestHintMove();
+        if (!move) { Sound.deny(); showToast(t('hintNone')); return; }
+        hint = {from: move.from, to: move.to};
+        selected = move.from;
+        Sound.pick();
+        renderGame();
+        showToast(t('hintShown'));
+      }
+      function isSolved() {
+        return state.every(stack => !stack.length ||
+          (stack.length === capacity && stack.every(nut => nut.c === stack[0].c)));
+      }
+      function completedStacks() {
+        return state.filter(stack => stack.length === capacity && stack.every(nut => nut.c === stack[0].c)).length;
+      }
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+      function showScreen(which) {
+        home.hidden = which !== 'home';
+        game.hidden = which !== 'game';
+        $('settings-screen').hidden = which !== 'settings';
+        overlay.hidden = true;
+        if (which === 'home') renderHome();
+        if (which === 'settings') renderSettings();
+      }
+      function renderHome() {
+        $('home-level').textContent = profile.unlocked;
+        $('home-stars').textContent = profile.stars;
+        $('home-coins').textContent = profile.coins;
+        const doneLevels = Object.keys(profile.best).length;
+        $('levels-caption').textContent = doneLevels === 1 ? t('journeyDoneOne') : t('journeyDone', {n:doneLevels});
+        const dailyDone = profile.dailyCompleted === todayKey();
+        $('daily-status').textContent = t(dailyDone ? 'dailyDone' : 'dailyNew');
+        const streak = activeStreak();
+        const streakPill = $('streak-pill');
+        if (streakPill) {
+          streakPill.hidden = streak < 1;
+          streakPill.textContent = `🔥 ${streak}`;
+          streakPill.title = t('streakLine', {n: streak});
+        }
+        // The date chip is read from the device clock every time the home screen paints.
+        const dateChip = $('daily-date');
+        if (dateChip) {
+          const now = new Date();
+          let label = '';
+          try {
+            label = now.toLocaleDateString(settings.lang, {day:'numeric', month:'short'});
+          } catch (_) { label = ''; }
+          dateChip.textContent = label || String(now.getDate());
+        }
+        $('daily-button').classList.toggle('completed', dailyDone);
+        // The journey keeps growing with the player: a sliding window of levels instead
+        // of a hard stop at 24 that made the game look finished.
+        const lastLevel = Math.min(profile.unlocked + 3, 600);
+        const firstLevel = Math.max(1, lastLevel - 59);
+        const count = lastLevel - firstLevel + 1;
+        $('home-level-list').innerHTML = Array.from({length:count}, (_, i) => {
+          const n = i + firstLevel;
+          const open = n <= profile.unlocked;
+          const current = n === profile.unlocked;
+          const done = Number(profile.best[n]) > 0;
+          return `<button class="level-chip ${open?'unlocked':''} ${current?'current':''} ${done?'completed':''}" ${open?'':'disabled'} data-level="${n}" aria-label="${t('level', {n})}${open ? '' : ' — ' + t('locked')}">${open?n:'🔒'}</button>`;
+        }).join('');
+        $('home-level-list').querySelectorAll('[data-level]').forEach(button => {
+          if (!button.disabled) button.addEventListener('click', () => startLevel(Number(button.dataset.level)));
+        });
+      }
+      // Opening a level resumes the saved board of that same level; an explicit
+      // restart or replay passes fresh = true and deals a new puzzle instead.
+      function startLevel(n, fresh) {
+        const saved = fresh ? null : loadSession();
+        level = n;
+        isDailyChallenge = false;
+        applySpec(n);
+        if (saved && !saved.daily && Number(saved.level) === n && Number(saved.capacity) === capacity) { restoreRound(saved); return; }
+        const built = makeScrambledLevel(n);
+        state = built.state;
+        locks = built.locks;
+        resetRound();
+      }
+      function startDailyChallenge(fresh) {
+        const saved = fresh ? null : loadSession();
+        level = dailyLevelFor(todayKey());
+        isDailyChallenge = true;
+        applySpec(level);
+        if (saved && saved.daily === todayKey() && Number(saved.capacity) === capacity) { restoreRound(saved); return; }
+        const built = makeScrambledLevel(level, seededRandom(todayKey()));
+        state = built.state;
+        locks = built.locks;
+        resetRound();
+      }
+      function restoreRound(saved) {
+        capacity = Math.max(2, Math.min(MAX_CAPACITY, Number(saved.capacity) || capacity));
+        levelColors = Math.max(2, Math.min(COLORS.length, Number(saved.colors) || levelColors));
+        state = saved.state.map(stack => stack.map(nut => ({c: nut.c, h: nut.h})));
+        locks = Array.isArray(saved.locks) && saved.locks.length === state.length
+          ? copyLocks(saved.locks)
+          : state.map(() => null);
+        history = Array.isArray(saved.history)
+          ? saved.history.filter(entry => entry && Array.isArray(entry.state))
+          : [];
+        moveCount = Math.max(0, Number(saved.moves) || 0);
+        extraBoltUsed = Boolean(saved.extraBolt);
+        selected = null;
+        hint = null;
+        gameEnded = false;
+        doubleRewardUsed = false;
+        coinReward = 0;
+        showScreen('game');
+        renderGame();
+      }
+      function resetRound() {
+        history = [];
+        selected = null;
+        hint = null;
+        moveCount = 0;
+        extraBoltUsed = false;
+        gameEnded = false;
+        doubleRewardUsed = false;
+        coinReward = 0;
+        clearSession();
+        showScreen('game');
+        renderGame();
+      }
+      function renderGame() {
+        $('game-level-title').textContent = isDailyChallenge ? t('daily') : t('level', {n:level});
+        $('move-pill').textContent = `↔ ${moveCount}`;
+        const tag = $('obstacle-tag');
+        if (tag) {
+          const tags = [];
+          if (levelSpec && levelSpec.mystery) tags.push(t('mysteryPill'));
+          if (locks.some(lock => lock && lock.type === 'done')) tags.push(t('lockedPill'));
+          if (locks.some(lock => lock && lock.type === 'timed')) tags.push(t('timedPill'));
+          tag.hidden = !tags.length;
+          tag.textContent = tags.join(' · ');
+        }
+        const doneCount = completedStacks();
+        $('progress-fill').style.width = `${Math.round(doneCount / levelColors * 100)}%`;
+        const cols = state.length <= 5 ? 3 : state.length <= 8 ? 4 : 5;
+        board.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+        // Taller levels get a taller bolt and thinner nuts, so a 6-high stack always fits.
+        const nutH = Math.max(17, Math.min(31, Math.floor(136 / capacity) - 3));
+        board.style.setProperty('--nut-h', `${nutH}px`);
+        board.style.setProperty('--bolt-h', `${40 + capacity * (nutH + 3)}px`);
+        board.innerHTML = state.map((stack, index) => {
+          const separator = isRtl() ? '، ' : ', ';
+          const lock = locks[index];
+          const lockLabel = lock
+            ? (lock.type === 'timed' ? t('boltTimedLock', {n: Math.max(0, lock.left)}) : t('boltLocked'))
+            : '';
+          const colours = stack.map(nut => nut.h ? '?' : colorName(nut.c)).join(separator);
+          const baseLabel = stack.length ? t('boltAria', {n:index + 1, colors:colours}) : t('boltEmptyAria', {n:index + 1});
+          const label = lockLabel ? `${baseLabel} — ${lockLabel}` : baseLabel;
+          const done = stack.length === capacity && stack.every(nut => nut.c === stack[0].c);
+          const nuts = stack.map(nut => nut.h
+            ? `<span class="nut hidden" aria-hidden="true"><span class="nut-q">?</span></span>`
+            : `<span class="nut" style="--nut:${COLORS[nut.c].value}" aria-hidden="true"></span>`).join('');
+          const lockBadge = lock
+            ? `<span class="bolt-lock" aria-hidden="true">${lock.type === 'timed' ? `⏱ ${Math.max(0, lock.left)}` : '🔒'}</span>`
+            : '';
+          return `<button class="bolt ${selected === index?'selected':''} ${done?'done':''} ${lock?'locked':''} ${hint && hint.from === index?'hint-source':''} ${hint && hint.to === index?'hint-target':''} ${stack.length?'':'empty'}" data-bolt="${index}" aria-label="${label}" aria-pressed="${selected===index}" title="${label}"><span class="bolt-shaft" aria-hidden="true"></span><span class="bolt-top" aria-hidden="true"></span><span class="nut-stack">${nuts}</span><span class="bolt-base" aria-hidden="true"></span>${lockBadge}<span class="bolt-label">${done?'✓':stack.length?`${stack.length}/${capacity}`:t('emptyLabel')}</span></button>`;
+        }).join('');
+        board.querySelectorAll('[data-bolt]').forEach(button => button.addEventListener('click', () => tapBolt(Number(button.dataset.bolt))));
+        $('undo-button').disabled = history.length === 0 || gameEnded;
+        // The coin price and the balance live on the play screen, so spending is never
+        // hidden behind the stuck-board modal.
+        const coinButton = $('coin-button');
+        if (coinButton) {
+          const affordable = profile.coins >= SLOT_PRICE;
+          coinButton.hidden = extraBoltUsed;
+          coinButton.disabled = !affordable;
+          coinButton.textContent = affordable
+            ? `🪙 ${t('buySlot', {n:SLOT_PRICE})} · ${t('coinsStat')}: ${profile.coins}`
+            : `🪙 ${t('needCoins', {n:SLOT_PRICE, m:profile.coins})}`;
+          coinButton.title = t('coinsUse', {n:SLOT_PRICE});
+        }
+        const adButton = $('ad-button');
+        if (adButton) {
+          adButton.hidden = extraBoltUsed || gameEnded;
+          adButton.textContent = `▶ ${t('rewardSlot')}`;
+          adButton.title = t('rewardSlot');
+        }
+        const hintButton = $('hint-button');
+        if (hintButton) {
+          hintButton.hidden = gameEnded;
+          hintButton.disabled = gameEnded;
+          hintButton.textContent = `💡 ${t('hint')}`;
+          hintButton.title = t('hint');
+        }
+        const shuffleButton = $('shuffle-button');
+        if (shuffleButton) {
+          shuffleButton.hidden = gameEnded;
+          shuffleButton.disabled = profile.coins < SHUFFLE_PRICE;
+          shuffleButton.textContent = `🔀 ${SHUFFLE_PRICE}🪙`;
+          shuffleButton.title = `${t('shuffle')} · ${SHUFFLE_PRICE} 🪙`;
+        }
+        const skipButton = $('skip-button');
+        if (skipButton) {
+          skipButton.hidden = isDailyChallenge;
+          skipButton.disabled = gameEnded || profile.coins < SKIP_PRICE;
+          skipButton.textContent = `⏭ ${SKIP_PRICE}🪙`;
+          skipButton.title = `${t('skip')} · ${SKIP_PRICE} 🪙`;
+        }
+        if (!selected) $('instruction').textContent = t('instructionIdle');
+        else {
+          const top = topOf(state[selected]);
+          $('instruction').textContent = top && top.h
+            ? t('instructionMystery')
+            : t('instructionColor', {color:colorName(top.c)});
+        }
+      }
+      function tapBolt(index) {
+        hint = null;
+        if (gameEnded) return;
+        if (selected === null) {
+          if (locks[index]) { Sound.deny(); showToast(t('lockBlocked')); return; }
+          if (!state[index].length) { Sound.deny(); showToast(t('toastPickFirst')); return; }
+          revealTop(index);
+          Sound.pick();
+          selected = index;
+          renderGame();
+          return;
+        }
+        if (selected === index) { Sound.tap(); selected = null; renderGame(); return; }
+        if (canMove(selected, index)) {
+          const completedBefore = completedStacks();
+          history.push({state:copyState(), moves:moveCount, locks:copyLocks()});
+          state[index].push(state[selected].pop());
+          moveCount++;
+          selected = null;
+          const colourCompleted = completedStacks() > completedBefore;
+          // Locks are released before the repaint so the badge and board agree.
+          tickLocks(colourCompleted);
+          Sound.place(state[index].length);
+          renderGame();
+          if (colourCompleted) {
+            Sound.complete();
+            const newlyCompleted = board.querySelector(`[data-bolt="${index}"].bolt.done`);
+            if (newlyCompleted) newlyCompleted.classList.add('completion-pop');
+            if ('vibrate' in navigator) navigator.vibrate(32);
+          }
+          saveSession();
+          if (isSolved()) finishLevel();
+          else if (!hasMoves()) showBlockedModal();
+          return;
+        }
+        Sound.deny();
+        if (locks[index]) { showToast(t('lockBlocked')); return; }
+        if (state[index].length) {
+          selected = index;
+          revealTop(index);
+          renderGame();
+          showToast(t('toastFillFull'));
+        } else {
+          showToast(t('toastMoveHint'));
+        }
+      }
+      function undoOnce() {
+        const previous = history.pop();
+        if (!previous) return false;
+        state = previous.state;
+        locks = Array.isArray(previous.locks) ? copyLocks(previous.locks) : state.map(() => null);
+        moveCount = previous.moves;
+        selected = null;
+        hint = null;
+        saveSession();
+        return true;
+      }
+      function undo() {
+        if (!undoOnce()) { Sound.deny(); showToast(t('toastNoUndo')); return; }
+        Sound.undo();
+        overlay.hidden = true;
+        gameEnded = false;
+        renderGame();
+        if (!hasMoves()) showBlockedModal();
+      }
+      // ---- Ads: native AdMob when the app provides a bridge, CustomEvent otherwise
+      let pendingReward = null;
+      function nativeAds() {
+        const bridge = window.MdBoltAds;
+        return bridge && typeof bridge.requestAd === 'function' ? bridge : null;
+      }
+      function toastAdFailed() { showToast(t('toastAdFailed')); }
+      function requestAd(type, reward, onReward) {
+        const bridge = nativeAds();
+        if (bridge) {
+          // A second tap replaces the first request: exactly one reward is ever pending.
+          pendingReward = type === 'rewarded' ? {reward:reward, onReward:onReward} : null;
+          try {
+            bridge.requestAd(type, reward);
+          } catch (_) {
+            pendingReward = null;
+            toastAdFailed();
+          }
+          return;
+        }
+        const event = new CustomEvent('boltsort:ad-request', {
+          cancelable:true,
+          detail:{type, reward}
+        });
+        const handled = !window.dispatchEvent(event);
+        if (!handled && type === 'rewarded') showToast(t('toastAds'));
+      }
+      // The native layer calls these. earned is true only when the reward was granted.
+      window.__boltAdsReward = (reward, earned) => {
+        const pending = pendingReward;
+        pendingReward = null;
+        if (!pending || String(pending.reward) !== String(reward)) return;
+        if (earned === true) {
+          Sound.bell();
+          pending.onReward();
+        } else {
+          toastAdFailed();
+        }
+      };        window.__boltPrivacyRequired = required => { $('privacy-row').hidden = !required; };
+      window.__boltBanner = (present, height) => {
+        // Expose the native banner's real height to CSS: the help toast sits above it and
+        // the page keeps that much extra room, so no hint is ever hidden behind the ad.
+        const px = present ? Math.max(62, Math.round(Number(height) || 0)) : 0;
+        document.documentElement.style.setProperty('--ad-h', px + 'px');
+      };
+      // The native side may have resolved consent before this script ran, so ask
+      // once here instead of waiting for the next consent update.
+      (() => {
+        const bridge = nativeAds();
+        if (!bridge || typeof bridge.privacyOptionsRequired !== 'function') return;
+        try {
+          if (bridge.privacyOptionsRequired()) $('privacy-row').hidden = false;
+        } catch (_) { /* the native bridge is optional */ }
+      })();
+      function showBlockedModal() {
+        gameEnded = true;
+        Sound.deny();
+        $('undo-button').disabled = history.length === 0;
+        // Only offer a reward this board can actually pay out: one extra bolt per
+        // round, and an undo only when two real moves are still undoable.
+        const adSlot = extraBoltUsed ? '' : `<button class="primary-button" id="reward-space">▶ ${t('rewardSlot')}</button>`;
+        // The coin price is always shown, affordable or not, so the player learns what
+        // coins are worth and how close they are to the next extra bolt.
+        const canAfford = profile.coins >= SLOT_PRICE;
+        const coinSlot = extraBoltUsed ? '' : (canAfford
+          ? `<button class="secondary-button" id="buy-slot">🪙 ${t('buySlot', {n:SLOT_PRICE})}</button>`
+          : `<button class="secondary-button" id="buy-slot" disabled>🪙 ${t('needCoins', {n:SLOT_PRICE, m:profile.coins})}</button>`);
+        const adUndo = history.length >= 2 ? `<button class="secondary-button" id="reward-undo">↶ ${t('rewardUndo')}</button>` : '';
+        modal.innerHTML = `<div class="modal-icon">🧩</div><h2 id="modal-title">${t('blockedTitle')}</h2><p>${t('blockedCopy')}</p><p class="modal-tip">${t('coinsUse', {n:SLOT_PRICE})}</p><div class="modal-actions">${adSlot}${coinSlot}${adUndo}<button class="secondary-button" id="retry-level">⟳ ${t('retry')}</button><button class="secondary-button" id="blocked-menu">⌂ ${t('menu')}</button></div>`;
+        overlay.hidden = false;
+        if (adSlot) $('reward-space').addEventListener('click', () => requestAd('rewarded','extra-slot', addBonusBolt));
+        if (coinSlot) $('buy-slot').addEventListener('click', () => {
+          if (extraBoltUsed || profile.coins < SLOT_PRICE) return;
+          profile.coins -= SLOT_PRICE;
+          saveProfile();
+          Sound.bell();
+          addBonusBolt();
+        });
+        if (adUndo) $('reward-undo').addEventListener('click', () => requestAd('rewarded','undo-two', () => {
+          undoOnce(); undoOnce(); gameEnded = false; overlay.hidden = true; renderGame();
+          if (!hasMoves()) showBlockedModal();
+        }));
+        $('retry-level').addEventListener('click', () => isDailyChallenge ? startDailyChallenge(true) : startLevel(level, true));
+        $('blocked-menu').addEventListener('click', () => showScreen('home'));
+      }
+      function addBonusBolt() {
+        if (extraBoltUsed || gameEnded && isSolved()) return;
+        extraBoltUsed = true;
+        // Keep the rewarded slot when undoing earlier moves in this round.
+        history.forEach(entry => { entry.state.push([]); if (Array.isArray(entry.locks)) entry.locks.push(null); });
+        state.push([]);
+        locks.push(null);
+        gameEnded = false;
+        overlay.hidden = true;
+        renderGame();
+        saveSession();
+        Sound.bell();
+        showToast(t('toastBonus'));
+      }
+      // ---- Tools: shuffle and skip, paid with coins --------------------------
+      // A fresh deal of the same nuts is always solvable, because any nut may go to
+      // any bolt with room; the board just needs a mix the player can work with.
+      function shuffleBoard() {
+        if (gameEnded || isSolved() || profile.coins < SHUFFLE_PRICE) return;
+        // Locked bolts keep their nuts; only the open ones are dealt again.
+        const openBolts = state.map((stack, i) => i).filter(i => !locks[i]);
+        if (openBolts.length < 2) { Sound.deny(); showToast(t('lockBlocked')); return; }
+        const nuts = openBolts.reduce((all, i) => all.concat(state[i]), []);
+        let next = null;
+        for (let attempt = 0; attempt < 12 && !next; attempt++) {
+          const pool = nuts.slice();
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const swap = pool[i]; pool[i] = pool[j]; pool[j] = swap;
+          }
+          const columns = state.map(() => []);
+          const dealt = pool.every(nut => {
+            const open = openBolts.filter(i => columns[i].length < capacity);
+            if (!open.length) return false;
+            columns[open[Math.floor(Math.random() * open.length)]].push(nut);
+            return true;
+          });
+          const candidate = state.map((stack, i) => locks[i] ? stack.slice() : columns[i]);
+          if (dealt && !isSolvedState(candidate, capacity)) next = candidate;
+        }
+        if (!next) return;
+                history.push({state:copyState(), moves:moveCount, locks:copyLocks()});
+        state = next;
+        selected = null;
+        gameEnded = false;
+        profile.coins -= SHUFFLE_PRICE;
+        saveProfile();
+        overlay.hidden = true;
+        renderGame();
+        saveSession();
+        Sound.bell();
+        showToast(t('toastShuffle', {n: SHUFFLE_PRICE}));
+        if (!hasMoves()) showBlockedModal();
+      }
+      // Skipping spends coins and opens the next level without stars or a first-clear pay.
+      function skipLevel() {
+        if (isDailyChallenge || gameEnded || profile.coins < SKIP_PRICE) return;
+        profile.coins -= SKIP_PRICE;
+        profile.unlocked = Math.max(profile.unlocked, level + 1);
+        saveProfile();
+        clearSession();
+        startLevel(level + 1, true);
+        showToast(t('level', {n: level}));
+      }
+      function starsForMoves() {
+        return moveCount <= parMoves ? 3 : moveCount <= parMoves * 1.7 ? 2 : 1;
+      }
+      function finishLevel() {
+        if (gameEnded) return;
+        gameEnded = true;
+        const earned = starsForMoves();
+        const oldBest = isDailyChallenge ? 0 : Number(profile.best[level]) || 0;
+        const firstClear = !isDailyChallenge && oldBest === 0;
+        const dailyAlreadyCompleted = isDailyChallenge && profile.dailyCompleted === todayKey();
+        let streakReward = 0;
+        if (isDailyChallenge) {
+          coinReward = dailyAlreadyCompleted ? 0 : COIN_PER_DAILY;
+          if (!dailyAlreadyCompleted) {
+            profile.dailyCompleted = todayKey();
+            // Yesterday keeps the chain alive; any longer gap starts at one again.
+            profile.streak = profile.streakDay === yesterdayKey() ? Math.max(1, profile.streak) + 1 : 1;
+            profile.streakDay = todayKey();
+            streakReward = STREAK_REWARDS[profile.streak] || 0;
+            profile.stars += earned;
+            profile.coins += coinReward + streakReward;
+          }
+        } else {
+          const extraStars = Math.max(0, earned - oldBest);
+          profile.stars += extraStars;
+          profile.best[level] = Math.max(oldBest, earned);
+          profile.unlocked = Math.max(profile.unlocked, level + 1);
+          coinReward = firstClear ? COIN_PER_LEVEL : 0;
+          profile.coins += coinReward;
+        }
+        saveProfile();
+        clearSession();
+        Sound.win();
+        const starText = '★'.repeat(earned) + '☆'.repeat(3-earned);
+        const nextLabel = t('nextLevel', {n:level + 1});
+        const streakInfo = (!isDailyChallenge || dailyAlreadyCompleted) ? ''
+          : `<br><strong>🔥 ${t('streakLine', {n: profile.streak})}</strong>` +
+            (streakReward ? `<br>${t('streakReward', {n: profile.streak, coins: streakReward})}` : '');
+        const winCopy = (isDailyChallenge
+          ? (dailyAlreadyCompleted ? t('dailyWinAgain') : t('dailyWin', {stars:earned, coins:coinReward}))
+          : (firstClear ? t('winFirst', {stars:earned, coins:coinReward}) : t('winAgain', {stars:earned, best:oldBest}))) + streakInfo;
+        const nextButton = isDailyChallenge ? t('backHome') : `${nextLabel} <span aria-hidden="true">${arrowGlyph('fwd')}</span>`;
+        modal.innerHTML = `<div class="modal-icon">🎉</div><h2 id="modal-title">${isDailyChallenge ? t('dailyWinTitle') : t('winTitle')}</h2><div class="modal-stars">${starText}</div><p>${winCopy}</p>${coinReward > 0 ? `<p class="modal-tip">${t('coinsUse', {n:SLOT_PRICE})}</p>` : ''}<div class="modal-actions"><button class="primary-button" id="next-level">${nextButton}</button>${coinReward > 0 ? `<button class="secondary-button" id="double-reward">▶ ${t('doubleReward')}</button>` : ''}<button class="secondary-button" id="replay-level">⟳ ${isDailyChallenge ? t('replayDaily') : t('replayLevel')}</button><button class="secondary-button" id="win-menu">⌂ ${t('menu')}</button></div>`;
+        overlay.hidden = false;
+        $('next-level').addEventListener('click', () => isDailyChallenge ? showScreen('home') : startLevel(level + 1));
+        $('replay-level').addEventListener('click', () => isDailyChallenge ? startDailyChallenge(true) : startLevel(level, true));
+        $('win-menu').addEventListener('click', () => showScreen('home'));
+        const doubleButton = $('double-reward');
+        if (doubleButton) doubleButton.addEventListener('click', () => {
+          if (doubleRewardUsed) return;
+          requestAd('rewarded','double-reward', () => {
+            if (doubleRewardUsed) return;
+            doubleRewardUsed = true;
+            profile.coins += coinReward;
+            saveProfile();
+            Sound.bell();
+            doubleButton.disabled = true;
+            doubleButton.textContent = t('doubleRewardDone', {coins:coinReward * 2});
+          });
+        });
+        maybeAskForReview(earned);
+        const now = Date.now();
+        if (!isDailyChallenge && level % 2 === 0 && now - lastInterstitialAt >= INTERSTITIAL_INTERVAL_MS) {
+          lastInterstitialAt = now;
+          try { localStorage.setItem('md-bolt-last-interstitial', String(now)); } catch (_) { /* Ad cooldown is session-only if storage is unavailable. */ }
+          requestAd('interstitial','level-complete', () => {});
+        }
+      }
+      function openLevelPicker() {
+        // The journey keeps growing with the player: a sliding window of levels instead
+        // of a hard stop at 24 that made the game look finished.
+        const lastLevel = Math.min(profile.unlocked + 3, 600);
+        const firstLevel = Math.max(1, lastLevel - 59);
+        const count = lastLevel - firstLevel + 1;
+        modal.innerHTML = `<div class="modal-icon">🗺️</div><h2 id="modal-title">${t('pickLevelTitle')}</h2><p>${t('unlockedCount', {n:profile.unlocked})}</p><div class="level-list" id="modal-level-list"></div><div class="modal-actions" style="margin-top:15px"><button class="secondary-button" id="close-levels">${t('close')}</button></div>`;
+        const list = $('modal-level-list');
+        list.innerHTML = Array.from({length:count}, (_, i) => {
+          const n=i+firstLevel, open=n<=profile.unlocked, done=Number(profile.best[n])>0;
+          return `<button class="level-chip ${open?'unlocked':''} ${done?'completed':''}" ${open?'':'disabled'} data-level="${n}">${open?n:'🔒'}</button>`;
+        }).join('');
+        list.querySelectorAll('[data-level]').forEach(button => {
+          if (!button.disabled) button.addEventListener('click', () => startLevel(Number(button.dataset.level)));
+        });
+        $('close-levels').addEventListener('click', () => { overlay.hidden=true; });
+        overlay.hidden = false;
+      }
+
+      // ---- Settings screen ----------------------------------------------------
+      let returnScreen = 'home';
+      function renderSettings() {
+        $('set-sfx').checked = settings.sfx;
+        $('set-rain').checked = settings.rain;
+        $('set-sfx-state').textContent = t(settings.sfx ? 'on' : 'off');
+        $('set-rain-state').textContent = t(settings.rain ? 'on' : 'off');
+        const select = $('set-lang');
+        if (select.options.length !== LANGS.length) {
+          select.innerHTML = LANGS.map(code => `<option value="${code}">${LANG_NAMES[code]}</option>`).join('');
+        }
+        select.value = settings.lang;
+        const grid = $('theme-grid');
+        if (grid) {
+          grid.innerHTML = THEMES.map(theme => {
+            const open = profile.unlocked >= theme.unlock;
+            const active = settings.theme === theme.id;
+            const label = `${t(theme.name)}${open ? '' : ' — ' + t('themeLocked', {n: theme.unlock})}`;
+            return `<button class="theme-chip ${active?'active':''}" data-theme-id="${theme.id}" ${open?'':'disabled'} aria-label="${label}" aria-pressed="${active}" title="${label}"><span class="theme-dot" style="background:${theme.swatch}" aria-hidden="true"></span><span>${open ? t(theme.name) : `🔒 ${theme.unlock}`}</span></button>`;
+          }).join('');
+          grid.querySelectorAll('[data-theme-id]').forEach(button => {
+            button.addEventListener('click', () => selectTheme(button.dataset.themeId));
+          });
+        }
+      }
+      function selectTheme(id) {
+        const theme = THEMES.find(entry => entry.id === id);
+        if (!theme) return;
+        if (profile.unlocked < theme.unlock) { Sound.deny(); showToast(t('themeLocked', {n: theme.unlock})); return; }
+        if (settings.theme === id) return;
+        settings.theme = id;
+        saveSettings();
+        applyTheme();
+        renderSettings();
+        Sound.tap();
+      }
+      function openSettings() {
+        returnScreen = game.hidden ? 'home' : 'game';
+        Sound.unlock();
+        Sound.tap();
+        showScreen('settings');
+      }
+      function closeSettings() { showScreen(returnScreen); }
+      function setLanguage(code) {
+        if (LANGS.indexOf(code) < 0 || code === settings.lang) return;
+        settings.lang = code;
+        saveSettings();
+        applyStaticText();
+        renderSettings();
+        if (!home.hidden) renderHome();
+        if (!game.hidden) renderGame();
+      }
+      function setSfxEnabled(on) {
+        settings.sfx = on;
+        saveSettings();
+        Sound.setSfx(on);
+        renderSettings();
+      }
+      function setRainEnabled(on) {
+        settings.rain = on;
+        saveSettings();
+        Sound.setRain(on);
+        renderSettings();
+      }
+      $('open-settings').addEventListener('click', openSettings);
+      $('settings-back').addEventListener('click', () => { Sound.tap(); closeSettings(); });
+      $('settings-done').addEventListener('click', () => { Sound.tap(); closeSettings(); });
+      $('set-sfx').addEventListener('change', event => setSfxEnabled(event.target.checked));
+      $('set-rain').addEventListener('change', event => setRainEnabled(event.target.checked));
+      $('set-lang').addEventListener('change', event => { setLanguage(event.target.value); Sound.tap(); });
+      function requestPrivacyOptions() {
+        const bridge = nativeAds();
+        if (bridge && typeof bridge.showPrivacyOptions === 'function') {
+          try { bridge.showPrivacyOptions(); return; } catch (_) { /* fall back to the event below */ }
+        }
+        const event = new CustomEvent('boltsort:privacy-options', {cancelable:true});
+        const handled = !window.dispatchEvent(event);
+        if (!handled) showToast(t('toastPrivacy'));
+      }
+      $('privacy-options').addEventListener('click', () => { Sound.tap(); requestPrivacyOptions(); });
+      // The policy always opens outside the game: the Android bridge hands it to the
+      // browser, and a plain web build opens a new tab.
+      // A free in-game rating path: Play's own flow when the Android shell provides it,
+      // the store listing otherwise.
+      function openStoreListing() { openExternalLink(STORE_URL); }
+      function requestReview() {
+        const host = window.MdBoltApp;
+        if (host && typeof host.requestReview === 'function') {
+          try { host.requestReview(); return; } catch (_) { /* fall back to the store */ }
+        }
+        openStoreListing();
+      }
+      // Ask once, after a genuinely good moment, never on first launch and not again
+      // for a month: ratings velocity helps, nagging hurts.
+      function maybeAskForReview(stars) {
+        if (isDailyChallenge || stars < 3) return;
+        if (Object.keys(profile.best).length < 5) return;
+        try {
+          const last = Number(localStorage.getItem(REVIEW_KEY) || 0);
+          if (last && Date.now() - last < 30 * 24 * 3600 * 1000) return;
+          localStorage.setItem(REVIEW_KEY, String(Date.now()));
+        } catch (_) { return; }
+        setTimeout(requestReview, 900);
+      }
+      const PRIVACY_URL = 'https://privacy-policymdboltmaster.vercel.app/';
+      function openExternalLink(url) {
+        const host = window.MdBoltApp;
+        if (host && typeof host.openUrl === 'function') {
+          try { host.openUrl(url); return; } catch (_) { /* fall back to a new tab */ }
+        }
+        window.open(url, '_blank');
+      }
+      $('open-policy').addEventListener('click', () => { Sound.tap(); openExternalLink(PRIVACY_URL); });
+      // The native ad layer tells the page when the privacy form must be reachable
+      // (UMP privacyOptionsRequirementStatus); until then the row stays hidden.
+      window.addEventListener('boltsort:privacy-state', event => {
+        const detail = (event && event.detail) || {};
+        $('privacy-row').hidden = !detail.showPrivacyOptions;
+      });
+      // Browsers only allow audio after a real gesture, so the first tap unlocks it.
+      ['pointerdown', 'keydown'].forEach(type => window.addEventListener(type, () => Sound.unlock(), {once:true, passive:true}));
+      document.addEventListener('visibilitychange', () => { if (document.hidden) Sound.pause(); else Sound.resume(); });
+
+      $('play-button').addEventListener('click', () => { Sound.unlock(); Sound.tap(); startLevel(profile.unlocked); });
+      $('daily-button').addEventListener('click', () => { Sound.unlock(); Sound.tap(); startDailyChallenge(); });
+      $('open-levels').addEventListener('click', () => { Sound.tap(); openLevelPicker(); });
+      $('ad-button').addEventListener('click', () => { Sound.tap(); requestAd('rewarded','extra-slot', addBonusBolt); });
+      $('coin-button').addEventListener('click', () => {
+        if (extraBoltUsed || profile.coins < SLOT_PRICE) return;
+        profile.coins -= SLOT_PRICE;
+        saveProfile();
+        Sound.bell();
+        addBonusBolt();
+      });
+      $('menu-button').addEventListener('click', () => { Sound.tap(); showScreen('home'); });
+      $('hint-button').addEventListener('click', () => { Sound.tap(); giveHint(); });
+      $('shuffle-button').addEventListener('click', () => { Sound.tap(); shuffleBoard(); });
+      $('skip-button').addEventListener('click', () => { Sound.tap(); skipLevel(); });
+      $('rate-button').addEventListener('click', () => { Sound.tap(); requestReview(); });
+      $('restart-button').addEventListener('click', () => { Sound.tap(); startLevel(level, true); });
+      $('undo-button').addEventListener('click', undo);
+      overlay.addEventListener('click', event => { if (event.target === overlay && !gameEnded) overlay.hidden = true; });
+      applyStaticText();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
