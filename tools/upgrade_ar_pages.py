@@ -25,7 +25,7 @@ PLAY = ROOT / "play"
 AR = ROOT / "ar" / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
           "arcade-events", "arcade-home", "bridge", "play-shell", "share-score",
-          "hosted-auto", "arcade-quests", "arcade-plus")
+          "hosted-auto", "arcade-quests", "arcade-plus", "arcade-game-hooks")
 VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 NEED = ("arcade-quests", "arcade-plus")
 

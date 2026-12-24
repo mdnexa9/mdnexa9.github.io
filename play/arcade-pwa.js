@@ -23,6 +23,9 @@
       if (W.MDNEXA && typeof W.MDNEXA.track === 'function') W.MDNEXA.track(name, params || {});
     } catch (e) {}
   }
+  function metric(name) {
+    try { if (W.MDNMetrics && typeof W.MDNMetrics.count === 'function') W.MDNMetrics.count(name); } catch (e) {}
+  }
   function isAr() {
     return (D.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0;
   }
@@ -97,6 +100,7 @@
     deferred = null;
     paintInstall();
     say('arcade_install', { how: 'prompt' });
+    metric('install_done');
   });
   D.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-install-arcade]') : null;
@@ -106,10 +110,11 @@
     deferred = null;
     paintInstall();
     say('arcade_install', { how: 'button' });
+    metric('install_click');
     try {
       p.prompt();
       if (p.userChoice && p.userChoice.then) p.userChoice.then(function (c) {
-        if (c && c.outcome === 'accepted') say('arcade_install', { how: 'accepted' });
+        if (c && c.outcome === 'accepted') { say('arcade_install', { how: 'accepted' }); metric('install_done'); }
       });
     } catch (err) {}
   });

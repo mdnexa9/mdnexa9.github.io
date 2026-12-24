@@ -565,6 +565,7 @@ setTimeout(off,25000);}})();</script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>
 <script src="/play/arcade-quests.js?v={JS_V}" defer></script>
 <script src="/play/arcade-plus.js?v={JS_V}" defer></script>
+<script src="/play/arcade-game-hooks.js?v={JS_V}" defer></script>
 {psh}</body>
 </html>
 '''

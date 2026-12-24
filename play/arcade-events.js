@@ -78,6 +78,7 @@
       var a = e.target && e.target.closest ? e.target.closest('a[data-play]') : null;
       if (!a) return;
       event('play_click', { slug: String(a.getAttribute('data-play') || ''), from: 'index' });
+      try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('play_click'); } catch (e) {}
     });
   }
 

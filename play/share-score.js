@@ -72,6 +72,9 @@
     return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
   }
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function metric(name) {
+    try { if (W.MDNMetrics && typeof W.MDNMetrics.count === 'function') W.MDNMetrics.count(name); } catch (e) {}
+  }
 
   function gameTitle(slug) {
     var h = D.querySelector('main h1, .hero h1, h1');
@@ -146,6 +149,7 @@
 
   /* ------------------------------------------------------- automatic sharing */
   function fallbackShare(slug, score, name) {
+    metric('share_card');
     var url = shareUrl(slug, score, name);
     var text = shareText(slug, score, name);
     var b = box(); if (!b) return;
@@ -195,6 +199,7 @@
     var key = 'mdn:sh:' + slug + ':' + score + ':' + dayKey();
     if (ss(key)) return;
     ss(key, '1');
+    metric('share_auto');
     var url = shareUrl(slug, score, name);
     var text = shareText(slug, score, name);
     if (rank) toast((AR ? 'نُشرت نتيجتك — ترتيبك #' : 'Score posted — you are #') + '<b>' + esc(rank) + '</b>', 3800);
@@ -257,14 +262,18 @@
       '<div class="mdn-s-row"><a href="' + reviewHref(slug) + '">' + esc(S.review) + ' →</a>' +
       '<button type="button" class="x" aria-label="' + esc(S.close) + '">×</button></div>';
     b.appendChild(card);
+    metric('rate_prompt_shown');
     var close = card.querySelector('.x');
-    if (close) close.addEventListener('click', function () { drop(card); });
+    if (close) close.addEventListener('click', function () { metric('rate_prompt_dismiss'); drop(card); });
+    var rev = card.querySelector('.mdn-s-row a');
+    if (rev) rev.addEventListener('click', function () { metric('rate_prompt_review'); });
     var stars = card.querySelectorAll('.mdn-r-stars button');
     [].forEach.call(stars, function (btn) {
       btn.addEventListener('click', function () {
         var n = +btn.getAttribute('data-v');
         [].forEach.call(stars, function (x) { x.style.color = +x.getAttribute('data-v') <= n ? '#ffd166' : '#3d4560'; });
         ls('mdn:v:' + slug, String(n));
+        metric('rate_prompt_rated');
         var p = W.MDN && W.MDN.postRate ? W.MDN.postRate(slug, n) : null;
         Promise.resolve(p).then(function () {
           toast(esc(S.thanks), 2600);

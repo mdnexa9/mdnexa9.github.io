@@ -51,6 +51,9 @@
   function say(name, params) {
     try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event(name, params || {}); } catch (e) {}
   }
+  function metric(name) {
+    try { if (W.MDNMetrics && typeof W.MDNMetrics.count === 'function') W.MDNMetrics.count(name); } catch (e) {}
+  }
 
   var DATA = [];
   try {
@@ -159,7 +162,7 @@
   }
   D.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-recent]') : null;
-    if (a) say('continue_play', { slug: a.getAttribute('data-recent') });
+    if (a) { say('continue_play', { slug: a.getAttribute('data-recent') }); metric('continue_play'); }
   });
 
   /* --------------------------------------------------------------- my list */
@@ -190,6 +193,7 @@
     writeList(FAV_KEY, list.slice(0, 40));
     paintFavs();
     say('favorite', { slug: slug, on: on });
+    metric('favorite');
     if (W.MDNIndex && typeof W.MDNIndex.render === 'function') {
       var chip = D.querySelector('.chip[data-cat="fav"]');
       if (chip && chip.getAttribute('aria-pressed') === 'true') W.MDNIndex.render();

@@ -15,7 +15,7 @@
  */
 'use strict';
 
-var VERSION = 'mdn-arcade-2026-12-24e';
+var VERSION = 'mdn-arcade-2026-12-24f';
 var SHELL = 'mdn-shell-' + VERSION;
 var RUNTIME = 'mdn-runtime-' + VERSION;
 var OFFLINE_URL = '/offline/';
@@ -42,6 +42,7 @@ var CORE = [
   '/play/arcade-events.js',
   '/play/arcade-quests.js',
   '/play/arcade-plus.js',
+  '/play/arcade-game-hooks.js',
   '/assets/arcade-plus.css',
   '/play/bridge.js',
   '/play/games.json',

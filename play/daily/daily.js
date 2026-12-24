@@ -160,6 +160,7 @@
     ls(K_STREAK, JSON.stringify(st));
     try { if (W.MDNQuests && W.MDNQuests.finishDaily) W.MDNQuests.finishDaily(); } catch (e) {}
     try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event('daily_finish', { score: rec.score, time: rec.time, n: NO }); } catch (e) {}
+    try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('daily_finish'); } catch (e) {}
   }
   function streakCount() {
     var st = json(K_STREAK, { count: 0, last: '' });
@@ -257,6 +258,7 @@
     state.active = true; state.idx = 0; state.score = 0; state.grid = []; state.elapsed = 0;
     paintQuestion();
     try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event('daily_start', { n: NO }); } catch (e) {}
+    try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('daily_start'); } catch (e) {}
   }
   function finish() {
     state.active = false;
@@ -292,10 +294,17 @@
     var cp = c.querySelector('[data-d-copy]');
     if (cp) cp.addEventListener('click', function () {
       copy(txt, function () { note.textContent = S.copied; });
+      try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('daily_share'); } catch (e) {}
     });
     var sh = c.querySelector('[data-d-share]');
     if (sh) sh.addEventListener('click', function () {
       try { navigator.share({ title: S.title, text: txt }).catch(function () {}); } catch (e) {}
+      try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('daily_share'); } catch (e) {}
+    });
+    [].forEach.call(c.querySelectorAll('.mdn-mrow a[target="_blank"]'), function (a) {
+      a.addEventListener('click', function () {
+        try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('daily_share'); } catch (e) {}
+      });
     });
     clearInterval(countTimer);
     function countdown() {

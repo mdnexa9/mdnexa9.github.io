@@ -104,6 +104,40 @@
   function say(name, params) {
     try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event(name, params || {}); } catch (e) {}
   }
+
+  /* Local usage counters for the arcade features (embed, play next, rating
+     prompt, install, share, daily). They stay on this device in one small
+     record and are shown in /play/me/ with a copy-JSON button. */
+  var MET_KEY = 'mdn:metrics:v1';
+  function metricsStore() {
+    try {
+      var m = JSON.parse(ls(MET_KEY) || 'null');
+      if (!m || typeof m !== 'object' || Array.isArray(m)) m = {};
+      if (!m.c || typeof m.c !== 'object') m.c = {};
+      return m;
+    } catch (e) { return { c: {} }; }
+  }
+  function metric(name) {
+    if (!name) return;
+    try {
+      var m = metricsStore();
+      var d = new Date();
+      var day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      var r = m.c[name];
+      if (!r || typeof r !== 'object') r = m.c[name] = { n: 0, t: 0, d: day };
+      r.n = (Number(r.n) || 0) + 1;
+      if (r.d === day) r.t = (Number(r.t) || 0) + 1; else { r.d = day; r.t = 1; }
+      r.at = Date.now();
+      m.v = 1;
+      ls(MET_KEY, JSON.stringify(m));
+    } catch (e) {}
+  }
+  W.MDNMetrics = {
+    count: metric,
+    snapshot: metricsStore,
+    reset: function () { try { localStorage.removeItem(MET_KEY); } catch (e) {} },
+    key: MET_KEY
+  };
   function profileHref() { return (AR ? '/ar' : '') + '/play/me/'; }
   function dailyHref() { return (AR ? '/ar' : '') + '/play/daily/'; }
   function arcadeHref() { return AR ? '/ar/play/' : '/play/'; }
@@ -411,6 +445,7 @@
         var a = e.target && e.target.closest ? e.target.closest('a[data-plus-next]') : null;
         if (!a) return;
         say('play_next_click', { slug: a.getAttribute('data-plus-next'), from: SLUG || 'hub' });
+        metric('play_next_click');
       };
     });
   }
@@ -422,6 +457,15 @@
     var frame = D.getElementById('frame') || D.querySelector('.pstage iframe');
     if (!frame) return;
     var posted = 0, best = 0, quiet = 0, activeMs = 0, lastAt = Date.now(), postedMin = 0;
+    /* A score that arrived through the shared channel (MDNBridge.score, e.g.
+       One Shot's own run score) counts as this run's best, so the minutes
+       fallback does not post a second, weaker entry. */
+    D.addEventListener('mdn:bridge-score', function (e) {
+      var d = e.detail || {};
+      if (d.slug !== slug) return;
+      var sc = Math.round(Number(d.score) || 0);
+      if (sc > 0) { if (sc > best) best = sc; if (sc > posted) posted = sc; clearTimeout(quiet); }
+    });
     function num(v) {
       v = parseFloat(v);
       return isFinite(v) && v > 0 && v < 1e9 ? v : 0;
@@ -654,8 +698,11 @@
     m.querySelector('[data-embed-copy]').addEventListener('click', function () {
       copyText(code, function () { note.textContent = S.copied; });
       try { ta.select(); } catch (e) {}
+      metric('embed_copy');
+      say('embed_copy', { slug: slug });
     });
     say('embed_open', { slug: slug });
+    metric('embed_open');
     setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 60);
   }
   function landingExtras(slug) {
@@ -685,6 +732,8 @@
   /* -------------------------------------------------------- embed play mode */
   function embedMode(slug) {
     D.documentElement.classList.add('mdn-embed');
+    metric('embed_view');
+    say('embed_view', { slug: slug });
     var a = D.createElement('a');
     a.className = 'mdn-embed-back';
     a.href = BASE + '/play/' + slug + '/';
@@ -714,7 +763,7 @@
     var icon = D.createElement('span'); icon.textContent = b.icon || '🏅';
     var txt = D.createElement('span'); txt.innerHTML = esc(S.newBadge) + ': <b>' + esc(badgeName(b)) + '</b>';
     var sh = D.createElement('button'); sh.type = 'button'; sh.textContent = S.share;
-    sh.addEventListener('click', function () { btEl.hidden = true; shareBadge(b); });
+    sh.addEventListener('click', function () { btEl.hidden = true; metric('badge_share'); shareBadge(b); });
     var x = D.createElement('button'); x.type = 'button'; x.className = 'mdn-x'; x.setAttribute('aria-label', S.close); x.textContent = '×';
     x.addEventListener('click', function () { btEl.hidden = true; });
     btEl.appendChild(icon); btEl.appendChild(txt); btEl.appendChild(sh); btEl.appendChild(x);
@@ -809,6 +858,7 @@
         }
       } catch (e) {}
     });
+    metric('badge_share');
     say('badge_share', { id: b.id });
   }
 

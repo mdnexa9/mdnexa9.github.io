@@ -710,6 +710,7 @@ def play(g):
 <script src="/play/hosted-auto.js" defer></script>
 <script src="/play/arcade-quests.js" defer></script>
 <script src="/play/arcade-plus.js" defer></script>
+<script src="/play/arcade-game-hooks.js" defer></script>
 <script>
 (function(){{
   /* Arabic page: the game opens in Arabic too. */

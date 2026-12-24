@@ -27,7 +27,17 @@
     exportCode: 'أنشئ رمز النقل', importCode: 'طبّق الرمز', copyCode: 'انسخ الرمز', exported: 'جاهز — انسخ الرمز وضعه في جهازك الآخر.', copied: 'نُسخ الرمز ✓',
     imported: 'تم نقل تقدمك. جارٍ إعادة التحميل…', badCode: 'الرمز غير صالح. تأكد من نسخه كاملًا.', placeholder: 'ألصق رمز النقل هنا (يبدأ بـ MDN1.)',
     locked: 'مغلق', unlocked: 'مفتوح', noFavs: 'لا ألعاب في قائمتك بعد — اضغط ♥ على أي لعبة.', noRecent: 'لم تفتح أي لعبة بعد.',
-    play: 'العب ▶', empty: '—', streakDays: '{n} يوم', footer: 'كل شيء يُحفظ على جهازك فقط. لا حساب ولا بيانات شخصية.'
+    play: 'العب ▶', empty: '—', streakDays: '{n} يوم', footer: 'كل شيء يُحفظ على جهازك فقط. لا حساب ولا بيانات شخصية.',
+    metricsTitle: 'قياس الميزات على جهازك', metricsHint: 'عدّادات محلية لما استُخدم على هذا الجهاز فقط: التضمين، «العب بعدها»، بطاقة التقييم، التثبيت والمشاركة. لا تُرسل إلى أي خادم.',
+    metricsEmpty: 'لا قياسات بعد — استخدم أي ميزة وسيظهر عددها هنا.', metricsCopy: 'انسخ JSON', metricsReset: 'صفّر العدّادات', metricsResetDone: 'صُفّرت العدّادات.', metricsCopied: 'نُسخ ✓', metricsToday: 'استخدامات اليوم',
+    metricLabels: {
+      embed_open: 'فتح نافذة «ضمّن اللعبة»', embed_copy: 'نسخ كود التضمين', embed_view: 'لعب عبر التضمين',
+      play_next_click: 'نقرات «العب بعدها»', continue_play: 'نقرات «تابع اللعب»', play_click: 'نقرات اللعب من الفهرس',
+      rate_prompt_shown: 'ظهور بطاقة التقييم', rate_prompt_dismiss: 'إغلاق بطاقة التقييم', rate_prompt_rated: 'تقييم من البطاقة', rate_prompt_review: 'نقرات «اكتب تعليقًا»',
+      install_click: 'نقرات التثبيت', install_done: 'تثبيت مكتمل', badge_share: 'مشاركة الأوسمة',
+      daily_start: 'بدء التحدي اليومي', daily_finish: 'إنهاء التحدي اليومي', daily_share: 'مشاركة التحدي اليومي',
+      share_auto: 'مشاركة تلقائية للنتيجة', share_card: 'ظهور بطاقة المشاركة', favorite: 'إضافة إلى المفضلة'
+    }
   } : {
     kicker: 'Player profile', title: 'Your profile', changeName: 'Change name', guest: 'Player',
     level: 'Level', points: 'points', streak: 'Day streak', streakUnit: 'days', coins: 'coins',
@@ -39,7 +49,17 @@
     exportCode: 'Make a transfer code', importCode: 'Apply the code', copyCode: 'Copy code', exported: 'Ready — copy the code to your other device.', copied: 'Code copied ✓',
     imported: 'Progress moved. Reloading…', badCode: 'That code is not valid. Make sure you copied all of it.', placeholder: 'Paste a transfer code here (starts with MDN1.)',
     locked: 'Locked', unlocked: 'Unlocked', noFavs: 'No games in your list yet — tap ♥ on any game.', noRecent: 'You have not opened a game yet.',
-    play: 'Play ▶', empty: '—', streakDays: '{n} days', footer: 'Everything stays in this browser only. No account, no personal data.'
+    play: 'Play ▶', empty: '—', streakDays: '{n} days', footer: 'Everything stays in this browser only. No account, no personal data.',
+    metricsTitle: 'Feature use on this device', metricsHint: 'Local counters for what was used on this device only: embed, “play next”, the rating prompt, install and sharing. Nothing is sent to a server.',
+    metricsEmpty: 'No counts yet — use any feature and its number appears here.', metricsCopy: 'Copy JSON', metricsReset: 'Reset counters', metricsResetDone: 'Counters reset.', metricsCopied: 'Copied ✓', metricsToday: 'Uses today',
+    metricLabels: {
+      embed_open: 'Embed dialog opened', embed_copy: 'Embed code copied', embed_view: 'Played through an embed',
+      play_next_click: '“Play next” clicks', continue_play: '“Continue playing” clicks', play_click: 'Play clicks from the index',
+      rate_prompt_shown: 'Rating prompt shown', rate_prompt_dismiss: 'Rating prompt closed', rate_prompt_rated: 'Ratings from the prompt', rate_prompt_review: '“Write a review” clicks',
+      install_click: 'Install clicks', install_done: 'Installs completed', badge_share: 'Badge shares',
+      daily_start: 'Daily challenge started', daily_finish: 'Daily challenge finished', daily_share: 'Daily challenge shared',
+      share_auto: 'Score auto-share', share_card: 'Share card shown', favorite: 'Added to My list'
+    }
   };
 
   function esc(v) {
@@ -79,6 +99,32 @@
       '<span class="nm">' + esc(g.title) + '</span>' +
       (metaRight ? '<span class="meta">' + metaRight + '</span>' : '') +
       (rightHtml ? '<span class="val">' + rightHtml + '</span>' : '') + '</a>';
+  }
+
+  var MET_KEYS = ['embed_open', 'embed_copy', 'embed_view', 'play_next_click', 'continue_play', 'play_click',
+    'rate_prompt_shown', 'rate_prompt_dismiss', 'rate_prompt_rated', 'rate_prompt_review',
+    'install_click', 'install_done', 'badge_share', 'daily_start', 'daily_finish', 'daily_share',
+    'share_auto', 'share_card', 'favorite'];
+  function metricsSnap() {
+    try { return (W.MDNMetrics && typeof W.MDNMetrics.snapshot === 'function' && W.MDNMetrics.snapshot()) || { c: {} }; } catch (e) { return { c: {} }; }
+  }
+  function paintMetrics() {
+    var box = ROOT.querySelector('[data-pf-metrics]');
+    if (!box) return;
+    var c = metricsSnap().c || {};
+    var keys = MET_KEYS.filter(function (k) { return c[k] && Number(c[k].n) > 0; });
+    Object.keys(c).forEach(function (k) { if (keys.indexOf(k) < 0 && c[k] && Number(c[k].n) > 0) keys.push(k); });
+    if (!keys.length) { box.innerHTML = '<p class="mdn-empty" style="margin:0">' + esc(S.metricsEmpty) + '</p>'; return; }
+    var d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    var today = 0;
+    var html = '<div class="mdn-stat-grid">';
+    keys.forEach(function (k) {
+      var label = (S.metricLabels && S.metricLabels[k]) || k;
+      if (c[k].d === day) today += Number(c[k].t) || 0;
+      html += '<div class="mdn-stat" title="' + esc(label) + '"><b>' + fmt(c[k].n) + '</b><small>' + esc(label) + '</small></div>';
+    });
+    html += '</div><p class="mdn-empty" style="margin:8px 0 0">' + esc(S.metricsToday) + ': ' + fmt(today) + '</p>';
+    box.innerHTML = html;
   }
 
   function paint() {
@@ -151,6 +197,11 @@
 
     h += '<section class="mdn-card" style="margin-bottom:14px"><h2>' + S.scoresTitle + '</h2><div class="mdn-list" data-pf-scores><p class="mdn-empty">' + esc(S.scoresEmpty) + '</p></div></section>';
 
+    h += '<section class="mdn-card" style="margin-bottom:14px"><h2>' + S.metricsTitle + '</h2><p class="mdn-empty" style="margin-top:-6px">' + esc(S.metricsHint) + '</p>' +
+      '<div data-pf-metrics></div><p class="mdn-note" id="pf-mnote"></p>' +
+      '<div class="mdn-mrow"><button type="button" class="mdn-btn ghost" data-pf-mcopy>' + esc(S.metricsCopy) + '</button>' +
+      '<button type="button" class="mdn-btn ghost" data-pf-mreset>' + esc(S.metricsReset) + '</button></div></section>';
+
     h += '<section class="mdn-card mdn-sync"><h2>' + S.syncTitle + '</h2><p class="mdn-empty">' + esc(S.syncHint) + '</p>' +
       '<textarea class="code" id="pf-code" dir="ltr" spellcheck="false" placeholder="' + esc(S.placeholder) + '"></textarea>' +
       '<p class="mdn-note" id="pf-note"></p>' +
@@ -163,6 +214,26 @@
 
     var qBox = ROOT.querySelector('[data-quests]');
     try { if (qBox && W.MDNQuests) W.MDNQuests.render(qBox); } catch (e) {}
+
+    /* Local feature counters */
+    paintMetrics();
+    var mNote = ROOT.querySelector('#pf-mnote');
+    function mMsg(t, ok) { if (mNote) { mNote.textContent = t; mNote.style.color = ok === false ? '#ff9d92' : '#8ef0c0'; } }
+    var mCopy = ROOT.querySelector('[data-pf-mcopy]');
+    if (mCopy) mCopy.addEventListener('click', function () {
+      var json = '';
+      try { json = JSON.stringify(metricsSnap()); } catch (e) {}
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json);
+        mMsg(S.metricsCopied, true);
+      } catch (e) { mMsg(json, true); }
+    });
+    var mReset = ROOT.querySelector('[data-pf-mreset]');
+    if (mReset) mReset.addEventListener('click', function () {
+      try { if (W.MDNMetrics && W.MDNMetrics.reset) W.MDNMetrics.reset(); } catch (e) {}
+      paintMetrics();
+      mMsg(S.metricsResetDone, true);
+    });
 
     var ren = ROOT.querySelector('[data-pf-rename]');
     if (ren) ren.addEventListener('click', function () {

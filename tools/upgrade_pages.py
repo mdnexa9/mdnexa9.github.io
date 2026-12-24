@@ -26,7 +26,7 @@ from arcade_index_css import JS_V  # noqa: E402
 PLAY = ROOT / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
           "arcade-events", "arcade-home", "bridge", "play-shell", "share-score",
-          "hosted-auto", "arcade-quests", "arcade-plus")
+          "hosted-auto", "arcade-quests", "arcade-plus", "arcade-game-hooks")
 VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 
 
@@ -76,7 +76,7 @@ def play(h: str, hosted: bool = False, slug: str = "") -> str:
         h = h.replace('<link rel="manifest" href="/site.webmanifest">',
                       f'<link rel="manifest" href="/play/{slug}/manifest.webmanifest">')
     missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events", "share-score",
-                           "arcade-quests", "arcade-plus") if not has(h, n)]
+                           "arcade-quests", "arcade-plus", "arcade-game-hooks") if not has(h, n)]
     if "<iframe" in h and not has(h, "play-shell"):
         missing.append("play-shell")
     if "<iframe" in h and hosted and not has(h, "hosted-auto"):
