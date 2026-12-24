@@ -4,7 +4,7 @@
 <title>ONE SHOT</title>
 <meta name="claude:search" content="A mobile ricochet puzzle shooter. Drag to aim and bounce shots off obstacles to clear every monster in the forest.">
 <link rel="stylesheet" href="fonts/cairo.css"><style>:root{color-scheme:dark}html,body{margin:0;width:100%;height:100%;background:#0b1020;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-body{display:block;padding:0;box-sizing:border-box}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas></canvas>
+body{display:block;padding:0;box-sizing:border-box}canvas{display:block;width:100vw;height:100vh}</style><script src="/assets/track.js" defer></script></head><body><canvas></canvas>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d'),R_=Math.random,D=Math.min(devicePixelRatio||1,3);let W=360,H=600;
 function size(){const a=innerWidth/Math.max(1,innerHeight);if(a>=.6){H=600;W=Math.max(360,Math.min(1600,Math.round(H*a)))}else{W=360;H=Math.max(600,Math.round(W/a))}c.width=Math.round(W*D);c.height=Math.round(H*D);c.style.width='100vw';c.style.height='100vh'}onresize=()=>{size()};size();
