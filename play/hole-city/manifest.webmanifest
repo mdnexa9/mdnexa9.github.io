@@ -1,0 +1,38 @@
+{
+ "name": "Hole City — MD Nexa Arcade",
+ "short_name": "Hole City",
+ "description": "You are the hole. Swallow the street until the buildings fit, and do it before the clock runs out.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/hole-city/",
+ "start_url": "/play/hole-city/play/",
+ "scope": "/play/hole-city/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

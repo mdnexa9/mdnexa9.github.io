@@ -1,0 +1,38 @@
+{
+ "name": "Pipeworks 3D — MD Nexa Arcade",
+ "short_name": "Pipeworks 3D",
+ "description": "A hex pipe network on a 3D board: turn the tiles until every amber outlet is fed from the power core, before the clock drains.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/hexapipes/",
+ "start_url": "/play/hexapipes/play/",
+ "scope": "/play/hexapipes/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

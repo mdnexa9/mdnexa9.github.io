@@ -1,0 +1,38 @@
+{
+ "name": "Pulse Fighter — MD Nexa Arcade",
+ "short_name": "Pulse Fighter",
+ "description": "Punch, kick and block against a rival who telegraphs every attack — and break his guard with a heavy.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/pulse-fighter/",
+ "start_url": "/play/pulse-fighter/play/",
+ "scope": "/play/pulse-fighter/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "Node Nine — MD Nexa Arcade",
+ "short_name": "Node Nine",
+ "description": "A neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/node-nine/",
+ "start_url": "/play/node-nine/play/",
+ "scope": "/play/node-nine/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

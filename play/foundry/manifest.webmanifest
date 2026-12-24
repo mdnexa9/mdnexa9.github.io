@@ -1,0 +1,38 @@
+{
+ "name": "Foundry — MD Nexa Arcade",
+ "short_name": "Foundry",
+ "description": "An idle game with eight machines, a tap upgrade and ore that keeps arriving while the page is closed.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/foundry/",
+ "start_url": "/play/foundry/play/",
+ "scope": "/play/foundry/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

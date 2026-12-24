@@ -213,12 +213,29 @@
   }
 
   /* ------------------------------------------------------------ rating prompt */
+  /* Ratings and reviews are asked after 60 seconds of real play: earlier than
+     that the player has barely started the first round, and a prompt there
+     interrupts the game instead of collecting an honest opinion. */
+  var PLAY_GATE_MS = 60000, activeMs = 0, lastTick = 0, activeTimer = 0;
+  function startPlayClock() {
+    if (activeTimer) return;
+    lastTick = Date.now();
+    activeTimer = setInterval(function () {
+      var now = Date.now();
+      if (D.visibilityState !== 'hidden') activeMs += Math.min(now - lastTick, 5000);
+      lastTick = now;
+    }, 2000);
+  }
+  D.addEventListener('visibilitychange', function () { lastTick = Date.now(); });
+  function playedMs() { return activeMs; }
+
   var rateTimer = 0;
   function reviewHref(slug) {
     return (AR ? '/ar/play/' : '/play/') + slug + '/#reviews';
   }
   function showRate(slug) {
     if (!slug) return;
+    if (PLAY_RE.test(path) && playedMs() < PLAY_GATE_MS) { promptRate(slug, 0); return; }
     if (ls('mdn:v:' + slug)) return;            // already rated on this device
     if (ls('mdn:rp:' + slug) === dayKey()) return; // asked today already
     ls('mdn:rp:' + slug, dayKey());
@@ -261,8 +278,11 @@
   }
   function promptRate(slug, delay) {
     if (!slug) return;
+    if (PLAY_RE.test(path)) startPlayClock();
     clearTimeout(rateTimer);
-    rateTimer = setTimeout(function () { showRate(slug); }, delay == null ? 2600 : delay);
+    var wait = delay == null ? 2600 : delay;
+    if (PLAY_RE.test(path)) wait = Math.max(wait, PLAY_GATE_MS - playedMs() + 500);
+    rateTimer = setTimeout(function () { showRate(slug); }, Math.max(0, wait));
   }
 
   /* ------------------------------------------------------------- play pages */
@@ -330,10 +350,11 @@
   }
 
   function watchPlay(slug) {
+    startPlayClock();
     watchOverlay(slug);
     var opens = (parseInt(ls('mdn:opens') || '0', 10) || 0) + 1;
     ls('mdn:opens', String(opens));
-    if (opens >= 3) setTimeout(function () { showRate(slug); }, 6500);
+    if (opens >= 3) setTimeout(function () { promptRate(slug, 0); }, 6500);
   }
 
   /* ---------------------------------------------------------- landing banner */
@@ -373,7 +394,9 @@
     share: fallbackShare,
     promptRate: promptRate,
     showRate: showRate,
-    toast: toast
+    toast: toast,
+    played: playedMs,
+    gateMs: PLAY_GATE_MS
   };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init);
   else init();

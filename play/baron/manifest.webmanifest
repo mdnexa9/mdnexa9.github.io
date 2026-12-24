@@ -1,0 +1,38 @@
+{
+ "name": "Baron — MD Nexa Arcade",
+ "short_name": "Baron",
+ "description": "A free cartoon 3D flying game we host here: build a biplane, a turboprop or a jet, take off from a runway and land it in one piece.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/baron/",
+ "start_url": "/play/baron/play/",
+ "scope": "/play/baron/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

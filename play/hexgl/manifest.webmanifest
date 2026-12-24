@@ -1,0 +1,38 @@
+{
+ "name": "HexGL — MD Nexa Arcade",
+ "short_name": "HexGL",
+ "description": "The anti-gravity racer the web has measured itself against, served from here: a sky track, boost pads and a lap time worth chasing.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/hexgl/",
+ "start_url": "/play/hexgl/play/",
+ "scope": "/play/hexgl/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

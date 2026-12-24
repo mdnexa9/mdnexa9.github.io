@@ -15,7 +15,7 @@
  */
 'use strict';
 
-var VERSION = 'mdn-arcade-2026-12-23d';
+var VERSION = 'mdn-arcade-2026-12-24e';
 var SHELL = 'mdn-shell-' + VERSION;
 var RUNTIME = 'mdn-runtime-' + VERSION;
 var OFFLINE_URL = '/offline/';
@@ -40,7 +40,22 @@ var CORE = [
   '/play/play-shell.js',
   '/play/arcade-pwa.js',
   '/play/arcade-events.js',
-  '/play/bridge.js'
+  '/play/arcade-quests.js',
+  '/play/arcade-plus.js',
+  '/assets/arcade-plus.css',
+  '/play/bridge.js',
+  '/play/games.json',
+  '/play/daily/',
+  '/ar/play/daily/',
+  '/play/me/',
+  '/ar/play/me/',
+  /* The six featured games open fast and work offline after the first visit. */
+  '/play/echo-blocks/play/', '/play/echo-blocks/game/index.html',
+  '/play/echo-cosmos/play/', '/play/echo-cosmos/game/index.html',
+  '/play/md-darkflow/play/', '/play/md-darkflow/game/index.html',
+  '/play/bolt-master/play/', '/play/bolt-master/game/index.html',
+  '/play/one-shot/play/', '/play/one-shot/game/index.html',
+  '/play/loop/play/', '/play/loop/game/index.html'
 ];
 
 function isStatic(url) {
@@ -50,6 +65,7 @@ function isStatic(url) {
   if (/^\/play\/[^/]+\/game\//.test(p)) return true;
   if (/^\/play\/[^/]+\.js$/.test(p)) return true;
   if (p === '/site.webmanifest' || p === '/favicon.ico') return true;
+  if (/\/manifest\.webmanifest$/.test(p)) return true;
   return false;
 }
 

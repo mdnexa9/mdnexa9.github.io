@@ -26,7 +26,7 @@ from arcade_index_css import JS_V  # noqa: E402
 PLAY = ROOT / "play"
 SHARED = ("api", "points", "ratings", "reviews", "player", "arcade-pwa",
           "arcade-events", "arcade-home", "bridge", "play-shell", "share-score",
-          "hosted-auto")
+          "hosted-auto", "arcade-quests", "arcade-plus")
 VER_RE = re.compile(r"(/play/(?:" + "|".join(re.escape(n) for n in SHARED) + r")\.js)(?:\?v=\d+)?(?=[\"'])")
 
 
@@ -58,7 +58,7 @@ def landing(h: str, slug: str, score: float) -> str:
     if not has(h, "api"):
         h = add_head(h, "api")
     missing = [n for n in ("points", "ratings", "player", "reviews", "arcade-pwa", "arcade-events",
-                           "share-score") if not has(h, n)]
+                           "share-score", "arcade-quests", "arcade-plus") if not has(h, n)]
     if missing:
         h = add_end(h, missing)
     if "data-reviews" not in h and "</main>" in h:
@@ -68,11 +68,15 @@ def landing(h: str, slug: str, score: float) -> str:
     return h
 
 
-def play(h: str, hosted: bool = False) -> str:
+def play(h: str, hosted: bool = False, slug: str = "") -> str:
     h = version(h)
     if not has(h, "api"):
         h = add_head(h, "api")
-    missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events", "share-score") if not has(h, n)]
+    if slug:
+        h = h.replace('<link rel="manifest" href="/site.webmanifest">',
+                      f'<link rel="manifest" href="/play/{slug}/manifest.webmanifest">')
+    missing = [n for n in ("points", "ratings", "arcade-pwa", "arcade-events", "share-score",
+                           "arcade-quests", "arcade-plus") if not has(h, n)]
     if "<iframe" in h and not has(h, "play-shell"):
         missing.append("play-shell")
     if "<iframe" in h and hosted and not has(h, "hosted-auto"):
@@ -97,7 +101,7 @@ def main() -> None:
         pp = PLAY / slug / "play" / "index.html"
         if pp.exists():
             old = pp.read_text(encoding="utf-8")
-            new = play(old, not g.get("own", True))
+            new = play(old, not g.get("own", True), slug)
             if new != old:
                 pp.write_text(new, encoding="utf-8")
                 changed_p += 1

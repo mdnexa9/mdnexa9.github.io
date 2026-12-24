@@ -1,0 +1,38 @@
+{
+ "name": "Trivault — MD Nexa Arcade",
+ "short_name": "Trivault",
+ "description": "A daily trivia run: five questions, the same five for everyone, twenty seconds each and a result you can paste into a group chat.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/trivault/",
+ "start_url": "/play/trivault/play/",
+ "scope": "/play/trivault/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

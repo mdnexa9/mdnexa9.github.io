@@ -452,6 +452,8 @@ def render(g):
 <script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>
 <script src="/play/reviews.js?v={JS_V}" defer></script>
+<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
+<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
@@ -467,7 +469,7 @@ def render(g):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/play/{slug}/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
@@ -561,6 +563,8 @@ setTimeout(off,25000);}})();</script>
 </script>
 <script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>
+<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
+<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
 {psh}</body>
 </html>
 '''

@@ -1,0 +1,38 @@
+{
+ "name": "Kilnheart — MD Nexa Arcade",
+ "short_name": "Kilnheart",
+ "description": "An open-source clay action RPG we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the Kilnwright.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/kilnheart/",
+ "start_url": "/play/kilnheart/play/",
+ "scope": "/play/kilnheart/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

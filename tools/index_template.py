@@ -101,6 +101,8 @@ TEMPLATE = r'''<!doctype html>
 <script src="/play/reviews.js?v={js_v}" defer></script>
 <script src="/play/arcade-pwa.js?v={js_v}" defer></script>
 <script src="/play/arcade-events.js?v={js_v}" defer></script>
+<script src="/play/arcade-quests.js?v={js_v}" defer></script>
+<script src="/play/arcade-plus.js?v={js_v}" defer></script>
 <script>
 (function(){{
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';

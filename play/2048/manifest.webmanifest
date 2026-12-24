@@ -1,0 +1,38 @@
+{
+ "name": "2048 — MD Nexa Arcade",
+ "short_name": "2048",
+ "description": "Our build of the sliding-tile classic. Works offline and keeps your best score on your device.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/2048/",
+ "start_url": "/play/2048/play/",
+ "scope": "/play/2048/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

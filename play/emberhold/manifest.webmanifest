@@ -1,0 +1,38 @@
+{
+ "name": "Emberhold — MD Nexa Arcade",
+ "short_name": "Emberhold",
+ "description": "Hold the last burning reactor through endless waves: three weapons, a dash, and a Harrow every fifth wave.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/emberhold/",
+ "start_url": "/play/emberhold/play/",
+ "scope": "/play/emberhold/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

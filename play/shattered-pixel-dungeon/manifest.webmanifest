@@ -1,0 +1,38 @@
+{
+ "name": "Shattered Pixel Dungeon — MD Nexa Arcade",
+ "short_name": "Shattered Pix…",
+ "description": "The open-source roguelike: six heroes, 26 floors and hundreds of items, played one step at a time in the browser.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/shattered-pixel-dungeon/",
+ "start_url": "/play/shattered-pixel-dungeon/play/",
+ "scope": "/play/shattered-pixel-dungeon/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

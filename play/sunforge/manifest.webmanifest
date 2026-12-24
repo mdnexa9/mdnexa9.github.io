@@ -1,0 +1,38 @@
+{
+ "name": "Sunforge — MD Nexa Arcade",
+ "short_name": "Sunforge",
+ "description": "An open-source isometric action RPG we build and host here: pick a class, descend through procedural depths and fight elite packs and bosses.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/sunforge/",
+ "start_url": "/play/sunforge/play/",
+ "scope": "/play/sunforge/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "The Lost Storm — MD Nexa Arcade",
+ "short_name": "The Lost Storm",
+ "description": "A free isometric 3D action RPG we host here: click to move and fight, spend a skill point, and walk into a world with its own weather.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/loststorm/",
+ "start_url": "/play/loststorm/play/",
+ "scope": "/play/loststorm/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

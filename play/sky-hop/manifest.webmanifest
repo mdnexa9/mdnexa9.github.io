@@ -1,0 +1,38 @@
+{
+ "name": "Sky Hop — MD Nexa Arcade",
+ "short_name": "Sky Hop",
+ "description": "A paper glider over a sunset city: tap to lift, thread the towers, and ride the thermals.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/sky-hop/",
+ "start_url": "/play/sky-hop/play/",
+ "scope": "/play/sky-hop/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
