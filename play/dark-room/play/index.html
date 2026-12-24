@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://mdnexa.online/play/dark-room/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/play/dark-room/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A Dark Room — Play the Free Text Adventure Game Online">
 <meta property="og:description" content="Play A Dark Room free: start with one fire, gather wood, build a village and step out into a much colder world. Saves in your browser, no download.">
@@ -268,14 +268,14 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       <div class="postwrap" data-submit-score="dark-room" data-over="#ov" data-score-src="#ovScore"></div>
     </div>
   </div>
-  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/vellum/"><img src="/play/covers/vellum.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Vellum</span></a><a href="/play/foundry/"><img src="/play/covers/foundry.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Foundry</span></a><a href="/play/chess/"><img src="/play/covers/chess.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Chess</span></a><a href="/play/space-company/"><img src="/play/covers/space-company.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Space Company</span></a></div></aside>
+  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/foundry/"><img src="/play/covers/foundry.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Foundry</span></a><a href="/play/chess/"><img src="/play/covers/chess.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Chess</span></a><a href="/play/space-company/"><img src="/play/covers/space-company.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Space Company</span></a></div></aside>
   <p class="phint">Click the buttons as they appear. Stoke the fire, gather wood, then build. The game opens up in stages; do not rush it.</p>
 </div>
 
-<script src="/play/api.js?v=8" defer></script>
-<script src="/play/points.js?v=8" defer></script>
-<script src="/play/ratings.js?v=8" defer></script>
-<script src="/play/player.js?v=8" defer></script>
+<script src="/play/api.js?v=15" defer></script>
+<script src="/play/points.js?v=15" defer></script>
+<script src="/play/ratings.js?v=15" defer></script>
+<script src="/play/player.js?v=15" defer></script>
 <script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
 var off=function(){v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
@@ -546,7 +546,7 @@ setTimeout(off,25000);})();</script>
         return;
       }
       mdn.postScore(SLUG, best, who).then(function (r) {
-        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : (r && r.rejected ? 'Score not accepted' : 'Saved on this device');
         posted = true;
         var board = document.querySelector('[data-scores="' + SLUG + '"]');
         if (board && board._mdnReload && r && r.scores) board._mdnReload(r.scores);
@@ -595,9 +595,9 @@ setTimeout(off,25000);})();</script>
   }
 })();
 </script>
-<script src="/play/arcade-pwa.js?v=8" defer></script>
-<script src="/play/arcade-events.js?v=8" defer></script>
-<script src="/play/play-shell.js?v=8" defer></script>
+<script src="/play/arcade-pwa.js?v=15" defer></script>
+<script src="/play/arcade-events.js?v=15" defer></script>
+<script src="/play/play-shell.js?v=15" defer></script>
 <script>
 (function(){
   var p=document.getElementById('prot'),g=document.getElementById('prot-go');
@@ -628,7 +628,10 @@ setTimeout(off,25000);})();</script>
   }, true);
 })();
 </script>
-<script src="/play/share-score.js?v=8" defer></script>
-<script src="/play/hosted-auto.js?v=8" defer></script>
+<script src="/play/share-score.js?v=15" defer></script>
+<script src="/play/hosted-auto.js?v=15" defer></script>
+<script src="/play/arcade-quests.js?v=15" defer></script>
+<script src="/play/arcade-plus.js?v=15" defer></script>
+<script src="/play/arcade-game-hooks.js?v=15" defer></script>
 </body>
 </html>

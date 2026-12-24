@@ -1,0 +1,38 @@
+{
+ "name": "MINIPUNK — MD Nexa Arcade",
+ "short_name": "MINIPUNK",
+ "description": "A short, loud 3D action game about shutting down an evil megacorp: neon corridors, robots that shoot back, and a shotgun.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/minipunk/",
+ "start_url": "/play/minipunk/play/",
+ "scope": "/play/minipunk/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

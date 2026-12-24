@@ -22,14 +22,16 @@
     recentAria: 'تابع {t}', prefetch: false,
     dailyKicker: 'لعبة اليوم', dailyPlay: 'العب ▶', streak0: 'ابدأ سلسلة أيامك اليوم',
     streakN: '🔥 {n} أيام متتالية', todayXp: '+{n} نقطة اليوم',
-    levelLine: 'المستوى {l} · {t} نقطة', dailyAria: 'لعبة اليوم: {t}'
+    levelLine: 'المستوى {l} · {t} نقطة', dailyAria: 'لعبة اليوم: {t}',
+    challenge: 'تحدّي اليوم اليومي — 5 أسئلة سريعة', challengeGo: 'العب ▶', best: 'أفضل نتيجة'
   } : {
     recent: 'Continue playing', recentSub: 'The last games you opened on this device', resume: 'Resume ▶',
     play: 'Play now ▶', players: 'Players', favAdd: 'Save to My list', favOn: 'In My list — press to remove',
     recentAria: 'Continue {t}', prefetch: true,
     dailyKicker: "Today's game", dailyPlay: 'Play ▶', streak0: 'Play today to start a streak',
     streakN: '🔥 {n}-day streak', todayXp: '+{n} points today',
-    levelLine: 'Level {l} · {t} points', dailyAria: "Today's game: {t}"
+    levelLine: 'Level {l} · {t} points', dailyAria: "Today's game: {t}",
+    challenge: 'Daily challenge — 5 quick rounds', challengeGo: 'Play ▶', best: 'Best'
   };
 
   function esc(v) {
@@ -48,6 +50,9 @@
   }
   function say(name, params) {
     try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event(name, params || {}); } catch (e) {}
+  }
+  function metric(name) {
+    try { if (W.MDNMetrics && typeof W.MDNMetrics.count === 'function') W.MDNMetrics.count(name); } catch (e) {}
   }
 
   var DATA = [];
@@ -137,19 +142,27 @@
       week.parentNode.insertBefore(box, week.nextSibling);
     }
     var list = readList(RECENT_KEY).filter(function (s) { return !!BY[s]; }).slice(0, 8);
+    function bestOf(slug) {
+      var b = parseInt(localStorage.getItem('mdn:best:' + slug) || '0', 10) || 0;
+      try {
+        var xp = JSON.parse(localStorage.getItem('mdn:xp') || '{}');
+        if (xp && xp.games && xp.games[slug]) b = Math.max(b, Number(xp.games[slug].best) || 0);
+      } catch (e) {}
+      return b;
+    }
     if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     var items = list.map(function (s) {
       var g = BY[s];
       return '<a class="rgame" href="' + esc(g.u) + '" data-play="' + esc(g.s) + '" data-recent="' + esc(g.s) + '" aria-label="' + esc(T.recentAria.replace('{t}', g.t)) + '">' +
         '<span class="art"><img src="' + esc(g.i) + '" alt="" loading="lazy" decoding="async" width="120" height="120"></span>' +
-        '<span class="meta"><b>' + esc(g.t) + '</b><em>' + T.resume + '</em></span></a>';
+        '<span class="meta"><b>' + esc(g.t) + '</b><em>' + T.resume + (bestOf(g.s) > 0 ? ' · ★ ' + bestOf(g.s).toLocaleString('en-US') : '') + '</em></span></a>';
     }).join('');
     box.innerHTML = '<div class="rowhead"><h2 id="recent-h">' + T.recent + '</h2><span>' + T.recentSub + '</span></div><div class="recent-row">' + items + '</div>';
   }
   D.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-recent]') : null;
-    if (a) say('continue_play', { slug: a.getAttribute('data-recent') });
+    if (a) { say('continue_play', { slug: a.getAttribute('data-recent') }); metric('continue_play'); }
   });
 
   /* --------------------------------------------------------------- my list */
@@ -180,6 +193,7 @@
     writeList(FAV_KEY, list.slice(0, 40));
     paintFavs();
     say('favorite', { slug: slug, on: on });
+    metric('favorite');
     if (W.MDNIndex && typeof W.MDNIndex.render === 'function') {
       var chip = D.querySelector('.chip[data-cat="fav"]');
       if (chip && chip.getAttribute('aria-pressed') === 'true') W.MDNIndex.render();
@@ -210,6 +224,12 @@
     var a = e.target && e.target.closest ? e.target.closest('a[data-play]') : null;
     if (a) prefetch(a.getAttribute('href'));
   });
+  /* Touch screens have no hover: start the play-page fetch on the first tap. */
+  D.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+    var a = e.target && e.target.closest ? e.target.closest('a[data-play]') : null;
+    if (a) prefetch(a.getAttribute('href'));
+  }, true);
 
   /* ------------------------------------------------------- daily pick + streak */
   function dayKey() {
@@ -246,6 +266,8 @@
       '.daily-me b{font-size:14px;font-weight:750;color:#fff}' +
       '.daily-me span{font-size:12px;color:#8ef0c0;font-weight:650}' +
       '.daily-me small{font-size:11.5px;color:#8791ad}' +
+      '.daily-me .mdn-daily-cta{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 11px;border-radius:999px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#071021;font-size:11.5px;font-weight:750;text-decoration:none;white-space:nowrap;align-self:flex-start}' +
+      '.daily-me .mdn-daily-cta:hover{filter:brightness(1.08)}' +
       '@media(max-width:640px){.daily{grid-template-columns:1fr}.daily-pick img{width:64px;height:64px}.daily-pick b{font-size:15px}.daily-pick small{display:none}.daily-me{padding:9px 13px}}';
     (D.head || D.documentElement).appendChild(st);
   }
@@ -277,7 +299,8 @@
       '<span class="dp-copy"><em>' + esc(T.dailyKicker) + '</em><b>' + esc(g.t) + '</b><small>' + esc(g.b) + '</small></span>' +
       '<span class="dp-go">' + T.dailyPlay + '</span></a>' +
       '<div class="daily-me"><b>' + esc(streakTxt) + '</b>' + (xpTxt ? '<span>' + esc(xpTxt) + '</span>' : '') +
-      (lvl ? '<small>' + esc(lvl) + '</small>' : '') + '</div>';
+      (lvl ? '<small>' + esc(lvl) + '</small>' : '') +
+      '<a class="mdn-daily-cta" href="' + (AR ? '/ar/play/daily/' : '/play/daily/') + '">🎯 ' + esc(T.challenge) + ' · ' + esc(T.challengeGo) + '</a></div>';
   }
 
   function start() {

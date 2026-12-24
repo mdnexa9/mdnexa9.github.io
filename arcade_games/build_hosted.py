@@ -386,7 +386,7 @@ GUIDES = {
 }
 
 RELATED = {
-    'shattered-pixel-dungeon': [('/play/slay-the-web/', 'Slay the Web'),
+    'shattered-pixel-dungeon': [('/play/loop/', 'Loop'),
                                 ('/play/rpg-games/', 'RPG & roguelike games'),
                                 ('/play/doom-clone/', 'Hell Corridor'),
                                 ('/play/micropolis/', 'MicropolisJS')],
@@ -630,6 +630,8 @@ def landing(g):
 <script src="/play/player.js" defer></script>
 <script src="/play/arcade-pwa.js" defer></script>
 <script src="/play/arcade-events.js" defer></script>
+<script src="/play/arcade-quests.js" defer></script>
+<script src="/play/arcade-plus.js" defer></script>
 </body>
 </html>
 '''
@@ -657,7 +659,7 @@ def play(g):
 <link rel="canonical" href="{url}">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/play/{slug}/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{g['og_title']}">
 <meta property="og:description" content="{g['og_desc']}">
@@ -706,6 +708,9 @@ def play(g):
 <script src="/play/arcade-events.js" defer></script>
 <script src="/play/bridge.js" defer></script>
 <script src="/play/hosted-auto.js" defer></script>
+<script src="/play/arcade-quests.js" defer></script>
+<script src="/play/arcade-plus.js" defer></script>
+<script src="/play/arcade-game-hooks.js" defer></script>
 <script>
 (function(){{
   /* Arabic page: the game opens in Arabic too. */

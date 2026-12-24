@@ -1,0 +1,38 @@
+{
+ "name": "Skyline Flight — MD Nexa Arcade",
+ "short_name": "Skyline Flight",
+ "description": "An open-source flight simulator we build and host here: ten gates through a mountain pass, a real flight model, and runway 27 at the end.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/skyline/",
+ "start_url": "/play/skyline/play/",
+ "scope": "/play/skyline/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

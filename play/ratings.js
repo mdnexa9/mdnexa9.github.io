@@ -43,6 +43,7 @@
     name: 'اسمك', post: 'انشر النتيجة', needRound: 'العب جولة أولًا.', posting: 'جارٍ النشر…',
     posted: 'نُشرت — ترتيبك #{n} على اللوحة المشتركة.',
     savedScore: 'حُفظت على جهازك — تُنشر عند عودة الاتصال.',
+    rejectedScore: 'لم تُقبل النتيجة — لم تُنشر.',
     emptyBoard: 'لا أحد نشر نتيجة بعد — كن أول اسم على اللوحة.',
     sharedBoard: 'لوحة مشتركة — كل اللاعبين على MD Nexa، وتتحدث مباشرة.',
     localBoard: 'دون اتصال: نعرض النتائج المحفوظة على هذا الجهاز.',
@@ -58,6 +59,7 @@
     name: 'Your name', post: 'Post score', needRound: 'Play a round first.', posting: 'Posting…',
     posted: 'Posted — you are #{n} on the shared board.',
     savedScore: 'Saved on this device — it posts when you are back online.',
+    rejectedScore: 'Score not accepted — not posted.',
     emptyBoard: 'Nobody has posted a run yet — be the first on the board.',
     sharedBoard: 'Shared board — every player on MD Nexa, updated live.',
     localBoard: 'Offline: showing the runs saved on this device.',
@@ -113,7 +115,11 @@
     if (body) init.body = JSON.stringify(body);
     return fetch(API + path, init).then(function (r) {
       if (timer) clearTimeout(timer);
-      if (!r.ok) throw new Error(r.status);
+      if (!r.ok) {
+        var err = new Error(r.status);
+        err.status = r.status;
+        throw err;
+      }
       return r.json();
     }).then(function (j) {
       if (!j || j.ok === false) throw new Error('api');
@@ -140,6 +146,17 @@
       .then(function (j) { return { shared: true, scores: j.scores || [] }; })
       .catch(function () { return { shared: false, scores: board(slug).slice(0, limit) }; });
   }
+  /* Every accepted score comes through here or the offline queue below:
+     bridge.js, hosted-auto.js, the Post button and share-score.js all call
+     MDN.postScore. One game_score event therefore matches one score on the
+     shared board. Rejected and not-yet-posted scores send nothing. */
+  function trackScore(slug, score) {
+    try {
+      if (window.MDNAnalytics && typeof window.MDNAnalytics.event === 'function') {
+        window.MDNAnalytics.event('game_score', { slug: slug, score: Math.round(Number(score) || 0) });
+      }
+    } catch (e) {}
+  }
   function postScore(slug, score, nameIn) {
     var row = { name: (nameIn || '').slice(0, 14) || 'Player', score: Math.round(score) };
     /* One points currency for the whole arcade: the raw score is only ever
@@ -148,8 +165,16 @@
     var rows = board(slug); rows.push(row); saveBoard(slug, rows);
     var local = rows.indexOf(row) + 1;
     return api('/api/score', { slug: slug, voter: voter(), score: row.score, name: row.name })
-      .then(function (j) { return { shared: true, rank: j.rank || local, scores: j.scores || [], name: j.name || row.name }; })
-      .catch(function () {
+      .then(function (j) {
+        trackScore(slug, row.score);
+        return { shared: true, rank: j.rank || local, scores: j.scores || [], name: j.name || row.name };
+      })
+      .catch(function (e) {
+        // A score the API refused (above the game cap, unusual, bad input)
+        // will be refused again: do not queue it for endless retries.
+        if (e && Number(e.status) === 400) {
+          return { shared: false, rejected: true, rank: 0, scores: rows.slice(0, 10), name: row.name };
+        }
         var q = pending(PEND_SCORE);
         q.push({ id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), slug: slug, score: row.score, name: row.name });
         savePending(PEND_SCORE, q);
@@ -250,11 +275,15 @@
     pending(PEND_SCORE).forEach(function (x) {
       if (!x || !x.slug || !x.score) return;
       api('/api/score', { slug: x.slug, voter: voter(), score: x.score, name: x.name || 'Player' }).then(function (j) {
+        trackScore(x.slug, x.score);
         dropPending(PEND_SCORE, function (y) { return y.id === x.id; });
         if (j && j.name) rememberName(j.name);
         var b = document.querySelector('[data-scores="' + x.slug + '"]');
         if (b && b._mdnReload && j && j.scores) b._mdnReload(j.scores);
-      }).catch(function () {});
+      }).catch(function (e) {
+        // Queued score refused for good: drop it instead of retrying for ever.
+        if (e && Number(e.status) === 400) dropPending(PEND_SCORE, function (y) { return y.id === x.id; });
+      });
     });
   }
 
@@ -453,7 +482,7 @@
           input.value = r.name;
         }
         msg.className = 'msg';
-        msg.textContent = r.shared ? S.posted.replace('{n}', r.rank) : S.savedScore;
+        msg.textContent = r.shared ? S.posted.replace('{n}', r.rank) : (r.rejected ? S.rejectedScore : S.savedScore);
         var b = document.querySelector('[data-scores="' + slug + '"]');
         if (b && b._mdnReload) b._mdnReload(r.scores);
       });

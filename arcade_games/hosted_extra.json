@@ -363,10 +363,10 @@
    "Shooter"
   ],
   "title": "ECHO",
-  "meta_title": "ECHO - free 3D sonar horror game in the browser | MD Nexa",
-  "desc": "ECHO is a free first-person horror game in a pitch-black maze. You only see what your sonar ping reveals, but every ping and every shot tells the monsters where you are. Clear the lair, open the exit, escape deeper. Desktop and phone, no install.",
-  "og_title": "ECHO - ping to see, shoot to kill, do not be heard",
-  "og_desc": "A 3D horror maze that answers your echo. Made by MD Nexa, free in the browser.",
+  "meta_title": "ECHO — Free 3D Sonar Horror Game in Your Browser | MD Nexa",
+  "desc": "Play ECHO free: a 3D first-person horror maze where sonar pings reveal walls and every sound alerts monsters. Clear the lair, escape deeper. No install.",
+  "og_title": "ECHO — Free 3D Sonar Horror Game in Your Browser",
+  "og_desc": "Play ECHO free: a 3D first-person horror maze where sonar pings reveal walls and every sound alerts monsters. Clear the lair, escape deeper. No install.",
   "kicker": "Horror - first person - keyboard, mouse or touch",
   "tagline": "The dark is not empty. Send out one ping, look at what comes back, and remember that the creatures heard it too.",
   "about": "ECHO is a first-person horror game played almost entirely in the dark. The maze gives you no light at all: a sonar ping runs down the corridors and lights the walls for a moment, then the black comes back. Everything you know about the level arrives that way, in pieces, and every ping is a loud noise that the creatures in the lair can hear.\n\nEach lair has its own shape and its own palette: an abandoned pool, a hospital ward, a chapel. Kill everything inside it and the exit opens; walk through and the next depth is harder, with more creatures and, every third level, a boss with horns and five eyes. You have three lives, a green crate gives one back, and a thrown decoy pulls the hunt away from you when a corridor is full. The game is our own code: the walls are cast by hand on a canvas, the creatures are drawn in place, and the voices come from the browser audio engine, so nothing loads from another server.",
@@ -909,8 +909,8 @@
     "Rubber Grab"
    ],
    [
-    "/play/orbit-hook/",
-    "Orbit Hook"
+    "/play/one-shot/",
+    "One Shot"
    ],
    [
     "/play/level-liar/",
@@ -1329,6 +1329,246 @@
    [
     "/play/riftjump/",
     "Riftjump"
+   ]
+  ]
+ },
+ {
+  "slug": "bolt-master",
+  "ld_genre": [
+   "Puzzle",
+   "Casual"
+  ],
+  "title": "MD Bolt Master",
+  "meta_title": "MD Bolt Master — Free Colour Sort Puzzle Game | MD Nexa",
+  "desc": "Play MD Bolt Master free: move nuts between bolts, gather every colour in its own column and solve over 100 levels. Daily challenge, no download.",
+  "og_title": "MD Bolt Master — sort the colours, untangle the bolts",
+  "og_desc": "A colour-sorting bolt puzzle from MD Nexa. Free in the browser, on phone and desktop.",
+  "kicker": "Puzzle - colour sort - tap or touch",
+  "tagline": "Every bolt carries one colour, and every nut has a home. Move them one at a time, plan ahead, and never let a board lock up.",
+  "about": "MD Bolt Master is a colour-sorting puzzle played on a board of bolts and nuts. Nuts sit stacked on bolts in mixed colours, and the goal is simple: every bolt should end up holding nuts of one colour only. A move takes the top nut from one bolt and places it on another bolt that still has room, whatever colour sits underneath. Empty bolts are your breathing space, so the order of moves matters more than the number of them.\n\nThe game starts with a few colours and adds more as you go, with bolts that hold five or six nuts, and obstacles that change the plan: face-down mystery nuts that turn over when touched, bolts that stay locked until one colour is finished, and timed locks that open after a set number of moves. A daily challenge gives every player the same board, stars from each solve pay for hints, coins buy an extra bolt, a shuffle or a level skip, and new board themes open as you play. Undo and Restart make it safe to try a new line. It is our own code, runs in the browser on phone and desktop, and keeps your progress on this device.",
+  "meta": [
+   "Puzzle",
+   "1 player",
+   "100+ levels",
+   "Tap or touch"
+  ],
+  "accent": "#ffb454",
+  "accent2": "#2b2140",
+  "controls": "Tap a bolt to pick up its top nut, then tap another bolt to move it there; Undo, Restart, Hint and Shuffle are on the game screen",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/bolt-master/",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A colour-sorting bolt puzzle: move nuts between bolts until every colour sits in its own column, across 100+ levels with mystery nuts, locks and a daily challenge.",
+  "howto": [
+   "<b>Pick up the top nut.</b> Tap a bolt to lift the top nut from its stack, then tap another bolt with free space to place it. Any bolt with room will take it.",
+   "<b>Sort one colour at a time.</b> Finish a colour on one bolt to clear a nut from the board. Once a colour is complete, its bolt is done.",
+   "<b>Leave room to work.</b> Empty bolts are your spare space. Empty one bolt early so you always have somewhere to put the next nut.",
+   "<b>Use the tools when you are stuck.</b> Undo steps back a move, Restart rebuilds the board, Hint shows a safe move, and Shuffle mixes the nuts when the board locks up."
+  ],
+  "tips": [
+   "Before moving, look at the nut under the one you want. A move that exposes a useful colour is often better than one that fills an empty bolt.",
+   "Mystery nuts turn face up when you tap them; reveal them early so they do not surprise your last free bolt.",
+   "A locked bolt opens when you finish one colour. Leave a nearly finished colour ready before you start on the locked part.",
+   "Stars are saved as you solve boards and can be spent on hints; the daily challenge pays extra coins and keeps your streak alive."
+  ],
+  "faq": [
+   [
+    "Is MD Bolt Master free?",
+    "Yes. It is our own game, free in the browser, with no account, install or paid level."
+   ],
+   [
+    "How many levels are there?",
+    "There are more than 100 levels, each generated from a solved board so it always has a solution. New colours, larger bolts and mystery, locked and timed bolts appear as you go."
+   ],
+   [
+    "Can I play on a phone?",
+    "Yes. Tap a bolt, then tap the bolt you want to move the nut to. The board fits a phone screen and works in portrait."
+   ],
+   [
+    "Does my progress save?",
+    "Your unlocked levels, stars, coins and settings are kept in this browser. Clearing site data resets them."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo-blocks/",
+    "ECHO: Blocks"
+   ],
+   [
+    "/play/md-darkflow/",
+    "MD Darkflow"
+   ],
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/one-shot/",
+    "One Shot"
+   ]
+  ]
+ },
+ {
+  "slug": "one-shot",
+  "ld_genre": [
+   "Shooter",
+   "Puzzle"
+  ],
+  "title": "One Shot",
+  "meta_title": "One Shot — Free Ricochet Puzzle Shooter | MD Nexa",
+  "desc": "Play One Shot free: drag to aim, bounce arrows off walls and clear every monster in the forest with a few shots. 20 rooms, daily challenge, no download.",
+  "og_title": "One Shot — drag, bounce, and make every arrow count",
+  "og_desc": "A ricochet puzzle shooter in the forest. Made by MD Nexa, free in the browser.",
+  "kicker": "Shooter - ricochet puzzle - drag or touch",
+  "tagline": "A handful of arrows, a forest full of monsters, and walls that work for you. Aim, bounce, and make every shot count.",
+  "about": "One Shot is a ricochet puzzle shooter set in a forest clearing. Each room puts your archer in the middle, monsters around the walls and obstacles between them, and only a few arrows in your quiver. Drag toward a target and release to shoot; the arrow flies straight, bounces off the edges and obstacles, and hits the first monster in its path. Since shots are limited, the puzzle is choosing a line that catches two or three monsters with one arrow.\n\nAfter every cleared room you pick one of three upgrades such as extra bounces, more ammo, a longer aim line or a bigger arrow, and coins you earn in the rooms can be spent in the shop on an extra heart or one more shot per room. Every fifth room is a boss with extra health, and the theme changes as you climb through the sunny forest, burning desert, frozen valley and night forest. There is a daily challenge with the same rooms for every player, a run of 20 rooms to finish, and local saves for your best score. It is our own code, works in the browser on phone and desktop, and nothing is loaded from another server.",
+  "meta": [
+   "Shooter",
+   "1 player",
+   "20 rooms",
+   "Drag or touch"
+  ],
+  "accent": "#9be15d",
+  "accent2": "#1f2e1a",
+  "controls": "Drag toward a monster and release to shoot; tap the top-left corner to mute and the top-right corner to pause",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/one-shot/",
+  "category": "shooter",
+  "score": 4.9,
+  "blurb": "A ricochet puzzle shooter in the forest: drag to aim, bounce arrows off the walls and clear every monster with a handful of shots.",
+  "howto": [
+   "<b>Aim and release.</b> Drag from the archer toward a monster and let go. The arrow flies straight and bounces off walls and obstacles.",
+   "<b>Use the walls.</b> Every arrow can bounce several times, so aim at a wall to reach a monster hiding behind a rock. Upgrades add even more bounces.",
+   "<b>Count your arrows.</b> You start each room with a few shots. Clear every monster before the quiver runs out; spare arrows become bonus points when the room is clear.",
+   "<b>Pick an upgrade.</b> After each room choose one of three cards. Between rooms you can also spend MD coins from goals and cleared rooms in the shop."
+  ],
+  "tips": [
+   "Look for a line with two bounces that passes through two monsters; one arrow that kills two saves a shot for the boss.",
+   "Shots that miss still use an arrow. Take a second to trace the aim line before you release.",
+   "Bosses appear every fifth room and take several hits. Keep an extra bounce or a bigger arrow for them.",
+   "The first arrow in a room counts for the goal 'Kill with your first shot'; aim carefully and the bonus coins are easy."
+  ],
+  "faq": [
+   [
+    "Is One Shot free?",
+    "Yes. It is our own game, free in the browser, with no account, no install and no ads inside the game."
+   ],
+   [
+    "How many rooms are there?",
+    "A run has 20 rooms with a boss every fifth room, and the theme changes every five rooms. There is also a daily challenge with the same rooms for every player."
+   ],
+   [
+    "How do I aim?",
+    "Drag toward where you want the arrow to go and release. On a computer use the mouse, on a phone use your finger; the arrow bounces off walls and obstacles."
+   ],
+   [
+    "Can I pause or mute the sound?",
+    "Yes. While playing, tap the top-left corner of the screen to mute and the top-right corner to pause or resume."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/md-darkflow/",
+    "MD Darkflow"
+   ],
+   [
+    "/play/echo-blocks/",
+    "ECHO: Blocks"
+   ],
+   [
+    "/play/bolt-master/",
+    "MD Bolt Master"
+   ]
+  ]
+ },
+ {
+  "slug": "loop",
+  "ld_genre": [
+   "Puzzle",
+   "Adventure"
+  ],
+  "title": "Loop",
+  "meta_title": "Loop — Free 3D Temple Echo Puzzle Game | MD Nexa",
+  "desc": "Play Loop free: record a run, leave an echo to hold the rune plates and open stone doors in a 3D temple full of traps. No download, works on phones.",
+  "og_title": "Loop — record a run, leave an echo, escape the temple",
+  "og_desc": "A 3D temple puzzle where your past runs hold the plates and open the doors. Made by MD Nexa.",
+  "kicker": "Puzzle - 3D temple - drag, WASD or arrows",
+  "tagline": "The temple remembers every step you take. Record a run, leave an echo behind, and let your past self hold the door while you walk through.",
+  "about": "Loop is a 3D puzzle game set in a temple that winds deeper than it looks. Every room has a rune plate that opens a stone door, but the plates only stay pressed while someone stands on them. Your explorer cannot be in two places at once, so you record a run across the room, commit it, and an echo repeats that run while you take a different path. Make as many echoes as you need, and use them to hold several plates at once.\n\nThe temple adds a new danger as you go deeper: fire wisps, lasers, spikes, fans and vanishing floors all send you back to the start of the run. The temple changes its rooms as you climb, and each level asks for a slightly longer plan. Record and undo an echo, retry a run with R, switch auto-echo on or off, and share your result when a room is cleared. It is our own code, rendered in 3D in the browser on phone and desktop, with nothing loaded from another server.",
+  "meta": [
+   "Puzzle",
+   "1 player",
+   "3D temple",
+   "Drag or keyboard"
+  ],
+  "accent": "#f4c15a",
+  "accent2": "#2b2140",
+  "controls": "Drag anywhere to move, or use WASD / arrow keys; Space presses Echo, R retries the run, Z undoes the last echo",
+  "own_tag": "Made by MD Nexa",
+  "author": "MD Nexa",
+  "license": "MD Nexa",
+  "repo": "https://mdnexa.online/play/loop/",
+  "category": "puzzle",
+  "score": 4.9,
+  "blurb": "A 3D temple puzzle: record a run, leave an echo to hold the rune plates, and slip through the stone doors before the traps reset.",
+  "howto": [
+   "<b>Move through the temple.</b> Drag anywhere on the screen to walk, or use WASD or the arrow keys on a computer. The camera follows the corridors as you turn.",
+   "<b>Record a run, then commit it.</b> A glowing rune plate opens a door only while someone stands on it. Stand still on a plate for a moment to leave an echo there, or press the Echo button to commit your current run.",
+   "<b>Let the echo do the holding.</b> Once committed, your echo repeats the path you took and stays on the plate, keeping the stone door open while you walk through.",
+   "<b>Watch the traps.</b> Fire wisps, lasers, spikes, fans and vanishing floors send you back to the start of the run. Retry with R, undo your last echo with Z, and make as many echoes as you need."
+  ],
+  "tips": [
+   "Plan the full route before you record. An echo copies your exact run, so a neat straight line leaves more room for the next one.",
+   "If a room has several plates, make one short echo for the near plate and keep your own path free for the far one.",
+   "Vanishing floors only hold for a moment. Walk across them without stopping unless you want the floor to fall behind you.",
+   "Auto-echo commits a run for you when you stand still on a glowing plate. Turn it off in the bottom bar when a room needs exact timing."
+  ],
+  "faq": [
+   [
+    "Is Loop free?",
+    "Yes. It is our own game, free in the browser, with no account, install or paid level."
+   ],
+   [
+    "How do the echoes work?",
+    "You record a run and commit it; the echo repeats that run, standing on rune plates so the stone doors stay open. You can make as many echoes as you like and undo one with Z."
+   ],
+   [
+    "What are the rune plates for?",
+    "A glowing plate opens a stone door while someone stands on it. An echo holding the plate keeps the door open for you."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Drag anywhere on the screen to move, or use the on-screen Echo button. The game suggests landscape on a phone and runs on a computer with WASD or the arrow keys."
+   ]
+  ],
+  "own": true,
+  "related": [
+   [
+    "/play/echo-cosmos/",
+    "ECHO: Cosmos"
+   ],
+   [
+    "/play/md-darkflow/",
+    "MD Darkflow"
+   ],
+   [
+    "/play/one-shot/",
+    "One Shot"
+   ],
+   [
+    "/play/bolt-master/",
+    "MD Bolt Master"
    ]
   ]
  }

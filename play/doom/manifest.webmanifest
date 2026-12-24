@@ -1,0 +1,38 @@
+{
+ "name": "Freedoom — MD Nexa Arcade",
+ "short_name": "Freedoom",
+ "description": "The free, open-source shooter we host here: Freedoom's own levels and art on a GPL source port, at full speed in the browser. One marine, one shotg…",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/doom/",
+ "start_url": "/play/doom/play/",
+ "scope": "/play/doom/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

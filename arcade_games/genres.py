@@ -145,11 +145,11 @@ INTRO = {
         "لعبة تسلّل واحدة: «غلووم» من الأعلى، وفكرتها كلها أن ضوء الفانوس يتوقف عند الجدران ويضيق في "
         "الظل. أنت لست أسرع من الحرّاس، فتتحرك حين يكون الضوء في مكان آخر — أي أنها لغز بمعطف تسلّل."),
     "cards": (
-        "Five card games, and Vellum is the deckbuilder with nine fights against ink, three energy a turn and one "
-        "new card after every win. It is the closest thing here to a board game you would play on a table, "
-        "and the run is short enough to finish in a lunch break.",
-        "خمس ألعاب بطاقات، وأبرزها «فيلوم»: بناء مجموعة بتسع معارك ضد الحبر، وثلاث طاقات في الدور، وبطاقة جديدة "
-        "بعد كل فوز. هي أقرب ما هنا إلى لعبة طاولة تلعبها على مائدة، والجولة قصيرة تنتهي في استراحة غداء."),
+        "Two card games: Klondike Solitaire and Mahjong Solitaire for a quiet break. One is a table classic, "
+        "one is a tile-matching puzzle. Both are one-player, both save your progress, and neither needs an "
+        "account or an install.",
+        "لعبتا بطاقات: سوليتير كلوندايك وماهجونج سوليتير لاستراحة هادئة. الأولى لعبة طاولة كلاسيكية، "
+        "والثانية لغز مطابقة بلاطات. كلتاهما للاعب واحد، وتحفظان تقدمك، ولا تحتاجان حسابًا أو تثبيتًا."),
     "match3": (
         "Two match-3 games, and Prismfall does real cascades — six levels, burst gems, and prisms that clear a "
         "whole colour. If you have played a thousand of these, the cascades are the reason to try this one.",
@@ -206,13 +206,13 @@ FAQ = {
     "action": ("Which action game should I start with?",
                "Start with Neon Runner if you have two minutes, or Sky Isles if you want to walk around a 3D world instead of reacting."),
     "puzzle": ("Which puzzle game is best for a short break?",
-               "2048 and Neon Stack are the two-minute ones; Hexapipes and Memory Grid are the ones to sit with."),
+               "2048 and Neon Stack are the two-minute ones; Hexapipes and ECHO: Blocks are the ones to sit with."),
     "racing": ("Which racing game is the easiest to pick up?",
                "Outrun Racer: pick a car, arrow keys, no tuning. Rainline and Turbo Drift are the next step up."),
     "strategy": ("Do the strategy games need a long session?",
                "No. Cinderwatch and Node Nine are wave-based and save between waves; Little City and Voxelcraft are the open-ended ones."),
     "shooter": ("Can I play the shooters on a phone?",
-               "Yes — all six have touch controls. Aircraft War and Ring Battle are the two built around a thumb."),
+               "Yes — all of them have touch controls. Aircraft War and Ring Battle are the two built around a thumb."),
     "rpg": ("How long is an RPG run here?",
                "Sunforge and Gauntlet are built for one sitting, roughly twenty to forty minutes; The Lost Storm is the longest."),
     "platformer": ("Which platform game is the hardest?",
@@ -225,8 +225,8 @@ FAQ = {
                "No. Four lanes work with keys D F J K or with four taps on a phone, and there is an audio offset setting."),
     "stealth": ("Is Gloam turn-based?",
                "No, it is real-time, but the guards follow light and sound, so it plays like a slow puzzle."),
-    "cards": ("How long is a Vellum run?",
-               "Nine fights, about fifteen to twenty minutes, and your deck is saved between runs."),
+    "cards": ("Which card game should I start with?",
+               "Start with Klondike Solitaire for a quiet classic; choose Mahjong Solitaire when you want a tile-matching puzzle instead."),
     "match3": ("What makes Prismfall different from other match-3 games?",
                "Real cascades and prisms that clear an entire colour, across six hand-built levels rather than endless levels."),
     "trivia": ("When do the Trivault questions change?",
@@ -249,13 +249,13 @@ FAQ_AR = {
     "action": ("بأي لعبة أكشن أبدأ؟",
                "ابدأ بعدّاء النيون إن كان عندك دقيقتان، أو جزر السماء إن أردت التجول في عالم ثلاثي الأبعاد بدل ردة الفعل."),
     "puzzle": ("أي لعبة ألغاز مناسبة لاستراحة قصيرة؟",
-               "2048 والمكدّس النيون هما لعبتا الدقيقتين، أما الأنابيب السداسية وشبكة الذاكرة فتحتاجان جلسة أطول."),
+               "2048 والمكدّس النيون هما لعبتا الدقيقتين، أما الأنابيب السداسية وإيكو: المكعبات فتحتاجان جلسة أطول."),
     "racing": ("أي لعبة سباق أسهل للبداية؟",
                "«سباق الطريق»: اختر سيارة وأسهم فقط، وبعدها «دريفت تيربو» و«خط المطر»."),
     "strategy": ("هل تحتاج الألعاب الاستراتيجية جلسة طويلة؟",
                "لا. حراسة الجمر والعقدة التاسعة موجات وتحفظ بينها، أما المدينة الصغيرة وفوكسل كرافت فمفتوحتان."),
     "shooter": ("هل تعمل ألعاب التصويب على الهاتف؟",
-               "نعم، الستة فيها تحكم لمسي. حرب الجو ومعركة الحلبة هما المصممتان للإبهام."),
+               "نعم، كلها فيها تحكم لمسي. حرب الجو ومعركة الحلبة هما المصممتان للإبهام."),
     "rpg": ("كم تستغرق جولة تقمّص الأدوار؟",
                "صن فورج والغانتليت لجلسة واحدة، من عشرين إلى أربعين دقيقة، والعاصفة التائهة أطولها."),
     "platformer": ("أي لعبة منصات هي الأصعب؟",
@@ -268,8 +268,8 @@ FAQ_AR = {
                "لا. المسارات الأربعة تعمل بالحروف D F J K أو بأربع نقرات على الهاتف، وفيه إعداد إزاحة للصوت."),
     "stealth": ("هل غلووم لعبة أدوار؟",
                "لا، هي لحظية، لكن الحرّاس يتبعون الضوء والصوت، فتُلعب كلغز بطيء."),
-    "cards": ("كم تستغرق جولة فيلوم؟",
-               "تسع معارك، من خمس عشرة إلى عشرين دقيقة، ومجموعتك محفوظة بين الجولات."),
+    "cards": ("بأي لعبة بطاقات أبدأ؟",
+               "ابدأ بسوليتير كلوندايك للكلاسيكية الهادئة، واختر ماهجونج سوليتير إن أردت لغز مطابقة البلاطات."),
     "match3": ("ما الذي يميّز بريزمفول عن بقية ألعاب المطابقة؟",
                "سقوط حقيقي ومناشير تمسح لونًا كاملًا، في ستة مستويات مصممة يدويًا لا مستويات لا نهائية."),
     "trivia": ("متى تتغير أسئلة تريفولت؟",

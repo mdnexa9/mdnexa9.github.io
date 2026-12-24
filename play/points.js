@@ -126,6 +126,11 @@
     return out;
   }
 
+  function fireBadges(list, slug) {
+    if (!list || !list.length) return;
+    try { document.dispatchEvent(new CustomEvent('mdn:badge', { detail: { badges: list, slug: slug || '' } })); } catch (e) {}
+  }
+
   function stats() {
     var d = read();
     var lvl = levelOf(d.total);
@@ -189,6 +194,7 @@
     write(d);
     boot();
     var lvl = levelOf(d.total);
+    fireBadges(freshBadges, slug);
     if (gain > 0) fx({ xp: gain, leveledUp: lvl > levelOf(before), level: lvl, newBadges: freshBadges });
     return {
       xp: gain, total: d.total, level: lvl, rank: rankOf(lvl),
@@ -215,6 +221,7 @@
     write(d);
     boot();
     var lvl = levelOf(d.total);
+    fireBadges(freshBadges, slug);
     if (gain > 0) fx({ xp: gain, leveledUp: lvl > levelOf(before), level: lvl, newBadges: freshBadges, play: true });
     return { xp: gain, total: d.total, level: lvl, rank: rankOf(lvl), streak: streakDays(d), newBadges: freshBadges };
   }

@@ -42,12 +42,12 @@ ENTRY = {
     "slug": "echo",
     "ld_genre": ["Horror", "Stealth", "Shooter"],
     "title": "ECHO",
-    "meta_title": "ECHO - free 3D sonar horror game in the browser | MD Nexa",
-    "desc": ("ECHO is a free first-person horror game in a pitch-black maze. You only see what "
-             "your sonar ping reveals, but every ping and every shot tells the monsters where you "
-             "are. Clear the lair, open the exit, escape deeper. Desktop and phone, no install."),
-    "og_title": "ECHO - ping to see, shoot to kill, do not be heard",
-    "og_desc": "A 3D horror maze that answers your echo. Made by MD Nexa, free in the browser.",
+    "meta_title": "ECHO — Free 3D Sonar Horror Game in Your Browser | MD Nexa",
+    "desc": ("Play ECHO free: a 3D first-person horror maze where sonar pings reveal walls and "
+             "every sound alerts monsters. Clear the lair, escape deeper. No install."),
+    "og_title": "ECHO — Free 3D Sonar Horror Game in Your Browser",
+    "og_desc": ("Play ECHO free: a 3D first-person horror maze where sonar pings reveal walls and "
+                "every sound alerts monsters. Clear the lair, escape deeper. No install."),
     "kicker": "Horror - first person - keyboard, mouse or touch",
     "tagline": ("The dark is not empty. Send out one ping, look at what comes back, and remember "
                 "that the creatures heard it too."),

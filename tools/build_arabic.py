@@ -61,6 +61,9 @@ AR_ALIAS = {
     "md-corpses": "مد كوربسس الجثث تسلق بئر قفز",
     "md-darkflow": "مد دارك فلو دارك فلو الأسهم سهام سهم ألغاز أسهم",
     "flip-rush": "فلب رش فليب راش قلب الجاذبية جري لا نهائي سقف أرض",
+    "one-shot": "ون شوت ونشوت طلقة واحدة ارتداد سهم قوس وحوش الغابة تصويب",
+    "loop": "لوب حلقة التكرار صدى المعبد ألغاز ثلاثية الأبعاد",
+    "bolt-master": "بولت ماستر مد بولت ماستر صواميل براغي مسامير ترتيب الألوان فرز",
 }
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic',"
@@ -687,6 +690,8 @@ render();}})();
 <script src="/play/reviews.js?v={JS_V}" defer></script>
 <script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>
+<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
+<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
 </body>
 </html>"""
 
@@ -818,6 +823,8 @@ def game_page(g, rows):
 <script src="/play/reviews.js?v={JS_V}" defer></script>
 <script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
 <script src="/play/arcade-events.js?v={JS_V}" defer></script>
+<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
+<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
 </body>
 </html>"""
 

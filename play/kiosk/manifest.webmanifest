@@ -1,0 +1,38 @@
+{
+ "name": "Kiosk — MD Nexa Arcade",
+ "short_name": "Kiosk",
+ "description": "A three-minute shop tycoon: serve the queue before it loses patience, then spend the tips on tills, a menu, a barista and a sign.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/kiosk/",
+ "start_url": "/play/kiosk/play/",
+ "scope": "/play/kiosk/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

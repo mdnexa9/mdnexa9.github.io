@@ -1,0 +1,38 @@
+{
+ "name": "ECHO: Cosmos — MD Nexa Arcade",
+ "short_name": "ECHO: Cosmos",
+ "description": "A planet-merging puzzle in a glass jar: drop worlds, merge twins and grow them all the way to the Sun without crossing the line.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/echo-cosmos/",
+ "start_url": "/play/echo-cosmos/play/",
+ "scope": "/play/echo-cosmos/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

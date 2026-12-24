@@ -1,0 +1,38 @@
+{
+ "name": "Tiny Planet — MD Nexa Arcade",
+ "short_name": "Tiny Planet",
+ "description": "A 3D endless runner on a tiny world that spins under your feet: hop ridges, dodge spikes and collect crystals to charge a shield.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/tiny-planet/",
+ "start_url": "/play/tiny-planet/play/",
+ "scope": "/play/tiny-planet/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

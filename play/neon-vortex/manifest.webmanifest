@@ -1,0 +1,38 @@
+{
+ "name": "Neon Vortex — MD Nexa Arcade",
+ "short_name": "Neon Vortex",
+ "description": "Our 3D tunnel runner: spin around the inside of a neon tube, thread the gaps, catch orbs and keep the speed climbing.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/neon-vortex/",
+ "start_url": "/play/neon-vortex/play/",
+ "scope": "/play/neon-vortex/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

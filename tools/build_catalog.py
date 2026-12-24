@@ -24,7 +24,8 @@ BASE = "https://mdnexa.online"
 # here as well so play/games.json — which the index and the Arabic build read —
 # never lists a game that has no page any more.
 RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree', 'night-circuit',
-           'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands'}
+           'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
+           'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web'}
 
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),
@@ -89,6 +90,9 @@ ALIASES = {
     "md-corpses": "md corpses corpses climb vertical one finger jump bones well",
     "md-darkflow": "md darkflow darkflow sihem siham sahm arrows arrow escape neon puzzle 100 levels",
     "flip-rush": "flip rush fliprush gravity flip runner endless one tap ceiling floor zip",
+    "one-shot": "one shot oneshot ricochet shooter archer forest monsters bounce arrow puzzle",
+    "loop": "loop temple echo puzzle 3d rune plates stone doors traps",
+    "bolt-master": "md bolt master boltmaster bolt sort nuts screws colour color puzzle",
 }
 
 

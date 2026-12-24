@@ -1,0 +1,38 @@
+{
+ "name": "Hextris — MD Nexa Arcade",
+ "short_name": "Hextris",
+ "description": "Blocks fall from six directions onto a hexagon you rotate; match three of a colour and keep the six piles from reaching the centre.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/hextris/",
+ "start_url": "/play/hextris/play/",
+ "scope": "/play/hextris/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

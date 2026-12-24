@@ -1,0 +1,38 @@
+{
+ "name": "Antimatter Dimensions — MD Nexa Arcade",
+ "short_name": "Antimatter Di…",
+ "description": "One of the deepest idle games ever made: eight dimensions buying each other, then boosts, galaxies, infinity and reality resets.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/antimatter-dimensions/",
+ "start_url": "/play/antimatter-dimensions/play/",
+ "scope": "/play/antimatter-dimensions/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

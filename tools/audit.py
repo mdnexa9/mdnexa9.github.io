@@ -78,7 +78,7 @@ def main():
         return "noindex" in (p / "index.html").read_text(encoding="utf-8", errors="ignore")
 
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
-        if d in {"covers", "launch-kit", "leaderboard"} or d.endswith("-games"):
+        if d in {"covers", "launch-kit", "leaderboard", "me", "daily"} or d.endswith("-games"):
             continue
         if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
@@ -118,7 +118,7 @@ def main():
     import sys as _sys
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
-    static = {"leaderboard", "launch-kit", "covers"}
+    static = {"leaderboard", "launch-kit", "covers", "me", "daily"}
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]

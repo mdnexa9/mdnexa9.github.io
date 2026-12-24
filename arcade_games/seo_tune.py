@@ -19,57 +19,54 @@ applies it again, so nothing is lost on the next build.
 
 # slug -> (title, description) for English landing pages.
 EN = {
-    "slay-the-web": (
-        "Slay the Web — Play Free Online Deck-Building Game (No Download) | MD Nexa",
-        "Play Slay the Web free in your browser: pick a path on the dungeon map, fight monsters with cards and add a new card after every win. No download, no account."),
     "hole-city": (
-        "Hole City — Play the Free Swallow-the-City Game Online | MD Nexa",
-        "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and whole buildings. Grow wide, clear the block, no download."),
+        "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
+        "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
     "neon-runner": (
-        "Neon Runner — Play Free Online Endless Runner (No Download) | MD Nexa",
-        "Play Neon Runner free: a one-tap rooftop runner over a neon city. Double jump, dodge spikes and drones and beat your distance record on phone or desk."),
+        "Neon Runner — Free One-Tap Endless Runner Game | MD Nexa",
+        "Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download."),
     "vellum": (
-        "Vellum — Play a Free Deckbuilding Card Game Online (No Install) | MD Nexa",
-        "Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card of your choice after every win. No download."),
+        "Vellum — Play a Free Deck-Building Card Game | MD Nexa",
+        "Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card after every win. No download."),
     "hexapipes": (
-        "Pipeworks 3D (Hexapipes) — Play the Free 3D Pipe Puzzle Online | MD Nexa",
-        "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm pipe puzzle for phone and desktop."),
+        "Pipeworks 3D (Hexapipes) — Free 3D Pipe Puzzle | MD Nexa",
+        "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
     "sky-isles": (
-        "Sky Isles — Play a Free 3D Floating Islands Game Online | MD Nexa",
-        "Play Sky Isles free: explore nine pastel 3D islands above the clouds, cross rope bridges and find hidden jumps. Hosted open-source game, no download."),
+        "Sky Isles — Play Free 3D Floating Islands Game | MD Nexa",
+        "Explore nine pastel 3D islands above the clouds in Sky Isles, a free open-source browser game. Cross rope bridges, find hidden jumps, no download."),
     "kiosk": (
-        "Kiosk — Play the Free Shop Tycoon Game Online (No Download) | MD Nexa",
-        "Play Kiosk free: serve coffee, sandwiches and cake before the queue loses patience, then spend tips on upgrades. A quick shop tycoon in your browser."),
+        "Kiosk — Play a Free Shop Tycoon Game Online | MD Nexa",
+        "Run your own kiosk free in the browser: serve coffee, sandwiches and cake, keep the queue happy and spend tips on upgrades. No install, no account."),
     "night-ward": (
-        "Night Ward — Play a Free First-Person Horror Game Online | MD Nexa",
-        "Play Night Ward free: find four fuses in a dark ward, get the lift working and keep moving. A first-person horror game in your browser, no install."),
+        "Night Ward — Play a Free Browser Horror Game | MD Nexa",
+        "Play Night Ward free: search a dark ward for four fuses, restore the lift and keep moving. A first-person browser horror game with no install."),
     "skyline": (
-        "Skyline — Play a Free Flight Simulator Game in Your Browser | MD Nexa",
-        "Play Skyline free: fly a light plane through ten mountain gates, correct for crosswinds and land safely. An open-source flight sim, no download."),
+        "Skyline Flight — Play a Free Flight Simulator | MD Nexa",
+        "Fly a light plane through ten mountain gates, correct for crosswinds and land safely in Skyline Flight, a free open-source browser flight sim. No download."),
     "classic-pool": (
-        "Classic Pool — Play Free 8-Ball Billiards Online (No Download) | MD Nexa",
-        "Play Classic Pool free: real cue physics, spin and a computer opponent on a full 8-ball table. Runs in your browser on phone and desktop, no account."),
+        "Classic Pool — Free 8-Ball Pool in Your Browser | MD Nexa",
+        "Play Classic Pool free: an 8-ball table with real cue physics, spin and a computer opponent. Runs in your browser on phone and desktop, no download."),
     "solitaire": (
         "Solitaire — Play Free Klondike Card Game Online (No Download) | MD Nexa",
         "Play free Klondike solitaire with undo, hints, auto-play and a timer. Draw one card at a time in your browser on phone or desktop, no install, no account."),
     "baron": (
-        "Baron — Play a Free 3D Flying Game Online (Planes & Jets) | MD Nexa",
-        "Play Baron free: build a biplane, jet or glider in the hangar, take off, write a message in the sky and land safely. A cartoon 3D flying game, no download."),
+        "Baron — Free 3D Plane, Jet and Glider Flying Game | MD Nexa",
+        "Build a cartoon biplane, jet or glider, take off, draw a message in the sky and land in Baron, a free 3D browser flying game. No download."),
     "sunforge": (
-        "Sunforge (Sun Forge) — Play a Free Action RPG Online | MD Nexa",
-        "Play Sunforge (Sun Forge) free: pick a class, dive into a new dungeon every run and fight elite packs and bosses. An open-source action RPG in your browser."),
+        "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
+        "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
     "loststorm": (
-        "The Lost Storm — Play a Free Action RPG in Your Browser | MD Nexa",
-        "Play The Lost Storm free: click to move and fight, spend skill points and follow the story through a storm-swept world. No install and no account."),
+        "The Lost Storm — Play a Free Browser Action RPG | MD Nexa",
+        "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
     "shapez": (
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",
         "Play shapez free: mine shapes, cut, rotate, colour and merge them on conveyor belts until the hub gets what it asks for. No timer, no download."),
     "doom": (
-        "Freedoom / Doom — Play a Free FPS Online in Your Browser | MD Nexa",
-        "Play Freedoom free: a full first-person shooter with weapons, demons and levels running right in your browser. Keyboard on desktop, touch pad on phone."),
+        "Freedoom — Free Doom FPS Game in Your Browser | MD Nexa",
+        "Play Freedoom free: a free Doom-style FPS with weapons, demons and full levels in your browser. Keyboard on desktop, touch controls on phone. No install."),
     "kalima": (
-        "Kalima — Play the Free Arabic Word Game Online (لعبة كلمة) | MD Nexa",
-        "Play Kalima free: read the clue, pick Arabic letters one at a time and uncover the hidden word before six wrong guesses run out. No download, no account."),
+        "Kalima — Free Arabic Word Game (لعبة كلمة) | MD Nexa",
+        "Play Kalima free: an Arabic word guessing game. Read the clue, pick letters one at a time and find the word before six wrong guesses. No download."),
     "flip-rush": (
         "Flip Rush — Play a Free Gravity-Flip Runner Game Online | MD Nexa",
         "Play Flip Rush free: tap to flip gravity, run on the ceiling and the floor and zip past obstacles. A fast one-tap endless runner, no download."),
@@ -116,9 +113,6 @@ EN = {
 
 # slug -> (title, description) for Arabic landing pages.
 AR = {
-    "slay-the-web": (
-        "اسلاي ذا ويب — العب لعبة بطاقات مجانًا أونلاين بدون تحميل | MD Nexa",
-        "العب اسلاي ذا ويب مجانًا في المتصفح: اختر بابًا على الخريطة، قاتل الوحوش بالبطاقات، وأضف بطاقة جديدة بعد كل فوز. بدون تحميل أو حساب."),
     "hole-city": (
         "مدينة الثقب — العب لعبة ابتلاع المدينة مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب مدينة الثقب مجانًا: أنت ثقب في الشارع وثلاث دقائق لابتلاع الناس والسيارات والمباني. كبّر الثقب وأكمل الحيّ، بدون تحميل."),
@@ -179,6 +173,15 @@ AR = {
     "md-darkflow": (
         "MD Darkflow — العب لعبة أسهم وألغاز مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب MD Darkflow مجانًا: انقر الأسهم بالترتيب الصحيح للخروج من 100 مستوى نيون. لعبة أسهم ذكية ومريحة في المتصفح بدون تثبيت."),
+    "one-shot": (
+        "ون شوت One Shot — العب لعبة تصويب وألغاز مجانًا أونلاين بدون تحميل | MD Nexa",
+        "العب One Shot مجانًا: اسحب للتصويب وأطلق سهمًا يرتد من الجدران ليقضي على وحوش الغابة. عشرون غرفة وترقيات وتحدٍّ يومي بدون تثبيت."),
+    "loop": (
+        "لوب Loop — العب لعبة ألغاز المعبد ثلاثية الأبعاد مجانًا أونلاين | MD Nexa",
+        "العب Loop مجانًا: سجّل حركتك واترك صدًى يكررها ليحمل ألواح الرُّون ويفتح الأبواب الحجرية. ألغاز ثلاثية الأبعاد في المعبد بدون تحميل."),
+    "bolt-master": (
+        "MD بولت ماستر — العب لعبة ترتيب الصواميل والألوان مجانًا أونلاين | MD Nexa",
+        "العب MD Bolt Master مجانًا: انقل الصواميل بين البراغي حتى تجتمع كل قطعة لون في عمودها. أكثر من 100 مستوى وتحدٍّ يومي بدون تثبيت."),
     "rubber-grab": (
         "Rubber Grab — العب لعبة ألغاز الذراع المطاطية مجانًا أونلاين | MD Nexa",
         "العب Rubber Grab مجانًا: مدّ ذراعًا مطاطية عبر 100 غرفة، التقط المفتاح ووصل إلى الباب. لعبة ألغاز فيزيائية في المتصفح بدون تحميل."),
@@ -240,8 +243,9 @@ GENRES = {
     "tower-defence-games": {
         "en": ("Free Tower Defence Games Online — Play in Your Browser, No Download | MD Nexa",
                "Play free tower defence games in your browser: build towers, place traps and stop every wave. No download, no account, works on phone and desktop."),
-        "ar": ("ألعاب دفاع الأبراج مجانية أونلاين — العب في المتصفح بدون تحميل | MD Nexa",
-               "العب ألعاب دفاع الأبراج مجانية في المتصفح: ابنِ الأبراج، ضع الفخاخ وأوقف كل موجة. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
+        "ar": ("ألعاب دفاع الأبراج: 4 ألعاب مجانية بدون تحميل | MD Nexa",
+               "العب 4 ألعاب دفاع أبراج مجانية في المتصفح: ابنِ الأبراج وطوّرها وأوقف كل موجة. "
+               "بدون تثبيت أو حساب، على الجوال والكمبيوتر."),
     },
     "runner-games": {
         "en": ("Free Runner Games Online — Play Endless Runners in Your Browser | MD Nexa",
@@ -250,10 +254,10 @@ GENRES = {
                "العب ألعاب جري مجانية في المتصفح: جري لا نهائي بنقرة واحدة وقلب للجاذبية من تطوير MD Nexa. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
     },
     "card-games": {
-        "en": ("Free Card Games Online — Solitaire, Deckbuilders & More | MD Nexa",
-               "Play free card games in your browser: Klondike solitaire, Vellum and Slay the Web deckbuilders. No download, no account, phone and desktop."),
-        "ar": ("ألعاب بطاقات مجانية أونلاين — سوليتير وبناء المجموعة | MD Nexa",
-               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك، فيلوم واسلاي ذا ويب. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
+        "en": ("Free Card Games Online — Solitaire & Mahjong | MD Nexa",
+               "Play free card games in your browser: Klondike solitaire and Mahjong solitaire. No download, no account, phone and desktop."),
+        "ar": ("ألعاب بطاقات مجانية أونلاين — سوليتير وماهجونج | MD Nexa",
+               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك وماهجونج سوليتير. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
     },
     "horror-games": {
         "en": ("Free Horror Games Online — Play Scary Browser Games, No Download | MD Nexa",

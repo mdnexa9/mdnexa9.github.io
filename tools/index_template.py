@@ -12,7 +12,7 @@ TEMPLATE = r'''<!doctype html>
 <meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{total} Free Browser Games — Play Online, No Download | MD Nexa Arcade</title>
-<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence, tycoons, runners, an Arabic word game and more. No installs, no account, no ads inside the game — on phone or desktop. Every game has its own page, guide and weekly leaderboard.">
+<meta name="description" content="{total} free browser games you can play right now: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.">
 <meta name="keywords" content="free browser games, play games online, no download games, HTML5 games, mobile browser games, arcade games, racing games, puzzle games, shooting games, tower defence, tycoon games, Arabic word game, MD Nexa">
 <link rel="canonical" href="https://mdnexa.online/play/">
 <link rel="alternate" hreflang="en" href="https://mdnexa.online/play/">
@@ -91,7 +91,7 @@ TEMPLATE = r'''<!doctype html>
 <p class="note"><b>How this arcade works.</b> Every game here is served from this site — our own studio games and open-source games, each one credited with its licence — so there is nothing to install, no account, and nothing that can lead you off the site. Each game carries an <b>MD Nexa score</b> from our own play tests, and your 1–5 star rating joins it: the leaders blend both, so a single vote cannot lift a game on its own. Best scores stay on your device and join the shared weekly board when you post them. Tap ♥ to keep a game in <b>My list</b>; games you open appear under <b>Continue playing</b>.</p>
 
 <footer>
-  Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa">Google Play</a>.
+  Made by <a href="/">MD Nexa</a> · <a href="/play/leaderboard/">weekly leaderboard</a> · all our apps on <a href="/products/">one page</a> · free apps on <a href="https://play.google.com/store/apps/developer?id=MD+Nexa" rel="noopener">Google Play</a>.
 </footer>
 </main>
 <script id="arcade-data" type="application/json">{data}</script>
@@ -101,6 +101,8 @@ TEMPLATE = r'''<!doctype html>
 <script src="/play/reviews.js?v={js_v}" defer></script>
 <script src="/play/arcade-pwa.js?v={js_v}" defer></script>
 <script src="/play/arcade-events.js?v={js_v}" defer></script>
+<script src="/play/arcade-quests.js?v={js_v}" defer></script>
+<script src="/play/arcade-plus.js?v={js_v}" defer></script>
 <script>
 (function(){{
 var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),groups=[].slice.call(document.querySelectorAll('.group')),parts=[].slice.call(document.querySelectorAll('.part')),empty=document.getElementById('empty'),count=document.getElementById('count'),chips=[].slice.call(document.querySelectorAll('.chip')),cat='all';

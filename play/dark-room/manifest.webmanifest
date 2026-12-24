@@ -1,0 +1,38 @@
+{
+ "name": "A Dark Room — MD Nexa Arcade",
+ "short_name": "A Dark Room",
+ "description": "The minimalist text adventure that becomes a village builder and then something else entirely. Starts with one fire.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/dark-room/",
+ "start_url": "/play/dark-room/play/",
+ "scope": "/play/dark-room/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

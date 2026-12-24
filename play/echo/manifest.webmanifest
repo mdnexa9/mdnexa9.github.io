@@ -1,0 +1,38 @@
+{
+ "name": "ECHO — MD Nexa Arcade",
+ "short_name": "ECHO",
+ "description": "A first-person horror maze in the dark: ping the walls to see them, shoot the creatures, and stay quiet, because every sound tells them where you are.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/echo/",
+ "start_url": "/play/echo/play/",
+ "scope": "/play/echo/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

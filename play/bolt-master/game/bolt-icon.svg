@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">MD Bolt Master</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop stop-color="#263565"/><stop offset="1" stop-color="#111a3b"/></radialGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#f7f9ff"/><stop offset=".52" stop-color="#cbd3e5"/><stop offset="1" stop-color="#8792ad"/></linearGradient>
+    <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#c08cfb"/><stop offset="1" stop-color="#7848d4"/></linearGradient>
+    <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff8eae"/><stop offset="1" stop-color="#df417a"/></linearGradient>
+    <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffe36b"/><stop offset="1" stop-color="#eaa91d"/></linearGradient>
+    <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#59d4ca"/><stop offset="1" stop-color="#168f91"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="454" rx="173" ry="20" fill="#080f29" opacity=".55" filter="url(#shadow)"/>
+  <path d="M234 78h44v350h-44z" fill="url(#metal)"/>
+  <rect x="170" y="40" width="172" height="52" rx="26" fill="url(#metal)"/>
+  <rect x="188" y="49" width="136" height="9" rx="5" fill="#fff" opacity=".72"/>
+  <rect x="146" y="146" width="220" height="82" rx="41" fill="url(#purple)"/>
+  <rect x="162" y="154" width="187" height="14" rx="7" fill="#f4dfff" opacity=".55"/>
+  <rect x="146" y="210" width="220" height="82" rx="41" fill="url(#pink)"/>
+  <rect x="162" y="218" width="187" height="14" rx="7" fill="#ffe1e9" opacity=".58"/>
+  <rect x="146" y="274" width="220" height="82" rx="41" fill="url(#yellow)"/>
+  <rect x="162" y="282" width="187" height="14" rx="7" fill="#fff6c2" opacity=".64"/>
+  <rect x="146" y="338" width="220" height="82" rx="41" fill="url(#teal)"/>
+  <rect x="162" y="346" width="187" height="14" rx="7" fill="#c5fff2" opacity=".54"/>
+  <g fill="#26314b" stroke="#111a30" stroke-width="5">
+    <ellipse cx="256" cy="190" rx="21" ry="13"/><ellipse cx="256" cy="254" rx="21" ry="13"/>
+    <ellipse cx="256" cy="318" rx="21" ry="13"/><ellipse cx="256" cy="382" rx="21" ry="13"/>
+  </g>
+  <rect x="135" y="414" width="242" height="42" rx="19" fill="url(#metal)"/>
+  <rect x="151" y="419" width="210" height="8" rx="4" fill="#fff" opacity=".55"/>
+</svg>

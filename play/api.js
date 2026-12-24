@@ -14,12 +14,22 @@
   var W = window;
   var DEFAULT_BASE = 'https://md-nexa-arcade-hub-cyd50b.freebuff.site';
   var BASE = String(W.MDN_API_BASE || DEFAULT_BASE).replace(/\/+$/, '');
-  var WEEK_KEY = 'mdn:week:v1';
+  var WEEK_KEY = 'mdn:week:v2:';
   var WEEK_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+  var WEEK_LIMIT = 3;
 
-  function readWeekCache() {
+  // The saved copy belongs to one board size and one period: a small cached
+  // board must never stand in for the full one, and a 7-day copy must never
+  // fill the 30-day tab.
+  function weekKey(limit, days) {
+    return WEEK_KEY + limit + ':' + days;
+  }
+
+  function readWeekCache(limit, days) {
+    limit = limit || WEEK_LIMIT;
+    days = days || 7;
     try {
-      var raw = W.localStorage && localStorage.getItem(WEEK_KEY);
+      var raw = W.localStorage && localStorage.getItem(weekKey(limit, days));
       if (!raw) return null;
       var box = JSON.parse(raw);
       if (!box || !box.at || !box.data || !box.data.players) return null;
@@ -28,10 +38,10 @@
     } catch (e) { return null; }
   }
 
-  function writeWeekCache(data) {
+  function writeWeekCache(limit, days, data) {
     try {
       if (!W.localStorage) return;
-      localStorage.setItem(WEEK_KEY, JSON.stringify({ at: Date.now(), data: data }));
+      localStorage.setItem(weekKey(limit, days), JSON.stringify({ at: Date.now(), data: data }));
     } catch (e) {}
   }
 
@@ -59,14 +69,15 @@
    * widget never sits empty; with no saved copy it rejects and the caller
    * shows a retry button instead of a permanent "Loading…" line. */
   function week(limit, days) {
-    var q = '/api/week?limit=' + encodeURIComponent(limit || 3);
-    if (days) q += '&days=' + encodeURIComponent(days);
+    limit = limit || WEEK_LIMIT;
+    days = days || 7;
+    var q = '/api/week?limit=' + encodeURIComponent(limit) + '&days=' + encodeURIComponent(days);
     return request(q, {}, 7000).then(function (j) {
-      writeWeekCache(j);
+      writeWeekCache(limit, days, j);
       j.cached = false;
       return j;
     }).catch(function (err) {
-      var c = readWeekCache();
+      var c = readWeekCache(limit, days);
       if (c) {
         c.data.cached = true;
         c.data.cacheAt = c.at;
@@ -167,7 +178,7 @@
     var t = TEXT[lang];
     var href = opts.href || '/play/leaderboard/';
     var medals = ['🥇', '🥈', '🥉'];
-    var limit = opts.limit || 3;
+    var limit = opts.limit || WEEK_LIMIT;
 
     function paint(j) {
       var rows = (j && j.players) || [];

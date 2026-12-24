@@ -1,0 +1,38 @@
+{
+ "name": "Neon Snake — MD Nexa Arcade",
+ "short_name": "Neon Snake",
+ "description": "Our snake on a neon grid: eat the orbs, grow longer and faster, and do not hit the walls or your own tail.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/neon-snake/",
+ "start_url": "/play/neon-snake/play/",
+ "scope": "/play/neon-snake/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

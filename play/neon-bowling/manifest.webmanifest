@@ -1,0 +1,38 @@
+{
+ "name": "Neon Bowling — MD Nexa Arcade",
+ "short_name": "Neon Bowling",
+ "description": "Drag up to set the angle and power, roll the ball into the pocket, and let the pins do the rest.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/neon-bowling/",
+ "start_url": "/play/neon-bowling/play/",
+ "scope": "/play/neon-bowling/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

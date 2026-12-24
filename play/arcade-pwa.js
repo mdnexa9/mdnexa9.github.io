@@ -7,7 +7,8 @@
  *      can be installed (Chrome, Edge, Android). It stays hidden otherwise.
  *   3. Tells the visitor, in one small line, when the connection drops, and
  *      offers a refresh when a new version is ready.
- *   4. Reports install and offline events to the arcade measurement.
+ *   4. Reports install and offline events to the arcade measurement. An
+ *      offline event is sent at most once every 30 minutes.
  *
  * No dependency. Safe on pages that do not have a service worker (http, old
  * browsers): everything is wrapped and does nothing in that case.
@@ -21,6 +22,9 @@
     try {
       if (W.MDNEXA && typeof W.MDNEXA.track === 'function') W.MDNEXA.track(name, params || {});
     } catch (e) {}
+  }
+  function metric(name) {
+    try { if (W.MDNMetrics && typeof W.MDNMetrics.count === 'function') W.MDNMetrics.count(name); } catch (e) {}
   }
   function isAr() {
     return (D.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0;
@@ -96,6 +100,7 @@
     deferred = null;
     paintInstall();
     say('arcade_install', { how: 'prompt' });
+    metric('install_done');
   });
   D.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-install-arcade]') : null;
@@ -105,10 +110,11 @@
     deferred = null;
     paintInstall();
     say('arcade_install', { how: 'button' });
+    metric('install_click');
     try {
       p.prompt();
       if (p.userChoice && p.userChoice.then) p.userChoice.then(function (c) {
-        if (c && c.outcome === 'accepted') say('arcade_install', { how: 'accepted' });
+        if (c && c.outcome === 'accepted') { say('arcade_install', { how: 'accepted' }); metric('install_done'); }
       });
     } catch (err) {}
   });
@@ -144,23 +150,38 @@
   }
 
   /* --------------------------------------------------------------- offline */
-  function netPaint(offline) {
+  var OFFLINE_EVENT_GAP = 30 * 60 * 1000;
+  var offlineEventAt = 0;
+  /* One offline event per 30 minutes across tabs. A sleep/wake cycle or a
+     flaky link can fire the browser event many times; the toast still shows
+     on every drop, but the count stays one. The first paint is only a toast:
+     it does not send an event. */
+  function trackOffline() {
+    var now = Date.now();
+    var last = offlineEventAt;
+    try { last = Math.max(last, Number(W.localStorage.getItem('mdn:offline:at')) || 0); } catch (e) {}
+    if (last && now - last < OFFLINE_EVENT_GAP) return;
+    offlineEventAt = now;
+    try { W.localStorage.setItem('mdn:offline:at', String(now)); } catch (e) {}
+    say('arcade_offline', { state: 'off' });
+  }
+  function netPaint(offline, initial) {
     var ar = isAr();
     if (offline) {
       toast(t('offline'), null, null, 5200);
-      say('arcade_offline', { state: 'off' });
+      if (!initial) trackOffline();
     } else {
       hideToast();
     }
     try { D.documentElement.setAttribute('data-net', offline ? 'off' : 'on'); } catch (e) {}
   }
-  W.addEventListener('offline', function () { netPaint(true); });
-  W.addEventListener('online', function () { netPaint(false); });
+  W.addEventListener('offline', function () { netPaint(true, false); });
+  W.addEventListener('online', function () { netPaint(false, false); });
 
   function start() {
     register();
     paintInstall();
-    if (navigator.onLine === false) netPaint(true);
+    if (navigator.onLine === false) netPaint(true, true);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
   else start();

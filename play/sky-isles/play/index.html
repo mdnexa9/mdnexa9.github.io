@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://mdnexa.online/play/sky-isles/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/play/sky-isles/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sky Isles — Play a Free 3D Floating Islands Game Online">
 <meta property="og:description" content="Play Sky Isles free: explore nine pastel 3D islands above the clouds, cross rope bridges and find hidden jumps. Hosted open-source game, no download.">
@@ -287,10 +287,10 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
   <p class="phint">Walk with W A S D or the arrow keys, drag to look around, Space to jump and hold it in the air to glide. On a phone use the joystick at the bottom left and the JUMP button. Press E next to a chime to ring it, or tap the chime itself. Hit “Post progress” in the top bar to put your sky points on the shared board.</p>
 </div>
 
-<script src="/play/api.js?v=8" defer></script>
-<script src="/play/points.js?v=8" defer></script>
-<script src="/play/ratings.js?v=8" defer></script>
-<script src="/play/player.js?v=8" defer></script>
+<script src="/play/api.js?v=15" defer></script>
+<script src="/play/points.js?v=15" defer></script>
+<script src="/play/ratings.js?v=15" defer></script>
+<script src="/play/player.js?v=15" defer></script>
 <script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
 var off=function(){v.classList.add('off');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v)},400)};
@@ -592,7 +592,7 @@ setTimeout(off,25000);})();</script>
         return;
       }
       mdn.postScore(SLUG, best, who).then(function (r) {
-        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
+        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : (r && r.rejected ? 'Score not accepted' : 'Saved on this device');
         posted = true;
         var board = document.querySelector('[data-scores="' + SLUG + '"]');
         if (board && board._mdnReload && r && r.scores) board._mdnReload(r.scores);
@@ -641,9 +641,9 @@ setTimeout(off,25000);})();</script>
   }
 })();
 </script>
-<script src="/play/arcade-pwa.js?v=8" defer></script>
-<script src="/play/arcade-events.js?v=8" defer></script>
-<script src="/play/play-shell.js?v=8" defer></script>
+<script src="/play/arcade-pwa.js?v=15" defer></script>
+<script src="/play/arcade-events.js?v=15" defer></script>
+<script src="/play/play-shell.js?v=15" defer></script>
 <script>
 (function(){
   var p=document.getElementById('prot'),g=document.getElementById('prot-go');
@@ -674,6 +674,9 @@ setTimeout(off,25000);})();</script>
   }, true);
 })();
 </script>
-<script src="/play/share-score.js?v=8" defer></script>
+<script src="/play/share-score.js?v=15" defer></script>
+<script src="/play/arcade-quests.js?v=15" defer></script>
+<script src="/play/arcade-plus.js?v=15" defer></script>
+<script src="/play/arcade-game-hooks.js?v=15" defer></script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+{
+ "name": "Riftjump — MD Nexa Arcade",
+ "short_name": "Riftjump",
+ "description": "A one-button runner: hold for a higher jump, tap again in the air, and clear broken islands while the speed climbs.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/riftjump/",
+ "start_url": "/play/riftjump/play/",
+ "scope": "/play/riftjump/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

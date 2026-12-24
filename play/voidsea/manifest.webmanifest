@@ -1,0 +1,38 @@
+{
+ "name": "Voidsea Odyssey — MD Nexa Arcade",
+ "short_name": "Voidsea Odyss…",
+ "description": "An open-source space game we build and host here: fly between planets, mine the belts, land on alien worlds and dive the oceans under them.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/voidsea/",
+ "start_url": "/play/voidsea/play/",
+ "scope": "/play/voidsea/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

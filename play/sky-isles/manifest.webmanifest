@@ -1,0 +1,38 @@
+{
+ "name": "Sky Isles — MD Nexa Arcade",
+ "short_name": "Sky Isles",
+ "description": "An open-source 3D sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/sky-isles/",
+ "start_url": "/play/sky-isles/play/",
+ "scope": "/play/sky-isles/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

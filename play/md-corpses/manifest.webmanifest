@@ -1,0 +1,38 @@
+{
+ "name": "MD Corpses — MD Nexa Arcade",
+ "short_name": "MD Corpses",
+ "description": "A one-finger vertical climber: every fall leaves a corpse that becomes your next shelf until it melts, on the way to the light at the top.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/md-corpses/",
+ "start_url": "/play/md-corpses/play/",
+ "scope": "/play/md-corpses/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

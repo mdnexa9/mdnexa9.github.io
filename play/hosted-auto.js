@@ -27,7 +27,7 @@
   if (!m) return;
   var SLUG = m[1];
 
-  /* The 28 hosted games. Own games that also use an iframe are not in this
+  /* The 27 hosted games. Own games that also use an iframe are not in this
      list: bridge.js + share-score.js already handle their scores. */
   var HOSTED = {
     'sunforge': 1, 'cayley': 1, 'ring-battle': 1, 'voidsea': 1, 'hexgl': 1,
@@ -36,7 +36,7 @@
     'regolith': 1, 'kart-royale': 1, 'mahjong-solitaire': 1, 'chess': 1,
     'solitaire': 1, 'dark-room': 1, 'hextris': 1, 'space-company': 1,
     'minipunk': 1, 'antimatter-dimensions': 1, 'micropolis': 1,
-    'slay-the-web': 1, 'shapez': 1, 'shattered-pixel-dungeon': 1, 'doom': 1
+    'shapez': 1, 'shattered-pixel-dungeon': 1, 'doom': 1
   };
   if (!HOSTED[SLUG]) return;
 
@@ -177,6 +177,14 @@
     try {
       var base = (W.MDN && typeof W.MDN.api === 'string') ? W.MDN.api : '';
       if (!base || !W.MDN.voter) return;
+      /* This leave path posts with a raw beacon, not MDN.postScore, so it
+         sends its own game_score. The visible post path goes through
+         MDN.postScore and gets the event from ratings.js there. */
+      try {
+        if (W.MDNAnalytics && typeof W.MDNAnalytics.event === 'function') {
+          W.MDNAnalytics.event('game_score', { slug: SLUG, score: v });
+        }
+      } catch (e) {}
       var body = JSON.stringify({ slug: SLUG, voter: W.MDN.voter(), score: v, name: name });
       var url = base.replace(/\/+$/, '') + '/api/score';
       if (navigator.sendBeacon) {

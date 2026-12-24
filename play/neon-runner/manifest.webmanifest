@@ -1,0 +1,38 @@
+{
+ "name": "Neon Runner — MD Nexa Arcade",
+ "short_name": "Neon Runner",
+ "description": "A rooftop run over a neon city in perspective: jump, double jump, and keep off the spikes and drones.",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/play/neon-runner/",
+ "start_url": "/play/neon-runner/play/",
+ "scope": "/play/neon-runner/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05060c",
+ "theme_color": "#05060c",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512-rounded.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
