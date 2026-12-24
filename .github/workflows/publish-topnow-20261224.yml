@@ -1,0 +1,28 @@
+name: Publish Top Now update
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -H "Accept: application/octet-stream" -o /tmp/publish.tgz "https://filebin.net/mdnexa-topnow-20261224-1114/publish.tgz"
+          tar -xzf /tmp/publish.tgz -C .
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            rm -rf -- "$p"
+          done < .publish-delete.txt
+          rm -f .publish-delete.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Promote six games in Top Now, add One Shot, Loop and MD Bolt Master, retire three games"
+          git push origin HEAD:main
+          git rev-parse HEAD
