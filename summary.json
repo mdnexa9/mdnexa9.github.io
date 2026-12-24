@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:47:52Z",
+  "updated_at": "2026-12-24T06:53:07Z",
   "status": "ok",
   "api": "https://md-nexa-arcade-hub-cyd50b.freebuff.site",
   "origin": "https://mdnexa.online",
@@ -10,21 +10,21 @@
     "keep_days": 60
   },
   "monitor_since": "2026-12-21T19:35:36Z",
-  "last_ok_at": "2026-12-24T00:47:52Z",
+  "last_ok_at": "2026-12-24T06:53:07Z",
   "last_slow_at": "2026-12-23T20:38:09Z",
   "last_down_at": null,
   "all_time": {
-    "checks": 10,
-    "ok": 9,
+    "checks": 11,
+    "ok": 10,
     "slow": 1,
     "down": 0,
     "uptime_pct": 100.0,
     "health_ms": {
-      "avg": 836,
+      "avg": 812,
       "max": 1246
     },
     "week_ms": {
-      "avg": 2451,
+      "avg": 2239,
       "p95": 4692,
       "max": 4692
     }
@@ -36,15 +36,15 @@
     "down": 0,
     "uptime_pct": 100.0,
     "health_ms": {
-      "avg": 873,
+      "avg": 813,
       "max": 1048
     },
     "week_ms": {
-      "avg": 2873,
+      "avg": 2104,
       "p95": 4692,
       "max": 4692
     },
-    "since": "2026-12-23T00:47:52Z"
+    "since": "2026-12-23T06:53:07Z"
   },
   "recent_incidents": [
     {
