@@ -1,0 +1,188 @@
+name: Publish SEO batch 3 titles
+
+# Temporary workflow: applies the SEO batch 3 bundle (15 titles/descriptions +
+# source files for games) and pushes main.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-seo3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and verify the bundle
+        run: |
+          set -euo pipefail
+          BASE=b0a8f008b50a08bd67d0832fee88b945054b3760
+          git cat-file -e "$BASE^{commit}"
+          git merge-base --is-ancestor "$BASE" HEAD
+          extra=$(git diff --name-only "$BASE" HEAD | grep -v 'publish-seo3-tmp.yml' || true)
+          if [ -n "$extra" ]; then echo "main moved since BASE:"; echo "$extra"; exit 1; fi
+          curl -sSL --retry 5 --retry-delay 3 -o /tmp/seo-batch3.tgz \
+            "https://filebin.net/mdn-seo3-20261224-093600/seo-batch3.tgz"
+          echo "738c378318a33e0778883791cb8d24f2e7348361a495e8cdcc64c29ce5063054  /tmp/seo-batch3.tgz" | sha256sum -c -
+          tar tzf /tmp/seo-batch3.tgz > /tmp/seo-batch3.list
+          cat > /tmp/expected.list <<'LIST'
+          ar/md-work/index.html
+          arcade_games/games_batch3.py
+          arcade_games/memory3d.py
+          arcade_games/seo_tune.py
+          articles/browser-game-on-google-play/index.html
+          articles/google-play-icon-sizes/index.html
+          articles/html5-game-template-buyers-guide/index.html
+          articles/html5-games-no-build-step/index.html
+          en/overtime-pay-calculator/index.html
+          en/support/index.html
+          it/registro-ore-lavorate/index.html
+          play/baron/index.html
+          play/classic-pool/index.html
+          play/kalima/index.html
+          play/memory-grid/index.html
+          play/pulse-fighter/index.html
+          play/skyline/index.html
+          products/index.html
+          LIST
+          sort -o /tmp/expected.list /tmp/expected.list
+          diff -u /tmp/expected.list /tmp/seo-batch3.list
+          tar xzf /tmp/seo-batch3.tgz -C .
+          git diff --name-only | sort > /tmp/changed.list
+          diff -u /tmp/expected.list /tmp/changed.list
+          echo "bundle applied: $(wc -l < /tmp/changed.list) files"
+
+      - name: Validate SEO copy and run checks
+        run: |
+          set -euo pipefail
+          python3 -m py_compile arcade_games/seo_tune.py arcade_games/games_batch3.py arcade_games/memory3d.py
+          python3 - <<'PY'
+          import pathlib, re, html, json, sys, importlib.util
+          expected = {
+              'products': ('MD Nexa Products — Free Apps, Browser Games and Kits', 'See every MD Nexa product: four free Android apps, 100+ browser games, source kits, the free Play Graphics Pack and the Launch Audit.'),
+              'en/support': ('MD Nexa Support — Contact Us and Find Answers', 'Get help with MD Nexa apps and games: WhatsApp, email, FAQs for MD Work and MD Corpses, and privacy links. We reply within one working day.'),
+              'articles/browser-game-on-google-play': ('How to Put a Browser Game on Google Play (No Framework)', 'Four checks decide whether an HTML5 game passes Google Play review: the wrapper, offline assets, minimum functionality and a matching data-safety form.'),
+              'articles/html5-game-template-buyers-guide': ("HTML5 Game Template Buyer's Guide | MD Nexa", 'Check the licence, dependencies, Play Store wrap and support before you buy an HTML5 game template, with the questions to ask before paying.'),
+              'ar/md-work': ('MD Work — دفتر أجر يومي للمستقلين | MD Nexa', 'MD Work تطبيق أندرويد مجاني للمستقلين: سجّل أيام العمل والأنصاف والأيام المجانية، اختر عملتك، وتابع الأرباح والمصاريف. بلا حساب ويعمل دون إنترنت.'),
+              'it/registro-ore-lavorate': ('Registro ore lavorate: cosa scrivere ogni giorno | MD Nexa', 'Come tenere un registro delle ore lavorate: cosa scrivere ogni giorno, come contare mezze giornate e straordinari e come usarlo se la paga non torna.'),
+              'articles/html5-games-no-build-step': ('Five HTML5 Games, No Build Step: Plain JavaScript | MD Nexa', 'How five plain-JavaScript HTML5 games share a fixed-timestep loop, touch input and deterministic levels, with no framework and no build step.'),
+              'articles/google-play-icon-sizes': ('Google Play Icon Sizes: 512×512, 1024×500 and 5 Mipmaps', 'Exact Google Play asset sizes: 512×512 app icon with alpha, 1024×500 feature graphic without alpha, five mipmaps and the screenshot ratio rule.'),
+              'en/overtime-pay-calculator': ('Overtime Pay: How to Calculate Time and a Half | MD Nexa', 'Work out overtime pay from the hourly rate, multiplier and hours. Worked examples for time and a half, double time and a flat rate, plus what to record.'),
+              'play/pulse-fighter': ('Pulse Fighter — Play a Free Browser Fighting Game | MD Nexa', 'Play Pulse Fighter free: punch, kick and block a rival who telegraphs every move. Time a perfect block, fill the pulse meter and win best of three.'),
+              'play/baron': ('Baron — Free 3D Plane, Jet and Glider Flying Game | MD Nexa', 'Build a cartoon biplane, jet or glider, take off, draw a message in the sky and land in Baron, a free 3D browser flying game. No download.'),
+              'play/skyline': ('Skyline Flight — Play a Free Flight Simulator | MD Nexa', 'Fly a light plane through ten mountain gates, correct for crosswinds and land safely in Skyline Flight, a free open-source browser flight sim. No download.'),
+              'play/classic-pool': ('Classic Pool — Free 8-Ball Pool in Your Browser | MD Nexa', 'Play Classic Pool free: an 8-ball table with real cue physics, spin and a computer opponent. Runs in your browser on phone and desktop, no download.'),
+              'play/kalima': ('Kalima — Free Arabic Word Game (لعبة كلمة) | MD Nexa', 'Play Kalima free: an Arabic word guessing game. Read the clue, pick letters one at a time and find the word before six wrong guesses. No download.'),
+              'play/memory-grid': ('Memory Grid 3D — Free 3D Memory Matching Game | MD Nexa', 'Play Memory Grid 3D free: find eight matching pairs among sixteen glowing cards in a 3D vault, and beat your best score. No install, no account.'),
+          }
+          def meta(s, attr, key):
+              m = re.search(r'<meta\s+%s="%s"\s+content="([^"]*)"' % (attr, re.escape(key)), s)
+              return html.unescape(m.group(1)) if m else None
+          def walk(o, out):
+              if isinstance(o, dict):
+                  for k, v in o.items():
+                      if k in ('headline', 'description') and isinstance(v, str):
+                          out.append((k, v))
+                      walk(v, out)
+              elif isinstance(o, list):
+                  for x in o:
+                      walk(x, out)
+          errs = []
+          for u, (t, d) in expected.items():
+              p = pathlib.Path(u, 'index.html')
+              if not p.exists():
+                  errs.append((u, 'missing'))
+                  continue
+              s = p.read_text(encoding='utf-8')
+              m1 = re.search(r'<title>(.*?)</title>', s, re.S)
+              st = html.unescape(m1.group(1)) if m1 else None
+              sd = meta(s, 'name', 'description')
+              if st != t:
+                  errs.append((u, 'title', st))
+              if sd != d:
+                  errs.append((u, 'desc', sd))
+              if len(t) > 60 or len(d) > 155:
+                  errs.append((u, 'length', len(t), len(d)))
+              ogt = meta(s, 'property', 'og:title')
+              ogd = meta(s, 'property', 'og:description')
+              twt = meta(s, 'name', 'twitter:title')
+              twd = meta(s, 'name', 'twitter:description')
+              short = t[:-len(' | MD Nexa')] if t.endswith(' | MD Nexa') else t
+              if ogt not in (t, short):
+                  errs.append((u, 'og:title', ogt))
+              if ogd != d:
+                  errs.append((u, 'og:desc', ogd))
+              if twt is not None and (twt != ogt or twd != d):
+                  errs.append((u, 'twitter', twt, twd))
+              fields = []
+              for x in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', s, re.S | re.I):
+                  try:
+                      obj = json.loads(x)
+                  except Exception as e:
+                      errs.append((u, 'ld json', str(e)))
+                      continue
+                  walk(obj, fields)
+              for k, v in fields:
+                  if k == 'headline' and html.unescape(v) not in (short, t):
+                      errs.append((u, 'ld headline', v))
+                  if k == 'description' and html.unescape(v) != d:
+                      errs.append((u, 'ld desc', v[:60]))
+          spec = importlib.util.spec_from_file_location('seo_tune', 'arcade_games/seo_tune.py')
+          seo_tune = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(seo_tune)
+          for slug in ['skyline', 'classic-pool', 'baron', 'kalima']:
+              if seo_tune.EN.get(slug) != expected['play/' + slug]:
+                  errs.append(('seo_tune', slug, seo_tune.EN.get(slug)))
+              g = {'slug': slug}
+              seo_tune.apply_game(g)
+              t, d = expected['play/' + slug]
+              short = t[:-len(' | MD Nexa')]
+              if g.get('meta_title') != t or g.get('desc') != d or g.get('og_title') != short or g.get('og_desc') != d:
+                  errs.append(('seo_tune apply', slug))
+          source_checks = [
+              ('arcade_games/games_batch3.py', 'play/pulse-fighter'),
+              ('arcade_games/memory3d.py', 'play/memory-grid'),
+          ]
+          for path, key in source_checks:
+              src = pathlib.Path(path).read_text(encoding='utf-8')
+              t, d = expected[key]
+              short = t[:-len(' | MD Nexa')]
+              for needle in ("'meta_title': " + repr(t), "'desc': " + repr(d),
+                             "'og_title': " + repr(short), "'og_desc': " + repr(d)):
+                  if needle not in src:
+                      errs.append((path, needle[:60]))
+          print('checked', len(expected), 'pages + sources + LD; errors:', errs)
+          if errs:
+              sys.exit(1)
+
+          PY
+          python3 tools/audit.py --strict
+          python3 tools/build_seo.py --check
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "MD Nexa Bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Rewrite titles and meta descriptions for 15 low-CTR pages [seo-batch3]"
+          for i in 1 2 3 4 5; do
+            if git push; then echo pushed; exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 4))
+          done
+          exit 1
