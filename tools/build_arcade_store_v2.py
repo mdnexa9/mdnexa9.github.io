@@ -144,6 +144,54 @@ GAMES = [
         ],
         blurb_ar="اسحب ذراعاً مطاطية حول الجدران والتقط المفاتيح والمقابض واشدد البطل فوق الأشواك في ١٠٠ غرفة. نحو ١٩٠ كيلوبايت بلا محرّك. ترخيص تجاري.",
     ),
+    dict(
+        slug="one-shot", name="One Shot", price="7", price_ar="٧", date="2026-12-24",
+        desc="One Shot is a ricochet puzzle shooter in one HTML file, about 1.7 MB with its fonts inside: drag to aim, bounce arrows off walls and obstacles, clear every monster in 20 rooms with a few shots. Three upgrade cards after each room, bosses every fifth room, a daily challenge and a coin shop. Commercial licence for $7. Play it free first.",
+        lead="One ricochet puzzle shooter, 20 rooms and bosses, no engine: $7 with the source.",
+        og_alt="One Shot cover: four cartoon heroes and monsters in a forest clearing under the ONE SHOT title",
+        specs=[
+            ("One file, plus fonts", "<code>index.html</code>, about 1.7 MB, next to a <code>fonts/</code> folder with the Cairo fonts for the Arabic overlay. Plain HTML, CSS and JavaScript on one canvas with synthesised sound. No build step, no npm, no engine, no CDN, no network calls: it runs from a folder, offline, on desktop and on a phone."),
+            ("The same build as this site", 'Not a demo: this is the game in <a class="link" href="/play/one-shot/">/play/one-shot/</a>, all 20 rooms, the bosses, the upgrades and the daily challenge.'),
+            ("A README that shows the knobs", 'The <code>UP</code> array (the three upgrade cards after every room), the <code>SHOP</code> array, <code>END = 20</code> for the room count, the starting stats in <code>up = {bounce, shots, aim, size, boom}</code> and the save keys <code>md</code>, <code>best</code>, <code>run</code> and <code>daily-&lt;date&gt;</code>.'),
+            ("The commercial licence", "Ship it inside unlimited apps and sites of your own, charge for them, ads or not, modify it and rebrand it. Not resale of the game as a template."),
+        ],
+        blurb="A ricochet puzzle shooter: drag to aim, bounce arrows off walls and clear every monster in 20 rooms with a few shots. Bosses, upgrades, daily challenge. About 1.7 MB, no engine. Commercial licence.",
+        name_key="one shot رمية سهم قوس ألغاز تصويب غابة وحوش 20 غرفة كود مصدر لعبة html5 gumroad",
+        desc_ar="One Shot لعبة تصويب ألغاز داخل غابة: تسحب هدفك وتطلق سهماً يرتد عن الجدران والعوائق ليصيب أول وحش في طريقه، وعليك إسقاط كل الوحوش بعدد قليل من الأسهم في ٢٠ غرفة. بطاقات ترقية بعد كل غرفة، وزعماء كل خمس غرف، وتحدٍّ يومي، ومتجر عملات. ملف HTML واحد نحو ١٫٧ ميغابايت مع خطوطه. ترخيص تجاري بـ٧ دولارات. جرّبها مجاناً أولاً.",
+        lead_ar="لعبة تصويب بالارتداد، ٢٠ غرفة وزعماء، بلا محرّك: ٧ دولارات مع الكود المصدري.",
+        og_alt_ar="غلاف One Shot: أربعة أبطال ووحوش كرتونية في فسحة غابة تحت عنوان ONE SHOT",
+        specs_ar=[
+            ("ملف واحد مع الخطوط", "<code>index.html</code>، نحو ١٫٧ ميغابايت، وبجانبه مجلد <code>fonts/</code> فيه خطوط Cairo لطبقة العربية. HTML وCSS وجافاسكربت خالصة على لوحة رسم واحدة بصوت مُصنّع داخلياً. بلا خطوة بناء ولا npm ولا محرّك ولا CDN ولا أي طلب شبكة: تعمل من مجلد، دون إنترنت، على الحاسب والهاتف."),
+            ("النسخة نفسها التي على هذا الموقع", 'ليست عرضاً تجريبياً: هذه هي اللعبة في <a class="link" href="/play/one-shot/">/play/one-shot/</a>، بالغرف العشرين كلها والزعماء والترقيات والتحدي اليومي.'),
+            ("README يشرح الإعدادات", "مصفوفة <code>UP</code> (بطاقات الترقية الثلاث بعد كل غرفة)، ومصفوفة <code>SHOP</code>، و<code>END = 20</code> لعدد الغرف، وإحصاءات البداية في <code>up = {bounce, shots, aim, size, boom}</code>، ومفاتيح الحفظ <code>md</code> و<code>best</code> و<code>run</code> و<code>daily-&lt;date&gt;</code>."),
+            ("الترخيص التجاري", "ضمّنها داخل عدد غير محدود من تطبيقاتك ومواقعك، واشترِ منها، بإعلانات أو بلا إعلانات، وعدّلها وأعد تسميتها. لا إعادة بيع اللعبة كقالب."),
+        ],
+        blurb_ar="لعبة تصويب ألغاز بالارتداد: اسحب لتصوّب وأطلق سهماً يرتد عن الجدران ليسقط كل وحش في ٢٠ غرفة بأسهم قليلة. زعماء وترقيات وتحدٍّ يومي. نحو ١٫٧ ميغابايت بلا محرّك. ترخيص تجاري.",
+    ),
+    dict(
+        slug="loop", name="Loop", price="7", price_ar="٧", date="2026-12-24",
+        desc="Loop is a 3D temple echo puzzle in one HTML file, about 720 KB with three.js inside: record a run, leave an echo on the rune plates and walk through the stone door before the traps reset. 30 rooms across five themed worlds, a daily level, stars and shards. Commercial licence for $7. Play it free first.",
+        lead="One 3D temple puzzle, 30 rooms, record-and-repeat echoes: $7 with the source.",
+        og_alt="Loop cover: a small hooded explorer on red temple tiles between glowing rune plates and fire wisps",
+        specs=[
+            ("One file", "<code>index.html</code>, about 720 KB with three.js bundled inside. HTML, CSS and JavaScript on one WebGL canvas. No build step, no npm, no CDN, no network calls: it runs from a folder, offline, on desktop and on a phone."),
+            ("The same build as this site", 'Not a demo: this is the game in <a class="link" href="/play/loop/">/play/loop/</a>, all 30 rooms across five worlds and the daily level.'),
+            ("A README that shows the knobs", 'The <code>L</code> array (the 30 rooms: plate pattern, echo limit and hazard letters), the five world names and palettes in <code>TH</code>, the maze builder <code>mkMaze(GW, GH, rand, row, braid)</code> and the save key <code>mdLoop3</code>.'),
+            ("The commercial licence", "Ship it inside unlimited apps and sites of your own, charge for them, ads or not, modify it and rebrand it. Not resale of the game as a template."),
+        ],
+        blurb="Record a run, leave an echo on a rune plate and slip through the stone door in a 3D temple of traps. 30 rooms, five worlds, a daily level. About 720 KB with three.js inside. Commercial licence.",
+        name_key="loop معبد ثلاثي الأبعاد صدى ألغاز كود مصدر لعبة html5 gumroad",
+        desc_ar="Loop لعبة ألغاز ثلاثية الأبعاد في معبد: سجّل مسارك واترك «صدى» يقف على ألواح الرُّنى فيفتح الباب الحجري بينما تعبر أنت من طريق آخر، وتفادَ ألسنة النار والليزر والأشواك والألواح المتحركة. ٣٠ غرفة في خمسة عوالم وتحدٍّ يومي. ملف HTML واحد نحو ٧٢٠ كيلوبايت مع three.js بالداخل. ترخيص تجاري بـ٧ دولارات. جرّبها مجاناً أولاً.",
+        lead_ar="لغز معبد ثلاثي الأبعاد، ٣٠ غرفة، صدى يسجّل مسارك: ٧ دولارات مع الكود المصدري.",
+        og_alt_ar="غلاف Loop: مستكشف صغير بقبعة على بلاط معبد أحمر بين ألواح رُنى متوهجة وألسنة نار",
+        specs_ar=[
+            ("ملف واحد", "<code>index.html</code>، نحو ٧٢٠ كيلوبايت مع three.js مدمجاً في الملف. HTML وCSS وجافاسكربت على لوحة WebGL واحدة. بلا خطوة بناء ولا npm ولا CDN ولا أي طلب شبكة: تعمل من مجلد، دون إنترنت، على الحاسب والهاتف."),
+            ("النسخة نفسها التي على هذا الموقع", 'ليست عرضاً تجريبياً: هذه هي اللعبة في <a class="link" href="/play/loop/">/play/loop/</a>، بالغرف الثلاثين كلها في العوالم الخمسة والمستوى اليومي.'),
+            ("README يشرح الإعدادات", "مصفوفة <code>L</code> (الغرف الثلاثون: نمط الألواح وحد الصدى ورموز الأخطار)، والأسماء والألوان الخمسة في <code>TH</code>، ومولّد المتاهة <code>mkMaze(GW, GH, rand, row, braid)</code>، ومفتاح الحفظ <code>mdLoop3</code>."),
+            ("الترخيص التجاري", "ضمّنها داخل عدد غير محدود من تطبيقاتك ومواقعك، واشترِ منها، بإعلانات أو بلا إعلانات، وعدّلها وأعد تسميتها. لا إعادة بيع اللعبة كقالب."),
+        ],
+        blurb_ar="سجّل مسارك واترك صدى يقف على لوح الرُّنى ويفتح الباب الحجري في معبد ثلاثي الأبعاد مليء بالأخطار. ٣٠ غرفة وخمسة عوالم ومستوى يومي. نحو ٧٢٠ كيلوبايت مع three.js بالداخل. ترخيص تجاري.",
+    ),
 ]
 
 HEAD_EN = """<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -258,7 +306,7 @@ def game_page_en(g):
     cover = slug + ".jpg"
     article = {
         "@context": "https://schema.org", "@type": "Article", "headline": f"{g['name']} — ${g['price']}",
-        "description": g["desc"], "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "en",
+        "description": g["desc"], "datePublished": g.get("date", TODAY), "dateModified": g.get("date", TODAY), "inLanguage": "en",
         "author": {"@type": "Organization", "name": "MD Nexa", "url": "https://mdnexa.online/"},
         "publisher": {"@type": "Organization", "name": "MD Nexa", "logo": {"@type": "ImageObject", "url": "https://mdnexa.online/assets/icon-512.png"}},
         "mainEntityOfPage": {"@type": "WebPage", "@id": f"https://mdnexa.online/products/{slug}/"},
@@ -416,10 +464,9 @@ def main():
     added = [g["slug"] for g in GAMES if f'id="{g["slug"]}"' not in t]
     if added:
         block = "\n".join(gcard_en(g) for g in GAMES if g["slug"] in added)
-        t = insert_after_article(t, "flip-rush", block)
-        t = t.replace("New &mdash; eight games from our own arcade", "New &mdash; nine games from our own arcade")
-        t = t.replace("joined by Ink Road, Merge Lab, ECHO: Blocks and Flip Rush.",
-                      "joined by Ink Road, Merge Lab, ECHO: Blocks, Flip Rush and Rubber Grab.")
+        t = insert_after_article(t, "rubber-grab", block)
+        t = t.replace("New &mdash; nine games from our own arcade", "New &mdash; eleven games from our own arcade")
+        t = t.replace("Flip Rush and Rubber Grab. Every one", "Flip Rush, Rubber Grab, One Shot and Loop. Every one")
         sp.write_text(t, encoding="utf-8")
     print("store EN added", added)
 
@@ -429,10 +476,9 @@ def main():
     added = [g["slug"] for g in GAMES if f'id="{g["slug"]}"' not in t]
     if added:
         block = "\n".join(gcard_ar(g) for g in GAMES if g["slug"] in added)
-        t = insert_after_article(t, "flip-rush", block)
-        t = t.replace("جديد &mdash; ثماني ألعاب من أركيدنا", "جديد &mdash; تسع ألعاب من أركيدنا")
-        t = t.replace("وانضمّت إليها Ink Road و Merge Lab و ECHO: Blocks و Flip Rush.",
-                      "وانضمّت إليها Ink Road و Merge Lab و ECHO: Blocks و Flip Rush و Rubber Grab.")
+        t = insert_after_article(t, "rubber-grab", block)
+        t = t.replace("جديد &mdash; تسع ألعاب من أركيدنا", "جديد &mdash; إحدى عشرة لعبة من أركيدنا")
+        t = t.replace("و Flip Rush و Rubber Grab. كل واحدة", "و Flip Rush و Rubber Grab و One Shot و Loop. كل واحدة")
         sp.write_text(t, encoding="utf-8")
     print("store AR added", added)
 
@@ -444,8 +490,8 @@ def main():
         block = "".join(pitem_en(g) for g in GAMES if g["slug"] in added)
         assert "<!-- arcade-new:end -->" in t
         t = t.replace("<!-- arcade-new:end -->", block + "<!-- arcade-new:end -->", 1)
-        t = t.replace("<span>30 products</span>", "<span>31 products</span>")
-        t = t.replace(">All 30</button>", ">All 31</button>")
+        t = t.replace("<span>31 products</span>", "<span>33 products</span>")
+        t = t.replace(">All 31</button>", ">All 33</button>")
         pp.write_text(t, encoding="utf-8")
     print("products EN added", added)
 
@@ -457,8 +503,8 @@ def main():
         block = "".join(pitem_ar(g) for g in GAMES if g["slug"] in added)
         assert "<!-- arcade-new-ar:end -->" in t
         t = t.replace("<!-- arcade-new-ar:end -->", block + "<!-- arcade-new-ar:end -->", 1)
-        t = t.replace("٢٩ منتجاً", "٣٠ منتجاً")
-        t = t.replace("الكل ٢٩", "الكل ٣٠")
+        t = t.replace("٣٠ منتجاً", "٣٢ منتجاً")
+        t = t.replace("الكل ٣٠", "الكل ٣٢")
         pp.write_text(t, encoding="utf-8")
     print("products AR added", added)
 
@@ -473,7 +519,7 @@ def main():
                 continue
             entries.append(f"""<url>
       <loc>{loc}</loc>
-      <lastmod>{TODAY}</lastmod>
+      <lastmod>{g.get('date', TODAY)}</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
     </url>

@@ -9,7 +9,7 @@
 },
 "antimatter-dimensions": {
 "src": "play/covers/antimatter-dimensions.jpg",
-"title": "\u0623\u0628\u0639\u0627\u062f \u0627\u0644\u0645\u0627\u062f\u0629 \u0627\u0644\u0645\u0636\u0627\u062f\u0629"
+"title": "أبعاد المادة المضادة"
 },
 "arcade-source-bundle": {
 "src": "assets/covers/arcade-source-bundle.jpg",
@@ -17,31 +17,31 @@
 },
 "baron": {
 "src": "play/covers/baron.jpg",
-"title": "\u0628\u0627\u0631\u0648\u0646"
+"title": "بارون"
 },
 "brick-breaker": {
 "src": "play/covers/brick-breaker.jpg",
-"title": "\u0643\u0627\u0633\u0631 \u0627\u0644\u0637\u0648\u0628"
+"title": "كاسر الطوب"
 },
 "cayley": {
 "src": "play/covers/cayley.jpg",
-"title": "\u0643\u0627\u064a\u0644\u064a"
+"title": "كايلي"
 },
 "chess": {
 "src": "play/covers/chess.jpg",
-"title": "\u0634\u0637\u0631\u0646\u062c"
+"title": "شطرنج"
 },
 "cinderwatch": {
 "src": "play/covers/cinderwatch.jpg",
-"title": "\u062d\u0631\u0627\u0633\u0629 \u0627\u0644\u062c\u0645\u0631"
+"title": "حراسة الجمر"
 },
 "classic-pool": {
 "src": "play/covers/classic-pool.jpg",
-"title": "\u0628\u0644\u064a\u0627\u0631\u062f\u0648 \u0643\u0644\u0627\u0633\u064a\u0643\u064a"
+"title": "بلياردو كلاسيكي"
 },
 "dark-room": {
 "src": "play/covers/dark-room.jpg",
-"title": "\u063a\u0631\u0641\u0629 \u0645\u0638\u0644\u0645\u0629"
+"title": "غرفة مظلمة"
 },
 "dodge": {
 "src": "assets/covers/dodge.png",
@@ -49,7 +49,7 @@
 },
 "dodge-dd2e2": {
 "src": "play/covers/dodge.jpg",
-"title": "\u0646\u064a\u0646 \u062f\u0648\u062f\u062c"
+"title": "نين دودج"
 },
 "doom": {
 "src": "play/covers/doom.jpg",
@@ -57,7 +57,7 @@
 },
 "doubloon": {
 "src": "play/covers/doubloon.jpg",
-"title": "\u062f\u0628\u0644\u0648\u0646"
+"title": "دبلون"
 },
 "echo": {
 "src": "play/covers/echo.jpg",
@@ -65,7 +65,7 @@
 },
 "echo-blocks": {
 "src": "assets/covers/echo-blocks.jpg",
-"title": "ECHO: Blocks \u2014 $9"
+"title": "ECHO: Blocks — $9"
 },
 "echo-blocks-c80de": {
 "src": "play/covers/echo-blocks.jpg",
@@ -97,11 +97,11 @@
 },
 "emberhold": {
 "src": "play/covers/emberhold.jpg",
-"title": "\u0625\u0645\u0628\u0631\u0647\u0648\u0644\u062f"
+"title": "إمبرهولد"
 },
 "flip-rush": {
 "src": "assets/covers/flip-rush.jpg",
-"title": "Flip Rush \u2014 $7"
+"title": "Flip Rush — $7"
 },
 "flip-rush-59243": {
 "src": "play/covers/flip-rush.jpg",
@@ -109,7 +109,7 @@
 },
 "foundry": {
 "src": "play/covers/foundry.jpg",
-"title": "\u0627\u0644\u0645\u0633\u0628\u0643"
+"title": "المسبك"
 },
 "game-kit": {
 "src": "assets/covers/game-kit.png",
@@ -117,43 +117,43 @@
 },
 "gravity-well": {
 "src": "play/covers/gravity-well.jpg",
-"title": "\u0628\u0626\u0631 \u0627\u0644\u062c\u0627\u0630\u0628\u064a\u0629"
+"title": "بئر الجاذبية"
 },
 "hexapipes": {
 "src": "play/covers/hexapipes.jpg",
-"title": "\u0623\u0646\u0627\u0628\u064a\u0628 \u0633\u062f\u0627\u0633\u064a\u0629"
+"title": "أنابيب سداسية"
 },
 "hexgl": {
 "src": "play/covers/hexgl.jpg",
-"title": "\u0647\u064a\u0643\u0633 \u062c\u064a \u0625\u0644"
+"title": "هيكس جي إل"
 },
 "hextris": {
 "src": "play/covers/hextris.jpg",
-"title": "\u0647\u064a\u0643\u0633\u062a\u0631\u064a\u0633"
+"title": "هيكستريس"
 },
 "hole-city": {
 "src": "play/covers/hole-city.jpg",
-"title": "\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u062b\u0642\u0628"
+"title": "مدينة الثقب"
 },
 "img-4e386b8307": {
 "src": "assets/mirror/img-4e386b8307.png",
-"title": "\u062d\u0632\u0645\u0629 \u0627\u0644\u0635\u0641\u062d\u0627\u062a"
+"title": "حزمة الصفحات"
 },
 "img-5c5c86c2d3": {
 "src": "assets/mirror/img-5c5c86c2d3.png",
-"title": "\u062d\u0632\u0645\u0629 \u0646\u0635\u0648\u0635 \u0627\u0644\u0625\u0637\u0644\u0627\u0642"
+"title": "حزمة نصوص الإطلاق"
 },
 "img-81d666be9b": {
 "src": "assets/mirror/img-81d666be9b.png",
-"title": "\u062a\u062f\u0642\u064a\u0642 \u0627\u0644\u0625\u0637\u0644\u0627\u0642"
+"title": "تدقيق الإطلاق"
 },
 "img-efe4d4b366": {
 "src": "assets/mirror/img-efe4d4b366.png",
-"title": "\u062d\u0632\u0645\u0629 \u0627\u0644\u0623\u0644\u0639\u0627\u0628"
+"title": "حزمة الألعاب"
 },
 "ink-road": {
 "src": "assets/covers/ink-road.jpg",
-"title": "Ink Road \u2014 $7"
+"title": "Ink Road — $7"
 },
 "ink-road-14542": {
 "src": "play/covers/ink-road.jpg",
@@ -161,19 +161,19 @@
 },
 "kalima": {
 "src": "play/covers/kalima.jpg",
-"title": "\u0643\u0644\u0645\u0629"
+"title": "كلمة"
 },
 "kart-royale": {
 "src": "play/covers/kart-royale.jpg",
-"title": "\u0643\u0627\u0631\u062a \u0631\u0648\u064a\u0627\u0644"
+"title": "كارت رويال"
 },
 "kilnheart": {
 "src": "play/covers/kilnheart.jpg",
-"title": "\u0642\u0644\u0628 \u0627\u0644\u0637\u064a\u0646"
+"title": "قلب الطين"
 },
 "kiosk": {
 "src": "play/covers/kiosk.jpg",
-"title": "\u0627\u0644\u0643\u0634\u0643"
+"title": "الكشك"
 },
 "landing-kit": {
 "src": "assets/covers/landing-kit.png",
@@ -201,11 +201,11 @@
 },
 "loststorm": {
 "src": "play/covers/loststorm.jpg",
-"title": "\u0627\u0644\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u062a\u0627\u0626\u0647\u0629"
+"title": "العاصفة التائهة"
 },
 "mahjong-solitaire": {
 "src": "play/covers/mahjong-solitaire.jpg",
-"title": "\u0645\u0627\u0647\u062c\u0648\u0646\u063a \u0633\u0648\u0644\u064a\u062a\u064a\u0631"
+"title": "ماهجونغ سوليتير"
 },
 "md-corpses": {
 "src": "play/covers/md-corpses.jpg",
@@ -217,11 +217,11 @@
 },
 "memory-grid": {
 "src": "play/covers/memory-grid.jpg",
-"title": "\u0634\u0628\u0643\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629"
+"title": "شبكة الذاكرة"
 },
 "merge-lab": {
 "src": "assets/covers/merge-lab.jpg",
-"title": "Merge Lab \u2014 $7"
+"title": "Merge Lab — $7"
 },
 "merge-lab-1c19c": {
 "src": "play/covers/merge-lab.jpg",
@@ -229,47 +229,47 @@
 },
 "micropolis": {
 "src": "play/covers/micropolis.jpg",
-"title": "\u0645\u064a\u0643\u0631\u0648\u0628\u0648\u0644\u064a\u0633"
+"title": "ميكروبوليس"
 },
 "minipunk": {
 "src": "play/covers/minipunk.jpg",
-"title": "\u0645\u064a\u0646\u064a \u0628\u0627\u0646\u0643"
+"title": "ميني بانك"
 },
 "neon-bowling": {
 "src": "play/covers/neon-bowling.jpg",
-"title": "\u0628\u0648\u0644\u064a\u0646\u062c \u0627\u0644\u0646\u064a\u0648\u0646"
+"title": "بولينج النيون"
 },
 "neon-runner": {
 "src": "play/covers/neon-runner.jpg",
-"title": "\u0639\u062f\u0651\u0627\u0621 \u0627\u0644\u0646\u064a\u0648\u0646"
+"title": "عدّاء النيون"
 },
 "neon-snake": {
 "src": "play/covers/neon-snake.jpg",
-"title": "\u0627\u0644\u062b\u0639\u0628\u0627\u0646 \u0627\u0644\u0646\u064a\u0648\u0646"
+"title": "الثعبان النيون"
 },
 "neon-stack": {
 "src": "play/covers/neon-stack.jpg",
-"title": "\u0627\u0644\u0645\u0643\u062f\u0651\u0633 \u0627\u0644\u0646\u064a\u0648\u0646"
+"title": "المكدّس النيون"
 },
 "neon-vortex": {
 "src": "play/covers/neon-vortex.jpg",
-"title": "\u0627\u0644\u062f\u0648\u0651\u0627\u0645\u0629 \u0627\u0644\u0646\u064a\u0648\u0646"
+"title": "الدوّامة النيون"
 },
 "night-ward": {
 "src": "play/covers/night-ward.jpg",
-"title": "\u062c\u0646\u0627\u062d \u0627\u0644\u0644\u064a\u0644"
+"title": "جناح الليل"
 },
 "node-nine": {
 "src": "play/covers/node-nine.jpg",
-"title": "\u0627\u0644\u0639\u0642\u062f\u0629 \u0627\u0644\u062a\u0627\u0633\u0639\u0629"
+"title": "العقدة التاسعة"
 },
 "orbit-hook": {
 "src": "play/covers/orbit-hook.jpg",
-"title": "\u062e\u0637\u0651\u0627\u0641 \u0627\u0644\u0645\u062f\u0627\u0631"
+"title": "خطّاف المدار"
 },
 "pelican-ride": {
 "src": "play/covers/pelican-ride.jpg",
-"title": "\u0631\u062d\u0644\u0629 \u0627\u0644\u0628\u062c\u0639"
+"title": "رحلة البجع"
 },
 "play-graphics-cover": {
 "src": "assets/covers/play-graphics-cover.png",
@@ -277,23 +277,23 @@
 },
 "play-launch-kit": {
 "src": "assets/covers/play-launch-kit.png",
-"title": "\u062d\u0632\u0645\u0629 \u0625\u0637\u0644\u0627\u0642 \u0627\u0644\u0644\u0639\u0628\u0629"
+"title": "حزمة إطلاق اللعبة"
 },
 "play-rejections": {
 "src": "assets/covers/play-rejections.jpg",
-"title": "\u0642\u0627\u0626\u0645\u0629 \u0631\u0641\u0636 Play"
+"title": "قائمة رفض Play"
 },
 "press-kit": {
 "src": "assets/covers/press-kit.jpg",
-"title": "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0635\u062d\u0641\u064a \u0644\u0644\u0639\u0628\u0629: \u062b\u0645\u0627\u0646\u064a\u0629 \u0623\u0642\u0633\u0627\u0645 \u0648\u0645\u0627 \u062a\u062a\u062c\u0627\u0647\u0644\u0647 \u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u062c\u0627\u0646\u064a\u0629"
+"title": "الملف الصحفي للعبة: ثمانية أقسام وما تتجاهله الأدوات المجانية"
 },
 "prismfall": {
 "src": "play/covers/prismfall.jpg",
-"title": "\u0628\u0631\u064a\u0632\u0645\u0641\u0648\u0644"
+"title": "بريزمفول"
 },
 "pulse-fighter": {
 "src": "play/covers/pulse-fighter.jpg",
-"title": "\u0645\u0642\u0627\u062a\u0644 \u0627\u0644\u0646\u0628\u0636"
+"title": "مقاتل النبض"
 },
 "rainline": {
 "src": "play/covers/rainline.jpg",
@@ -301,15 +301,15 @@
 },
 "regolith": {
 "src": "play/covers/regolith.jpg",
-"title": "\u0631\u064a\u062c\u0648\u0644\u064a\u062b"
+"title": "ريجوليث"
 },
 "riftjump": {
 "src": "play/covers/riftjump.jpg",
-"title": "\u0642\u0641\u0632\u0629 \u0627\u0644\u0635\u062f\u0639"
+"title": "قفزة الصدع"
 },
 "ring-battle": {
 "src": "play/covers/ring-battle.jpg",
-"title": "\u0645\u0639\u0631\u0643\u0629 \u0627\u0644\u062d\u0644\u0628\u0629"
+"title": "معركة الحلبة"
 },
 "rubber-grab": {
 "src": "play/covers/rubber-grab.jpg",
@@ -317,7 +317,7 @@
 },
 "shapez": {
 "src": "play/covers/shapez.jpg",
-"title": "\u0634\u0627\u064a\u0628\u0632"
+"title": "شايبز"
 },
 "shattered-pixel-dungeon": {
 "src": "play/covers/shattered-pixel-dungeon.jpg",
@@ -325,39 +325,39 @@
 },
 "sky-hop": {
 "src": "play/covers/sky-hop.jpg",
-"title": "\u0642\u0641\u0632\u0629 \u0627\u0644\u0633\u0645\u0627\u0621"
+"title": "قفزة السماء"
 },
 "sky-isles": {
 "src": "play/covers/sky-isles.jpg",
-"title": "\u062c\u0632\u0631 \u0627\u0644\u0633\u0645\u0627\u0621"
+"title": "جزر السماء"
 },
 "skyline": {
 "src": "play/covers/skyline.jpg",
-"title": "\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u062f\u064a\u0646\u0629"
+"title": "سماء المدينة"
 },
 "slay-the-web": {
 "src": "play/covers/slay-the-web.jpg",
-"title": "\u0627\u0633\u0644\u0627\u064a \u0630\u0627 \u0648\u064a\u0628"
+"title": "اسلاي ذا ويب"
 },
 "slice-rush": {
 "src": "play/covers/slice-rush.jpg",
-"title": "\u062a\u0642\u0637\u064a\u0639 \u0633\u0631\u064a\u0639"
+"title": "تقطيع سريع"
 },
 "solitaire": {
 "src": "play/covers/solitaire.jpg",
-"title": "\u0633\u0648\u0644\u064a\u062a\u064a\u0631"
+"title": "سوليتير"
 },
 "space-company": {
 "src": "play/covers/space-company.jpg",
-"title": "\u0634\u0631\u0643\u0629 \u0627\u0644\u0641\u0636\u0627\u0621"
+"title": "شركة الفضاء"
 },
 "sunforge": {
 "src": "play/covers/sunforge.jpg",
-"title": "\u0635\u0646 \u0641\u0648\u0631\u062c"
+"title": "صن فورج"
 },
 "tic-tac-tactics": {
 "src": "play/covers/tic-tac-tactics.jpg",
-"title": "\u062a\u0643\u062a\u064a\u0643 \u0625\u0643\u0633 \u0623\u0648"
+"title": "تكتيك إكس أو"
 },
 "tiny-planet": {
 "src": "assets/covers/tiny-planet.jpg",
@@ -373,34 +373,54 @@
 },
 "trailer-kit": {
 "src": "assets/covers/trailer-kit.png",
-"title": "\u062d\u0632\u0645\u0629 \u0627\u0644\u0641\u064a\u062f\u064a\u0648"
+"title": "حزمة الفيديو"
 },
 "trivault": {
 "src": "play/covers/trivault.jpg",
-"title": "\u062a\u0631\u064a\u0641\u0648\u0644\u062a"
+"title": "تريفولت"
 },
 "turbo-drift": {
 "src": "play/covers/turbo-drift.jpg",
-"title": "\u062f\u0631\u064a\u0641\u062a \u062a\u064a\u0631\u0628\u0648"
+"title": "دريفت تيربو"
 },
 "vellum": {
 "src": "play/covers/vellum.jpg",
-"title": "\u0641\u064a\u0644\u0648\u0645"
+"title": "فيلوم"
 },
 "void-patrol": {
 "src": "play/covers/void-patrol.jpg",
-"title": "\u062f\u0648\u0631\u064a\u0629 \u0627\u0644\u0641\u0631\u0627\u063a"
+"title": "دورية الفراغ"
 },
 "voidsea": {
 "src": "play/covers/voidsea.jpg",
-"title": "\u0628\u062d\u0631 \u0627\u0644\u0641\u0631\u0627\u063a"
+"title": "بحر الفراغ"
 },
 "voxel-musou": {
 "src": "play/covers/voxel-musou.jpg",
-"title": "\u0641\u0648\u0643\u0633\u0644 \u0645\u0648\u0633\u0648"
+"title": "فوكسل موسو"
 },
 "voxelcraft": {
 "src": "play/covers/voxelcraft.jpg",
 "title": "Voxelcraft"
+},
+"bolt-master": {
+"src": "play/covers/bolt-master.jpg",
+"title": "MD Bolt Master"
+},
+"loop": {
+"src": "assets/covers/loop.jpg",
+"title": "Loop — $7"
+},
+"loop-26c2c": {
+"src": "play/covers/loop.jpg",
+"title": "Loop"
+},
+"one-shot": {
+"src": "assets/covers/one-shot.jpg",
+"title": "One Shot — $7"
+},
+"one-shot-58b3e": {
+"src": "play/covers/one-shot.jpg",
+"title": "One Shot"
 }
 }

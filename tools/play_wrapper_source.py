@@ -20,6 +20,8 @@ GAMES = {
     "merge-lab": "7",
     "flip-rush": "7",
     "echo-blocks": "9",
+    "one-shot": "7",
+    "loop": "7",
 }
 
 CSS = ('<style id="src-pill-css">'

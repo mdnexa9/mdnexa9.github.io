@@ -20,6 +20,8 @@ GAMES = {
     "echo-blocks": dict(name="ECHO: Blocks", price="9", ar_price="٩ دولارات"),
     "flip-rush": dict(name="Flip Rush", price="7", ar_price="٧ دولار"),
     "rubber-grab": dict(name="Rubber Grab", price="7", ar_price="٧ دولار"),
+    "one-shot": dict(name="One Shot", price="7", ar_price="٧ دولار"),
+    "loop": dict(name="Loop", price="7", ar_price="٧ دولار"),
 }
 
 CSS = ('<style id="src-cta-css">'

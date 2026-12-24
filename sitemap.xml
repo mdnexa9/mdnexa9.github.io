@@ -873,4 +873,28 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/terms/"/>
   </url>
+<url>
+      <loc>https://mdnexa.online/products/one-shot/</loc>
+      <lastmod>2026-12-24</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/one-shot/</loc>
+      <lastmod>2026-12-24</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/products/loop/</loc>
+      <lastmod>2026-12-24</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/ar/products/loop/</loc>
+      <lastmod>2026-12-24</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
 </urlset>
