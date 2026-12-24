@@ -638,6 +638,7 @@ def landing(g):
 
 
 def play(g):
+    slug = g['slug']
     url = '%s/play/%s/' % (BASE, g['slug'])
     # Level Liar handles full screen itself: its board fills the window and its
     # own button leaves full screen, so the shared floating exit is hidden.
@@ -713,6 +714,7 @@ def play(g):
 <script src="/play/arcade-game-hooks.js" defer></script>
 <script>
 (function(){{
+  var PORTRAIT = {'true' if g.get('portrait') else 'false'};
   /* Arabic page: the game opens in Arabic too. */
   try{{var qq=new URLSearchParams(location.search);if(qq.get('lang')==='ar'){{var fr=document.getElementById('frame');if(fr&&fr.getAttribute('src').indexOf('lang=')<0)fr.src=fr.getAttribute('src')+'&lang=ar';}}}}catch(e){{}}
   var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');
@@ -732,13 +734,13 @@ def play(g):
     asked=true;
     try{{
       var p=shell.requestFullscreen({{navigationUI:'hide'}});
-      if(p&&p.then)p.then(function(){{try{{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){{}})}}catch(e){{}}}}).catch(function(){{}});
+      if(p&&p.then)p.then(function(){{try{{if(!PORTRAIT&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){{}})}}catch(e){{}}}}).catch(function(){{}});
     }}catch(e){{}}
   }};
   document.addEventListener('fullscreenchange',function(){{if(!document.fullscreenElement)asked=false;}});
   var rot=document.getElementById('rot'),skip=false;
   try{{skip=sessionStorage.getItem('nowide')==='1'}}catch(e){{}}
-  if(rot&&rot.classList.contains('off'))return;
+  if(rot&&rot.classList.contains('off'))rot=null;
   function widecheck(){{if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}}
   var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
   function hide(){{skip=true;try{{sessionStorage.setItem('nowide','1')}}catch(e){{}}rot.classList.remove('on')}}

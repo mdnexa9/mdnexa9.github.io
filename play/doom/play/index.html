@@ -309,13 +309,13 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   </div>
 </div>
 
-<script src="/play/api.js?v=15" defer></script>
-<script src="/play/points.js?v=15" defer></script>
-<script src="/play/ratings.js?v=15" defer></script>
-<script src="/play/player.js?v=15" defer></script>
-<script src="/play/arcade-pwa.js?v=15" defer></script>
-<script src="/play/arcade-events.js?v=15" defer></script>
-<script src="/play/bridge.js?v=15" defer></script>
+<script src="/play/api.js?v=16" defer></script>
+<script src="/play/points.js?v=16" defer></script>
+<script src="/play/ratings.js?v=16" defer></script>
+<script src="/play/player.js?v=16" defer></script>
+<script src="/play/arcade-pwa.js?v=16" defer></script>
+<script src="/play/arcade-events.js?v=16" defer></script>
+<script src="/play/bridge.js?v=16" defer></script>
 <script>
 (function(){
   /* Arabic page: the game opens in Arabic too. */
@@ -343,7 +343,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)asked=false;});
   var rot=document.getElementById('rot'),skip=false;
   try{skip=sessionStorage.getItem('nowide')==='1'}catch(e){}
-  if(rot&&rot.classList.contains('off'))return;
+  if(rot&&rot.classList.contains('off'))rot=null;
   function widecheck(){if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}
   var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
   function hide(){skip=true;try{sessionStorage.setItem('nowide','1')}catch(e){}rot.classList.remove('on')}
@@ -367,11 +367,11 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   }
 })();
 </script>
-<script src="/play/share-score.js?v=15" defer></script>
-<script src="/play/play-shell.js?v=15" defer></script>
-<script src="/play/hosted-auto.js?v=15" defer></script>
-<script src="/play/arcade-quests.js?v=15" defer></script>
-<script src="/play/arcade-plus.js?v=15" defer></script>
-<script src="/play/arcade-game-hooks.js?v=15" defer></script>
+<script src="/play/share-score.js?v=16" defer></script>
+<script src="/play/play-shell.js?v=16" defer></script>
+<script src="/play/hosted-auto.js?v=16" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=16" defer></script>
+<script src="/play/arcade-game-hooks.js?v=16" defer></script>
 </body>
 </html>

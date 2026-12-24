@@ -439,6 +439,7 @@
  },
  {
   "slug": "tiny-planet",
+  "portrait": true,
   "ld_genre": [
    "Action",
    "Runner",
@@ -682,6 +683,7 @@
  },
  {
   "slug": "echo-cosmos",
+  "portrait": true,
   "ld_genre": [
    "Puzzle",
    "Casual"
@@ -1334,6 +1336,7 @@
  },
  {
   "slug": "bolt-master",
+  "portrait": true,
   "ld_genre": [
    "Puzzle",
    "Casual"
@@ -1414,6 +1417,7 @@
  },
  {
   "slug": "one-shot",
+  "portrait": true,
   "ld_genre": [
    "Shooter",
    "Puzzle"

@@ -185,7 +185,10 @@ def enhance(build):
                                 '<body class="playbody wide"', 1)
         html = html.replace('</style>', stage_css(ratio) + '\n</style>', 1)
 
-        if rw > rh:
+        # Games whose page already has its own portrait stage (the full-bleed
+        # imports, isometric worlds and neon-vortex's turned frame) need no
+        # "turn the phone sideways" gate: they fill a portrait screen already.
+        if rw > rh and '100dvh - 58px' not in html:
             html = html.replace('<div class="pstage', ROTATE + '\n  <div class="pstage', 1)
         html = html.replace('<div class="pshell">',
                             '<div class="pshell">\n  ' + FULLSCREEN_X, 1)

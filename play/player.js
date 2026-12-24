@@ -134,17 +134,45 @@
   function ask(done) {
     if (box) return;
     style();
+    var isAr = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0;
+    var L = isAr ? {
+      label: 'اختر اسمك في لوحة الصدارة',
+      title: 'اختر اسمًا للوحة الصدارة',
+      hint: 'الأسماء فريدة: أول جهاز يحجز اسمًا يحتفظ به. يظهر بجانب نتائجك ويُحفظ على هذا الجهاز — بلا حساب ولا بريد إلكتروني.',
+      input: 'اسم العرض، حتى 14 حرفًا',
+      save: 'احفظ الاسم',
+      later: 'ليس الآن',
+      empty: 'اكتب اسمًا أولًا.',
+      checking: 'جارٍ التحقق…',
+      fail: 'تعذّر حفظ الاسم الآن. تحقق من اتصالك وحاول مرة أخرى.',
+      taken: 'هذا الاسم محجوز للاعب آخر.',
+      takenTry: 'هذا الاسم محجوز للاعب آخر. جرّب <b>{n}</b>.',
+      use: 'استخدمه'
+    } : {
+      label: 'Choose your leaderboard name',
+      title: 'Pick a name for the board',
+      hint: 'Names are unique: the first device to take one keeps it. Shown next to your scores, remembered on this device — no account, no e-mail.',
+      input: 'Display name, up to 14 characters',
+      save: 'Save name',
+      later: 'Not now',
+      empty: 'Type a name first.',
+      checking: 'Checking…',
+      fail: 'Could not save the name right now. Check your connection and try again.',
+      taken: 'That name is taken by another player.',
+      takenTry: 'That name is taken by another player. Try <b>{n}</b>.',
+      use: 'Use it'
+    };
     var wrap = document.createElement('div');
     wrap.className = 'mdn-modal';
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
-    wrap.setAttribute('aria-label', 'Choose your leaderboard name');
-    wrap.innerHTML = '<div class="mdn-modal-card"><h2>Pick a name for the board</h2>' +
-      '<p>Names are unique: the first device to take one keeps it. Shown next to your scores, remembered on this device &mdash; no account, no e-mail.</p>' +
-      '<input type="text" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Display name, up to 14 characters">' +
+    wrap.setAttribute('aria-label', L.label);
+    wrap.innerHTML = '<div class="mdn-modal-card"' + (isAr ? ' dir="rtl" style="text-align:right"' : '') + '><h2>' + L.title + '</h2>' +
+      '<p>' + L.hint + '</p>' +
+      '<input type="text" maxlength="14" autocomplete="off" spellcheck="false" aria-label="' + L.input + '">' +
       '<p class="mdn-msg"></p>' +
-      '<div class="mdn-modal-row"><button type="button" class="pri">Save name</button>' +
-      '<button type="button" class="gho">Not now</button></div></div>';
+      '<div class="mdn-modal-row"><button type="button" class="pri">' + L.save + '</button>' +
+      '<button type="button" class="gho">' + L.later + '</button></div></div>';
     (document.body || document.documentElement).appendChild(wrap);
     box = wrap;
     var input = wrap.querySelector('input');
@@ -169,21 +197,21 @@
     }
     function submit() {
       var v = clean(input.value);
-      if (!v) { note('Type a name first.'); input.focus(); return; }
+      if (!v) { note(L.empty); input.focus(); return; }
       pri.disabled = true;
-      note('Checking&hellip;', true);
+      note(L.checking, true);
       claim(v).then(function (r) {
         pri.disabled = false;
         if (r.ok) { close(save(r.name, false)); return; }
         input.classList.add('bad');
         if (!r.taken) {
-          note('Could not save the name right now. Check your connection and try again.');
+          note(L.fail);
           input.focus();
           return;
         }
         var alt = clean(r.suggestion);
-        note((alt ? 'That name is taken by another player. Try <b>' + alt + '</b>.' : 'That name is taken by another player.') +
-          (alt ? '<button type="button" class="mdn-use">Use it</button>' : ''));
+        note((alt ? L.takenTry.replace('{n}', alt) : L.taken) +
+          (alt ? '<button type="button" class="mdn-use">' + L.use + '</button>' : ''));
         var use = msg.querySelector('.mdn-use');
         if (use) use.addEventListener('click', function () {
           input.value = alt;

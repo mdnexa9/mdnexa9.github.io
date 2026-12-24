@@ -13,7 +13,7 @@
   var BASE = 'https://mdnexa.online';
   var K_FAVS = 'mdn:favs:v1', K_RECENT = 'mdn:recent:v1';
   var ALLOW = ['mdn:xp', 'mdn:coins', 'mdn:qdays:v1', 'mdn:qclaim:v1', 'mdn:theme', 'mdn:themes',
-    'mdn:favs:v1', 'mdn:recent:v1', 'mdn:daily:hist', 'mdn:daily:streak', 'mdn:name', 'mdn:coin:day'];
+    'mdn:favs:v1', 'mdn:recent:v1', 'mdn:daily:hist', 'mdn:daily:streak', 'mdn:name', 'mdn:coin:day', 'mdn:avatar'];
   var ALLOW_PREFIX = ['mdn:best:', 'mdn:lb:'];
 
   var S = AR ? {
@@ -28,6 +28,8 @@
     imported: 'تم نقل تقدمك. جارٍ إعادة التحميل…', badCode: 'الرمز غير صالح. تأكد من نسخه كاملًا.', placeholder: 'ألصق رمز النقل هنا (يبدأ بـ MDN1.)',
     locked: 'مغلق', unlocked: 'مفتوح', noFavs: 'لا ألعاب في قائمتك بعد — اضغط ♥ على أي لعبة.', noRecent: 'لم تفتح أي لعبة بعد.',
     play: 'العب ▶', empty: '—', streakDays: '{n} يوم', footer: 'كل شيء يُحفظ على جهازك فقط. لا حساب ولا بيانات شخصية.',
+    avatarTitle: 'الصورة الرمزية', avatarPick: 'اختر صورة', avatarHint: 'اختر صورة جاهزة أو ارفع صورتك من جهازك. الصورة تُحفظ على جهازك فقط.',
+    avatarUpload: 'ارفع صورتك', avatarAuto: 'تلقائية', avatarSaved: 'تم حفظ الصورة ✓', avatarBad: 'تعذّر حفظ الصورة. جرّب صورة أصغر.',
     metricsTitle: 'قياس الميزات على جهازك', metricsHint: 'عدّادات محلية لما استُخدم على هذا الجهاز فقط: التضمين، «العب بعدها»، بطاقة التقييم، التثبيت والمشاركة. لا تُرسل إلى أي خادم.',
     metricsEmpty: 'لا قياسات بعد — استخدم أي ميزة وسيظهر عددها هنا.', metricsCopy: 'انسخ JSON', metricsReset: 'صفّر العدّادات', metricsResetDone: 'صُفّرت العدّادات.', metricsCopied: 'نُسخ ✓', metricsToday: 'استخدامات اليوم',
     metricLabels: {
@@ -50,6 +52,8 @@
     imported: 'Progress moved. Reloading…', badCode: 'That code is not valid. Make sure you copied all of it.', placeholder: 'Paste a transfer code here (starts with MDN1.)',
     locked: 'Locked', unlocked: 'Unlocked', noFavs: 'No games in your list yet — tap ♥ on any game.', noRecent: 'You have not opened a game yet.',
     play: 'Play ▶', empty: '—', streakDays: '{n} days', footer: 'Everything stays in this browser only. No account, no personal data.',
+    avatarTitle: 'Profile picture', avatarPick: 'Choose picture', avatarHint: 'Pick one of these pictures, or upload your own from this device. It stays on this device only.',
+    avatarUpload: 'Upload picture', avatarAuto: 'Automatic', avatarSaved: 'Picture saved ✓', avatarBad: 'Could not save that picture. Try a smaller image.',
     metricsTitle: 'Feature use on this device', metricsHint: 'Local counters for what was used on this device only: embed, “play next”, the rating prompt, install and sharing. Nothing is sent to a server.',
     metricsEmpty: 'No counts yet — use any feature and its number appears here.', metricsCopy: 'Copy JSON', metricsReset: 'Reset counters', metricsResetDone: 'Counters reset.', metricsCopied: 'Copied ✓', metricsToday: 'Uses today',
     metricLabels: {
@@ -157,7 +161,7 @@
       '<nav><a href="' + (AR ? '/ar/play/daily/' : '/play/daily/') + '">🎯 ' + S.daily + '</a>' +
       '<a href="' + (AR ? '/ar/play/' : '/play/') + '">' + S.arcade + '</a></nav></div>';
 
-    h += '<section class="mdn-hero">' + (av ? '<img class="mdn-av" src="' + esc(av) + '" alt="" width="78" height="78">' : '') +
+    h += '<section class="mdn-hero">' + (av ? '<img class="mdn-av" src="' + esc(av) + '" alt="" width="78" height="78" data-pf-avatar style="cursor:pointer" title="' + esc(S.avatarPick) + '">' : '') +
       '<div class="mdn-hmain"><span class="mdn-dk" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ef0c0;font-weight:750">' + esc(S.kicker) + '</span>' +
       '<h1>' + esc(nm) + '</h1><div class="mdn-hsub">' + (st ? esc(rank) + ' · ' + S.level + ' ' + level + ' · ' + fmt(total) + ' ' + S.points : '') + '</div>' +
       '<div class="mdn-pills"><span class="mdn-pill gold">🪙 ' + fmt(coins) + ' ' + S.coins + '</span>' +
@@ -165,8 +169,25 @@
       '<span class="mdn-pill">🎮 ' + fmt(gamesPlayed) + '</span>' +
       '<span class="mdn-pill">🏅 ' + badgeCount + '/' + badges.length + '</span></div>' +
       '<div class="mdn-bar" style="margin-top:10px"><i style="width:' + pct + '%"></i></div>' +
-      '<button type="button" class="mdn-mini-btn" data-pf-rename>' + esc(S.changeName) + '</button>' +
+      '<div class="mdn-mrow" style="gap:7px;margin-top:9px">' +
+      '<button type="button" class="mdn-mini-btn" style="margin-top:0" data-pf-rename>' + esc(S.changeName) + '</button>' +
+      '<button type="button" class="mdn-mini-btn" style="margin-top:0" data-pf-avatar>' + esc(S.avatarPick) + '</button></div>' +
       '</div></section>';
+
+    var avCur = W.MDNAvatar && W.MDNAvatar.get ? W.MDNAvatar.get() : '';
+    var avList = W.MDNAvatar && W.MDNAvatar.presets ? W.MDNAvatar.presets : [];
+    h += '<section class="mdn-card" style="margin-bottom:14px" id="pf-avatar-card"><h2>' + esc(S.avatarTitle) + '</h2>' +
+      '<p class="mdn-empty" style="margin-top:-6px">' + esc(S.avatarHint) + '</p>' +
+      '<div class="mdn-avgrid">' + (avList.length ? '<button type="button" class="mdn-avpick' + (avCur ? '' : ' on') + '" data-av-auto aria-pressed="' + (avCur ? 'false' : 'true') + '">' +
+        '<img src="' + esc(W.MDNAvatar.url(nm)) + '" alt="" width="44" height="44"><span>' + esc(S.avatarAuto) + '</span></button>' : '') +
+      avList.map(function (p) {
+        var on = avCur === 'p:' + p.id;
+        return '<button type="button" class="mdn-avpick' + (on ? ' on' : '') + '" data-av-pick="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<img src="' + esc(p.url) + '" alt="" width="44" height="44"><span>' + esc(AR ? (p.ar || p.en) : (p.en || p.ar)) + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="mdn-mrow"><button type="button" class="mdn-btn" data-av-upload>' + esc(S.avatarUpload) + '</button>' +
+      '<input type="file" accept="image/*" data-av-file hidden></div>' +
+      '<p class="mdn-note" id="pf-avnote"></p></section>';
 
     h += '<div class="mdn-grid2">';
     h += '<section class="mdn-card"><h2>' + S.statsTitle + '</h2><div class="mdn-stat-grid">' +
@@ -233,16 +254,6 @@
       try { if (W.MDNMetrics && W.MDNMetrics.reset) W.MDNMetrics.reset(); } catch (e) {}
       paintMetrics();
       mMsg(S.metricsResetDone, true);
-    });
-
-    var ren = ROOT.querySelector('[data-pf-rename]');
-    if (ren) ren.addEventListener('click', function () {
-      if (W.MDN && typeof W.MDN.askName === 'function') W.MDN.askName(function () { paint(); });
-      else D.dispatchEvent(new CustomEvent('mdn:name'));
-    });
-    ROOT.addEventListener('click', function (e) {
-      var sb = e.target && e.target.closest ? e.target.closest('[data-share-badge]') : null;
-      if (sb && W.MDNPlus && W.MDNPlus.shareBadge) { W.MDNPlus.shareBadge(sb.getAttribute('data-share-badge')); }
     });
 
     /* Sync code buttons */
@@ -340,6 +351,76 @@
       }
     });
   }
+
+  /* Rename and picture pickers: one delegated listener on the page root, so
+     the buttons keep working after every repaint. */
+  function changeName() {
+    if (W.MDN && typeof W.MDN.askName === 'function') {
+      try { W.MDN.askName(function () { paint(); }); return; } catch (e) {}
+    }
+    var v = null;
+    try { v = W.prompt ? W.prompt(AR ? 'اكتب اسمك (حتى 14 حرفًا)' : 'Type your name (up to 14 characters)', name()) : null; } catch (e) {}
+    if (v == null) return;
+    v = String(v).replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    if (!v) return;
+    ls('mdn:name', v);
+    ls('mdn:name:auto', '0');
+    try { D.dispatchEvent(new CustomEvent('mdn:name', { detail: { name: v } })); } catch (e) {}
+    paint();
+  }
+  function avMsg(ok) {
+    var n = ROOT.querySelector('#pf-avnote');
+    if (n) { n.textContent = ok ? S.avatarSaved : S.avatarBad; n.style.color = ok ? '#8ef0c0' : '#ff9d92'; }
+  }
+  function pickAvatar(v) {
+    var ok = false;
+    try { ok = !!(W.MDNAvatar && W.MDNAvatar.set && W.MDNAvatar.set(v)); } catch (e) {}
+    paint();
+    avMsg(ok);
+  }
+  function uploadAvatar(file) {
+    if (!file || !/^image\//.test(file.type || '')) { avMsg(false); return; }
+    if (file.size > 8 * 1024 * 1024) { avMsg(false); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var size = 192, c = D.createElement('canvas'); c.width = size; c.height = size;
+          var g = c.getContext('2d');
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          var s = Math.min(iw, ih);
+          g.drawImage(img, (iw - s) / 2, (ih - s) / 2, s, s, 0, 0, size, size);
+          pickAvatar(c.toDataURL('image/jpeg', 0.85));
+        } catch (e) { avMsg(false); }
+      };
+      img.onerror = function () { avMsg(false); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { avMsg(false); };
+    fr.readAsDataURL(file);
+  }
+  ROOT.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest('[data-pf-rename]')) { changeName(); return; }
+    if (t.closest('[data-pf-avatar]')) {
+      var card = ROOT.querySelector('#pf-avatar-card');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var ap = t.closest('[data-av-pick]');
+    if (ap) { pickAvatar('p:' + ap.getAttribute('data-av-pick')); return; }
+    if (t.closest('[data-av-auto]')) { pickAvatar(''); return; }
+    if (t.closest('[data-av-upload]')) { var fi = ROOT.querySelector('[data-av-file]'); if (fi) fi.click(); return; }
+    var sb = t.closest('[data-share-badge]');
+    if (sb && W.MDNPlus && W.MDNPlus.shareBadge) W.MDNPlus.shareBadge(sb.getAttribute('data-share-badge'));
+  });
+  ROOT.addEventListener('change', function (e) {
+    var f = e.target;
+    if (f && f.hasAttribute && f.hasAttribute('data-av-file')) uploadAvatar(f.files && f.files[0]);
+  });
+  D.addEventListener('mdn:avatar', function () { if (ROOT.querySelector('[data-pf-avatar]')) paint(); });
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', paint);
   else paint();

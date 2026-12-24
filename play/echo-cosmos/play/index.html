@@ -279,7 +279,8 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
 </style>
 <link rel="stylesheet" href="/assets/arcade-theme.css">
 <script src="/assets/track.js" defer></script>
-<style id="src-pill-css">.srcpill{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--a);color:var(--a);background:rgba(6,5,17,.6);font-weight:800;font-size:12.5px;white-space:nowrap;text-decoration:none;letter-spacing:.01em}.srcpill:hover{background:var(--a);color:#050311}@media(max-width:420px){.srcpill{padding:0 9px;font-size:11.5px}}</style></head>
+<style id="src-pill-css">.srcpill{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--a);color:var(--a);background:rgba(6,5,17,.6);font-weight:800;font-size:12.5px;white-space:nowrap;text-decoration:none;letter-spacing:.01em}.srcpill:hover{background:var(--a);color:#050311}@media(max-width:420px){.srcpill{padding:0 9px;font-size:11.5px}}</style><style>.rot{display:none!important}</style>
+</head>
 <body class="playbody wide arcade" style="--a:#ffd166;--b:#191238" data-pad="off">
 <div class="pbar">
   <a class="pbrand" href="/play/" aria-label="All games" title="All games"><img src="/assets/logo-badge.svg" alt="" width="22" height="22"><b>Arcade</b></a>
@@ -302,7 +303,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   </div>
 </div>
 
-  <div class="rot" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
+  <div class="rot off" id="rot" role="dialog" aria-modal="true" aria-labelledby="rot-t">
   <div>
     <div class="ic" aria-hidden="true">▭</div>
     <b id="rot-t">Turn the phone sideways</b>
@@ -311,15 +312,16 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   </div>
 </div>
 
-<script src="/play/api.js?v=15" defer></script>
-<script src="/play/points.js?v=15" defer></script>
-<script src="/play/ratings.js?v=15" defer></script>
-<script src="/play/player.js?v=15" defer></script>
-<script src="/play/arcade-pwa.js?v=15" defer></script>
-<script src="/play/arcade-events.js?v=15" defer></script>
-<script src="/play/bridge.js?v=15" defer></script>
+<script src="/play/api.js?v=16" defer></script>
+<script src="/play/points.js?v=16" defer></script>
+<script src="/play/ratings.js?v=16" defer></script>
+<script src="/play/player.js?v=16" defer></script>
+<script src="/play/arcade-pwa.js?v=16" defer></script>
+<script src="/play/arcade-events.js?v=16" defer></script>
+<script src="/play/bridge.js?v=16" defer></script>
 <script>
 (function(){
+  var PORTRAIT = true;
   /* Arabic page: the game opens in Arabic too. */
   try{var qq=new URLSearchParams(location.search);if(qq.get('lang')==='ar'){var fr=document.getElementById('frame');if(fr&&fr.getAttribute('src').indexOf('lang=')<0)fr.src=fr.getAttribute('src')+'&lang=ar';}}catch(e){}
   var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');
@@ -339,13 +341,13 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
     asked=true;
     try{
       var p=shell.requestFullscreen({navigationUI:'hide'});
-      if(p&&p.then)p.then(function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){});
+      if(p&&p.then)p.then(function(){try{if(!PORTRAIT&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}catch(e){}}).catch(function(){});
     }catch(e){}
   };
   document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)asked=false;});
   var rot=document.getElementById('rot'),skip=false;
   try{skip=sessionStorage.getItem('nowide')==='1'}catch(e){}
-  if(rot&&rot.classList.contains('off'))return;
+  if(rot&&rot.classList.contains('off'))rot=null;
   function widecheck(){if(!rot)return;var narrow=innerWidth<=900&&innerHeight>innerWidth*1.05;rot.classList.toggle('on',narrow&&!skip&&!document.fullscreenElement)}
   var rfs=document.getElementById('rot-fs'),rx=document.getElementById('rot-x');
   function hide(){skip=true;try{sessionStorage.setItem('nowide','1')}catch(e){}rot.classList.remove('on')}
@@ -369,10 +371,10 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   }
 })();
 </script>
-<script src="/play/share-score.js?v=15" defer></script>
-<script src="/play/play-shell.js?v=15" defer></script>
-<script src="/play/arcade-quests.js?v=15" defer></script>
-<script src="/play/arcade-plus.js?v=15" defer></script>
-<script src="/play/arcade-game-hooks.js?v=15" defer></script>
+<script src="/play/share-score.js?v=16" defer></script>
+<script src="/play/play-shell.js?v=16" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=16" defer></script>
+<script src="/play/arcade-game-hooks.js?v=16" defer></script>
 </body>
 </html>
