@@ -1,0 +1,30 @@
+name: Publish arcade player layer v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -H "Accept: application/octet-stream" -o /tmp/publish.tgz "https://filebin.net/mdnexa-topnow-20261224-1114/publish-plus.tgz"
+          echo "82c863172489d50d0c14604cf8061f0c3bfc0355b28feea2c0bc833978c9aeae  /tmp/publish.tgz" | sha256sum -c -
+          tar -xzf /tmp/publish.tgz -C .
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            rm -rf -- "$p"
+          done < .publish-delete.txt
+          rm -f .publish-delete.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add arcade player layer: quests, coins, daily challenge, profile, per-game PWA, embed, play next, 60s rating prompt"
+          git push origin HEAD:main
+          git rev-parse HEAD
