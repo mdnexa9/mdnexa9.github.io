@@ -18,7 +18,7 @@ import shutil
 
 RETIRED = {'q1k3', 'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree',
             'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
-            'vellum', 'memory-grid', 'orbit-hook'}
+            'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web'}
 
 
 def apply(build):

@@ -19,9 +19,6 @@ applies it again, so nothing is lost on the next build.
 
 # slug -> (title, description) for English landing pages.
 EN = {
-    "slay-the-web": (
-        "Slay the Web — Play Free Deck-Building Game | MD Nexa",
-        "Play Slay the Web free in your browser: a deck-building roguelike. Pick a path, fight monsters with cards and add a new card after every win. No download."),
     "hole-city": (
         "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
         "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
@@ -116,9 +113,6 @@ EN = {
 
 # slug -> (title, description) for Arabic landing pages.
 AR = {
-    "slay-the-web": (
-        "اسلاي ذا ويب — العب لعبة بطاقات مجانًا أونلاين بدون تحميل | MD Nexa",
-        "العب اسلاي ذا ويب مجانًا في المتصفح: اختر بابًا على الخريطة، قاتل الوحوش بالبطاقات، وأضف بطاقة جديدة بعد كل فوز. بدون تحميل أو حساب."),
     "hole-city": (
         "مدينة الثقب — العب لعبة ابتلاع المدينة مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب مدينة الثقب مجانًا: أنت ثقب في الشارع وثلاث دقائق لابتلاع الناس والسيارات والمباني. كبّر الثقب وأكمل الحيّ، بدون تحميل."),
@@ -260,10 +254,10 @@ GENRES = {
                "العب ألعاب جري مجانية في المتصفح: جري لا نهائي بنقرة واحدة وقلب للجاذبية من تطوير MD Nexa. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
     },
     "card-games": {
-        "en": ("Free Card Games Online — Solitaire, Deckbuilders & More | MD Nexa",
-               "Play free card games in your browser: Klondike solitaire and the Slay the Web deckbuilder. No download, no account, phone and desktop."),
-        "ar": ("ألعاب بطاقات مجانية أونلاين — سوليتير وبناء المجموعة | MD Nexa",
-               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك واسلاي ذا ويب. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
+        "en": ("Free Card Games Online — Solitaire & Mahjong | MD Nexa",
+               "Play free card games in your browser: Klondike solitaire and Mahjong solitaire. No download, no account, phone and desktop."),
+        "ar": ("ألعاب بطاقات مجانية أونلاين — سوليتير وماهجونج | MD Nexa",
+               "العب ألعاب بطاقات مجانية في المتصفح: سوليتير كلوندايك وماهجونج سوليتير. بدون تحميل أو حساب، على الجوال والكمبيوتر."),
     },
     "horror-games": {
         "en": ("Free Horror Games Online — Play Scary Browser Games, No Download | MD Nexa",

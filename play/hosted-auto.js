@@ -27,7 +27,7 @@
   if (!m) return;
   var SLUG = m[1];
 
-  /* The 28 hosted games. Own games that also use an iframe are not in this
+  /* The 27 hosted games. Own games that also use an iframe are not in this
      list: bridge.js + share-score.js already handle their scores. */
   var HOSTED = {
     'sunforge': 1, 'cayley': 1, 'ring-battle': 1, 'voidsea': 1, 'hexgl': 1,
@@ -36,7 +36,7 @@
     'regolith': 1, 'kart-royale': 1, 'mahjong-solitaire': 1, 'chess': 1,
     'solitaire': 1, 'dark-room': 1, 'hextris': 1, 'space-company': 1,
     'minipunk': 1, 'antimatter-dimensions': 1, 'micropolis': 1,
-    'slay-the-web': 1, 'shapez': 1, 'shattered-pixel-dungeon': 1, 'doom': 1
+    'shapez': 1, 'shattered-pixel-dungeon': 1, 'doom': 1
   };
   if (!HOSTED[SLUG]) return;
 

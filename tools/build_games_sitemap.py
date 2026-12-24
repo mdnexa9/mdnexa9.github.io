@@ -18,7 +18,7 @@ OUT = ROOT / "sitemap-games.xml"
 BASE = "https://mdnexa.online"
 RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree', 'night-circuit',
            'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
-           'vellum', 'memory-grid', 'orbit-hook'}
+           'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web'}
 
 AR = ROOT / "ar" / "play"
 

@@ -386,7 +386,7 @@ GUIDES = {
 }
 
 RELATED = {
-    'shattered-pixel-dungeon': [('/play/slay-the-web/', 'Slay the Web'),
+    'shattered-pixel-dungeon': [('/play/loop/', 'Loop'),
                                 ('/play/rpg-games/', 'RPG & roguelike games'),
                                 ('/play/doom-clone/', 'Hell Corridor'),
                                 ('/play/micropolis/', 'MicropolisJS')],

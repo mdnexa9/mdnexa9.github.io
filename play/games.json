@@ -1,15 +1,15 @@
 [
  {
-  "title": "MD Bolt Master",
-  "slug": "bolt-master",
-  "url": "/play/bolt-master/",
+  "title": "ECHO: Blocks",
+  "slug": "echo-blocks",
+  "url": "/play/echo-blocks/",
   "license": "MD Nexa",
   "license_full": "Our own code",
   "repo": "",
   "author": "MD Nexa",
   "category": "puzzle",
   "score": 4.9,
-  "blurb": "A colour-sorting bolt puzzle: move nuts between bolts until every colour sits in its own column, across 100+ levels with mystery nuts, locks and a daily challenge.",
+  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
   "own": true
  },
  {
@@ -39,16 +39,16 @@
   "own": true
  },
  {
-  "title": "ECHO: Blocks",
-  "slug": "echo-blocks",
-  "url": "/play/echo-blocks/",
+  "title": "MD Bolt Master",
+  "slug": "bolt-master",
+  "url": "/play/bolt-master/",
   "license": "MD Nexa",
   "license_full": "Our own code",
   "repo": "",
   "author": "MD Nexa",
   "category": "puzzle",
   "score": 4.9,
-  "blurb": "A neon 8x8 block puzzle: drag pieces, fill rows and columns, chain musical combos, use the echo pulse and unlock styles across 80 levels.",
+  "blurb": "A colour-sorting bolt puzzle: move nuts between bolts until every colour sits in its own column, across 100+ levels with mystery nuts, locks and a daily challenge.",
   "own": true
  },
  {
@@ -751,19 +751,6 @@
   "category": "strategy",
   "score": 4.7,
   "blurb": "The open-source city simulator EA released in 2009, rebuilt in JavaScript: zone land, lay roads, set the tax rate and keep the budget alive while the city grows or catches fire.",
-  "own": false
- },
- {
-  "title": "Slay the Web",
-  "slug": "slay-the-web",
-  "url": "/play/slay-the-web/",
-  "license": "AGPL-3.0",
-  "license_full": "AGPL-3.0 — Oskar Rough and contributors",
-  "repo": "https://github.com/oskarrough/slaytheweb",
-  "author": "Oskar Rough and contributors",
-  "category": "cards",
-  "score": 4.8,
-  "blurb": "A deck-building roguelike in a browser tab: climb the dungeon map, fight with cards and rebuild the deck each run.",
   "own": false
  },
  {

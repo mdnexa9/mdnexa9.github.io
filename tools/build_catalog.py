@@ -25,7 +25,7 @@ BASE = "https://mdnexa.online"
 # never lists a game that has no page any more.
 RETIRED = {'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree', 'night-circuit',
            'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
-           'vellum', 'memory-grid', 'orbit-hook'}
+           'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web'}
 
 CATS = [("action", "Action & reflex"), ("shooter", "Shooters"), ("platformer", "Platformers"),
         ("racing", "Racing"), ("horror", "Horror"), ("puzzle", "Puzzles"),

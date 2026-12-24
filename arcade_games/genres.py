@@ -145,12 +145,11 @@ INTRO = {
         "لعبة تسلّل واحدة: «غلووم» من الأعلى، وفكرتها كلها أن ضوء الفانوس يتوقف عند الجدران ويضيق في "
         "الظل. أنت لست أسرع من الحرّاس، فتتحرك حين يكون الضوء في مكان آخر — أي أنها لغز بمعطف تسلّل."),
     "cards": (
-        "Three card games: Klondike Solitaire and Mahjong Solitaire for a quiet break, and Slay the Web, a "
-        "deck-building roguelike where every win adds a card to your deck. One is a table classic, one is a "
-        "tile-matching puzzle, and the deckbuilder is the closest thing here to a run you finish in a lunch break.",
-        "ثلاث ألعاب بطاقات: سوليتير كلوندايك وماهجونج سوليتير لاستراحة هادئة، واسلاي ذا ويب، لعبة بناء مجموعة "
-        "حيث يضيف كل فوز بطاقة إلى مجموعتك. الأولى لعبة طاولة كلاسيكية، والثانية لغز مطابقة بلاطات، وبناء "
-        "المجموعة أقرب ما هنا إلى جولة تنتهي في استراحة غداء."),
+        "Two card games: Klondike Solitaire and Mahjong Solitaire for a quiet break. One is a table classic, "
+        "one is a tile-matching puzzle. Both are one-player, both save your progress, and neither needs an "
+        "account or an install.",
+        "لعبتا بطاقات: سوليتير كلوندايك وماهجونج سوليتير لاستراحة هادئة. الأولى لعبة طاولة كلاسيكية، "
+        "والثانية لغز مطابقة بلاطات. كلتاهما للاعب واحد، وتحفظان تقدمك، ولا تحتاجان حسابًا أو تثبيتًا."),
     "match3": (
         "Two match-3 games, and Prismfall does real cascades — six levels, burst gems, and prisms that clear a "
         "whole colour. If you have played a thousand of these, the cascades are the reason to try this one.",
@@ -227,7 +226,7 @@ FAQ = {
     "stealth": ("Is Gloam turn-based?",
                "No, it is real-time, but the guards follow light and sound, so it plays like a slow puzzle."),
     "cards": ("Which card game should I start with?",
-               "Solitaire is the quiet classic; Slay the Web is the deckbuilder, with a new card after every win and a run that fits in a lunch break."),
+               "Start with Klondike Solitaire for a quiet classic; choose Mahjong Solitaire when you want a tile-matching puzzle instead."),
     "match3": ("What makes Prismfall different from other match-3 games?",
                "Real cascades and prisms that clear an entire colour, across six hand-built levels rather than endless levels."),
     "trivia": ("When do the Trivault questions change?",
@@ -270,7 +269,7 @@ FAQ_AR = {
     "stealth": ("هل غلووم لعبة أدوار؟",
                "لا، هي لحظية، لكن الحرّاس يتبعون الضوء والصوت، فتُلعب كلغز بطيء."),
     "cards": ("بأي لعبة بطاقات أبدأ؟",
-               "سوليتير هي الكلاسيكية الهادئة، واسلاي ذا ويب هي بناء المجموعة: بطاقة جديدة بعد كل فوز وجولة تنتهي في استراحة غداء."),
+               "ابدأ بسوليتير كلوندايك للكلاسيكية الهادئة، واختر ماهجونج سوليتير إن أردت لغز مطابقة البلاطات."),
     "match3": ("ما الذي يميّز بريزمفول عن بقية ألعاب المطابقة؟",
                "سقوط حقيقي ومناشير تمسح لونًا كاملًا، في ستة مستويات مصممة يدويًا لا مستويات لا نهائية."),
     "trivia": ("متى تتغير أسئلة تريفولت؟",
