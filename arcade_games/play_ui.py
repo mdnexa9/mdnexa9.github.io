@@ -121,6 +121,14 @@ ROTATE = (
     '</div></div>'
 )
 
+# Games that load a portrait or scrollable page inside the stage and play fine
+# upright: they get no "turn the phone sideways" gate on a wide ratio.
+PORTRAIT_GAMES = {
+    'antimatter-dimensions', 'cayley', 'dark-room', 'hextris',
+    'mahjong-solitaire', 'micropolis', 'minipunk', 'shapez', 'solitaire',
+    'space-company',
+}
+
 # Games whose only controls are the keyboard get the shared on-screen pad on
 # touch screens (play/pad.js sends the same key events the game already reads).
 TOUCH = {
@@ -188,7 +196,7 @@ def enhance(build):
         # Games whose page already has its own portrait stage (the full-bleed
         # imports, isometric worlds and neon-vortex's turned frame) need no
         # "turn the phone sideways" gate: they fill a portrait screen already.
-        if rw > rh and '100dvh - 58px' not in html:
+        if rw > rh and '100dvh - 58px' not in html and game['slug'] not in PORTRAIT_GAMES:
             html = html.replace('<div class="pstage', ROTATE + '\n  <div class="pstage', 1)
         html = html.replace('<div class="pshell">',
                             '<div class="pshell">\n  ' + FULLSCREEN_X, 1)

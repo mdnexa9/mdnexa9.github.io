@@ -30,6 +30,7 @@
     play: 'العب ▶', empty: '—', streakDays: '{n} يوم', footer: 'كل شيء يُحفظ على جهازك فقط. لا حساب ولا بيانات شخصية.',
     avatarTitle: 'الصورة الرمزية', avatarPick: 'اختر صورة', avatarHint: 'اختر صورة جاهزة أو ارفع صورتك من جهازك. الصورة تُحفظ على جهازك فقط.',
     avatarUpload: 'ارفع صورتك', avatarAuto: 'تلقائية', avatarSaved: 'تم حفظ الصورة ✓', avatarBad: 'تعذّر حفظ الصورة. جرّب صورة أصغر.',
+    avatarHeic: 'هذه صورة HEIC من الآيفون ولا يقرأها هذا المتصفح. اختر صورة JPG أو PNG بدلًا منها.',
     metricsTitle: 'قياس الميزات على جهازك', metricsHint: 'عدّادات محلية لما استُخدم على هذا الجهاز فقط: التضمين، «العب بعدها»، بطاقة التقييم، التثبيت والمشاركة. لا تُرسل إلى أي خادم.',
     metricsEmpty: 'لا قياسات بعد — استخدم أي ميزة وسيظهر عددها هنا.', metricsCopy: 'انسخ JSON', metricsReset: 'صفّر العدّادات', metricsResetDone: 'صُفّرت العدّادات.', metricsCopied: 'نُسخ ✓', metricsToday: 'استخدامات اليوم',
     metricLabels: {
@@ -54,6 +55,7 @@
     play: 'Play ▶', empty: '—', streakDays: '{n} days', footer: 'Everything stays in this browser only. No account, no personal data.',
     avatarTitle: 'Profile picture', avatarPick: 'Choose picture', avatarHint: 'Pick one of these pictures, or upload your own from this device. It stays on this device only.',
     avatarUpload: 'Upload picture', avatarAuto: 'Automatic', avatarSaved: 'Picture saved ✓', avatarBad: 'Could not save that picture. Try a smaller image.',
+    avatarHeic: 'This is a HEIC photo from an iPhone and this browser cannot read it. Choose a JPG or PNG picture instead.',
     metricsTitle: 'Feature use on this device', metricsHint: 'Local counters for what was used on this device only: embed, “play next”, the rating prompt, install and sharing. Nothing is sent to a server.',
     metricsEmpty: 'No counts yet — use any feature and its number appears here.', metricsCopy: 'Copy JSON', metricsReset: 'Reset counters', metricsResetDone: 'Counters reset.', metricsCopied: 'Copied ✓', metricsToday: 'Uses today',
     metricLabels: {
@@ -185,7 +187,7 @@
         return '<button type="button" class="mdn-avpick' + (on ? ' on' : '') + '" data-av-pick="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
           '<img src="' + esc(p.url) + '" alt="" width="44" height="44"><span>' + esc(AR ? (p.ar || p.en) : (p.en || p.ar)) + '</span></button>';
       }).join('') + '</div>' +
-      '<div class="mdn-mrow"><button type="button" class="mdn-btn" data-av-upload>' + esc(S.avatarUpload) + '</button>' +
+      '<div class="mdn-mrow"><button type="button" class="mdn-btn' + (/^data:/.test(avCur || '') ? ' av-on' : '') + '" data-av-upload>' + esc(S.avatarUpload) + '</button>' +
       '<input type="file" accept="image/*" data-av-file hidden></div>' +
       '<p class="mdn-note" id="pf-avnote"></p></section>';
 
@@ -370,7 +372,9 @@
   }
   function avMsg(ok) {
     var n = ROOT.querySelector('#pf-avnote');
-    if (n) { n.textContent = ok ? S.avatarSaved : S.avatarBad; n.style.color = ok ? '#8ef0c0' : '#ff9d92'; }
+    if (!n) return;
+    n.textContent = ok === true ? S.avatarSaved : ok === 'heic' ? S.avatarHeic : S.avatarBad;
+    n.style.color = ok === true ? '#8ef0c0' : '#ff9d92';
   }
   function pickAvatar(v) {
     var ok = false;
@@ -379,7 +383,10 @@
     avMsg(ok);
   }
   function uploadAvatar(file) {
-    if (!file || !/^image\//.test(file.type || '')) { avMsg(false); return; }
+    if (!file) { avMsg(false); return; }
+    var tp = String(file.type || '').toLowerCase(), fn = String(file.name || '').toLowerCase();
+    var heic = /hei[cf]/.test(tp) || /\.hei[cf]$/.test(fn);
+    if (!/^image\//.test(tp) && !heic) { avMsg(false); return; }
     if (file.size > 8 * 1024 * 1024) { avMsg(false); return; }
     var fr = new FileReader();
     fr.onload = function () {
@@ -394,7 +401,7 @@
           pickAvatar(c.toDataURL('image/jpeg', 0.85));
         } catch (e) { avMsg(false); }
       };
-      img.onerror = function () { avMsg(false); };
+      img.onerror = function () { avMsg(heic ? 'heic' : false); };
       img.src = fr.result;
     };
     fr.onerror = function () { avMsg(false); };
