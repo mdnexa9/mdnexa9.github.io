@@ -28,6 +28,8 @@ AR = ROOT / "ar" / "play"
 NAMES = {
     "voxelcraft": ("Voxelcraft", "Voxelcraft"),
     "almost-there": ("Almost There", "Almost There"),
+    "slay-the-web": ("Slay the Web", "Slay the Web"),
+    "dino-run": ("Dino Run", "Dino Run"),
 }
 
 # slug -> (why the visitor came, [(slug, English line, Arabic line), ...]).
@@ -61,6 +63,36 @@ PICKS = {
             ("echo-survivors",
              "Neon arena survival in the ECHO world: dodge swarms and level up.",
              "نجاة في ساحة نيون بعالم ECHO: تفادَ الأسراب وارفع مستواك."),
+        ],
+    ),
+    "slay-the-web": (
+        ("Looking for a roguelike run to lose an evening to? Try one of these free games instead:",
+         "تبحث عن لعبة روجلايك تسرق منك أمسية؟ جرّب إحدى هذه الألعاب المجانية بدلاً منها:"),
+        [
+            ("sunforge",
+             "An action RPG: pick a class, clear a new dungeon each run and beat bosses.",
+             "لعبة أدوار أكشن: اختر صنفك واملأ زنزانة جديدة كل محاولة واهزم الزعماء."),
+            ("shattered-pixel-dungeon",
+             "A classic roguelike dungeon crawler: every run is new and every death is a lesson.",
+             "روجلايك كلاسيكي في الزنزانة: كل محاولة جديدة وكل موت درس."),
+            ("loststorm",
+             "A story-driven action RPG: click to move, fight through a storm-swept world and spend skill points.",
+             "أكشن آر بي جي بقصة: انقر للتحرك وقاتل عبر عالم اجتاحته العاصفة ووزّع نقاط المهارات."),
+        ],
+    ),
+    "dino-run": (
+        ("Came to jump over cacti as a dinosaur? Try one of these free runner games instead:",
+         "جئت لتقفز فوق الصبار بديناصور؟ جرّب إحدى ألعاب الجري المجانية هذه بدلاً منها:"),
+        [
+            ("neon-runner",
+             "A one-tap rooftop runner: double jump, dodge spikes and drones and chase your distance record.",
+             "جري على الأسطح بنقرة: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات وطارد رقمك القياسي."),
+            ("flip-rush",
+             "Flip gravity to run on the ceiling and the floor in a fast one-tap endless runner.",
+             "اقلب الجاذبية واجرِ على السقف والأرض في لعبة جري سريعة بنقرة واحدة."),
+            ("riftjump",
+             "A one-button runner: hold to jump higher, tap again in the air and clear broken islands, spikes and drones.",
+             "جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء لتجتاز الجزر المكسورة والأشواك والدرونات."),
         ],
     ),
 }
