@@ -15,7 +15,7 @@
  */
 'use strict';
 
-var VERSION = 'mdn-arcade-2026-12-25a';
+var VERSION = 'mdn-arcade-2026-12-25b';
 var SHELL = 'mdn-shell-' + VERSION;
 var RUNTIME = 'mdn-runtime-' + VERSION;
 var OFFLINE_URL = '/offline/';
