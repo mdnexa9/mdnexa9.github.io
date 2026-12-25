@@ -161,6 +161,7 @@ body.playbody{--a:var(--mdn-a)!important}
   background:var(--mdn-grad);color:#06101c;cursor:pointer;text-decoration:none}
 .mdn-btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--mdn-line);color:var(--mdn-ink)}
 .mdn-btn:hover,.mdn-btn:focus-visible{filter:brightness(1.08);outline:none}
+.mdn-btn.av-on{border:1px solid var(--mdn-a);background:rgba(78,213,255,.14);box-shadow:0 0 0 2px rgba(78,213,255,.25)}
 .mdn-mrow .mdn-x{margin-inline-start:auto}
 .mdn-note{font-size:11.5px;color:var(--mdn-good);margin-top:8px;min-height:1em}
 .mdn-badge-prev{display:block;width:min(280px,100%);margin:0 auto 10px;border-radius:16px;border:1px solid var(--mdn-line)}
