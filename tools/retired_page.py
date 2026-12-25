@@ -32,6 +32,66 @@ NAMES = {
     "dino-run": ("Dino Run", "Dino Run"),
 }
 
+# Old games retired before the suggestion page existed: their original title and
+# the arcade category they belonged to. The page picks similar live games of
+# that category (see picks_for).
+TITLES = {
+    "air-war": "Aircraft War", "asteroid-field": "Asteroid Field", "astray": "Astray",
+    "bitburner": "Bitburner", "block-out": "Block Out", "blockrain": "Blockrain",
+    "brick-storm": "Brick Storm", "brickfall": "Brickfall", "bubble-shooter": "Bubble Pop",
+    "city-builder": "City Builder", "clumsy-bird": "Clumsy Bird", "complicit": "Complicit",
+    "crate-climber": "Crate Climber", "cube-range": "Cube Range", "dead-again": "Dead Again",
+    "delta-strike": "Delta Strike", "doodle-jump": "Doodle Jump", "doom-clone": "Hell Corridor",
+    "draughts": "Draughts", "elematter": "Elematter", "gauntlet": "Gauntlet",
+    "gem-shift": "Gem Shift", "highway-404": "Highway 404", "invaders": "Alien Waves",
+    "kaboom": "Kaboom", "littlecity": "Little City", "lumen-isles": "Lumen Isles",
+    "luminous-lake": "Luminous Lake", "openttd": "OpenTTD", "orb-island": "Orb Island",
+    "outrun-racer": "Outrun Racer", "pacman": "Pac-Man", "paddle-duel": "Paddle Duel",
+    "particle-lab": "Particle Lab", "q1k3": "Q1K3", "radius-raid": "Radius Raid",
+    "rainline": "Rainline", "six-and-seven": "Six and Seven", "snakes": "Snakes",
+    "sokoban": "Sokoban", "space-huggers": "Space Huggers", "star-battle": "Star Battle",
+    "stolen-sword": "Stolen Sword", "submersible": "Submersible Warship 2063",
+    "sunset-drive": "Sunset Drive", "tap-tap-tap": "Tap Tap Tap", "tiny-world": "TinyWorld",
+    "tower-ascent": "Tower Ascent", "tower-climb": "Tower Climb",
+    "tower-defense": "Tower Defense", "tower-game": "Tower Game",
+    "tropical-island": "Tropical Island", "unciv": "Unciv", "underrun": "Underrun",
+    "watchtower": "Watchtower", "wordpluck": "Word Pluck", "xx142-b2": "xx142-b2.exe",
+    "beatline": "Beatline", "flappy": "Flappy", "gloam": "Gloam", "inklands": "Inklands",
+    "rampart": "Rampart", "skifree": "SkiFree", "prism-reaper": "Prism Reaper",
+}
+
+CATS = {
+    "air-war": "action", "asteroid-field": "shooter", "astray": "puzzle",
+    "bitburner": "idle", "block-out": "puzzle", "blockrain": "puzzle",
+    "brick-storm": "action", "brickfall": "puzzle", "bubble-shooter": "match3",
+    "city-builder": "tycoon", "clumsy-bird": "action", "complicit": "shooter",
+    "crate-climber": "platformer", "cube-range": "shooter", "dead-again": "shooter",
+    "delta-strike": "shooter", "doodle-jump": "runner", "doom-clone": "shooter",
+    "draughts": "strategy", "elematter": "strategy", "gauntlet": "rpg",
+    "gem-shift": "match3", "highway-404": "racing", "invaders": "shooter",
+    "kaboom": "puzzle", "littlecity": "strategy", "lumen-isles": "action",
+    "luminous-lake": "action", "openttd": "strategy", "orb-island": "action",
+    "outrun-racer": "racing", "pacman": "action", "paddle-duel": "sports",
+    "particle-lab": "puzzle", "q1k3": "shooter", "radius-raid": "shooter",
+    "rainline": "racing", "six-and-seven": "shooter", "snakes": "action",
+    "sokoban": "puzzle", "space-huggers": "platformer", "star-battle": "shooter",
+    "stolen-sword": "platformer", "submersible": "shooter", "sunset-drive": "racing",
+    "tap-tap-tap": "action", "tiny-world": "action", "tower-ascent": "platformer",
+    "tower-climb": "platformer", "tower-defense": "strategy", "tower-game": "puzzle",
+    "tropical-island": "action", "unciv": "strategy", "underrun": "shooter",
+    "watchtower": "action", "wordpluck": "puzzle", "xx142-b2": "action",
+    "beatline": "action", "flappy": "action", "gloam": "action", "inklands": "strategy",
+    "rampart": "strategy", "skifree": "sports", "prism-reaper": "action",
+}
+
+# Categories with fewer than three live games borrow from a close one, so every
+# retired page still offers a row of three cards.
+RELATED = {
+    "match3": ["puzzle"], "tycoon": ["strategy", "idle"], "sports": ["action"],
+    "cards": ["puzzle"], "horror": ["action"], "trivia": ["puzzle"],
+    "runner": ["platformer"], "merge": ["puzzle"], "idle": ["tycoon"],
+}
+
 # slug -> (why the visitor came, [(slug, English line, Arabic line), ...]).
 # The picks are hand-chosen so they really are close to the retired game.
 PICKS = {
@@ -212,15 +272,25 @@ def _ar_names():
 
 def picks_for(category, n=3):
     """The n best kept games of one category, our own games first."""
-    rows = [g for g in _rows() if g.get("category") == category]
-    rows.sort(key=lambda g: (not g.get("own"), -(g.get("score") or 0)))
-    return [(g["slug"], "", "") for g in rows[:n]]
+    out, seen = [], set()
+    for cat in [category] + RELATED.get(category, []):
+        rows = [g for g in _rows() if g.get("category") == cat]
+        rows.sort(key=lambda g: (not g.get("own"), -(g.get("score") or 0)))
+        for g in rows:
+            if g["slug"] in seen:
+                continue
+            seen.add(g["slug"])
+            out.append((g["slug"], "", ""))
+            if len(out) >= n:
+                return out
+    return out
 
 
 def _name(slug, lang):
     if slug in NAMES:
         return NAMES[slug][0 if lang == "en" else 1]
-    return slug.replace("-", " ").title()
+    title = TITLES.get(slug) or slug.replace("-", " ").title()
+    return title if lang == "en" else title
 
 
 def render(slug, lang, picks=None, intro=None, name=None, total=None):
@@ -231,7 +301,10 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
     if intro is None:
         intro = PICKS[slug][0] if slug in PICKS else DEFAULT_INTRO
     if picks is None:
-        picks = PICKS[slug][1] if slug in PICKS else []
+        if slug in PICKS:
+            picks = PICKS[slug][1]
+        else:
+            picks = picks_for(CATS[slug]) if slug in CATS else []
     cards = []
     names = []
     for item in picks:
