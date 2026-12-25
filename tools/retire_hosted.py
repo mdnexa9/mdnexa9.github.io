@@ -6,7 +6,8 @@ is 100% our own code. This script does the removal everywhere at once:
 
   1. drops the slugs from play/games.json;
   2. deletes play/<slug>/, ar/play/<slug>/ and the cover image;
-  3. leaves a small noindex redirect at the old English and Arabic addresses;
+  3. leaves a noindex page at the old English and Arabic addresses that says
+     why the game is gone and links to similar games that are still here;
   4. removes the Arabic copy for those slugs from arcade_games/i18n_ar.py;
   5. removes them from urls.txt, indexnow-payload.json and sitemap.xml;
   6. points related-game cards in the pages that stay at a kept game.
@@ -27,30 +28,13 @@ import re
 import shutil
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import retired_page  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
 AR = ROOT / "ar" / "play"
 I18N = ROOT / "arcade_games" / "i18n_ar.py"
-
-STUB = """<!doctype html>
-<html lang="{lang}"{dir}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://mdnexa.online{home}">
-<meta http-equiv="refresh" content="0; url={home}">
-<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#05060f;color:#eef1f9;
-font:16px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;text-align:center;padding:24px}}
-a{{color:#4ed5ff}}</style>
-</head>
-<body>
-<p>{body} <a href="{home}">{link}</a></p>
-</body>
-</html>
-"""
-
 
 def strip_i18n(slugs):
     text = I18N.read_text(encoding="utf-8")
@@ -78,17 +62,10 @@ def main(slugs):
         cover = PLAY / "covers" / (slug + ".jpg")
         if cover.exists():
             cover.unlink()
-        for p in (PLAY / slug, PLAY / slug / "play"):
-            p.mkdir(parents=True, exist_ok=True)
-            (p / "index.html").write_text(STUB.format(
-                lang="en", dir="", title="This game has been removed — MD Nexa Arcade",
-                home="/play/", body="This game was retired. The rest of the arcade is here:",
-                link="all games"), encoding="utf-8")
-        (AR / slug).mkdir(parents=True, exist_ok=True)
-        (AR / slug / "index.html").write_text(STUB.format(
-            lang="ar", dir=' dir="rtl"', title="أُزيلت هذه اللعبة — أركيد MD Nexa",
-            home="/ar/play/", body="أُزيلت هذه اللعبة. بقية الألعاب هنا:",
-            link="كل الألعاب"), encoding="utf-8")
+        cat = next((g["category"] for g in drop if g["slug"] == slug), None)
+        picks = retired_page.picks_for(cat) if cat else []
+        retired_page.write(slug, "en", picks=picks or None)
+        retired_page.write(slug, "ar", picks=picks or None)
         manifest = PLAY / "covers" / "manifest.json"
         if manifest.exists():
             data = json.loads(manifest.read_text(encoding="utf-8"))

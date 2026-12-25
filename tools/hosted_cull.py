@@ -12,8 +12,9 @@ Some hosted copies were filed as "MD Nexa" with no author, and many were too
 weak for the shelf. This script does four things, once:
 
   1. drops the weak hosted games from play/games.json;
-  2. deletes their folders, pages and covers, and leaves a small noindex
-     redirect at every old address so an indexed URL does not hit a 404;
+  2. deletes their folders, pages and covers, and leaves a noindex page at
+     every old address that links to similar games, so an indexed URL does
+     not hit a 404 and the visitor still finds something to play;
   3. fills the real licence, author and source for the hosted games we keep
      (read from the CREDITS file when the game has one);
   4. points related-game cards in the pages that stay at a game we keep.
@@ -31,6 +32,10 @@ import json
 import pathlib
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import retired_page  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAY = ROOT / "play"
@@ -53,26 +58,6 @@ AUTHOR_FIX = {
     "tiny-world": "TinyWorld contributors (zann06)",
     "pelican-ride": "liyue-aigc",
 }
-
-STUB = """<!doctype html>
-<html lang="{lang}"{dir}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://mdnexa.online{home}">
-<meta http-equiv="refresh" content="0; url={home}">
-<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#05060f;color:#eef1f9;
-font:16px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;text-align:center;padding:24px}}
-a{{color:#4ed5ff}}</style>
-</head>
-<body>
-<p>{body} <a href="{home}">{link}</a></p>
-</body>
-</html>
-"""
-
 
 def credits(slug):
     """Return (repo, author, licence) from the CREDITS file, or empty strings."""
@@ -163,21 +148,10 @@ def main():
         cover = PLAY / "covers" / (slug + ".jpg")
         if cover.exists():
             cover.unlink()
-        for p in (PLAY / slug, PLAY / slug / "play"):
-            p.mkdir(parents=True, exist_ok=True)
-            (p / "index.html").write_text(STUB.format(
-                lang="en", dir="",
-                title="This game has been removed — MD Nexa Arcade",
-                home="/play/",
-                body="This game was retired. The rest of the arcade is here:",
-                link="all games"), encoding="utf-8")
-        (AR / slug).mkdir(parents=True, exist_ok=True)
-        (AR / slug / "index.html").write_text(STUB.format(
-            lang="ar", dir=' dir="rtl"',
-            title="أُزيلت هذه اللعبة — أركيد MD Nexa",
-            home="/ar/play/",
-            body="أُزيلت هذه اللعبة. بقية الألعاب هنا:",
-            link="كل الألعاب"), encoding="utf-8")
+        cat = next((g["category"] for g in drop if g["slug"] == slug), None)
+        picks = retired_page.picks_for(cat) if cat else []
+        retired_page.write(slug, "en", picks=picks or None)
+        retired_page.write(slug, "ar", picks=picks or None)
     print("games:", len(rows), "->", len(kept), "| own", len(own),
           "| hosted kept", len(keep), "| hosted removed", len(dropped))
     print("removed:", " ".join(dropped))

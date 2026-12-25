@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""The page that stays behind when a game leaves the arcade.
+
+Old links and search results still arrive at a retired game's address. This
+page says plainly that the game is gone, gives the reason, and offers the
+closest games that are still on the shelf, so the visit is not wasted.
+
+It replaces the old zero-second meta-refresh stub, which sent every visitor
+straight to /play/ before they could read anything.
+
+Regenerate the pages of the games retired so far:
+
+    python3 tools/retired_page.py voxelcraft almost-there
+
+The retire scripts (retire_hosted.py, hosted_cull.py) call write() for each
+game they remove, so a new retirement gets the same page.
+"""
+import html
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLAY = ROOT / "play"
+AR = ROOT / "ar" / "play"
+
+# slug -> (English name, Arabic name) for games whose address is already retired.
+NAMES = {
+    "voxelcraft": ("Voxelcraft", "Voxelcraft"),
+    "almost-there": ("Almost There", "Almost There"),
+}
+
+# slug -> (why the visitor came, [(slug, English line, Arabic line), ...]).
+# The picks are hand-chosen so they really are close to the retired game.
+PICKS = {
+    "voxelcraft": (
+        ("Looking for a voxel world to mine and build in? Try one of these free games instead:",
+         "تبحث عن عالم مكعبات للتنقيب والبناء؟ جرّب إحدى هذه الألعاب المجانية بدلاً منها:"),
+        [
+            ("voxel-musou",
+             "A 3D voxel world and a crowd battle, straight in the browser.",
+             "عالم مكعبات ثلاثي الأبعاد ومعركة حشود داخل المتصفح."),
+            ("sky-isles",
+             "Explore nine floating 3D islands above the clouds.",
+             "استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب."),
+            ("foundry",
+             "Mine ore, smelt it and grow your factory while you are away.",
+             "استخرج الخام واصهره وطوّر مصنعك حتى وأنت بعيد."),
+        ],
+    ),
+    "almost-there": (
+        ("Came for a short, atmospheric horror game? Try one of these free games instead:",
+         "جئت من أجل لعبة رعب قصيرة بأجواء مميزة؟ جرّب إحدى هذه الألعاب المجانية بدلاً منها:"),
+        [
+            ("echo",
+             "A 3D sonar horror game: see with sound in complete darkness.",
+             "لعبة رعب ثلاثية الأبعاد بالسونار: أَبصِر بالصوت في الظلام الكامل."),
+            ("night-ward",
+             "First-person horror in a dark hospital ward: find four fuses and fix the lift.",
+             "رعب بمنظور الشخص الأول في جناح مظلم: جد أربعة مصاهر وأصلح المصعد."),
+            ("echo-survivors",
+             "Neon arena survival in the ECHO world: dodge swarms and level up.",
+             "نجاة في ساحة نيون بعالم ECHO: تفادَ الأسراب وارفع مستواك."),
+        ],
+    ),
+}
+
+DEFAULT_INTRO = (
+    "These free games from the arcade are close in style — try one instead:",
+    "هذه ألعاب مجانية من الأركيد قريبة منها — جرّب واحدة بدلاً منها:",
+)
+
+TEXT = {
+    "en": {
+        "lang": ' lang="en"',
+        "kicker": "Retired game",
+        "title": "{name} was retired — similar free browser games | MD Nexa",
+        "desc": "{name} is no longer in MD Nexa Arcade. Play similar free browser games instead: {names}. No download, no account.",
+        "h1": "{name} is no longer part of MD Nexa Arcade",
+        "p1": "{name} was a third-party (hosted) game. We removed it from the arcade, so this page no longer loads the game.",
+        "all": "Browse all {total} free games",
+        "home": "MD Nexa home",
+        "canon": "https://mdnexa.online/play/",
+        "play": "/play/",
+        "home_url": "/",
+        "prefix": "/play/",
+    },
+    "ar": {
+        "lang": ' lang="ar" dir="rtl"',
+        "kicker": "لعبة مُزالة",
+        "title": "أُزيلت {name} — ألعاب مجانية مشابهة | MD Nexa",
+        "desc": "{name} لم تعد في أركيد MD Nexa. العب ألعاب مجانية مشابهة بدلاً منها: {names}. بدون تحميل وبدون حساب.",
+        "h1": "{name} لم تعد جزءًا من أركيد MD Nexa",
+        "p1": "كانت {name} لعبة خارجية مستضافة. أزلناها من الأركيد، لذلك لم تعد هذه الصفحة تحمّل اللعبة.",
+        "all": "تصفّح كل الألعاب المجانية ({total})",
+        "home": "الرئيسية",
+        "canon": "https://mdnexa.online/ar/play/",
+        "play": "/ar/play/",
+        "home_url": "/ar/",
+        "prefix": "/ar/play/",
+    },
+}
+
+CSS = """*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05060f;color:#eef1f9;
+font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;
+background-image:radial-gradient(600px 320px at 50% -90px,rgba(78,213,255,.16),transparent 70%)}
+main{max-width:820px;margin:0 auto;padding:30px 18px 56px}
+a{color:#4ed5ff}
+.kicker{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8b93c7}
+h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
+.lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
+.ask{margin:24px 0 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
+overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
+.card:hover,.card:focus-visible{border-color:rgba(78,213,255,.55)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#10142a}
+.card .body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
+.card .t{font-weight:700;font-size:15px}
+.card .n{font-size:13px;color:#aab1d4;line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
+text-decoration:none;background:#4ed5ff;color:#04121a}
+.btn.ghost{background:transparent;color:#eef1f9;border:1px solid rgba(255,255,255,.2)}
+@media(max-width:560px){
+.grid{grid-template-columns:1fr}
+.card{flex-direction:row}
+.card img{width:96px;height:96px;flex:0 0 96px;aspect-ratio:auto}
+.card .body{padding:10px 12px}
+}"""
+
+PAGE = """<!doctype html>
+<html{lang}>
+<head>
+<meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{canon}">
+<meta name="theme-color" content="#05060f">
+<style>
+{css}
+</style>
+<script src="/assets/track.js" defer></script>
+</head>
+<body>
+<main>
+<p class="kicker">{kicker}</p>
+<h1>{h1}</h1>
+<p class="lead">{p1}</p>
+<p class="ask">{ask}</p>
+<div class="grid">
+{cards}
+</div>
+<div class="cta"><a class="btn" href="{play}">{all}</a><a class="btn ghost" href="{home_url}">{home}</a></div>
+</main>
+</body>
+</html>
+"""
+
+CARD = ('<a class="card" href="{href}"><img src="/play/covers/{slug}.jpg" alt="" '
+        'width="512" height="512"><span class="body">'
+        '<span class="t">{title}</span><span class="n">{note}</span></span></a>')
+
+
+def _rows():
+    return json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
+
+
+def _ar_names():
+    try:
+        sys.path.insert(0, str(ROOT / "arcade_games"))
+        from i18n_ar import GAMES
+        return {k: v[0] for k, v in GAMES.items()}
+    except Exception:  # noqa: BLE001 - Arabic names are a nice-to-have
+        return {}
+
+
+def picks_for(category, n=3):
+    """The n best kept games of one category, our own games first."""
+    rows = [g for g in _rows() if g.get("category") == category]
+    rows.sort(key=lambda g: (not g.get("own"), -(g.get("score") or 0)))
+    return [(g["slug"], "", "") for g in rows[:n]]
+
+
+def _name(slug, lang):
+    if slug in NAMES:
+        return NAMES[slug][0 if lang == "en" else 1]
+    return slug.replace("-", " ").title()
+
+
+def render(slug, lang, picks=None, intro=None, name=None, total=None):
+    t = TEXT[lang]
+    rows = {g["slug"]: g for g in _rows()}
+    ar = _ar_names() if lang == "ar" else {}
+    name = name or _name(slug, lang)
+    if intro is None:
+        intro = PICKS[slug][0] if slug in PICKS else DEFAULT_INTRO
+    if picks is None:
+        picks = PICKS[slug][1] if slug in PICKS else []
+    cards = []
+    names = []
+    for item in picks:
+        pick_slug, note_en, note_ar = item
+        g = rows.get(pick_slug)
+        if not g:
+            continue
+        title = (ar.get(pick_slug) or g["title"]) if lang == "ar" else g["title"]
+        note = note_ar if lang == "ar" else note_en
+        names.append(title)
+        cards.append(CARD.format(
+            href=t["prefix"] + pick_slug + "/", slug=html.escape(pick_slug),
+            title=html.escape(title), note=html.escape(note)))
+    intro_text = intro[1] if lang == "ar" else intro[0]
+    total = total or len(rows)
+    esc = html.escape
+    return PAGE.format(
+        lang=t["lang"], css=CSS,
+        kicker=esc(t["kicker"]),
+        title=esc(t["title"].format(name=name)),
+        desc=esc(t["desc"].format(name=name, names=", ".join(names))),
+        canon=t["canon"],
+        h1=esc(t["h1"].format(name=name)),
+        p1=esc(t["p1"].format(name=name)),
+        ask=esc(intro_text),
+        cards="\n".join(cards),
+        play=t["play"], home_url=t["home_url"],
+        all=esc(t["all"].format(total=total)),
+        home=esc(t["home"]),
+    )
+
+
+def write(slug, lang="en", **kw):
+    """Write the retired page at the old address (and /play/ for English)."""
+    text = render(slug, lang, **kw)
+    if lang == "en":
+        targets = (PLAY / slug / "index.html", PLAY / slug / "play" / "index.html")
+    else:
+        targets = (AR / slug / "index.html",)
+    for p in targets:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return targets
+
+
+def main(slugs):
+    for slug in slugs:
+        write(slug, "en")
+        write(slug, "ar")
+        print("retired page:", slug)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit("usage: retired_page.py <slug> [<slug> ...]")
+    main(sys.argv[1:])
