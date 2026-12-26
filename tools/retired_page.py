@@ -191,6 +191,8 @@ TEXT = {
         "all": "Browse all {total} free games",
         "home": "MD Nexa home",
         "canon": "https://mdnexa.online/play/",
+        "guide_title": "About {name}",
+        "faq_title": "Questions",
         "play": "/play/",
         "home_url": "/",
         "prefix": "/play/",
@@ -209,6 +211,8 @@ TEXT = {
         "all": "تصفّح كل الألعاب المجانية ({total})",
         "home": "الرئيسية",
         "canon": "https://mdnexa.online/ar/play/",
+        "guide_title": "عن {name}",
+        "faq_title": "أسئلة",
         "play": "/ar/play/",
         "home_url": "/ar/",
         "prefix": "/ar/play/",
@@ -216,6 +220,11 @@ TEXT = {
 }
 
 CSS = """*{box-sizing:border-box}
+.guide p{margin:0 0 12px;color:#c6cbe6;max-width:700px}
+.guide h2{font-size:17px;margin:22px 0 8px}
+details.faq{margin:6px 0 0;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;max-width:700px;background:#0b0e1e}
+details.faq summary{cursor:pointer;font-weight:700;color:#eef1f9}
+details.faq p{margin:8px 0 0;color:#c6cbe6;font-size:15px}
 body{margin:0;min-height:100vh;background:#05060f;color:#eef1f9;
 font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;
 background-image:radial-gradient(600px 320px at 50% -90px,rgba(78,213,255,.16),transparent 70%)}
@@ -249,6 +258,96 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 # pages say that the arcade works without a connection.
 OFFLINE = {"dino-run", "doodle-jump"}
 
+# Retired games people still search for by name. These pages are in the normal
+# Google index (the rest of the retired pages stay noindex,follow) and carry a
+# short guide and FAQ, so the search arrives on a page that answers it.
+INDEXABLE = {"dino-run", "doodle-jump", "pacman", "flappy", "skifree", "slay-the-web"}
+
+# slug -> {"en": [paragraph, ...], "ar": [paragraph, ...]}
+GUIDE = {
+    "dino-run": {
+        "en": [
+            "Dino Run was the little runner from the Chrome offline page: a dinosaur on a desert road, cacti and birds coming from the right, one key to jump and one key to duck. It ran well because the whole game was a few kilobytes of canvas code.",
+            "The version on MD Nexa was a hosted copy of an open-source remake. It has left the arcade, and the three runners below are our own: they start in one tap, keep working offline after the first visit, and run on a phone as well as a keyboard.",
+        ],
+        "ar": [
+            "Dino Run هي لعبة الجري الصغيرة التي ظهرت في صفحة Chrome بلا إنترنت: ديناصور على طريق صحراوي، وصبار وطيور قادمة من اليمين، وزر للقفز وزر للانحناء. نجحت لأن اللعبة كلها كانت بضعة كيلوبايتات من كود الرسم.",
+            "النسخة التي كانت على MD Nexa كانت نسخة مستضافة من إعادة صنع مفتوحة المصدر. أزلناها من الأركيد، وألعاب الجري الثلاث أدناه من صنعنا: تبدأ بنقرة واحدة، وتعمل بدون إنترنت بعد أول زيارة، وتعمل على الجوال كما تعمل مع لوحة المفاتيح.",
+        ],
+    },
+    "doodle-jump": {
+        "en": [
+            "Doodle Jump sent a long-nosed creature up a paper notebook page, bouncing from platform to platform while the camera climbed. The trick was in the tilt and the swipe: you steered the jump, not the landing.",
+            "The arcade version was a hosted remake and has been removed. The games below are our own vertical runners and jumpers: free in the browser, no download, and playable with one finger on a phone.",
+        ],
+        "ar": [
+            "Doodle Jump كانت لعبة تصعد بمخلوق طويل الأنف على صفحة دفتر: تنقّز من منصة إلى منصة بينما تصعد الكاميرا. سرّها في الإمالة والسحب: أنت تتحكم بالقفزة لا بالهبوط.",
+            "النسخة التي كانت في الأركيد كانت إعادة صنع مستضافة وقد أزلناها. الألعاب أدناه من صنعنا: ألعاب قفز وجري عمودية، مجانية في المتصفح، بلا تحميل، وتُلعب بإصبع واحد على الجوال.",
+        ],
+    },
+    "pacman": {
+        "en": [
+            "Pac-Man is the 1980 maze chase: clear the dots, eat a power pellet, turn the tables on the ghosts, and learn their paths. The arcade copy was a hosted browser clone and has been removed.",
+            "The games below are free browser alternatives from our own arcade: maze and reflex games that start in one tap, work on a phone, and keep your best score on your device.",
+        ],
+        "ar": [
+            "Pac-Man هي مطاردة المتاهة من 1980: اجمع النقاط، والتقط الكرة الكبيرة، واقلب الطاولة على الأشباح، وتعلّم مساراتها. النسخة التي كانت في الأركيد كانت لعبة مستضافة في المتصفح وقد أزلناها.",
+            "الألعاب أدناه بدائل مجانية من أركيدنا: ألعاب متاهة وردود فعل سريعة تبدأ بنقرة واحدة، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.",
+        ],
+    },
+    "flappy": {
+        "en": [
+            "Flappy was the one-button game everyone copied after 2013: tap to flap, pass the pipes, and accept that a score of 8 is a good day.",
+            "The copy on MD Nexa was a hosted remake and has left the arcade. The games below are our own one-tap reflex games: free, no install, and quick to restart after a crash.",
+        ],
+        "ar": [
+            "Flappy هي لعبة الزر الواحد التي قلّدها الجميع بعد 2013: انقر لترفرف، واعبر الأنابيب، واقبل أن نتيجة 8 يوم جيد.",
+            "النسخة التي كانت على MD Nexa كانت إعادة صنع مستضافة وقد أُزيلت من الأركيد. الألعاب أدناه ألعاب ردود فعل بنقرة واحدة من صنعنا: مجانية، بلا تثبيت، وسريعة إعادة البدء بعد الخسارة.",
+        ],
+    },
+    "skifree": {
+        "en": [
+            "SkiFree is the 1991 downhill game: slalom between the flags, and watch out for the snow monster that chased you at the end. Many players remember the monster more than the skiing.",
+            "The arcade version was a hosted copy and has been removed. The racing games below are our own: a downhill and drift feel, free in the browser, and quick to start on a phone.",
+        ],
+        "ar": [
+            "SkiFree هي لعبة التزلج من 1991: مرّ بين الأعلام، واحترس من وحش الثلج الذي يطاردك في النهاية. كثيرون يتذكرون الوحش أكثر من التزلج.",
+            "نسخة الأركيد كانت لعبة مستضافة وقد أزلناها. ألعاب السباق أدناه من صنعنا: إحساس بالتزلج والانحراف، مجانية في المتصفح، وسريعة البدء على الجوال.",
+        ],
+    },
+    "slay-the-web": {
+        "en": [
+            "Slay the Web was a small browser deck-builder: pick cards, build a deck, and fight through a run that changes each time. Roguelike decks are slow to learn and fast to love.",
+            "The arcade link was a hosted open-source game and has been removed. The games below are our own roguelike and dungeon runs: free, in the browser, with no account and no download.",
+        ],
+        "ar": [
+            "Slay the Web كانت لعبة بناء أوراق صغيرة في المتصفح: اختر بطاقاتك، وابنِ رزمتك، وقاتل في جولة تتغير كل مرة. أوراق الروجلايك تستغرق وقتًا لتتعلمها، وتحبها سريعًا.",
+            "الرابط في الأركيد كان للعبة مستضافة مفتوحة المصدر وقد أزيل. الألعاب أدناه من صنعنا: روجلايك وزنانق، مجانية في المتصفح، بلا حساب وبلا تحميل.",
+        ],
+    },
+}
+
+FAQ = {
+    "en": [
+        ("Can I still play {name} on MD Nexa?",
+         "No. {name} was a hosted third-party game and has been removed. The games on this page are free browser alternatives that work today."),
+        ("Do these games need a download or an account?",
+         "No. They run in the browser on phone and desktop, free, with no account and no install."),
+        ("Do they work without internet?",
+         "Our own games work offline after the first visit: open the game once while online and the browser saves it on your device."),
+    ],
+    "ar": [
+        ("هل أستطيع لعب {name} على MD Nexa؟",
+         "لا. {name} كانت لعبة مستضافة من طرف آخر وقد أزلناها. الألعاب في هذه الصفحة بدائل مجانية في المتصفح تعمل اليوم."),
+        ("هل تحتاج هذه الألعاب إلى تحميل أو حساب؟",
+         "لا. تعمل في المتصفح على الجوال والكمبيوتر، مجانية، بلا حساب وبلا تثبيت."),
+        ("هل تعمل بدون إنترنت؟",
+         "ألعابنا تعمل بدون إنترنت بعد أول زيارة: افتح اللعبة مرة وأنت متصل فيحفظها المتصفح على جهازك."),
+    ],
+}
+
+BASE = "https://mdnexa.online"
+
 PAGE = """<!doctype html>
 <html{lang}>
 <head>
@@ -256,8 +355,8 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="{canon}">
+{robots}
+{canon_block}
 <meta name="theme-color" content="#05060f">
 <style>
 {css}
@@ -269,7 +368,7 @@ PAGE = """<!doctype html>
 <p class="kicker">{kicker}</p>
 <h1>{h1}</h1>
 <p class="lead">{p1}</p>
-{offline}<p class="ask">{ask}</p>
+{offline}{guide}<p class="ask">{ask}</p>
 <div class="grid">
 {cards}
 </div>
@@ -334,6 +433,7 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
             picks = picks_for(CATS[slug]) if slug in CATS else []
     cards = []
     names = []
+    items = []
     for item in picks:
         pick_slug, note_en, note_ar = item
         g = rows.get(pick_slug)
@@ -342,6 +442,7 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         title = (ar.get(pick_slug) or g["title"]) if lang == "ar" else g["title"]
         note = note_ar if lang == "ar" else note_en
         names.append(title)
+        items.append((pick_slug, title))
         cards.append(CARD.format(
             href=t["prefix"] + pick_slug + "/", slug=html.escape(pick_slug),
             title=html.escape(title), note=html.escape(note)))
@@ -357,12 +458,52 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         desc = t["desc"].format(name=name, names=", ".join(names))
     if len(name) > 18:
         title = t["title_short"].format(name=name)
+    indexable = slug in INDEXABLE
+    if indexable:
+        self_url = BASE + ("/ar/play/" if lang == "ar" else "/play/") + slug + "/"
+        en_url = BASE + "/play/" + slug + "/"
+        ar_url = BASE + "/ar/play/" + slug + "/"
+        robots = '<meta name="robots" content="index,follow,max-image-preview:large">'
+        canon_block = '\n'.join([
+            '<link rel="canonical" href="%s">' % self_url,
+            '<link rel="alternate" hreflang="ar" href="%s">' % ar_url,
+            '<link rel="alternate" hreflang="en" href="%s">' % en_url,
+            '<link rel="alternate" hreflang="x-default" href="%s">' % en_url,
+        ])
+        guide_html = ['<div class="guide"><h2>%s</h2>' % esc(t["guide_title"].format(name=name))]
+        for para in GUIDE.get(slug, {}).get(lang, []):
+            guide_html.append('<p>%s</p>' % esc(para))
+        faqs = [(q.format(name=name), a.format(name=name)) for q, a in FAQ[lang]]
+        guide_html.append('<h2>%s</h2>' % esc(t["faq_title"]))
+        for q, a in faqs:
+            guide_html.append('<details class="faq"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
+        guide_html.append('</div>')
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": t["prefix"] + s + "/"}
+                                  for i, (s, n) in enumerate(items)]}
+        ld2 = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                              for q, a in faqs]}
+        ld3 = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+               "itemListElement": [
+                   {"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": BASE + "/"},
+                   {"@type": "ListItem", "position": 2, "name": "MD Nexa Arcade", "item": BASE + t["play"]},
+                   {"@type": "ListItem", "position": 3, "name": name, "item": self_url}]}
+        guide = '\n'.join(guide_html) + '\n' + '\n'.join(
+            '<script type="application/ld+json">%s</script>'
+            % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (ld, ld2, ld3))
+    else:
+        robots = '<meta name="robots" content="noindex,follow">'
+        canon_block = '<link rel="canonical" href="%s">' % t["canon"]
+        guide = ''
     return PAGE.format(
         lang=t["lang"], css=CSS,
         kicker=esc(t["kicker"]),
         title=esc(title),
         desc=esc(desc),
-        canon=t["canon"],
+        robots=robots,
+        canon_block=canon_block,
+        guide=guide,
         h1=esc(t["h1"].format(name=name)),
         p1=esc(t["p1"].format(name=name)),
         ask=esc(intro_text),

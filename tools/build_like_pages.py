@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Build the "games like ..." landing pages in both languages.
+
+    play/games-like-minecraft/index.html      ar/play/games-like-minecraft/index.html
+    play/games-like-2048/index.html           ar/play/games-like-2048/index.html
+
+Each page answers one big search ("games like Minecraft", "ألعاب مثل ماين كرافت")
+with free browser games that already live in the arcade, and links to them.
+
+    python3 tools/build_like_pages.py
+"""
+import html
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLAY = ROOT / "play"
+AR = ROOT / "ar" / "play"
+BASE = "https://mdnexa.online"
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "arcade_games"))
+import build_genres as G  # noqa: E402
+
+esc = html.escape
+
+TOPICS = {
+    "games-like-minecraft": {
+        "games": ["voxel-musou", "sky-isles", "foundry", "hole-city"],
+        "ar_word": "ألعاب مثل ماين كرافت",
+        "en_word": "games like Minecraft",
+        "ar_title": "ألعاب مثل ماين كرافت — العب مجانًا في المتصفح بدون تحميل | MD Nexa",
+        "en_title": "Games Like Minecraft — Free in Your Browser, No Download | MD Nexa",
+        "ar_desc": ("ألعاب مثل ماين كرافت مجانية في المتصفح: عالم مكعبات ثلاثي الأبعاد، جزر معلّقة للاستكشاف، "
+                    "مصنع تعدين وإنتاج، وألعاب بناء أخرى. بدون تحميل وبدون حساب."),
+        "en_desc": ("Free browser games like Minecraft: a 3D voxel world, floating islands to explore, "
+                    "a mining factory and more. No download, no account, play on phone or desktop."),
+        "ar_intro": ("تبحث عن لعبة مثل ماين كرافت تلعبها في المتصفح بلا تحميل؟ هذه ألعاب مجانية من أركيد MD Nexa "
+                     "تجمع البناء والتنقيب والاستكشاف ثلاثي الأبعاد. افتح أي واحدة بنقرة، والعب على الجوال أو الكمبيوتر."),
+        "en_intro": ("Looking for a Minecraft-style game that runs in the browser with no download? These free games "
+                     "from the MD Nexa arcade bring building, mining and 3D exploring. Open any one in a tap, on phone or desktop."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل ماين كرافت مجانية في المتصفح؟",
+             "نعم. Voxel Musou لعبة عالم مكعبات ثلاثي الأبعاد، وSky Isles جزر معلّقة للاستكشاف، وFoundry مصنع تعدين وإنتاج. كلها مجانية في المتصفح."),
+            ("هل تحتاج هذه الألعاب إلى تحميل أو حساب؟",
+             "لا. تعمل في المتصفح مباشرة، بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم. كل الألعاب تُلعب على الجوال والكمبيوتر."),
+        ],
+        "en_faq": [
+            ("Is there a free Minecraft-style game in the browser?",
+             "Yes. Voxel Musou is a 3D voxel world, Sky Isles is a set of floating islands to explore, and Foundry is a mining and production game. All are free in the browser."),
+            ("Do these games need a download or an account?",
+             "No. They run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes. Every game plays on phone and desktop."),
+        ],
+        "ar_picks": [
+            ("voxel-musou", "عالم مكعبات ثلاثي الأبعاد ومعركة حشود: الأقرب إلى أسلوب ماين كرافت."),
+            ("sky-isles", "استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب."),
+            ("foundry", "استخرج الخام واصهره وطوّر مصنعك حتى وأنت بعيد."),
+        ],
+        "en_picks": [
+            ("voxel-musou", "A 3D voxel world and a crowd battle: the closest to the Minecraft style."),
+            ("sky-isles", "Explore nine floating 3D islands above the clouds."),
+            ("foundry", "Mine ore, smelt it and grow your factory while you are away."),
+        ],
+    },
+    "games-like-2048": {
+        "games": ["2048", "echo-blocks", "echo-cosmos", "prismfall", "neon-stack", "hexapipes"],
+        "ar_word": "ألعاب مثل 2048",
+        "en_word": "games like 2048",
+        "ar_title": "ألعاب مثل 2048 — ألغاز دمج وأرقام مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like 2048 — Free Merge and Number Puzzle Games | MD Nexa",
+        "ar_desc": ("ألعاب مثل 2048 مجانية في المتصفح: 2048 الأصلية، ألغاز دمج المكعبات والكواكب، "
+                    "ومطابقة الجواهر. بدون تحميل وبدون حساب."),
+        "en_desc": ("Free browser games like 2048: the 2048 sliding puzzle, block and planet merge puzzles, "
+                    "and a match-3 game. No download, no account, works on phone and desktop."),
+        "ar_intro": ("لعبت 2048 وأعجبك الضغط البسيط والتفكير قبل كل حركة؟ هذه ألعاب مجانية من أركيد MD Nexa "
+                     "تشبه 2048 في الفكرة: ألغاز دمج وأرقام ولوحات صغيرة، بلا مؤقت يطاردك."),
+        "en_intro": ("Enjoyed 2048 and want another small board that makes you think before every move? "
+                     "These free games from the MD Nexa arcade share the idea: merge and number puzzles that wait for you."),
+        "ar_faq": [
+            ("ما هي أفضل لعبة مثل 2048؟",
+             "ECHO: Cosmos تدمج الكواكب في جرة زجاجية، وECHO: Blocks لوحة 8x8 بمكعبات نيون، و2048 نفسها موجودة مجانًا. ابدأ بـ 2048 إن كان لديك دقيقتان."),
+            ("هل ألعاب 2048 مجانية؟",
+             "نعم، كلها مجانية في المتصفح، بلا تحميل وبلا حساب."),
+            ("هل تُلعب على الجوال؟",
+             "نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح."),
+        ],
+        "en_faq": [
+            ("Which game is most like 2048?",
+             "ECHO: Cosmos merges planets in a glass jar, ECHO: Blocks is an 8x8 neon tile board, and 2048 itself is free here. Start with 2048 if you have two minutes."),
+            ("Are these 2048-style games free?",
+             "Yes. All of them are free in the browser, with no download and no account."),
+            ("Do they play on a phone?",
+             "Yes, with touch or swipe, and with the keyboard on desktop."),
+        ],
+        "ar_picks": [
+            ("2048", "اللعبة الأصلية: لوحة 4×4، اسحب وادمج حتى تصل إلى 2048."),
+            ("echo-blocks", "لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج."),
+            ("echo-cosmos", "ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط."),
+        ],
+        "en_picks": [
+            ("2048", "The original: a 4x4 board, swipe and merge until you reach 2048."),
+            ("echo-blocks", "An 8x8 neon block board: fill rows and columns and chain merges."),
+            ("echo-cosmos", "Merge planets from the smallest up to the Sun without crossing the line."),
+        ],
+    },
+}
+
+
+def page(slug, topic, lang, rows_by_slug, ar_names):
+    t = G.ARtext if lang == "ar" else G.EN
+    games = [rows_by_slug[s] for s in topic["games"] if s in rows_by_slug]
+    n = len(games)
+    arcade = "/ar/play/" if lang == "ar" else "/play/"
+    canonical = BASE + arcade + slug + "/"
+    other = BASE + ("/play/" if lang == "ar" else "/ar/play/") + slug + "/"
+    title = topic["ar_title"] if lang == "ar" else topic["en_title"]
+    desc = topic["ar_desc"] if lang == "ar" else topic["en_desc"]
+    word = topic["ar_word"] if lang == "ar" else topic["en_word"]
+    intro = topic["ar_intro"] if lang == "ar" else topic["en_intro"]
+    faqs = topic["ar_faq"] if lang == "ar" else topic["en_faq"]
+    picks = topic["ar_picks"] if lang == "ar" else topic["en_picks"]
+
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage",
+         "name": word, "description": desc, "url": canonical, "inLanguage": lang,
+         "isPartOf": {"@type": "WebSite", "name": "MD Nexa", "url": BASE + "/"},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n,
+                        "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                                             "name": ar_names.get(g["slug"], g["title"]) if lang == "ar" else g["title"],
+                                             "url": BASE + arcade + g["slug"] + "/"}
+                                            for i, g in enumerate(games)]}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in faqs]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": BASE + "/"},
+             {"@type": "ListItem", "position": 2, "name": "Free games" if lang == "en" else "ألعاب مجانية",
+              "item": BASE + arcade},
+             {"@type": "ListItem", "position": 3, "name": word, "item": canonical}]},
+    ]
+    alts = [("ar", BASE + "/ar/play/" + slug + "/"), ("en", BASE + "/play/" + slug + "/"),
+            ("x-default", BASE + "/play/" + slug + "/")]
+    out = [G.head(lang, title=title, desc=desc, keywords=word + ", free games, browser games, no download, MD Nexa",
+                  canonical=canonical, alts=alts, ld=ld, indexable=True)]
+
+    picks_html = ""
+    for i, (pslug, note) in enumerate(picks):
+        g = rows_by_slug.get(pslug)
+        if not g:
+            continue
+        name = ar_names.get(pslug, g["title"]) if lang == "ar" else g["title"]
+        picks_html += ('<a class="card" href="%s%s/"><img src="/play/covers/%s.webp" alt="%s" loading="lazy" '
+                       'decoding="async" width="480" height="360" '
+                       'onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)">'
+                       '<span class="t"><b>%d. %s</b><p>%s</p></span></a>'
+                       % (arcade, pslug, pslug, esc(name), i + 1, esc(name), esc(note)))
+    cards = "".join(G.card(g, lang, ar_names) for g in games)
+    faq_html = "".join("<p><b>%s</b>%s</p>" % (esc(q), esc(a)) for q, a in faqs)
+    # Other "like" pages + genre hubs for internal links.
+    other_links = "".join(
+        '<a href="%s%s/">%s</a>' % (arcade, s, (v["ar_word"] if lang == "ar" else v["en_word"]))
+        for s, v in TOPICS.items() if s != slug)
+    genres = "".join(
+        '<a href="%s%s/">%s</a>' % (arcade, s, a if lang == "ar" else e)
+        for k, (s, e, a) in G.CATS.items()
+        if any(g["category"] == k for g in games))
+    if lang == "ar":
+        cross = ('<a href="%s" hreflang="en" lang="en">English</a>' % other)
+        h_how = "أفضل الخيارات"
+        h_all = "كل الألعاب في القائمة (%d)" % n
+        h_faq = "أسئلة"
+        h_more = "تصفّح المزيد"
+        h_genres = "حسب التصنيف"
+        crumb2 = "ألعاب مجانية"
+    else:
+        cross = ('<a href="%s" hreflang="ar" lang="ar">العربية</a>' % other)
+        h_how = "Top picks"
+        h_all = "All %d games on this page" % n
+        h_faq = "Questions"
+        h_more = "More"
+        h_genres = "By genre"
+        crumb2 = "Free games"
+
+    out.append(f"""<body class="arcade arcade-genre">
+<main class="wrap">
+<div class="top"><a class="brand" href="{arcade}" title="Back to the arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
+<nav><a href="{arcade}">{esc(t['arcade'])}</a>
+<a href="/{'ar/play/' if lang == 'ar' else 'play/'}offline-games/">{'تعمل بدون إنترنت' if lang == 'ar' else 'Works offline'}</a>
+{cross}</nav></div>
+
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">MD Nexa</a><span>·</span>
+<a href="{arcade}">{esc(t['arcade'])}</a><span>·</span><span>{esc(word)}</span></nav>
+
+<header class="hero">
+<p class="eyebrow"><i></i>{'ألعاب مجانية في المتصفح' if lang == 'ar' else 'Free browser games'}</p>
+<h1>{esc(word)}</h1>
+<p class="lead">{esc(intro)}</p>
+<div class="stats"><div class="stat"><b>{n}</b>{'لعبة' if lang == 'ar' else 'games'}</div>
+<div class="stat"><b>0</b>{'تحميل' if lang == 'ar' else 'downloads'}</div>
+<div class="stat"><b>1</b>{'نقرة للعب' if lang == 'ar' else 'tap to play'}</div>
+<div class="stat"><b>{'عربي' if lang == 'ar' else 'AR'}</b>{'واجهة كاملة' if lang == 'ar' else 'also in Arabic'}</div></div>
+</header>
+
+<h2>{esc(h_how)}</h2>
+<div class="picks">{picks_html}</div>
+
+<h2>{esc(h_all)}</h2>
+<div class="grid">{cards}</div>
+
+<h2>{esc(h_faq)}</h2>
+<div class="faq">{faq_html}
+<p style="margin:0;font-size:13px;color:#7c87a4">{esc(t['note'])}</p></div>
+
+{f'<h2>{esc(h_more)}</h2><div class="genres">{other_links}</div>' if other_links else ''}
+
+<h2>{esc(h_genres)}</h2>
+<div class="genres">{genres}</div>
+
+<footer><a href="/">{t['home']}</a> · <a href="{arcade}">{esc(t['arcade'])}</a> · {cross}</footer>
+</main>
+<script src="/play/points.js" defer></script>
+</body>
+</html>""")
+    return "".join(out)
+
+
+def main():
+    rows = [g for g in json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
+            if (PLAY / g["slug"] / "play" / "index.html").exists() or (PLAY / g["slug"] / "index.html").exists()]
+    rows_by_slug = {g["slug"]: g for g in rows}
+    from i18n_ar import GAMES as ARG
+    ar_names = {k: v[0] for k, v in ARG.items()}
+    for slug, topic in TOPICS.items():
+        for lang, folder in (("en", PLAY), ("ar", AR)):
+            d = folder / slug
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(page(slug, topic, lang, rows_by_slug, ar_names), encoding="utf-8")
+        print("like page:", slug, "games:", len(topic["games"]))
+
+
+if __name__ == "__main__":
+    main()

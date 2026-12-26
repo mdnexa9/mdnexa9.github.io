@@ -77,8 +77,15 @@ def main():
             return False
         return "noindex" in (p / "index.html").read_text(encoding="utf-8", errors="ignore")
 
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from retired_page import INDEXABLE as _RETIRED_INDEXABLE
+    except Exception:  # noqa: BLE001
+        _RETIRED_INDEXABLE = set()
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
         if d in {"covers", "launch-kit", "leaderboard", "me", "daily"} or d.endswith("-games"):
+            continue
+        if d in _RETIRED_INDEXABLE or d in {"offline-games", "games-like-minecraft", "games-like-2048"}:
             continue
         if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
@@ -118,7 +125,8 @@ def main():
     import sys as _sys
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
-    static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games"}
+    static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games",
+              "games-like-minecraft", "games-like-2048"}
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]
