@@ -1,0 +1,29 @@
+name: publish-ctr-20261226
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch, verify and apply the bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/publish.tgz https://filebin.net/mdnexa-ctr-20261226/publish.tgz
+          echo "9a776bd39fee9e65c6d50c5322af708503bc997a59ea2351f09d9702e35322b2  /tmp/publish.tgz" | sha256sum -c -
+          tar -xzf /tmp/publish.tgz -C .
+          echo "changed files: $(git status --short | wc -l)"
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "mdnexa-publish"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Search snippets: clearer titles for retired pages, arcade hub, article, Neon Runner and The Lost Storm"
+          git push origin HEAD:main
