@@ -1,0 +1,26 @@
+name: publish-like5-20261226
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch and verify
+        run: |
+          set -e
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnexa-like5-202612261643/publish.tgz"
+          echo "d4341ed80570f7326d7ffe126accfb2c985c241faccfab895841c94ab2f10b1c  publish.tgz" | sha256sum -c -
+          tar -xzf publish.tgz
+      - name: commit
+        run: |
+          set -e
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "feat: like pages for geometry dash, plants vs zombies, cookie clicker, asphalt, chess"
+          git push origin HEAD:main
