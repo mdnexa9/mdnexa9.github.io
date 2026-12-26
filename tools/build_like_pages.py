@@ -271,6 +271,211 @@ TOPICS = {
             ("echo-blocks", "An 8x8 neon block board: fill rows and columns and chain merges."),
         ],
     },
+    "games-like-crossy-road": {
+        "games": ["sky-hop", "flip-rush", "neon-runner", "riftjump"],
+        "ar_word": "ألعاب مثل كروسي رود",
+        "en_word": "games like Crossy Road",
+        "ar_title": "ألعاب مثل كروسي رود — ألعاب قفز سريعة مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Crossy Road — Free Hop and Runner Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل كروسي رود مجانية في المتصفح: قفزة السماء، وقلب الجاذبية، وعدّاء الأسطح، وقفز الصدع. "
+                    "قفز بنقرة واحدة، بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Crossy Road: Sky Hop, Flip Rush, Neon Runner and Riftjump. One-tap hopping and running, "
+                    "no download, no account, plays on phone and desktop."),
+        "ar_intro": ("تحب لعبة القفز البسيطة التي تنتهي بضغطة خاطئة؟ هذه أربع ألعاب من صنع MD Nexa بنفس الروح: "
+                     "قفزة أو نقرة، عقبة جديدة، ورقم قياسي تحاول تجاوزه. ابدأ بأي واحدة بنقرة."),
+        "en_intro": ("Enjoy the simple hopping game that ends on one wrong tap? These four games by MD Nexa share that spirit: "
+                     "one hop or tap, a new obstacle, and a score you try to beat. Start any one in a tap."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل كروسي رود مجانية؟",
+             "نعم. Sky Hop للقفز بين المنصات، وFlip Rush تقلب الجاذبية، وNeon Runner عدّاء أسطح، وRiftjump تجري بزر واحد. كلها مجانية في المتصفح."),
+            ("هل تحتاج إلى تحميل أو حساب؟",
+             "لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم. التحكم باللمس على الجوال، وبالمسافة أو الأسهم على الكمبيوتر."),
+        ],
+        "en_faq": [
+            ("Is there a free game like Crossy Road?",
+             "Yes. Sky Hop jumps between platforms, Flip Rush flips gravity, Neon Runner is a rooftop runner, and Riftjump runs on one button. All are free in the browser."),
+            ("Do I need a download or an account?",
+             "No. A game starts in one tap with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes. You play with touch on a phone and with space or arrows on a keyboard."),
+        ],
+        "ar_picks": [
+            ("sky-hop", "اقفز بين المنصات وتفادَ السقوط في لعبة قفز سريعة."),
+            ("flip-rush", "اقلب الجاذبية واجرِ على السقف والأرض."),
+            ("neon-runner", "عدّاء أسطح بقفزة مزدوجة وتفادٍ للأشواك والدرونات."),
+        ],
+        "en_picks": [
+            ("sky-hop", "Jump between platforms and avoid the drop in a fast hopping game."),
+            ("flip-rush", "Flip gravity and run on the ceiling and the floor."),
+            ("neon-runner", "A rooftop runner with a double jump and spikes and drones to dodge."),
+        ],
+    },
+    "games-like-drift-hunters": {
+        "games": ["turbo-drift", "kart-royale", "pelican-ride", "hexgl", "baron", "skyline"],
+        "ar_word": "ألعاب مثل درفت هانترز",
+        "en_word": "games like Drift Hunters",
+        "ar_title": "ألعاب مثل درفت هانترز — ألعاب سيارات وسباق مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Drift Hunters — Free Car and Racing Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل درفت هانترز مجانية في المتصفح: دريفت تيربو، كارت رويال، رحلة البجع، هيكس جي إل، "
+                    "بارون، وسماء المدينة. سباق وانحراف بنقرة، بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Drift Hunters: Turbo Drift, Kart Royale, Pelican Coast Ride, HexGL, Baron and Skyline Flight. "
+                    "Racing and drifting in the browser, no download, no account."),
+        "ar_intro": ("تبحث عن لعبة سيارات ودريفت في المتصفح؟ هذه ست ألعاب سباق من أركيد MD Nexa: دريفت على الأسطح، "
+                     "وكارت، وسباق فضائي، وطيران. اختر واحدة وابدأ فورًا على الجوال أو الكمبيوتر."),
+        "en_intro": ("Looking for a car or drift game in the browser? These six racing games from the MD Nexa arcade cover "
+                     "drifting, kart racing, a space racer and flight. Pick one and start right away on phone or desktop."),
+        "ar_faq": [
+            ("ما أفضل لعبة مثل درفت هانترز؟",
+             "Turbo Drift للدريفت، وKart Royale لسباق الكارت، وHexGL لسباق مستقبلي سريع، وSkyline Flight لعبور البوابات بالطائرة."),
+            ("هل الألعاب مجانية وبلا تحميل؟",
+             "نعم، كلها في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، باللمس، وبأزرار الأسهم على الكمبيوتر."),
+        ],
+        "en_faq": [
+            ("Which game is most like Drift Hunters?",
+             "Turbo Drift for drifting, Kart Royale for kart racing, HexGL for a fast futuristic racer, and Skyline Flight for flying through gates."),
+            ("Are they free with no download?",
+             "Yes. All of them run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, with touch, and with arrow keys on a keyboard."),
+        ],
+        "ar_picks": [
+            ("turbo-drift", "دريفت وانحراف في المتصفح: تحكم بالسيارة وحاول ألا تفقد الطريق."),
+            ("kart-royale", "سباق كارت سريع بين المنعطفات."),
+            ("hexgl", "سباق مستقبلي بسرعة عالية."),
+        ],
+        "en_picks": [
+            ("turbo-drift", "Drift and slide in the browser: steer the car and try to stay on the road."),
+            ("kart-royale", "Fast kart racing through the corners."),
+            ("hexgl", "A high-speed futuristic racer."),
+        ],
+    },
+    "games-like-solitaire": {
+        "games": ["solitaire", "mahjong-solitaire", "chess", "tic-tac-tactics"],
+        "ar_word": "ألعاب مثل السوليتير",
+        "en_word": "games like Solitaire",
+        "ar_title": "ألعاب مثل السوليتير — ألعاب ورق وطاولة مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Solitaire — Free Card and Board Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل السوليتير مجانية في المتصفح: سوليتير الورق، وماهجونج سوليتير، وشطرنج، "
+                    "وتكتيك إكس أو. بدون تحميل وبدون حساب، وتعمل على الجوال."),
+        "en_desc": ("Free games like Solitaire: classic card solitaire, Mahjong Solitaire, Chess and Tic Tac Tactics. "
+                    "No download, no account, plays on phone and desktop."),
+        "ar_intro": ("ألعاب ورق وطاولة هادئة تشبه السوليتير، مجانية في المتصفح: رتّب الأوراق، وافتح قطع الماهجونج، "
+                     "والعب شطرنج أو إكس أو. تبدأ بنقرة، وتحفظ نتيجتك على جهازك."),
+        "en_intro": ("Quiet card and board games like Solitaire, free in the browser: sort the cards, clear the Mahjong tiles, "
+                     "and play chess or tic-tac-toe. One tap to start, and your best score stays on your device."),
+        "ar_faq": [
+            ("هل توجد لعبة سوليتير مجانية في المتصفح؟",
+             "نعم. Solitaire للعب الورق الكلاسيكي، وMahjong Solitaire لفتح قطع الماهجونج، مع شطرنج وتكتيك إكس أو."),
+            ("هل تحتاج إلى تحميل أو حساب؟",
+             "لا. كلها في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، باللمس أو بالسحب."),
+        ],
+        "en_faq": [
+            ("Is there a free Solitaire game in the browser?",
+             "Yes. Solitaire for classic card play and Mahjong Solitaire to clear the tiles, plus Chess and Tic Tac Tactics."),
+            ("Do I need a download or an account?",
+             "No. They all run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, with touch or swipe."),
+        ],
+        "ar_picks": [
+            ("solitaire", "سوليتير الورق الكلاسيكي: رتّب الأوراق بأربعة ألوان."),
+            ("mahjong-solitaire", "ماهجونج سوليتير: طابق القطع الحرة وافتح اللوح."),
+            ("chess", "شطرنج كامل ضد الكمبيوتر أو لاعب آخر."),
+        ],
+        "en_picks": [
+            ("solitaire", "Classic card solitaire: sort the cards into four suits."),
+            ("mahjong-solitaire", "Mahjong Solitaire: match free tiles and clear the board."),
+            ("chess", "Full chess against the computer or another player."),
+        ],
+    },
+    "games-like-simcity": {
+        "games": ["micropolis", "kiosk", "shapez", "node-nine", "cinderwatch"],
+        "ar_word": "ألعاب مثل سيم سيتي",
+        "en_word": "games like SimCity",
+        "ar_title": "ألعاب مثل سيم سيتي — ألعاب بناء وإدارة مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like SimCity — Free City Building and Management Games | MD Nexa",
+        "ar_desc": ("ألعاب مثل سيم سيتي مجانية في المتصفح: ميكروبوليس (نسخة سيم سيتي المفتوحة)، الكشك، شايبز، "
+                    "العقدة التاسعة، وحراسة الجمر. بناء وإدارة بلا تحميل ولا حساب."),
+        "en_desc": ("Free games like SimCity: MicropolisJS (the open-source SimCity), Kiosk, shapez, Node Nine and Cinderwatch. "
+                    "Build and manage in the browser, no download, no account."),
+        "ar_intro": ("تحب بناء مدينة أو مصنع وإدارة موارده؟ هذه خمس ألعاب مجانية من أركيد MD Nexa: مدينة كاملة في "
+                     "MicropolisJS، وكشك تكبره، وخط إنتاج في shapez، واستراتيجية في Node Nine وCinderwatch."),
+        "en_intro": ("Enjoy building a city or a factory and managing its resources? These five free games from the MD Nexa arcade "
+                     "give you a full city in MicropolisJS, a kiosk to grow in Kiosk, a factory line in shapez, and strategy in Node Nine and Cinderwatch."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل سيم سيتي مجانية؟",
+             "نعم. MicropolisJS نسخة مفتوحة المصدر مستوحاة من سيم سيتي، ومعها Kiosk وشايبز وNode Nine وCinderwatch."),
+            ("هل الألعاب مجانية وبلا تحميل؟",
+             "نعم، تعمل في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، مع شاشة لمس. شايبز وبعض الألعاب الطويلة أسهل على شاشة كبيرة."),
+        ],
+        "en_faq": [
+            ("Is there a free SimCity-style game?",
+             "Yes. MicropolisJS is the open-source city builder inspired by SimCity, with Kiosk, shapez, Node Nine and Cinderwatch."),
+            ("Are they free with no download?",
+             "Yes. They run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, with touch. shapez and some long sessions are easier on a big screen."),
+        ],
+        "ar_picks": [
+            ("micropolis", "مدينة كاملة: طرق وضوء وميزانية ومحاكاة سكان — نسخة سيم سيتي المفتوحة."),
+            ("kiosk", "ابدأ بكشك صغير ووسّعه حتى يصير مشروعًا."),
+            ("shapez", "خط إنتاج: استخرج الأشكال واصنع منها أشكالًا أعقد."),
+        ],
+        "en_picks": [
+            ("micropolis", "A full city: roads, power, budget and a population simulation — the open-source SimCity."),
+            ("kiosk", "Start with a small kiosk and grow it into a business."),
+            ("shapez", "A factory line: mine shapes and build them into more complex shapes."),
+        ],
+    },
+    "games-like-doom": {
+        "games": ["doom", "one-shot", "void-patrol", "ring-battle"],
+        "ar_word": "ألعاب مثل دوم",
+        "en_word": "games like Doom",
+        "ar_title": "ألعاب مثل دوم — ألعاب تصويب مجانية في المتصفح بلا تحميل | MD Nexa",
+        "en_title": "Games Like Doom — Free First-Person Shooter Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل دوم مجانية في المتصفح: Freedoom (متوافق مع دوم)، One Shot، Void Patrol، Ring Battle. "
+                    "تصويب بنقرة، بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Doom: Freedoom (Doom-compatible), One Shot, Void Patrol and Ring Battle. "
+                    "Shooters in the browser, no download, no account."),
+        "ar_intro": ("تبحث عن لعبة تصويب مثيرة مثل دوم في المتصفح؟ هذه أربع ألعاب مجانية من أركيد MD Nexa: "
+                     "Freedoom النسخة الحرة المتوافقة مع دوم، مع ألعاب تصويب سريعة بنقرة."),
+        "en_intro": ("Looking for a shooter like Doom in the browser? These four free games from the MD Nexa arcade include "
+                     "Freedoom, the free Doom-compatible game, plus fast one-tap shooters."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل دوم مجانية في المتصفح؟",
+             "نعم. Freedoom لعبة تصويب كاملة متوافقة مع دوم، مع One Shot وVoid Patrol وRing Battle."),
+            ("هل تحتاج إلى تحميل أو حساب؟",
+             "لا. تعمل في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، لكن التصويب أسهل بالماوس ولوحة المفاتيح."),
+        ],
+        "en_faq": [
+            ("Is there a free Doom-style game in the browser?",
+             "Yes. Freedoom is a full Doom-compatible shooter, with One Shot, Void Patrol and Ring Battle."),
+            ("Do I need a download or an account?",
+             "No. They run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, but aiming is easier with a mouse and keyboard."),
+        ],
+        "ar_picks": [
+            ("doom", "Freedoom: لعبة تصويب كاملة من منظور الشخص الأول، متوافقة مع دوم."),
+            ("one-shot", "تصويب بنقرة: صوّب على الهدف واهدأ قبل الطلقة."),
+            ("void-patrol", "دورية الفراغ: سباق وتصويب ضد أهداف متحركة."),
+        ],
+        "en_picks": [
+            ("doom", "Freedoom: a full first-person shooter, Doom-compatible."),
+            ("one-shot", "One-tap shooting: aim at the target and stay calm before the shot."),
+            ("void-patrol", "Void Patrol: a fast shooter against moving targets."),
+        ],
+    },
     "games-like-2048": {
         "games": ["2048", "echo-blocks", "echo-cosmos", "prismfall", "neon-stack", "hexapipes"],
         "ar_word": "ألعاب مثل 2048",

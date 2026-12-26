@@ -87,7 +87,8 @@ def main():
             continue
         if d in _RETIRED_INDEXABLE or d in {"offline-games", "games-like-minecraft", "games-like-2048", "games-like-super-mario",
               "games-like-temple-run", "games-like-candy-crush",
-              "games-like-subway-surfers", "games-like-tetris"}:
+              "games-like-subway-surfers", "games-like-tetris", "games-like-crossy-road",
+              "games-like-drift-hunters", "games-like-solitaire", "games-like-simcity", "games-like-doom"}:
             continue
         if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
@@ -130,7 +131,8 @@ def main():
     static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games",
               "games-like-minecraft", "games-like-2048", "games-like-super-mario",
               "games-like-temple-run", "games-like-candy-crush",
-              "games-like-subway-surfers", "games-like-tetris"}
+              "games-like-subway-surfers", "games-like-tetris", "games-like-crossy-road",
+              "games-like-drift-hunters", "games-like-solitaire", "games-like-simcity", "games-like-doom"}
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]
