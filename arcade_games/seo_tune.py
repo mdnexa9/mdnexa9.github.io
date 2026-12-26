@@ -23,7 +23,7 @@ EN = {
         "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
         "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
     "neon-runner": (
-        "Neon Runner — Free One-Tap Endless Runner Game | MD Nexa",
+        "Neon Runner — Play Free Endless Runner Game Online | MD Nexa",
         "Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download."),
     "vellum": (
         "Vellum — Play a Free Deck-Building Card Game | MD Nexa",
@@ -56,7 +56,7 @@ EN = {
         "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
         "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
     "loststorm": (
-        "The Lost Storm — Play a Free Browser Action RPG | MD Nexa",
+        "The Lost Storm — Free Action RPG, Play in Your Browser | MD Nexa",
         "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
     "shapez": (
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",
@@ -264,6 +264,22 @@ GENRES = {
                "Play free horror games in your browser: Night Ward, ECHO and A Dark Room. Jump scares, dark corridors and quiet tension, no install, no account."),
         "ar": ("ألعاب رعب مجانية أونلاين — العب في المتصفح بدون تحميل | MD Nexa",
                "العب ألعاب رعب مجانية في المتصفح: جناح الليل، ECHO وغرفة مظلمة. أجواء مظلمة ومفاجآت، بدون تثبيت أو حساب."),
+    },
+    "strategy-games": {
+        "en": ("Free Strategy Games Online — Tower Defence, City Building and Chess | MD Nexa",
+               "Play free strategy games in your browser: shapez, Cinderwatch, Node Nine, chess and more. 8 games, no install, no account, phone and desktop."),
+    },
+    "rpg-games": {
+        "en": ("Free RPG Games Online — Play Browser Action RPGs, No Download | MD Nexa",
+               "Play free RPG games in your browser: Sunforge, The Lost Storm, A Dark Room and Shattered Pixel Dungeon. 4 games, no install, no account."),
+    },
+    "idle-games": {
+        "en": ("Free Idle Games Online — Play Browser Clicker and Idle Games | MD Nexa",
+               "Play free idle games in your browser: Antimatter Dimensions, Foundry and Space Company. 3 games, no install, no account, phone and desktop."),
+    },
+    "platform-games": {
+        "en": ("Free Platform Games Online — Play in Your Browser, No Download | MD Nexa",
+               "Play free platform games in your browser: MD Corpses, Neon Runner, Flip Rush and more. 3 games, no install, no account, phone and desktop."),
     },
 }
 

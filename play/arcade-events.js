@@ -8,7 +8,10 @@
  *   arcade_filter   a genre chip was pressed  {cat}
  *   game_open       the play page was opened  {slug}
  *   game_start      the game loaded (iframe or inline page) {slug, ms}
- *   game_exit       the player left the game  {slug, seconds}
+ *   game_exit       the player left the game  {slug, seconds, content_group: play length bucket}
+ *                   The bucket goes in content_group because Analytics reports
+ *                   that field without extra setup. Values: play_under_10,
+ *                   play_10_29, play_30_59, play_1_2m, play_2_5m, play_5m_plus.
  *   game_score      a game sent a score       {slug, score}
  *   arcade_install  the install button        {how}
  *   arcade_offline  the connection dropped    {state}
@@ -120,10 +123,19 @@
       } catch (e) {}
       event('game_start', { slug: slug, ms: ms });
     }
+    function lengthBucket(s) {
+      if (s < 10) return 'play_under_10';
+      if (s < 30) return 'play_10_29';
+      if (s < 60) return 'play_30_59';
+      if (s < 120) return 'play_1_2m';
+      if (s < 300) return 'play_2_5m';
+      return 'play_5m_plus';
+    }
     function bye() {
       if (closed) return;
       closed = true;
-      event('game_exit', { slug: slug, seconds: Math.round((Date.now() - opened) / 1000) });
+      var s = Math.round((Date.now() - opened) / 1000);
+      event('game_exit', { slug: slug, seconds: s, content_group: lengthBucket(s) });
     }
     W.addEventListener('pagehide', bye);
     D.addEventListener('visibilitychange', function () {
