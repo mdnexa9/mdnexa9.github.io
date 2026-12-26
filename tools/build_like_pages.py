@@ -30,7 +30,90 @@ import build_genres as G  # noqa: E402
 esc = html.escape
 
 # slug -> games + one block per language: word, title, desc, intro, faq, picks
-TOPICS = {'games-like-minecraft': {'games': ['voxel-musou', 'sky-isles', 'foundry', 'hole-city'],
+TOPICS = {
+    'games-like-8-ball-pool': {
+        'games': ['classic-pool', 'neon-bowling', 'brick-breaker'],
+        'en': {
+            'word': 'games like 8 Ball Pool',
+            'title': 'Games Like 8 Ball Pool — Free Pool and Ball Games Online | MD Nexa',
+            'desc': 'Free games like 8 Ball Pool: an eight-ball pool table with real cue physics, a neon bowling lane and a brick breaker. No download, no account.',
+            'intro': 'Looking for a pool game in the browser? Classic Pool is a free eight-ball table with real cue physics, spin and a computer opponent. Neon Bowling and Brick Breaker add two more ball games for a short break.',
+            'faq': [
+                ('Is there a free 8 Ball Pool-style game?',
+                 'Yes. Classic Pool is a free eight-ball table with real cue physics, spin you can put on the ball, and a computer opponent.'),
+                ('Do I need a download or an account?',
+                 'No. The games run in the browser, with no install and no account.'),
+                ('Do they work on a phone?',
+                 'Yes, with touch. Aiming a shot is easier on a bigger screen.'),
+            ],
+            'picks': [
+                ('classic-pool', 'An eight-ball table with real cue physics, spin and a computer opponent.'),
+                ('neon-bowling', 'Drag to set the angle and power, then let the pins fall.'),
+                ('brick-breaker', 'A paddle, a ball and a wall of neon bricks.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل 8 بول بول',
+            'title': 'ألعاب مثل 8 بول بول — ألعاب بلياردو وكرة مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مثل 8 بول بول مجانية في المتصفح: طاولة بلياردو ثماني الكرات بفيزياء حقيقية، وبولينج النيون، وكاسر الطوب. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة بلياردو في المتصفح؟ بلياردو كلاسيكي طاولة ثماني كرات مجانية بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر. ومعها بولينج النيون وكاسر الطوب للاستراحة القصيرة.',
+            'faq': [
+                ('هل توجد لعبة بلياردو مجانية في المتصفح؟',
+                 'نعم. بلياردو كلاسيكي طاولة ثماني كرات مجانية بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر، ومعها بولينج النيون وكاسر الطوب.'),
+                ('هل تحتاج إلى تحميل أو حساب؟',
+                 'لا. تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+                ('هل تعمل على الجوال؟',
+                 'نعم، باللمس. وتصويب الكرة أسهل على شاشة كبيرة.'),
+            ],
+            'picks': [
+                ('classic-pool', 'طاولة ثماني كرات بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر.'),
+                ('neon-bowling', 'اسحب لتحدد الزاوية والقوة ثم اترك الكرات تسقط.'),
+                ('brick-breaker', 'مضرب وكرة وجدار من طوب النيون.'),
+            ],
+        },
+    },
+    'games-like-wordle': {
+        'games': ['kalima', 'trivault', 'md-darkflow'],
+        'en': {
+            'word': 'games like Wordle',
+            'title': 'Games Like Wordle — Free Word and Daily Puzzle Games | MD Nexa',
+            'desc': 'Free games like Wordle: Kalima, an Arabic word game with six tries, a daily trivia run and a daily arrow puzzle. No download, no account.',
+            'intro': 'Looking for a word puzzle like Wordle? Kalima is our Arabic word game: one letter at a time, six tries, and everyday words. Trivault and MD Darkflow add two more daily brain games.',
+            'faq': [
+                ('Is there a free Wordle-style game in Arabic?',
+                 'Yes. Kalima is our Arabic word game: guess the word one letter at a time in six tries.'),
+                ('Do I need a download or an account?',
+                 'No. The games run in the browser, free, with no install and no account.'),
+                ('Is there a new puzzle for each day?',
+                 'Trivault gives everyone the same five questions each day, and MD Darkflow has a daily challenge. Kalima gives you a word to work out in six tries.'),
+            ],
+            'picks': [
+                ('kalima', 'An Arabic word game: one letter at a time and six tries.'),
+                ('trivault', 'A daily trivia run: five questions and twenty seconds each.'),
+                ('md-darkflow', 'A neon arrow puzzle with 100 levels and a daily challenge.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل ووردل',
+            'title': 'ألعاب مثل ووردل — ألعاب كلمات وألغاز يومية مجانية بالعربية | MD Nexa',
+            'desc': 'ألعاب مثل ووردل مجانية في المتصفح: كلمة، لعبة الكلمات العربية بست محاولات، وأسئلة يومية، وألغاز أسهم بتحدٍ يومي. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة كلمات مثل ووردل؟ «كلمة» هي لعبة الكلمات العربية من صنعنا: حرف واحد في كل مرة، ست محاولات، وكلمات من الحياة اليومية. ومعها Trivault وMD Darkflow لتحدٍ يومي.',
+            'faq': [
+                ('هل توجد لعبة مثل ووردل بالعربية؟',
+                 'نعم. «كلمة» لعبة كلمات عربية: خمّن الكلمة حرفًا واحدًا في كل مرة خلال ست محاولات.'),
+                ('هل تحتاج إلى تحميل أو حساب؟',
+                 'لا. الألعاب مجانية في المتصفح، بلا تثبيت وبلا حساب.'),
+                ('هل يوجد لغز جديد كل يوم؟',
+                 'Trivault يعرض نفس الأسئلة الخمسة على الجميع كل يوم، وMD Darkflow فيه تحدٍ يومي، و«كلمة» تعطيك كلمة لتخمينها في ست محاولات.'),
+            ],
+            'picks': [
+                ('kalima', 'لعبة كلمات عربية: حرف واحد في كل مرة وست محاولات.'),
+                ('trivault', 'أسئلة يومية: خمسة أسئلة وعشرون ثانية لكل سؤال.'),
+                ('md-darkflow', 'ألغاز أسهم نيون: 100 مستوى وتحدٍ يومي.'),
+            ],
+        },
+    },
+    'games-like-minecraft': {'games': ['voxel-musou', 'sky-isles', 'foundry', 'hole-city'],
                           'en': {'word': 'games like Minecraft',
                                  'title': 'Games Like Minecraft — Free in Your Browser, No Download | MD Nexa',
                                  'desc': 'Free browser games like Minecraft: a 3D voxel world, floating islands to '
