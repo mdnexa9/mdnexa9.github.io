@@ -7,6 +7,20 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
             <item>
+      <title>Neon Runner: a rooftop endless runner in one tap</title>
+      <link>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</link>
+      <guid>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Neon Runner is a free rooftop endless runner: one tap to jump, one more to double jump, spikes, drones and three hearts. How it is built.</description>
+    </item>
+    <item>
+      <title>Pipeworks 3D (Hexapipes): a 3D pipe puzzle</title>
+      <link>https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/</link>
+      <guid>https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Pipeworks 3D (Hexapipes) is a free 3D pipe puzzle: rotate hex pipes until every outlet is powered by the core. How it is built.</description>
+    </item>
+            <item>
       <title>Dino Run: the Chrome dinosaur game and three free runners</title>
       <link>https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/</link>
       <guid>https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/</guid>
