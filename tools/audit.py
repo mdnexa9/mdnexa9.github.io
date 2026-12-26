@@ -122,6 +122,12 @@ def main():
                 if "noindex" in html and n >= 3:
                     fail(f"genre {slug}: noindex but has {n} games")
 
+    sm_locs = set(re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+    for slug in sorted(like_slugs):
+        for url in (f"{BASE}/play/{slug}/", f"{BASE}/ar/play/{slug}/"):
+            if url not in sm_locs:
+                fail(f"{slug}: missing from sitemap.xml ({url})")
+
     # Every kept page must link only to games that still exist.
     import sys as _sys
     from genres import CATS as _CATS
