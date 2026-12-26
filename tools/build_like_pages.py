@@ -1,0 +1,1009 @@
+#!/usr/bin/env python3
+"""Build the "games like ..." landing pages in both languages.
+
+    play/<slug>/index.html        English, e.g. /play/games-like-tetris/
+    ar/play/<slug>/index.html     Arabic,  e.g. /ar/play/games-like-tetris/
+
+Each page answers one big search ("games like Minecraft", "ألعاب مثل ماين كرافت")
+with free browser games that already live in the arcade, and links to them.
+
+The same run also puts a link to every like page in the genre row of both arcade
+home pages (play/index.html and ar/play/index.html), so nobody has to edit them
+by hand when a topic is added.
+
+    python3 tools/build_like_pages.py
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PLAY = ROOT / "play"
+AR = ROOT / "ar" / "play"
+BASE = "https://mdnexa.online"
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "arcade_games"))
+import build_genres as G  # noqa: E402
+
+esc = html.escape
+
+# slug -> games + one block per language: word, title, desc, intro, faq, picks
+TOPICS = {
+    'games-like-geometry-dash': {
+        'games': ['neon-runner', 'level-liar', 'flip-rush', 'neon-vortex'],
+        'en': {
+            'word': 'games like Geometry Dash',
+            'title': 'Games Like Geometry Dash — Free Neon Runner and Jump Games | MD Nexa',
+            'desc': 'Free games like Geometry Dash: a rooftop runner with a double jump, a 100-room trap platformer, a gravity-flip runner and a neon tunnel run. No download, no account.',
+            'intro': 'Want a fast one-tap runner like Geometry Dash? These four games run in the browser: jump and double jump over a neon city, flip between floor and ceiling, thread a spinning neon tunnel, or work through 100 rooms where the floor and the door lie.',
+            'faq': [
+                ('Is there a free game like Geometry Dash in the browser?',
+                 'Yes. Neon Runner, Flip Rush, Neon Vortex and Level Liar are free browser games with one-tap or simple controls and fast restarts.'),
+                ('Which one is closest to Geometry Dash?',
+                 'Flip Rush is a one-tap runner where each tap flips gravity. Neon Runner and Neon Vortex are fast timed runs, and Level Liar adds 100 trap rooms to learn.'),
+                ('Do they work on a phone?',
+                 'Yes. All four use taps or drags, so they work with touch and with a keyboard.'),
+            ],
+            'picks': [
+                ('neon-runner', 'A rooftop run over a neon city: jump, double jump and dodge spikes.'),
+                ('flip-rush', 'A one-tap endless runner: each tap flips gravity between floor and ceiling.'),
+                ('level-liar', 'A 100-room trap platformer where the floor, the door and the signs lie.'),
+                ('neon-vortex', 'A 3D tunnel runner: spin around a neon tube and thread the gaps.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل جيومتري داش',
+            'title': 'ألعاب مثل جيومتري داش — ألعاب جري وقفز نيون مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مثل جيومتري داش مجانية في المتصفح: عدّاء فوق سطح مدينة نيون بقفزة مزدوجة، ومنصات فخّ من 100 غرفة، وقلب للجاذبية، ونفق نيون. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة جري سريعة بضغطة واحدة مثل جيومتري داش؟ هذه أربع ألعاب تعمل في المتصفح: اقفز فوق مدينة نيون، أو اقلب الجاذبية بين الأرض والسقف، أو دُر داخل نفق نيون، أو تجاوز 100 غرفة تخدعك أرضها وبابها.',
+            'faq': [
+                ('هل توجد لعبة مثل جيومتري داش مجانية في المتصفح؟',
+                 'نعم. عدّاء النيون، وفلب رش، والدوّامة النيون، والمستوى الكاذب ألعاب مجانية في المتصفح بتحكم بسيط وإعادة سريعة.'),
+                ('أيّها أقرب إلى جيومتري داش؟',
+                 'فلب رش لعبة جري لا نهائية بضغطة واحدة تقلب الجاذبية في كل ضغطة. وعدّاء النيون والدوّامة النيون جري سريع، والمستوى الكاذب يضيف 100 غرفة فخّ.'),
+                ('هل تعمل على الجوال؟',
+                 'نعم. الأربع تعمل باللمس وبالضغط على الشاشة، وتعمل أيضًا بلوحة المفاتيح.'),
+            ],
+            'picks': [
+                ('neon-runner', 'جري فوق أسطح مدينة نيون: قفزة وقفزة مزدوجة وتفادٍ للأشواك.'),
+                ('flip-rush', 'جري لا نهائي بضغطة واحدة: كل ضغطة تقلب الجاذبية بين الأرض والسقف.'),
+                ('level-liar', 'منصات فخّ من 100 غرفة: الأرض تختفي والباب يهرب واللافتات تكذب.'),
+                ('neon-vortex', 'عدّاء داخل نفق نيون ثلاثي الأبعاد: دُر حول الأنبوب واعبر الفتحات.'),
+            ],
+        },
+    },
+    'games-like-plants-vs-zombies': {
+        'games': ['cinderwatch', 'node-nine', 'emberhold'],
+        'en': {
+            'word': 'games like Plants vs Zombies',
+            'title': 'Games Like Plants vs Zombies — Free Tower Defense Games Online | MD Nexa',
+            'desc': 'Free tower defense games like Plants vs Zombies: a 3D defence with four towers and twenty monsters, a neon circuit-board defence and a reactor hold. No download, no account.',
+            'intro': 'Want a tower defense game like Plants vs Zombies? Cinderwatch puts four towers and twenty kinds of monster across five lands. Node Nine is a neon defence on a circuit board, and Emberhold asks you to hold the last burning reactor through endless waves.',
+            'faq': [
+                ('Is there a free tower defense game like Plants vs Zombies online?',
+                 'Yes. Cinderwatch, Node Nine and Emberhold are free tower defense games that run in the browser.'),
+                ('Which one is closest to Plants vs Zombies?',
+                 'Cinderwatch: you place four kinds of tower on five lands and pick the right mix for each wave of twenty monster types.'),
+                ('Do I need a download or an account?',
+                 'No. All three run in the browser, with no install and no account.'),
+            ],
+            'picks': [
+                ('cinderwatch', 'A 3D tower defense: four towers, twenty monsters and five lands.'),
+                ('node-nine', 'A neon tower defense on a circuit board: four sentries, three levels each.'),
+                ('emberhold', 'Hold the last burning reactor through endless waves with three weapons.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل بلانتس ضد زومبي',
+            'title': 'ألعاب مثل بلانتس ضد زومبي — ألعاب دفاع عن الأبراج مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب دفاع عن الأبراج مثل بلانتس ضد زومبي، مجانية في المتصفح: دفاع ثلاثي الأبعاد بأربعة أبراج وعشرين وحشًا، ودفاع نيون على لوحة دوائر، وحماية مفاعل. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة دفاع عن الأبراج مثل بلانتس ضد زومبي؟ حراسة الجمر فيها أربعة أبراج وعشرون نوعًا من الوحوش على خمس أراضٍ. والعقدة التاسعة دفاع نيون على لوحة دوائر، وإمبرهولد يطلب منك حماية آخر مفاعل عبر موجات لا تنتهي.',
+            'faq': [
+                ('هل توجد لعبة دفاع عن الأبراج مجانية مثل بلانتس ضد زومبي في المتصفح؟',
+                 'نعم. حراسة الجمر والعقدة التاسعة وإمبرهولد ألعاب دفاع عن الأبراج مجانية في المتصفح.'),
+                ('أيّها أقرب إلى بلانتس ضد زومبي؟',
+                 'حراسة الجمر: تضع أربعة أنواع من الأبراج على خمس أراضٍ، وتختار الخلط الصحيح لكل موجة من عشرين نوعًا من الوحوش.'),
+                ('هل تحتاج إلى تحميل أو حساب؟',
+                 'لا. الثلاث تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+            ],
+            'picks': [
+                ('cinderwatch', 'دفاع عن الأبراج ثلاثي الأبعاد: أربعة أبراج وعشرون وحشًا وخمس أراضٍ.'),
+                ('node-nine', 'دفاع نيون على لوحة دوائر: أربع وحدات بثلاثة مستويات لكل واحدة.'),
+                ('emberhold', 'احمِ آخر مفاعل عبر موجات لا تنتهي بثلاثة أسلحة.'),
+            ],
+        },
+    },
+    'games-like-cookie-clicker': {
+        'games': ['foundry', 'space-company', 'antimatter-dimensions'],
+        'en': {
+            'word': 'games like Cookie Clicker',
+            'title': 'Games Like Cookie Clicker — Free Idle and Clicker Games Online | MD Nexa',
+            'desc': 'Free idle games like Cookie Clicker: a foundry with eight machines, a space company that mines for you, and one of the deepest idle games ever made. Runs while the page is closed.',
+            'intro': 'Want an idle game like Cookie Clicker? Foundry starts with a tap and grows to eight machines that keep producing. Space Company moves your mining operation from mine to planet, and Antimatter Dimensions turns eight dimensions into hundreds of hours of progress.',
+            'faq': [
+                ('Is there a free idle game like Cookie Clicker?',
+                 'Yes. Foundry, Space Company and Antimatter Dimensions are free browser idle games: they keep earning while the page is closed.'),
+                ('Do idle games keep running when I close the tab?',
+                 'Foundry keeps producing ore while the page is closed, and Space Company saves your progress in the browser. Come back later and collect.'),
+                ('Do I need an account?',
+                 'No. Your progress stays in your browser on your device.'),
+            ],
+            'picks': [
+                ('foundry', 'An idle game with eight machines, a tap upgrade and ore that arrives while you are away.'),
+                ('space-company', 'A deep idle game: mine metal, build machines, research and move to another planet.'),
+                ('antimatter-dimensions', 'Eight dimensions that buy each other, then boosts, galaxies and resets.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل كوكي كليكر',
+            'title': 'ألعاب مثل كوكي كليكر — ألعاب خمول ونقر مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب خمول مثل كوكي كليكر، مجانية في المتصفح: مسبك بثماني آلات، وشركة فضاء تستخرج لك المعدن، ومن أعمق ألعاب الخمول. تعمل وصفحة اللعبة مغلقة.',
+            'intro': 'تبحث عن لعبة خمول مثل كوكي كليكر؟ المسبك تبدأ بنقرة وتكبر إلى ثماني آلات تنتج وحدها. وشركة الفضاء تنقل عمليتك من منجم إلى كوكب، وأبعاد المادة المضادة تحوّل ثمانية أبعاد إلى مئات الساعات من التقدّم.',
+            'faq': [
+                ('هل توجد لعبة خمول مجانية مثل كوكي كليكر؟',
+                 'نعم. المسبك وشركة الفضاء وأبعاد المادة المضادة ألعاب خمول مجانية في المتصفح: تنتج وهي مغلقة.'),
+                ('هل تستمر ألعاب الخمول عندما أغلق الصفحة؟',
+                 'المسبك يبقي إنتاج الخام حتى وصفحة اللعبة مغلقة، وشركة الفضاء تحفظ تقدّمك في متصفحك. ارجع لاحقًا واجمع.'),
+                ('هل أحتاج إلى حساب؟',
+                 'لا. تقدّمك يبقى في متصفحك على جهازك.'),
+            ],
+            'picks': [
+                ('foundry', 'لعبة خمول بثماني آلات وترقية نقر وخام يصل حتى وأنت بعيد.'),
+                ('space-company', 'لعبة خمول عميقة: استخرج المعدن وابنِ الآلات وابحث وانتقل إلى كوكب آخر.'),
+                ('antimatter-dimensions', 'ثمانية أبعاد ينتج كل منها الذي قبله، ثم تعزيزات ومجرات وإعادة تشغيل.'),
+            ],
+        },
+    },
+    'games-like-asphalt': {
+        'games': ['kart-royale', 'hexgl', 'turbo-drift'],
+        'en': {
+            'word': 'games like Asphalt',
+            'title': 'Games Like Asphalt — Free 3D Racing Games Online | MD Nexa',
+            'desc': 'Free racing games like Asphalt: a 3D kart racer with drifts and items, an anti-gravity sky racer, and a neon highway drift run. No download, no account.',
+            'intro': 'Want a fast racing game like Asphalt? Kart Royale is a 3D kart race against seven rivals with drifts, mini-turbos and items. HexGL is an anti-gravity racer on a sky track, and Turbo Drift is a neon highway where drifting fills your nitro.',
+            'faq': [
+                ('Is there a free racing game like Asphalt in the browser?',
+                 'Yes. Kart Royale, HexGL and Turbo Drift are free 3D racing games that run in the browser.'),
+                ('Which one has drifting and nitro?',
+                 'Turbo Drift: weave through traffic, fill the nitro by drifting, then boost. Kart Royale also gives you mini-turbos when you drift.'),
+                ('Do they work on a phone?',
+                 'HexGL and Kart Royale play best with a keyboard. Turbo Drift works with touch, and a bigger screen helps.'),
+            ],
+            'picks': [
+                ('kart-royale', 'A 3D kart racer: drift for mini-turbos, use items and beat seven rivals.'),
+                ('hexgl', 'An anti-gravity racer on a sky track with boost pads and lap times.'),
+                ('turbo-drift', 'Weave through traffic on a neon highway and bank nitro by drifting.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل أسفلت',
+            'title': 'ألعاب مثل أسفلت — ألعاب سباق ثلاثية الأبعاد مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب سباق مثل أسفلت، مجانية في المتصفح: سباق كارت ثلاثي الأبعاد بانزلاق وعناصر، وسباق مضاد للجاذبية في السماء، وطريق نيون سريع. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة سباق سريعة مثل أسفلت؟ كارت رويال سباق كارت ثلاثي الأبعاد أمام سبعة خصوم مع انزلاق وتيربو مصغّر وعناصر. وهيكس جي إل سباق مضاد للجاذبية على مسار في السماء، ودريفت تيربو طريق نيون يملأ النيترو بالانزلاق.',
+            'faq': [
+                ('هل توجد لعبة سباق مجانية مثل أسفلت في المتصفح؟',
+                 'نعم. كارت رويال وهيكس جي إل ودريفت تيربو ألعاب سباق ثلاثية الأبعاد مجانية في المتصفح.'),
+                ('أيّها فيه انزلاق ونيترو؟',
+                 'دريفت تيربو: اشق بين السيارات، واملأ النيترو بالانزلاق، ثم انطلق. وكارت رويال يعطيك تيربو مصغّرًا عند الانزلاق أيضًا.'),
+                ('هل تعمل على الجوال؟',
+                 'هيكس جي إل وكارت رويال أفضل بلوحة المفاتيح. ودريفت تيربو يعمل باللمس، والشاشة الكبيرة تساعد.'),
+            ],
+            'picks': [
+                ('kart-royale', 'سباق كارت ثلاثي الأبعاد: انزلق لتحصل على تيربو مصغّر واستخدم العناصر وتجاوز سبعة خصوم.'),
+                ('hexgl', 'سباق مضاد للجاذبية على مسار في السماء مع معزّزات سرعة وأزمنة لفّات.'),
+                ('turbo-drift', 'اشق بين السيارات على طريق نيون واملأ النيترو بالانزلاق.'),
+            ],
+        },
+    },
+    'games-like-chess': {
+        'games': ['chess', 'tic-tac-tactics', 'mahjong-solitaire'],
+        'en': {
+            'word': 'games like Chess',
+            'title': 'Games Like Chess — Free Board and Strategy Games Online | MD Nexa',
+            'desc': 'Free board and thinking games like Chess: a full game against the computer with five levels, tic-tac-toe with an unbeatable hard AI, and Mahjong Solitaire. No download, no account.',
+            'intro': 'Want a board game like Chess you can play alone? Chess here is a full game against the computer with five search depths, from friendly to punishing. Tic Tac Tactics adds a small board with an unbeatable hard AI, and Mahjong Solitaire is a tile-matching classic for a longer sit.',
+            'faq': [
+                ('Can I play chess against the computer for free?',
+                 'Yes. Chess is a full game against the computer: you play White, drag to move, and five search depths set how hard it plays.'),
+                ('Is there a smaller thinking game like tic-tac-toe?',
+                 'Yes. Tic Tac Tactics has nine squares, three difficulties, and an AI on hard that has never lost a game.'),
+                ('Do I need an account?',
+                 'No. All three run in the browser, with no install and no account.'),
+            ],
+            'picks': [
+                ('chess', 'Full chess against the computer with five search depths, from friendly to punishing.'),
+                ('tic-tac-tactics', 'Nine squares, three difficulties and an AI on hard that never lost a game.'),
+                ('mahjong-solitaire', 'Classic mahjong solitaire: 144 tiles, hints, undo and several layouts.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل الشطرنج',
+            'title': 'ألعاب مثل الشطرنج — ألعاب طاولة وتفكير مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب طاولة وتفكير مثل الشطرنج، مجانية في المتصفح: مباراة كاملة أمام الحاسوب بخمسة مستويات، وإكس أو بذكاء لا يخسر على الصعب، وماهجونغ سوليتير. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة طاولة مثل الشطرنج تلعبها وحدك؟ الشطرنج هنا مباراة كاملة أمام الحاسوب بخمسة مستويات بحث، من ودود إلى قاسٍ. وتكتيك إكس أو يضيف لوحة صغيرة بذكاء لا يُهزم على الصعب، وماهجونغ سوليتير لعبة مطابقة بلاطات كلاسيكية لوقت أطول.',
+            'faq': [
+                ('هل يمكنني لعب الشطرنج أمام الحاسوب مجانًا؟',
+                 'نعم. الشطرنج مباراة كاملة أمام الحاسوب: تلعب بالأبيض، وتسحب القطعة لتحريكها، وخمسة مستويات بحث تحدد صعوبة الخصم.'),
+                ('هل توجد لعبة تفكير أصغر مثل إكس أو؟',
+                 'نعم. تكتيك إكس أو فيه تسع خانات وثلاثة مستويات، وذكاء اصطناعي على الصعب لم يخسر قط.'),
+                ('هل أحتاج إلى حساب؟',
+                 'لا. الثلاث تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+            ],
+            'picks': [
+                ('chess', 'مباراة شطرنج كاملة أمام الحاسوب بخمسة مستويات بحث، من ودود إلى قاسٍ.'),
+                ('tic-tac-tactics', 'تسع خانات وثلاثة مستويات وذكاء اصطناعي على الصعب لم يخسر قط.'),
+                ('mahjong-solitaire', 'ماهجونغ سوليتير الكلاسيكية: 144 بلاطة وتلميح وتراجع وخرائط متعددة.'),
+            ],
+        },
+    },
+    'games-like-8-ball-pool': {
+        'games': ['classic-pool', 'neon-bowling', 'brick-breaker'],
+        'en': {
+            'word': 'games like 8 Ball Pool',
+            'title': 'Games Like 8 Ball Pool — Free Pool and Ball Games Online | MD Nexa',
+            'desc': 'Free games like 8 Ball Pool: an eight-ball pool table with real cue physics, a neon bowling lane and a brick breaker. No download, no account.',
+            'intro': 'Looking for a pool game in the browser? Classic Pool is a free eight-ball table with real cue physics, spin and a computer opponent. Neon Bowling and Brick Breaker add two more ball games for a short break.',
+            'faq': [
+                ('Is there a free 8 Ball Pool-style game?',
+                 'Yes. Classic Pool is a free eight-ball table with real cue physics, spin you can put on the ball, and a computer opponent.'),
+                ('Do I need a download or an account?',
+                 'No. The games run in the browser, with no install and no account.'),
+                ('Do they work on a phone?',
+                 'Yes, with touch. Aiming a shot is easier on a bigger screen.'),
+            ],
+            'picks': [
+                ('classic-pool', 'An eight-ball table with real cue physics, spin and a computer opponent.'),
+                ('neon-bowling', 'Drag to set the angle and power, then let the pins fall.'),
+                ('brick-breaker', 'A paddle, a ball and a wall of neon bricks.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل 8 بول بول',
+            'title': 'ألعاب مثل 8 بول بول — ألعاب بلياردو وكرة مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مثل 8 بول بول مجانية في المتصفح: طاولة بلياردو ثماني الكرات بفيزياء حقيقية، وبولينج النيون، وكاسر الطوب. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة بلياردو في المتصفح؟ بلياردو كلاسيكي طاولة ثماني كرات مجانية بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر. ومعها بولينج النيون وكاسر الطوب للاستراحة القصيرة.',
+            'faq': [
+                ('هل توجد لعبة بلياردو مجانية في المتصفح؟',
+                 'نعم. بلياردو كلاسيكي طاولة ثماني كرات مجانية بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر، ومعها بولينج النيون وكاسر الطوب.'),
+                ('هل تحتاج إلى تحميل أو حساب؟',
+                 'لا. تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+                ('هل تعمل على الجوال؟',
+                 'نعم، باللمس. وتصويب الكرة أسهل على شاشة كبيرة.'),
+            ],
+            'picks': [
+                ('classic-pool', 'طاولة ثماني كرات بفيزياء حقيقية ودوران للكرة وخصم كمبيوتر.'),
+                ('neon-bowling', 'اسحب لتحدد الزاوية والقوة ثم اترك الكرات تسقط.'),
+                ('brick-breaker', 'مضرب وكرة وجدار من طوب النيون.'),
+            ],
+        },
+    },
+    'games-like-wordle': {
+        'games': ['kalima', 'trivault', 'md-darkflow'],
+        'en': {
+            'word': 'games like Wordle',
+            'title': 'Games Like Wordle — Free Word and Daily Puzzle Games | MD Nexa',
+            'desc': 'Free games like Wordle: Kalima, an Arabic word game with six tries, a daily trivia run and a daily arrow puzzle. No download, no account.',
+            'intro': 'Looking for a word puzzle like Wordle? Kalima is our Arabic word game: one letter at a time, six tries, and everyday words. Trivault and MD Darkflow add two more daily brain games.',
+            'faq': [
+                ('Is there a free Wordle-style game in Arabic?',
+                 'Yes. Kalima is our Arabic word game: guess the word one letter at a time in six tries.'),
+                ('Do I need a download or an account?',
+                 'No. The games run in the browser, free, with no install and no account.'),
+                ('Is there a new puzzle for each day?',
+                 'Trivault gives everyone the same five questions each day, and MD Darkflow has a daily challenge. Kalima gives you a word to work out in six tries.'),
+            ],
+            'picks': [
+                ('kalima', 'An Arabic word game: one letter at a time and six tries.'),
+                ('trivault', 'A daily trivia run: five questions and twenty seconds each.'),
+                ('md-darkflow', 'A neon arrow puzzle with 100 levels and a daily challenge.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل ووردل',
+            'title': 'ألعاب مثل ووردل — ألعاب كلمات وألغاز يومية مجانية بالعربية | MD Nexa',
+            'desc': 'ألعاب مثل ووردل مجانية في المتصفح: كلمة، لعبة الكلمات العربية بست محاولات، وأسئلة يومية، وألغاز أسهم بتحدٍ يومي. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة كلمات مثل ووردل؟ «كلمة» هي لعبة الكلمات العربية من صنعنا: حرف واحد في كل مرة، ست محاولات، وكلمات من الحياة اليومية. ومعها Trivault وMD Darkflow لتحدٍ يومي.',
+            'faq': [
+                ('هل توجد لعبة مثل ووردل بالعربية؟',
+                 'نعم. «كلمة» لعبة كلمات عربية: خمّن الكلمة حرفًا واحدًا في كل مرة خلال ست محاولات.'),
+                ('هل تحتاج إلى تحميل أو حساب؟',
+                 'لا. الألعاب مجانية في المتصفح، بلا تثبيت وبلا حساب.'),
+                ('هل يوجد لغز جديد كل يوم؟',
+                 'Trivault يعرض نفس الأسئلة الخمسة على الجميع كل يوم، وMD Darkflow فيه تحدٍ يومي، و«كلمة» تعطيك كلمة لتخمينها في ست محاولات.'),
+            ],
+            'picks': [
+                ('kalima', 'لعبة كلمات عربية: حرف واحد في كل مرة وست محاولات.'),
+                ('trivault', 'أسئلة يومية: خمسة أسئلة وعشرون ثانية لكل سؤال.'),
+                ('md-darkflow', 'ألغاز أسهم نيون: 100 مستوى وتحدٍ يومي.'),
+            ],
+        },
+    },
+    'games-like-minecraft': {'games': ['voxel-musou', 'sky-isles', 'foundry', 'hole-city'],
+                          'en': {'word': 'games like Minecraft',
+                                 'title': 'Games Like Minecraft — Free in Your Browser, No Download | MD Nexa',
+                                 'desc': 'Free browser games like Minecraft: a 3D voxel world, floating islands to '
+                                         'explore, a mining factory and more. No download, no account, play on phone '
+                                         'or desktop.',
+                                 'intro': 'Looking for a Minecraft-style game that runs in the browser with no '
+                                          'download? These free games from the MD Nexa arcade bring building, mining '
+                                          'and 3D exploring. Open any one in a tap, on phone or desktop.',
+                                 'faq': [('Is there a free Minecraft-style game in the browser?',
+                                          'Yes. Voxel Musou is a 3D voxel world, Sky Isles is a set of floating '
+                                          'islands to explore, and Foundry is a mining and production game. All are '
+                                          'free in the browser.'),
+                                         ('Do these games need a download or an account?',
+                                          'No. They run in the browser, with no install and no account.'),
+                                         ('Do they work on a phone?', 'Yes. Every game plays on phone and desktop.')],
+                                 'picks': [('voxel-musou',
+                                            'A 3D voxel world and a crowd battle: the closest to the Minecraft '
+                                            'style.'),
+                                           ('sky-isles', 'Explore nine floating 3D islands above the clouds.'),
+                                           ('foundry',
+                                            'Mine ore, smelt it and grow your factory while you are away.')]},
+                          'ar': {'word': 'ألعاب مثل ماين كرافت',
+                                 'title': 'ألعاب مثل ماين كرافت — العب مجانًا في المتصفح بدون تحميل | MD Nexa',
+                                 'desc': 'ألعاب مثل ماين كرافت مجانية في المتصفح: عالم مكعبات ثلاثي الأبعاد، جزر '
+                                         'معلّقة للاستكشاف، مصنع تعدين وإنتاج، وألعاب بناء أخرى. بدون تحميل وبدون '
+                                         'حساب.',
+                                 'intro': 'تبحث عن لعبة مثل ماين كرافت تلعبها في المتصفح بلا تحميل؟ هذه ألعاب مجانية '
+                                          'من أركيد MD Nexa تجمع البناء والتنقيب والاستكشاف ثلاثي الأبعاد. افتح أي '
+                                          'واحدة بنقرة، والعب على الجوال أو الكمبيوتر.',
+                                 'faq': [('هل توجد لعبة مثل ماين كرافت مجانية في المتصفح؟',
+                                          'نعم. Voxel Musou لعبة عالم مكعبات ثلاثي الأبعاد، وSky Isles جزر معلّقة '
+                                          'للاستكشاف، وFoundry مصنع تعدين وإنتاج. كلها مجانية في المتصفح.'),
+                                         ('هل تحتاج هذه الألعاب إلى تحميل أو حساب؟',
+                                          'لا. تعمل في المتصفح مباشرة، بلا تثبيت وبلا حساب.'),
+                                         ('هل تعمل على الجوال؟', 'نعم. كل الألعاب تُلعب على الجوال والكمبيوتر.')],
+                                 'picks': [('voxel-musou',
+                                            'عالم مكعبات ثلاثي الأبعاد ومعركة حشود: الأقرب إلى أسلوب ماين كرافت.'),
+                                           ('sky-isles', 'استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب.'),
+                                           ('foundry', 'استخرج الخام واصهره وطوّر مصنعك حتى وأنت بعيد.')]}},
+ 'games-like-super-mario': {'games': ['md-corpses', 'neon-runner', 'level-liar', 'flip-rush', 'riftjump'],
+                            'en': {'word': 'games like Super Mario',
+                                   'title': 'Games Like Super Mario — Free Platform Games in Your Browser | MD Nexa',
+                                   'desc': 'Free browser games like Super Mario: arcade platforming, a neon rooftop '
+                                           'runner, a trick jump puzzle and fast runners. No download, no account, '
+                                           'works on phone and desktop.',
+                                   'intro': 'Looking for a Super Mario-style platformer that runs in the browser? '
+                                            'These free games from the MD Nexa arcade are about jumping, running and '
+                                            'platforms: one tap to start, no download, on phone or desktop.',
+                                   'faq': [('Is there a free Super Mario-style game in the browser?',
+                                            'Yes. MD Corpses is an arcade platformer, Neon Runner is a rooftop '
+                                            'runner, and Level Liar is a jump-and-level puzzle. All are free in the '
+                                            'browser.'),
+                                           ('Do I need a download or an account?',
+                                            'No. A game starts in one tap with no install and no account.'),
+                                           ('Do they work on a phone?',
+                                            'Yes. You play with touch or with a keyboard, depending on the device.')],
+                                   'picks': [('md-corpses',
+                                              'Arcade platforming: jump between platforms and dodge the traps.'),
+                                             ('neon-runner',
+                                              'A one-tap rooftop runner: double jump and dodge spikes and drones.'),
+                                             ('level-liar',
+                                              'A jump-and-platform puzzle: the level lies, and the answer is in '
+                                              'watching closely.')]},
+                            'ar': {'word': 'ألعاب مثل سوبر ماريو',
+                                   'title': 'ألعاب مثل سوبر ماريو — ألعاب قفز ومنصات مجانية في المتصفح | MD Nexa',
+                                   'desc': 'ألعاب مثل سوبر ماريو مجانية في المتصفح: قفز ومنصات بأسلوب الأركيد، عدّاء '
+                                           'نيون، ألغاز قفز، وألعاب جري سريعة. بدون تحميل وبدون حساب، وتعمل على '
+                                           'الجوال.',
+                                   'intro': 'تبحث عن لعبة قفز ومنصات مثل سوبر ماريو تعمل في المتصفح؟ هذه ألعاب '
+                                            'مجانية من أركيد MD Nexa بالقفز والجري والمنصات: تبدأ بنقرة واحدة، بلا '
+                                            'تحميل، وتعمل على الجوال كما تعمل على الكمبيوتر.',
+                                   'faq': [('هل توجد لعبة مثل سوبر ماريو مجانية في المتصفح؟',
+                                            'نعم. MD Corpses لعبة منصات بأسلوب الأركيد، وNeon Runner عدّاء على '
+                                            'الأسطح، وLevel Liar لغز قفز ومراحل. كلها مجانية في المتصفح.'),
+                                           ('هل تحتاج إلى تحميل أو حساب؟',
+                                            'لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب.'),
+                                           ('هل تعمل على الجوال؟',
+                                            'نعم. التحكم باللمس أو بلوحة المفاتيح حسب الجهاز.')],
+                                   'picks': [('md-corpses', 'منصات بأسلوب الأركيد: اقفز بين المنصات وتجنب الفخاخ.'),
+                                             ('neon-runner',
+                                              'عدّاء على الأسطح بنقرة: قفزة مزدوجة وتفادٍ للأشواك والدرونات.'),
+                                             ('level-liar', 'لغز قفز ومنصات: المرحلة تخدعك، والحل في الملاحظة.')]}},
+ 'games-like-temple-run': {'games': ['neon-runner', 'flip-rush', 'riftjump', 'sky-hop'],
+                           'en': {'word': 'games like Temple Run',
+                                  'title': 'Games Like Temple Run — Free Endless Runner Games Online | MD Nexa',
+                                  'desc': 'Free games like Temple Run: a rooftop runner, a gravity flipper, a rift '
+                                          'jumper and a sky hopper. Endless running in one tap, no download, no '
+                                          'account, on phone and desktop.',
+                                  'intro': 'Endless runners like Temple Run, free in the browser: run, jump, dodge '
+                                           'and chase your own high score. Every game here is made by MD Nexa, '
+                                           'starts in one tap, and works offline after the first visit.',
+                                  'faq': [('Which game is most like Temple Run?',
+                                           'Neon Runner is a rooftop runner with a double jump, Flip Rush flips '
+                                           'gravity to run on the ceiling, and Riftjump runs on one button.'),
+                                          ('Are they free with no download?',
+                                           'Yes. They run in the browser, with no install and no account.'),
+                                          ('Do they work without internet?',
+                                           'Our own games work offline after the first visit: open the game once '
+                                           'while connected and the browser saves it on your device.')],
+                                  'picks': [('neon-runner',
+                                             'A one-tap rooftop runner: double jump and dodge spikes and drones.'),
+                                            ('flip-rush',
+                                             'Flip gravity and run on the ceiling and the floor in a fast runner.'),
+                                            ('riftjump',
+                                             'A one-button runner: hold to jump higher and tap again in the air.')]},
+                           'ar': {'word': 'ألعاب مثل تمبل رن',
+                                  'title': 'ألعاب مثل تمبل رن — ألعاب جري مجانية في المتصفح بلا تحميل | MD Nexa',
+                                  'desc': 'ألعاب مثل تمبل رن مجانية في المتصفح: عدّاء الأسطح، وقلب الجاذبية، وقفز '
+                                          'الصدع، وقفزة السماء. جري لا نهائي بنقرة واحدة، بدون تحميل وبدون حساب.',
+                                  'intro': 'ألعاب جري لا نهائي تشبه تمبل رن، مجانية في المتصفح: اركض، اقفز، تفادَ '
+                                           'العقبات، وطارد رقمك القياسي. كلها من صنع MD Nexa، تبدأ بنقرة واحدة، '
+                                           'وتعمل بدون إنترنت بعد أول زيارة.',
+                                  'faq': [('ما أفضل لعبة مثل تمبل رن؟',
+                                           'Neon Runner عدّاء أسطح بقفزة مزدوجة، وFlip Rush تقلب الجاذبية للجري على '
+                                           'السقف، وRiftjump تجري بزر واحد.'),
+                                          ('هل هي مجانية وبلا تحميل؟',
+                                           'نعم. تعمل في المتصفح مباشرة، بلا تثبيت وبلا حساب.'),
+                                          ('هل تعمل بدون إنترنت؟',
+                                           'ألعابنا تعمل بدون إنترنت بعد أول زيارة: افتحها مرة وأنت متصل فيحفظها '
+                                           'المتصفح على جهازك.')],
+                                  'picks': [('neon-runner',
+                                             'عدّاء أسطح بنقرة: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات.'),
+                                            ('flip-rush', 'اقلب الجاذبية واجرِ على السقف والأرض في لعبة جري سريعة.'),
+                                            ('riftjump',
+                                             'جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء.')]}},
+ 'games-like-candy-crush': {'games': ['prismfall', 'echo-blocks', 'echo-cosmos', 'neon-stack', '2048', 'hexapipes'],
+                            'en': {'word': 'games like Candy Crush',
+                                   'title': 'Games Like Candy Crush — Free Match-3 and Puzzle Games Online | MD Nexa',
+                                   'desc': 'Free games like Candy Crush: a match-3 with falling gems, neon block '
+                                           'puzzles, a planet merge puzzle and a pipe network. No download, no '
+                                           'account, on phone and desktop.',
+                                   'intro': 'Enjoy the matching and merging in Candy Crush? These free games from '
+                                            'the MD Nexa arcade share the idea: a small board, match or merge, and '
+                                            'chains that open the level. One tap to start, no timer unless the game '
+                                            'adds one.',
+                                   'faq': [('Is there a free match-3 game like Candy Crush?',
+                                            'Yes. Prismfall is a match-3 with falling gems and six levels, and ECHO: '
+                                            'Blocks is a neon tile board with chained merges.'),
+                                           ('Are the games free with no download?',
+                                            'Yes. All of them are in the browser, with no install and no account.'),
+                                           ('Do they work on a phone?',
+                                            'Yes, with touch or swipe, and with a keyboard or mouse on desktop.')],
+                                   'picks': [('prismfall',
+                                              'A match-3 with falling gems: six levels, exploding gems and saws that '
+                                              'clear a whole colour.'),
+                                             ('echo-blocks',
+                                              'An 8x8 neon block board: fill rows and columns and chain merges.'),
+                                             ('echo-cosmos',
+                                              'Merge planets from the smallest up to the Sun without crossing the '
+                                              'line.')]},
+                            'ar': {'word': 'ألعاب مثل كاندي كراش',
+                                   'title': 'ألعاب مثل كاندي كراش — ألعاب مطابقة ودمج مجانية في المتصفح | MD Nexa',
+                                   'desc': 'ألعاب مثل كاندي كراش مجانية في المتصفح: مطابقة ثلاثة بسقوط حقيقي، ألغاز '
+                                           'مكعبات نيون، دمج الكواكب، وأنابيب. بدون تحميل وبدون حساب.',
+                                   'intro': 'تحب المطابقة والدمج في كاندي كراش؟ هذه ألعاب مجانية من أركيد MD Nexa '
+                                            'بنفس الفكرة: لوحة صغيرة، مطابقة أو دمج، وسلسلة تفتح اللوح. تبدأ بنقرة '
+                                            'واحدة وبلا مؤقت يطاردك.',
+                                   'faq': [('هل توجد لعبة مطابقة مثل كاندي كراش مجانية؟',
+                                            'نعم. Prismfall لعبة مطابقة ثلاثة بسقوط حقيقي وستة مستويات، وECHO: '
+                                            'Blocks لوحة مكعبات نيون بسلسلة دمج.'),
+                                           ('هل الألعاب مجانية وبلا تحميل؟',
+                                            'نعم، كلها في المتصفح بلا تثبيت وبلا حساب.'),
+                                           ('هل تعمل على الجوال؟',
+                                            'نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح أو الفأرة.')],
+                                   'picks': [('prismfall',
+                                              'مطابقة ثلاثة بسقوط حقيقي: ستة مستويات، وجواهر متفجرة، ومناشير تمسح '
+                                              'لونًا كاملًا.'),
+                                             ('echo-blocks',
+                                              'لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج.'),
+                                             ('echo-cosmos',
+                                              'ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط.')]}},
+ 'games-like-subway-surfers': {'games': ['neon-runner', 'flip-rush', 'riftjump', 'sky-hop'],
+                               'en': {'word': 'games like Subway Surfers',
+                                      'title': 'Games Like Subway Surfers — Free Endless Runner Games Online | MD '
+                                               'Nexa',
+                                      'desc': 'Free games like Subway Surfers: a rooftop runner with a double jump, '
+                                              'a gravity flipper, a rift jumper and a sky hopper. Endless running, '
+                                              'one tap, no download and no account.',
+                                      'intro': 'Looking for an endless runner like Subway Surfers that runs in the '
+                                               'browser? These four MD Nexa games run, jump and dodge: one tap to '
+                                               'start, playable on a phone, and they work offline after the first '
+                                               'visit.',
+                                      'faq': [('Is there a free Subway Surfers-style game in the browser?',
+                                               'Yes. Neon Runner is a rooftop runner with a double jump, Flip Rush '
+                                               'flips gravity to run on the ceiling, Riftjump runs on one button, '
+                                               'and Sky Hop jumps between platforms.'),
+                                              ('Do I need a download or an account?',
+                                               'No. A game starts in one tap with no install and no account.'),
+                                              ('Do they work on a phone?',
+                                               'Yes. You play with touch on a phone and with arrows or space on a '
+                                               'keyboard.')],
+                                      'picks': [('neon-runner',
+                                                 'A one-tap rooftop runner: double jump, dodge spikes and drones and '
+                                                 'chase your distance record.'),
+                                                ('flip-rush',
+                                                 'Flip gravity and run on the ceiling and the floor in a fast '
+                                                 'runner.'),
+                                                ('riftjump',
+                                                 'A one-button runner: hold to jump higher and tap again in the '
+                                                 'air.')]},
+                               'ar': {'word': 'ألعاب مثل سب وي سرفرز',
+                                      'title': 'ألعاب مثل سب وي سرفرز — ألعاب جري لا نهائي مجانية في المتصفح | MD '
+                                               'Nexa',
+                                      'desc': 'ألعاب مثل سب وي سرفرز مجانية في المتصفح: عدّاء أسطح بقفزة مزدوجة، '
+                                              'وقلب جاذبية، وقفز الصدع، وقفزة السماء. جري لا نهائي بنقرة واحدة، بدون '
+                                              'تحميل وبدون حساب.',
+                                      'intro': 'تبحث عن لعبة جري لا نهائي مثل سب وي سرفرز تعمل في المتصفح؟ هذه أربع '
+                                               'ألعاب من صنع MD Nexa تجري وتقفز وتتفادى العقبات: تبدأ بنقرة واحدة، '
+                                               'وتعمل على الجوال، وبعد أول زيارة تعمل بلا إنترنت.',
+                                      'faq': [('هل توجد لعبة مثل سب وي سرفرز مجانية في المتصفح؟',
+                                               'نعم. Neon Runner عدّاء أسطح بقفزة مزدوجة، وFlip Rush تقلب الجاذبية '
+                                               'للجري على السقف، وRiftjump تجري بزر واحد، وSky Hop للقفز بين '
+                                               'المنصات.'),
+                                              ('هل تحتاج إلى تحميل أو حساب؟',
+                                               'لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب.'),
+                                              ('هل تعمل على الجوال؟',
+                                               'نعم. التحكم باللمس على الجوال، وبالأسهم أو المسافة على الكمبيوتر.')],
+                                      'picks': [('neon-runner',
+                                                 'عدّاء أسطح بنقرة: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات وطارد '
+                                                 'رقمك القياسي.'),
+                                                ('flip-rush',
+                                                 'اقلب الجاذبية واجرِ على السقف والأرض في لعبة جري سريعة.'),
+                                                ('riftjump',
+                                                 'جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء.')]}},
+ 'games-like-tetris': {'games': ['hextris', 'neon-stack', 'echo-blocks', '2048'],
+                       'en': {'word': 'games like Tetris',
+                              'title': 'Games Like Tetris — Free Block and Tile Puzzle Games Online | MD Nexa',
+                              'desc': 'Free games like Tetris: fast Hextris, a neon stacking tower, an 8x8 block '
+                                      'board and the 2048 sliding puzzle. No download, no account, plays on phone '
+                                      'and desktop.',
+                              'intro': 'Enjoy fitting the pieces before the board fills up? These free games from '
+                                       'the MD Nexa arcade follow the Tetris idea: falling or stacked blocks, a '
+                                       'board to clear, and speed that climbs as you hold on. One tap to start.',
+                              'faq': [('Is there a free Tetris-style game in the browser?',
+                                       'Yes. Hextris is a fast hexagon block game, Neon Stack is a stacking tower, '
+                                       'ECHO: Blocks is an 8x8 tile board, and 2048 is the sliding classic.'),
+                                      ('Are the games free with no download?',
+                                       'Yes. All of them run in the browser, with no install and no account.'),
+                                      ('Do they work on a phone?',
+                                       'Yes, with touch or swipe, and with a keyboard on desktop.')],
+                              'picks': [('hextris',
+                                         'A fast hexagon block game: rotate the hexagon and line up pieces before it '
+                                         'overflows.'),
+                                        ('neon-stack',
+                                         'A stacking tower: drop blocks on top of each other and keep the tower '
+                                         'straight.'),
+                                        ('echo-blocks',
+                                         'An 8x8 neon block board: fill rows and columns and chain merges.')]},
+                       'ar': {'word': 'ألعاب مثل تتريس',
+                              'title': 'ألعاب مثل تتريس — ألعاب مكعبات وألغاز مجانية في المتصفح | MD Nexa',
+                              'desc': 'ألعاب مثل تتريس مجانية في المتصفح: هيكستريس السريع، برج المكدّس النيون، لوحة '
+                                      'مكعبات 8×8، ولوحة 2048. بدون تحميل وبدون حساب.',
+                              'intro': 'تحب ترتيب القطع قبل أن تصل إلى الأعلى؟ هذه ألعاب مجانية من أركيد MD Nexa '
+                                       'بنفس فكرة تتريس: قطع تسقط أو تتكدس، ولوحة تملؤها، وسرعة ترتفع كلما طال '
+                                       'صمودك. تبدأ بنقرة واحدة.',
+                              'faq': [('هل توجد لعبة مثل تتريس مجانية في المتصفح؟',
+                                       'نعم. Hextris لعبة قطع سداسية سريعة، وNeon Stack برج مكدّس، وECHO: Blocks '
+                                       'لوحة مكعبات 8×8، و2048 اللوحة الكلاسيكية.'),
+                                      ('هل الألعاب مجانية وبلا تحميل؟', 'نعم، كلها في المتصفح بلا تثبيت وبلا حساب.'),
+                                      ('هل تعمل على الجوال؟',
+                                       'نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح.')],
+                              'picks': [('hextris', 'لعبة قطع سداسية سريعة: لفّ السداسي ورتّب القطع قبل أن تفيض.'),
+                                        ('neon-stack', 'برج مكدّس: أسقط القطع فوق بعضها ولا تدع البرج يميل.'),
+                                        ('echo-blocks',
+                                         'لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج.')]}},
+ 'games-like-crossy-road': {'games': ['sky-hop', 'flip-rush', 'neon-runner', 'riftjump'],
+                            'en': {'word': 'games like Crossy Road',
+                                   'title': 'Games Like Crossy Road — Free Hop and Runner Games Online | MD Nexa',
+                                   'desc': 'Free games like Crossy Road: Sky Hop, Flip Rush, Neon Runner and '
+                                           'Riftjump. One-tap hopping and running, no download, no account, plays on '
+                                           'phone and desktop.',
+                                   'intro': 'Enjoy the simple hopping game that ends on one wrong tap? These four '
+                                            'games by MD Nexa share that spirit: one hop or tap, a new obstacle, and '
+                                            'a score you try to beat. Start any one in a tap.',
+                                   'faq': [('Is there a free game like Crossy Road?',
+                                            'Yes. Sky Hop jumps between platforms, Flip Rush flips gravity, Neon '
+                                            'Runner is a rooftop runner, and Riftjump runs on one button. All are '
+                                            'free in the browser.'),
+                                           ('Do I need a download or an account?',
+                                            'No. A game starts in one tap with no install and no account.'),
+                                           ('Do they work on a phone?',
+                                            'Yes. You play with touch on a phone and with space or arrows on a '
+                                            'keyboard.')],
+                                   'picks': [('sky-hop',
+                                              'Jump between platforms and avoid the drop in a fast hopping game.'),
+                                             ('flip-rush', 'Flip gravity and run on the ceiling and the floor.'),
+                                             ('neon-runner',
+                                              'A rooftop runner with a double jump and spikes and drones to '
+                                              'dodge.')]},
+                            'ar': {'word': 'ألعاب مثل كروسي رود',
+                                   'title': 'ألعاب مثل كروسي رود — ألعاب قفز سريعة مجانية في المتصفح | MD Nexa',
+                                   'desc': 'ألعاب مثل كروسي رود مجانية في المتصفح: قفزة السماء، وقلب الجاذبية، '
+                                           'وعدّاء الأسطح، وقفز الصدع. قفز بنقرة واحدة، بدون تحميل وبدون حساب.',
+                                   'intro': 'تحب لعبة القفز البسيطة التي تنتهي بضغطة خاطئة؟ هذه أربع ألعاب من صنع MD '
+                                            'Nexa بنفس الروح: قفزة أو نقرة، عقبة جديدة، ورقم قياسي تحاول تجاوزه. '
+                                            'ابدأ بأي واحدة بنقرة.',
+                                   'faq': [('هل توجد لعبة مثل كروسي رود مجانية؟',
+                                            'نعم. Sky Hop للقفز بين المنصات، وFlip Rush تقلب الجاذبية، وNeon Runner '
+                                            'عدّاء أسطح، وRiftjump تجري بزر واحد. كلها مجانية في المتصفح.'),
+                                           ('هل تحتاج إلى تحميل أو حساب؟',
+                                            'لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب.'),
+                                           ('هل تعمل على الجوال؟',
+                                            'نعم. التحكم باللمس على الجوال، وبالمسافة أو الأسهم على الكمبيوتر.')],
+                                   'picks': [('sky-hop', 'اقفز بين المنصات وتفادَ السقوط في لعبة قفز سريعة.'),
+                                             ('flip-rush', 'اقلب الجاذبية واجرِ على السقف والأرض.'),
+                                             ('neon-runner', 'عدّاء أسطح بقفزة مزدوجة وتفادٍ للأشواك والدرونات.')]}},
+ 'games-like-drift-hunters': {'games': ['turbo-drift', 'kart-royale', 'pelican-ride', 'hexgl', 'baron', 'skyline'],
+                              'en': {'word': 'games like Drift Hunters',
+                                     'title': 'Games Like Drift Hunters — Free Car and Racing Games Online | MD Nexa',
+                                     'desc': 'Free games like Drift Hunters: Turbo Drift, Kart Royale, Pelican Coast '
+                                             'Ride, HexGL, Baron and Skyline Flight. Racing and drifting in the '
+                                             'browser, no download, no account.',
+                                     'intro': 'Looking for a car or drift game in the browser? These six racing '
+                                              'games from the MD Nexa arcade cover drifting, kart racing, a space '
+                                              'racer and flight. Pick one and start right away on phone or desktop.',
+                                     'faq': [('Which game is most like Drift Hunters?',
+                                              'Turbo Drift for drifting, Kart Royale for kart racing, HexGL for a '
+                                              'fast futuristic racer, and Skyline Flight for flying through gates.'),
+                                             ('Are they free with no download?',
+                                              'Yes. All of them run in the browser, with no install and no account.'),
+                                             ('Do they work on a phone?',
+                                              'Yes, with touch, and with arrow keys on a keyboard.')],
+                                     'picks': [('turbo-drift',
+                                                'Drift and slide in the browser: steer the car and try to stay on '
+                                                'the road.'),
+                                               ('kart-royale', 'Fast kart racing through the corners.'),
+                                               ('hexgl', 'A high-speed futuristic racer.')]},
+                              'ar': {'word': 'ألعاب مثل درفت هانترز',
+                                     'title': 'ألعاب مثل درفت هانترز — ألعاب سيارات وسباق مجانية في المتصفح | MD '
+                                              'Nexa',
+                                     'desc': 'ألعاب مثل درفت هانترز مجانية في المتصفح: دريفت تيربو، كارت رويال، رحلة '
+                                             'البجع، هيكس جي إل، بارون، وسماء المدينة. سباق وانحراف بنقرة، بدون '
+                                             'تحميل وبدون حساب.',
+                                     'intro': 'تبحث عن لعبة سيارات ودريفت في المتصفح؟ هذه ست ألعاب سباق من أركيد MD '
+                                              'Nexa: دريفت على الأسطح، وكارت، وسباق فضائي، وطيران. اختر واحدة وابدأ '
+                                              'فورًا على الجوال أو الكمبيوتر.',
+                                     'faq': [('ما أفضل لعبة مثل درفت هانترز؟',
+                                              'Turbo Drift للدريفت، وKart Royale لسباق الكارت، وHexGL لسباق مستقبلي '
+                                              'سريع، وSkyline Flight لعبور البوابات بالطائرة.'),
+                                             ('هل الألعاب مجانية وبلا تحميل؟',
+                                              'نعم، كلها في المتصفح بلا تثبيت وبلا حساب.'),
+                                             ('هل تعمل على الجوال؟', 'نعم، باللمس، وبأزرار الأسهم على الكمبيوتر.')],
+                                     'picks': [('turbo-drift',
+                                                'دريفت وانحراف في المتصفح: تحكم بالسيارة وحاول ألا تفقد الطريق.'),
+                                               ('kart-royale', 'سباق كارت سريع بين المنعطفات.'),
+                                               ('hexgl', 'سباق مستقبلي بسرعة عالية.')]}},
+ 'games-like-solitaire': {'games': ['solitaire', 'mahjong-solitaire', 'chess', 'tic-tac-tactics'],
+                          'en': {'word': 'games like Solitaire',
+                                 'title': 'Games Like Solitaire — Free Card and Board Games Online | MD Nexa',
+                                 'desc': 'Free games like Solitaire: classic card solitaire, Mahjong Solitaire, '
+                                         'Chess and Tic Tac Tactics. No download, no account, plays on phone and '
+                                         'desktop.',
+                                 'intro': 'Quiet card and board games like Solitaire, free in the browser: sort the '
+                                          'cards, clear the Mahjong tiles, and play chess or tic-tac-toe. One tap to '
+                                          'start, and your best score stays on your device.',
+                                 'faq': [('Is there a free Solitaire game in the browser?',
+                                          'Yes. Solitaire for classic card play and Mahjong Solitaire to clear the '
+                                          'tiles, plus Chess and Tic Tac Tactics.'),
+                                         ('Do I need a download or an account?',
+                                          'No. They all run in the browser, with no install and no account.'),
+                                         ('Do they work on a phone?', 'Yes, with touch or swipe.')],
+                                 'picks': [('solitaire', 'Classic card solitaire: sort the cards into four suits.'),
+                                           ('mahjong-solitaire',
+                                            'Mahjong Solitaire: match free tiles and clear the board.'),
+                                           ('chess', 'Full chess against the computer or another player.')]},
+                          'ar': {'word': 'ألعاب مثل السوليتير',
+                                 'title': 'ألعاب مثل السوليتير — ألعاب ورق وطاولة مجانية في المتصفح | MD Nexa',
+                                 'desc': 'ألعاب مثل السوليتير مجانية في المتصفح: سوليتير الورق، وماهجونج سوليتير، '
+                                         'وشطرنج، وتكتيك إكس أو. بدون تحميل وبدون حساب، وتعمل على الجوال.',
+                                 'intro': 'ألعاب ورق وطاولة هادئة تشبه السوليتير، مجانية في المتصفح: رتّب الأوراق، '
+                                          'وافتح قطع الماهجونج، والعب شطرنج أو إكس أو. تبدأ بنقرة، وتحفظ نتيجتك على '
+                                          'جهازك.',
+                                 'faq': [('هل توجد لعبة سوليتير مجانية في المتصفح؟',
+                                          'نعم. Solitaire للعب الورق الكلاسيكي، وMahjong Solitaire لفتح قطع '
+                                          'الماهجونج، مع شطرنج وتكتيك إكس أو.'),
+                                         ('هل تحتاج إلى تحميل أو حساب؟', 'لا. كلها في المتصفح بلا تثبيت وبلا حساب.'),
+                                         ('هل تعمل على الجوال؟', 'نعم، باللمس أو بالسحب.')],
+                                 'picks': [('solitaire', 'سوليتير الورق الكلاسيكي: رتّب الأوراق بأربعة ألوان.'),
+                                           ('mahjong-solitaire', 'ماهجونج سوليتير: طابق القطع الحرة وافتح اللوح.'),
+                                           ('chess', 'شطرنج كامل ضد الكمبيوتر أو لاعب آخر.')]}},
+ 'games-like-simcity': {'games': ['micropolis', 'kiosk', 'shapez', 'node-nine', 'cinderwatch'],
+                        'en': {'word': 'games like SimCity',
+                               'title': 'Games Like SimCity — Free City Building and Management Games | MD Nexa',
+                               'desc': 'Free games like SimCity: MicropolisJS (the open-source SimCity), Kiosk, '
+                                       'shapez, Node Nine and Cinderwatch. Build and manage in the browser, no '
+                                       'download, no account.',
+                               'intro': 'Enjoy building a city or a factory and managing its resources? These five '
+                                        'free games from the MD Nexa arcade give you a full city in MicropolisJS, a '
+                                        'kiosk to grow in Kiosk, a factory line in shapez, and strategy in Node Nine '
+                                        'and Cinderwatch.',
+                               'faq': [('Is there a free SimCity-style game?',
+                                        'Yes. MicropolisJS is the open-source city builder inspired by SimCity, with '
+                                        'Kiosk, shapez, Node Nine and Cinderwatch.'),
+                                       ('Are they free with no download?',
+                                        'Yes. They run in the browser, with no install and no account.'),
+                                       ('Do they work on a phone?',
+                                        'Yes, with touch. shapez and some long sessions are easier on a big '
+                                        'screen.')],
+                               'picks': [('micropolis',
+                                          'A full city: roads, power, budget and a population simulation — the '
+                                          'open-source SimCity.'),
+                                         ('kiosk', 'Start with a small kiosk and grow it into a business.'),
+                                         ('shapez',
+                                          'A factory line: mine shapes and build them into more complex shapes.')]},
+                        'ar': {'word': 'ألعاب مثل سيم سيتي',
+                               'title': 'ألعاب مثل سيم سيتي — ألعاب بناء وإدارة مجانية في المتصفح | MD Nexa',
+                               'desc': 'ألعاب مثل سيم سيتي مجانية في المتصفح: ميكروبوليس (نسخة سيم سيتي المفتوحة)، '
+                                       'الكشك، شايبز، العقدة التاسعة، وحراسة الجمر. بناء وإدارة بلا تحميل ولا حساب.',
+                               'intro': 'تحب بناء مدينة أو مصنع وإدارة موارده؟ هذه خمس ألعاب مجانية من أركيد MD '
+                                        'Nexa: مدينة كاملة في MicropolisJS، وكشك تكبره، وخط إنتاج في shapez، '
+                                        'واستراتيجية في Node Nine وCinderwatch.',
+                               'faq': [('هل توجد لعبة مثل سيم سيتي مجانية؟',
+                                        'نعم. MicropolisJS نسخة مفتوحة المصدر مستوحاة من سيم سيتي، ومعها Kiosk '
+                                        'وشايبز وNode Nine وCinderwatch.'),
+                                       ('هل الألعاب مجانية وبلا تحميل؟', 'نعم، تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+                                       ('هل تعمل على الجوال؟',
+                                        'نعم، مع شاشة لمس. شايبز وبعض الألعاب الطويلة أسهل على شاشة كبيرة.')],
+                               'picks': [('micropolis',
+                                          'مدينة كاملة: طرق وضوء وميزانية ومحاكاة سكان — نسخة سيم سيتي المفتوحة.'),
+                                         ('kiosk', 'ابدأ بكشك صغير ووسّعه حتى يصير مشروعًا.'),
+                                         ('shapez', 'خط إنتاج: استخرج الأشكال واصنع منها أشكالًا أعقد.')]}},
+ 'games-like-doom': {'games': ['doom', 'one-shot', 'void-patrol', 'ring-battle'],
+                     'en': {'word': 'games like Doom',
+                            'title': 'Games Like Doom — Free First-Person Shooter Games Online | MD Nexa',
+                            'desc': 'Free games like Doom: Freedoom (Doom-compatible), One Shot, Void Patrol and '
+                                    'Ring Battle. Shooters in the browser, no download, no account.',
+                            'intro': 'Looking for a shooter like Doom in the browser? These four free games from the '
+                                     'MD Nexa arcade include Freedoom, the free Doom-compatible game, plus fast '
+                                     'one-tap shooters.',
+                            'faq': [('Is there a free Doom-style game in the browser?',
+                                     'Yes. Freedoom is a full Doom-compatible shooter, with One Shot, Void Patrol '
+                                     'and Ring Battle.'),
+                                    ('Do I need a download or an account?',
+                                     'No. They run in the browser, with no install and no account.'),
+                                    ('Do they work on a phone?',
+                                     'Yes, but aiming is easier with a mouse and keyboard.')],
+                            'picks': [('doom', 'Freedoom: a full first-person shooter, Doom-compatible.'),
+                                      ('one-shot',
+                                       'One-tap shooting: aim at the target and stay calm before the shot.'),
+                                      ('void-patrol', 'Void Patrol: a fast shooter against moving targets.')]},
+                     'ar': {'word': 'ألعاب مثل دوم',
+                            'title': 'ألعاب مثل دوم — ألعاب تصويب مجانية في المتصفح بلا تحميل | MD Nexa',
+                            'desc': 'ألعاب مثل دوم مجانية في المتصفح: Freedoom (متوافق مع دوم)، One Shot، Void '
+                                    'Patrol، Ring Battle. تصويب بنقرة، بدون تحميل وبدون حساب.',
+                            'intro': 'تبحث عن لعبة تصويب مثيرة مثل دوم في المتصفح؟ هذه أربع ألعاب مجانية من أركيد MD '
+                                     'Nexa: Freedoom النسخة الحرة المتوافقة مع دوم، مع ألعاب تصويب سريعة بنقرة.',
+                            'faq': [('هل توجد لعبة مثل دوم مجانية في المتصفح؟',
+                                     'نعم. Freedoom لعبة تصويب كاملة متوافقة مع دوم، مع One Shot وVoid Patrol وRing '
+                                     'Battle.'),
+                                    ('هل تحتاج إلى تحميل أو حساب؟', 'لا. تعمل في المتصفح بلا تثبيت وبلا حساب.'),
+                                    ('هل تعمل على الجوال؟', 'نعم، لكن التصويب أسهل بالماوس ولوحة المفاتيح.')],
+                            'picks': [('doom', 'Freedoom: لعبة تصويب كاملة من منظور الشخص الأول، متوافقة مع دوم.'),
+                                      ('one-shot', 'تصويب بنقرة: صوّب على الهدف واهدأ قبل الطلقة.'),
+                                      ('void-patrol', 'دورية الفراغ: سباق وتصويب ضد أهداف متحركة.')]}},
+ 'games-like-2048': {'games': ['2048', 'echo-blocks', 'echo-cosmos', 'prismfall', 'neon-stack', 'hexapipes'],
+                     'en': {'word': 'games like 2048',
+                            'title': 'Games Like 2048 — Free Merge and Number Puzzle Games | MD Nexa',
+                            'desc': 'Free browser games like 2048: the 2048 sliding puzzle, block and planet merge '
+                                    'puzzles, and a match-3 game. No download, no account, works on phone and '
+                                    'desktop.',
+                            'intro': 'Enjoyed 2048 and want another small board that makes you think before every '
+                                     'move? These free games from the MD Nexa arcade share the idea: merge and '
+                                     'number puzzles that wait for you.',
+                            'faq': [('Which game is most like 2048?',
+                                     'ECHO: Cosmos merges planets in a glass jar, ECHO: Blocks is an 8x8 neon tile '
+                                     'board, and 2048 itself is free here. Start with 2048 if you have two minutes.'),
+                                    ('Are these 2048-style games free?',
+                                     'Yes. All of them are free in the browser, with no download and no account.'),
+                                    ('Do they play on a phone?',
+                                     'Yes, with touch or swipe, and with the keyboard on desktop.')],
+                            'picks': [('2048', 'The original: a 4x4 board, swipe and merge until you reach 2048.'),
+                                      ('echo-blocks',
+                                       'An 8x8 neon block board: fill rows and columns and chain merges.'),
+                                      ('echo-cosmos',
+                                       'Merge planets from the smallest up to the Sun without crossing the line.')]},
+                     'ar': {'word': 'ألعاب مثل 2048',
+                            'title': 'ألعاب مثل 2048 — ألغاز دمج وأرقام مجانية في المتصفح | MD Nexa',
+                            'desc': 'ألعاب مثل 2048 مجانية في المتصفح: 2048 الأصلية، ألغاز دمج المكعبات والكواكب، '
+                                    'ومطابقة الجواهر. بدون تحميل وبدون حساب.',
+                            'intro': 'لعبت 2048 وأعجبك الضغط البسيط والتفكير قبل كل حركة؟ هذه ألعاب مجانية من أركيد '
+                                     'MD Nexa تشبه 2048 في الفكرة: ألغاز دمج وأرقام ولوحات صغيرة، بلا مؤقت يطاردك.',
+                            'faq': [('ما هي أفضل لعبة مثل 2048؟',
+                                     'ECHO: Cosmos تدمج الكواكب في جرة زجاجية، وECHO: Blocks لوحة 8x8 بمكعبات نيون، '
+                                     'و2048 نفسها موجودة مجانًا. ابدأ بـ 2048 إن كان لديك دقيقتان.'),
+                                    ('هل ألعاب 2048 مجانية؟', 'نعم، كلها مجانية في المتصفح، بلا تحميل وبلا حساب.'),
+                                    ('هل تُلعب على الجوال؟',
+                                     'نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح.')],
+                            'picks': [('2048', 'اللعبة الأصلية: لوحة 4×4، اسحب وادمج حتى تصل إلى 2048.'),
+                                      ('echo-blocks', 'لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج.'),
+                                      ('echo-cosmos',
+                                       'ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط.')]}}}
+
+UI = {
+    "en": dict(
+        arcade="/play/", lang="en", dir="ltr",
+        kicker="Free browser games", crumbs="Free games",
+        home="MD Nexa", arcade_label="Arcade", cross_lang="ar", cross_label="العربية",
+        offline="Works offline", offline_url="/play/offline-games/",
+        stats=("games", "downloads", "tap to play", "AR", "also in Arabic"),
+        h_how="Top picks", h_all="All {n} games on this page", h_faq="Questions",
+        h_more="More", h_genres="By genre",
+        keywords="{word}, free games, browser games, no download, MD Nexa",
+        card_note=G.EN["note"],
+    ),
+    "ar": dict(
+        arcade="/ar/play/", lang="ar", dir="rtl",
+        kicker="ألعاب مجانية في المتصفح", crumbs="ألعاب مجانية",
+        home="MD Nexa", arcade_label="الأركيد", cross_lang="en", cross_label="English",
+        offline="تعمل بدون إنترنت", offline_url="/ar/play/offline-games/",
+        stats=("لعبة", "تحميل", "نقرة للعب", "عربي", "واجهة كاملة"),
+        h_how="أفضل الخيارات", h_all="كل الألعاب في الصفحة ({n})", h_faq="أسئلة",
+        h_more="المزيد", h_genres="حسب التصنيف",
+        keywords="{word}, ألعاب مجانية, ألعاب متصفح, بدون تحميل, MD Nexa",
+        card_note=G.ARtext["note"],
+    ),
+}
+
+PICKS_IMG = ('<img src="/play/covers/{slug}.webp" alt="{name}" loading="lazy" decoding="async" width="480" height="360" '
+             'onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)">')
+
+
+def card(g, lang, arcade, ar_names):
+    """One game card (same look as the genre hubs, valid markup: div inside a)."""
+    name = ar_names.get(g["slug"], g["title"]) if lang == "ar" else g["title"]
+    lic = ""
+    if not g.get("own") and g.get("license"):
+        lic = '<span class="lic">%s</span>' % esc(g["license"])
+    return ('<a class="card" href="%s%s/">%s<div class="t"><b>%s<span class="badge">★ %.1f</span>%s</b>'
+            '<p>%s</p></div></a>'
+            % (arcade, g["slug"], PICKS_IMG.format(slug=g["slug"], name=esc(name)),
+               esc(name), g["score"], lic, esc(g["blurb"])))
+
+
+def pick_card(index, pslug, note, g, lang, arcade, ar_names):
+    name = ar_names.get(pslug, g["title"]) if lang == "ar" else g["title"]
+    return ('<a class="card" href="%s%s/">%s<div class="t"><b>%d. %s</b><p>%s</p></div></a>'
+            % (arcade, pslug, PICKS_IMG.format(slug=pslug, name=esc(name)),
+               index, esc(name), esc(note)))
+
+
+def page(slug, topic, lang, rows_by_slug, ar_names):
+    t = topic[lang]
+    ui = UI[lang]
+    arcade = ui["arcade"]
+    games = [rows_by_slug[s] for s in topic["games"] if s in rows_by_slug]
+    n = len(games)
+    canonical = "%s%s%s/" % (BASE, arcade, slug)
+    other = "%s%s%s/" % (BASE, "/play/" if lang == "ar" else "/ar/play/", slug)
+    word, desc = t["word"], t["desc"]
+    picks = [(p, note) for p, note in t["picks"] if p in rows_by_slug]
+
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage",
+         "name": word, "description": desc, "url": canonical, "inLanguage": lang,
+         "isPartOf": {"@type": "WebSite", "name": "MD Nexa", "url": BASE + "/"},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n,
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1,
+                             "name": ar_names.get(g["slug"], g["title"]) if lang == "ar" else g["title"],
+                             "url": "%s%s%s/" % (BASE, arcade, g["slug"])}
+                            for i, g in enumerate(games)]}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in t["faq"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "MD Nexa", "item": BASE + "/"},
+             {"@type": "ListItem", "position": 2, "name": ui["crumbs"], "item": BASE + arcade},
+             {"@type": "ListItem", "position": 3, "name": word, "item": canonical}]},
+    ]
+    alts = [("ar", "%s/ar/play/%s/" % (BASE, slug)), ("en", "%s/play/%s/" % (BASE, slug)),
+            ("x-default", "%s/play/%s/" % (BASE, slug))]
+    out = [G.head(lang, title=t["title"], desc=desc,
+                  keywords=ui["keywords"].format(word=word), canonical=canonical, alts=alts,
+                  ld=ld, indexable=True)]
+
+    picks_html = "".join(
+        pick_card(i + 1, p, note, rows_by_slug[p], lang, arcade, ar_names)
+        for i, (p, note) in enumerate(picks))
+    cards = "".join(card(g, lang, arcade, ar_names) for g in games)
+    faq_html = "".join("<p><b>%s</b>%s</p>" % (esc(q), esc(a)) for q, a in t["faq"])
+    other_links = "".join(
+        '<a href="%s%s/">%s</a>' % (arcade, s, v[lang]["word"])
+        for s, v in TOPICS.items() if s != slug)
+    genres = "".join(
+        '<a href="%s%s/">%s</a>' % (arcade, s, a if lang == "ar" else e)
+        for k, (s, e, a) in G.CATS.items()
+        if any(g["category"] == k for g in games))
+    cross = '<a href="%s" hreflang="%s" lang="%s">%s</a>' % (
+        other, ui["cross_lang"], ui["cross_lang"], ui["cross_label"])
+    sg, sdl, stap, sl, sln = ui["stats"]
+
+    out.append("""<body class="arcade arcade-genre">
+<main class="wrap">
+<div class="top"><a class="brand" href="{arcade}" title="Back to the arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
+<nav><a href="{arcade}">{arcade_label}</a>
+<a href="{offline_url}">{offline}</a>
+{cross}</nav></div>
+
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">MD Nexa</a><span>·</span>
+<a href="{arcade}">{arcade_label}</a><span>·</span><span>{word}</span></nav>
+
+<header class="hero">
+<p class="eyebrow"><i></i>{kicker}</p>
+<h1>{word}</h1>
+<p class="lead">{intro}</p>
+<div class="stats"><div class="stat"><b>{n}</b>{sg}</div>
+<div class="stat"><b>0</b>{sdl}</div>
+<div class="stat"><b>1</b>{stap}</div>
+<div class="stat"><b>{sl}</b>{sln}</div></div>
+</header>
+
+<h2>{h_how}</h2>
+<div class="picks">{picks_html}</div>
+
+<h2>{h_all}</h2>
+<div class="grid">{cards}</div>
+
+<h2>{h_faq}</h2>
+<div class="faq">{faq_html}
+<p style="margin:0;font-size:13px;color:#7c87a4">{card_note}</p></div>
+
+<h2>{h_more}</h2>
+<div class="genres">{other_links}</div>
+
+<h2>{h_genres}</h2>
+<div class="genres">{genres}</div>
+
+<footer><a href="/">{home}</a> · <a href="{arcade}">{arcade_label}</a> · {cross}</footer>
+</main>
+<script src="/play/points.js" defer></script>
+</body>
+</html>""".format(
+        arcade=arcade, arcade_label=esc(ui["arcade_label"]), offline_url=ui["offline_url"],
+        offline=esc(ui["offline"]), cross=cross, word=esc(word), kicker=esc(ui["kicker"]),
+        intro=esc(t["intro"]), n=n, sg=esc(sg), sdl=esc(sdl), stap=esc(stap), sl=esc(sl), sln=esc(sln),
+        h_how=esc(ui["h_how"]), picks_html=picks_html, h_all=esc(ui["h_all"].format(n=n)),
+        cards=cards, h_faq=esc(ui["h_faq"]), faq_html=faq_html, card_note=esc(ui["card_note"]),
+        h_more=esc(ui["h_more"]), other_links=other_links, h_genres=esc(ui["h_genres"]),
+        genres=genres, home=esc(ui["home"])))
+    return "".join(out)
+
+
+def sync_home_links(rows_by_slug):
+    """Keep a link to every like page in the genre row of both arcade homes."""
+    for lang, f in (("en", PLAY / "index.html"), ("ar", AR / "index.html")):
+        ui = UI[lang]
+        text = f.read_text(encoding="utf-8")
+        m = re.search(r'<div class="gl"[^>]*>', text)
+        if not m:
+            continue
+        add = ""
+        for slug, topic in TOPICS.items():
+            href = "%s%s/" % (ui["arcade"], slug)
+            if 'href="%s"' % href in text:
+                continue
+            n = sum(1 for s in topic["games"] if s in rows_by_slug)
+            word = topic[lang]["word"]
+            label = word[0].upper() + word[1:] if lang == "en" else word
+            gap = " " if lang == "en" else ""
+            add += '<a href="%s">%s%s<b>%d</b></a>' % (href, label, gap, n)
+        if add:
+            text = text[:m.end()] + add + text[m.end():]
+            f.write_text(text, encoding="utf-8")
+            print("home links added to", f.relative_to(ROOT))
+
+
+def main():
+    rows = json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
+    rows_by_slug = {g["slug"]: g for g in rows}
+    from i18n_ar import GAMES as ARG
+    ar_names = {k: v[0] for k, v in ARG.items()}
+    for slug, topic in TOPICS.items():
+        missing = [s for s in topic["games"] if s not in rows_by_slug]
+        if missing:
+            raise SystemExit("%s: unknown game(s) %s" % (slug, ", ".join(missing)))
+        for lang, folder in (("en", PLAY), ("ar", AR)):
+            d = folder / slug
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(page(slug, topic, lang, rows_by_slug, ar_names), encoding="utf-8")
+        print("like page:", slug, "games:", len(topic["games"]))
+    sync_home_links(rows_by_slug)
+
+
+if __name__ == "__main__":
+    main()

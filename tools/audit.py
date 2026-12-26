@@ -77,8 +77,16 @@ def main():
             return False
         return "noindex" in (p / "index.html").read_text(encoding="utf-8", errors="ignore")
 
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from retired_page import INDEXABLE as _RETIRED_INDEXABLE
+    except Exception:  # noqa: BLE001
+        _RETIRED_INDEXABLE = set()
+    like_slugs = {p.name for p in PLAY.glob("games-like-*") if (p / "index.html").exists()}
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
         if d in {"covers", "launch-kit", "leaderboard", "me", "daily"} or d.endswith("-games"):
+            continue
+        if d in _RETIRED_INDEXABLE or d == "offline-games" or d in like_slugs:
             continue
         if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
@@ -114,11 +122,17 @@ def main():
                 if "noindex" in html and n >= 3:
                     fail(f"genre {slug}: noindex but has {n} games")
 
+    sm_locs = set(re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+    for slug in sorted(like_slugs):
+        for url in (f"{BASE}/play/{slug}/", f"{BASE}/ar/play/{slug}/"):
+            if url not in sm_locs:
+                fail(f"{slug}: missing from sitemap.xml ({url})")
+
     # Every kept page must link only to games that still exist.
     import sys as _sys
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
-    static = {"leaderboard", "launch-kit", "covers", "me", "daily"}
+    static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games"} | like_slugs
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]
