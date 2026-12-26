@@ -189,6 +189,88 @@ TOPICS = {
             ("echo-cosmos", "Merge planets from the smallest up to the Sun without crossing the line."),
         ],
     },
+    "games-like-subway-surfers": {
+        "games": ["neon-runner", "flip-rush", "riftjump", "sky-hop"],
+        "ar_word": "ألعاب مثل سب وي سرفرز",
+        "en_word": "games like Subway Surfers",
+        "ar_title": "ألعاب مثل سب وي سرفرز — ألعاب جري لا نهائي مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Subway Surfers — Free Endless Runner Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل سب وي سرفرز مجانية في المتصفح: عدّاء أسطح بقفزة مزدوجة، وقلب جاذبية، وقفز الصدع، "
+                    "وقفزة السماء. جري لا نهائي بنقرة واحدة، بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Subway Surfers: a rooftop runner with a double jump, a gravity flipper, a rift jumper "
+                    "and a sky hopper. Endless running, one tap, no download and no account."),
+        "ar_intro": ("تبحث عن لعبة جري لا نهائي مثل سب وي سرفرز تعمل في المتصفح؟ هذه أربع ألعاب من صنع MD Nexa "
+                     "تجري وتقفز وتتفادى العقبات: تبدأ بنقرة واحدة، وتعمل على الجوال، وبعد أول زيارة تعمل بلا إنترنت."),
+        "en_intro": ("Looking for an endless runner like Subway Surfers that runs in the browser? These four MD Nexa games "
+                     "run, jump and dodge: one tap to start, playable on a phone, and they work offline after the first visit."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل سب وي سرفرز مجانية في المتصفح؟",
+             "نعم. Neon Runner عدّاء أسطح بقفزة مزدوجة، وFlip Rush تقلب الجاذبية للجري على السقف، وRiftjump تجري بزر واحد، وSky Hop للقفز بين المنصات."),
+            ("هل تحتاج إلى تحميل أو حساب؟",
+             "لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم. التحكم باللمس على الجوال، وبالأسهم أو المسافة على الكمبيوتر."),
+        ],
+        "en_faq": [
+            ("Is there a free Subway Surfers-style game in the browser?",
+             "Yes. Neon Runner is a rooftop runner with a double jump, Flip Rush flips gravity to run on the ceiling, Riftjump runs on one button, and Sky Hop jumps between platforms."),
+            ("Do I need a download or an account?",
+             "No. A game starts in one tap with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes. You play with touch on a phone and with arrows or space on a keyboard."),
+        ],
+        "ar_picks": [
+            ("neon-runner", "عدّاء أسطح بنقرة: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات وطارد رقمك القياسي."),
+            ("flip-rush", "اقلب الجاذبية واجرِ على السقف والأرض في لعبة جري سريعة."),
+            ("riftjump", "جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء."),
+        ],
+        "en_picks": [
+            ("neon-runner", "A one-tap rooftop runner: double jump, dodge spikes and drones and chase your distance record."),
+            ("flip-rush", "Flip gravity and run on the ceiling and the floor in a fast runner."),
+            ("riftjump", "A one-button runner: hold to jump higher and tap again in the air."),
+        ],
+    },
+    "games-like-tetris": {
+        "games": ["hextris", "neon-stack", "echo-blocks", "2048"],
+        "ar_word": "ألعاب مثل تتريس",
+        "en_word": "games like Tetris",
+        "ar_title": "ألعاب مثل تتريس — ألعاب مكعبات وألغاز مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Tetris — Free Block and Tile Puzzle Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل تتريس مجانية في المتصفح: هيكستريس السريع، برج المكدّس النيون، لوحة مكعبات 8×8، "
+                    "ولوحة 2048. بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Tetris: fast Hextris, a neon stacking tower, an 8x8 block board and the 2048 sliding puzzle. "
+                    "No download, no account, plays on phone and desktop."),
+        "ar_intro": ("تحب ترتيب القطع قبل أن تصل إلى الأعلى؟ هذه ألعاب مجانية من أركيد MD Nexa بنفس فكرة تتريس: "
+                     "قطع تسقط أو تتكدس، ولوحة تملؤها، وسرعة ترتفع كلما طال صمودك. تبدأ بنقرة واحدة."),
+        "en_intro": ("Enjoy fitting the pieces before the board fills up? These free games from the MD Nexa arcade "
+                     "follow the Tetris idea: falling or stacked blocks, a board to clear, and speed that climbs as you hold on. One tap to start."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل تتريس مجانية في المتصفح؟",
+             "نعم. Hextris لعبة قطع سداسية سريعة، وNeon Stack برج مكدّس، وECHO: Blocks لوحة مكعبات 8×8، و2048 اللوحة الكلاسيكية."),
+            ("هل الألعاب مجانية وبلا تحميل؟",
+             "نعم، كلها في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح."),
+        ],
+        "en_faq": [
+            ("Is there a free Tetris-style game in the browser?",
+             "Yes. Hextris is a fast hexagon block game, Neon Stack is a stacking tower, ECHO: Blocks is an 8x8 tile board, and 2048 is the sliding classic."),
+            ("Are the games free with no download?",
+             "Yes. All of them run in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, with touch or swipe, and with a keyboard on desktop."),
+        ],
+        "ar_picks": [
+            ("hextris", "لعبة قطع سداسية سريعة: لفّ السداسي ورتّب القطع قبل أن تفيض."),
+            ("neon-stack", "برج مكدّس: أسقط القطع فوق بعضها ولا تدع البرج يميل."),
+            ("echo-blocks", "لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج."),
+        ],
+        "en_picks": [
+            ("hextris", "A fast hexagon block game: rotate the hexagon and line up pieces before it overflows."),
+            ("neon-stack", "A stacking tower: drop blocks on top of each other and keep the tower straight."),
+            ("echo-blocks", "An 8x8 neon block board: fill rows and columns and chain merges."),
+        ],
+    },
     "games-like-2048": {
         "games": ["2048", "echo-blocks", "echo-cosmos", "prismfall", "neon-stack", "hexapipes"],
         "ar_word": "ألعاب مثل 2048",
