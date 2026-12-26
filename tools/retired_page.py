@@ -81,7 +81,7 @@ CATS = {
     "tropical-island": "action", "unciv": "strategy", "underrun": "shooter",
     "watchtower": "action", "wordpluck": "puzzle", "xx142-b2": "action",
     "beatline": "action", "flappy": "action", "gloam": "action", "inklands": "strategy",
-    "rampart": "strategy", "skifree": "sports", "prism-reaper": "action",
+    "rampart": "strategy", "skifree": "racing", "prism-reaper": "action",
     "slay-the-web": "rpg", "voxelcraft": "action", "almost-there": "horror", "dino-run": "runner",
 }
 
@@ -185,6 +185,7 @@ TEXT = {
         "title_cat": "{name} retired? Play free {word} games in your browser | MD Nexa",
         "desc_cat": "{name} has left MD Nexa Arcade. Play free {word} games like it now: {names}. No download, no account.",
         "title_short": "{name} retired? Play free games like it | MD Nexa",
+        "offline": "Good to know: every arcade game runs offline after the first visit. Open the game once while you are online, and it starts later with no connection.",
         "h1": "{name} is no longer part of MD Nexa Arcade",
         "p1": "{name} was a third-party (hosted) game. We removed it from the arcade, so this page no longer loads the game.",
         "all": "Browse all {total} free games",
@@ -202,6 +203,7 @@ TEXT = {
         "title_cat": "أُزيلت {name}؟ العب ألعاب {word} مجانية في متصفحك | MD Nexa",
         "desc_cat": "{name} لم تعد في أركيد MD Nexa. العب الآن ألعاب {word} مجانية مشابهة: {names}. بدون تحميل وبدون حساب.",
         "title_short": "أُزيلت {name}؟ العب ألعابًا مجانية مشابهة | MD Nexa",
+        "offline": "معلومة مفيدة: كل ألعاب الأركيد تعمل بدون إنترنت بعد أول زيارة. افتح اللعبة مرة واحدة وأنت متصل، ثم شغّلها لاحقًا بلا اتصال.",
         "h1": "{name} لم تعد جزءًا من أركيد MD Nexa",
         "p1": "كانت {name} لعبة خارجية مستضافة. أزلناها من الأركيد، لذلك لم تعد هذه الصفحة تحمّل اللعبة.",
         "all": "تصفّح كل الألعاب المجانية ({total})",
@@ -222,6 +224,7 @@ a{color:#4ed5ff}
 .kicker{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8b93c7}
 h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
 .lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
+.tip{margin:14px 0 0;padding:11px 14px;border:1px solid rgba(78,213,255,.35);border-radius:12px;background:rgba(78,213,255,.08);color:#d7e6f2;font-size:15px;max-width:660px}
 .ask{margin:24px 0 12px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
@@ -241,6 +244,10 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 .card img{width:96px;height:96px;flex:0 0 96px;aspect-ratio:auto}
 .card .body{padding:10px 12px}
 }"""
+
+# Retired runner games: visitors often search for the game "offline", so these
+# pages say that the arcade works without a connection.
+OFFLINE = {"dino-run", "doodle-jump"}
 
 PAGE = """<!doctype html>
 <html{lang}>
@@ -262,7 +269,7 @@ PAGE = """<!doctype html>
 <p class="kicker">{kicker}</p>
 <h1>{h1}</h1>
 <p class="lead">{p1}</p>
-<p class="ask">{ask}</p>
+{offline}<p class="ask">{ask}</p>
 <div class="grid">
 {cards}
 </div>
@@ -359,6 +366,7 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         h1=esc(t["h1"].format(name=name)),
         p1=esc(t["p1"].format(name=name)),
         ask=esc(intro_text),
+        offline=('<p class="tip">' + esc(t["offline"]) + '</p>\n') if slug in OFFLINE else '',
         cards="\n".join(cards),
         play=t["play"], home_url=t["home_url"],
         all=esc(t["all"].format(total=total)),

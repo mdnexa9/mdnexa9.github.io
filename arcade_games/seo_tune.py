@@ -265,6 +265,22 @@ GENRES = {
         "ar": ("ألعاب رعب مجانية أونلاين — العب في المتصفح بدون تحميل | MD Nexa",
                "العب ألعاب رعب مجانية في المتصفح: جناح الليل، ECHO وغرفة مظلمة. أجواء مظلمة ومفاجآت، بدون تثبيت أو حساب."),
     },
+    "strategy-games": {
+        "en": ("Free Strategy Games Online — Tower Defence, City Building and Chess | MD Nexa",
+               "Play free strategy games in your browser: shapez, Cinderwatch, Node Nine, chess and more. 8 games, no install, no account, phone and desktop."),
+    },
+    "rpg-games": {
+        "en": ("Free RPG Games Online — Play Browser Action RPGs, No Download | MD Nexa",
+               "Play free RPG games in your browser: Sunforge, The Lost Storm, A Dark Room and Shattered Pixel Dungeon. 4 games, no install, no account."),
+    },
+    "idle-games": {
+        "en": ("Free Idle Games Online — Play Browser Clicker and Idle Games | MD Nexa",
+               "Play free idle games in your browser: Antimatter Dimensions, Foundry and Space Company. 3 games, no install, no account, phone and desktop."),
+    },
+    "platform-games": {
+        "en": ("Free Platform Games Online — Play in Your Browser, No Download | MD Nexa",
+               "Play free platform games in your browser: MD Corpses, Neon Runner, Flip Rush and more. 3 games, no install, no account, phone and desktop."),
+    },
 }
 
 
