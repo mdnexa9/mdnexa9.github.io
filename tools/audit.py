@@ -85,7 +85,8 @@ def main():
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
         if d in {"covers", "launch-kit", "leaderboard", "me", "daily"} or d.endswith("-games"):
             continue
-        if d in _RETIRED_INDEXABLE or d in {"offline-games", "games-like-minecraft", "games-like-2048"}:
+        if d in _RETIRED_INDEXABLE or d in {"offline-games", "games-like-minecraft", "games-like-2048", "games-like-super-mario",
+              "games-like-temple-run", "games-like-candy-crush"}:
             continue
         if d not in slugs and not stub(d):
             fail(f"folder play/{d}/ is not in games.json")
@@ -126,7 +127,8 @@ def main():
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
     static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games",
-              "games-like-minecraft", "games-like-2048"}
+              "games-like-minecraft", "games-like-2048", "games-like-super-mario",
+              "games-like-temple-run", "games-like-candy-crush"}
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]

@@ -66,6 +66,129 @@ TOPICS = {
             ("foundry", "Mine ore, smelt it and grow your factory while you are away."),
         ],
     },
+    "games-like-super-mario": {
+        "games": ["md-corpses", "neon-runner", "level-liar", "flip-rush", "riftjump"],
+        "ar_word": "ألعاب مثل سوبر ماريو",
+        "en_word": "games like Super Mario",
+        "ar_title": "ألعاب مثل سوبر ماريو — ألعاب قفز ومنصات مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Super Mario — Free Platform Games in Your Browser | MD Nexa",
+        "ar_desc": ("ألعاب مثل سوبر ماريو مجانية في المتصفح: قفز ومنصات بأسلوب الأركيد، عدّاء نيون، ألغاز قفز، "
+                    "وألعاب جري سريعة. بدون تحميل وبدون حساب، وتعمل على الجوال."),
+        "en_desc": ("Free browser games like Super Mario: arcade platforming, a neon rooftop runner, a trick jump puzzle "
+                    "and fast runners. No download, no account, works on phone and desktop."),
+        "ar_intro": ("تبحث عن لعبة قفز ومنصات مثل سوبر ماريو تعمل في المتصفح؟ هذه ألعاب مجانية من أركيد MD Nexa "
+                     "بالقفز والجري والمنصات: تبدأ بنقرة واحدة، بلا تحميل، وتعمل على الجوال كما تعمل على الكمبيوتر."),
+        "en_intro": ("Looking for a Super Mario-style platformer that runs in the browser? These free games from the MD Nexa arcade "
+                     "are about jumping, running and platforms: one tap to start, no download, on phone or desktop."),
+        "ar_faq": [
+            ("هل توجد لعبة مثل سوبر ماريو مجانية في المتصفح؟",
+             "نعم. MD Corpses لعبة منصات بأسلوب الأركيد، وNeon Runner عدّاء على الأسطح، وLevel Liar لغز قفز ومراحل. كلها مجانية في المتصفح."),
+            ("هل تحتاج إلى تحميل أو حساب؟",
+             "لا. تبدأ اللعبة بنقرة واحدة بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم. التحكم باللمس أو بلوحة المفاتيح حسب الجهاز."),
+        ],
+        "en_faq": [
+            ("Is there a free Super Mario-style game in the browser?",
+             "Yes. MD Corpses is an arcade platformer, Neon Runner is a rooftop runner, and Level Liar is a jump-and-level puzzle. All are free in the browser."),
+            ("Do I need a download or an account?",
+             "No. A game starts in one tap with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes. You play with touch or with a keyboard, depending on the device."),
+        ],
+        "ar_picks": [
+            ("md-corpses", "منصات بأسلوب الأركيد: اقفز بين المنصات وتجنب الفخاخ."),
+            ("neon-runner", "عدّاء على الأسطح بنقرة: قفزة مزدوجة وتفادٍ للأشواك والدرونات."),
+            ("level-liar", "لغز قفز ومنصات: المرحلة تخدعك، والحل في الملاحظة."),
+        ],
+        "en_picks": [
+            ("md-corpses", "Arcade platforming: jump between platforms and dodge the traps."),
+            ("neon-runner", "A one-tap rooftop runner: double jump and dodge spikes and drones."),
+            ("level-liar", "A jump-and-platform puzzle: the level lies, and the answer is in watching closely."),
+        ],
+    },
+    "games-like-temple-run": {
+        "games": ["neon-runner", "flip-rush", "riftjump", "sky-hop"],
+        "ar_word": "ألعاب مثل تمبل رن",
+        "en_word": "games like Temple Run",
+        "ar_title": "ألعاب مثل تمبل رن — ألعاب جري مجانية في المتصفح بلا تحميل | MD Nexa",
+        "en_title": "Games Like Temple Run — Free Endless Runner Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل تمبل رن مجانية في المتصفح: عدّاء الأسطح، وقلب الجاذبية، وقفز الصدع، وقفزة السماء. "
+                    "جري لا نهائي بنقرة واحدة، بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Temple Run: a rooftop runner, a gravity flipper, a rift jumper and a sky hopper. "
+                    "Endless running in one tap, no download, no account, on phone and desktop."),
+        "ar_intro": ("ألعاب جري لا نهائي تشبه تمبل رن، مجانية في المتصفح: اركض، اقفز، تفادَ العقبات، وطارد رقمك القياسي. "
+                     "كلها من صنع MD Nexa، تبدأ بنقرة واحدة، وتعمل بدون إنترنت بعد أول زيارة."),
+        "en_intro": ("Endless runners like Temple Run, free in the browser: run, jump, dodge and chase your own high score. "
+                     "Every game here is made by MD Nexa, starts in one tap, and works offline after the first visit."),
+        "ar_faq": [
+            ("ما أفضل لعبة مثل تمبل رن؟",
+             "Neon Runner عدّاء أسطح بقفزة مزدوجة، وFlip Rush تقلب الجاذبية للجري على السقف، وRiftjump تجري بزر واحد."),
+            ("هل هي مجانية وبلا تحميل؟",
+             "نعم. تعمل في المتصفح مباشرة، بلا تثبيت وبلا حساب."),
+            ("هل تعمل بدون إنترنت؟",
+             "ألعابنا تعمل بدون إنترنت بعد أول زيارة: افتحها مرة وأنت متصل فيحفظها المتصفح على جهازك."),
+        ],
+        "en_faq": [
+            ("Which game is most like Temple Run?",
+             "Neon Runner is a rooftop runner with a double jump, Flip Rush flips gravity to run on the ceiling, and Riftjump runs on one button."),
+            ("Are they free with no download?",
+             "Yes. They run in the browser, with no install and no account."),
+            ("Do they work without internet?",
+             "Our own games work offline after the first visit: open the game once while connected and the browser saves it on your device."),
+        ],
+        "ar_picks": [
+            ("neon-runner", "عدّاء أسطح بنقرة: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات."),
+            ("flip-rush", "اقلب الجاذبية واجرِ على السقف والأرض في لعبة جري سريعة."),
+            ("riftjump", "جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء."),
+        ],
+        "en_picks": [
+            ("neon-runner", "A one-tap rooftop runner: double jump and dodge spikes and drones."),
+            ("flip-rush", "Flip gravity and run on the ceiling and the floor in a fast runner."),
+            ("riftjump", "A one-button runner: hold to jump higher and tap again in the air."),
+        ],
+    },
+    "games-like-candy-crush": {
+        "games": ["prismfall", "echo-blocks", "echo-cosmos", "neon-stack", "2048", "hexapipes"],
+        "ar_word": "ألعاب مثل كاندي كراش",
+        "en_word": "games like Candy Crush",
+        "ar_title": "ألعاب مثل كاندي كراش — ألعاب مطابقة ودمج مجانية في المتصفح | MD Nexa",
+        "en_title": "Games Like Candy Crush — Free Match-3 and Puzzle Games Online | MD Nexa",
+        "ar_desc": ("ألعاب مثل كاندي كراش مجانية في المتصفح: مطابقة ثلاثة بسقوط حقيقي، ألغاز مكعبات نيون، "
+                    "دمج الكواكب، وأنابيب. بدون تحميل وبدون حساب."),
+        "en_desc": ("Free games like Candy Crush: a match-3 with falling gems, neon block puzzles, a planet merge puzzle "
+                    "and a pipe network. No download, no account, on phone and desktop."),
+        "ar_intro": ("تحب المطابقة والدمج في كاندي كراش؟ هذه ألعاب مجانية من أركيد MD Nexa بنفس الفكرة: لوحة صغيرة، "
+                     "مطابقة أو دمج، وسلسلة تفتح اللوح. تبدأ بنقرة واحدة وبلا مؤقت يطاردك."),
+        "en_intro": ("Enjoy the matching and merging in Candy Crush? These free games from the MD Nexa arcade share the idea: "
+                     "a small board, match or merge, and chains that open the level. One tap to start, no timer unless the game adds one."),
+        "ar_faq": [
+            ("هل توجد لعبة مطابقة مثل كاندي كراش مجانية؟",
+             "نعم. Prismfall لعبة مطابقة ثلاثة بسقوط حقيقي وستة مستويات، وECHO: Blocks لوحة مكعبات نيون بسلسلة دمج."),
+            ("هل الألعاب مجانية وبلا تحميل؟",
+             "نعم، كلها في المتصفح بلا تثبيت وبلا حساب."),
+            ("هل تعمل على الجوال؟",
+             "نعم، باللمس أو بالسحب، وعلى الكمبيوتر بلوحة المفاتيح أو الفأرة."),
+        ],
+        "en_faq": [
+            ("Is there a free match-3 game like Candy Crush?",
+             "Yes. Prismfall is a match-3 with falling gems and six levels, and ECHO: Blocks is a neon tile board with chained merges."),
+            ("Are the games free with no download?",
+             "Yes. All of them are in the browser, with no install and no account."),
+            ("Do they work on a phone?",
+             "Yes, with touch or swipe, and with a keyboard or mouse on desktop."),
+        ],
+        "ar_picks": [
+            ("prismfall", "مطابقة ثلاثة بسقوط حقيقي: ستة مستويات، وجواهر متفجرة، ومناشير تمسح لونًا كاملًا."),
+            ("echo-blocks", "لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج."),
+            ("echo-cosmos", "ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط."),
+        ],
+        "en_picks": [
+            ("prismfall", "A match-3 with falling gems: six levels, exploding gems and saws that clear a whole colour."),
+            ("echo-blocks", "An 8x8 neon block board: fill rows and columns and chain merges."),
+            ("echo-cosmos", "Merge planets from the smallest up to the Sun without crossing the line."),
+        ],
+    },
     "games-like-2048": {
         "games": ["2048", "echo-blocks", "echo-cosmos", "prismfall", "neon-stack", "hexapipes"],
         "ar_word": "ألعاب مثل 2048",
