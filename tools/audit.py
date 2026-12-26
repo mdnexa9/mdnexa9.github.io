@@ -118,7 +118,7 @@ def main():
     import sys as _sys
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
-    static = {"leaderboard", "launch-kit", "covers", "me", "daily"}
+    static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games"}
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]
