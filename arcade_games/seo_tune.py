@@ -23,7 +23,7 @@ EN = {
         "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
         "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
     "neon-runner": (
-        "Neon Runner — Free One-Tap Endless Runner Game | MD Nexa",
+        "Neon Runner — Play Free Endless Runner Game Online | MD Nexa",
         "Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download."),
     "vellum": (
         "Vellum — Play a Free Deck-Building Card Game | MD Nexa",
@@ -56,7 +56,7 @@ EN = {
         "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
         "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
     "loststorm": (
-        "The Lost Storm — Play a Free Browser Action RPG | MD Nexa",
+        "The Lost Storm — Free Action RPG, Play in Your Browser | MD Nexa",
         "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
     "shapez": (
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",

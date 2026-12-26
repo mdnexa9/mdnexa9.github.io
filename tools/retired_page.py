@@ -82,6 +82,20 @@ CATS = {
     "watchtower": "action", "wordpluck": "puzzle", "xx142-b2": "action",
     "beatline": "action", "flappy": "action", "gloam": "action", "inklands": "strategy",
     "rampart": "strategy", "skifree": "sports", "prism-reaper": "action",
+    "slay-the-web": "rpg", "voxelcraft": "action", "almost-there": "horror", "dino-run": "runner",
+}
+
+# Category -> (English word, Arabic word) used in the search-result title and
+# description of a retired page, so the snippet names the kind of game a
+# visitor was looking for.
+WORDS = {
+    "action": ("action", "أكشن"), "shooter": ("shooter", "إطلاق نار"),
+    "puzzle": ("puzzle", "ألغاز"), "idle": ("idle", "إنتاج تلقائي"),
+    "match3": ("match-3", "مطابقة"), "tycoon": ("building", "بناء وإدارة"),
+    "platformer": ("platformer", "قفز ومنصات"), "runner": ("runner", "جري"),
+    "racing": ("racing", "سباق"), "rpg": ("RPG", "تقمص أدوار"),
+    "strategy": ("strategy", "استراتيجية"), "sports": ("sports", "رياضة"),
+    "horror": ("horror", "رعب"),
 }
 
 # Categories with fewer than three live games borrow from a close one, so every
@@ -166,8 +180,11 @@ TEXT = {
     "en": {
         "lang": ' lang="en"',
         "kicker": "Retired game",
-        "title": "{name} was retired — similar free browser games | MD Nexa",
-        "desc": "{name} is no longer in MD Nexa Arcade. Play similar free browser games instead: {names}. No download, no account.",
+        "title": "{name} retired? Play free browser games like it | MD Nexa",
+        "desc": "{name} has left MD Nexa Arcade. Play free browser games like it now: {names}. No download, no account.",
+        "title_cat": "{name} retired? Play free {word} games in your browser | MD Nexa",
+        "desc_cat": "{name} has left MD Nexa Arcade. Play free {word} games like it now: {names}. No download, no account.",
+        "title_short": "{name} retired? Play free games like it | MD Nexa",
         "h1": "{name} is no longer part of MD Nexa Arcade",
         "p1": "{name} was a third-party (hosted) game. We removed it from the arcade, so this page no longer loads the game.",
         "all": "Browse all {total} free games",
@@ -180,8 +197,11 @@ TEXT = {
     "ar": {
         "lang": ' lang="ar" dir="rtl"',
         "kicker": "لعبة مُزالة",
-        "title": "أُزيلت {name} — ألعاب مجانية مشابهة | MD Nexa",
-        "desc": "{name} لم تعد في أركيد MD Nexa. العب ألعاب مجانية مشابهة بدلاً منها: {names}. بدون تحميل وبدون حساب.",
+        "title": "أُزيلت {name}؟ العب ألعابًا مجانية مشابهة في متصفحك | MD Nexa",
+        "desc": "{name} لم تعد في أركيد MD Nexa. العب الآن ألعابًا مجانية مشابهة: {names}. بدون تحميل وبدون حساب.",
+        "title_cat": "أُزيلت {name}؟ العب ألعاب {word} مجانية في متصفحك | MD Nexa",
+        "desc_cat": "{name} لم تعد في أركيد MD Nexa. العب الآن ألعاب {word} مجانية مشابهة: {names}. بدون تحميل وبدون حساب.",
+        "title_short": "أُزيلت {name}؟ العب ألعابًا مجانية مشابهة | MD Nexa",
         "h1": "{name} لم تعد جزءًا من أركيد MD Nexa",
         "p1": "كانت {name} لعبة خارجية مستضافة. أزلناها من الأركيد، لذلك لم تعد هذه الصفحة تحمّل اللعبة.",
         "all": "تصفّح كل الألعاب المجانية ({total})",
@@ -321,11 +341,20 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
     intro_text = intro[1] if lang == "ar" else intro[0]
     total = total or len(rows)
     esc = html.escape
+    words = WORDS.get(CATS.get(slug, ""))
+    if words:
+        title = t["title_cat"].format(name=name, word=words[0 if lang == "en" else 1])
+        desc = t["desc_cat"].format(name=name, word=words[0 if lang == "en" else 1], names=", ".join(names))
+    else:
+        title = t["title"].format(name=name)
+        desc = t["desc"].format(name=name, names=", ".join(names))
+    if len(name) > 18:
+        title = t["title_short"].format(name=name)
     return PAGE.format(
         lang=t["lang"], css=CSS,
         kicker=esc(t["kicker"]),
-        title=esc(t["title"].format(name=name)),
-        desc=esc(t["desc"].format(name=name, names=", ".join(names))),
+        title=esc(title),
+        desc=esc(desc),
         canon=t["canon"],
         h1=esc(t["h1"].format(name=name)),
         p1=esc(t["p1"].format(name=name)),
