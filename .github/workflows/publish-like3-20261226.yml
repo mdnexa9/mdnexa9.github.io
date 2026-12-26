@@ -1,0 +1,26 @@
+name: publish-like3-20261226
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: fetch and verify
+        run: |
+          set -e
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnexa-like3-202612261614/publish.tgz"
+          echo "3e92ee8f3b2c263dd619cb51de928eacb608c8e8cea1d0efd383528df275c029  publish.tgz" | sha256sum -c -
+          tar -xzf publish.tgz
+      - name: commit
+        run: |
+          set -e
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "feat: games-like pages for Crossy Road, Drift Hunters, Solitaire, SimCity and Doom"
+          git push origin HEAD:main
