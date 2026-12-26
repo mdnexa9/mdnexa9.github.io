@@ -1,0 +1,29 @@
+name: publish-traffic-20261226
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch, verify and apply the bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/publish.tgz https://filebin.net/mdnexa-traffic-20261226/publish.tgz
+          echo "23aee14d7bb4c8f08e0e91afaaf87656abdabc82d4b983e7bc05e50c3bba402d  /tmp/publish.tgz" | sha256sum -c -
+          tar -xzf /tmp/publish.tgz -C .
+          echo "changed files: $(git status --short | wc -l)"
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "mdnexa-publish"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Traffic: hours page and internal links, offline tip on runner retired pages, genre hub copy, hourly pay copy"
+          git push origin HEAD:main
