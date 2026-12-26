@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
       <loc>https://mdnexa.online/</loc>
-      <lastmod>2026-12-25</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/"/>
@@ -10,7 +10,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/ajr-al-sa-a/</loc>
-      <lastmod>2026-12-08</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/ajr-al-sa-a/"/>
@@ -26,7 +26,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/ar/</loc>
-      <lastmod>2026-12-25</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
     </url>
@@ -80,7 +80,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/ar/play/</loc>
-      <lastmod>2026-12-08</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>daily</changefreq>
       <priority>1.0</priority>
     </url>
@@ -158,7 +158,7 @@
       <priority>0.7</priority>
     </url>
 <url><loc>https://mdnexa.online/ar/products/play-rejections/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://mdnexa.online/ar/products/press-kit/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mdnexa.online/ar/products/press-kit/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url>
       <loc>https://mdnexa.online/ar/products/tiny-planet/</loc>
       <lastmod>2026-12-19</lastmod>
@@ -173,7 +173,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/articles/google-play-12-testers/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-12-testers/"/>
@@ -181,7 +181,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/articles/google-play-asset-sizes/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.9</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/google-play-asset-sizes/"/>
@@ -189,7 +189,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/articles/play-data-safety-webview/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-data-safety-webview/"/>
@@ -197,7 +197,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/articles/play-feature-graphic-rejected/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-feature-graphic-rejected/"/>
@@ -205,7 +205,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/articles/play-image-errors/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/articles/play-image-errors/"/>
@@ -421,7 +421,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/free/play-graphics/</loc>
-      <lastmod>2026-12-12</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.9</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/free/play-graphics/"/>
@@ -615,7 +615,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/products/</loc>
-      <lastmod>2026-12-25</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/products/"/>
@@ -707,7 +707,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/products/play-rejections/</loc>
-      <lastmod>2026-12-19</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
     </url>
@@ -781,7 +781,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/tools/closed-test-date/</loc>
-      <lastmod>2026-12-14</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/tools/closed-test-date/"/>
@@ -881,7 +881,7 @@
     </url>
 <url>
       <loc>https://mdnexa.online/ar/products/one-shot/</loc>
-      <lastmod>2026-12-24</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
     </url>
@@ -893,8 +893,20 @@
     </url>
 <url>
       <loc>https://mdnexa.online/ar/products/loop/</loc>
-      <lastmod>2026-12-24</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/downloads/play-rejections-sample.html</loc>
+      <lastmod>2026-12-26</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
+    </url>
+<url>
+      <loc>https://mdnexa.online/downloads/play-submission-checklist.html</loc>
+      <lastmod>2026-12-26</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.6</priority>
     </url>
 </urlset>
