@@ -811,7 +811,129 @@ TOPICS = {
                             'picks': [('2048', 'اللعبة الأصلية: لوحة 4×4، اسحب وادمج حتى تصل إلى 2048.'),
                                       ('echo-blocks', 'لوحة 8×8 من مكعبات النيون: املأ الصفوف والأعمدة وسلسل الدمج.'),
                                       ('echo-cosmos',
-                                       'ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط.')]}}}
+                                       'ادمج الكواكب من أصغرها حتى تصل إلى الشمس دون أن تتجاوز الخط.')]}},
+    'games-like-vampire-survivors': {
+        'games': ['echo-survivors', 'void-patrol', 'emberhold'],
+        'en': {
+            'word': 'games like Vampire Survivors',
+            'title': 'Games Like Vampire Survivors — Free Survival Arena Games Online | MD Nexa',
+            'desc': 'Free games like Vampire Survivors: a neon survival arena where your ship auto-fires, a drag-to-fly shooter against endless waves, and a reactor defence with three weapons. No download, no account.',
+            'intro': 'Want a survival arena that throws waves at you while your weapons fire on their own? ECHO: Survivors is a fast neon arena: drag to move, grab crates, pulse the swarm away and beat the giant bosses. Void Patrol lets the ship fire by itself while you drag to fly, and Emberhold holds the last burning reactor through endless waves with a Harrow every fifth wave.',
+            'faq': [
+                ('Is there a free game like Vampire Survivors in the browser?',
+                 'Yes. ECHO: Survivors, Void Patrol and Emberhold are free browser games where you focus on moving while your weapons do most of the firing.'),
+                ('Which one is closest to Vampire Survivors?',
+                 'ECHO: Survivors. Your ship fires on its own while you drag to dodge the swarm, grab crates and take down giant bosses.'),
+                ('Do they work on a phone?',
+                 'Yes. All three use drag or tap controls, so they work with touch and with a keyboard.'),
+            ],
+            'picks': [
+                ('echo-survivors', 'A fast neon survival arena: drag to move, auto-fire, grab crates and beat giant bosses.'),
+                ('void-patrol', 'Drag to fly, let the ship fire by itself and hold the line as the waves get harder.'),
+                ('emberhold', 'Hold the last reactor through endless waves with three weapons and a dash.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل فامباير سرفايفرز',
+            'title': 'ألعاب مثل فامباير سرفايفرز — ألعاب نجاة وموجات مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مثل فامباير سرفايفرز مجانية في المتصفح: ساحة نجاة نيون تُطلق النار تلقائيًا، ومركبة تتحكم بها بالسحب بينما تطلق هي، ودفاع عن مفاعل بثلاثة أسلحة. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة نجاة ترمي عليك موجات لا تنتهي بينما أسلحتك تطلق وحدها؟ إيكو: الناجون ساحة نيون سريعة: اسحب للحركة، والتقط الصناديق، وابعد الحشد بنبضة، واهزم الرؤساء الكبار. ودورية الفراغ تترك السفينة تطلق وحدها بينما تسحب أنت للطيران، وإمبرهولد يحمي آخر مفاعل عبر موجات لا تنتهي.',
+            'faq': [
+                ('هل توجد لعبة مثل فامباير سرفايفرز مجانية في المتصفح؟',
+                 'نعم. إيكو: الناجون ودورية الفراغ وإمبرهولد ألعاب مجانية في المتصفح تركّز فيها على الحركة بينما يتولى السلاح الإطلاق.'),
+                ('أيها أقرب إلى فامباير سرفايفرز؟',
+                 'إيكو: الناجون. سفينتك تطلق النار وحدها بينما تسحب للهرب من الحشد، وتلتقط الصناديق وتهزم الرؤساء الكبار.'),
+                ('هل تعمل على الجوال؟',
+                 'نعم. الثلاث تعمل بالسحب واللمس، وتعمل أيضًا بلوحة المفاتيح.'),
+            ],
+            'picks': [
+                ('echo-survivors', 'ساحة نجاة نيون سريعة: اسحب للحركة، إطلاق تلقائي، والتقط الصناديق واهزم الرؤساء.'),
+                ('void-patrol', 'اسحب للطيران ودع السفينة تطلق وحدها، واصمد مع اشتداد الموجات.'),
+                ('emberhold', 'احمِ آخر مفاعل عبر موجات لا تنتهي بثلاثة أسلحة وانطلاقة سريعة.'),
+            ],
+        },
+    },
+    'games-like-factorio': {
+        'games': ['shapez', 'foundry', 'space-company'],
+        'en': {
+            'word': 'games like Factorio',
+            'title': 'Games Like Factorio — Free Factory and Idle Automation Games | MD Nexa',
+            'desc': 'Free factory games like Factorio: cut, paint and merge shapes on belts, run eight idle machines that mine while you are away, and mine metal across planets. No download, no account.',
+            'intro': 'Want to build a factory that runs by itself? shapez is the closest match: cut, paint and merge shapes on belts until the hub gets the exact shape it asks for. Foundry is an idle game with eight machines that keep mining ore while the page is closed, and Space Company takes the same idea to space: mine metal, build machines that mine for you and research the next tier.',
+            'faq': [
+                ('Is there a free game like Factorio in the browser?',
+                 'Yes. shapez, Foundry and Space Company are free browser games about belts, machines and ore that keeps arriving.'),
+                ('Which one is closest to Factorio?',
+                 'shapez. You lay out belts, cut, paint and merge shapes, and rebuild the line every time the hub asks for a new shape.'),
+                ('Do they work offline?',
+                 'Foundry is made by MD Nexa and works offline after the first visit. shapez and Space Company are hosted from other sites and need a connection.'),
+            ],
+            'picks': [
+                ('shapez', 'The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.'),
+                ('foundry', 'An idle game with eight machines and ore that keeps arriving while the page is closed.'),
+                ('space-company', 'Mine metal, build machines that mine for you, then move the factory to another planet.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل فاكتوريو',
+            'title': 'ألعاب مثل فاكتوريو — ألعاب مصنع وأتمتة مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مصنع مثل فاكتوريو مجانية في المتصفح: قصّ الأشكال وطلاؤها ودمجها على سيور، وثماني آلات تعدّن وأنت بعيد، وتعدين المعادن بين الكواكب. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن مصنع يعمل وحده؟ شايبز هي الأقرب: قصّ الأشكال واطلِها وادمجها على السيور حتى يصل إلى المركز الشكل الذي يطلبه بالضبط. والمسبك لعبة إنتاج تلقائي بثماني آلات تعدّن الخام حتى وأنت بعيد، وشركة الفضاء تنقل الفكرة إلى الفضاء: عدّن المعدن وابنِ آلات تعدّن بدلك وابحث عن الطبقة التالية.',
+            'faq': [
+                ('هل توجد لعبة مثل فاكتوريو مجانية في المتصفح؟',
+                 'نعم. شايبز والمسبك وشركة الفضاء ألعاب مجانية في المتصفح عن السيور والآلات والخام.'),
+                ('أيها أقرب إلى فاكتوريو؟',
+                 'شايبز. تمدّ السيور وتقصّ الأشكال وتطليها وتدمجها، وتعيد بناء الخط كلما طلب المركز شكلًا جديدًا.'),
+                ('هل تعمل بدون إنترنت؟',
+                 'المسبك من صنع MD Nexa ويعمل بدون إنترنت بعد أول زيارة. وشايبز وشركة الفضاء مستضافتان من موقع آخر وتحتاجان اتصالًا.'),
+            ],
+            'picks': [
+                ('shapez', 'لعبة المصنع مفتوحة المصدر: قصّ الأشكال وطلاؤها ودمجها على السيور حتى يصل الشكل المطلوب.'),
+                ('foundry', 'لعبة إنتاج تلقائي بثماني آلات وخام يصل حتى والمتصفح مغلق.'),
+                ('space-company', 'عدّن المعدن وابنِ آلات تعدّن بدلك، ثم انقل المصنع إلى كوكب آخر.'),
+            ],
+        },
+    },
+    'games-like-slay-the-spire': {
+        'games': ['shattered-pixel-dungeon', 'sunforge'],
+        'en': {
+            'word': 'games like Slay the Spire',
+            'title': 'Games Like Slay the Spire — Free Roguelike Dungeon RPG Games | MD Nexa',
+            'desc': 'Free roguelike games like Slay the Spire: a pixel dungeon run with six heroes and 26 floors, and an isometric action RPG with classes, procedural depths and bosses. No download, no account.',
+            'intro': 'Looking for a run-based RPG like Slay the Spire? These two roguelike games run in the browser. Shattered Pixel Dungeon is the open-source roguelike: pick one of six heroes, go down 26 floors and try again with what you learned. Sunforge is an isometric action RPG: choose a class, descend through procedural depths and fight elite packs and bosses.',
+            'faq': [
+                ('Is there a free game like Slay the Spire in the browser?',
+                 'Yes. Shattered Pixel Dungeon and Sunforge are free browser roguelike games: every run is different and a loss starts a new run.'),
+                ('Are they card games too?',
+                 'No. Both are roguelike dungeon RPGs with the same short run and new run rhythm, not deck builders.'),
+                ('Do they work on a phone?',
+                 'Shattered Pixel Dungeon is played one step at a time and works well on a phone. Sunforge is a 3D game and plays best with a mouse and keyboard.'),
+            ],
+            'picks': [
+                ('shattered-pixel-dungeon', 'The open-source roguelike: six heroes, 26 floors and hundreds of items, one step at a time.'),
+                ('sunforge', 'An isometric action RPG: pick a class and fight through procedural depths, elite packs and bosses.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل سلاي ذا سباير',
+            'title': 'ألعاب مثل سلاي ذا سباير — ألعاب روجلايك وزنانق مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب روجلايك مثل سلاي ذا سباير مجانية في المتصفح: جولة بكسلية بستة أبطال و26 طابقًا، ولعبة أكشن ثلاثية الأبعاد بفئات وطوابق عشوائية وزعماء. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة تقمص أدوار بجولات مثل سلاي ذا سباير؟ هاتان لعبتا روجلايك تعملان في المتصفح. شاترد بكسل دانجن هي الروجلايك مفتوحة المصدر: اختر واحدًا من ستة أبطال، وانزل 26 طابقًا، وأعد المحاولة بما تعلمته. وصن فورج لعبة أكشن ثلاثية الأبعاد: اختر فئة وانزل في طوابق عشوائية وقاتل مجموعات وزعماء.',
+            'faq': [
+                ('هل توجد لعبة مثل سلاي ذا سباير مجانية في المتصفح؟',
+                 'نعم. شاترد بكسل دانجن وصن فورج لعبتا روجلايك مجانيتان في المتصفح: كل جولة مختلفة والخسارة بداية جولة جديدة.'),
+                ('هل هما لعبتا بطاقات أيضًا؟',
+                 'لا. كلتاهما لعبتا روجلايك وزنانق بنفس إيقاع الجولة القصيرة وإعادة البدء، وليستا لعبتي بناء رزم بطاقات.'),
+                ('هل تعملان على الجوال؟',
+                 'شاترد بكسل دانجن تُلعب خطوة بخطوة وتناسب الجوال. وصن فورج لعبة ثلاثية الأبعاد وتناسب الفأرة ولوحة المفاتيح أكثر.'),
+            ],
+            'picks': [
+                ('shattered-pixel-dungeon', 'الروجلايك مفتوحة المصدر: ستة أبطال و26 طابقًا ومئات الأدوات، خطوة بخطوة.'),
+                ('sunforge', 'أكشن ثلاثي الأبعاد: اختر فئة وقاتل عبر طوابق عشوائية ومجموعات وزعماء.'),
+            ],
+        },
+    },
+}
 
 UI = {
     "en": dict(

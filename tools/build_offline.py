@@ -70,10 +70,10 @@ TEXT = {
         lang="en", dir="ltr",
         kicker="Free games · no connection needed",
         h1="Games that work without internet",
-        title="{n} Free Browser Games That Work Offline | MD Nexa",
-        desc=("Free games that work offline: {n} browser games keep running with no internet after the first visit. "
+        title="Free Offline Games — {n} Browser Games That Work Without Internet | MD Nexa",
+        desc=("Free games that work offline: {n} browser games keep running with no internet and no Wi-Fi after the first visit. "
               "Open a game once while online and the browser saves it on your device. No download, no account."),
-        kw="games without internet, offline games, play offline browser games, games no wifi, free offline games, HTML5 games, MD Nexa",
+        kw="offline games, games without internet, play offline browser games, free offline games, games no wifi, games that work without internet, HTML5 games, MD Nexa",
         lead=("Yes, these free games work with no internet. Open a game once while you are online, "
               "the browser saves it on your device, and it opens again without a connection. "
               "Every game here is made by MD Nexa and runs from this site."),
