@@ -933,6 +933,225 @@ TOPICS = {
             ],
         },
     },
+    'games-like-suika': {
+        'games': ['merge-lab', 'doubloon', 'echo-cosmos'],
+        'en': {
+            'word': 'games like Suika Game',
+            'title': 'Games Like Suika — Free Physics Merge Puzzle Games Online | MD Nexa',
+            'desc': 'Free merge games like Suika: drop blobs into a tilting physics bowl, merge coins from copper to gold, and merge planets in a glass jar. No download, no account.',
+            'intro': 'Looking for a physics merge game like Suika? Merge Lab drops blobs into a tilting bowl: identical blobs merge, the pile shifts and the bowl fills up. Doubloon merges twelve ranks of coin, and ECHO: Cosmos drops planets into a glass jar where twins join into a bigger world.',
+            'faq': [
+                ('Is there a free game like Suika in the browser?',
+                 'Yes. Merge Lab, Doubloon and ECHO: Cosmos are free browser merge games with touch and mouse controls.'),
+                ('Which one plays most like Suika?',
+                 'Merge Lab. You drop pieces into a container with real physics, identical pieces merge, and the space fills up as you go.'),
+                ('Do they work on a phone?',
+                 'Yes. All three are made for taps and drags, so they run on a phone and on a desktop.'),
+            ],
+            'picks': [
+                ('merge-lab', 'Drop blobs into a tilting physics bowl: identical blobs merge and the pile keeps shifting.'),
+                ('doubloon', 'A merge puzzle with twelve ranks of coin and a board that fills as you climb.'),
+                ('echo-cosmos', 'Drop planets into a glass jar, merge twins and grow a small world.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل سويكا',
+            'title': 'ألعاب مثل سويكا — ألعاب دمج فيزيائية مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب دمج مثل سويكا مجانية في المتصفح: أسقط الكتل في وعاء فيزيائي مائل، وادمج العملات من النحاس إلى الذهب، وادمج الكواكب في جرة زجاجية. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة دمج فيزيائية مثل سويكا؟ مختبر الدمج يسقط الكتل في وعاء مائل: المتشابه يندمج والكومة تنزاح والوعاء يمتلئ. ودبلون يدمج اثنتي عشرة رتبة من العملات، وإيكو: الكون يسقط الكواكب في جرة زجاجية حيث يندمج المتشابهان في عالم أكبر.',
+            'faq': [
+                ('هل توجد لعبة مثل سويكا مجانية في المتصفح؟',
+                 'نعم. مختبر الدمج ودبلون وإيكو: الكون ألعاب دمج مجانية في المتصفح تعمل باللمس وبالفأرة.'),
+                ('أيها أقرب إلى سويكا؟',
+                 'مختبر الدمج. تسقط القطع في وعاء بفيزياء حقيقية، والمتشابه يندمج، والمساحة تمتلئ تدريجيًا.'),
+                ('هل تعمل على الجوال؟',
+                 'نعم. الثلاث مصممة للّمس والسحب، فتعمل على الجوال وعلى الحاسوب.'),
+            ],
+            'picks': [
+                ('merge-lab', 'أسقط الكتل في وعاء مائل: المتشابه يندمج والكومة تتحرك بفيزياء حقيقية.'),
+                ('doubloon', 'لغز دمج باثنتي عشرة رتبة من العملات ولوحة تمتلئ كلما تقدمت.'),
+                ('echo-cosmos', 'أسقط الكواكب في جرة زجاجية وادمج المتشابهين وكبّر عالمك.'),
+            ],
+        },
+    },
+    'games-like-block-blast': {
+        'games': ['echo-blocks', '2048', 'neon-stack'],
+        'en': {
+            'word': 'games like Block Blast',
+            'title': 'Games Like Block Blast — Free Block Puzzle Games Online | MD Nexa',
+            'desc': 'Free block puzzles like Block Blast: an 8x8 neon board, the 2048 sliding tile puzzle and a one-tap stacker. No download, no account, works offline.',
+            'intro': 'Want a block puzzle like Block Blast? ECHO: Blocks gives you an 8x8 neon board: drag pieces, fill rows and columns, chain combos and unlock new styles. 2048 is the sliding tile classic, and Neon Stack drops one block at a time: land it clean and keep the tower thin.',
+            'faq': [
+                ('Is there a free game like Block Blast in the browser?',
+                 'Yes. ECHO: Blocks is an 8x8 block puzzle made by MD Nexa, and 2048 and Neon Stack are free browser puzzles too.'),
+                ('Which one is closest to Block Blast?',
+                 'ECHO: Blocks. You drag different pieces onto an 8x8 board and clear full rows and columns for combos.'),
+                ('Do they work offline?',
+                 'Yes. All three are MD Nexa games and keep running without a connection after the first visit.'),
+            ],
+            'picks': [
+                ('echo-blocks', 'An 8x8 neon block puzzle: drag pieces, clear rows and columns and chain combos.'),
+                ('2048', 'The sliding tile classic: merge equal numbers and reach 2048.'),
+                ('neon-stack', 'One tap drops a sliding block: land it clean and keep the tower thin.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل بلوك بلاست',
+            'title': 'ألعاب مثل بلوك بلاست — ألعاب مكعبات وألغاز مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب مكعبات مثل بلوك بلاست مجانية في المتصفح: لوحة نيون 8×8، ولغز 2048 المنزلق، ولعبة تكديس بنقرة. بدون تحميل وبدون حساب، وتعمل بدون إنترنت.',
+            'intro': 'تبحث عن لعبة مكعبات مثل بلوك بلاست؟ إيكو: المكعبات تعطيك لوحة نيون 8×8: اسحب القطع، واملأ الصفوف والأعمدة، واجمع الكومبو وافتح أشكالًا جديدة. و2048 هي لغز الأرقام المنزلقة الكلاسيكي، والمكدّس النيون يسقط مكعبًا واحدًا في كل نقرة: أنزله بدقة وحافظ على البرج رفيعًا.',
+            'faq': [
+                ('هل توجد لعبة مثل بلوك بلاست مجانية في المتصفح؟',
+                 'نعم. إيكو: المكعبات لغز مكعبات 8×8 من صنع MD Nexa، و2048 والمكدّس النيون ألغاز مجانية في المتصفح أيضًا.'),
+                ('أيها أقرب إلى بلوك بلاست؟',
+                 'إيكو: المكعبات. تسحب قطعًا مختلفة إلى لوحة 8×8 وتصفّي الصفوف والأعمدة الكاملة لتجمع كومبو.'),
+                ('هل تعمل بدون إنترنت؟',
+                 'نعم. الثلاث من صنع MD Nexa وتعمل بدون اتصال بعد أول زيارة.'),
+            ],
+            'picks': [
+                ('echo-blocks', 'لغز مكعبات نيون 8×8: اسحب القطع واملأ الصفوف والأعمدة واجمع الكومبو.'),
+                ('2048', 'لغز الأرقام المنزلق الكلاسيكي: ادمج المتساوي ووصل إلى 2048.'),
+                ('neon-stack', 'نقرة واحدة تسقط مكعبًا منزلقًا: أنزله بدقة وحافظ على البرج رفيعًا.'),
+            ],
+        },
+    },
+    'games-like-angry-birds': {
+        'games': ['gravity-well', 'one-shot'],
+        'en': {
+            'word': 'games like Angry Birds',
+            'title': 'Games Like Angry Birds — Free Slingshot and Physics Games | MD Nexa',
+            'desc': 'Free physics games like Angry Birds: slingshot an orb around a planet and bounce arrows off trees. No download, no account.',
+            'intro': 'Want a slingshot physics game like Angry Birds? Gravity Well is a slingshot puzzle: pull the orb back, let the planet bend its path and reach the portal. One Shot is a ricochet puzzle shooter: drag to aim and bounce arrows off the trees to hit the target.',
+            'faq': [
+                ('Is there a free game like Angry Birds in the browser?',
+                 'Yes. Gravity Well and One Shot are free browser physics puzzles with drag-to-aim controls.'),
+                ('Are they the same as Angry Birds?',
+                 'No. Both use aim-and-release physics puzzle play, but with an orb and a slingshot in Gravity Well and arrows in One Shot.'),
+                ('Do they work on a phone?',
+                 'Yes. Both use drag controls and work on touch screens.'),
+            ],
+            'picks': [
+                ('gravity-well', 'Slingshot the orb, let the planet bend its path, and reach the portal.'),
+                ('one-shot', 'A ricochet puzzle shooter: drag to aim, bounce arrows off trees and hit the target.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل أنغري بيردز',
+            'title': 'ألعاب مثل أنغري بيردز — ألغاز فيزياء ومقلاع مجانية في المتصفح | MD Nexa',
+            'desc': 'ألعاب فيزياء مثل أنغري بيردز مجانية في المتصفح: أطلق كرة بالمقلاع حول كوكب، واجعل الأسهم ترتد عن الأشجار. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لعبة مقلاع وفيزياء مثل أنغري بيردز؟ بئر الجاذبية لغز بالمقلاع: اسحب الكرة إلى الخلف واترك الكوكب يحني مسارها حتى تصل إلى البوابة. وون شوت لعبة تصويب بالارتداد: اسحب للتصويب واجعل الأسهم ترتد عن الأشجار لتصيب الهدف.',
+            'faq': [
+                ('هل توجد لعبة مثل أنغري بيردز مجانية في المتصفح؟',
+                 'نعم. بئر الجاذبية وون شوت ألغاز فيزياء مجانية في المتصفح تعمل بالسحب والتصويب.'),
+                ('هل هما نفس أنغري بيردز؟',
+                 'لا. كلتاهما تعتمد على التصويب والإطلاق، لكن بئر الجاذبية بكرة ومقلاع وون شوت بالسهام.'),
+                ('هل تعملان على الجوال؟',
+                 'نعم. كلتاهما تعمل بالسحب وتناسب شاشة اللمس.'),
+            ],
+            'picks': [
+                ('gravity-well', 'أطلق الكرة بالمقلاع ودع الكوكب يحني مسارها حتى البوابة.'),
+                ('one-shot', 'تصويب بالارتداد: اسحب للتصويب واجعل الأسهم ترتد عن الأشجار لتصيب الهدف.'),
+            ],
+        },
+    },
+    'games-like-cut-the-rope': {
+        'games': ['rubber-grab', 'ink-road'],
+        'en': {
+            'word': 'games like Cut the Rope',
+            'title': 'Games Like Cut the Rope — Free Physics Puzzle Games Online | MD Nexa',
+            'desc': 'Free physics puzzles like Cut the Rope: a stretchy rubber arm across 100 rooms and a physics drawing puzzle with ink. No download, no account.',
+            'intro': 'Want a physics puzzle like Cut the Rope? Rubber Grab gives you a stretchy rubber arm and 100 rooms: fling your hand, swing from hooks and reach the door. Ink Road lets you draw a road with your finger or mouse and watch physics carry the ball.',
+            'faq': [
+                ('Is there a free game like Cut the Rope in the browser?',
+                 'Yes. Rubber Grab and Ink Road are free browser physics puzzles made by MD Nexa.'),
+                ('Which one is closer to Cut the Rope?',
+                 'Rubber Grab. You pull a stretchy arm, swing across each room and plan every move in 100 physics rooms.'),
+                ('Do they work offline?',
+                 'Yes. Both are MD Nexa games and work without internet after the first visit.'),
+            ],
+            'picks': [
+                ('rubber-grab', 'A stretchy-arm puzzle platformer with 100 rooms: fling your rubber hand and swing across.'),
+                ('ink-road', 'Draw an ink road with your finger and let physics carry the ball to the goal.'),
+            ],
+        },
+        'ar': {
+            'word': 'ألعاب مثل كت ذا روب',
+            'title': 'ألعاب مثل كت ذا روب — ألغاز فيزياء مجانية في المتصفح | MD Nexa',
+            'desc': 'ألغاز فيزياء مثل كت ذا روب مجانية في المتصفح: ذراع مطاطية عبر 100 غرفة، ولغز رسم بالحبر. بدون تحميل وبدون حساب.',
+            'intro': 'تبحث عن لغز فيزياء مثل كت ذا روب؟ روبَر غراب يعطيك ذراعًا مطاطية و100 غرفة: ارمِ يدك وتعلق بالخطاطيف ووصل إلى الباب. وإنك رود يتركك ترسم طريقًا بإصبعك أو بالفأرة وتترك الفيزياء تنقل الكرة إلى الهدف.',
+            'faq': [
+                ('هل توجد لعبة مثل كت ذا روب مجانية في المتصفح؟',
+                 'نعم. روبَر غراب وإنك رود لغزا فيزياء مجانيان في المتصفح من صنع MD Nexa.'),
+                ('أيهما أقرب إلى كت ذا روب؟',
+                 'روبَر غراب. تسحب ذراعًا مطاطية وتتأرجح في كل غرفة وتخطط لكل حركة عبر 100 غرفة فيزيائية.'),
+                ('هل تعملان بدون إنترنت؟',
+                 'نعم. كلتاهما من صنع MD Nexa وتعمل بدون إنترنت بعد أول زيارة.'),
+            ],
+            'picks': [
+                ('rubber-grab', 'منصات ألغاز بذراع مطاطية و100 غرفة: ارمِ يدك المطاطية وتأرجح عبر الغرفة.'),
+                ('ink-road', 'ارسم طريق حبر بإصبعك ودع الفيزياء تنقل الكرة إلى الهدف.'),
+            ],
+        },
+    },
+    'best-browser-games': {
+        'games': ['neon-runner', 'echo-survivors', 'hole-city', 'echo-blocks', '2048', 'cinderwatch', 'turbo-drift', 'chess', 'solitaire', 'mahjong-solitaire', 'slice-rush', 'sky-isles'],
+        'en': {
+            'word': 'best free browser games',
+            'title': 'Best Free Browser Games to Play Online in 2026 (No Download) | MD Nexa',
+            'desc': 'The best free browser games you can play right now: a neon runner, a survival arena, a hole that swallows the city, block puzzles, tower defence, karts, chess and more. No download, no account.',
+            'intro': 'Twelve free browser games from the MD Nexa arcade, picked by genre and rated by players: a one-tap runner, an auto-fire survival arena, a hole that swallows the city, an 8x8 block puzzle, tower defence, kart racing, chess, solitaire and more. Every one opens in a tab, works on a phone and saves your best score on your device.',
+            'faq': [
+                ('What is the best free browser game to start with?',
+                 'Start with Neon Runner for an instant one-tap game, ECHO: Survivors for a longer run, or 2048 for a quiet two-minute puzzle.'),
+                ('Are these browser games really free?',
+                 'Yes. All twelve are free, need no account and have no ads inside the game.'),
+                ('Can I play them on a phone?',
+                 'Yes. Every game on this page uses touch controls and runs in a phone browser.'),
+            ],
+            'picks': [
+                ('neon-runner', 'A rooftop run over a neon city: jump, double jump and dodge spikes and drones.'),
+                ('echo-survivors', 'A fast neon survival arena: drag to move, auto-fire, grab crates and beat giant bosses.'),
+                ('hole-city', 'Be the hole: swallow the street and grow wide before the three-minute clock runs out.'),
+                ('echo-blocks', 'An 8x8 neon block puzzle with combos, an echo pulse and 80 levels.'),
+                ('2048', 'The sliding tile classic, with your best score kept on your device.'),
+                ('cinderwatch', 'A 3D tower defence: four towers, twenty monster types and five lands.'),
+                ('turbo-drift', 'Weave through traffic on a neon highway and bank nitro for the boost.'),
+                ('chess', 'Full chess against the computer: drag to move and pick from five levels.'),
+                ('solitaire', 'Klondike with undo, hints, auto-play and a clock.'),
+                ('mahjong-solitaire', 'The 144-tile turtle with hints, undo and a shuffle.'),
+                ('slice-rush', 'Swipe through flying fruit, chain combos and keep the blade away from bombs.'),
+                ('sky-isles', 'Explore nine floating 3D islands above the clouds.'),
+            ],
+        },
+        'ar': {
+            'word': 'أفضل الألعاب المجانية في المتصفح',
+            'title': 'أفضل الألعاب المجانية في المتصفح 2026 — بدون تحميل | MD Nexa',
+            'desc': 'أفضل ألعاب المتصفح المجانية التي تلعبها الآن: عدّاء نيون، ساحة نجاة، ثقب يبتلع المدينة، ألغاز مكعبات، دفاع عن أبراج، سباق، شطرنج وغيرها. بدون تحميل وبدون حساب.',
+            'intro': 'اثنتا عشرة لعبة مجانية في المتصفح من أركيد MD Nexa، مختارة حسب التصنيف ومقيّمة من اللاعبين: عدّاء بنقرة، وساحة نجاة بإطلاق تلقائي، وثقب يبتلع المدينة، ولغز مكعبات 8×8، ودفاع عن أبراج، وسباق كارت، وشطرنج وسوليتير وغيرها. كلها تفتح في تبويب واحد، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.',
+            'faq': [
+                ('ما أفضل لعبة مجانية في المتصفح أبدأ بها؟',
+                 'ابدأ بعدّاء النيون للعب فوري بنقرة، أو إيكو: الناجون لجولة أطول، أو 2048 للغز هادئ في دقيقتين.'),
+                ('هل هذه الألعاب مجانية فعلًا؟',
+                 'نعم. الاثنتا عشرة مجانية، ولا تحتاج حسابًا، ولا إعلانات داخل اللعبة.'),
+                ('هل أستطيع لعبها على الجوال؟',
+                 'نعم. كل لعبة في هذه الصفحة تعمل باللمس وتعمل في متصفح الجوال.'),
+            ],
+            'picks': [
+                ('neon-runner', 'جري على أسطح مدينة نيون: اقفز قفزة مزدوجة وتفادَ الأشواك والدرونات.'),
+                ('echo-survivors', 'ساحة نجاة نيون سريعة: اسحب للحركة، إطلاق تلقائي، والتقط الصناديق واهزم الرؤساء.'),
+                ('hole-city', 'كن الثقب: ابتلع الشارع وكبّر الثقب قبل انتهاء ثلاث دقائق.'),
+                ('echo-blocks', 'لغز مكعبات نيون 8×8 بكومبو ونبضة إيكو و80 مستوى.'),
+                ('2048', 'لغز الأرقام المنزلق الكلاسيكي، مع حفظ أفضل نتيجة على جهازك.'),
+                ('cinderwatch', 'دفاع عن أبراج ثلاثي الأبعاد: أربعة أبراج وعشرون وحشًا وخمس أراضٍ.'),
+                ('turbo-drift', 'تسلل بين السيارات على طريق نيون سريع واجمع النيترو للانطلاق.'),
+                ('chess', 'شطرنج كامل ضد الكمبيوتر: اسحب للتحريك واختر من خمسة مستويات.'),
+                ('solitaire', 'سوليتير كلوندايك بتراجع وتلميحات ولعب تلقائي وساعة.'),
+                ('mahjong-solitaire', 'سلحفاة الماهجونغ ذات 144 قطعة، مع تلميحات وتراجع وخلط.'),
+                ('slice-rush', 'مرّر إصبعك لتقطيع الفاكهة واجمع الكومبو وتفادَ القنابل.'),
+                ('sky-isles', 'استكشف تسع جزر طائرة ثلاثية الأبعاد فوق السحاب.'),
+            ],
+        },
+    },
 }
 
 UI = {
@@ -1091,11 +1310,13 @@ def sync_home_links(rows_by_slug):
     for lang, f in (("en", PLAY / "index.html"), ("ar", AR / "index.html")):
         ui = UI[lang]
         text = f.read_text(encoding="utf-8")
-        m = re.search(r'<div class="gl"[^>]*>', text)
+        m = re.search(r'<div class="gl" id="like-topics"[^>]*>', text)
         if not m:
             continue
         add = ""
         for slug, topic in TOPICS.items():
+            if not slug.startswith("games-like-"):
+                continue
             href = "%s%s/" % (ui["arcade"], slug)
             if 'href="%s"' % href in text:
                 continue
