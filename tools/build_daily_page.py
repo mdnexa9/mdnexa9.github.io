@@ -28,13 +28,14 @@ T = {
     "en": dict(
         title="Daily Games — A New Free Browser Challenge Every Day | MD Nexa",
         desc="Daily games at MD Nexa: a fresh pick from the arcade every day, the same five trivia questions for everyone in Trivault, and Kalima for an Arabic word break. Free, no download, no account.",
+        kw="daily games, game of the day, daily trivia, word game, free browser games, MD Nexa",
         word="daily browser games",
         h1="Daily browser games",
         lead="One new reason to come back each day: a game picked for today's date, the same trivia run for every player, and a word puzzle for a five-minute break.",
         h_today="Today's pick",
         today_note="A different game from the arcade is chosen for every date. Come back tomorrow for the next one.",
         today_link="Open today's pick: Trivault",
-        h_daily="The daily challenge",
+        h_daily="Daily games",
         h_faq="Questions",
         faq=[
             ("What is the daily game?",
@@ -44,7 +45,6 @@ T = {
             ("Do I need an account?",
              "No. Every daily game is free in the browser, with no account and no download. Your best scores stay on your device."),
         ],
-        h_genres="By genre",
         h_more="More",
         also="Want a game picked by type? Browse",
         also_link="best free browser games",
@@ -54,13 +54,14 @@ T = {
     "ar": dict(
         title="ألعاب يومية — تحدٍ جديد مجاني كل يوم في المتصفح | MD Nexa",
         desc="ألعاب يومية في MD Nexa: لعبة مختلفة من الأركيد كل يوم، ونفس أسئلة المعلومات الخمسة للجميع في تريفولت، وكلمة للّعب بالكلمات العربية. مجانية، بدون تحميل وبدون حساب.",
+        kw="ألعاب يومية, لعبة اليوم, تحدي يومي, ألعاب كلمات, ألعاب مجانية في المتصفح, MD Nexa",
         word="ألعاب يومية",
         h1="ألعاب يومية في المتصفح",
         lead="سبب جديد للعودة كل يوم: لعبة تُختار حسب تاريخ اليوم، وتحدي المعلومات نفسه لكل لاعب، ولغز كلمات لخمس دقائق.",
         h_today="لعبة اليوم",
         today_note="تُختار لعبة مختلفة من الأركيد لكل تاريخ. عُد غدًا للعبة التالية.",
         today_link="افتح لعبة اليوم: تريفولت",
-        h_daily="التحدي اليومي",
+        h_daily="ألعاب يومية",
         h_faq="أسئلة",
         faq=[
             ("ما هي لعبة اليوم؟",
@@ -70,7 +71,6 @@ T = {
             ("هل أحتاج إلى حساب؟",
              "لا. كل لعبة يومية مجانية في المتصفح، بلا حساب وبلا تحميل. وأفضل نتائجك تبقى على جهازك."),
         ],
-        h_genres="حسب التصنيف",
         h_more="المزيد",
         also="تريد لعبة مختارة حسب النوع؟ تصفّح",
         also_link="أفضل الألعاب المجانية",
@@ -126,12 +126,10 @@ def page(lang, rows_by_slug, ar_names):
     ]
     cross = '<a href="%s" hreflang="%s" lang="%s">%s</a>' % (
         other, ui["cross_lang"], ui["cross_lang"], ui["cross_label"])
-    modes = (PLAY if lang == "en" else AR)
     cards = "".join(B.card(g, lang, arcade, ar_names) for g in daily)
     faq_html = "".join("<p><b>%s</b>%s</p>" % (esc(q), esc(a)) for q, a in t["faq"])
     out = [B.G.head(lang, title=t["title"], desc=t["desc"],
-                    keywords="%s, ألعاب يومية, daily games, free games, browser games, MD Nexa" % t["word"] if lang == "ar"
-                    else "daily games, game of the day, daily trivia, word game, free browser games, MD Nexa",
+                    keywords=t["kw"],
                     canonical=canonical, alts=alts, ld=ld, indexable=True)]
     body = """<body class="arcade arcade-genre">
 <main class="wrap">

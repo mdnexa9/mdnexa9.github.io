@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Link the "games like ..." pages and the game pages to each other.
 
-* Every game page gets a small panel with links to the like pages that
-  include that game (English and Arabic pages).
+* Every game page gets a small panel with links to the "games like ..."
+  pages that include that game (English and Arabic pages).
 * Both home pages get one block with links to every like page.
 
 The blocks sit between <!--like-links--> and <!--/like-links-->, so a second
@@ -61,6 +61,9 @@ def game_pages():
             by_game.setdefault(g, []).append(slug)
     changed = 0
     for g, slugs in sorted(by_game.items()):
+        slugs = [s for s in slugs if s.startswith("games-like-")]
+        if not slugs:
+            continue
         for lang, folder in (("en", PLAY), ("ar", AR)):
             path = folder / g / "index.html"
             if not path.exists():
