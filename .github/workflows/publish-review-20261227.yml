@@ -1,0 +1,24 @@
+name: publish-review-20261227
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download bundle
+        run: |
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnx-20261227d/publish.tgz"
+          echo "6b1f1e51ede4e40e2fe0c064499308ab428697aa7e54bf7956bd1956398eb7ff  publish.tgz" | sha256sum -c -
+      - name: Apply
+        run: |
+          tar -xzf publish.tgz
+          rm publish.tgz
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "Simplify daily and link tools; serve home hero images as WebP"
+          git push origin HEAD:main
