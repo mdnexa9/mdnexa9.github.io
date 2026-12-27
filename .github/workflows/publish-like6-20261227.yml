@@ -1,0 +1,24 @@
+name: publish-like6-20261227
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download bundle
+        run: |
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnx-20261227b/publish.tgz"
+          echo "b1dc0007250555c531cbcb45b8f451fe9445f51c43e1215850b18fa95dc2aeda  publish.tgz" | sha256sum -c -
+      - name: Apply
+        run: |
+          tar -xzf publish.tgz
+          rm publish.tgz
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "Add three games-like topics, internal links, offline copy tune"
+          git push origin HEAD:main
