@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 410 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 413 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -433,5 +433,8 @@
 - [/fr/salaire-journalier/](https://mdnexa.online/fr/salaire-journalier/)
 - [/fr/travailler-dimanches-jours-feries/](https://mdnexa.online/fr/travailler-dimanches-jours-feries/)
 - [/fr/aide-a-domicile-garde-enfants-salaire/](https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/)
+- [/de/tagessatz-berechnen/](https://mdnexa.online/de/tagessatz-berechnen/)
+- [/de/sonntagsarbeit-feiertage/](https://mdnexa.online/de/sonntagsarbeit-feiertage/)
+- [/de/haushaltshilfe-kinderbetreuung/](https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/)
 - [/demo/](https://mdnexa.online/demo/)
 - [/affiliates/](https://mdnexa.online/affiliates/)

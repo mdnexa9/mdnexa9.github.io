@@ -1615,4 +1615,28 @@
   <xhtml:link rel="alternate" hreflang="fr" href="https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/"/>
 </url>
+<url>
+  <loc>https://mdnexa.online/de/tagessatz-berechnen/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+  <xhtml:link rel="alternate" hreflang="de" href="https://mdnexa.online/de/tagessatz-berechnen/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/de/tagessatz-berechnen/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/de/sonntagsarbeit-feiertage/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+  <xhtml:link rel="alternate" hreflang="de" href="https://mdnexa.online/de/sonntagsarbeit-feiertage/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/de/sonntagsarbeit-feiertage/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+  <xhtml:link rel="alternate" hreflang="de" href="https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/"/>
+</url>
 </urlset>
