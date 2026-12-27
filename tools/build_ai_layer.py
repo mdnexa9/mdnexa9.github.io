@@ -712,7 +712,7 @@ More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online
 
 ## Other languages
 
-- Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/
+- Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/ · https://mdnexa.online/it/paga-giornaliera-badanti-colf/ · https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/ · https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/
 - Arabic arcade: https://mdnexa.online/ar/play/ · Arabic store: https://mdnexa.online/ar/store/
 - Work-hours guides in English, Spanish, French and German: https://mdnexa.online/en/work-hours/ · https://mdnexa.online/es/ · https://mdnexa.online/fr/ · https://mdnexa.online/de/
 
@@ -815,6 +815,9 @@ Notes: prices are read from each product page (USD). Some products are free or p
 
 - https://mdnexa.online/it/ — paga giornaliera, busta paga mensilizzata, straordinari
 - https://mdnexa.online/it/paga-giornaliera/ — paga giornaliera: come si calcola
+- https://mdnexa.online/it/paga-giornaliera-badanti-colf/ — paga giornaliera per badanti e colf
+- https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/ — paga giornaliera nei festivi e di domenica
+- https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/ — lavoro a chiamata: paga per giornata
 - https://mdnexa.online/it/paga-oraria/ · https://mdnexa.online/it/busta-paga/ · https://mdnexa.online/it/registro-ore-lavorate/ · https://mdnexa.online/it/ore-non-pagate/ · https://mdnexa.online/it/modello-ore-lavorate/ · https://mdnexa.online/it/articoli/
 
 ## Arabic summary

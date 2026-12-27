@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 410 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 404 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -313,6 +313,9 @@
 - [/it/privacy/](https://mdnexa.online/it/privacy/)
 - [/it/registro-ore-lavorate/](https://mdnexa.online/it/registro-ore-lavorate/)
 - [/it/paga-giornaliera/](https://mdnexa.online/it/paga-giornaliera/)
+- [/it/paga-giornaliera-badanti-colf/](https://mdnexa.online/it/paga-giornaliera-badanti-colf/)
+- [/it/paga-giornaliera-festivi-domeniche/](https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/)
+- [/it/lavoro-a-chiamata-paga-giornaliera/](https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/)
 
 ## English work and pay guides
 
@@ -381,15 +384,6 @@
 - [/ar/articles/kalima-word-game-guide/](https://mdnexa.online/ar/articles/kalima-word-game-guide/)
 - [/ar/articles/try-free-or-buy/](https://mdnexa.online/ar/articles/try-free-or-buy/)
 - [/articles/rubber-grab-stretchy-arm-puzzle/](https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/)
-- [/articles/dino-run-chrome-dinosaur-game/](https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/)
-- [/articles/neon-runner-rooftop-endless-runner/](https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/)
-- [/articles/hexapipes-pipe-puzzle-3d/](https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/)
-- [/articles/sky-isles-floating-islands-game/](https://mdnexa.online/articles/sky-isles-floating-islands-game/)
-- [/articles/freedoom-free-doom-game/](https://mdnexa.online/articles/freedoom-free-doom-game/)
-- [/articles/shapez-factory-game-guide/](https://mdnexa.online/articles/shapez-factory-game-guide/)
-- [/articles/skifree-yeti-ski-game/](https://mdnexa.online/articles/skifree-yeti-ski-game/)
-- [/articles/google-play-closed-testing-solution/](https://mdnexa.online/articles/google-play-closed-testing-solution/)
-- [/articles/block-puzzle-tips/](https://mdnexa.online/articles/block-puzzle-tips/)
 
 ## Arabic work and pay guides
 
