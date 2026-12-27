@@ -211,6 +211,30 @@ def extras(lang, cat, rows_all, ar_names):
     return "\n".join(out) + "\n"
 
 
+def topic_links(lang, cat, rows_all):
+    """Links to the "games like ..." pages that include a game of this genre."""
+    try:
+        from build_like_pages import TOPICS
+    except Exception:
+        return ""
+    cats = {g["slug"]: g["category"] for g in rows_all}
+    base = "/ar/play/" if lang == "ar" else "/play/"
+    items = []
+    for slug, topic in TOPICS.items():
+        if not slug.startswith("games-like-"):
+            continue
+        if not any(cats.get(x) == cat for x in topic["games"]):
+            continue
+        word = topic[lang]["word"]
+        if lang == "en":
+            word = word[0].upper() + word[1:]
+        items.append('<a href="%s%s/">%s</a>' % (base, slug, esc(word)))
+    if not items:
+        return ""
+    head = "ألعاب مثل الألعاب المشهورة" if lang == "ar" else "Games like the classics"
+    return '<h2>%s</h2>\n<div class="genres">%s</div>\n' % (esc(head), "".join(items))
+
+
 def page(lang, cat, rows_all, ar_names):
     from genres import CATS as C
     slug, en_label, ar_label = C[cat]
@@ -228,6 +252,7 @@ def page(lang, cat, rows_all, ar_names):
     faqs = [(faq_q, faq_a)] + EXTRA_FAQ.get(cat, {}).get(lang, []) + [(t["free_q"], t["free_a"])]
     faq_html = "".join("<p><b>%s</b>%s</p>" % (esc(q), esc(a)) for q, a in faqs)
     extra = extras(lang, cat, rows_all, ar_names)
+    topics = topic_links(lang, cat, rows_all)
     picks = group[:3]
 
     if lang == "ar":
@@ -337,6 +362,7 @@ def page(lang, cat, rows_all, ar_names):
 <h2>{t['genres']}</h2>
 <div class="genres">{genre_links}</div>
 
+{topics}
 <footer><a href="/">{t['home']}</a> · <a href="{arcade}">{t['arcade']}</a> ·
 <a href="{other}" hreflang="{cross_lang}" lang="{cross_lang}">{cross_label}</a> ·
 <a href="{'/ar/play/leaderboard/' if lang == 'ar' else '/play/leaderboard/'}">{'لوحة الصدارة' if lang == 'ar' else 'Weekly leaderboard'}</a></footer>
