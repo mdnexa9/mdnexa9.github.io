@@ -715,6 +715,7 @@ More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online
 - Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/ · https://mdnexa.online/it/paga-giornaliera-badanti-colf/ · https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/ · https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/
 - Arabic arcade: https://mdnexa.online/ar/play/ · Arabic store: https://mdnexa.online/ar/store/
 - Work-hours guides in English, Spanish, French and German: https://mdnexa.online/en/work-hours/ · https://mdnexa.online/es/ · https://mdnexa.online/fr/ · https://mdnexa.online/de/
+- Spanish pay guides: https://mdnexa.online/es/pago-por-dia-trabajado/ · https://mdnexa.online/es/trabajar-domingos-festivos/ · https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/ · https://mdnexa.online/es/horas-trabajadas/
 
 ## Reference
 
@@ -819,6 +820,14 @@ Notes: prices are read from each product page (USD). Some products are free or p
 - https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/ — paga giornaliera nei festivi e di domenica
 - https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/ — lavoro a chiamata: paga per giornata
 - https://mdnexa.online/it/paga-oraria/ · https://mdnexa.online/it/busta-paga/ · https://mdnexa.online/it/registro-ore-lavorate/ · https://mdnexa.online/it/ore-non-pagate/ · https://mdnexa.online/it/modello-ore-lavorate/ · https://mdnexa.online/it/articoli/
+
+## Spanish work-and-pay guides
+
+- https://mdnexa.online/es/ — home in Spanish
+- https://mdnexa.online/es/pago-por-dia-trabajado/ — pago por día trabajado: cómo se calcula
+- https://mdnexa.online/es/trabajar-domingos-festivos/ — trabajar domingos y festivos: cómo se paga
+- https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/ — empleadas del hogar y cuidadoras: pago por día
+- https://mdnexa.online/es/horas-trabajadas/ — horas trabajadas: cómo calcularlas
 
 ## Arabic summary
 
