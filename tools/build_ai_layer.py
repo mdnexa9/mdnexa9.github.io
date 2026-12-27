@@ -726,6 +726,8 @@ More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online
 - Arabic arcade: https://mdnexa.online/ar/play/ · Arabic store: https://mdnexa.online/ar/store/
 - Work-hours guides in English, Spanish, French and German: https://mdnexa.online/en/work-hours/ · https://mdnexa.online/es/ · https://mdnexa.online/fr/ · https://mdnexa.online/de/
 - Spanish pay guides: https://mdnexa.online/es/pago-por-dia-trabajado/ · https://mdnexa.online/es/trabajar-domingos-festivos/ · https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/ · https://mdnexa.online/es/horas-trabajadas/
+- French pay guides: https://mdnexa.online/fr/salaire-journalier/ · https://mdnexa.online/fr/travailler-dimanches-jours-feries/ · https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/ · https://mdnexa.online/fr/heures-travaillees/
+- German pay guides: https://mdnexa.online/de/tagessatz-berechnen/ · https://mdnexa.online/de/sonntagsarbeit-feiertage/ · https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/ · https://mdnexa.online/de/arbeitsstunden-berechnen/
 
 ## Reference
 
@@ -840,6 +842,22 @@ Notes: prices are read from each product page (USD). Some products are free or p
 - https://mdnexa.online/es/trabajar-domingos-festivos/ — trabajar domingos y festivos: cómo se paga
 - https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/ — empleadas del hogar y cuidadoras: pago por día
 - https://mdnexa.online/es/horas-trabajadas/ — horas trabajadas: cómo calcularlas
+
+## French work-and-pay guides
+
+- https://mdnexa.online/fr/ — home in French
+- https://mdnexa.online/fr/salaire-journalier/ — salaire journalier : comment le calculer
+- https://mdnexa.online/fr/travailler-dimanches-jours-feries/ — travailler le dimanche et les jours fériés : comment c'est payé
+- https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/ — aide à domicile et garde d'enfants : le salaire par jour
+- https://mdnexa.online/fr/heures-travaillees/ — heures travaillées : calculer ses heures
+
+## German work-and-pay guides
+
+- https://mdnexa.online/de/ — home in German
+- https://mdnexa.online/de/tagessatz-berechnen/ — Tagessatz berechnen: Formel und Beispiele
+- https://mdnexa.online/de/sonntagsarbeit-feiertage/ — Sonntagsarbeit und Feiertage: wie sie bezahlt werden
+- https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/ — Haushaltshilfe und Kinderbetreuung: der Lohn pro Tag
+- https://mdnexa.online/de/arbeitsstunden-berechnen/ — Arbeitsstunden berechnen: Formel und Beispiel
 
 ## Arabic summary
 

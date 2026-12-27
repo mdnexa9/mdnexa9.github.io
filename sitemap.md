@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 417 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 413 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -384,16 +384,6 @@
 - [/ar/articles/kalima-word-game-guide/](https://mdnexa.online/ar/articles/kalima-word-game-guide/)
 - [/ar/articles/try-free-or-buy/](https://mdnexa.online/ar/articles/try-free-or-buy/)
 - [/articles/rubber-grab-stretchy-arm-puzzle/](https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/)
-- [/articles/dino-run-chrome-dinosaur-game/](https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/)
-- [/articles/neon-runner-rooftop-endless-runner/](https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/)
-- [/articles/hexapipes-pipe-puzzle-3d/](https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/)
-- [/articles/sky-isles-floating-islands-game/](https://mdnexa.online/articles/sky-isles-floating-islands-game/)
-- [/articles/freedoom-free-doom-game/](https://mdnexa.online/articles/freedoom-free-doom-game/)
-- [/articles/shapez-factory-game-guide/](https://mdnexa.online/articles/shapez-factory-game-guide/)
-- [/articles/skifree-yeti-ski-game/](https://mdnexa.online/articles/skifree-yeti-ski-game/)
-- [/articles/google-play-closed-testing-solution/](https://mdnexa.online/articles/google-play-closed-testing-solution/)
-- [/articles/block-puzzle-tips/](https://mdnexa.online/articles/block-puzzle-tips/)
-- [/articles/block-blast-alternatives/](https://mdnexa.online/articles/block-blast-alternatives/)
 
 ## Arabic work and pay guides
 
@@ -440,5 +430,11 @@
 - [/es/pago-por-dia-trabajado/](https://mdnexa.online/es/pago-por-dia-trabajado/)
 - [/es/trabajar-domingos-festivos/](https://mdnexa.online/es/trabajar-domingos-festivos/)
 - [/es/empleadas-del-hogar-cuidadoras-pago/](https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/)
+- [/fr/salaire-journalier/](https://mdnexa.online/fr/salaire-journalier/)
+- [/fr/travailler-dimanches-jours-feries/](https://mdnexa.online/fr/travailler-dimanches-jours-feries/)
+- [/fr/aide-a-domicile-garde-enfants-salaire/](https://mdnexa.online/fr/aide-a-domicile-garde-enfants-salaire/)
+- [/de/tagessatz-berechnen/](https://mdnexa.online/de/tagessatz-berechnen/)
+- [/de/sonntagsarbeit-feiertage/](https://mdnexa.online/de/sonntagsarbeit-feiertage/)
+- [/de/haushaltshilfe-kinderbetreuung/](https://mdnexa.online/de/haushaltshilfe-kinderbetreuung/)
 - [/demo/](https://mdnexa.online/demo/)
 - [/affiliates/](https://mdnexa.online/affiliates/)
