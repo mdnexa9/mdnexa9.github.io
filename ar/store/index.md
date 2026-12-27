@@ -8,6 +8,7 @@
 ## الملفات والأسعار
 
 - **حزمة أركيد MD Nexa** — $19 — https://mdnexa.online/ar/products/arcade-bundle/
+- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/
 - **ECHO** — $19 — https://mdnexa.online/ar/products/echo/
 - **ECHO: Blocks** — $9 — https://mdnexa.online/ar/products/echo-blocks/
 - **ECHO: Cosmos** — $9 — https://mdnexa.online/ar/products/echo-cosmos/
@@ -20,8 +21,10 @@
 - **تدقيق الإطلاق** — مجاني — https://mdnexa.online/ar/products/launch-audit/
 - **حزمة نصوص الإطلاق** — $5 — https://mdnexa.online/ar/products/launch-copy-pack/
 - **Level Liar** — $7 — https://mdnexa.online/ar/products/level-liar/
+- **لوب Loop** — $7 — https://mdnexa.online/ar/products/loop/
 - **Merge Lab** — $7 — https://mdnexa.online/ar/products/merge-lab/
 - **Nexa Dodge** — $9 — https://mdnexa.online/ar/products/nexa-dodge/
+- **ون شوت One Shot** — $7 — https://mdnexa.online/ar/products/one-shot/
 - **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/
 - **قائمة رفض Play** — $3 — https://mdnexa.online/ar/products/play-rejections/
 - **حزمة الصحافة** — $6 — https://mdnexa.online/ar/products/press-kit/

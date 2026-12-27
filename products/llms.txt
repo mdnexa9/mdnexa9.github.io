@@ -17,10 +17,12 @@
 
 70 free games in the browser, no download and no account: https://mdnexa.online/play/ · catalog: https://mdnexa.online/play/llms.txt
 
-## Paid files on Gumroad (21 product pages)
+## Paid files on Gumroad (24 product pages)
 
 - **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/ · buy: https://nexa1.gumroad.com/l/arcade-bundle
   Four new MD Nexa browser games in one bundle: Level Liar, Tiny Planet, ECHO: Survivors and ECHO: Cosmos. Four ZIP files with commercial licences, $19 instead of $30.
+- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/ · buy: https://nexa1.gumroad.com/l/closed-test-kit
+  Google Play's closed test in one offline HTML file: a 12-tester tracker with the Day 14 date per seat, a 14-day plan, invite messages in English, Arabic and French, Play Console steps and a checklist. $2.99.
 - **ECHO** — $19 — https://mdnexa.online/products/echo/ · buy: https://nexa1.gumroad.com/l/echo
   A complete first-person 3D sonar horror game in one HTML file, about 1.5 MB with Three.js inside. Commercial licence and a README naming the settings to change.
 - **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/ · buy: https://nexa1.gumroad.com/l/echo-blocks
@@ -45,10 +47,14 @@
   Twelve fill-in-the-blank templates for a product launch, each with a worked example: the one-liner, the headline, the pricing blurb, the launch post, the follow-up, the refund reply. $5, one HTML file.
 - **Level Liar** — $7 — https://mdnexa.online/products/level-liar/ · buy: https://nexa1.gumroad.com/l/level-liar
   Level Liar is a 100-room trap platformer in one HTML file, about 120 KB, plain HTML, CSS and JavaScript with no engine. Commercial licence for $7. Play it free first.
+- **Loop** — $7 — https://mdnexa.online/products/loop/ · buy: https://nexa1.gumroad.com/l/loop
+  Loop is a 3D temple echo puzzle in one HTML file, about 720 KB with three.js inside: record a run, leave an echo on the rune plates and walk through the stone door before the traps reset. 30 rooms across five themed worlds, a daily level, stars and shards. Commercial licence for $7. Play it free first.
 - **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · buy: https://nexa1.gumroad.com/l/merge-lab
   Merge Lab is a drop-and-merge physics puzzle in one HTML file, about 75 KB of plain HTML and JavaScript with no engine: drop blobs into a tilting bowl, evolve eleven tiers up to Nova, keep the pile under the line. Commercial licence for $7. Play it free first.
 - **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/ · buy: https://nexa1.gumroad.com/l/nexa-dodge
   One finished HTML5 arcade game in two files, about 9 KB, with the commercial licence and a README naming the four lines to change.
+- **One Shot** — $7 — https://mdnexa.online/products/one-shot/ · buy: https://nexa1.gumroad.com/l/one-shot
+  One Shot is a ricochet puzzle shooter in one HTML file, about 1.7 MB with its fonts inside: drag to aim, bounce arrows off walls and obstacles, clear every monster in 20 rooms with a few shots. Three upgrade cards after each room, bosses every fifth room, a daily challenge and a coin shop. Commercial licence for $7. Play it free first.
 - **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/ · buy: https://nexa1.gumroad.com/l/play-launch-kit
   One Android activity, one view, one local game inside the app itself: take a browser game to Google Play with no Capacitor, no Node and no server to keep alive. $19, demo playable first.
 - **The Play Rejection List** — $3 — https://mdnexa.online/products/play-rejections/ · buy: https://nexa1.gumroad.com/l/play-rejections

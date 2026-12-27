@@ -8,6 +8,7 @@
 ## Files and prices
 
 - **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/
+- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/
 - **ECHO** — $19 — https://mdnexa.online/products/echo/
 - **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/
 - **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/
@@ -20,8 +21,10 @@
 - **The Launch Audit** — Free — https://mdnexa.online/products/launch-audit/
 - **The Launch Copy Pack** — $5 — https://mdnexa.online/products/launch-copy-pack/
 - **Level Liar** — $7 — https://mdnexa.online/products/level-liar/
+- **Loop** — $7 — https://mdnexa.online/products/loop/
 - **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/
 - **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/
+- **One Shot** — $7 — https://mdnexa.online/products/one-shot/
 - **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/
 - **The Play Rejection List** — $3 — https://mdnexa.online/products/play-rejections/
 - **The Press Kit** — $6 — https://mdnexa.online/products/press-kit/
