@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 404 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 407 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -427,5 +427,8 @@
 - [/terms/](https://mdnexa.online/terms/)
 - [/ratib-safi-min-ijmali/](https://mdnexa.online/ratib-safi-min-ijmali/)
 - [/ratib-yawmi-wa-saa/](https://mdnexa.online/ratib-yawmi-wa-saa/)
+- [/es/pago-por-dia-trabajado/](https://mdnexa.online/es/pago-por-dia-trabajado/)
+- [/es/trabajar-domingos-festivos/](https://mdnexa.online/es/trabajar-domingos-festivos/)
+- [/es/empleadas-del-hogar-cuidadoras-pago/](https://mdnexa.online/es/empleadas-del-hogar-cuidadoras-pago/)
 - [/demo/](https://mdnexa.online/demo/)
 - [/affiliates/](https://mdnexa.online/affiliates/)
