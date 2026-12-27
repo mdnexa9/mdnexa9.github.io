@@ -18,6 +18,16 @@ EN = {
     'dodge': [('/articles/browser-game-on-google-play/', 'A browser game on Google Play'),
               ('/articles/html5-games-no-build-step/', 'Five HTML5 games, no build step')],
     '2048': [('/articles/html5-games-no-build-step/', 'Five HTML5 games, no build step')],
+    'hexapipes': [('/articles/hexapipes-pipe-puzzle-3d/', 'Pipeworks 3D (Hexapipes): a 3D pipe puzzle')],
+    'rubber-grab': [('/articles/rubber-grab-stretchy-arm-puzzle/', 'Rubber Grab: a rubber arm, 100 rooms and no engine')],
+    'merge-lab': [('/articles/merge-lab-tilt-physics/', 'Merge Lab: eleven tiers in a bowl that tilts')],
+    'neon-runner': [('/articles/neon-runner-rooftop-endless-runner/', 'Neon Runner: a rooftop endless runner in one tap')],
+    'sky-isles': [('/articles/sky-isles-floating-islands-game/', 'Sky Isles: nine floating islands and five chimes')],
+    'flip-rush': [('/articles/flip-rush-gravity-runner/', 'Flip Rush: one button, two floors and no finish line')],
+    'ink-road': [('/articles/ink-road-draw-physics/', 'Ink Road: a physics puzzle where you draw the road')],
+    'echo-blocks': [('/articles/echo-blocks-music-puzzle/', 'ECHO: Blocks: an 8x8 puzzle that answers in music')],
+    'doom': [('/articles/freedoom-free-doom-game/', 'Freedoom: the free Doom game you can play in a browser')],
+    'shapez': [('/articles/shapez-factory-game-guide/', 'shapez: the open-source factory game you can play free')],
 }
 
 AR = {

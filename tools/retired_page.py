@@ -210,6 +210,10 @@ TEXT = {
         "canon": "https://mdnexa.online/play/",
         "guide_title": "About {name}",
         "faq_title": "Questions",
+        "article": {
+            "dino-run": ("/articles/dino-run-chrome-dinosaur-game/", "Dino Run: the Chrome dinosaur game and three free runners"),
+            "skifree": ("/articles/skifree-yeti-ski-game/", "SkiFree: the 1991 ski game and the yeti at 2,000 m"),
+        },
         "play": "/play/",
         "home_url": "/",
         "prefix": "/play/",
@@ -494,6 +498,9 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         guide_html = ['<div class="guide"><h2>%s</h2>' % esc(t["guide_title"].format(name=name))]
         for para in GUIDE.get(slug, {}).get(lang, []):
             guide_html.append('<p>%s</p>' % esc(para))
+        art = t.get("article", {}).get(slug)
+        if art:
+            guide_html.append('<p>Read the notes: <a href="%s">%s</a>.</p>' % (art[0], esc(art[1])))
         faqs = [(q.format(name=name), a.format(name=name)) for q, a in FAQ[lang]]
         guide_html.append('<h2>%s</h2>' % esc(t["faq_title"]))
         for q, a in faqs:
