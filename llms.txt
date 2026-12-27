@@ -6,7 +6,7 @@ Suggested short description, free to quote: "MD Nexa is an independent software 
 
 ## Brand facts (safe to quote)
 
-- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مك نكسا).
+- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مد نكسا).
 - Official site: https://mdnexa.online/ — the only official site. Game directories may list MD Nexa games with credit; they are not run by MD Nexa.
 - What it is: an independent software studio. It runs a free browser arcade of 70 games, publishes four free Android apps on Google Play, and sells HTML5 game source kits on Gumroad.
 - Brand page (logo, colours, usage rules): https://mdnexa.online/brand/
@@ -74,6 +74,7 @@ Main files:
 More game source files ($7–$19 each) and two bundles:
 
 - **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/ · https://nexa1.gumroad.com/l/arcade-bundle
+- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/ · https://nexa1.gumroad.com/l/closed-test-kit
 - **ECHO** — $19 — https://mdnexa.online/products/echo/ · https://nexa1.gumroad.com/l/echo
 - **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/ · https://nexa1.gumroad.com/l/echo-blocks
 - **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/ · https://nexa1.gumroad.com/l/echo-cosmos
@@ -82,7 +83,9 @@ More game source files ($7–$19 each) and two bundles:
 - **Flip Rush** — $7 — https://mdnexa.online/products/flip-rush/ · https://nexa1.gumroad.com/l/flip-rush
 - **Ink Road** — $7 — https://mdnexa.online/products/ink-road/ · https://nexa1.gumroad.com/l/ink-road
 - **Level Liar** — $7 — https://mdnexa.online/products/level-liar/ · https://nexa1.gumroad.com/l/level-liar
+- **Loop** — $7 — https://mdnexa.online/products/loop/ · https://nexa1.gumroad.com/l/loop
 - **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · https://nexa1.gumroad.com/l/merge-lab
+- **One Shot** — $7 — https://mdnexa.online/products/one-shot/ · https://nexa1.gumroad.com/l/one-shot
 - **Rubber Grab** — $7 — https://mdnexa.online/products/rubber-grab/ · https://nexa1.gumroad.com/l/rubber-grab
 - **Tiny Planet** — $7 — https://mdnexa.online/products/tiny-planet/ · https://nexa1.gumroad.com/l/tiny-planet
 

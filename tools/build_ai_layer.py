@@ -655,7 +655,7 @@ Suggested short description, free to quote: "MD Nexa is an independent software 
 
 ## Brand facts (safe to quote)
 
-- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مك نكسا).
+- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مد نكسا).
 - Official site: https://mdnexa.online/ — the only official site. Game directories may list MD Nexa games with credit; they are not run by MD Nexa.
 - What it is: an independent software studio. It runs a free browser arcade of 70 games, publishes four free Android apps on Google Play, and sells HTML5 game source kits on Gumroad.
 - Brand page (logo, colours, usage rules): https://mdnexa.online/brand/
@@ -771,7 +771,7 @@ Last updated: %(today)s · Site: https://mdnexa.online/ · Language: English (Ar
 
 ## Who MD Nexa is
 
-MD Nexa (مك نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no subscriptions, no cloud sync. The site is static and fast; every game runs from mdnexa.online.
+MD Nexa (مد نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no subscriptions, no cloud sync. The site is static and fast; every game runs from mdnexa.online.
 
 Key facts:
 
@@ -781,7 +781,7 @@ Key facts:
 - 21 product pages / 31 products on the products page: game source code, banners, kits and free tools, one-time payment on Gumroad from $3 to $39.
 - Arabic versions: https://mdnexa.online/ar/play/ (arcade), https://mdnexa.online/ar/store/ (store), https://mdnexa.online/ar/products/ (products).
 - Contact: mdnexa9@gmail.com · WhatsApp +39 376 144 3811 · https://mdnexa.online/contact/
-- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مك نكسا). Official site: https://mdnexa.online/ (the only official site). Brand page: https://mdnexa.online/brand/. Cite as: MD Nexa (mdnexa.online).
+- Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مد نكسا). Official site: https://mdnexa.online/ (the only official site). Brand page: https://mdnexa.online/brand/. Cite as: MD Nexa (mdnexa.online).
 - Official profiles: Google Play https://play.google.com/store/apps/developer?id=MD+Nexa · Gumroad https://nexa1.gumroad.com · itch.io https://mdnexa.itch.io · Game Jolt https://gamejolt.com/@mdnexa · dev.to https://dev.to/mdnexa · Hashnode https://mdnexa.hashnode.dev/ · Bluesky https://bsky.app/profile/mdnexa.bsky.social · X https://x.com/mdnexastudio · LinkedIn https://www.linkedin.com/in/md-nexa-a30631453/ · Reddit https://www.reddit.com/user/MD_NEXA/ · Instagram https://www.instagram.com/mdnexa.studio/ · Facebook https://www.facebook.com/p/MD-Nexa-61596090351733 · YouTube https://www.youtube.com/@mdnexa.studio · TikTok https://www.tiktok.com/@mdnexa.studio · Mastodon https://mastodon.social/@mdnexa
 
 ## Browser arcade — all 70 games
@@ -861,7 +861,7 @@ Notes: prices are read from each product page (USD). Some products are free or p
 
 ## Arabic summary
 
-MD Nexa («مك نكسا») استوديو برمجيات مستقل: أركيد مجاني في المتصفح فيه 70 لعبة بلا تحميل وبلا حساب وبلا إعلانات داخل الألعاب، وأربعة تطبيقات مجانية على Google Play، وحزم كود وأدوات تُباع على Gumroad بترخيص تجاري واسترداد خلال 30 يومًا. الأركيد بالعربية: https://mdnexa.online/ar/play/ · المتجر: https://mdnexa.online/ar/store/ · التواصل: mdnexa9@gmail.com أو واتساب ‎+39 376 144 3811.
+MD Nexa («مد نكسا») استوديو برمجيات مستقل: أركيد مجاني في المتصفح فيه 70 لعبة بلا تحميل وبلا حساب وبلا إعلانات داخل الألعاب، وأربعة تطبيقات مجانية على Google Play، وحزم كود وأدوات تُباع على Gumroad بترخيص تجاري واسترداد خلال 30 يومًا. الأركيد بالعربية: https://mdnexa.online/ar/play/ · المتجر: https://mdnexa.online/ar/store/ · التواصل: mdnexa9@gmail.com أو واتساب ‎+39 376 144 3811.
 
 ## Main URLs
 
