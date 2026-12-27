@@ -138,7 +138,7 @@ GUIDES = [
           <h2 class="section-title">3. Medios días, horas extra y ausencias</h2>
           <p><strong>Día completo:</strong> 84,00 € en el ejemplo de arriba.</p>
           <p><strong>Medio día:</strong> de norma la mitad del pago por día, 42,00 €, salvo un acuerdo escrito distinto.</p>
-          <p><strong>Horas extra:</strong> se cuentan aparte, con el recargo que fije el contrato: precio por hora × recargo × horas. A 10,50 € la hora, 4 horas con un recargo del 25 % son 10,50 × 1,25 × 4 = <strong>52,50 €</strong>.</p>
+          <p><strong>Horas extra:</strong> se cuentan aparte, con el recargo que fije el contrato: precio por hora × recargo × horas. A 10,50 € la hora, 4 horas con un recargo del 25 %% son 10,50 × 1,25 × 4 = <strong>52,50 €</strong>.</p>
           <p><strong>Ausencia no pagada:</strong> se descuenta del pago por día.</p>
 
           <h2 class="section-title" style="margin-block-start:34px">4. Un mes de ejemplo</h2>
