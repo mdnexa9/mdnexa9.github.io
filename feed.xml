@@ -6,6 +6,13 @@
     <description>An independent software company. MD Work for work records, MD Corpses for one-finger climbing.</description>
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Google Play closed testing: 12 testers, 14 days, solved</title>
+      <link>https://mdnexa.online/articles/google-play-closed-testing-solution/</link>
+      <guid>https://mdnexa.online/articles/google-play-closed-testing-solution/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A step-by-step solution to Google Play's closed test: find 12 testers, keep them opted in for 14 days, track each seat and apply on time. With the $2.99 kit.</description>
+    </item>
             <item>
       <title>Freedoom: the free Doom game you can play in a browser</title>
       <link>https://mdnexa.online/articles/freedoom-free-doom-game/</link>
