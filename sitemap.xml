@@ -628,12 +628,6 @@
       <priority>0.7</priority>
     </url>
 <url>
-      <loc>https://mdnexa.online/products/closed-test-kit/</loc>
-      <lastmod>2026-12-27</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.7</priority>
-    </url>
-<url>
       <loc>https://mdnexa.online/products/echo-cosmos/</loc>
       <lastmod>2026-12-19</lastmod>
       <changefreq>monthly</changefreq>
@@ -1452,5 +1446,101 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-cut-the-rope/"/>
   <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-cut-the-rope/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-cut-the-rope/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/it/paga-giornaliera/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+</url>
+<url>
+  <loc>https://mdnexa.online/play/games-like-mario-kart/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-mario-kart/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-mario-kart/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-mario-kart/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/ar/play/games-like-mario-kart/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-mario-kart/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-mario-kart/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-mario-kart/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/play/games-like-hades/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-hades/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-hades/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-hades/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/ar/play/games-like-hades/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-hades/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-hades/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-hades/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/play/games-like-jetpack-joyride/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-jetpack-joyride/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-jetpack-joyride/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-jetpack-joyride/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/ar/play/games-like-jetpack-joyride/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-jetpack-joyride/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-jetpack-joyride/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-jetpack-joyride/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/play/games-like-woodoku/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-woodoku/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-woodoku/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-woodoku/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/ar/play/games-like-woodoku/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-woodoku/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-woodoku/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-woodoku/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/play/games-like-agar-io/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-agar-io/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-agar-io/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-agar-io/"/>
+</url>
+<url>
+  <loc>https://mdnexa.online/ar/play/games-like-agar-io/</loc>
+  <lastmod>2026-12-27</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/games-like-agar-io/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/games-like-agar-io/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/games-like-agar-io/"/>
 </url>
 </urlset>

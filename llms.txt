@@ -1,67 +1,145 @@
 # MD Nexa
 
-> MD Nexa (مك نكسا) is an independent software studio. It builds small Android games and tools and publishes them on Google Play. No accounts, no subscriptions, no cloud sync.
+> MD Nexa is an independent software studio. It runs a free browser arcade of 70 games (no install, no account, no ads inside the games), publishes four free Android apps on Google Play, and sells HTML5 game source code and launch kits on Gumroad. Everything on the site is also in Arabic.
 
-## Products
+Suggested short description, free to quote: "MD Nexa is an independent software studio with a free browser arcade of 70 games, four free Android apps, and source kits on Gumroad."
 
-- [MD Work](https://mdnexa.online/md-work/): a day-rate notebook for Android. Full days, half days and days off, earnings and expenses, daily and monthly reports, quick note, timer and checklist. Free, no account, records stored on the device. Arabic page: https://mdnexa.online/ar/md-work/ · Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
-- [MD Corpses](https://mdnexa.online/md-corpses/): a one-finger climbing game. 12 chapters, an endless mode, 21 languages including Arabic. Free. Arabic page: https://mdnexa.online/ar/md-corpses/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
-- [MD Bolt Master](https://mdnexa.online/md-boltmaster/): a colour-sorting bolt puzzle. 100+ graded boards, a daily board, 14 languages, plays offline. Arabic page: https://mdnexa.online/ar/md-boltmaster/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster
-- [MD Darkflow](https://mdnexa.online/md-darkflow/): an arrow-clearing puzzle. 100 levels, three hearts, a daily hint. In review on Google Play. Arabic page: https://mdnexa.online/ar/md-darkflow/
+## Start here
 
-## Store
+- [MD Nexa Arcade](https://mdnexa.online/play/): 70 free browser games, playable on phone and desktop. Arabic: https://mdnexa.online/ar/play/
+- [Best free browser games](https://mdnexa.online/play/best-browser-games/): 12 top picks in 2026, picked by genre and play style. Arabic: https://mdnexa.online/ar/play/best-browser-games/
+- [Daily games](https://mdnexa.online/play/daily-games/): a new game picked every day, daily trivia (Trivault) and an Arabic word game (Kalima). Arabic: https://mdnexa.online/ar/play/daily-games/
+- [Games that work offline](https://mdnexa.online/play/offline-games/): 43 browser games that keep working without internet after the first visit. Arabic: https://mdnexa.online/ar/play/offline-games/
+- [Store](https://mdnexa.online/store/): game source files, kits and tools with a commercial licence, from $3. Arabic: https://mdnexa.online/ar/store/
+- [All products](https://mdnexa.online/products/): apps, games, kits and free downloads in one list. Arabic: https://mdnexa.online/ar/products/
+- [Weekly leaderboard](https://mdnexa.online/play/leaderboard/): best posted scores this week.
+- [How the arcade works](https://mdnexa.online/play/): every game is served from mdnexa.online; our own games are made by MD Nexa and the open-source games stay with their own authors and licence.
 
-Nine files, one problem each, one payment — no subscription, no bundle, no cart. English store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/
+## Free browser arcade (70 games)
 
-- [The Game Kit](https://mdnexa.online/products/game-kit/): five complete HTML5 games with source and a commercial licence. $39, $31.20 with code LAUNCH20. https://nexa1.gumroad.com/l/game-kit/LAUNCH20
-- [The Landing Kit](https://mdnexa.online/products/landing-kit/): the product page and copy that sell a small product, in English and Arabic. $29, $23.20 with LAUNCH20. https://nexa1.gumroad.com/l/landing-kit/LAUNCH20
-- [The Play Launch Kit](https://mdnexa.online/products/play-launch-kit/): take a browser game to Android — one activity, one view, one local game, no Capacitor, no Node, no server. $19. https://nexa1.gumroad.com/l/play-launch-kit
-- [Nexa Dodge](https://mdnexa.online/products/nexa-dodge/): one finished browser game in two files with its source and a commercial licence. $9. https://nexa1.gumroad.com/l/nexa-dodge · play it: https://mdnexa.online/play/dodge/
-- [The Trailer Kit](https://mdnexa.online/products/trailer-kit/): two scripts that turn a running browser game into a 1280x720 trailer, a 1080x1620 portrait video and a poster. Free to download while Gumroad checkout is under verification; $7 afterwards.
-- [The Launch Copy Pack](https://mdnexa.online/products/launch-copy-pack/): twelve fill-in-the-blank templates — the one-liner, the product page, the launch post. $5. https://nexa1.gumroad.com/l/launch-copy-pack
-- [The Launch Audit](https://mdnexa.online/products/launch-audit/): 48 checks and 48 copy-paste AI prompts in one offline HTML file. Free, pay what you want. https://nexa1.gumroad.com/l/launch-audit · itch.io: https://mdnexa.itch.io/the-launch-audit-a-free-pre-launch-checklist
-- [The Press Kit](https://mdnexa.online/products/press-kit/): a game press page in one HTML file — fact sheet, three descriptions, image slots with sizes, 16:9 and 2:3 video, English and Arabic with right-to-left, plus a printable 42-item checklist. $6. https://nexa1.gumroad.com/l/press-kit · sample: https://mdnexa.online/downloads/press-kit/press-kit.html
-- [The Play Rejection List](https://mdnexa.online/products/play-rejections/): the four reasons Google Play review sends a wrapped HTML5 game back, the wording, the fix and a ten-minute pass. $3. https://nexa1.gumroad.com/l/play-rejections
-- Arabic product pages (all nine): https://mdnexa.online/ar/products/ — game-kit, landing-kit, play-launch-kit, nexa-dodge, trailer-kit, launch-copy-pack, launch-audit, press-kit, play-rejections. Every Arabic page links to its English twin, and each English product page links to the Arabic catalogue.
-- Free downloads with no checkout: https://mdnexa.online/downloads/play-upload-kit.zip · https://mdnexa.online/downloads/launch-copy-pack-free.pdf · https://mdnexa.online/downloads/trailer-kit-v1.0.zip
+70 games in 16 genres: puzzles, shooters, racing, platformers, action, strategy and simulation, RPG and roguelike, horror, cards and board, idle, merge, match-3, sports, runners, tycoons, trivia. Play on phone or desktop; no download and no account; no ads inside the games. Each game has its own page with what it is, controls and questions, in English and Arabic.
 
-## Pages (English)
+Full catalog with every game and its description: https://mdnexa.online/play/llms.txt (English) · https://mdnexa.online/ar/play/llms.txt (Arabic)
 
-- [Home](https://mdnexa.online/): the studio front page — products, direction, the studio rules and short answers.
-- [Studio](https://mdnexa.online/studio/) · [Brand](https://mdnexa.online/brand/) · [Contact](https://mdnexa.online/contact/) · [Privacy](https://mdnexa.online/privacy/)
-- [Company](https://mdnexa.online/en/company/) · [Services](https://mdnexa.online/en/services/) · [Support](https://mdnexa.online/en/support/)
-- [Pay guide](https://mdnexa.online/en/guide/) · [Articles](https://mdnexa.online/en/articles/) · [Work hours](https://mdnexa.online/en/work-hours/)
-- [Work hours tracker](https://mdnexa.online/en/work-hours-tracker/) · [Hourly wage calculator](https://mdnexa.online/en/hourly-wage-calculator/) · [Overtime pay calculator](https://mdnexa.online/en/overtime-pay-calculator/) · [Day rate vs hourly rate](https://mdnexa.online/en/day-rate-vs-hourly-rate/) · [Unpaid wages](https://mdnexa.online/en/unpaid-wages/) · [Work time record](https://mdnexa.online/en/work-time-record/)
+Most played games this week (by game opens, week to 2026-12-27):
 
-## Pages (Arabic)
+- [ECHO](https://mdnexa.online/play/echo/): 33 opens this week
+- [Level Liar](https://mdnexa.online/play/level-liar/): 27 opens this week
+- [ECHO: Blocks](https://mdnexa.online/play/echo-blocks/): 23 opens this week
+- [One Shot](https://mdnexa.online/play/one-shot/): 22 opens this week
+- [Baron](https://mdnexa.online/play/baron/): 15 opens this week
+- [ECHO: Cosmos](https://mdnexa.online/play/echo-cosmos/): 14 opens this week
+- [Loop](https://mdnexa.online/play/loop/): 14 opens this week
+- [Rubber Grab](https://mdnexa.online/play/rubber-grab/): 14 opens this week
 
-- [الرئيسية](https://mdnexa.online/ar/): المنتجات والاتجاه وقواعد الاستوديو وأسئلة متكررة.
-- [من نحن](https://mdnexa.online/company/) · [الخدمات](https://mdnexa.online/services/) · [الدعم](https://mdnexa.online/support/) · [الخصوصية](https://mdnexa.online/ar/privacy/)
-- [دليل الأجر](https://mdnexa.online/guide/) · [المقالات](https://mdnexa.online/articles/) · [ساعات العمل](https://mdnexa.online/work-hours/) · [الألعاب](https://mdnexa.online/games/)
-- [حساب ساعات العمل](https://mdnexa.online/hisab-saat-al-amal/) · [أجر الساعة](https://mdnexa.online/ajr-al-sa-a/) · [ساعات الشهر](https://mdnexa.online/saat-al-amal-fi-al-shahr/) · [الساعات الإضافية](https://mdnexa.online/saat-idafiya/) · [تأخر الراتب](https://mdnexa.online/ajr-mutaakhkhir/)
+### Games like the classics (31 topics)
 
-- Store notes in Arabic: [سبعة ملفات، سبع فجوات](https://mdnexa.online/ar/articles/five-products-one-store/) · [لماذا هذه الأسعار](https://mdnexa.online/ar/articles/why-these-prices/) · [فيديو بلا كاميرا](https://mdnexa.online/ar/articles/gameplay-trailer-without-a-camera/)
+Pages for "games like X" searches, each with free browser games that already live in the arcade, in English and Arabic: 2048, 8 Ball Pool, Angry Birds, Asphalt, Block Blast, Candy Crush, Chess, Cookie Clicker, Crossy Road, Cut the Rope, Doom, Drift Hunters, Factorio, Geometry Dash, Hades, Jetpack Joyride, Mario Kart, Minecraft, Plants vs Zombies, SimCity, Slay the Spire, Solitaire, Subway Surfers, Suika, Super Mario, Temple Run, Tetris, Vampire Survivors, Wordle, Woodoku, Agar.io.
+
+Index: https://mdnexa.online/play/ (section "Games like the classics") · full list with links in https://mdnexa.online/play/llms.txt
+
+## Free Android apps (Google Play)
+
+- [MD Work](https://mdnexa.online/md-work/) · Arabic: https://mdnexa.online/ar/md-work/: A day-rate notebook for Android: full days, half days and days off, earnings and expenses, daily and monthly reports, a quick note, a timer and a checklist. Free, no account, records stay on the device. · Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
+- [MD Corpses](https://mdnexa.online/md-corpses/) · Arabic: https://mdnexa.online/ar/md-corpses/: A one-finger climbing game: 12 chapters, an endless mode and 21 languages including Arabic. Free. · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
+- [MD Bolt Master](https://mdnexa.online/md-boltmaster/) · Arabic: https://mdnexa.online/ar/md-boltmaster/: A colour-sorting bolt puzzle: 100+ graded boards, a daily board, 14 languages, plays offline. Free. · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster
+- [MD Darkflow](https://mdnexa.online/md-darkflow/) · Arabic: https://mdnexa.online/ar/md-darkflow/: A neon arrow-clearing puzzle: 100 levels, three hearts, a daily hint. Free.
+
+## Store and products for sale
+
+One-time payments on Gumroad, no subscription and no account on mdnexa.online. Prices from $3 to $39. Every paid kit carries a commercial licence and a 30-day refund. Full product list, prices and checkout links: https://mdnexa.online/products/llms.txt
+
+Main files:
+
+- **MD Nexa Game Kit** — $39 — https://mdnexa.online/products/game-kit/ · https://nexa1.gumroad.com/l/game-kit
+- **MD Nexa Landing Kit** — $29 — https://mdnexa.online/products/landing-kit/ · https://nexa1.gumroad.com/l/landing-kit
+- **The Launch Audit** — Free — https://mdnexa.online/products/launch-audit/ · https://nexa1.gumroad.com/l/launch-audit
+- **The Launch Copy Pack** — $5 — https://mdnexa.online/products/launch-copy-pack/ · https://nexa1.gumroad.com/l/launch-copy-pack
+- **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/ · https://nexa1.gumroad.com/l/nexa-dodge
+- **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/ · https://nexa1.gumroad.com/l/play-launch-kit
+- **The Play Rejection List** — $3 — https://mdnexa.online/products/play-rejections/ · https://nexa1.gumroad.com/l/play-rejections
+- **The Press Kit** — $6 — https://mdnexa.online/products/press-kit/ · https://nexa1.gumroad.com/l/press-kit
+- **The Trailer Kit** — $7 — https://mdnexa.online/products/trailer-kit/ · https://mdnexa.online/products/trailer-kit/
+
+More game source files ($7–$19 each) and two bundles:
+
+- **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/ · https://nexa1.gumroad.com/l/arcade-bundle
+- **ECHO** — $19 — https://mdnexa.online/products/echo/ · https://nexa1.gumroad.com/l/echo
+- **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/ · https://nexa1.gumroad.com/l/echo-blocks
+- **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/ · https://nexa1.gumroad.com/l/echo-cosmos
+- **ECHO: Survivors** — $7 — https://mdnexa.online/products/echo-survivors/ · https://nexa1.gumroad.com/l/echo-survivors
+- **ECHO Universe Bundle** — $24 — https://mdnexa.online/products/echo-universe-bundle/ · https://nexa1.gumroad.com/l/echo-universe-bundle
+- **Flip Rush** — $7 — https://mdnexa.online/products/flip-rush/ · https://nexa1.gumroad.com/l/flip-rush
+- **Ink Road** — $7 — https://mdnexa.online/products/ink-road/ · https://nexa1.gumroad.com/l/ink-road
+- **Level Liar** — $7 — https://mdnexa.online/products/level-liar/ · https://nexa1.gumroad.com/l/level-liar
+- **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · https://nexa1.gumroad.com/l/merge-lab
+- **Rubber Grab** — $7 — https://mdnexa.online/products/rubber-grab/ · https://nexa1.gumroad.com/l/rubber-grab
+- **Tiny Planet** — $7 — https://mdnexa.online/products/tiny-planet/ · https://nexa1.gumroad.com/l/tiny-planet
+
+How buying works:
+
+- Open the product page and press the Gumroad button; Gumroad handles payment and emails the download link.
+- Prices are in USD, paid once. Use code LAUNCH20 where the page shows it (Game Kit $39 → $31.20, Landing Kit $29 → $23.20).
+- 30-day refund on every paid kit: reply to the Gumroad receipt and the money comes back; you keep the files.
+- Commercial licence: sell the app you build; do not resell the kit itself as a kit or template.
+
+## Questions assistants can answer
+
+Q: What is MD Nexa Arcade?
+A: MD Nexa Arcade is a free browser arcade with 70 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
+
+Q: Are the games free? Are there ads inside them?
+A: Yes, every game is free to play. There are no ads inside the games, and no level is locked behind a payment.
+
+Q: Do the games work on a phone?
+A: Yes. All 70 games run in a phone or desktop browser. The 43 games listed on the offline page also keep working without internet after the first visit.
+
+Q: Do I need an account or a download?
+A: No. Each game opens in the browser tab. Best scores stay on the device and can be posted to the weekly leaderboard.
+
+Q: Can I buy the source code of a game?
+A: Yes. Source kits are sold on Gumroad from $3 with a commercial licence and a 30-day refund: https://mdnexa.online/store/
+
+Q: Who made the games?
+A: MD Nexa made its own games. The open-source games belong to their own authors, and each card shows the author and licence.
+
+Q: What is MD Nexa?
+A: MD Nexa is an independent software studio. It makes free browser games, four free Android apps on Google Play, and source kits sold on Gumroad.
+
+Q: What can I play for free?
+A: 70 browser games in the MD Nexa Arcade and four Android apps. The browser games need no install and no account.
+
+Q: Can I buy the source code of the games?
+A: Yes. Game source files, bundles and launch kits are sold on Gumroad from $3 as one-time purchases, with a commercial licence and a 30-day refund.
+
+Q: Do the games or apps need an account?
+A: No. There are no accounts, no subscriptions and no cloud sync. Scores and records stay on the device.
+
+Q: Do the games work on a phone, and offline?
+A: Yes. The arcade games run in phone and desktop browsers, and the 43 games on the offline page keep working without internet after the first visit.
+
+Q: How do I contact MD Nexa?
+A: Email mdnexa9@gmail.com or WhatsApp +39 376 144 3811. More on the contact page: https://mdnexa.online/contact/
+
+
+More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online/#quick-answers · https://mdnexa.online/store/ (Straight answers) · https://mdnexa.online/products/#quick-answers
 
 ## Other languages
 
-- Italian: https://mdnexa.online/it/ · privacy https://mdnexa.online/it/privacy/
-- German: https://mdnexa.online/de/ · Spanish: https://mdnexa.online/es/ · French: https://mdnexa.online/fr/
-
-## New guides (December 2026)
-
-- [Work hours calculator](https://mdnexa.online/en/work-hours-calculator/): start, end and unpaid break to decimal hours, overtime and pay, in the browser.
-- [Freelance invoice](https://mdnexa.online/en/freelance-invoice/): the ten fields a client cannot dispute and how to send it.
-- [حاسبة الأجر الإضافي](https://mdnexa.online/hasab-al-ajr-al-idafi/): overtime pay calculator in Arabic.
-- [Busta paga](https://mdnexa.online/it/busta-paga/): how to read an Italian payslip, in plain words.
-- [Timesheet template](https://mdnexa.online/en/timesheet-template/) · [Hours worked in Excel](https://mdnexa.online/en/hours-worked-in-excel/) · [نموذج سجل ساعات العمل](https://mdnexa.online/namadhaj-saat-al-amal/) · [ساعات العمل في Excel](https://mdnexa.online/hasab-saat-al-amal-excel/) · [Modello ore lavorate](https://mdnexa.online/it/modello-ore-lavorate/)
-- French: [Heures travaillées](https://mdnexa.online/fr/heures-travaillees/) · German: [Arbeitsstunden berechnen](https://mdnexa.online/de/arbeitsstunden-berechnen/) · Spanish: [Horas trabajadas](https://mdnexa.online/es/horas-trabajadas/)
+- Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/
+- Arabic arcade: https://mdnexa.online/ar/play/ · Arabic store: https://mdnexa.online/ar/store/
+- Work-hours guides in English, Spanish, French and German: https://mdnexa.online/en/work-hours/ · https://mdnexa.online/es/ · https://mdnexa.online/fr/ · https://mdnexa.online/de/
 
 ## Reference
 
-- [Full text for assistants](https://mdnexa.online/llms-full.txt) · [Sitemap](https://mdnexa.online/sitemap.xml) · [Feed](https://mdnexa.online/feed.xml)
+- [llms-full.txt](https://mdnexa.online/llms-full.txt): full reference (all games, products, prices and answers)
+- [sitemap.md](https://mdnexa.online/sitemap.md): every page as Markdown links
+- [sitemap.xml](https://mdnexa.online/sitemap.xml): XML sitemap
+- [games.json](https://mdnexa.online/play/games.json): the 70 games with title, category, blurb, score, author and licence
+- [most-played.json](https://mdnexa.online/play/most-played.json): weekly game opens
+- Markdown copies of pages: add index.md to any page folder, e.g. https://mdnexa.online/play/echo/index.md
 
 ## Contact
 
-- WhatsApp: +39 376 144 3811
-- Email: mdnexa9@gmail.com
-- Developer page: https://play.google.com/store/apps/developer?id=MD+Nexa
+MD Nexa · email mdnexa9@gmail.com · WhatsApp +39 376 144 3811 · https://mdnexa.online/contact/
+Last updated: 2026-12-27

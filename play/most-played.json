@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-27",
+  "window": "last 7 days",
+  "source": "Google Analytics: screenPageViews of /play/<slug>/play/ (game shells opened)",
+  "games": [
+    {"slug": "echo", "opens": 33, "users": 22},
+    {"slug": "level-liar", "opens": 27, "users": 4},
+    {"slug": "echo-blocks", "opens": 23, "users": 4},
+    {"slug": "one-shot", "opens": 22, "users": 4},
+    {"slug": "baron", "opens": 15, "users": 6},
+    {"slug": "echo-cosmos", "opens": 14, "users": 5},
+    {"slug": "loop", "opens": 14, "users": 4},
+    {"slug": "rubber-grab", "opens": 14, "users": 7},
+    {"slug": "md-darkflow", "opens": 11, "users": 6},
+    {"slug": "bolt-master", "opens": 8, "users": 3}
+  ]
+}
