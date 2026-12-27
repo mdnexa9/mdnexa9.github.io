@@ -1,0 +1,24 @@
+name: publish-site8-20261227
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download bundle
+        run: |
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnx-20261227c/publish.tgz"
+          echo "0724e7a969f205cf6d7f4eff952142b285e2bc148f9441b2d95a76a02716fb24  publish.tgz" | sha256sum -c -
+      - name: Apply
+        run: |
+          tar -xzf publish.tgz
+          rm publish.tgz
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "Add best, daily and four like pages; tidy arcade links; tune HexGL copy"
+          git push origin HEAD:main
