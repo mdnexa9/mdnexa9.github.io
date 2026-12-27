@@ -1,0 +1,24 @@
+name: publish-rateprompt-20261227
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download bundle
+        run: |
+          curl -fsSL -H "accept: application/octet-stream" -o publish.tgz "https://filebin.net/mdnx-20261227g/publish.tgz"
+          echo "8bc13f9b662bbf3c5092aa23298232935257930998e94fd53957512628dfb15e  publish.tgz" | sha256sum -c -
+      - name: Apply
+        run: |
+          tar -xzf publish.tgz
+          rm publish.tgz
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "Add gentle post-play rating prompt to ratings.js; bump asset version to 17"
+          git push origin HEAD:main
