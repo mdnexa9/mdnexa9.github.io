@@ -1,0 +1,30 @@
+name: Publish Italian pay guides
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch archive
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/itguides.tgz "https://filebin.net/mdnx-itguides-20261227a/mdnx-itguides-20261227.tgz"
+          echo "fd6dcabaddabe3a7b46d7534f7bb57b53726a863600d95c537b02251a4369ed5  /tmp/itguides.tgz" | sha256sum -c -
+          tar -xzf /tmp/itguides.tgz -C .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "Add three Italian pay guides (badanti, festivi, lavoro a chiamata) and link games"
+          git push
