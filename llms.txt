@@ -64,7 +64,6 @@ Main files:
 More game source files ($7–$19 each) and two bundles:
 
 - **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/ · https://nexa1.gumroad.com/l/arcade-bundle
-- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/ · https://nexa1.gumroad.com/l/closed-test-kit
 - **ECHO** — $19 — https://mdnexa.online/products/echo/ · https://nexa1.gumroad.com/l/echo
 - **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/ · https://nexa1.gumroad.com/l/echo-blocks
 - **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/ · https://nexa1.gumroad.com/l/echo-cosmos
@@ -73,9 +72,7 @@ More game source files ($7–$19 each) and two bundles:
 - **Flip Rush** — $7 — https://mdnexa.online/products/flip-rush/ · https://nexa1.gumroad.com/l/flip-rush
 - **Ink Road** — $7 — https://mdnexa.online/products/ink-road/ · https://nexa1.gumroad.com/l/ink-road
 - **Level Liar** — $7 — https://mdnexa.online/products/level-liar/ · https://nexa1.gumroad.com/l/level-liar
-- **Loop** — $7 — https://mdnexa.online/products/loop/ · https://nexa1.gumroad.com/l/loop
 - **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · https://nexa1.gumroad.com/l/merge-lab
-- **One Shot** — $7 — https://mdnexa.online/products/one-shot/ · https://nexa1.gumroad.com/l/one-shot
 - **Rubber Grab** — $7 — https://mdnexa.online/products/rubber-grab/ · https://nexa1.gumroad.com/l/rubber-grab
 - **Tiny Planet** — $7 — https://mdnexa.online/products/tiny-planet/ · https://nexa1.gumroad.com/l/tiny-planet
 
@@ -129,7 +126,7 @@ More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online
 
 ## Other languages
 
-- Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/
+- Italian guides on daily pay, hourly pay, payslips and time records: https://mdnexa.online/it/ · new: https://mdnexa.online/it/paga-giornaliera/ · https://mdnexa.online/it/paga-giornaliera-badanti-colf/ · https://mdnexa.online/it/paga-giornaliera-festivi-domeniche/ · https://mdnexa.online/it/lavoro-a-chiamata-paga-giornaliera/
 - Arabic arcade: https://mdnexa.online/ar/play/ · Arabic store: https://mdnexa.online/ar/store/
 - Work-hours guides in English, Spanish, French and German: https://mdnexa.online/en/work-hours/ · https://mdnexa.online/es/ · https://mdnexa.online/fr/ · https://mdnexa.online/de/
 
