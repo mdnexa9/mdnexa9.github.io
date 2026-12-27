@@ -7,6 +7,27 @@
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
             <item>
+      <title>Freedoom: the free Doom game you can play in a browser</title>
+      <link>https://mdnexa.online/articles/freedoom-free-doom-game/</link>
+      <guid>https://mdnexa.online/articles/freedoom-free-doom-game/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Freedoom is a free, open-licence Doom: new levels, monsters, weapons and sounds that run in a real Doom engine. What it is, how it plays and how to start.</description>
+    </item>
+    <item>
+      <title>shapez: the open-source factory game you can play free</title>
+      <link>https://mdnexa.online/articles/shapez-factory-game-guide/</link>
+      <guid>https://mdnexa.online/articles/shapez-factory-game-guide/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>shapez is a factory game with no enemies and no timer: extract shapes, cut, rotate, paint, stack and deliver them to the hub. How it works and how to start.</description>
+    </item>
+    <item>
+      <title>SkiFree: the 1991 ski game and the yeti at 2,000 m</title>
+      <link>https://mdnexa.online/articles/skifree-yeti-ski-game/</link>
+      <guid>https://mdnexa.online/articles/skifree-yeti-ski-game/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>SkiFree is the 1991 Windows ski game: slalom, tree slalom, freestyle, a looping hill and the yeti that chases you at 2,000 m. Free alternatives inside.</description>
+    </item>
+            <item>
       <title>Neon Runner: a rooftop endless runner in one tap</title>
       <link>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</link>
       <guid>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</guid>
