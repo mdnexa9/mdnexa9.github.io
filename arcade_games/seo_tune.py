@@ -20,8 +20,8 @@ applies it again, so nothing is lost on the next build.
 # slug -> (title, description) for English landing pages.
 EN = {
     "hole-city": (
-        "Hole City — Swallow the City in 3 Minutes, Free | MD Nexa",
-        "Play Hole City free: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
+        "Hole City — Play Free Online, Swallow the Whole City | MD Nexa",
+        "Play Hole City free in your browser: you are a hole in the street with three minutes to swallow people, cars and buildings. Grow wide, clear the block, no download."),
     "neon-runner": (
         "Neon Runner — Play Free Endless Runner Game Online | MD Nexa",
         "Play Neon Runner free: a one-tap rooftop run over a neon city. Double jump, dodge spikes and drones, and beat your distance record. No download."),
@@ -29,10 +29,10 @@ EN = {
         "Vellum — Play a Free Deck-Building Card Game | MD Nexa",
         "Play Vellum free in your browser: nine card duels against ink creatures, three energy a turn and a new card after every win. No download."),
     "hexapipes": (
-        "Pipeworks 3D (Hexapipes) — Free 3D Pipe Puzzle | MD Nexa",
-        "Play Pipeworks 3D (Hexapipes) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
+        "Hexapipes — Play Free 3D Pipe Puzzle Online | MD Nexa",
+        "Play Hexapipes (Pipeworks 3D) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
     "sky-isles": (
-        "Sky Isles — Play Free 3D Floating Islands Game | MD Nexa",
+        "Sky Isles — Play Free 3D Floating Islands Game Online | MD Nexa",
         "Explore nine pastel 3D islands above the clouds in Sky Isles, a free open-source browser game. Cross rope bridges, find hidden jumps, no download."),
     "kiosk": (
         "Kiosk — Play a Free Shop Tycoon Game Online | MD Nexa",

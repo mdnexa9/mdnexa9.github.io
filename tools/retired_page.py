@@ -176,6 +176,23 @@ DEFAULT_INTRO = (
     "هذه ألعاب مجانية من الأركيد قريبة منها — جرّب واحدة بدلاً منها:",
 )
 
+# Hand-written search titles for the few retired pages that Google shows.
+# {name} and {names} are filled in, like the default titles in TEXT.
+HEAD = {
+    "dino-run": {
+        "en": ("Dino Run Offline — Play Free Dino Runner Games in Your Browser | MD Nexa",
+               "Dino Run has left MD Nexa Arcade. Play free dino runner and endless runner games instead: {names}. No download, no account."),
+        "ar": ("Dino Run أوفلاين — العب ألعاب جري الديناصور المجانية في متصفحك | MD Nexa",
+               "Dino Run لم تعد في أركيد MD Nexa. العب الآن ألعاب جري الديناصور وألعاب الجري اللانهائية بدلاً منها: {names}. بدون تحميل وبدون حساب."),
+    },
+    "skifree": {
+        "en": ("SkiFree — Play Free Ski Games and Outrun the Yeti | MD Nexa",
+               "SkiFree has left MD Nexa Arcade. Play free racing games instead: {names}. No download, no account."),
+        "ar": ("SkiFree — العب ألعاب تزلج وسباق مجانية وانجُ من وحش الثلج | MD Nexa",
+               "SkiFree لم تعد في أركيد MD Nexa. العب الآن ألعاب سباق مجانية بدلاً منها: {names}. بدون تحميل وبدون حساب."),
+    },
+}
+
 TEXT = {
     "en": {
         "lang": ' lang="en"',
@@ -458,6 +475,10 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         desc = t["desc"].format(name=name, names=", ".join(names))
     if len(name) > 18:
         title = t["title_short"].format(name=name)
+    head = HEAD.get(slug, {}).get(lang)
+    if head:
+        title = head[0].format(name=name, names=", ".join(names))
+        desc = head[1].format(name=name, names=", ".join(names))
     indexable = slug in INDEXABLE
     if indexable:
         self_url = BASE + ("/ar/play/" if lang == "ar" else "/play/") + slug + "/"
