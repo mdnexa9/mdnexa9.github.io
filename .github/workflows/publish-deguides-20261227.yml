@@ -1,0 +1,24 @@
+name: publish-deguides-20261227
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and unpack
+        run: |
+          curl -fsSL -o /tmp/pkg.tgz https://filebin.net/mdnx-deguides-20261227a/mdnx-deguides-20261227.tgz
+          echo "13f2ec5b08e49f4e7f7f7edddd0ce95b4fe1cbfcecce01d18d170b147221d188  /tmp/pkg.tgz" | sha256sum -c -
+          tar -xzf /tmp/pkg.tgz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          git commit -m "Add three German work-and-pay guides" || echo "nothing to commit"
+          git push
