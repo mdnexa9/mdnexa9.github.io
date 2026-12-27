@@ -19,6 +19,7 @@ TARGETS = [
     "products/nexa-dodge/index.html",
     "products/play-launch-kit/index.html",
     "products/play-rejections/index.html",
+    "products/closed-test-kit/index.html",
     "ar/store/index.html",
     "ar/products/nexa-dodge/index.html",
     "ar/play-launch-kit/index.html",
