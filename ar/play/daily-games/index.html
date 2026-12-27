@@ -99,6 +99,7 @@ td:not(:first-child):before{content:attr(data-l);color:#8b96b4;font-size:11px;le
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"ألعاب مجانية","item":"https://mdnexa.online/ar/play/"},{"@type":"ListItem","position":3,"name":"ألعاب يومية","item":"https://mdnexa.online/ar/play/daily-games/"}]}</script>
 <script src="/play/api.js"></script>
 <script src="/assets/track.js" defer></script>
+<link rel="alternate" type="text/markdown" href="https://mdnexa.online/ar/play/daily-games/index.md">
 </head><body class="arcade arcade-genre">
 <main class="wrap">
 <div class="top"><a class="brand" href="/ar/play/" title="MD Nexa Arcade"><img class="blogo" src="/assets/logo-badge.svg" alt="" width="26" height="26">MD Nexa</a>
@@ -113,6 +114,7 @@ td:not(:first-child):before{content:attr(data-l);color:#8b96b4;font-size:11px;le
 <p class="eyebrow"><i></i>ألعاب مجانية في المتصفح</p>
 <h1>ألعاب يومية في المتصفح</h1>
 <p class="lead">سبب جديد للعودة كل يوم: لعبة تُختار حسب تاريخ اليوم، وتحدي المعلومات نفسه لكل لاعب، ولغز كلمات لخمس دقائق.</p>
+<button type="button" data-install-arcade hidden style="margin-top:16px;font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03);cursor:pointer">ثبّت الأركيد</button>
 </header>
 
 <h2>لعبة اليوم</h2>
@@ -146,5 +148,6 @@ a.appendChild(img);a.appendChild(t);el.innerHTML='';el.appendChild(a);
 }).catch(function(){});
 })();
 </script>
+<script src="/play/arcade-pwa.js?v=16" defer></script>
 </body>
 </html>

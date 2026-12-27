@@ -56,8 +56,8 @@ EN = {
         "Sunforge (Sun Forge) — Play Free Action RPG Game | MD Nexa",
         "Play Sunforge (Sun Forge) free: pick a class, explore a new dungeon each run and fight elite packs and bosses. Open-source action RPG, no download."),
     "loststorm": (
-        "The Lost Storm — Free Action RPG, Play in Your Browser | MD Nexa",
-        "Play The Lost Storm free: click to move, fight through a storm-swept world, spend skill points and follow the story. No install, no account."),
+        "The Lost Storm — Free 3D Action RPG, Play in Browser | MD Nexa",
+        "Play The Lost Storm free in your browser: a 3D isometric action RPG. Click to move and fight, spend skill points and follow the story. No download, no account."),
     "shapez": (
         "shapez — Play the Free Open-Source Factory Automation Game Online | MD Nexa",
         "Play shapez free: mine shapes, cut, rotate, colour and merge them on conveyor belts until the hub gets what it asks for. No timer, no download."),
@@ -150,8 +150,8 @@ AR = {
         "صن فورج (Sun Forge) — العب لعبة أدوار أكشن مجانًا أونلاين | MD Nexa",
         "العب صن فورج مجانًا: اختر صنفك، انزل في أعماق جديدة كل محاولة، وواجه جماعات النخبة والزعماء. لعبة أدوار أكشن مفتوحة المصدر في المتصفح."),
     "loststorm": (
-        "العاصفة التائهة — العب لعبة أدوار أكشن مجانًا أونلاين | MD Nexa",
-        "العب العاصفة التائهة مجانًا: انقر للحركة والقتال، وزّع نقاط المهارات، واتبع القصة عبر عالم اجتاحته العاصفة. بدون تحميل أو حساب."),
+        "العاصفة التائهة — لعبة أدوار أكشن ثلاثية الأبعاد مجانًا في المتصفح | MD Nexa",
+        "العب العاصفة التائهة مجانًا في المتصفح: لعبة أدوار أكشن ثلاثية الأبعاد بمنظور مائل. انقر للحركة والقتال، ووزّع نقاط المهارات، واتبع القصة. بدون تحميل أو حساب."),
     "shapez": (
         "شايبز shapez — العب لعبة المصانع مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب شايبز مجانًا: استخرج الأشكال واقطعها وأدرها ولوّنها ودمجها على السيور حتى يصل الشكل المطلوب. لعبة مصانع مفتوحة المصدر بدون تحميل."),

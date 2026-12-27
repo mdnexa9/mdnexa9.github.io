@@ -21,6 +21,11 @@
  *   <div data-rate="mdnexa-site" data-site="1"></div>    site rating, no editorial score
  *   <div data-scores="dodge" data-limit="10"></div>      shared top runs
  *   <div data-submit-score="dodge" data-over="#ov" data-score-src="#ovScore"></div>
+ *
+ * Gentle rating prompt: on a game play page, after about a minute of real play
+ * (and only when the visitor has not rated this game yet), a small card in the
+ * corner asks for 1-5 stars. No overlay, no sound, no ads. "Not now" hides it
+ * for 30 days; an ignored card hides for 14 days; at most one card per day.
  */
 (function () {
   'use strict';
@@ -47,7 +52,9 @@
     emptyBoard: 'لا أحد نشر نتيجة بعد — كن أول اسم على اللوحة.',
     sharedBoard: 'لوحة مشتركة — كل اللاعبين على MD Nexa، وتتحدث مباشرة.',
     localBoard: 'دون اتصال: نعرض النتائج المحفوظة على هذا الجهاز.',
-    loading: 'جارٍ تحميل اللوحة…', boardName: 'اسم لوحة الصدارة'
+    loading: 'جارٍ تحميل اللوحة…', boardName: 'اسم لوحة الصدارة',
+    rpTitle: 'هل تستمتع باللعبة؟', rpAria: 'قيّم هذه اللعبة', rpNo: 'ليس الآن', rpClose: 'إغلاق',
+    rpThanks: 'شكرًا — وصل تقييمك!', rpThanksLocal: 'حُفظ على جهازك؛ يُنشر عند عودة الاتصال.'
   } : {
     editor: 'MD Nexa', players: 'Players', noneYet: 'No player ratings yet',
     noRatings: 'No ratings yet', yours: 'Your rating', rateThis: 'Rate',
@@ -63,7 +70,9 @@
     emptyBoard: 'Nobody has posted a run yet — be the first on the board.',
     sharedBoard: 'Shared board — every player on MD Nexa, updated live.',
     localBoard: 'Offline: showing the runs saved on this device.',
-    loading: 'Loading the board…', boardName: 'Name for the leaderboard'
+    loading: 'Loading the board…', boardName: 'Name for the leaderboard',
+    rpTitle: 'Enjoying this game?', rpAria: 'Rate this game', rpNo: 'Not now', rpClose: 'Close',
+    rpThanks: 'Thanks — your rating is in!', rpThanksLocal: 'Saved on this device; it posts when you are online.'
   };
 
   function ls(k, v) {
@@ -326,7 +335,22 @@
     '.post{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}',
     '.post input{background:#0a0d18;border:1px solid #1b2236;color:#eef1f9;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;width:9.5rem}',
     '.post button{font:inherit;font-size:13px;font-weight:650;border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(96deg,#4ed5ff,#7b8cf8 55%,#9e6df7);color:#08101f;cursor:pointer}',
-    '.post .msg{font-size:12.5px;color:#8ef0c0}.post .msg.err{color:#ff9bab}'
+    '.post .msg{font-size:12.5px;color:#8ef0c0}.post .msg.err{color:#ff9bab}',
+    '.rp{position:fixed;inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;box-sizing:border-box;max-width:min(270px,calc(100vw - 24px));padding:11px 32px 9px 14px;border-radius:14px;background:#12102a;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.5);color:#e9ecff;font-family:inherit;font-size:13px;line-height:1.4;text-align:start;animation:rpIn .25s ease-out}',
+    '@keyframes rpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+    '@media (prefers-reduced-motion:reduce){.rp{animation:none}}',
+    '.rp-t{font-weight:700;font-size:13px;padding-inline-end:4px}',
+    '.rp-x{position:absolute;top:4px;inset-inline-end:5px;background:none;border:0;color:#8791ad;font-family:inherit;font-size:20px;line-height:1;padding:3px 6px;cursor:pointer;border-radius:8px}',
+    '.rp-x:hover,.rp-x:focus-visible{color:#fff}',
+    '.rp-x:focus-visible,.rp-b:focus-visible,.rp-no:focus-visible{outline:2px solid #5fe3ff;outline-offset:2px}',
+    '.rp-s{display:flex;gap:2px;margin:3px 0 1px}',
+    '.rp-b{background:none;border:0;padding:0 2px;margin:0;cursor:pointer;color:#3d4560;font-family:inherit;font-size:25px;line-height:1.15;transition:color .12s,transform .12s}',
+    '.rp-b.on,.rp-b:hover,.rp-b:focus-visible{color:#ffd166;transform:scale(1.12)}',
+    '.rp-b:disabled{cursor:default}',
+    '.rp-n{font-size:11.5px;color:#8791ad;min-height:16px}',
+    '.rp-no{background:none;border:0;padding:0;color:#8791ad;font-family:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer}',
+    '.rp-no:hover{color:#e9ecff}',
+    '.rp-thanks .rp-t{color:#ffd166}'
   ].join('\n');
 
   function el(tag, cls, text) {
@@ -517,6 +541,144 @@
     });
   }
 
+  /* -------------------------------------------------------- rating prompt */
+  var RP_PLAY_MS = 60000;          // visible play time before asking
+  var RP_HIDE_MS = 25000;          // remove the card when it is ignored
+  var RP_SNOOZE_DISMISS = 30 * 864e5;
+  var RP_SNOOZE_IGNORE = 14 * 864e5;
+  var RP_GLOBAL_GAP = 20 * 3600e3; // at most one prompt per day per device
+
+  function rpTarget() {
+    if (window.top !== window.self) return null;
+    var m = /^\/(?:ar\/)?play\/([a-z0-9-]+)\/play\/?$/.exec(location.pathname);
+    if (m) return m[1];
+    // Landing pages of games that play in the page itself (canvas or iframe).
+    var box = document.querySelector('[data-rate]');
+    var slug = box && box.getAttribute('data-rate');
+    if (!slug || slug === 'mdnexa-site') return null;
+    if (!document.querySelector('canvas, iframe')) return null;
+    return slug;
+  }
+  function rpAllowed(slug) {
+    if (mine(slug)) return false;
+    var now = Date.now();
+    var last = parseInt(ls('mdn:rp:last') || '0', 10) || 0;
+    if (last && now - last < RP_GLOBAL_GAP) return false;
+    var rec = null;
+    try { rec = JSON.parse(ls('mdn:rp:' + slug) || 'null'); } catch (e) {}
+    if (rec && rec.t) {
+      var wait = rec.d ? RP_SNOOZE_DISMISS : RP_SNOOZE_IGNORE;
+      if (now - rec.t < wait) return false;
+    }
+    return true;
+  }
+  function rpMark(slug, dismissed) {
+    try { ls('mdn:rp:' + slug, JSON.stringify({ t: Date.now(), d: dismissed ? 1 : 0 })); } catch (e) {}
+  }
+  function rpEvent(name, slug) {
+    try {
+      if (window.MDNAnalytics && window.MDNAnalytics.event) window.MDNAnalytics.event(name, { slug: slug });
+    } catch (e) {}
+  }
+
+  function initRatePrompt() {
+    var slug = null;
+    try { slug = rpTarget(); } catch (e) {}
+    if (!slug || !rpAllowed(slug)) return;
+    var visible = 0, lastTick = 0, signal = false, done = false;
+    function engage() { signal = true; }
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, engage, { passive: true, capture: true });
+    });
+    // A click into the game iframe blurs this window: that means play started.
+    window.addEventListener('blur', function () {
+      if (document.visibilityState === 'visible') engage();
+    });
+    var timer = setInterval(function () {
+      var now = Date.now();
+      if (document.visibilityState === 'visible') {
+        if (lastTick) visible += Math.min(now - lastTick, 2000);
+        lastTick = now;
+      } else { lastTick = 0; }
+      if (!done && signal && visible >= RP_PLAY_MS) { done = true; clearInterval(timer); showPrompt(); }
+      else if (!done && !signal && visible >= 240000) { done = true; clearInterval(timer); }
+    }, 1000);
+
+    function showPrompt() {
+      if (!rpAllowed(slug)) return;
+      ls('mdn:rp:last', String(Date.now()));
+      rpMark(slug, false);
+      rpEvent('rate_prompt_shown', slug);
+      var card = el('aside', 'rp');
+      card.setAttribute('role', 'complementary');
+      card.setAttribute('aria-label', S.rpAria);
+      var x = el('button', 'rp-x', '\u00d7');
+      x.type = 'button'; x.setAttribute('aria-label', S.rpClose);
+      var title = el('div', 'rp-t', S.rpTitle);
+      var row = el('div', 'rp-s');
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', S.rpAria);
+      var note = el('div', 'rp-n');
+      var no = el('button', 'rp-no', S.rpNo);
+      no.type = 'button';
+      note.appendChild(no);
+      var stars = [];
+      function paint(n) {
+        stars.forEach(function (b) {
+          b.classList.toggle('on', n > 0 && +b.getAttribute('data-v') <= n);
+        });
+      }
+      function close() {
+        clearTimeout(hideT);
+        if (card.parentNode) card.parentNode.removeChild(card);
+      }
+      function dismiss() {
+        rpMark(slug, true);
+        rpEvent('rate_prompt_dismissed', slug);
+        close();
+      }
+      function vote(n) {
+        paint(n);
+        stars.forEach(function (b) { b.disabled = true; });
+        note.textContent = S.saving;
+        postRate(slug, n).then(function (r) {
+          card.classList.add('rp-thanks');
+          row.style.display = 'none';
+          title.textContent = r.shared ? S.rpThanks : S.rpThanksLocal;
+          if (no.parentNode) no.parentNode.removeChild(no);
+          try {
+            if (window.MDNAnalytics && window.MDNAnalytics.event) {
+              window.MDNAnalytics.event('game_rate', { slug: slug, stars: n, shared: r.shared, prompt: 1 });
+            }
+          } catch (e) {}
+          clearTimeout(hideT);
+          setTimeout(close, r.shared ? 2400 : 4500);
+        });
+      }
+      for (var i = 1; i <= 5; i++) {
+        (function (n) {
+          var b = el('button', 'rp-b', '\u2605');
+          b.type = 'button';
+          b.setAttribute('data-v', String(n));
+          b.setAttribute('aria-label', S.rateAria.replace('{n}', n));
+          b.addEventListener('mouseenter', function () { paint(n); });
+          b.addEventListener('mouseleave', function () { paint(0); });
+          b.addEventListener('click', function () { vote(n); });
+          row.appendChild(b);
+          stars.push(b);
+        })(i);
+      }
+      x.addEventListener('click', dismiss);
+      no.addEventListener('click', dismiss);
+      card.appendChild(x);
+      card.appendChild(title);
+      card.appendChild(row);
+      card.appendChild(note);
+      document.body.appendChild(card);
+      var hideT = setTimeout(close, RP_HIDE_MS);
+    }
+  }
+
   /* ------------------------------------------------------------- averages */
   function boxes() { return [].slice.call(document.querySelectorAll('[data-rate]:not([data-sitedup])')); }
   function loadAvg() {
@@ -552,6 +714,7 @@
     [].forEach.call(document.querySelectorAll('[data-submit-score]'), buildSubmit);
     loadAvg();
     flushPending();
+    try { initRatePrompt(); } catch (e) {}
   }
   window.addEventListener('online', function () { flushPending(); });
 

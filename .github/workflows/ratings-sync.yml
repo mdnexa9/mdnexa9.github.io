@@ -1,0 +1,35 @@
+name: Sync game ratings
+
+# Runs once a day. Adds AggregateRating (stars) to the VideoGame JSON-LD of a
+# game page when the game has 5 or more real player votes, updates the numbers
+# when more votes arrive, and removes it when a game drops below 5 votes.
+# The rule lives in tools/sync_ratings.py (threshold: RATINGS_MIN_VOTES, default 5).
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update AggregateRating in game pages
+        run: python3 tools/sync_ratings.py
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then
+            echo "No rating changes."
+            exit 0
+          fi
+          git config user.name "mdnexa-bot"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add play ar/play
+          git commit -m "Auto: sync AggregateRating with player votes"
+          git push origin HEAD:main

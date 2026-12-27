@@ -185,6 +185,12 @@ HEAD = {
         "ar": ("Dino Run أوفلاين — العب ألعاب جري الديناصور المجانية في متصفحك | MD Nexa",
                "Dino Run لم تعد في أركيد MD Nexa. العب الآن ألعاب جري الديناصور وألعاب الجري اللانهائية بدلاً منها: {names}. بدون تحميل وبدون حساب."),
     },
+    "slay-the-web": {
+        "en": ("Slay the Web retired: 3 free browser RPGs to play instead | MD Nexa",
+               "Slay the Web has left MD Nexa Arcade. Play free RPGs like it in your browser instead: {names}. No download, no account."),
+        "ar": ("Slay the Web أُزيلت؟ 3 ألعاب تقمص أدوار مجانية بديلة في المتصفح | MD Nexa",
+               "Slay the Web لم تعد في أركيد MD Nexa. العب بدلها ألعاب تقمص أدوار مجانية في متصفحك: {names}. بدون تحميل وبدون حساب."),
+    },
     "skifree": {
         "en": ("SkiFree — Play Free Ski Games and Outrun the Yeti | MD Nexa",
                "SkiFree has left MD Nexa Arcade. Play free racing games instead: {names}. No download, no account."),
@@ -210,10 +216,6 @@ TEXT = {
         "canon": "https://mdnexa.online/play/",
         "guide_title": "About {name}",
         "faq_title": "Questions",
-        "article": {
-            "dino-run": ("/articles/dino-run-chrome-dinosaur-game/", "Dino Run: the Chrome dinosaur game and three free runners"),
-            "skifree": ("/articles/skifree-yeti-ski-game/", "SkiFree: the 1991 ski game and the yeti at 2,000 m"),
-        },
         "play": "/play/",
         "home_url": "/",
         "prefix": "/play/",
@@ -498,9 +500,6 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         guide_html = ['<div class="guide"><h2>%s</h2>' % esc(t["guide_title"].format(name=name))]
         for para in GUIDE.get(slug, {}).get(lang, []):
             guide_html.append('<p>%s</p>' % esc(para))
-        art = t.get("article", {}).get(slug)
-        if art:
-            guide_html.append('<p>Read the notes: <a href="%s">%s</a>.</p>' % (art[0], esc(art[1])))
         faqs = [(q.format(name=name), a.format(name=name)) for q, a in FAQ[lang]]
         guide_html.append('<h2>%s</h2>' % esc(t["faq_title"]))
         for q, a in faqs:

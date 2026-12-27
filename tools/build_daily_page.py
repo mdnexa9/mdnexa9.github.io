@@ -31,6 +31,7 @@ T = {
         kw="daily games, game of the day, daily trivia, word game, free browser games, MD Nexa",
         word="daily browser games",
         h1="Daily browser games",
+        install="Install arcade",
         lead="One new reason to come back each day: a game picked for today's date, the same trivia run for every player, and a word puzzle for a five-minute break.",
         h_today="Today's pick",
         today_note="A different game from the arcade is chosen for every date. Come back tomorrow for the next one.",
@@ -57,6 +58,7 @@ T = {
         kw="ألعاب يومية, لعبة اليوم, تحدي يومي, ألعاب كلمات, ألعاب مجانية في المتصفح, MD Nexa",
         word="ألعاب يومية",
         h1="ألعاب يومية في المتصفح",
+        install="ثبّت الأركيد",
         lead="سبب جديد للعودة كل يوم: لعبة تُختار حسب تاريخ اليوم، وتحدي المعلومات نفسه لكل لاعب، ولغز كلمات لخمس دقائق.",
         h_today="لعبة اليوم",
         today_note="تُختار لعبة مختلفة من الأركيد لكل تاريخ. عُد غدًا للعبة التالية.",
@@ -145,6 +147,7 @@ def page(lang, rows_by_slug, ar_names):
 <p class="eyebrow"><i></i>{kicker}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
+<button type="button" data-install-arcade hidden style="margin-top:16px;font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#e6ebfa;background:rgba(255,255,255,.03);cursor:pointer">{install}</button>
 </header>
 
 <h2>{h_today}</h2>
@@ -164,12 +167,13 @@ def page(lang, rows_by_slug, ar_names):
 <footer><a href="/">{home}</a> · <a href="{arcade}">{arcade_label}</a> · {cross}</footer>
 </main>
 @@JS@@
+<script src="/play/arcade-pwa.js?v=16" defer></script>
 </body>
 </html>"""
     res = body.format(
         arcade=arcade, arcade_label=esc(ui["arcade_label"]), offline_url=ui["offline_url"],
         offline=esc(ui["offline"]), cross=cross, word=esc(t["word"]), kicker=esc(ui["kicker"]),
-        h1=esc(t["h1"]), lead=esc(t["lead"]), h_today=esc(t["h_today"]),
+        h1=esc(t["h1"]), install=esc(t["install"]), lead=esc(t["lead"]), h_today=esc(t["h_today"]),
         today_note=esc(t["today_note"]), today_link=esc(t["today_link"]),
         h_daily=esc(t["h_daily"]), cards=cards, h_faq=esc(t["h_faq"]), faq_html=faq_html,
         card_note=esc(ui["card_note"]), h_more=esc(ui["h_more"]),

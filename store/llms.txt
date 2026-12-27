@@ -1,0 +1,97 @@
+# MD Nexa — store guide: files, prices and checkout
+
+> Everything MD Nexa sells, with prices read from the product pages on 2026-12-27. One-time payment on Gumroad, no subscription, commercial licence with kits, 30-day refund. Store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/ · Products page: https://mdnexa.online/products/
+
+## Free apps on Google Play
+
+- **MD Work** — free — https://mdnexa.online/md-work/ · Arabic: https://mdnexa.online/ar/md-work/ · Google Play: https://play.google.com/store/apps/details?id=app.mdwork.notebook
+  A day-rate notebook for Android: full days, half days and days off, earnings and expenses, daily and monthly reports, a quick note, a timer and a checklist. Free, no account, records stay on the device.
+- **MD Corpses** — free — https://mdnexa.online/md-corpses/ · Arabic: https://mdnexa.online/ar/md-corpses/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.corpses
+  A one-finger climbing game: 12 chapters, an endless mode and 21 languages including Arabic. Free.
+- **MD Bolt Master** — free — https://mdnexa.online/md-boltmaster/ · Arabic: https://mdnexa.online/ar/md-boltmaster/ · Google Play: https://play.google.com/store/apps/details?id=com.mdnexa.boltmaster
+  A colour-sorting bolt puzzle: 100+ graded boards, a daily board, 14 languages, plays offline. Free.
+- **MD Darkflow** — free — https://mdnexa.online/md-darkflow/ · Arabic: https://mdnexa.online/ar/md-darkflow/
+  A neon arrow-clearing puzzle: 100 levels, three hearts, a daily hint. Free.
+
+## Free browser games
+
+70 free games in the browser, no download and no account: https://mdnexa.online/play/ · catalog: https://mdnexa.online/play/llms.txt
+
+## Paid files on Gumroad (21 product pages)
+
+- **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/ · buy: https://nexa1.gumroad.com/l/arcade-bundle
+  Four new MD Nexa browser games in one bundle: Level Liar, Tiny Planet, ECHO: Survivors and ECHO: Cosmos. Four ZIP files with commercial licences, $19 instead of $30.
+- **ECHO** — $19 — https://mdnexa.online/products/echo/ · buy: https://nexa1.gumroad.com/l/echo
+  A complete first-person 3D sonar horror game in one HTML file, about 1.5 MB with Three.js inside. Commercial licence and a README naming the settings to change.
+- **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/ · buy: https://nexa1.gumroad.com/l/echo-blocks
+  ECHO: Blocks is a neon block puzzle in one HTML file, about 420 KB with its instrument samples inside: drag pieces onto an 8x8 board, clear rows and columns, chain combos that play back through the music. 80 levels, daily quests, echo pulse, hold and undo. Commercial licence for $9. Play it free first.
+- **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/ · buy: https://nexa1.gumroad.com/l/echo-cosmos
+  ECHO: Cosmos is a planet merge puzzle in a glass jar, one HTML file of about 410 KB with no engine. Commercial licence for $9. Play it free first.
+- **ECHO: Survivors** — $7 — https://mdnexa.online/products/echo-survivors/ · buy: https://nexa1.gumroad.com/l/echo-survivors
+  ECHO: Survivors is a neon survival arena in one HTML file, about 33 KB of canvas JavaScript with no engine. Commercial licence for $7. Play it free first.
+- **ECHO Universe Bundle** — $24 — https://mdnexa.online/products/echo-universe-bundle/ · buy: https://nexa1.gumroad.com/l/echo-universe-bundle
+  Three ECHO games in one bundle: ECHO, ECHO: Survivors and ECHO: Cosmos, each a single HTML file with a commercial licence. $24 instead of $35. Try all three free.
+- **Flip Rush** — $7 — https://mdnexa.online/products/flip-rush/ · buy: https://nexa1.gumroad.com/l/flip-rush
+  Flip Rush is an endless gravity-flip runner in one HTML file, about 75 KB of plain HTML and JavaScript with no engine: tap or press Space to swap floor and ceiling, dodge pink spikes, hop neon blocks, grab sparks. Four palettes, best score saved. Commercial licence for $7. Play it free first.
+- **MD Nexa Game Kit** — $39 — https://mdnexa.online/products/game-kit/ · buy: https://nexa1.gumroad.com/l/game-kit
+  Five finished browser games in plain JavaScript with a launcher, a customisation guide, a shipping guide and a commercial licence. $39 one time, instant download, 30-day refund.
+- **Ink Road** — $7 — https://mdnexa.online/products/ink-road/ · buy: https://nexa1.gumroad.com/l/ink-road
+  Ink Road is a 100-level draw-the-road physics puzzle in one HTML file, about 145 KB of plain HTML and JavaScript with no engine. You draw the ink, physics rolls the ball. Commercial licence for $7. Play it free first.
+- **MD Nexa Landing Kit** — $29 — https://mdnexa.online/products/landing-kit/ · buy: https://nexa1.gumroad.com/l/landing-kit
+  A complete product landing page in one HTML file: hero, features, pricing, FAQ and footer, in six languages with right-to-left Arabic. $29 one time, commercial licence, 30-day refund.
+- **The Launch Audit** — Free — https://mdnexa.online/products/launch-audit/ · buy: https://nexa1.gumroad.com/l/launch-audit
+  48 checks that decide whether a stranger pays you, each with the exact AI prompt that fixes it. One HTML file, works offline, no account. Free on Gumroad and itch.io.
+- **The Launch Copy Pack** — $5 — https://mdnexa.online/products/launch-copy-pack/ · buy: https://nexa1.gumroad.com/l/launch-copy-pack
+  Twelve fill-in-the-blank templates for a product launch, each with a worked example: the one-liner, the headline, the pricing blurb, the launch post, the follow-up, the refund reply. $5, one HTML file.
+- **Level Liar** — $7 — https://mdnexa.online/products/level-liar/ · buy: https://nexa1.gumroad.com/l/level-liar
+  Level Liar is a 100-room trap platformer in one HTML file, about 120 KB, plain HTML, CSS and JavaScript with no engine. Commercial licence for $7. Play it free first.
+- **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · buy: https://nexa1.gumroad.com/l/merge-lab
+  Merge Lab is a drop-and-merge physics puzzle in one HTML file, about 75 KB of plain HTML and JavaScript with no engine: drop blobs into a tilting bowl, evolve eleven tiers up to Nova, keep the pile under the line. Commercial licence for $7. Play it free first.
+- **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/ · buy: https://nexa1.gumroad.com/l/nexa-dodge
+  One finished HTML5 arcade game in two files, about 9 KB, with the commercial licence and a README naming the four lines to change.
+- **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/ · buy: https://nexa1.gumroad.com/l/play-launch-kit
+  One Android activity, one view, one local game inside the app itself: take a browser game to Google Play with no Capacitor, no Node and no server to keep alive. $19, demo playable first.
+- **The Play Rejection List** — $3 — https://mdnexa.online/products/play-rejections/ · buy: https://nexa1.gumroad.com/l/play-rejections
+  Four reasons Play review sends a WebView game back, the wording it uses, why each one hits a wrapped browser game, and the fix, plus the closed test that holds a new account back. One offline HTML file, $3.
+- **The Press Kit** — $6 — https://mdnexa.online/products/press-kit/ · buy: https://nexa1.gumroad.com/l/press-kit
+  A press kit page in one HTML file: fact sheet, three descriptions, screenshot and logo slots, English and Arabic with right-to-left. Plus a 42-item printable checklist. $6.
+- **Rubber Grab** — $7 — https://mdnexa.online/products/rubber-grab/ · buy: https://nexa1.gumroad.com/l/rubber-grab
+  Rubber Grab is a 100-room stretchy-arm physics puzzle in one HTML file, about 190 KB of plain HTML and JavaScript with no engine: drag anywhere to throw a rubber hand around walls, grab keys and switches and pull the hero past spikes. Commercial licence for $7. Play it free first.
+- **Tiny Planet** — $7 — https://mdnexa.online/products/tiny-planet/ · buy: https://nexa1.gumroad.com/l/tiny-planet
+  Tiny Planet is a 3D endless runner on a small planet, one WebGL HTML file of about 21 KB with no engine. Commercial licence for $7. Play it free first.
+- **The Trailer Kit** — $7 — https://mdnexa.online/products/trailer-kit/ · buy: https://mdnexa.online/products/trailer-kit/
+  Two zero-dependency scripts: record a running browser game to frames, then encode the 16:9 trailer and the 2:3 portrait video a portal asks for.
+
+## Free downloads (no checkout)
+
+- Play Graphics Pack, 13 templates at Google Play sizes: https://mdnexa.online/free/play-graphics/
+- Launch Audit, 48 checks and 48 AI prompts (also pay what you want on Gumroad): https://mdnexa.online/products/launch-audit/
+- Free copy templates PDF: https://mdnexa.online/downloads/launch-copy-pack-free.pdf
+- Play upload kit: https://mdnexa.online/downloads/play-upload-kit.zip
+
+## How buying works
+
+- Open the product page, press the Gumroad button, pay on Gumroad; Gumroad emails the download link. No account on mdnexa.online.
+- One-time price in USD. Code LAUNCH20 takes 20% off where the page shows it: Game Kit $39 → $31.20, Landing Kit $29 → $23.20.
+- 30-day refund on every paid kit: reply to the Gumroad receipt and the money comes back; you keep the files.
+- Commercial licence: sell the app you build as many times as you like. Do not resell the kit itself as a kit or template.
+- Files are HTML/JS and work offline; no CDN, no licence server, nothing that can be switched off remotely.
+
+## Answers
+
+Q: What can I buy from MD Nexa?
+A: Free Android apps and 70 free browser games, plus paid files on Gumroad: game source files, bundles, the Game Kit, the Landing Kit, the Play Launch Kit and smaller tools, one-time prices from $3 to $39.
+
+Q: How do I buy a file?
+A: Open its page and press the Gumroad button. Pay on Gumroad and it sends the download link by email. You do not need an account on mdnexa.online.
+
+Q: Is there a refund?
+A: Yes. Every paid kit has a 30-day refund: reply to the Gumroad receipt and the money comes back; you keep the files.
+
+Q: Can I use a kit in a commercial app?
+A: Yes. Kits include a commercial licence: sell the app you build as many times as you like. You may not resell the kit itself as a kit or template.
+
+Q: Are any files free?
+A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates download without an account. The four Android apps and all 70 browser games are free too.
+
+Last updated: 2026-12-27
