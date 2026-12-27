@@ -15,6 +15,7 @@ no longer reaches for files that are not in the repository.
 """
 import pathlib
 import shutil
+import sys
 
 RETIRED = {'q1k3', 'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree',
             'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
@@ -26,7 +27,29 @@ def apply(build):
 
 
 def enhance(build):
+    # Old links and search results still arrive at a retired game's address.
+    # tools/retired_page.py writes the page that answers them; it must be
+    # written again here, because build_all runs on every arcade change.
+    root = pathlib.Path(__file__).resolve().parent.parent
+    tools = str(root / 'tools')
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    try:
+        import retired_page
+    except Exception:  # noqa: BLE001
+        retired_page = None
     for slug in RETIRED:
+        known = (retired_page is not None
+                 and (slug in retired_page.TITLES or slug in retired_page.NAMES
+                      or slug in retired_page.CATS))
+        if known:
+            try:
+                retired_page.write(slug, 'en')
+                retired_page.write(slug, 'ar')
+                print('retired page: %s' % slug)
+                continue
+            except Exception as exc:  # noqa: BLE001
+                print('retired page failed: %s (%s)' % (slug, exc))
         folder = build.OUT / slug
         if folder.exists():
             shutil.rmtree(folder)
