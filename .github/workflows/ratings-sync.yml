@@ -1,8 +1,8 @@
 name: Sync game ratings
 
 # Runs once a day. Adds AggregateRating (stars) to the VideoGame JSON-LD of a
-game page when the game has 5 or more real player votes, updates the numbers
-when more votes arrive, and removes it when a game drops below 5 votes.
+# game page when the game has 5 or more real player votes, updates the numbers
+# when more votes arrive, and removes it when a game drops below 5 votes.
 # The rule lives in tools/sync_ratings.py (threshold: RATINGS_MIN_VOTES, default 5).
 
 on:
