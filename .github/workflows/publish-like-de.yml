@@ -1,0 +1,25 @@
+name: publish-like-de
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and verify
+        run: |
+          curl -fsSL -o /tmp/p.tgz https://filebin.net/mdnx-like-de-20261228a/mdnx-like-de-20261228.tgz
+          echo "aeae6acb6386df15642d878a56b407b0fb0d0cac52e2270e9442693d2866be9a  /tmp/p.tgz" | sha256sum -c -
+          tar -xzf /tmp/p.tgz -C .
+      - name: Commit
+        run: |
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "arcade: add games-like Kingdom Rush (EN+AR) + update CrazyGames review article"
+          git pull --rebase origin main
+          git push origin main
