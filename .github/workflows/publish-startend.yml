@@ -1,0 +1,25 @@
+name: publish-startend
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and verify
+        run: |
+          curl -fsSL -o /tmp/p.tgz https://filebin.net/mdnx-startend-20261228a/mdnx-startend-20261228.tgz
+          echo "0cbd090f01c091e1d7596dbd224ee8238ff4fcfcf56986963bc9366cb739ab6d  /tmp/p.tgz" | sha256sum -c -
+          tar -xzf /tmp/p.tgz -C .
+      - name: Commit
+        run: |
+          git config user.name "mdnexa9"
+          git config user.email "mdnexa9@users.noreply.github.com"
+          git add -A
+          git commit -m "arcade: start and end cards for own games (start, play again, best, next game)"
+          git pull --rebase origin main
+          git push origin main
