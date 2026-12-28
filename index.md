@@ -1,6 +1,6 @@
-# MD Nexa — Free Browser Games, Apps and Source Kits
+# MD Nexa — Official Site: Free Browser Games, Apps, Source Kits
 
-> MD Nexa: 70 free browser games you can play now, four free apps on Google Play, and ten browser game source kits on Gumroad. One-time prices, no account.
+> Play 70 free browser games with no install and no account, get four free Android apps on Google Play, and buy browser game source kits on Gumroad from $3.
 
 - Home: https://mdnexa.online/
 - Arabic home: https://mdnexa.online/ar/

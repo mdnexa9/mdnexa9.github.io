@@ -186,8 +186,8 @@ HEAD = {
                "Dino Run لم تعد في أركيد MD Nexa. العب الآن ألعاب جري الديناصور وألعاب الجري اللانهائية بدلاً منها: {names}. بدون تحميل وبدون حساب."),
     },
     "slay-the-web": {
-        "en": ("Slay the Web retired: 3 free browser RPGs to play instead | MD Nexa",
-               "Slay the Web has left MD Nexa Arcade. Play free RPGs like it in your browser instead: {names}. No download, no account."),
+        "en": ("Slay the Web retired — play 3 free RPGs in your browser | MD Nexa",
+               "Slay the Web has left MD Nexa Arcade. Play free RPGs like it now: {names}. No download, no account."),
         "ar": ("Slay the Web أُزيلت؟ 3 ألعاب تقمص أدوار مجانية بديلة في المتصفح | MD Nexa",
                "Slay the Web لم تعد في أركيد MD Nexa. العب بدلها ألعاب تقمص أدوار مجانية في متصفحك: {names}. بدون تحميل وبدون حساب."),
     },
@@ -196,6 +196,14 @@ HEAD = {
                "SkiFree has left MD Nexa Arcade. Play free racing games instead: {names}. No download, no account."),
         "ar": ("SkiFree — العب ألعاب تزلج وسباق مجانية وانجُ من وحش الثلج | MD Nexa",
                "SkiFree لم تعد في أركيد MD Nexa. العب الآن ألعاب سباق مجانية بدلاً منها: {names}. بدون تحميل وبدون حساب."),
+    },
+    "unciv": {
+        "en": ("Unciv retired — play free 4X strategy games in your browser | MD Nexa",
+               "Unciv has left MD Nexa Arcade. Play free turn-based strategy games like it now: {names}. No download, no account."),
+    },
+    "bitburner": {
+        "en": ("Bitburner retired — free idle games to play in your browser | MD Nexa",
+               "Bitburner has left MD Nexa Arcade. Play free idle games like it now: {names}. No download, no account."),
     },
 }
 
