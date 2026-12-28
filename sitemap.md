@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 423 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 424 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -394,6 +394,7 @@
 - [/articles/google-play-closed-testing-solution/](https://mdnexa.online/articles/google-play-closed-testing-solution/)
 - [/articles/block-puzzle-tips/](https://mdnexa.online/articles/block-puzzle-tips/)
 - [/articles/block-blast-alternatives/](https://mdnexa.online/articles/block-blast-alternatives/)
+- [/articles/overtime-pay-time-and-a-half/](https://mdnexa.online/articles/overtime-pay-time-and-a-half/)
 
 ## Arabic work and pay guides
 
