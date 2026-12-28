@@ -31,6 +31,38 @@ esc = html.escape
 
 # slug -> games + one block per language: word, title, desc, intro, faq, picks
 TOPICS = {
+    'games-like-kingdom-rush': {
+        'games': ['cinderwatch', 'node-nine'],
+        'en': {
+            'word': 'games like Kingdom Rush',
+            'title': 'Games Like Kingdom Rush — Free Tower Defence Games in Your Browser | MD Nexa',
+            'desc': 'Free tower defence games like Kingdom Rush: Cinderwatch (3D, four towers, five lands) and Node Nine, a neon defence on a circuit board. No download, no account.',
+            'intro': 'Looking for a tower defence that fits in a browser tab? Two free games from the MD Nexa arcade follow the Kingdom Rush idea: place towers along the road, upgrade them between waves, and watch what gets through. One click to start, no install and no account.',
+            'faq': [('Is there a free game like Kingdom Rush in the browser?',
+                     'Yes. Cinderwatch is a 3D tower defence with four towers, twenty kinds of monster and five lands. Node Nine is a neon tower defence on a circuit board with four sentries and three levels each.'),
+                    ('Do these tower defence games need a download or an account?',
+                     'No. Both run in the browser tab, with no install and no account. Progress stays on the device.'),
+                    ('Do they work on a phone?',
+                     'Both open in a modern phone browser. Cinderwatch is a 3D game and plays best on a computer or a tablet.')],
+            'picks': [('cinderwatch',
+                       'A 3D tower defence: four towers, twenty monster types and five lands, with an AI commander you can take over from.'),
+                      ('node-nine',
+                       'A neon tower defence on a circuit board: four sentries, three levels each and a swarm that never stops.')]},
+        'ar': {'word': 'ألعاب مثل Kingdom Rush',
+               'title': 'ألعاب مثل Kingdom Rush — ألعاب دفاع عن الأبراج مجانية في المتصفح | MD Nexa',
+               'desc': 'ألعاب دفاع عن الأبراج مثل Kingdom Rush مجانية في المتصفح: Cinderwatch بثلاثة أبعاد وأربعة أبراج وخمس أراضٍ، وNode Nine على لوحة دائرة نيون. بدون تحميل وبدون حساب.',
+               'intro': 'تبحث عن لعبة دفاع عن الأبراج تعمل في المتصفح؟ لعبتان مجانيتان من أركيد MD Nexa تسيران على فكرة Kingdom Rush: ضع الأبراج على الطريق، وطوّرها بين الموجات، وشاهد ما ينجح في العبور. بضغطة واحدة، بلا تثبيت وبلا حساب.',
+               'faq': [('هل توجد لعبة مثل Kingdom Rush مجانية في المتصفح؟',
+                        'نعم. Cinderwatch دفاع عن الأبراج بثلاثة أبعاد بأربعة أبراج وعشرين نوعًا من الوحوش وخمس أراضٍ، وNode Nine دفاع نيون على لوحة دائرة بأربع نقاط مراقبة وثلاثة مستويات لكل منها.'),
+                       ('هل تحتاج ألعاب الدفاع عن الأبراج إلى تحميل أو حساب؟',
+                        'لا. كلتاهما تعملان في تبويب المتصفح، بلا تثبيت وبلا حساب، والتقدم يبقى على الجهاز.'),
+                       ('هل تعملان على الهاتف؟',
+                        'تفتحان في متصفح الهاتف الحديث. Cinderwatch لعبة ثلاثية الأبعاد وتلعب أفضل على حاسوب أو جهاز لوحي.')],
+               'picks': [('cinderwatch',
+                          'دفاع عن الأبراج بثلاثة أبعاد: أربعة أبراج وعشرون نوعًا من الوحوش وخمس أراضٍ، مع قائد ذكاء اصطناعي يمكنك تولّي قيادته.'),
+                         ('node-nine',
+                          'دفاع نيون على لوحة دائرة: أربع نقاط مراقبة وثلاثة مستويات لكل منها وسرب لا يتوقف.')]}
+    },
     'games-like-geometry-dash': {
         'games': ['neon-runner', 'level-liar', 'flip-rush', 'neon-vortex'],
         'en': {
