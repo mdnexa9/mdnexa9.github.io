@@ -1,6 +1,6 @@
-# المتجر — أكواد مصدر ألعاب HTML5 وحزم إطلاق من ٣ دولارات | MD Nexa
+# المتجر — حزم Play من ٠٫٩٩ دولار وحزمة صور مجانية
 
-> متجر MD Nexa: أكواد مصدر ألعاب HTML5 جاهزة بترخيص تجاري، صفحات هبوط وحزم إطلاق — من ٣ دولارات، دفعة واحدة، تحميل فوري، بلا اشتراك، مع حزمة صور مجانية.
+> متجر MD Nexa: أكواد مصدر ألعاب HTML5 جاهزة، حزم Play، صور وأدلة — من ٠٫٩٩ دولار، دفعة واحدة، تحميل فوري، بلا اشتراك.
 
 - المتجر: https://mdnexa.online/ar/store/
 - English store: https://mdnexa.online/store/
@@ -22,7 +22,7 @@
 - **حزمة نصوص الإطلاق** — $5 — https://mdnexa.online/ar/products/launch-copy-pack/
 - **Level Liar** — $7 — https://mdnexa.online/ar/products/level-liar/
 - **لوب Loop** — $7 — https://mdnexa.online/ar/products/loop/
-- **Merge Lab** — $7 — https://mdnexa.online/ar/products/merge-lab/
+- **Merge Lab** — $0.99 — https://mdnexa.online/ar/products/merge-lab/
 - **Nexa Dodge** — $9 — https://mdnexa.online/ar/products/nexa-dodge/
 - **ون شوت One Shot** — $7 — https://mdnexa.online/ar/products/one-shot/
 - **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/
@@ -50,4 +50,4 @@
 ردّ على إيصال الشراء خلال 30 يوماً ويُعاد المبلغ، وتحتفظ بالملفات. الجدال حول ملف بحجم 30 كيلوبايت ليس استثماراً جيداً لوقت أحد.
 
 **هل هناك خصم الآن؟**  
-نعم. كود LAUNCH20 يخصم 20٪ على أي حزمة عند الدفع: حزمة الألعاب من 39 دولاراً إلى 31.20، وصفحات الهبوط من 29 إلى 23.20. أزرار الشراء في هذه الصفحة تطبّقه تلقائياً، فلا حاجة لكتابة شيء، والكود لا ينتهي.
+نعم. كود LAUNCH20 يخصم 20٪ على كل منتج مدفوع عند الدفع: حزمة الألعاب من 39 دولاراً إلى 31.20، وصفحات الهبوط من 29 إلى 23.20، وكل مصدر لعبة أو حزمة أخفض بـ٢٠٪. أزرار الشراء في هذه الصفحة تطبّقه تلقائياً، فلا حاجة لكتابة شيء، والكود لا ينتهي.

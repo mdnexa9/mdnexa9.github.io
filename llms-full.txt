@@ -222,8 +222,8 @@ Each topic also exists in Arabic at https://mdnexa.online/ar/play/<topic>/.
   Level Liar is a 100-room trap platformer in one HTML file, about 120 KB, plain HTML, CSS and JavaScript with no engine. Commercial licence for $7. Play it free first.
 - **Loop** — $7 — https://mdnexa.online/products/loop/ · buy: https://nexa1.gumroad.com/l/loop
   Loop is a 3D temple echo puzzle in one HTML file, about 720 KB with three.js inside: record a run, leave an echo on the rune plates and walk through the stone door before the traps reset. 30 rooms across five themed worlds, a daily level, stars and shards. Commercial licence for $7. Play it free first.
-- **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/ · buy: https://nexa1.gumroad.com/l/merge-lab
-  Merge Lab is a drop-and-merge physics puzzle in one HTML file, about 75 KB of plain HTML and JavaScript with no engine: drop blobs into a tilting bowl, evolve eleven tiers up to Nova, keep the pile under the line. Commercial licence for $7. Play it free first.
+- **Merge Lab** — $0.99 — https://mdnexa.online/products/merge-lab/ · buy: https://nexa1.gumroad.com/l/merge-lab
+  Merge Lab is a drop-and-merge physics puzzle in one HTML file, about 75 KB of plain HTML and JavaScript with no engine: drop blobs into a tilting bowl, evolve eleven tiers up to Nova, keep the pile under the line. Commercial licence for $0.99. Play it free first.
 - **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/ · buy: https://nexa1.gumroad.com/l/nexa-dodge
   One finished HTML5 arcade game in two files, about 9 KB, with the commercial licence and a README naming the four lines to change.
 - **One Shot** — $7 — https://mdnexa.online/products/one-shot/ · buy: https://nexa1.gumroad.com/l/one-shot

@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 424 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 426 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -274,6 +274,7 @@
 - [/ar/products/trailer-kit/](https://mdnexa.online/ar/products/trailer-kit/)
 - [/products/](https://mdnexa.online/products/)
 - [/products/arcade-bundle/](https://mdnexa.online/products/arcade-bundle/)
+- [/products/closed-test-kit/](https://mdnexa.online/products/closed-test-kit/)
 - [/products/echo-cosmos/](https://mdnexa.online/products/echo-cosmos/)
 - [/products/echo-survivors/](https://mdnexa.online/products/echo-survivors/)
 - [/products/echo-universe-bundle/](https://mdnexa.online/products/echo-universe-bundle/)
@@ -395,6 +396,7 @@
 - [/articles/block-puzzle-tips/](https://mdnexa.online/articles/block-puzzle-tips/)
 - [/articles/block-blast-alternatives/](https://mdnexa.online/articles/block-blast-alternatives/)
 - [/articles/overtime-pay-time-and-a-half/](https://mdnexa.online/articles/overtime-pay-time-and-a-half/)
+- [/ar/articles/overtime-pay-day-of-rest/](https://mdnexa.online/ar/articles/overtime-pay-day-of-rest/)
 
 ## Arabic work and pay guides
 

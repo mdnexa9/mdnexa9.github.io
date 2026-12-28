@@ -17,7 +17,7 @@ GAMES = {
     "echo": "19",
     "rubber-grab": "7",
     "ink-road": "7",
-    "merge-lab": "7",
+    "merge-lab": "0.99",
     "flip-rush": "7",
     "echo-blocks": "9",
     "one-shot": "7",

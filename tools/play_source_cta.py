@@ -16,7 +16,7 @@ GAMES = {
     "echo-cosmos": dict(name="ECHO: Cosmos", price="9", ar_price="٩ دولارات"),
     "echo": dict(name="ECHO", price="19", ar_price="١٩ دولاراً"),
     "ink-road": dict(name="Ink Road", price="7", ar_price="٧ دولار"),
-    "merge-lab": dict(name="Merge Lab", price="7", ar_price="٧ دولار"),
+    "merge-lab": dict(name="Merge Lab", price="0.99", ar_price="٠٫٩٩ دولار"),
     "echo-blocks": dict(name="ECHO: Blocks", price="9", ar_price="٩ دولارات"),
     "flip-rush": dict(name="Flip Rush", price="7", ar_price="٧ دولار"),
     "rubber-grab": dict(name="Rubber Grab", price="7", ar_price="٧ دولار"),
