@@ -563,6 +563,7 @@
       }).catch(function () {});
     }
     function sample() {
+      if (W.MDNStartEnd && W.MDNStartEnd.gated && !W.MDNStartEnd.started) { lastAt = Date.now(); return; }
       var now = Date.now();
       if (D.visibilityState !== 'hidden') activeMs += Math.min(now - lastAt, 5000);
       lastAt = now;

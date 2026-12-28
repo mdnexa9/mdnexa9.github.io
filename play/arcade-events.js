@@ -103,7 +103,22 @@
     event('game_open', { slug: slug });
     remember(slug);
     var frame = D.getElementById('frame') || D.querySelector('.pstage iframe');
-    var slow = 0;
+    var slow = 0, startSent = false;
+    function sendStart(ms) {
+      if (startSent) return;
+      startSent = true;
+      event('game_start', { slug: slug, ms: Math.max(0, Math.round(ms)) });
+    }
+    /* When the start card is up (arcade-startend.js), game_start waits for
+       the Start press, so the event counts players who really began. */
+    function reportStart(ms) {
+      var G = W.MDNStartEnd;
+      if (G && G.gated && !G.started && typeof G.onStart === 'function') {
+        G.onStart(function () { sendStart(Date.now() - opened); });
+      } else {
+        sendStart(ms);
+      }
+    }
     if (frame) {
       slow = setTimeout(function () {
         if (!loadAt) event('game_slow', { slug: slug, seconds: Math.round((Date.now() - opened) / 1000) });
@@ -111,7 +126,7 @@
       frame.addEventListener('load', function () {
         if (!loadAt) loadAt = Date.now();
         clearTimeout(slow);
-        event('game_start', { slug: slug, ms: Math.max(0, loadAt - opened) });
+        reportStart(loadAt - opened);
       });
     } else {
       /* Own games draw directly in the play page and have no iframe. Their
@@ -121,7 +136,7 @@
       try {
         if (W.performance && typeof W.performance.now === 'function') ms = Math.max(0, Math.round(W.performance.now()));
       } catch (e) {}
-      event('game_start', { slug: slug, ms: ms });
+      reportStart(ms);
     }
     function lengthBucket(s) {
       if (s < 10) return 'play_under_10';

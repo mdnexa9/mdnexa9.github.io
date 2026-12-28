@@ -339,6 +339,8 @@
     if (!scEl) return;
     var lastPosted = 0, lastAt = 0, timer = 0;
     function check() {
+      /* Wait for the start card: a round that ran behind it is not a real run. */
+      if (W.MDNStartEnd && W.MDNStartEnd.gated && !W.MDNStartEnd.started) return;
       var on = !ov.hidden && !ov.classList.contains('hide');
       if (!on) return;
       var sc = parseInt(String(scEl.textContent || '').replace(/[^0-9]/g, ''), 10) || 0;
