@@ -1,0 +1,24 @@
+name: publish-titles-20261228
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch, verify and unpack
+        run: |
+          curl -fsSL -o /tmp/pkg.tgz https://filebin.net/mdnx-titles-20261228a/mdnx-titles-20261228.tgz
+          echo "09e7ab2f61069deff828bb3eea083bf22064ee76f13d77f43dd4e009dc69a522  /tmp/pkg.tgz" | sha256sum -c -
+          tar -xzf /tmp/pkg.tgz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Home and store prices, retired-page titles, German guide links on home"
+          git push origin HEAD:main
