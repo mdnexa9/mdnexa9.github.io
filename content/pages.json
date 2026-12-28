@@ -181,6 +181,17 @@
    }
   },
   {
+   "key": "overtime-pay-italian",
+   "lastmod": "2026-12-28",
+   "changefreq": "monthly",
+   "priority": {
+    "it": "0.7"
+   },
+   "alternates": {
+    "it": "/it/straordinario/"
+   }
+  },
+  {
    "key": "work-time-record",
    "lastmod": "2026-11-26",
    "changefreq": "monthly",
