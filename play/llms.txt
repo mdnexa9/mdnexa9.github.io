@@ -8,7 +8,7 @@
 - Daily games: https://mdnexa.online/play/daily-games/
 - Offline games: https://mdnexa.online/play/offline-games/
 - Weekly leaderboard: https://mdnexa.online/play/leaderboard/
-- Games like the classics (31 topics): https://mdnexa.online/play/#like-topics
+- Games like the classics (35 topics): https://mdnexa.online/play/#like-topics
 
 ## All 70 games
 
@@ -130,7 +130,7 @@
 
 - [Kiosk](https://mdnexa.online/play/kiosk/) [https://mdnexa.online/ar/play/kiosk/]: A three-minute shop tycoon: serve the queue before it loses patience, then spend the tips on tills, a menu, a barista and a sign. (works offline)
 
-## Games like the classics (31 topics, English)
+## Games like the classics (35 topics, English)
 
 - [games like Kingdom Rush](https://mdnexa.online/play/games-like-kingdom-rush/)
 - [games like Geometry Dash](https://mdnexa.online/play/games-like-geometry-dash/)
@@ -164,6 +164,9 @@
 - [games like Jetpack Joyride](https://mdnexa.online/play/games-like-jetpack-joyride/)
 - [games like Woodoku](https://mdnexa.online/play/games-like-woodoku/)
 - [games like Agar.io](https://mdnexa.online/play/games-like-agar-io/)
+- [games like Flappy Bird](https://mdnexa.online/play/games-like-flappy-bird/)
+- [games like Doodle Jump](https://mdnexa.online/play/games-like-doodle-jump/)
+- [games like Space Invaders](https://mdnexa.online/play/games-like-space-invaders/)
 
 Each topic has an Arabic twin under https://mdnexa.online/ar/play/<topic>/.
 

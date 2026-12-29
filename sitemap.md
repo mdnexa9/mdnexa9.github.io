@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 432 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 438 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -137,6 +137,9 @@
 - [/play/platform-games/](https://mdnexa.online/play/platform-games/)
 - [/play/idle-games/](https://mdnexa.online/play/idle-games/)
 - [/play/offline-games/](https://mdnexa.online/play/offline-games/)
+- [/play/games-like-flappy-bird/](https://mdnexa.online/play/games-like-flappy-bird/)
+- [/play/games-like-doodle-jump/](https://mdnexa.online/play/games-like-doodle-jump/)
+- [/play/games-like-space-invaders/](https://mdnexa.online/play/games-like-space-invaders/)
 
 ## Arcade in Arabic
 
@@ -255,6 +258,9 @@
 - [/ar/play/platform-games/](https://mdnexa.online/ar/play/platform-games/)
 - [/ar/play/idle-games/](https://mdnexa.online/ar/play/idle-games/)
 - [/ar/play/offline-games/](https://mdnexa.online/ar/play/offline-games/)
+- [/ar/play/games-like-flappy-bird/](https://mdnexa.online/ar/play/games-like-flappy-bird/)
+- [/ar/play/games-like-doodle-jump/](https://mdnexa.online/ar/play/games-like-doodle-jump/)
+- [/ar/play/games-like-space-invaders/](https://mdnexa.online/ar/play/games-like-space-invaders/)
 
 ## Store and products
 
@@ -313,7 +319,6 @@
 - [/it/modello-ore-lavorate/](https://mdnexa.online/it/modello-ore-lavorate/)
 - [/it/ore-non-pagate/](https://mdnexa.online/it/ore-non-pagate/)
 - [/it/paga-oraria/](https://mdnexa.online/it/paga-oraria/)
-- [/it/straordinario/](https://mdnexa.online/it/straordinario/)
 - [/it/privacy/](https://mdnexa.online/it/privacy/)
 - [/it/registro-ore-lavorate/](https://mdnexa.online/it/registro-ore-lavorate/)
 - [/it/paga-giornaliera/](https://mdnexa.online/it/paga-giornaliera/)
@@ -400,9 +405,6 @@
 - [/articles/block-blast-alternatives/](https://mdnexa.online/articles/block-blast-alternatives/)
 - [/articles/overtime-pay-time-and-a-half/](https://mdnexa.online/articles/overtime-pay-time-and-a-half/)
 - [/ar/articles/overtime-pay-day-of-rest/](https://mdnexa.online/ar/articles/overtime-pay-day-of-rest/)
-- [/articles/working-days-in-a-month/](https://mdnexa.online/articles/working-days-in-a-month/)
-- [/articles/timesheet-construction-site/](https://mdnexa.online/articles/timesheet-construction-site/)
-- [/ar/articles/compare-salary-by-hours/](https://mdnexa.online/ar/articles/compare-salary-by-hours/)
 
 ## Arabic work and pay guides
 

@@ -662,7 +662,7 @@ Suggested short description, free to quote: "MD Nexa is an independent software 
 - How to cite: MD Nexa (mdnexa.online).
 - Contact: mdnexa9@gmail.com · WhatsApp +39 376 144 3811 · https://mdnexa.online/contact/
 - Official profiles: Google Play https://play.google.com/store/apps/developer?id=MD+Nexa · Gumroad https://nexa1.gumroad.com · itch.io https://mdnexa.itch.io · Game Jolt https://gamejolt.com/@mdnexa · dev.to https://dev.to/mdnexa · Hashnode https://mdnexa.hashnode.dev/ · Bluesky https://bsky.app/profile/mdnexa.bsky.social · X https://x.com/mdnexastudio · LinkedIn https://www.linkedin.com/in/md-nexa-a30631453/ · Reddit https://www.reddit.com/user/MD_NEXA/ · Instagram https://www.instagram.com/mdnexa.studio/ · Facebook https://www.facebook.com/p/MD-Nexa-61596090351733 · YouTube https://www.youtube.com/@mdnexa.studio · TikTok https://www.tiktok.com/@mdnexa.studio · Mastodon https://mastodon.social/@mdnexa
-- Where to play (public game directories that list MD Nexa games): IgnLab GameHub https://gamehub.ignlab.net/g/echo-blocks · ArcadeIndex https://arcadeindex.io/games/echo-blocks-4dq7ad · Foundplay https://foundplay.io/games/echo-blocks-play-a-free-neon-block-puzzle-game-online · SlowDen https://slowden.com/games/echo-blocks/ · indiexpo https://www.indiexpo.net/en/games/flip-rush · itch.io https://mdnexa.itch.io/echo-blocks · Game Jolt https://gamejolt.com/games/flip-rush/1140875 · Plaxzy https://plaxzy.com/g/h6ujm9dy9v
+- Where to play (public game directories that list MD Nexa games): IgnLab GameHub https://gamehub.ignlab.net/g/echo-blocks · ArcadeIndex https://arcadeindex.io/games/echo-blocks-4dq7ad · Foundplay https://foundplay.io/games/echo-blocks-play-a-free-neon-block-puzzle-game-online · SlowDen https://slowden.com/games/echo-blocks/ · itch.io https://mdnexa.itch.io/echo-blocks · Game Jolt https://gamejolt.com/games/echo-blocks/1138942
 - Full list of listings: https://mdnexa.online/where/
 
 ## Start here
@@ -686,9 +686,9 @@ Most played games this week (by game opens, week to %(today)s):
 
 %(top)s
 
-### Games like the classics (31 topics)
+### Games like the classics (35 topics)
 
-Pages for "games like X" searches, each with free browser games that already live in the arcade, in English and Arabic: 2048, 8 Ball Pool, Angry Birds, Asphalt, Block Blast, Candy Crush, Chess, Cookie Clicker, Crossy Road, Cut the Rope, Doom, Drift Hunters, Factorio, Geometry Dash, Hades, Jetpack Joyride, Mario Kart, Minecraft, Plants vs Zombies, SimCity, Slay the Spire, Solitaire, Subway Surfers, Suika, Super Mario, Temple Run, Tetris, Vampire Survivors, Wordle, Woodoku, Agar.io.
+Pages for "games like X" searches, each with free browser games that already live in the arcade, in English and Arabic: 2048, 8 Ball Pool, Angry Birds, Asphalt, Block Blast, Candy Crush, Chess, Cookie Clicker, Crossy Road, Cut the Rope, Doom, Drift Hunters, Factorio, Geometry Dash, Hades, Jetpack Joyride, Mario Kart, Minecraft, Plants vs Zombies, SimCity, Slay the Spire, Solitaire, Subway Surfers, Suika, Super Mario, Temple Run, Tetris, Vampire Survivors, Wordle, Woodoku, Agar.io, Kingdom Rush, Flappy Bird, Doodle Jump, Space Invaders.
 
 Index: https://mdnexa.online/play/ (section "Games like the classics") · full list with links in https://mdnexa.online/play/llms.txt
 
@@ -785,7 +785,7 @@ Key facts:
 - Contact: mdnexa9@gmail.com · WhatsApp +39 376 144 3811 · https://mdnexa.online/contact/
 - Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مد نكسا). Official site: https://mdnexa.online/ (the only official site). Brand page: https://mdnexa.online/brand/. Cite as: MD Nexa (mdnexa.online).
 - Official profiles: Google Play https://play.google.com/store/apps/developer?id=MD+Nexa · Gumroad https://nexa1.gumroad.com · itch.io https://mdnexa.itch.io · Game Jolt https://gamejolt.com/@mdnexa · dev.to https://dev.to/mdnexa · Hashnode https://mdnexa.hashnode.dev/ · Bluesky https://bsky.app/profile/mdnexa.bsky.social · X https://x.com/mdnexastudio · LinkedIn https://www.linkedin.com/in/md-nexa-a30631453/ · Reddit https://www.reddit.com/user/MD_NEXA/ · Instagram https://www.instagram.com/mdnexa.studio/ · Facebook https://www.facebook.com/p/MD-Nexa-61596090351733 · YouTube https://www.youtube.com/@mdnexa.studio · TikTok https://www.tiktok.com/@mdnexa.studio · Mastodon https://mastodon.social/@mdnexa
-- Where to play (public game directories that list MD Nexa games): IgnLab GameHub https://gamehub.ignlab.net/g/echo-blocks · ArcadeIndex https://arcadeindex.io/games/echo-blocks-4dq7ad · Foundplay https://foundplay.io/games/echo-blocks-play-a-free-neon-block-puzzle-game-online · SlowDen https://slowden.com/games/echo-blocks/ · indiexpo https://www.indiexpo.net/en/games/flip-rush · itch.io https://mdnexa.itch.io/echo-blocks · Game Jolt https://gamejolt.com/games/flip-rush/1140875 · Plaxzy https://plaxzy.com/g/h6ujm9dy9v
+- Where to play (public game directories that list MD Nexa games): IgnLab GameHub https://gamehub.ignlab.net/g/echo-blocks · ArcadeIndex https://arcadeindex.io/games/echo-blocks-4dq7ad · Foundplay https://foundplay.io/games/echo-blocks-play-a-free-neon-block-puzzle-game-online · SlowDen https://slowden.com/games/echo-blocks/ · itch.io https://mdnexa.itch.io/echo-blocks · Game Jolt https://gamejolt.com/games/echo-blocks/1138942
 - Full list of listings: https://mdnexa.online/where/
 
 ## Browser arcade — all 70 games
@@ -799,7 +799,7 @@ Each line: game (link) · other language page · what it is.
 ### Arabic arcade
 https://mdnexa.online/ar/play/ — the same 70 games with Arabic names and descriptions: https://mdnexa.online/ar/play/llms.txt
 
-### Games like the classics (31 topics, English and Arabic)
+### Games like the classics (35 topics, English and Arabic)
 
 %(topics_en)s
 
@@ -901,12 +901,12 @@ MD Nexa («مد نكسا») استوديو برمجيات مستقل: أركيد
 - Daily games: https://mdnexa.online/play/daily-games/
 - Offline games: https://mdnexa.online/play/offline-games/
 - Weekly leaderboard: https://mdnexa.online/play/leaderboard/
-- Games like the classics (31 topics): https://mdnexa.online/play/#like-topics
+- Games like the classics (35 topics): https://mdnexa.online/play/#like-topics
 
 ## All 70 games
 
 %(catalog)s
-## Games like the classics (31 topics, English)
+## Games like the classics (35 topics, English)
 
 %(topics)s
 
@@ -939,7 +939,7 @@ Last updated: %(today)s
 ## كل الألعاب السبعين
 
 %(catalog)s
-## ألعاب مثل الألعاب المشهورة (31 موضوعًا)
+## ألعاب مثل الألعاب المشهورة (35 موضوعًا)
 
 %(topics)s
 

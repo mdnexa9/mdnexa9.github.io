@@ -1393,6 +1393,111 @@ TOPICS = {
             ],
         },
     },
+    'games-like-flappy-bird': {
+        'games': ['sky-hop', 'flip-rush', 'tiny-planet'],
+        'en': {
+            'word': 'games like Flappy Bird',
+            'title': 'Games Like Flappy Bird — Free One-Tap Browser Games | MD Nexa',
+            'desc': 'Free games like Flappy Bird: tap to lift a paper glider through towers, flip gravity in a neon world, or run across a tiny planet. No download, no account.',
+            'intro': 'Flappy Bird made one rule famous: one tap, one gap, keep going. These free MD Nexa games keep the one-tap idea: tap to lift, time the gap and chase your best score. They open in the browser with no download and no account.',
+            'faq': [('Is there a free game like Flappy Bird in the browser?',
+                     'Yes. Sky Hop is the closest: tap to lift a paper glider and thread the gaps between towers. Flip Rush is a one-tap gravity flipper, and Tiny Planet is a 3D endless runner on a tiny planet.'),
+                    ('Do these one-tap games need a download or an account?',
+                     'No. Each game starts with one tap in the browser tab, with no install and no account.'),
+                    ('Do they work on a phone?',
+                     'Yes. Sky Hop and Flip Rush use one tap, so they play the same on a phone and on a computer. Tiny Planet runs in a phone browser too.')],
+            'picks': [('sky-hop',
+                       'The closest to Flappy Bird: tap to lift the glider, hold it steady and thread the gaps between towers.'),
+                      ('flip-rush',
+                       'One tap swaps floor and ceiling. Dodge the neon spikes, grab sparks and beat your best score.'),
+                      ('tiny-planet',
+                       'A 3D endless runner on a tiny world: hop ridges, dodge spikes and collect crystals to charge a shield.')]},
+        'ar': {'word': 'ألعاب مثل Flappy Bird',
+               'title': 'ألعاب مثل Flappy Bird — ألعاب مجانية بنقرة واحدة في المتصفح | MD Nexa',
+               'desc': 'ألعاب مثل Flappy Bird مجانية في المتصفح: نقرة ترفع طائرة ورقية بين الأبراج، ونقرة تقلب الجاذبية، وعدو على كوكب صغير. بدون تحميل وبدون حساب.',
+               'intro': 'لعبة Flappy Bird جعلت قاعدة واحدة مشهورة: نقرة واحدة، فتحة واحدة، وواصل. هذه ألعاب مجانية من أركيد MD Nexa تحافظ على فكرة النقرة الواحدة: انقر للارتفاع، واضبط التوقيت، واطارد أفضل نتيجة. تفتح في المتصفح بلا تحميل وبلا حساب.',
+               'faq': [('هل توجد لعبة مثل Flappy Bird مجانية في المتصفح؟',
+                        'نعم. Sky Hop الأقرب: انقر لترفع طائرة ورقية وتعبر الفتحات بين الأبراج. Flip Rush لعبة تقلب الجاذبية بنقرة، وTiny Planet عدّاء ثلاثي الأبعاد على كوكب صغير.'),
+                       ('هل تحتاج ألعاب النقرة الواحدة إلى تحميل أو حساب؟',
+                        'لا. كل لعبة تبدأ بنقرة واحدة في تبويب المتصفح، بلا تثبيت وبلا حساب.'),
+                       ('هل تعمل على الهاتف؟',
+                        'نعم. Sky Hop وFlip Rush تعملان بنقرة واحدة، لذلك تلعبان بنفس الطريقة على الهاتف وعلى الكمبيوتر، وTiny Planet يعمل في متصفح الهاتف أيضًا.')],
+               'picks': [('sky-hop',
+                          'الأقرب إلى Flappy Bird: انقر لترفع الطائرة الورقية، وثبّتها، واعبر الفتحات بين الأبراج.'),
+                    ('flip-rush',
+                     'نقرة تبدّل الأرض والسقف. تفادَ الأشواك النيون، والتقط الشرر، وتخطَّ أفضل نتيجة.'),
+                    ('tiny-planet',
+                     'عدّاء ثلاثي الأبعاد على كوكب صغير: اقفز فوق التلال، وتفادَ الأشواك، واجمع البلورات لشحن درع.')]}},
+    'games-like-doodle-jump': {
+        'games': ['md-corpses', 'riftjump', 'sky-hop', 'flip-rush'],
+        'en': {
+            'word': 'games like Doodle Jump',
+            'title': 'Games Like Doodle Jump — Free Browser Jumping Games | MD Nexa',
+            'desc': 'Free games like Doodle Jump: a one-finger vertical climber, a one-button jumper and a tap-to-lift glider. Climb, jump and chase a high score. No download, no account.',
+            'intro': 'Doodle Jump is about one thing: keep going up. These free MD Nexa games are about jumping with one finger or one button: climb, time the next jump, and do not look down. No download and no account.',
+            'faq': [('Is there a free game like Doodle Jump in the browser?',
+                     'Yes. MD Corpses is the closest: a one-finger vertical climber where every fall leaves a corpse that becomes your next shelf. Riftjump is a one-button jumper and Sky Hop is a tap-to-lift glider.'),
+                    ('Do I need a download or an account?',
+                     'No. Each game starts in one tap or one key press, with no install and no account.'),
+                    ('Do they work on a phone?',
+                     'Yes. You climb with one finger on a phone and with one key on a computer.')],
+            'picks': [('md-corpses',
+                       'A one-finger vertical climber: jump upward, and every fall leaves a corpse that becomes your next shelf until it melts.'),
+                      ('riftjump',
+                       'One button: hold for a higher jump, tap again in the air, and clear broken islands as the speed climbs.'),
+                      ('sky-hop',
+                       'Tap to lift a paper glider over a sunset city and thread the gaps between the towers.')]},
+        'ar': {'word': 'ألعاب مثل Doodle Jump',
+               'title': 'ألعاب مثل Doodle Jump — ألعاب قفز مجانية في المتصفح | MD Nexa',
+               'desc': 'ألعاب مثل Doodle Jump مجانية في المتصفح: تسلّق عمودي بإصبع واحد، وقفز بزر واحد، وطائرة ورقية ترتفع بالنقر. اصعد وتنقّل واطارد أعلى نتيجة. بدون تحميل.',
+               'intro': 'لعبة Doodle Jump فكرتها واحدة: واصل الصعود. هذه ألعاب مجانية من أركيد MD Nexa عن القفز بإصبع واحد أو زر واحد: اصعد، واضبط القفزة التالية، ولا تنظر إلى الأسفل. بلا تحميل وبلا حساب.',
+               'faq': [('هل توجد لعبة مثل Doodle Jump مجانية في المتصفح؟',
+                        'نعم. MD Corpses الأقرب: تسلّق عمودي بإصبع واحد، وكل سقوط يترك جسدًا يصبح الرف التالي. Riftjump قفز بزر واحد، وSky Hop طائرة ورقية ترتفع بالنقر.'),
+                       ('هل تحتاج إلى تحميل أو حساب؟',
+                        'لا. كل لعبة تبدأ بنقرة واحدة أو زر واحد، بلا تثبيت وبلا حساب.'),
+                       ('هل تعمل على الهاتف؟',
+                        'نعم. تتسلق بإصبع واحد على الهاتف وبزر واحد على الكمبيوتر.')],
+               'picks': [('md-corpses',
+                          'تسلّق عمودي بإصبع واحد: اقفز إلى الأعلى، وكل سقوط يترك جسدًا يصبح الرف التالي حتى يذوب.'),
+                    ('riftjump',
+                     'زر واحد: اضغط مطولًا لقفزة أعلى، وانقر مرة أخرى في الهواء، واعبر الجزر المكسورة مع تسارع اللعبة.'),
+                    ('sky-hop',
+                     'انقر لترفع طائرة ورقية فوق مدينة عند الغروب واعبر الفتحات بين الأبراج.')]}},
+    'games-like-space-invaders': {
+        'games': ['void-patrol', 'echo-survivors', 'emberhold'],
+        'en': {
+            'word': 'games like Space Invaders',
+            'title': 'Games Like Space Invaders — Free Wave Shooter Games Online | MD Nexa',
+            'desc': 'Free wave shooters like Space Invaders: hold the line with an auto-firing ship, survive a neon swarm and defend the last reactor. No download, no account.',
+            'intro': 'Space Invaders started the wave shooter: rows of enemies, one ship at the bottom, and one job — hold the line. These free MD Nexa games keep the waves: drag to fly, let the guns fire and survive as the waves get meaner. No download, no account.',
+            'faq': [('Is there a free Space Invaders-style game in the browser?',
+                     'Yes. Void Patrol is the closest: drag to fly your ship and it fires by itself while the waves get meaner. ECHO: Survivors and Emberhold are wave shooters too.'),
+                    ('Do I need a download or an account?',
+                     'No. Each game opens in the browser tab with no install and no account.'),
+                    ('Do they work on a phone?',
+                     'Yes. You fly with a finger on a phone and with the mouse on a computer.')],
+            'picks': [('void-patrol',
+                       'Drag to fly, let the ship fire by itself, and hold the line as the waves get meaner.'),
+                      ('echo-survivors',
+                       'A fast neon survival arena: drag to move, your ship auto-fires, grab crates and beat the giant bosses.'),
+                      ('emberhold',
+                       'Hold the last burning reactor through endless waves: three weapons, a dash and a Harrow every fifth wave.')]},
+        'ar': {'word': 'ألعاب مثل Space Invaders',
+               'title': 'ألعاب مثل Space Invaders — ألعاب تصويب موجات مجانية في المتصفح | MD Nexa',
+               'desc': 'ألعاب تصويب موجات مثل Space Invaders: سفينة تطلق النار تلقائيًا، وسرب نيون، ودفاع عن آخر مفاعل. مجانية في المتصفح بلا تحميل وبلا حساب.',
+               'intro': 'لعبة Space Invaders بدأت ألعاب موجات الأعداء: صفوف من الأعداء، وسفينة واحدة في الأسفل، ومهمة واحدة — اصمد. هذه ألعاب مجانية من أركيد MD Nexa تحافظ على الموجات: اسحب لتطير، ودع المدافع تطلق، واصمد كلما ازدادت الموجات شراسة. بلا تحميل وبلا حساب.',
+               'faq': [('هل توجد لعبة مثل Space Invaders مجانية في المتصفح؟',
+                        'نعم. Void Patrol الأقرب: اسحب لتطير سفينتك وتطلق النار تلقائيًا بينما تشتد الموجات. وECHO: Survivors وEmberhold ألعاب موجات أيضًا.'),
+                       ('هل تحتاج إلى تحميل أو حساب؟',
+                        'لا. كل لعبة تفتح في تبويب المتصفح بلا تثبيت وبلا حساب.'),
+                       ('هل تعمل على الهاتف؟',
+                        'نعم. تطير بإصبعك على الهاتف وبالماوس على الكمبيوتر.')],
+               'picks': [('void-patrol',
+                          'اسحب لتطير، ودع السفينة تطلق النار تلقائيًا، واصمد كلما ازدادت الموجات شراسة.'),
+                    ('echo-survivors',
+                     'ساحة نجاة نيون سريعة: اسحب للتحرك، والسفينة تطلق النار تلقائيًا، والتقط الصناديق واهزم الزعماء الكبار.'),
+                    ('emberhold',
+                     'احمِ آخر مفاعل مشتعل عبر موجات لا تنتهي: ثلاثة أسلحة، ونقطة اندفاع، وHarrow كل خمس موجات.')]}},
 }
 
 UI = {
@@ -1572,6 +1677,65 @@ def sync_home_links(rows_by_slug):
             print("home links added to", f.relative_to(ROOT))
 
 
+def sync_sitemap():
+    """Add the like pages that sitemap.xml and sitemap.md do not list yet."""
+    import datetime
+    sitemap = ROOT / "sitemap.xml"
+    text = sitemap.read_text(encoding="utf-8")
+    have = set(re.findall(r"<loc>([^<]+)</loc>", text))
+    today = datetime.date.today().isoformat()
+    blocks: list[str] = []
+    for slug in TOPICS:
+        if not slug.startswith("games-like-"):
+            continue
+        en = "%s/play/%s/" % (BASE, slug)
+        ar = "%s/ar/play/%s/" % (BASE, slug)
+        for loc in (en, ar):
+            if loc in have:
+                continue
+            blocks.append(
+                '<url>\n  <loc>%s</loc>\n  <lastmod>%s</lastmod>\n'
+                '  <changefreq>monthly</changefreq>\n  <priority>0.8</priority>\n'
+                '  <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n'
+                '  <xhtml:link rel="alternate" hreflang="ar" href="%s"/>\n'
+                '  <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n'
+                '</url>\n' % (loc, today, en, ar, en))
+    if blocks:
+        sitemap.write_text(text.replace("</urlset>", "".join(blocks) + "</urlset>"), encoding="utf-8")
+    print("sitemap.xml: added", len(blocks), "like urls")
+
+    md = ROOT / "sitemap.md"
+    if not md.exists():
+        return
+    mtext = md.read_text(encoding="utf-8")
+    added = 0
+    for heading, prefix in (("## Arcade in English", "/play/"), ("## Arcade in Arabic", "/ar/play/")):
+        start = mtext.find(heading)
+        if start < 0:
+            continue
+        for slug in TOPICS:
+            if not slug.startswith("games-like-"):
+                continue
+            path = "%s%s/" % (prefix, slug)
+            url = BASE + path
+            if ("(%s)" % url) in mtext:
+                continue
+            nxt = mtext.find("\n## ", start + len(heading))
+            end = len(mtext) if nxt < 0 else nxt
+            section = mtext[start:end].rstrip("\n")
+            mtext = mtext[:start] + section + "\n- [%s](%s)\n" % (path, url) + (mtext[end:] if nxt >= 0 else "")
+            added += 1
+    urls: set[str] = set()
+    for name in ("sitemap.xml", "sitemap-games.xml", "sitemap-editorial.xml"):
+        f = ROOT / name
+        if f.exists():
+            urls.update(re.findall(r"<loc>([^<]+)</loc>", f.read_text(encoding="utf-8")))
+    mtext = re.sub(r"(?m)^> \d+ URLs from", "> %d URLs from" % len(urls), mtext, count=1)
+    if mtext != md.read_text(encoding="utf-8"):
+        md.write_text(mtext, encoding="utf-8")
+    print("sitemap.md: added", added, "like lines")
+
+
 def main():
     rows = json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
     rows_by_slug = {g["slug"]: g for g in rows}
@@ -1587,6 +1751,7 @@ def main():
             (d / "index.html").write_text(page(slug, topic, lang, rows_by_slug, ar_names), encoding="utf-8")
         print("like page:", slug, "games:", len(topic["games"]))
     sync_home_links(rows_by_slug)
+    sync_sitemap()
 
 
 if __name__ == "__main__":

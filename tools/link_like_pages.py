@@ -69,19 +69,25 @@ def game_pages():
             if not path.exists():
                 print("skip (no page):", g, lang)
                 continue
-            text = strip(path.read_text(encoding="utf-8"))
+            old = path.read_text(encoding="utf-8")
+            text = strip(old)
             base = "/play/" if lang == "en" else "/ar/play/"
             links = "".join(
                 '<li><a href="%s%s/">%s</a></li>'
                 % (base, s, html.escape(label(B.TOPICS[s][lang]["word"], lang)))
                 for s in slugs)
-            block = ('%s<section class="panel"><h2>%s</h2><ul>%s</ul></section>%s\n'
+            block = ('%s<section class="panel"><h2>%s</h2><ul>%s</ul></section>%s'
                      % (START, html.escape(HEAD[lang][0]), links, END))
-            new = insert_before(text, ANCHOR[lang], block)
+            if START in old:
+                # Replace the panel where it already sits, so no page moves.
+                new = re.sub(re.escape(START) + r".*?" + re.escape(END),
+                             lambda m: block, old, count=1, flags=re.S)
+            else:
+                new = insert_before(text, ANCHOR[lang], block + "\n")
             if new is None:
                 print("skip (no anchor):", g, lang)
                 continue
-            if new != path.read_text(encoding="utf-8"):
+            if new != old:
                 path.write_text(new, encoding="utf-8")
                 changed += 1
     print("game pages updated:", changed, "of", len(by_game) * 2)

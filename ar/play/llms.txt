@@ -128,7 +128,7 @@
 
 - [تريفولت](https://mdnexa.online/ar/play/trivault/) [https://mdnexa.online/play/trivault/]: تحدي معلومات يومي: خمسة أسئلة، نفس الأسئلة للجميع، وعشرون ثانية لكل سؤال. شارك نتيجتك بالإيموجي وتابع سلسلة أيامك. (works offline)
 
-## ألعاب مثل الألعاب المشهورة (31 موضوعًا)
+## ألعاب مثل الألعاب المشهورة (35 موضوعًا)
 
 - [ألعاب مثل Kingdom Rush](https://mdnexa.online/ar/play/games-like-kingdom-rush/)
 - [ألعاب مثل جيومتري داش](https://mdnexa.online/ar/play/games-like-geometry-dash/)
@@ -162,6 +162,9 @@
 - [ألعاب مثل جيتباك جوي رايد](https://mdnexa.online/ar/play/games-like-jetpack-joyride/)
 - [ألعاب مثل وودوكو](https://mdnexa.online/ar/play/games-like-woodoku/)
 - [ألعاب مثل أجار يو](https://mdnexa.online/ar/play/games-like-agar-io/)
+- [ألعاب مثل Flappy Bird](https://mdnexa.online/ar/play/games-like-flappy-bird/)
+- [ألعاب مثل Doodle Jump](https://mdnexa.online/ar/play/games-like-doodle-jump/)
+- [ألعاب مثل Space Invaders](https://mdnexa.online/ar/play/games-like-space-invaders/)
 
 ## أسئلة سريعة
 
