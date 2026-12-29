@@ -22,3 +22,9 @@
 
 **هل تعملان على الهاتف؟**  
 تفتحان في متصفح الهاتف الحديث. Cinderwatch لعبة ثلاثية الأبعاد وتلعب أفضل على حاسوب أو جهاز لوحي.
+
+## المزيد
+
+- كل الألعاب السبعين: https://mdnexa.online/ar/play/
+- أفضل الألعاب: https://mdnexa.online/ar/play/best-browser-games/
+- لعبة اليوم: https://mdnexa.online/ar/play/daily-games/

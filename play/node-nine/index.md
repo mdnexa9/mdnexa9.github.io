@@ -37,6 +37,7 @@ The best score stays on your device, and you can post a finished run to the boar
 
 ## Games like it
 
+- [games like Kingdom Rush](https://mdnexa.online/play/games-like-kingdom-rush/)
 - [games like Plants vs Zombies](https://mdnexa.online/play/games-like-plants-vs-zombies/)
 - [games like SimCity](https://mdnexa.online/play/games-like-simcity/)
 

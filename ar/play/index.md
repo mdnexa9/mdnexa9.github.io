@@ -162,6 +162,7 @@
 
 ## ألعاب مثل الألعاب المشهورة
 
+- [ألعاب مثل Kingdom Rush](https://mdnexa.online/ar/play/games-like-kingdom-rush/)
 - [ألعاب مثل جيومتري داش](https://mdnexa.online/ar/play/games-like-geometry-dash/)
 - [ألعاب مثل بلانتس ضد زومبي](https://mdnexa.online/ar/play/games-like-plants-vs-zombies/)
 - [ألعاب مثل كوكي كليكر](https://mdnexa.online/ar/play/games-like-cookie-clicker/)

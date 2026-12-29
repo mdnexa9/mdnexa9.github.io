@@ -22,3 +22,9 @@ No. Both run in the browser tab, with no install and no account. Progress stays 
 
 **Do they work on a phone?**  
 Both open in a modern phone browser. Cinderwatch is a 3D game and plays best on a computer or a tablet.
+
+## More
+
+- All 70 free games: https://mdnexa.online/play/
+- Best browser games: https://mdnexa.online/play/best-browser-games/
+- Daily games: https://mdnexa.online/play/daily-games/

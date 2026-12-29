@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 426 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 432 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -313,6 +313,7 @@
 - [/it/modello-ore-lavorate/](https://mdnexa.online/it/modello-ore-lavorate/)
 - [/it/ore-non-pagate/](https://mdnexa.online/it/ore-non-pagate/)
 - [/it/paga-oraria/](https://mdnexa.online/it/paga-oraria/)
+- [/it/straordinario/](https://mdnexa.online/it/straordinario/)
 - [/it/privacy/](https://mdnexa.online/it/privacy/)
 - [/it/registro-ore-lavorate/](https://mdnexa.online/it/registro-ore-lavorate/)
 - [/it/paga-giornaliera/](https://mdnexa.online/it/paga-giornaliera/)
@@ -399,6 +400,9 @@
 - [/articles/block-blast-alternatives/](https://mdnexa.online/articles/block-blast-alternatives/)
 - [/articles/overtime-pay-time-and-a-half/](https://mdnexa.online/articles/overtime-pay-time-and-a-half/)
 - [/ar/articles/overtime-pay-day-of-rest/](https://mdnexa.online/ar/articles/overtime-pay-day-of-rest/)
+- [/articles/working-days-in-a-month/](https://mdnexa.online/articles/working-days-in-a-month/)
+- [/articles/timesheet-construction-site/](https://mdnexa.online/articles/timesheet-construction-site/)
+- [/ar/articles/compare-salary-by-hours/](https://mdnexa.online/ar/articles/compare-salary-by-hours/)
 
 ## Arabic work and pay guides
 

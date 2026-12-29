@@ -1,4 +1,4 @@
-# Free Online Games — 70 Browser Games to Play Now, No Download | MD Nexa
+# Free Browser Games — 70 Online Games to Play Now, No Signup | MD Nexa
 
 > 70 free online games you can play right now in your browser: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
 
@@ -162,6 +162,7 @@ MD Nexa made its own games. The open-source games belong to their own authors, a
 
 ## Games like the classics
 
+- [games like Kingdom Rush](https://mdnexa.online/play/games-like-kingdom-rush/)
 - [games like Geometry Dash](https://mdnexa.online/play/games-like-geometry-dash/)
 - [games like Plants vs Zombies](https://mdnexa.online/play/games-like-plants-vs-zombies/)
 - [games like Cookie Clicker](https://mdnexa.online/play/games-like-cookie-clicker/)

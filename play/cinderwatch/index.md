@@ -37,6 +37,7 @@ The game tracks your best wave on the device and keeps your mute setting. The bo
 
 ## Games like it
 
+- [games like Kingdom Rush](https://mdnexa.online/play/games-like-kingdom-rush/)
 - [games like Plants vs Zombies](https://mdnexa.online/play/games-like-plants-vs-zombies/)
 - [games like SimCity](https://mdnexa.online/play/games-like-simcity/)
 

@@ -8,6 +8,7 @@
 ## Files and prices
 
 - **MD Nexa Arcade Bundle** — $19 — https://mdnexa.online/products/arcade-bundle/
+- **The Closed Test Kit** — $2.99 — https://mdnexa.online/products/closed-test-kit/
 - **ECHO** — $19 — https://mdnexa.online/products/echo/
 - **ECHO: Blocks** — $9 — https://mdnexa.online/products/echo-blocks/
 - **ECHO: Cosmos** — $9 — https://mdnexa.online/products/echo-cosmos/
@@ -20,8 +21,10 @@
 - **The Launch Audit** — Free — https://mdnexa.online/products/launch-audit/
 - **The Launch Copy Pack** — $5 — https://mdnexa.online/products/launch-copy-pack/
 - **Level Liar** — $7 — https://mdnexa.online/products/level-liar/
-- **Merge Lab** — $7 — https://mdnexa.online/products/merge-lab/
+- **Loop** — $7 — https://mdnexa.online/products/loop/
+- **Merge Lab** — $0.99 — https://mdnexa.online/products/merge-lab/
 - **Nexa Dodge** — $9 — https://mdnexa.online/products/nexa-dodge/
+- **One Shot** — $7 — https://mdnexa.online/products/one-shot/
 - **Play Launch Kit** — $19 — https://mdnexa.online/products/play-launch-kit/
 - **The Play Rejection List** — $3 — https://mdnexa.online/products/play-rejections/
 - **The Press Kit** — $6 — https://mdnexa.online/products/press-kit/
@@ -53,4 +56,4 @@ Any browser from 2021 onwards. The canvas games scale to device pixel ratio and 
 Reply to your receipt within 30 days and you get a refund. You keep the files — arguing about a 30 KB ZIP is not a good use of anyone's day.
 
 **Is there a discount right now?**  
-Yes. LAUNCH20 takes 20% off every paid product at checkout: the Game Kit goes from $39 to $31.20, the Landing Kit from $29 to $23.20, and a $7 game source to $5.60. The buy buttons on this page already apply it, so you do not have to type anything — and it does not expire.
+Yes. LAUNCH20 takes 20% off either kit at checkout: the Game Kit goes from $39 to $31.20 and the Landing Kit from $29 to $23.20. The buy buttons on this page already apply it, so you do not have to type anything — and it does not expire.

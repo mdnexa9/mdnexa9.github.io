@@ -28,6 +28,7 @@
 
 ## ألعاب مثلها
 
+- [ألعاب مثل Kingdom Rush](https://mdnexa.online/ar/play/games-like-kingdom-rush/)
 - [ألعاب مثل بلانتس ضد زومبي](https://mdnexa.online/ar/play/games-like-plants-vs-zombies/)
 - [ألعاب مثل سيم سيتي](https://mdnexa.online/ar/play/games-like-simcity/)
 
