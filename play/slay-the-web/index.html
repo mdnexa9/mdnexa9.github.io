@@ -27,8 +27,22 @@ a{color:#4ed5ff}
 h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
 .lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
 .tip{margin:14px 0 0;padding:11px 14px;border:1px solid rgba(78,213,255,.35);border-radius:12px;background:rgba(78,213,255,.08);color:#d7e6f2;font-size:15px;max-width:660px}
-.ask{margin:24px 0 12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ask{margin:22px 0 0;font-weight:700}
+.next{margin:14px 0 4px;padding:16px;border:1px solid rgba(78,213,255,.45);border-radius:18px;
+background:linear-gradient(160deg,rgba(78,213,255,.14),rgba(11,14,30,.95));max-width:660px}
+.next .nk{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3ff}
+.next .top{display:flex;gap:14px;align-items:center}
+.next img{width:104px;height:104px;flex:0 0 104px;border-radius:14px;object-fit:cover;background:#10142a}
+.next .meta{display:flex;flex-direction:column;gap:4px}
+.next .nt{font-size:19px;font-weight:800;line-height:1.25}
+.next .star{font-size:13px;font-weight:700;color:#ffd166;white-space:nowrap}
+.next .nn{font-size:14px;color:#c6cbe6;line-height:1.5}
+.next .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px 20px;
+border-radius:14px;background:#4ed5ff;color:#04121a;font-weight:800;font-size:17px;text-decoration:none}
+.next .go:hover,.next .go:focus-visible{background:#7ae2ff}
+.next .about{display:inline-block;margin-top:10px;font-size:13px;color:#9fb4d6}
+.more{margin:20px 0 10px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
 overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card:hover,.card:focus-visible{border-color:rgba(78,213,255,.55)}
@@ -36,6 +50,8 @@ overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card .body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
 .card .t{font-weight:700;font-size:15px}
 .card .n{font-size:13px;color:#aab1d4;line-height:1.45}
+.card .go{align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;
+background:#4ed5ff;color:#04121a;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
 text-decoration:none;background:#4ed5ff;color:#04121a}
@@ -54,9 +70,16 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 <p class="kicker">Retired game</p>
 <h1>Slay the Web is no longer part of MD Nexa Arcade</h1>
 <p class="lead">Slay the Web was a third-party (hosted) game. We removed it from the arcade, so this page no longer loads the game.</p>
+<p class="ask">Looking for a roguelike run to lose an evening to? Try one of these free games instead:</p>
+<div class="next"><p class="nk">Closest game still in the arcade — play it now</p><div class="top"><img src="/play/covers/sunforge.jpg" alt="" width="512" height="512"><div class="meta"><span class="nt">Sunforge <span class="star">★ 4.7</span></span><span class="nn">An action RPG: pick a class, clear a new dungeon each run and beat bosses.</span></div></div><a class="go" href="/play/sunforge/play/">▶ Play Sunforge now</a><a class="about" href="/play/sunforge/">More about Sunforge</a></div>
+<p class="more">More free games like it — every card starts the game right away:</p>
+<div class="grid">
+<a class="card" href="/play/shattered-pixel-dungeon/play/"><img src="/play/covers/shattered-pixel-dungeon.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Shattered Pixel Dungeon</span><span class="n">A classic roguelike dungeon crawler: every run is new and every death is a lesson.</span><span class="go">▶ Play now</span></span></a>
+<a class="card" href="/play/loststorm/play/"><img src="/play/covers/loststorm.jpg" alt="" width="512" height="512"><span class="body"><span class="t">The Lost Storm</span><span class="n">A story-driven action RPG: click to move, fight through a storm-swept world and spend skill points.</span><span class="go">▶ Play now</span></span></a>
+</div>
 <div class="guide"><h2>About Slay the Web</h2>
 <p>Slay the Web was a small browser deck-builder: pick cards, build a deck, and fight through a run that changes each time. Roguelike decks are slow to learn and fast to love.</p>
-<p>The arcade link was a hosted open-source game and has been removed. The games below are our own roguelike and dungeon runs: free, in the browser, with no account and no download.</p>
+<p>The arcade link was a hosted open-source game and has been removed. The games on this page are free roguelike and dungeon runs in the browser, open-source and built here: no account and no download.</p>
 <h2>Questions</h2>
 <details class="faq"><summary>Can I still play Slay the Web on MD Nexa?</summary><p>No. Slay the Web was a hosted third-party game and has been removed. The games on this page are free browser alternatives that work today.</p></details>
 <details class="faq"><summary>Do these games need a download or an account?</summary><p>No. They run in the browser on phone and desktop, free, with no account and no install.</p></details>
@@ -64,12 +87,7 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 </div>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Slay the Web","itemListElement":[{"@type":"ListItem","position":1,"name":"Sunforge","url":"/play/sunforge/"},{"@type":"ListItem","position":2,"name":"Shattered Pixel Dungeon","url":"/play/shattered-pixel-dungeon/"},{"@type":"ListItem","position":3,"name":"The Lost Storm","url":"/play/loststorm/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I still play Slay the Web on MD Nexa?","acceptedAnswer":{"@type":"Answer","text":"No. Slay the Web was a hosted third-party game and has been removed. The games on this page are free browser alternatives that work today."}},{"@type":"Question","name":"Do these games need a download or an account?","acceptedAnswer":{"@type":"Answer","text":"No. They run in the browser on phone and desktop, free, with no account and no install."}},{"@type":"Question","name":"Do they work without internet?","acceptedAnswer":{"@type":"Answer","text":"Our own games work offline after the first visit: open the game once while online and the browser saves it on your device."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"MD Nexa Arcade","item":"https://mdnexa.online/play/"},{"@type":"ListItem","position":3,"name":"Slay the Web","item":"https://mdnexa.online/play/slay-the-web/"}]}</script><p class="ask">Looking for a roguelike run to lose an evening to? Try one of these free games instead:</p>
-<div class="grid">
-<a class="card" href="/play/sunforge/"><img src="/play/covers/sunforge.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Sunforge</span><span class="n">An action RPG: pick a class, clear a new dungeon each run and beat bosses.</span></span></a>
-<a class="card" href="/play/shattered-pixel-dungeon/"><img src="/play/covers/shattered-pixel-dungeon.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Shattered Pixel Dungeon</span><span class="n">A classic roguelike dungeon crawler: every run is new and every death is a lesson.</span></span></a>
-<a class="card" href="/play/loststorm/"><img src="/play/covers/loststorm.jpg" alt="" width="512" height="512"><span class="body"><span class="t">The Lost Storm</span><span class="n">A story-driven action RPG: click to move, fight through a storm-swept world and spend skill points.</span></span></a>
-</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"MD Nexa Arcade","item":"https://mdnexa.online/play/"},{"@type":"ListItem","position":3,"name":"Slay the Web","item":"https://mdnexa.online/play/slay-the-web/"}]}</script>
 <div class="cta"><a class="btn" href="/play/">Browse all 70 free games</a><a class="btn ghost" href="/">MD Nexa home</a></div>
 </main>
 </body>

@@ -27,8 +27,22 @@ a{color:#4ed5ff}
 h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
 .lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
 .tip{margin:14px 0 0;padding:11px 14px;border:1px solid rgba(78,213,255,.35);border-radius:12px;background:rgba(78,213,255,.08);color:#d7e6f2;font-size:15px;max-width:660px}
-.ask{margin:24px 0 12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ask{margin:22px 0 0;font-weight:700}
+.next{margin:14px 0 4px;padding:16px;border:1px solid rgba(78,213,255,.45);border-radius:18px;
+background:linear-gradient(160deg,rgba(78,213,255,.14),rgba(11,14,30,.95));max-width:660px}
+.next .nk{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3ff}
+.next .top{display:flex;gap:14px;align-items:center}
+.next img{width:104px;height:104px;flex:0 0 104px;border-radius:14px;object-fit:cover;background:#10142a}
+.next .meta{display:flex;flex-direction:column;gap:4px}
+.next .nt{font-size:19px;font-weight:800;line-height:1.25}
+.next .star{font-size:13px;font-weight:700;color:#ffd166;white-space:nowrap}
+.next .nn{font-size:14px;color:#c6cbe6;line-height:1.5}
+.next .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px 20px;
+border-radius:14px;background:#4ed5ff;color:#04121a;font-weight:800;font-size:17px;text-decoration:none}
+.next .go:hover,.next .go:focus-visible{background:#7ae2ff}
+.next .about{display:inline-block;margin-top:10px;font-size:13px;color:#9fb4d6}
+.more{margin:20px 0 10px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
 overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card:hover,.card:focus-visible{border-color:rgba(78,213,255,.55)}
@@ -36,6 +50,8 @@ overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card .body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
 .card .t{font-weight:700;font-size:15px}
 .card .n{font-size:13px;color:#aab1d4;line-height:1.45}
+.card .go{align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;
+background:#4ed5ff;color:#04121a;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
 text-decoration:none;background:#4ed5ff;color:#04121a}
@@ -54,9 +70,16 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 <p class="kicker">لعبة مُزالة</p>
 <h1>SkiFree لم تعد جزءًا من أركيد MD Nexa</h1>
 <p class="lead">كانت SkiFree لعبة خارجية مستضافة. أزلناها من الأركيد، لذلك لم تعد هذه الصفحة تحمّل اللعبة.</p>
+<p class="ask">هذه ألعاب مجانية من الأركيد قريبة منها — جرّب واحدة بدلاً منها:</p>
+<div class="next"><p class="nk">أقرب لعبة ما زالت في الأركيد — العبها الآن</p><div class="top"><img src="/play/covers/turbo-drift.jpg" alt="" width="512" height="512"><div class="meta"><span class="nt">دريفت تيربو <span class="star">★ 4.5</span></span><span class="nn">طريق نيون متعرّج: اشق بين السيارات، واشحن النيترو بالانزلاق، واستخدمه قبل أن يسبقك الطريق. السرعة لا ترحم.</span></div></div><a class="go" href="https://mdnexa.online/play/turbo-drift/play/?lang=ar">▶ العب دريفت تيربو الآن</a><a class="about" href="/ar/play/turbo-drift/">المزيد عن دريفت تيربو</a></div>
+<p class="more">المزيد من الألعاب المجانية المشابهة — كل بطاقة تبدأ اللعب فورًا:</p>
+<div class="grid">
+<a class="card" href="https://mdnexa.online/play/baron/play/?lang=ar"><img src="/play/covers/baron.jpg" alt="" width="512" height="512"><span class="body"><span class="t">بارون</span><span class="n">لعبة طيران كرتونية ثلاثية الأبعاد: ابنِ طائرة شراعية أو نفّاثة أو طائرة نفاثة في الحظيرة، وأقلع من مدرج، واكتب رسالة في السماء، واهبط بسلام.</span><span class="go">▶ العب الآن</span></span></a>
+<a class="card" href="https://mdnexa.online/play/kart-royale/play/?lang=ar"><img src="/play/covers/kart-royale.jpg" alt="" width="512" height="512"><span class="body"><span class="t">كارت رويال</span><span class="n">سباق كارت ثلاثي الأبعاد: انزلق لتحصل على تيربو مصغّر، واستخدم العناصر، وتجاوز الخصوم على مسار متولّد. الفوز لمن يعرف متى ينزلق.</span><span class="go">▶ العب الآن</span></span></a>
+</div>
 <div class="guide"><h2>عن SkiFree</h2>
 <p>SkiFree هي لعبة التزلج من 1991: مرّ بين الأعلام، واحترس من وحش الثلج الذي يطاردك في النهاية. كثيرون يتذكرون الوحش أكثر من التزلج.</p>
-<p>نسخة الأركيد كانت لعبة مستضافة وقد أزلناها. ألعاب السباق أدناه من صنعنا: إحساس بالتزلج والانحراف، مجانية في المتصفح، وسريعة البدء على الجوال.</p>
+<p>نسخة الأركيد كانت لعبة مستضافة وقد أزلناها. ألعاب السباق في هذه الصفحة مجانية في المتصفح، مفتوحة المصدر أو مستضافة هنا: إحساس بالتزلج والانحراف، وسريعة البدء على الجوال.</p>
 <h2>أسئلة</h2>
 <details class="faq"><summary>هل أستطيع لعب SkiFree على MD Nexa؟</summary><p>لا. SkiFree كانت لعبة مستضافة من طرف آخر وقد أزلناها. الألعاب في هذه الصفحة بدائل مجانية في المتصفح تعمل اليوم.</p></details>
 <details class="faq"><summary>هل تحتاج هذه الألعاب إلى تحميل أو حساب؟</summary><p>لا. تعمل في المتصفح على الجوال والكمبيوتر، مجانية، بلا حساب وبلا تثبيت.</p></details>
@@ -64,12 +87,7 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 </div>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"SkiFree","itemListElement":[{"@type":"ListItem","position":1,"name":"دريفت تيربو","url":"/ar/play/turbo-drift/"},{"@type":"ListItem","position":2,"name":"بارون","url":"/ar/play/baron/"},{"@type":"ListItem","position":3,"name":"كارت رويال","url":"/ar/play/kart-royale/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل أستطيع لعب SkiFree على MD Nexa؟","acceptedAnswer":{"@type":"Answer","text":"لا. SkiFree كانت لعبة مستضافة من طرف آخر وقد أزلناها. الألعاب في هذه الصفحة بدائل مجانية في المتصفح تعمل اليوم."}},{"@type":"Question","name":"هل تحتاج هذه الألعاب إلى تحميل أو حساب؟","acceptedAnswer":{"@type":"Answer","text":"لا. تعمل في المتصفح على الجوال والكمبيوتر، مجانية، بلا حساب وبلا تثبيت."}},{"@type":"Question","name":"هل تعمل بدون إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"ألعابنا تعمل بدون إنترنت بعد أول زيارة: افتح اللعبة مرة وأنت متصل فيحفظها المتصفح على جهازك."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"MD Nexa Arcade","item":"https://mdnexa.online/ar/play/"},{"@type":"ListItem","position":3,"name":"SkiFree","item":"https://mdnexa.online/ar/play/skifree/"}]}</script><p class="ask">هذه ألعاب مجانية من الأركيد قريبة منها — جرّب واحدة بدلاً منها:</p>
-<div class="grid">
-<a class="card" href="/ar/play/turbo-drift/"><img src="/play/covers/turbo-drift.jpg" alt="" width="512" height="512"><span class="body"><span class="t">دريفت تيربو</span><span class="n"></span></span></a>
-<a class="card" href="/ar/play/baron/"><img src="/play/covers/baron.jpg" alt="" width="512" height="512"><span class="body"><span class="t">بارون</span><span class="n"></span></span></a>
-<a class="card" href="/ar/play/kart-royale/"><img src="/play/covers/kart-royale.jpg" alt="" width="512" height="512"><span class="body"><span class="t">كارت رويال</span><span class="n"></span></span></a>
-</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MD Nexa","item":"https://mdnexa.online/"},{"@type":"ListItem","position":2,"name":"MD Nexa Arcade","item":"https://mdnexa.online/ar/play/"},{"@type":"ListItem","position":3,"name":"SkiFree","item":"https://mdnexa.online/ar/play/skifree/"}]}</script>
 <div class="cta"><a class="btn" href="/ar/play/">تصفّح كل الألعاب المجانية (70)</a><a class="btn ghost" href="/ar/">الرئيسية</a></div>
 </main>
 </body>

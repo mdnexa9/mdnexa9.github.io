@@ -24,8 +24,22 @@ a{color:#4ed5ff}
 h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
 .lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
 .tip{margin:14px 0 0;padding:11px 14px;border:1px solid rgba(78,213,255,.35);border-radius:12px;background:rgba(78,213,255,.08);color:#d7e6f2;font-size:15px;max-width:660px}
-.ask{margin:24px 0 12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ask{margin:22px 0 0;font-weight:700}
+.next{margin:14px 0 4px;padding:16px;border:1px solid rgba(78,213,255,.45);border-radius:18px;
+background:linear-gradient(160deg,rgba(78,213,255,.14),rgba(11,14,30,.95));max-width:660px}
+.next .nk{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3ff}
+.next .top{display:flex;gap:14px;align-items:center}
+.next img{width:104px;height:104px;flex:0 0 104px;border-radius:14px;object-fit:cover;background:#10142a}
+.next .meta{display:flex;flex-direction:column;gap:4px}
+.next .nt{font-size:19px;font-weight:800;line-height:1.25}
+.next .star{font-size:13px;font-weight:700;color:#ffd166;white-space:nowrap}
+.next .nn{font-size:14px;color:#c6cbe6;line-height:1.5}
+.next .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px 20px;
+border-radius:14px;background:#4ed5ff;color:#04121a;font-weight:800;font-size:17px;text-decoration:none}
+.next .go:hover,.next .go:focus-visible{background:#7ae2ff}
+.next .about{display:inline-block;margin-top:10px;font-size:13px;color:#9fb4d6}
+.more{margin:20px 0 10px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
 overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card:hover,.card:focus-visible{border-color:rgba(78,213,255,.55)}
@@ -33,6 +47,8 @@ overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card .body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
 .card .t{font-weight:700;font-size:15px}
 .card .n{font-size:13px;color:#aab1d4;line-height:1.45}
+.card .go{align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;
+background:#4ed5ff;color:#04121a;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
 text-decoration:none;background:#4ed5ff;color:#04121a}
@@ -52,11 +68,13 @@ text-decoration:none;background:#4ed5ff;color:#04121a}
 <h1>Rampart is no longer part of MD Nexa Arcade</h1>
 <p class="lead">Rampart was a third-party (hosted) game. We removed it from the arcade, so this page no longer loads the game.</p>
 <p class="ask">These free games from the arcade are close in style — try one instead:</p>
+<div class="next"><p class="nk">Closest game still in the arcade — play it now</p><div class="top"><img src="/play/covers/node-nine.jpg" alt="" width="512" height="512"><div class="meta"><span class="nt">Node Nine <span class="star">★ 4.7</span></span><span class="nn">A neon tower defence on a circuit board: four sentries, three levels each, and a swarm that never stops coming.</span></div></div><a class="go" href="/play/node-nine/play/">▶ Play Node Nine now</a><a class="about" href="/play/node-nine/">More about Node Nine</a></div>
+<p class="more">More free games like it — every card starts the game right away:</p>
 <div class="grid">
-<a class="card" href="/play/node-nine/"><img src="/play/covers/node-nine.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Node Nine</span><span class="n"></span></span></a>
-<a class="card" href="/play/tic-tac-tactics/"><img src="/play/covers/tic-tac-tactics.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Tic Tac Tactics</span><span class="n"></span></span></a>
-<a class="card" href="/play/shapez/"><img src="/play/covers/shapez.jpg" alt="" width="512" height="512"><span class="body"><span class="t">shapez</span><span class="n"></span></span></a>
+<a class="card" href="/play/tic-tac-tactics/play/"><img src="/play/covers/tic-tac-tactics.jpg" alt="" width="512" height="512"><span class="body"><span class="t">Tic Tac Tactics</span><span class="n">Nine squares, three difficulties, and an AI on hard that has never lost a game of tic-tac-toe.</span><span class="go">▶ Play now</span></span></a>
+<a class="card" href="/play/shapez/play/"><img src="/play/covers/shapez.jpg" alt="" width="512" height="512"><span class="body"><span class="t">shapez</span><span class="n">The open-source factory game: cut, paint and merge shapes on belts until the hub gets the shape it wants.</span><span class="go">▶ Play now</span></span></a>
 </div>
+
 <div class="cta"><a class="btn" href="/play/">Browse all 70 free games</a><a class="btn ghost" href="/">MD Nexa home</a></div>
 </main>
 </body>

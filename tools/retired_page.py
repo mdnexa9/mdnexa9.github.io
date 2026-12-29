@@ -12,6 +12,10 @@ Regenerate the pages of the games retired so far:
 
     python3 tools/retired_page.py voxelcraft almost-there
 
+Regenerate every retired page in the arcade:
+
+    python3 tools/retired_page.py --all
+
 The retire scripts (retire_hosted.py, hosted_cull.py) call write() for each
 game they remove, so a new retirement gets the same page.
 """
@@ -169,6 +173,231 @@ PICKS = {
              "جري بزر واحد: اضغط مطولًا لتقفز أعلى ونقرة أخرى في الهواء لتجتاز الجزر المكسورة والأشواك والدرونات."),
         ],
     ),
+    "lumen-isles": (
+        ("Came for a calm 3D world of floating islands? Play one of these free games now:",
+         "جئت من أجل عالم ثلاثي الأبعاد هادئ من جزر عائمة؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("sky-isles",
+             "Explore nine floating 3D islands linked by rope bridges above the clouds.",
+             "استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب تربطها جسور حبال."),
+            ("tiny-planet",
+             "Run around a tiny 3D world that spins under your feet.",
+             "اجرِ حول عالم ثلاثي الأبعاد صغير يدور تحت قدميك."),
+            ("cayley",
+             "Fly nine aircraft over a 3D landscape in a free flight simulator.",
+             "طر بتسع طائرات فوق تضاريس ثلاثية الأبعاد في محاكي طيران مجاني."),
+        ],
+    ),
+    "tiny-world": (
+        ("Came to walk around a small 3D island? Play one of these free games now:",
+         "جئت لتتجول في جزيرة ثلاثية الأبعاد صغيرة؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("sky-isles",
+             "Walk nine floating 3D islands above the clouds at your own pace.",
+             "تجوّل بين تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب بالوتيرة التي تريد."),
+            ("tiny-planet",
+             "A 3D endless runner on a tiny world that spins under your feet.",
+             "لعبة جري لا نهائية ثلاثية الأبعاد على عالم صغير يدور تحت قدميك."),
+            ("cayley",
+             "Take off and cruise a 3D coast in a free flight simulator with nine aircraft.",
+             "أقلع وحلّق فوق ساحل ثلاثي الأبعاد في محاكي طيران مجاني بتسع طائرات."),
+        ],
+    ),
+    "littlecity": (
+        ("Came to build and run a city? Play one of these free games now:",
+         "جئت لتبني مدينة وتديرها؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("micropolis",
+             "The open-source city simulator: zone land, lay roads and set the tax rate.",
+             "محاكي المدن مفتوح المصدر: خطّط الأرض ومدّ الطرق واضبط الضرائب."),
+            ("kiosk",
+             "A three-minute shop tycoon: serve the queue, then spend the tips on upgrades.",
+             "إدارة متجر في ثلاث دقائق: اخدُم الطابور ثم أنفق البقشيش على التطوير."),
+            ("node-nine",
+             "A neon tower defence on a circuit board: four sentries against a never-ending swarm.",
+             "دفاع أبراج نيون على لوحة إلكترونية: أربع نقاط مراقبة ضد سرب لا يتوقف."),
+        ],
+    ),
+    "sunset-drive": (
+        ("Came for a fast road race at sunset? Play one of these free racing games now:",
+         "جئت من أجل سباق طريق سريع عند الغروب؟ العب إحدى ألعاب السباق المجانية الآن:"),
+        [
+            ("turbo-drift",
+             "Weave through traffic on a neon highway and bank nitro for the boost.",
+             "انسلّ بين السيارات على طريق نيون سريع واجمع النيترو للانطلاق."),
+            ("hexgl",
+             "An anti-gravity racer on a sky track with boost pads and lap times.",
+             "سباق مضاد للجاذبية على مسار في السماء بمنصات تعزيز وأزمنة لفات."),
+            ("kart-royale",
+             "A 3D kart racer with drift, mini-turbos and items against seven rivals.",
+             "سباق كارت ثلاثي الأبعاد مع انحراف وتعزيزات وأسلحة ضد سبعة منافسين."),
+        ],
+    ),
+    "beatline": (
+        ("Came for a rhythm game to chase a high score? Play one of these free arcade games now:",
+         "جئت من أجل لعبة إيقاع لمطاردة أفضل نتيجة؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("neon-vortex",
+             "Our 3D tunnel runner: thread the gaps, catch orbs and keep the speed climbing.",
+             "لعبة الجري في نفق ثلاثي الأبعاد: اعبر الفتحات والتقط الكرات وحافظ على تصاعد السرعة."),
+            ("flip-rush",
+             "A one-tap gravity-flip runner: find the rhythm and dodge neon spikes.",
+             "جري بنقرة واحدة بقلب الجاذبية: اعثر على الإيقاع وتفادَ الأشواك النيون."),
+            ("pulse-fighter",
+             "A timing duel: punch, kick and block against a rival who telegraphs every attack.",
+             "مبارزة توقيت: اضرب وارفس وصدّ خصمًا يكشف كل هجمة قبل وقوعها."),
+        ],
+    ),
+    "tap-tap-tap": (
+        ("Came for a quick one-finger reflex game? Play one of these free games now:",
+         "جئت من أجل لعبة ردود فعل سريعة بإصبع واحد؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("dodge",
+             "Our reflex game: drag or use the arrow keys and stay clear of speeding blocks.",
+             "لعبة ردود الفعل من صنعنا: اسحب أو استخدم الأسهم وابقَ بعيدًا عن المكعبات المتسارعة."),
+            ("flip-rush",
+             "A one-tap runner: tap to flip gravity and dodge neon spikes.",
+             "جري بنقرة واحدة: انقر لقلب الجاذبية وتفادَ الأشواك النيون."),
+            ("sky-hop",
+             "Tap to lift a paper glider over a sunset city and ride the thermals.",
+             "انقر لرفع طائرة ورقية فوق مدينة عند الغروب وامتطِ التيارات الدافئة."),
+        ],
+    ),
+    "watchtower": (
+        ("Came to build towers and hold the line? Play one of these free tower defence games now:",
+         "جئت لتبني الأبراج وتصدّ الهجمات؟ العب إحدى ألعاب دفاع الأبراج المجانية الآن:"),
+        [
+            ("cinderwatch",
+             "A 3D tower defence: four towers, twenty monsters and five lands.",
+             "دفاع أبراج ثلاثي الأبعاد: أربعة أبراج وعشرون نوعًا من الوحوش وخمس أراضٍ."),
+            ("node-nine",
+             "A neon tower defence on a circuit board: four sentries, three levels each.",
+             "دفاع أبراج نيون على لوحة إلكترونية: أربع نقاط مراقبة بثلاثة مستويات لكل منها."),
+            ("emberhold",
+             "Hold the last burning reactor through endless waves with three weapons and a dash.",
+             "احمِ آخر مفاعل مشتعل عبر موجات لا تنتهي بثلاثة أسلحة وانطلاقة سريعة."),
+        ],
+    ),
+    "wordpluck": (
+        ("Came for a word game to test your speed? Play one of these free word and brain games now:",
+         "جئت من أجل لعبة كلمات لاختبار سرعتك؟ العب إحدى ألعاب الكلمات والذهن المجانية الآن:"),
+        [
+            ("kalima",
+             "A word game from us: guess the word one letter at a time, six tries a day.",
+             "لعبة كلمات من صنعنا: خمّن الكلمة حرفًا حرفًا بست محاولات كل يوم."),
+            ("trivault",
+             "A daily trivia run: five questions, twenty seconds each, and a result you can share.",
+             "جولة معلومات يومية: خمسة أسئلة بعشرين ثانية لكل سؤال ونتيجة قابلة للمشاركة."),
+            ("echo-blocks",
+             "A neon 8x8 block puzzle with musical combo chains.",
+             "ألغاز مكعبات نيون 8×8 بسلاسل كومبو موسيقية."),
+        ],
+    ),
+    "gauntlet": (
+        ("Came to crawl a dungeon and level a hero? Play one of these free RPGs now:",
+         "جئت لتستكشف زنزانة وتطوّر بطلًا؟ العب إحدى ألعاب تقمص الأدوار المجانية الآن:"),
+        [
+            ("shattered-pixel-dungeon",
+             "The open-source dungeon roguelike: six heroes, 26 floors and hundreds of items.",
+             "روجلايك الزنزانة مفتوح المصدر: ستة أبطال و26 طابقًا ومئات العناصر."),
+            ("loststorm",
+             "A 3D action RPG: click to fight, spend skill points and cross a storm-swept world.",
+             "أكشن آر بي جي ثلاثي الأبعاد: انقر للقتال ووزّع نقاط المهارات واعبر عالمًا تجتاحه العاصفة."),
+            ("sunforge",
+             "Pick a class and clear a new isometric dungeon each run.",
+             "اختر صنفك واملأ زنزانة جديدة كل محاولة."),
+        ],
+    ),
+    "openttd": (
+        ("Came to build networks and grow a business? Play one of these free management games now:",
+         "جئت لتبني شبكات وتنمّي مشروعًا؟ العب إحدى ألعاب الإدارة المجانية الآن:"),
+        [
+            ("shapez",
+             "The open-source factory game: cut, paint and merge shapes on belts.",
+             "لعبة المصانع مفتوحة المصدر: قصّ ولوّن ودمج الأشكال على السيور."),
+            ("micropolis",
+             "The open-source city simulator: zone land, lay roads and set taxes.",
+             "محاكي المدن مفتوح المصدر: خطّط الأرض ومدّ الطرق واضبط الضرائب."),
+            ("kiosk",
+             "A three-minute shop tycoon: serve the queue and spend the tips on upgrades.",
+             "إدارة متجر في ثلاث دقائق: اخدُم الطابور وأنفق البقشيش على التطوير."),
+        ],
+    ),
+    "unciv": (
+        ("Came for a turn-based strategy game to sink hours into? Play one of these free strategy games now:",
+         "جئت من أجل لعبة استراتيجية بالأدوار تغرق فيها ساعات؟ العب إحدى هذه الألعاب الاستراتيجية المجانية الآن:"),
+        [
+            ("micropolis",
+             "Run a whole city: zone land, lay roads, set taxes and watch it grow.",
+             "أدر مدينة كاملة: خطّط الأرض ومدّ الطرق واضبط الضرائب وشاهدها تنمو."),
+            ("cinderwatch",
+             "A 3D tower defence with an AI commander you can switch on.",
+             "دفاع أبراج ثلاثي الأبعاد بقائد ذكاء اصطناعي يمكنك تشغيله."),
+            ("node-nine",
+             "A neon tower defence: four sentries and three levels each.",
+             "دفاع أبراج نيون: أربع نقاط مراقبة بثلاثة مستويات لكل منها."),
+        ],
+    ),
+    "draughts": (
+        ("Came for a game of checkers on a board? Play one of these free board and puzzle games now:",
+         "جئت من أجل لعبة ضامة على اللوح؟ العب إحدى ألعاب اللوح والألغاز المجانية الآن:"),
+        [
+            ("chess",
+             "Full chess against the computer: drag to move and pick from five levels.",
+             "شطرنج كامل ضد الكمبيوتر: اسحب للتحريك واختر من خمسة مستويات."),
+            ("tic-tac-tactics",
+             "Nine squares and an AI that never loses on hard.",
+             "تسع مربعات وذكاء اصطناعي لا يخسر على الصعب."),
+            ("mahjong-solitaire",
+             "Classic mahjong solitaire with hints, undo and several layouts.",
+             "محجونج كلاسيكي مع تلميحات وتراجع وتصاميم متعددة."),
+        ],
+    ),
+    "rainline": (
+        ("Came for a fast neon racer? Play one of these free racing games now:",
+         "جئت من أجل سباق نيون سريع؟ العب إحدى ألعاب السباق المجانية الآن:"),
+        [
+            ("turbo-drift",
+             "Weave through traffic on a neon highway and bank nitro for the boost.",
+             "انسلّ بين السيارات على طريق نيون سريع واجمع النيترو للانطلاق."),
+            ("hexgl",
+             "An anti-gravity racer on a sky track with boost pads and lap times.",
+             "سباق مضاد للجاذبية على مسار في السماء بمنصات تعزيز وأزمنة لفات."),
+            ("pelican-ride",
+             "A 3D endless coastal ride: a pelican on a bicycle down a sunny shore road.",
+             "جولة ساحلية لا تنتهي ثلاثية الأبعاد: بجعة على دراجة على طريق ساحلي مشمس."),
+        ],
+    ),
+    "luminous-lake": (
+        ("Came for a calm, scenic place to unwind? Play one of these free games now:",
+         "جئت من أجل مكان هادئ وجميل للاسترخاء؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("sky-isles",
+             "Explore nine floating 3D islands above the clouds at your own pace.",
+             "استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب بالوتيرة التي تريد."),
+            ("cayley",
+             "A free flight simulator: take off, cruise the coast and land nine aircraft.",
+             "محاكي طيران مجاني: أقلع وحلّق فوق الساحل وهبط بتسع طائرات."),
+            ("tiny-planet",
+             "Hop ridges and collect crystals on a tiny 3D world that spins under your feet.",
+             "اقفز فوق التلال واجمع الكريستالات على عالم ثلاثي الأبعاد صغير يدور تحت قدميك."),
+        ],
+    ),
+    "bitburner": (
+        ("Came for an idle game that grows while you are away? Play one of these free idle games now:",
+         "جئت من أجل لعبة إنتاج تلقائي تكبر وأنت بعيد؟ العب إحدى هذه الألعاب المجانية الآن:"),
+        [
+            ("foundry",
+             "Our idle game: eight machines, a tap upgrade and ore that arrives while the page is closed.",
+             "لعبة الإنتاج التلقائي من صنعنا: ثماني آلات وترقية بالنقر وخام يصل حتى والصفحة مغلقة."),
+            ("antimatter-dimensions",
+             "Eight dimensions buying each other, then boosts, galaxies and infinity.",
+             "ثمانية أبعاد تشتري بعضها ثم تعزيزات ومجرّات ولا نهاية."),
+            ("space-company",
+             "Mine metal, build machines that mine for you and research the next tier.",
+             "استخرج المعدن وابنِ آلات تستخرجه عنك وابحث في المستوى التالي."),
+        ],
+    ),
 }
 
 DEFAULT_INTRO = (
@@ -211,6 +440,11 @@ TEXT = {
     "en": {
         "lang": ' lang="en"',
         "kicker": "Retired game",
+        "next_kicker": "Closest game still in the arcade — play it now",
+        "next_btn": "▶ Play {title} now",
+        "next_about": "More about {title}",
+        "more": "More free games like it — every card starts the game right away:",
+        "card_play": "▶ Play now",
         "title": "{name} retired? Play free browser games like it | MD Nexa",
         "desc": "{name} has left MD Nexa Arcade. Play free browser games like it now: {names}. No download, no account.",
         "title_cat": "{name} retired? Play free {word} games in your browser | MD Nexa",
@@ -231,6 +465,11 @@ TEXT = {
     "ar": {
         "lang": ' lang="ar" dir="rtl"',
         "kicker": "لعبة مُزالة",
+        "next_kicker": "أقرب لعبة ما زالت في الأركيد — العبها الآن",
+        "next_btn": "▶ العب {title} الآن",
+        "next_about": "المزيد عن {title}",
+        "more": "المزيد من الألعاب المجانية المشابهة — كل بطاقة تبدأ اللعب فورًا:",
+        "card_play": "▶ العب الآن",
         "title": "أُزيلت {name}؟ العب ألعابًا مجانية مشابهة في متصفحك | MD Nexa",
         "desc": "{name} لم تعد في أركيد MD Nexa. العب الآن ألعابًا مجانية مشابهة: {names}. بدون تحميل وبدون حساب.",
         "title_cat": "أُزيلت {name}؟ العب ألعاب {word} مجانية في متصفحك | MD Nexa",
@@ -265,8 +504,22 @@ a{color:#4ed5ff}
 h1{margin:0 0 12px;font-size:clamp(24px,5vw,34px);line-height:1.22}
 .lead{color:#c6cbe6;margin:0 0 6px;max-width:660px}
 .tip{margin:14px 0 0;padding:11px 14px;border:1px solid rgba(78,213,255,.35);border-radius:12px;background:rgba(78,213,255,.08);color:#d7e6f2;font-size:15px;max-width:660px}
-.ask{margin:24px 0 12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ask{margin:22px 0 0;font-weight:700}
+.next{margin:14px 0 4px;padding:16px;border:1px solid rgba(78,213,255,.45);border-radius:18px;
+background:linear-gradient(160deg,rgba(78,213,255,.14),rgba(11,14,30,.95));max-width:660px}
+.next .nk{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3ff}
+.next .top{display:flex;gap:14px;align-items:center}
+.next img{width:104px;height:104px;flex:0 0 104px;border-radius:14px;object-fit:cover;background:#10142a}
+.next .meta{display:flex;flex-direction:column;gap:4px}
+.next .nt{font-size:19px;font-weight:800;line-height:1.25}
+.next .star{font-size:13px;font-weight:700;color:#ffd166;white-space:nowrap}
+.next .nn{font-size:14px;color:#c6cbe6;line-height:1.5}
+.next .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px 20px;
+border-radius:14px;background:#4ed5ff;color:#04121a;font-weight:800;font-size:17px;text-decoration:none}
+.next .go:hover,.next .go:focus-visible{background:#7ae2ff}
+.next .about{display:inline-block;margin-top:10px;font-size:13px;color:#9fb4d6}
+.more{margin:20px 0 10px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.09);border-radius:14px;
 overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card:hover,.card:focus-visible{border-color:rgba(78,213,255,.55)}
@@ -274,6 +527,8 @@ overflow:hidden;background:#0b0e1e;text-decoration:none;color:inherit}
 .card .body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px}
 .card .t{font-weight:700;font-size:15px}
 .card .n{font-size:13px;color:#aab1d4;line-height:1.45}
+.card .go{align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;
+background:#4ed5ff;color:#04121a;font-weight:800;font-size:13px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
 text-decoration:none;background:#4ed5ff;color:#04121a}
@@ -299,61 +554,61 @@ GUIDE = {
     "dino-run": {
         "en": [
             "Dino Run was the little runner from the Chrome offline page: a dinosaur on a desert road, cacti and birds coming from the right, one key to jump and one key to duck. It ran well because the whole game was a few kilobytes of canvas code.",
-            "The version on MD Nexa was a hosted copy of an open-source remake. It has left the arcade, and the three runners below are our own: they start in one tap, keep working offline after the first visit, and run on a phone as well as a keyboard.",
+            "The version on MD Nexa was a hosted copy of an open-source remake. It has left the arcade, and the three runners on this page are our own: they start in one tap, keep working offline after the first visit, and run on a phone as well as a keyboard.",
         ],
         "ar": [
             "Dino Run هي لعبة الجري الصغيرة التي ظهرت في صفحة Chrome بلا إنترنت: ديناصور على طريق صحراوي، وصبار وطيور قادمة من اليمين، وزر للقفز وزر للانحناء. نجحت لأن اللعبة كلها كانت بضعة كيلوبايتات من كود الرسم.",
-            "النسخة التي كانت على MD Nexa كانت نسخة مستضافة من إعادة صنع مفتوحة المصدر. أزلناها من الأركيد، وألعاب الجري الثلاث أدناه من صنعنا: تبدأ بنقرة واحدة، وتعمل بدون إنترنت بعد أول زيارة، وتعمل على الجوال كما تعمل مع لوحة المفاتيح.",
+            "النسخة التي كانت على MD Nexa كانت نسخة مستضافة من إعادة صنع مفتوحة المصدر. أزلناها من الأركيد، وألعاب الجري الثلاث في هذه الصفحة من صنعنا: تبدأ بنقرة واحدة، وتعمل بدون إنترنت بعد أول زيارة، وتعمل على الجوال كما تعمل مع لوحة المفاتيح.",
         ],
     },
     "doodle-jump": {
         "en": [
             "Doodle Jump sent a long-nosed creature up a paper notebook page, bouncing from platform to platform while the camera climbed. The trick was in the tilt and the swipe: you steered the jump, not the landing.",
-            "The arcade version was a hosted remake and has been removed. The games below are our own vertical runners and jumpers: free in the browser, no download, and playable with one finger on a phone.",
+            "The arcade version was a hosted remake and has been removed. The games on this page are our own vertical runners and jumpers: free in the browser, no download, and playable with one finger on a phone.",
         ],
         "ar": [
             "Doodle Jump كانت لعبة تصعد بمخلوق طويل الأنف على صفحة دفتر: تنقّز من منصة إلى منصة بينما تصعد الكاميرا. سرّها في الإمالة والسحب: أنت تتحكم بالقفزة لا بالهبوط.",
-            "النسخة التي كانت في الأركيد كانت إعادة صنع مستضافة وقد أزلناها. الألعاب أدناه من صنعنا: ألعاب قفز وجري عمودية، مجانية في المتصفح، بلا تحميل، وتُلعب بإصبع واحد على الجوال.",
+            "النسخة التي كانت في الأركيد كانت إعادة صنع مستضافة وقد أزلناها. الألعاب في هذه الصفحة من صنعنا: ألعاب قفز وجري عمودية، مجانية في المتصفح، بلا تحميل، وتُلعب بإصبع واحد على الجوال.",
         ],
     },
     "pacman": {
         "en": [
             "Pac-Man is the 1980 maze chase: clear the dots, eat a power pellet, turn the tables on the ghosts, and learn their paths. The arcade copy was a hosted browser clone and has been removed.",
-            "The games below are free browser alternatives from our own arcade: maze and reflex games that start in one tap, work on a phone, and keep your best score on your device.",
+            "The games on this page are free browser alternatives from our own arcade: maze and reflex games that start in one tap, work on a phone, and keep your best score on your device.",
         ],
         "ar": [
             "Pac-Man هي مطاردة المتاهة من 1980: اجمع النقاط، والتقط الكرة الكبيرة، واقلب الطاولة على الأشباح، وتعلّم مساراتها. النسخة التي كانت في الأركيد كانت لعبة مستضافة في المتصفح وقد أزلناها.",
-            "الألعاب أدناه بدائل مجانية من أركيدنا: ألعاب متاهة وردود فعل سريعة تبدأ بنقرة واحدة، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.",
+            "الألعاب في هذه الصفحة بدائل مجانية من أركيدنا: ألعاب متاهة وردود فعل سريعة تبدأ بنقرة واحدة، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.",
         ],
     },
     "flappy": {
         "en": [
             "Flappy was the one-button game everyone copied after 2013: tap to flap, pass the pipes, and accept that a score of 8 is a good day.",
-            "The copy on MD Nexa was a hosted remake and has left the arcade. The games below are our own one-tap reflex games: free, no install, and quick to restart after a crash.",
+            "The copy on MD Nexa was a hosted remake and has left the arcade. The games on this page are our own one-tap reflex games: free, no install, and quick to restart after a crash.",
         ],
         "ar": [
             "Flappy هي لعبة الزر الواحد التي قلّدها الجميع بعد 2013: انقر لترفرف، واعبر الأنابيب، واقبل أن نتيجة 8 يوم جيد.",
-            "النسخة التي كانت على MD Nexa كانت إعادة صنع مستضافة وقد أُزيلت من الأركيد. الألعاب أدناه ألعاب ردود فعل بنقرة واحدة من صنعنا: مجانية، بلا تثبيت، وسريعة إعادة البدء بعد الخسارة.",
+            "النسخة التي كانت على MD Nexa كانت إعادة صنع مستضافة وقد أُزيلت من الأركيد. الألعاب في هذه الصفحة ألعاب ردود فعل بنقرة واحدة من صنعنا: مجانية، بلا تثبيت، وسريعة إعادة البدء بعد الخسارة.",
         ],
     },
     "skifree": {
         "en": [
             "SkiFree is the 1991 downhill game: slalom between the flags, and watch out for the snow monster that chased you at the end. Many players remember the monster more than the skiing.",
-            "The arcade version was a hosted copy and has been removed. The racing games below are our own: a downhill and drift feel, free in the browser, and quick to start on a phone.",
+            "The arcade version was a hosted copy and has been removed. The racing games on this page are free in the browser, all open-source or built here: a downhill and drift feel, and quick to start on a phone.",
         ],
         "ar": [
             "SkiFree هي لعبة التزلج من 1991: مرّ بين الأعلام، واحترس من وحش الثلج الذي يطاردك في النهاية. كثيرون يتذكرون الوحش أكثر من التزلج.",
-            "نسخة الأركيد كانت لعبة مستضافة وقد أزلناها. ألعاب السباق أدناه من صنعنا: إحساس بالتزلج والانحراف، مجانية في المتصفح، وسريعة البدء على الجوال.",
+            "نسخة الأركيد كانت لعبة مستضافة وقد أزلناها. ألعاب السباق في هذه الصفحة مجانية في المتصفح، مفتوحة المصدر أو مستضافة هنا: إحساس بالتزلج والانحراف، وسريعة البدء على الجوال.",
         ],
     },
     "slay-the-web": {
         "en": [
             "Slay the Web was a small browser deck-builder: pick cards, build a deck, and fight through a run that changes each time. Roguelike decks are slow to learn and fast to love.",
-            "The arcade link was a hosted open-source game and has been removed. The games below are our own roguelike and dungeon runs: free, in the browser, with no account and no download.",
+            "The arcade link was a hosted open-source game and has been removed. The games on this page are free roguelike and dungeon runs in the browser, open-source and built here: no account and no download.",
         ],
         "ar": [
             "Slay the Web كانت لعبة بناء أوراق صغيرة في المتصفح: اختر بطاقاتك، وابنِ رزمتك، وقاتل في جولة تتغير كل مرة. أوراق الروجلايك تستغرق وقتًا لتتعلمها، وتحبها سريعًا.",
-            "الرابط في الأركيد كان للعبة مستضافة مفتوحة المصدر وقد أزيل. الألعاب أدناه من صنعنا: روجلايك وزنانق، مجانية في المتصفح، بلا حساب وبلا تحميل.",
+            "الرابط في الأركيد كان للعبة مستضافة مفتوحة المصدر وقد أزيل. الألعاب في هذه الصفحة روجلايك وزنانق مجانية في المتصفح، مفتوحة المصدر ومستضافة هنا: بلا حساب وبلا تحميل.",
         ],
     },
 }
@@ -399,10 +654,8 @@ PAGE = """<!doctype html>
 <p class="kicker">{kicker}</p>
 <h1>{h1}</h1>
 <p class="lead">{p1}</p>
-{offline}{guide}<p class="ask">{ask}</p>
-<div class="grid">
-{cards}
-</div>
+{offline}{top}
+{guide}
 <div class="cta"><a class="btn" href="{play}">{all}</a><a class="btn ghost" href="{home_url}">{home}</a></div>
 </main>
 </body>
@@ -411,20 +664,25 @@ PAGE = """<!doctype html>
 
 CARD = ('<a class="card" href="{href}"><img src="/play/covers/{slug}.jpg" alt="" '
         'width="512" height="512"><span class="body">'
-        '<span class="t">{title}</span><span class="n">{note}</span></span></a>')
+        '<span class="t">{title}</span><span class="n">{note}</span>'
+        '<span class="go">{play_label}</span></span></a>')
 
 
 def _rows():
     return json.loads((PLAY / "games.json").read_text(encoding="utf-8"))
 
 
-def _ar_names():
+def _ar_data():
     try:
         sys.path.insert(0, str(ROOT / "arcade_games"))
         from i18n_ar import GAMES
-        return {k: v[0] for k, v in GAMES.items()}
+        return GAMES
     except Exception:  # noqa: BLE001 - Arabic names are a nice-to-have
         return {}
+
+
+def _ar_names():
+    return {k: v[0] for k, v in _ar_data().items()}
 
 
 def picks_for(category, n=3):
@@ -450,10 +708,19 @@ def _name(slug, lang):
     return title if lang == "en" else title
 
 
+def _play_href(t, slug, lang):
+    """One tap into the game: the /play/ shell when it exists, else the game page."""
+    shell = (PLAY / slug / "play" / "index.html").is_file()
+    if lang == "ar":
+        return BASE + "/play/" + slug + ("/play/" if shell else "/") + "?lang=ar"
+    return t["prefix"] + slug + ("/play/" if shell else "/")
+
+
 def render(slug, lang, picks=None, intro=None, name=None, total=None):
     t = TEXT[lang]
     rows = {g["slug"]: g for g in _rows()}
     ar = _ar_names() if lang == "ar" else {}
+    ar_blurb = {k: v[1] for k, v in _ar_data().items() if len(v) > 1} if lang == "ar" else {}
     name = name or _name(slug, lang)
     if intro is None:
         intro = PICKS[slug][0] if slug in PICKS else DEFAULT_INTRO
@@ -472,14 +739,35 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
             continue
         title = (ar.get(pick_slug) or g["title"]) if lang == "ar" else g["title"]
         note = note_ar if lang == "ar" else note_en
+        if not note:
+            note = ar_blurb.get(pick_slug, "") if lang == "ar" else g.get("blurb", "")
         names.append(title)
-        items.append((pick_slug, title))
-        cards.append(CARD.format(
-            href=t["prefix"] + pick_slug + "/", slug=html.escape(pick_slug),
-            title=html.escape(title), note=html.escape(note)))
+        items.append((pick_slug, title, note, g))
     intro_text = intro[1] if lang == "ar" else intro[0]
     total = total or len(rows)
     esc = html.escape
+    top = []
+    if items:
+        top.append('<p class="ask">%s</p>' % esc(intro_text))
+        pick_slug, title, note, g = items[0]
+        score = g.get("score")
+        star = (' <span class="star">★ %.1f</span>' % score) if isinstance(score, (int, float)) else ""
+        top.append(
+            '<div class="next"><p class="nk">%s</p><div class="top">'
+            '<img src="/play/covers/%s.jpg" alt="" width="512" height="512">'
+            '<div class="meta"><span class="nt">%s%s</span><span class="nn">%s</span></div></div>'
+            '<a class="go" href="%s">%s</a><a class="about" href="%s">%s</a></div>'
+            % (esc(t["next_kicker"]), esc(pick_slug), esc(title), star, esc(note),
+               esc(_play_href(t, pick_slug, lang)), esc(t["next_btn"].format(title=title)),
+               esc(t["prefix"] + pick_slug + "/"), esc(t["next_about"].format(title=title))))
+        if len(items) > 1:
+            top.append('<p class="more">%s</p>' % esc(t["more"]))
+            for pick_slug, title, note, g in items[1:]:
+                cards.append(CARD.format(
+                    href=esc(_play_href(t, pick_slug, lang)), slug=esc(pick_slug),
+                    title=esc(title), note=esc(note), play_label=esc(t["card_play"])))
+            top.append('<div class="grid">\n%s\n</div>' % "\n".join(cards))
+    top_html = "\n".join(top)
     words = WORDS.get(CATS.get(slug, ""))
     if words:
         title = t["title_cat"].format(name=name, word=words[0 if lang == "en" else 1])
@@ -514,8 +802,8 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
             guide_html.append('<details class="faq"><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)))
         guide_html.append('</div>')
         ld = {"@context": "https://schema.org", "@type": "ItemList", "name": name,
-              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": t["prefix"] + s + "/"}
-                                  for i, (s, n) in enumerate(items)]}
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": it[1], "url": t["prefix"] + it[0] + "/"}
+                                  for i, it in enumerate(items)]}
         ld2 = {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                               for q, a in faqs]}
@@ -541,9 +829,8 @@ def render(slug, lang, picks=None, intro=None, name=None, total=None):
         guide=guide,
         h1=esc(t["h1"].format(name=name)),
         p1=esc(t["p1"].format(name=name)),
-        ask=esc(intro_text),
+        top=top_html,
         offline=('<p class="tip">' + esc(t["offline"]) + '</p>\n') if slug in OFFLINE else '',
-        cards="\n".join(cards),
         play=t["play"], home_url=t["home_url"],
         all=esc(t["all"].format(total=total)),
         home=esc(t["home"]),
@@ -563,7 +850,26 @@ def write(slug, lang="en", **kw):
     return targets
 
 
+def all_retired():
+    """Every slug whose English address already holds a retired-game page."""
+    marker = '<p class="kicker">%s</p>' % html.escape(TEXT["en"]["kicker"])
+    out = []
+    for d in sorted(PLAY.iterdir()):
+        f = d / "index.html"
+        if not f.is_file() or d.name in ("covers", "game"):
+            continue
+        try:
+            head = f.read_text(encoding="utf-8", errors="replace")[:6000]
+        except OSError:
+            continue
+        if marker in head:
+            out.append(d.name)
+    return out
+
+
 def main(slugs):
+    if slugs == ["--all"]:
+        slugs = all_retired()
     for slug in slugs:
         write(slug, "en")
         write(slug, "ar")
@@ -572,5 +878,5 @@ def main(slugs):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        raise SystemExit("usage: retired_page.py <slug> [<slug> ...]")
+        raise SystemExit("usage: retired_page.py <slug> [<slug> ...] | --all")
     main(sys.argv[1:])
