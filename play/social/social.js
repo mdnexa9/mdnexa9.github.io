@@ -1,0 +1,991 @@
+/* MD Nexa Arena — shared social client (identity, profile, challenges, hooks).
+ *
+ * One script for every arcade page. It stays completely dormant until
+ * /play/social/config.js has a Supabase URL and anon key with enabled:true.
+ * Then it:
+ *   - opens one permanent identity per visitor (Supabase anonymous auth) and
+ *     turns it into an email account later without a new player id;
+ *   - wraps MDN.postScore to save real scores and feed score challenges;
+ *   - shows the "challenge a friend" panel on game landing pages;
+ *   - draws the account panel on /play/me/.
+ *
+ * Pages and modules talk to: window.MDNSocial
+ * Events: mdn:social-ready, mdn:me, mdn:social-toast
+ */
+(function () {
+  'use strict';
+  var W = window, D = document;
+  var CFG = W.MDN_SOCIAL_CONFIG || {};
+  var enabled = !!(CFG.enabled && CFG.url && CFG.anonKey);
+  var AR = (D.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('ar') === 0 ||
+           /[?&]lang=ar\b/.test(location.search);
+  var RESERVED = ['me', 'leaderboard', 'c', 'p', 'mod', 'daily', 'kiosk', 'reviews', 'social', 'index'];
+  var sb = null, state = { session: null, me: null, ready: false };
+  var sessionPromise = null, readyPromise = null, readyDone = null, cssDone = false;
+  var api = {};
+
+  function t(ar, en) { return AR ? ar : en; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function dateStr(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleDateString(AR ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) { return ''; }
+  }
+  function dispatch(name, detail) {
+    try { D.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); } catch (e) {}
+    try { W.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); } catch (e) {}
+  }
+  function toast(msg, bad) {
+    var box = D.getElementById('ar-toast');
+    if (!box) {
+      box = D.createElement('div');
+      box.id = 'ar-toast';
+      box.setAttribute('role', 'status');
+      D.body.appendChild(box);
+    }
+    box.textContent = msg;
+    box.className = 'show' + (bad ? ' bad' : '');
+    clearTimeout(box._t);
+    box._t = setTimeout(function () { box.className = ''; }, 3200);
+  }
+  function copy(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+      }
+    } catch (e) {}
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = D.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      D.body.appendChild(ta); ta.select();
+      var ok = D.execCommand('copy');
+      D.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function avatarUrl(profile) {
+    if (!profile) return '';
+    var id = profile.avatar_id || '';
+    if (W.MDNAvatar && W.MDNAvatar.presets) {
+      for (var i = 0; i < W.MDNAvatar.presets.length; i++) {
+        if (W.MDNAvatar.presets[i].id === id) return W.MDNAvatar.presets[i].url;
+      }
+      return W.MDNAvatar.url(profile.display_name || profile.handle || profile.short_id || 'Player');
+    }
+    return '';
+  }
+  function arenaPath() {
+    return (AR ? '/ar' : '') + '/play/c/';
+  }
+  function profileUrl(shortId) {
+    return (AR ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(shortId || '');
+  }
+  function challengeUrl(code) {
+    return location.origin + arenaPath() + '?c=' + encodeURIComponent(code || '');
+  }
+  function gameTitleFromPage() {
+    var h = D.querySelector('main h1, h1');
+    var tx = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    return tx || String(D.title || '').split('—')[0].trim();
+  }
+  function slugFromPath() {
+    var m = /^\/(?:ar\/)?play\/([a-z0-9][a-z0-9-]*)\/(play\/)?$/.exec(location.pathname);
+    if (!m) return '';
+    if (RESERVED.indexOf(m[1]) >= 0) return '';
+    return m[1];
+  }
+
+  /* --------------------------------------------------------------- styling */
+  function ensureCss() {
+    if (cssDone) return;
+    cssDone = true;
+    var have = D.querySelector('link[href*="/play/social/social.css"]');
+    if (!have) {
+      var l = D.createElement('link');
+      l.id = 'mdn-social-css';
+      l.rel = 'stylesheet';
+      l.href = '/play/social/social.css?v=3';
+      (D.head || D.documentElement).appendChild(l);
+    }
+  }
+
+  /* ------------------------------------------------------------------ rpc */
+  function rpc(name, args) {
+    return sb.rpc(name, args || {}).then(function (res) {
+      if (res.error) {
+        var e = new Error(res.error.message || 'rpc');
+        e.code = res.error.message || 'rpc';
+        throw e;
+      }
+      var d = res.data;
+      if (d && typeof d === 'object' && d.ok === false) {
+        var e2 = new Error(d.error || 'error');
+        e2.code = d.error || 'error';
+        throw e2;
+      }
+      return d;
+    });
+  }
+
+  /* ----------------------------------------------------------------- auth */
+  function ensureSession() {
+    if (!enabled) return Promise.reject(new Error('disabled'));
+    if (sessionPromise) return sessionPromise;
+    sessionPromise = sb.auth.getSession().then(function (r) {
+      if (r.data && r.data.session) return r.data.session;
+      return sb.auth.signInAnonymously().then(function (r2) {
+        if (r2.error) throw r2.error;
+        return r2.data.session;
+      });
+    }).then(function (s) {
+      state.session = s;
+      return s;
+    }).catch(function (e) {
+      sessionPromise = null;
+      throw e;
+    });
+    return sessionPromise;
+  }
+
+  function refreshMe() {
+    return ensureSession().then(function () { return rpc('my_profile'); }).then(function (d) {
+      state.me = d;
+      dispatch('mdn:me', d);
+      return d;
+    });
+  }
+
+  function maybeImportLegacy() {
+    if (!state.me || !state.me.registered || !state.me.profile || state.me.profile.legacy_imported) return;
+    var uid = state.me.profile.id;
+    var flag = 'mdn:social:imported:' + uid;
+    try { if (localStorage.getItem(flag)) return; } catch (e) {}
+    var name = '', avatar = '', bests = [], favs = [], streak = 0;
+    try {
+      name = localStorage.getItem('mdn:name') || '';
+      if (/^Player [A-Z0-9]{2,4}$/i.test(name)) name = '';
+      var av = localStorage.getItem('mdn:avatar') || '';
+      if (av.indexOf('p:') === 0) avatar = av.slice(2);
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('mdn:best:') === 0) {
+          var sc = parseInt(localStorage.getItem(k) || '0', 10);
+          if (sc > 0) bests.push({ slug: k.slice(9), score: sc });
+        }
+      }
+      bests = bests.slice(0, 40);
+      try {
+        var rawF = JSON.parse(localStorage.getItem('mdn:favs:v1') || '[]');
+        if (Array.isArray(rawF)) {
+          favs = rawF.map(function (x) { return typeof x === 'string' ? x : (x && x.slug) || ''; }).filter(Boolean).slice(0, 12);
+        }
+      } catch (e2) {}
+      try {
+        var rawS = JSON.parse(localStorage.getItem('mdn:daily:streak') || '0');
+        if (typeof rawS === 'number') streak = rawS;
+        else if (rawS && typeof rawS.count === 'number') streak = rawS.count;
+        else if (rawS && typeof rawS.streak === 'number') streak = rawS.streak;
+      } catch (e3) {}
+    } catch (e) {}
+    if (!name && !avatar && !bests.length && !favs.length && !streak) return;
+    rpc('import_legacy', {
+      p_name: name || null, p_avatar: avatar || null, p_streak: streak,
+      p_bests: bests, p_favs: favs.length ? favs : null
+    }).then(function (d) {
+      try { localStorage.setItem(flag, '1'); } catch (e) {}
+      if (d && d.ok) {
+        toast(t('نُقل تقدّمك المحلي إلى حسابك ✓', 'Your local progress moved to your account ✓'));
+        refreshMe();
+      }
+    }).catch(function () {});
+  }
+
+  /* ------------------------------------------------------------- auth modal */
+  var authModal = null;
+  function closeModal() {
+    if (authModal && authModal.parentNode) authModal.parentNode.removeChild(authModal);
+    authModal = null;
+  }
+  function modalShell(inner) {
+    closeModal();
+    authModal = D.createElement('div');
+    authModal.className = 'ar-modal';
+    authModal.innerHTML = '<div class="ar-modal-card" role="dialog" aria-modal="true">' +
+      '<button type="button" class="ar-x" aria-label="' + esc(t('إغلاق', 'Close')) + '">×</button>' + inner + '</div>';
+    authModal.addEventListener('click', function (e) { if (e.target === authModal) closeModal(); });
+    authModal.querySelector('.ar-x').addEventListener('click', closeModal);
+    D.body.appendChild(authModal);
+    return authModal;
+  }
+  function errText(code) {
+    var map = {
+      'already registered': t('هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.', 'This email already has an account. Sign in instead.'),
+      'User already registered': t('هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.', 'This email already has an account. Sign in instead.'),
+      'Invalid login credentials': t('البريد أو كلمة المرور غير صحيحة.', 'Wrong email or password.'),
+      'Email not confirmed': t('أكّد بريدك أولًا من الرابط الذي أرسلناه.', 'Confirm your email from the link we sent first.'),
+      'over_email_send_rate_limit': t('أرسلنا رسائل كثيرة الآن. انتظر دقيقة ثم أعد المحاولة.', 'Too many emails just now. Wait a minute and try again.'),
+      'email rate limit exceeded': t('أرسلنا رسائل كثيرة الآن. انتظر دقيقة ثم أعد المحاولة.', 'Too many emails just now. Wait a minute and try again.'),
+      'Password should be at least 6 characters': t('كلمة المرور قصيرة (6 أحرف على الأقل).', 'Password is too short (at least 6 characters).'),
+      'Signups not allowed for this instance': t('التسجيل متوقف مؤقتًا.', 'Sign-ups are paused.')
+    };
+    if (!code) return t('تعذّر إتمام الطلب. حاول مرة أخرى.', 'Could not finish. Try again.');
+    for (var k in map) if (String(code).toLowerCase().indexOf(k.toLowerCase()) >= 0) return map[k];
+    return t('تعذّر إتمام الطلب. حاول مرة أخرى.', 'Could not finish. Try again.');
+  }
+  function openAuth(mode, onDone) {
+    if (!enabled) return;
+    mode = mode || 'register';
+    var msg, html;
+    function tabs(active) {
+      return '<div class="ar-auth-tabs"><button type="button" data-tab="register" class="' + (active === 'register' ? 'on' : '') + '">' +
+        esc(t('إنشاء حساب', 'Create account')) + '</button><button type="button" data-tab="login" class="' + (active === 'login' ? 'on' : '') + '">' +
+        esc(t('تسجيل الدخول', 'Sign in')) + '</button></div>';
+    }
+    if (mode === 'login') {
+      msg = t('سجّل الدخول بحسابك الدائم.', 'Sign in to your permanent account.');
+      html = '<h2>' + esc(t('مرحبًا بعودتك', 'Welcome back')) + '</h2>' + tabs('login') + '<p class="ar-msg-line">' + esc(msg) + '</p>' +
+        '<form class="ar-form" data-form="login" novalidate>' +
+        '<label>' + esc(t('البريد الإلكتروني', 'Email')) + '<input type="email" name="email" autocomplete="email" required></label>' +
+        '<label>' + esc(t('كلمة المرور', 'Password')) + '<input type="password" name="password" autocomplete="current-password" minlength="6" required></label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('تسجيل الدخول', 'Sign in')) + '</button>' +
+        '<button type="button" class="ar-link" data-act="forgot">' + esc(t('نسيت كلمة المرور؟', 'Forgot password?')) + '</button></div>' +
+        '<p class="ar-form-msg" role="status"></p></form>';
+    } else if (mode === 'reset') {
+      html = '<h2>' + esc(t('استعادة كلمة المرور', 'Reset password')) + '</h2>' +
+        '<p class="ar-msg-line">' + esc(t('اكتب بريدك ونرسل لك رابطًا لتعيين كلمة مرور جديدة.', 'Enter your email and we will send a link to set a new password.')) + '</p>' +
+        '<form class="ar-form" data-form="reset" novalidate>' +
+        '<label>' + esc(t('البريد الإلكتروني', 'Email')) + '<input type="email" name="email" autocomplete="email" required></label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أرسل الرابط', 'Send the link')) + '</button>' +
+        '<button type="button" class="ar-link" data-tab="login">' + esc(t('رجوع', 'Back')) + '</button></div>' +
+        '<p class="ar-form-msg" role="status"></p></form>';
+    } else if (mode === 'newpass') {
+      html = '<h2>' + esc(t('كلمة مرور جديدة', 'New password')) + '</h2>' +
+        '<form class="ar-form" data-form="newpass" novalidate>' +
+        '<label>' + esc(t('كلمة المرور الجديدة', 'New password')) + '<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('احفظ كلمة المرور', 'Save password')) + '</button></div>' +
+        '<p class="ar-form-msg" role="status"></p></form>';
+    } else {
+      mode = 'register';
+      msg = t('أنشئ حسابًا دائمًا (13 عامًا أو أكثر) لتحفظ تقدّمك وتنشر تعليقات وتحديات. بريدك لا يظهر لأحد.',
+              'Create a permanent account (13 or older) to keep progress, post comments and challenges. Your email is never shown.');
+      html = '<h2>' + esc(t('احفظ هويتك في الأرينا', 'Keep your arena identity')) + '</h2>' + tabs('register') +
+        '<p class="ar-msg-line">' + esc(msg) + '</p>' +
+        '<form class="ar-form" data-form="register" novalidate>' +
+        '<label>' + esc(t('البريد الإلكتروني', 'Email')) + '<input type="email" name="email" autocomplete="email" required></label>' +
+        '<label>' + esc(t('كلمة المرور (8 أحرف على الأقل)', 'Password (8+ characters)')) + '<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>' +
+        '<label class="ar-check"><input type="checkbox" name="age" required> ' + esc(t('عمري 13 عامًا أو أكثر', 'I am 13 or older')) + '</label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أنشئ الحساب', 'Create account')) + '</button></div>' +
+        '<p class="ar-form-msg" role="status"></p></form>';
+    }
+    var box = modalShell(html);
+    function showMsg(text, bad) {
+      var m = box.querySelector('.ar-form-msg');
+      if (m) { m.textContent = text; m.className = 'ar-form-msg' + (bad ? ' bad' : ''); }
+    }
+    box.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tab = b.getAttribute('data-tab');
+        openAuth(tab === 'register' && (state.me && state.me.registered) ? 'register' : tab, onDone);
+      });
+    });
+    var forgot = box.querySelector('[data-act="forgot"]');
+    if (forgot) forgot.addEventListener('click', function () { openAuth('reset', onDone); });
+    var form = box.querySelector('form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var email = String(fd.get('email') || '').trim().toLowerCase();
+      var pass = String(fd.get('password') || '');
+      var btn = form.querySelector('button[type=submit]');
+      function busy(on) { if (btn) { btn.disabled = on; btn.classList.toggle('busy', on); } }
+      function fail(err) { showMsg(errText(err && (err.code || err.message) || String(err)), true); busy(false); }
+      function done() {
+        busy(false);
+        closeModal();
+        dispatch('mdn:auth', {});
+        Promise.resolve(refreshMe()).then(function () {
+          maybeImportLegacy();
+          if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
+        }).catch(function () {});
+      }
+      var f = form.getAttribute('data-form');
+      if (f === 'register') {
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg(t('اكتب بريدًا صحيحًا.', 'Enter a valid email.'), true); return; }
+        if (pass.length < 8) { showMsg(t('كلمة المرور 8 أحرف على الأقل.', 'Password needs 8+ characters.'), true); return; }
+        if (!fd.get('age')) { showMsg(t('الحساب لمن عمره 13 عامًا أو أكثر.', 'Accounts are for ages 13 and older.'), true); return; }
+        busy(true);
+        var redirect = location.origin + '/play/me/?welcome=1';
+        var isAnon = state.me && state.me.registered === false && state.session;
+        var call = isAnon
+          ? sb.auth.updateUser({ email: email, password: pass, data: { age_gate: true } }, { emailRedirectTo: redirect })
+          : sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: redirect, data: { age_gate: true } } });
+        call.then(function (r) {
+          if (r.error) { fail(r.error); return; }
+          var u = r.data && r.data.user;
+          var anonNow = u ? (u.is_anonymous === true || (!u.email)) : true;
+          if (isAnon && anonNow) {
+            busy(false);
+            showMsg(t('أرسلنا رابط تأكيد إلى بريدك. افتحه ثم عد إلى التحديث — نفس حسابك ونفس تقدّمك.', 'We sent a confirmation link to your email. Open it, then come back — same account, same progress.'), false);
+          } else {
+            toast(t('تم إنشاء حسابك ✓', 'Your account is ready ✓'));
+            done();
+          }
+        }, fail);
+      } else if (f === 'login') {
+        if (!email || !pass) { showMsg(t('اكتب البريد وكلمة المرور.', 'Enter email and password.'), true); return; }
+        busy(true); sessionPromise = null;
+        sb.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
+          if (r.error) { fail(r.error); return; }
+          toast(t('تم تسجيل الدخول ✓', 'Signed in ✓'));
+          done();
+        }, fail);
+      } else if (f === 'reset') {
+        if (!email) { showMsg(t('اكتب بريدك.', 'Enter your email.'), true); return; }
+        busy(true);
+        sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/play/me/?reset=1' }).then(function (r) {
+          busy(false);
+          if (r.error) { fail(r.error); return; }
+          showMsg(t('إن كان البريد مسجّلًا فستصلك رسالة فيها رابط.', 'If that email exists, a link is on its way.'), false);
+        }, fail);
+      } else if (f === 'newpass') {
+        if (pass.length < 8) { showMsg(t('كلمة المرور 8 أحرف على الأقل.', 'Password needs 8+ characters.'), true); return; }
+        busy(true);
+        sb.auth.updateUser({ password: pass }).then(function (r) {
+          if (r.error) { fail(r.error); return; }
+          toast(t('تم تغيير كلمة المرور ✓', 'Password changed ✓'));
+          closeModal();
+        }, fail);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------ account panel (me) */
+  var AVATARS = ['', 'planet', 'robot', 'cat', 'alien', 'ghost', 'star', 'rocket', 'king', 'ninja', 'fox', 'panda', 'knight'];
+  function renderAccountPanel(root) {
+    if (!root || !enabled) return;
+    var me = state.me;
+    if (!me) {
+      root.innerHTML = '<section class="ar-card ar-account"><p class="ar-muted">' + esc(t('جارٍ تجهيز حسابك…', 'Setting up your account…')) + '</p></section>';
+      return;
+    }
+    var p = me.profile;
+    var html = '<section class="ar-card ar-account" id="ar-account-card">' +
+      '<div class="ar-account-top">' +
+        '<img class="ar-av lg" alt="" src="' + esc(avatarUrl(p)) + '">' +
+        '<div class="ar-account-id"><b>' + esc(p.display_name) + '</b>' +
+          '<span class="ar-handle"><bdi dir="ltr">@' + esc(p.handle) + '</bdi></span>' +
+          '<span class="ar-chips"><i class="ar-chip">' + esc(t('المستوى', 'Level')) + ' ' + p.level + '</i><i class="ar-chip">' + fmt(p.xp) + ' XP</i>' +
+          '<i class="ar-chip">🔥 ' + fmt(p.streak_days) + '</i></span>' +
+        '</div>' +
+        '<div class="ar-account-actions"><a class="ar-btn" href="' + esc(profileUrl(p.short_id)) + '">' + esc(t('ملفي العام', 'Public profile')) + '</a>' +
+          '<button type="button" class="ar-btn" data-act="copy-profile">' + esc(t('انسخ رابط ملفي', 'Copy profile link')) + '</button>' +
+          '<a class="ar-btn" href="' + (AR ? '/ar' : '') + '/play/c/">' + esc(t('التحديات', 'Challenges')) + '</a>' +
+          (me.registered ? '<a class="ar-btn" href="#ar-notifs">' + esc(t('الإشعارات', 'Notifications')) + (state.unread > 0 ? ' 🔔 ' + state.unread : '') + '</a>' : '') +
+          (me.moderator ? '<a class="ar-btn" href="' + (AR ? '/ar' : '') + '/play/mod/">' + esc(t('الإشراف', 'Moderation')) + '</a>' : '') +
+          (me.registered ? '<button type="button" class="ar-btn danger" data-act="signout">' + esc(t('تسجيل الخروج', 'Sign out')) + '</button>' : '') +
+        '</div>' +
+      '</div>' +
+      (me.registered
+        ? '<p class="ar-okline">✓ ' + esc(t('حساب دائم', 'Permanent account')) + ' · ' + esc(me.email || '') + '</p>'
+        : '<div class="ar-guestline"><p>' + esc(t('أنت تلعب كضيف. أنشئ حسابًا دائمًا (13 عامًا أو أكثر) لتحفظ تقدّمك وتنشر تعليقات وتشارك في التحديات. تقدّمك المحلي ينتقل تلقائيًا.',
+              'You are playing as a guest. Create a permanent account (13+) to keep progress, post comments and join challenges. Local progress moves with you.')) + '</p>' +
+          '<button type="button" class="ar-btn pri" data-act="register">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button></div>') +
+      (me.registered
+        ? '<section class="ar-card" id="ar-notifs"><div class="ar-row ar-sp"><h2 class="ar-h2" style="margin:0">' + esc(t('الإشعارات', 'Notifications')) + '</h2>' +
+          '<button type="button" class="ar-btn sm" data-act="notifs-read">' + esc(t('تعليم الكل كمقروء', 'Mark all as read')) + '</button></div>' +
+          '<div class="ar-list" id="ar-notifs-list"><p class="ar-muted" style="margin:0">' + esc(t('جارٍ تحميل الإشعارات…', 'Loading notifications…')) + '</p></div></section>'
+        : '') +
+      '<form class="ar-form ar-profile-form" novalidate>' +
+        '<label>' + esc(t('الاسم الظاهر', 'Display name')) + '<input type="text" name="display_name" maxlength="24" value="' + esc(p.display_name) + '" autocomplete="nickname"></label>' +
+        '<label>' + esc(t('المعرّف @ (أحرف إنجليزية وأرقام و_)', 'Handle @ (letters, numbers, _)')) + '<input type="text" name="handle" maxlength="20" value="' + esc(p.handle) + '" autocomplete="username" spellcheck="false"></label>' +
+        '<div class="ar-avpick"><span>' + esc(t('الصورة', 'Picture')) + '</span>' +
+          AVATARS.map(function (id) {
+            var url = id ? avatarUrl({ avatar_id: id, display_name: p.display_name }) : avatarUrl({ avatar_id: '', display_name: p.display_name });
+            return '<button type="button" data-av="' + esc(id) + '" class="' + (p.avatar_id === id ? 'on' : '') + '" aria-label="' + esc(id || t('تلقائية', 'Auto')) + '"><img src="' + esc(url) + '" alt=""></button>';
+          }).join('') + '</div>' +
+        '<label class="ar-check"><input type="checkbox" name="is_public"' + (p.is_public ? ' checked' : '') + '> ' + esc(t('ملفي عام يراه الآخرون', 'My profile is public')) + '</label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('احفظ التغييرات', 'Save changes')) + '</button><span class="ar-form-msg" role="status"></span></div>' +
+      '</form>' +
+      (me.registered ? '<p class="ar-dangerzone"><button type="button" class="ar-link" data-act="delete-account">' + esc(t('حذف حسابي وجميع بياناتي', 'Delete my account and all my data')) + '</button></p>' : '') +
+    '</section>';
+    root.innerHTML = html;
+
+    var chosen = p.avatar_id;
+    root.querySelectorAll('[data-av]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        chosen = b.getAttribute('data-av');
+        root.querySelectorAll('[data-av]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+    });
+    var cp = root.querySelector('[data-act="copy-profile"]');
+    if (cp) cp.addEventListener('click', function () {
+      copy(location.origin + profileUrl(p.short_id)).then(function () { toast(t('نُسخ رابط ملفك ✓', 'Profile link copied ✓')); });
+    });
+    var reg = root.querySelector('[data-act="register"]');
+    if (reg) reg.addEventListener('click', function () { openAuth('register'); });
+    var out = root.querySelector('[data-act="signout"]');
+    if (out) out.addEventListener('click', function () {
+      out.disabled = true;
+      sb.auth.signOut().then(function () {
+        sessionPromise = null; state.me = null; state.session = null;
+        location.reload();
+      }, function () { out.disabled = false; });
+    });
+    var form = root.querySelector('.ar-profile-form');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var msg = form.querySelector('.ar-form-msg');
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      rpc('update_profile', {
+        p_display_name: String(fd.get('display_name') || '').trim(),
+        p_handle: String(fd.get('handle') || '').trim(),
+        p_avatar_id: chosen,
+        p_is_public: !!fd.get('is_public')
+      }).then(function (d) {
+        state.me = d;
+        btn.disabled = false;
+        toast(t('حُفظت التغييرات ✓', 'Saved ✓'));
+        dispatch('mdn:me', d);
+        renderAccountPanel(root);
+      }).catch(function (err) {
+        btn.disabled = false;
+        var code = err.code || '';
+        msg.textContent = code === 'handle_taken' ? t('هذا المعرّف محجوز. جرّب غيره.', 'That handle is taken. Try another.')
+          : code === 'handle' ? t('المعرّف: 3–20 حرفًا إنجليزيًا أو رقمًا أو _، وليس كلمة محجوزة.', 'Handle: 3–20 letters, numbers or _, not a reserved word.')
+          : code === 'name' ? t('الاسم قصير جدًا.', 'Name is too short.')
+          : t('تعذّر الحفظ. حاول مرة أخرى.', 'Could not save. Try again.');
+        msg.className = 'ar-form-msg bad';
+      });
+    });
+    if (D.getElementById('ar-notifs-list')) loadNotifications(root);
+    var readAll = root.querySelector('[data-act="notifs-read"]');
+    if (readAll) readAll.addEventListener('click', function () {
+      readAll.disabled = true;
+      rpc('notifications_mark_read', {}).then(function () { state.unread = 0; renderAccountPanel(root); }).catch(function () { readAll.disabled = false; });
+    });
+    var delAcc = root.querySelector('[data-act="delete-account"]');
+    if (delAcc) delAcc.addEventListener('click', confirmDeleteAccount);
+    if (location.hash === '#ar-notifs') {
+      var nb = D.getElementById('ar-notifs');
+      if (nb && nb.scrollIntoView) setTimeout(function () { nb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    }
+  }
+
+  function loadNotifications(root) {
+    var list = root && root.querySelector('#ar-notifs-list');
+    if (!list) return;
+    rpc('notifications_list', { p_limit: 12 }).then(function (d) {
+      state.unread = (d && d.unread) || 0;
+      var items = (d && d.items) || [];
+      if (!items.length) {
+        list.innerHTML = '<p class="ar-muted" style="margin:0">' + esc(t('لا إشعارات بعد.', 'No notifications yet.')) + '</p>';
+        return;
+      }
+      list.innerHTML = items.map(function (n) {
+        var pl = n.payload || {};
+        var code = pl.code || '';
+        var txt, ic = '🔔';
+        if (n.type === 'challenge_turn') { ic = '⚔'; txt = t('دورك في تحدي — أكمل جولتك', 'Your turn in a challenge — play your round'); }
+        else if (n.type === 'challenge_completed') {
+          ic = pl.result === 'win' ? '🏆' : pl.result === 'draw' ? '🤝' : '⚔';
+          txt = pl.result === 'win' ? t('فزت في تحدي', 'You won a challenge') : pl.result === 'draw' ? t('تعادل في تحدي', 'You drew a challenge') : t('خسرت في تحدي', 'You lost a challenge');
+        } else { txt = t('إشعار', 'Notification'); }
+        var inner = '<span class="ar-av sm" style="display:grid;place-items:center;font-size:13px;color:#8b96b4">' + ic + '</span>' +
+          '<span class="ar-nm"><b>' + esc(txt) + '</b><small>' + esc(dateStr(n.created_at)) + '</small></span>' +
+          '<span class="ar-val">' + (n.read ? '' : '<i class="ar-chip" style="color:#8ef0c0;border-color:rgba(142,240,192,.3)">' + esc(t('جديد', 'New')) + '</i>') + '</span>';
+        return code
+          ? '<a class="ar-item" href="' + arenaPath() + '?c=' + encodeURIComponent(code) + '">' + inner + '</a>'
+          : '<span class="ar-item">' + inner + '</span>';
+      }).join('');
+    }).catch(function () {
+      list.innerHTML = '<p class="ar-muted" style="margin:0">' + esc(t('تعذّر تحميل الإشعارات الآن.', 'Notifications could not load right now.')) + '</p>';
+    });
+  }
+
+  function confirmDeleteAccount() {
+    var box = modalShell('<h2>' + esc(t('حذف الحساب', 'Delete account')) + '</h2>' +
+      '<p class="ar-msg-line">' + esc(t('سيُحذف حسابك وملفك وتعليقاتك ونتائجك وتحدياتك نهائيًا. لا يمكن التراجع عن هذا الإجراء.', 'Your account, profile, comments, scores and challenges will be removed for good. This cannot be undone.')) + '</p>' +
+      '<div class="ar-form-row"><button type="button" class="ar-btn danger" data-act="del-yes">' + esc(t('حذف حسابي نهائيًا', 'Delete my account for good')) + '</button>' +
+      '<button type="button" class="ar-btn" data-act="del-no">' + esc(t('إلغاء', 'Cancel')) + '</button></div>' +
+      '<p class="ar-form-msg bad" role="status"></p>');
+    box.querySelector('[data-act="del-no"]').addEventListener('click', closeModal);
+    var yes = box.querySelector('[data-act="del-yes"]');
+    yes.addEventListener('click', function () {
+      yes.disabled = true;
+      rpc('delete_account', { p_confirmation: 'delete' }).then(function () {
+        closeModal();
+        toast(t('حُذف حسابك.', 'Your account was deleted.'));
+        var home = (AR ? '/ar' : '') + '/play/';
+        try {
+          sb.auth.signOut().then(function () { location.href = home; }, function () { location.href = home; });
+        } catch (e) { location.href = home; }
+      }).catch(function () {
+        yes.disabled = false;
+        box.querySelector('.ar-form-msg').textContent = t('تعذّر حذف الحساب الآن. حاول مرة أخرى.', 'Could not delete the account right now. Try again.');
+      });
+    });
+  }
+  var GAMES = null;
+  function loadGames() {
+    if (GAMES) return Promise.resolve(GAMES);
+    return fetch('/play/games.json').then(function (r) { return r.json(); }).then(function (list) {
+      GAMES = Array.isArray(list) ? list : [];
+      return GAMES;
+    });
+  }
+  function openCreateChallenge(slug, title) {
+    ensureSession().then(function () {
+      return loadGames();
+    }).then(function (games) {
+      var others = games.filter(function (g) { return g.slug !== slug; });
+      function optionsHtml(sel) {
+        return '<option value="">' + esc(t('اختر لعبة…', 'Pick a game…')) + '</option>' + others.map(function (g) {
+          return '<option value="' + esc(g.slug) + '"' + (g.slug === sel ? ' selected' : '') + '>' + esc(g.title) + '</option>';
+        }).join('');
+      }
+      var picks = [];
+      while (picks.length < 2 && others.length) {
+        var cand = others[Math.floor(Math.random() * others.length)].slug;
+        if (picks.indexOf(cand) < 0) picks.push(cand);
+      }
+      var box = modalShell('<h2>' + esc(t('تحدَّ صديقًا', 'Challenge a friend')) + '</h2>' +
+        '<p class="ar-msg-line">' + esc(t('العب أولًا لتسجّل نتيجتك، ثم انسخ الرابط وأرسله لصديق. من يسجّل نتيجة أعلى يفوز.',
+          'Play first to post your score, then copy the link and send it. Highest score wins.')) + '</p>' +
+        '<form class="ar-form" novalidate>' +
+          '<div class="ar-mode">' +
+            '<label class="ar-radio"><input type="radio" name="mode" value="single" checked> <span>' + esc(t('لعبة واحدة', 'One game')) + '<small>' + esc(title || slug) + '</small></span></label>' +
+            '<label class="ar-radio"><input type="radio" name="mode" value="series"> <span>' + esc(t('الأفضل من 3 ألعاب', 'Best of 3 games')) + '<small>' + esc(t('ثلاث ألعاب مختلفة', 'Three different games')) + '</small></span></label>' +
+          '</div>' +
+          '<div class="ar-series" hidden>' +
+            '<label>' + esc(t('اللعبة الثانية', 'Game 2')) + '<select name="g2">' + optionsHtml(picks[0]) + '</select></label>' +
+            '<label>' + esc(t('اللعبة الثالثة', 'Game 3')) + '<select name="g3">' + optionsHtml(picks[1]) + '</select></label>' +
+          '</div>' +
+          '<label>' + esc(t('صلاحية التحدي', 'Challenge expires in')) + '<select name="days"><option value="1">' + esc(t('يوم واحد', '1 day')) + '</option><option value="3">' + esc(t('3 أيام', '3 days')) + '</option><option value="7" selected>' + esc(t('7 أيام', '7 days')) + '</option></select></label>' +
+          '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أنشئ التحدي والعب', 'Create and play')) + '</button></div>' +
+          '<p class="ar-form-msg" role="status"></p>' +
+        '</form>');
+      var form = box.querySelector('form');
+      form.querySelectorAll('input[name=mode]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          form.querySelector('.ar-series').hidden = form.querySelector('input[name=mode]:checked').value !== 'series';
+        });
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var mode = String(fd.get('mode') || 'single');
+        var slugs = [slug];
+        var msg = form.querySelector('.ar-form-msg');
+        if (mode === 'series') {
+          var g2 = String(fd.get('g2') || ''), g3 = String(fd.get('g3') || '');
+          if (!g2 || !g3 || g2 === g3 || g2 === slug || g3 === slug) {
+            msg.textContent = t('اختر لعبتين مختلفتين عن اللعبة الأولى.', 'Pick two different games, different from the first.'); msg.className = 'ar-form-msg bad'; return;
+          }
+          slugs.push(g2, g3);
+        }
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true;
+        rpc('create_challenge', { p_slugs: slugs, p_days: parseInt(fd.get('days') || '7', 10) }).then(function (d) {
+          if (!d || !d.ok) throw new Error('create');
+          var rd = d.rounds[0];
+          location.href = rd.play_path + '?c=' + encodeURIComponent(d.code) + '&r=' + encodeURIComponent(rd.round_id) + (AR ? '&lang=ar' : '');
+        }).catch(function () {
+          btn.disabled = false;
+          msg.textContent = t('تعذّر إنشاء التحدي. حاول مرة أخرى.', 'Could not create the challenge. Try again.');
+          msg.className = 'ar-form-msg bad';
+        });
+      });
+    }).catch(function () {
+      toast(t('تعذّر تجهيز التحدي الآن.', 'Could not prepare the challenge now.'), true);
+    });
+  }
+
+  function injectGameCta() {
+    var slug = slugFromPath();
+    if (!slug || /\/play\/[a-z0-9-]+\/play\/?$/.test(location.pathname)) return;
+    var box = D.querySelector('[data-reviews]');
+    if (!box) return;
+    var sec = box.closest ? box.closest('section') : null;
+    if (!sec || D.getElementById('ar-game-cta')) return;
+    var title = gameTitleFromPage();
+    var cta = D.createElement('section');
+    cta.id = 'ar-game-cta';
+    cta.className = 'ar-cta';
+    cta.innerHTML = '<div><b>' + esc(t('تحدَّ صديقًا في ' + title, 'Challenge a friend in ' + title)) + '</b>' +
+      '<p>' + esc(t('سجّل نتيجتك، أرسل رابطًا، ودع صديقك يحاول تجاوزها.', 'Post your score, send a link, and let a friend try to beat it.')) + '</p></div>' +
+      '<button type="button" class="ar-btn pri">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</button>';
+    cta.querySelector('button').addEventListener('click', function () { openCreateChallenge(slug, title); });
+    sec.parentNode.insertBefore(cta, sec);
+  }
+
+  /* ------------------------------------------------------ score + challenge hook */
+  var ctx = null;
+  function challengeBanner(text, bad) {
+    var b = D.getElementById('ar-challenge-bar');
+    if (!b) {
+      b = D.createElement('div');
+      b.id = 'ar-challenge-bar';
+      b.innerHTML = '<span class="ar-cb-text"></span><a class="ar-cb-back" href="' + arenaPath() + '?c=' + encodeURIComponent((ctx && ctx.code) || '') + '">' + esc(t('التحدي', 'Challenge')) + '</a>';
+      D.body.appendChild(b);
+    }
+    b.querySelector('.ar-cb-text').textContent = text;
+    b.className = bad ? 'bad' : '';
+    b.style.display = 'flex';
+  }
+  function chainErrorMessage(code) {
+    var map = {
+      auth: t('تعذّر تجهيز الجلسة.', 'Could not set up your session.'),
+      expired: t('انتهت صلاحية هذا التحدي.', 'This challenge has expired.'),
+      closed: t('انتهى هذا التحدي.', 'This challenge is closed.'),
+      attempts: t('استنفدت محاولاتك في هذه الجولة.', 'You used all attempts for this round.'),
+      score_range: t('النتيجة غير مقبولة.', 'That score was not accepted.'),
+      not_participant: t('هذا التحدي ليس لك.', 'This challenge is not yours.'),
+      round_not_found: t('الجولة غير موجودة.', 'Round not found.'),
+      not_found: t('لم نجد هذا التحدي.', 'Challenge not found.')
+    };
+    return map[code] || t('تعذّر إرسال النتيجة. حاول مرة أخرى.', 'Could not send the score. Try again.');
+  }
+  function submitChallengeScore(roundId, score) {
+    if (!ctx || ctx.done || ctx.sending) return;
+    ctx.sending = true;
+    challengeBanner(t('جارٍ إرسال نتيجتك…', 'Sending your score…'));
+    rpc('submit_challenge_result', { p_round: roundId, p_score: Math.max(0, Math.round(Number(score) || 0)) }).then(function (d) {
+      ctx.done = true;
+      challengeBanner(t('تم إرسال النتيجة ✓', 'Score sent ✓'));
+      setTimeout(function () {
+        location.href = arenaPath() + '?c=' + encodeURIComponent(ctx.code) + '&done=1';
+      }, 700);
+    }).catch(function (err) {
+      ctx.sending = false;
+      var code = (err && err.code) || '';
+      if (code === 'score_range') { challengeBanner(chainErrorMessage(code), true); return; }
+      challengeBanner(chainErrorMessage(code), true);
+      setTimeout(function () {
+        location.href = arenaPath() + '?c=' + encodeURIComponent(ctx.code);
+      }, 1600);
+    });
+  }
+  function setupChallengePlay(slug) {
+    var q = new URLSearchParams(location.search);
+    var code = q.get('c'), round = q.get('r');
+    if (!code || !round) return;
+    ctx = { code: code, round: round, slug: slug, sending: false, done: false };
+    challengeBanner(t('تحدي: سجّل نتيجتك في هذه الجولة', 'Challenge: post your score for this round'));
+    ensureSession().then(function () {
+      return rpc('get_challenge', { p_code: code });
+    }).then(function (d) {
+      if (!d || !d.ok) throw new Error('not_found');
+      var rd = null;
+      (d.rounds || []).forEach(function (x) { if (x.round_id === round) rd = x; });
+      if (!rd) { challengeBanner(t('هذه الجولة لا تخص هذا التحدي.', 'This round is not part of the challenge.'), true); return; }
+      var title = rd.title || slug;
+      var hint = d.mode === 'series'
+        ? t('جولة ' + rd.round_no + ' من ' + d.rounds.length + ' — ' + title, 'Round ' + rd.round_no + ' of ' + d.rounds.length + ' — ' + title)
+        : t('تحدي في ' + title, 'Challenge in ' + title);
+      challengeBanner(t('تحدي: ' + hint + ' — العب وسجّل نتيجتك', 'Challenge: ' + hint + ' — play and post your score'));
+    }).catch(function (err) {
+      challengeBanner(chainErrorMessage((err && err.code) || (err && err.message) || ''), true);
+    });
+  }
+  function hookScores(slug) {
+    if (!W.MDN || typeof W.MDN.postScore !== 'function' || W.MDN.__socialWrapped) return;
+    var orig = W.MDN.postScore;
+    W.MDN.postScore = function (s, score, name) {
+      var out = orig.apply(this, arguments);
+      try {
+        Promise.resolve(out).then(function (res) {
+          if (res && res.rejected) return;
+          var val = Math.max(0, Math.round(Number(score) || 0));
+          if (ctx && ctx.slug === slug) submitChallengeScore(ctx.round, val);
+          rpc('submit_score', { p_slug: s, p_score: val }).catch(function () {});
+        });
+      } catch (e) {}
+      return out;
+    };
+    W.MDN.__socialWrapped = true;
+  }
+
+  /* --------------------------------------------------------------- nav link */
+  function injectNav() {
+    var sel = AR ? 'a[href="/ar/play/leaderboard/"]' : 'a[href="/play/leaderboard/"]';
+    var links = D.querySelectorAll(sel);
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (!a.parentNode || a.parentNode.querySelector('.ar-nav-link')) continue;
+      var l = D.createElement('a');
+      l.className = 'ar-nav-link';
+      l.href = arenaPath();
+      l.textContent = t('⚔ التحديات', '⚔ Challenges');
+      l.style.color = '#8ef0c0';
+      a.parentNode.insertBefore(l, a.nextSibling);
+      if (state.me && state.me.profile && !a.parentNode.querySelector('.ar-nav-link.ar-nav-me')) {
+        var pm = D.createElement('a');
+        pm.className = 'ar-nav-link ar-nav-me';
+        pm.href = profileUrl(state.me.profile.short_id);
+        pm.textContent = t('ملفي', 'My profile');
+        a.parentNode.insertBefore(pm, l.nextSibling);
+      }
+      if (state.me && state.me.registered && !a.parentNode.querySelector('.ar-nav-bell')) {
+        var bl = D.createElement('a');
+        bl.className = 'ar-nav-link ar-nav-bell';
+        bl.href = (AR ? '/ar' : '') + '/play/me/#ar-notifs';
+        bl.textContent = state.unread > 0 ? '🔔 ' + state.unread : '🔔';
+        if (state.unread > 0) bl.style.color = '#ffd166';
+        bl.title = t('الإشعارات', 'Notifications');
+        var after = a.parentNode.querySelector('.ar-nav-me') || l;
+        after.parentNode.insertBefore(bl, after.nextSibling);
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------- arena hub */
+  function isHubPage() {
+    return /^\/(?:ar\/)?play\/$/.test(location.pathname);
+  }
+  function injectHubStrip() {
+    if (!isHubPage()) return;
+    var old = D.getElementById('ar-hub-strip');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var hero = D.querySelector('main .hero') || D.querySelector('header.hero');
+    var anchor = hero || D.querySelector('main .top');
+    if (!anchor || !anchor.parentNode) return;
+    var me = state.me || {};
+    var p = me.profile || null;
+    var html = '<section class="ar-hub-strip" id="ar-hub-strip"><div class="ar-hub-copy">' +
+      '<p class="ar-eyebrow">MD NEXA ARENA</p>' +
+      '<b>' + esc(t('تحدَّ صديقًا وارفع مستواك.', 'Challenge a friend. Level up your account.')) + '</b>' +
+      '<p class="ar-muted">' + esc(t('أرسل تحديًا برابط، اجمع النقاط والأوسمة، وتابع موقعك بين لاعبي الأركيد.', 'Send a challenge by link, collect XP and badges, and see where you stand among arcade players.')) + '</p>' +
+      (p && !me.registered ? '<p class="ar-muted ar-hub-guest">' + esc(t('تلعب الآن كضيف. أنشئ حسابًا دائمًا (13 عامًا أو أكثر) لتحفظ اسمك وتقدّمك وتشارك في التحديات.', 'You play now as a guest. Create a permanent account (13+) to keep your name and progress, and join challenges.')) + '</p>' : '') +
+      '</div><div class="ar-hub-actions">' +
+      '<a class="ar-btn pri" href="' + arenaPath() + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a>' +
+      (p && me.registered ? '<a class="ar-btn" href="' + esc(profileUrl(p.short_id)) + '">' + esc(t('ملفي', 'My profile')) + '</a>' : '') +
+      (p && !me.registered ? '<button type="button" class="ar-btn" data-act="hub-register">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button>' : '') +
+      '<a class="ar-btn" href="' + (AR ? '/ar' : '') + '/play/p/">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</a>' +
+      '</div></section>';
+    var wrap = D.createElement('div');
+    wrap.innerHTML = html;
+    var el = wrap.firstChild;
+    anchor.parentNode.insertBefore(el, anchor);
+    var btn = el.querySelector('[data-act="hub-register"]');
+    if (btn) btn.addEventListener('click', function () { openAuth('register'); });
+  }
+  /* The arcade has an older local player button (#mdn-fab, arcade-plus.js) that
+     shows a local name. For a signed-in arena account, show the real name,
+     level and XP there instead. */
+  function syncFab() {
+    var fab = D.getElementById('mdn-fab');
+    if (!fab || !state.me || !state.me.registered || !state.me.profile) return;
+    var p = state.me.profile;
+    var txt = fab.querySelector('[data-fab-txt]');
+    if (!txt) return;
+    txt.textContent = '';
+    txt.appendChild(D.createTextNode(p.display_name));
+    var small = D.createElement('small');
+    small.textContent = t('المستوى ', 'Level ') + p.level + ' · ' + fmt(p.xp) + ' XP';
+    txt.appendChild(small);
+    fab.setAttribute('aria-label', p.display_name);
+  }
+  function injectHubCardStats() {
+    if (!isHubPage()) return;
+    var cards = [].slice.call(D.querySelectorAll('article.card[data-slug]')).filter(function (c) {
+      return !c.querySelector('.ar-card-stats');
+    });
+    if (!cards.length) return;
+    var slugs = cards.map(function (c) { return c.getAttribute('data-slug'); }).filter(Boolean);
+    if (!slugs.length) return;
+    rpc('game_stats', { p_slugs: slugs }).then(function (d) {
+      var map = d || {};
+      cards.forEach(function (card) {
+        var st = map[card.getAttribute('data-slug')];
+        if (!st) return;
+        if (Number(st.comments) > 0 && st.stars) {
+          var scEl = card.querySelector('.cover .score');
+          if (scEl) {
+            scEl.textContent = '★ ' + Number(st.stars).toFixed(1);
+            scEl.title = t('متوسط نجوم تقييمات اللاعبين', 'Average star rating from player comments');
+          }
+        }
+        var parts = [];
+        if (Number(st.comments) > 0) parts.push('💬 ' + fmt(st.comments));
+        if (Number(st.players) > 0) parts.push('🎮 ' + fmt(st.players));
+        if (!parts.length) return;
+        var body = card.querySelector('.body');
+        if (!body) return;
+        var tag = D.createElement('span');
+        tag.className = 'ar-card-stats';
+        tag.textContent = parts.join(' · ');
+        tag.title = t('نشاط اللاعبين على هذه اللعبة: التعليقات واللاعبون أصحاب النتائج', 'Player activity on this game: comments and players with saved scores');
+        var h3 = body.querySelector('h3');
+        if (h3 && h3.parentNode) h3.parentNode.insertBefore(tag, h3.nextSibling);
+        else body.appendChild(tag);
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------------------------------------------------------------- bootstrap */
+  function boot() {
+    ensureCss();
+    readyPromise = ensureSession().then(function () {
+      return refreshMe();
+    }).then(function () {
+      maybeImportLegacy();
+      if (state.me && state.me.registered) {
+        return rpc('notifications_list', { p_limit: 1 }).then(function (d) {
+          state.unread = (d && d.unread) || 0;
+        }).catch(function () {});
+      }
+    }).catch(function () {
+      state.me = null;
+    }).then(function () {
+      state.ready = true;
+      injectNav();
+      injectGameCta();
+      injectHubStrip();
+      injectHubCardStats();
+      syncFab();
+      D.addEventListener('mdn:me', syncFab);
+      if (isHubPage()) {
+        D.addEventListener('mdn:auth', function () { injectNav(); injectHubStrip(); syncFab(); });
+      }
+      var qs = new URLSearchParams(location.search);
+      if (qs.get('reset') === '1' && state.session) {
+        openAuth('newpass');
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      } else if (qs.get('welcome') === '1' && state.me && state.me.registered) {
+        toast(t('تم تأكيد بريدك ✓', 'Email confirmed ✓'));
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      }
+      var slug = slugFromPath();
+      // Only a real play page counts as a play (not the landing page).
+      var playPage = /^\/(?:ar\/)?play\/[a-z0-9-]+\/play\/?$/.test(location.pathname);
+      if (slug && playPage) {
+        ensureSession().then(function () {
+          return rpc('record_play', { p_slug: slug });
+        }).catch(function () {});
+        setupChallengePlay(slug);
+        if (D.readyState === 'complete') hookScores(slug);
+        else W.addEventListener('load', function () { hookScores(slug); });
+      }
+      dispatch('mdn:social-ready', { enabled: true });
+      if (readyDone) { var done = readyDone; readyDone = null; done(true); }
+    });
+  }
+
+  api = {
+    enabled: enabled, ar: AR, t: t, esc: esc, fmt: fmt, dateStr: dateStr,
+    rpc: rpc, client: null, ensureSession: ensureSession, refreshMe: refreshMe,
+    me: function () { return state.me; }, state: state,
+    openAuth: openAuth, closeModal: closeModal, errText: errText,
+    avatarUrl: avatarUrl, profileUrl: profileUrl, challengeUrl: challengeUrl, arenaPath: arenaPath,
+    copy: copy, toast: toast, renderAccountPanel: renderAccountPanel,
+    openCreateChallenge: openCreateChallenge, readyPromise: function () { return readyPromise; }
+  };
+  W.MDNSocial = api;
+
+  if (!enabled) {
+    W.MDNComments = W.MDNComments || { takeover: false, enabled: false };
+    return;
+  }
+
+  /* The Supabase client library (223 KB) loads only when the layer is enabled,
+     so the public site pays nothing while config.js is still empty. */
+  function loadVendor() {
+    if (W.supabase && typeof W.supabase.createClient === 'function') return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var s = D.createElement('script');
+      s.src = '/play/social/vendor/supabase.js?v=2.121.0';
+      s.async = true;
+      s.onload = function () {
+        if (W.supabase && typeof W.supabase.createClient === 'function') resolve();
+        else reject(new Error('vendor'));
+      };
+      s.onerror = function () { reject(new Error('vendor')); };
+      (D.head || D.documentElement).appendChild(s);
+    });
+  }
+  function failStart() {
+    enabled = false; api.enabled = false;
+    try { if (W.MDNComments) { W.MDNComments.takeover = false; W.MDNComments.enabled = false; } } catch (e) {}
+    dispatch('mdn:social-failed', {});
+    if (readyDone) { var done = readyDone; readyDone = null; done(false); }
+  }
+  /* Landing pages: the old local "Rate this game" stars give way to the
+     player comment stars when the arena is on. Works without the library. */
+  function harmonizeRating() {
+    if (!/^\/(?:ar\/)?play\/[a-z0-9-]+\/$/.test(location.pathname)) return;
+    var rate = D.querySelector('[data-rate]');
+    if (!rate) return;
+    var card = rate.closest ? rate.closest('.card') : null;
+    if (!card) return;
+    card.innerHTML = '<h2>' + esc(t('قيّم اللعبة', 'Rate this game')) + '</h2>' +
+      '<p class="ar-muted" style="margin:0">' + esc(t('التقييم بالنجوم صار جزءًا من تعليقات اللاعبين: اختر نجومك واكتب رأيك في قسم «آراء اللاعبين» أسفل الصفحة، والمتوسط يظهر على بطاقة اللعبة.', 'Star ratings now live in the player comments: pick your stars and write your view in the “Player reviews & comments” section below. The average shows on the game card.')) + '</p>' +
+      '<p style="margin:10px 0 0"><button type="button" class="ar-btn sm" data-act="go-reviews">' + esc(t('اذهب إلى التعليقات ↓', 'Go to comments ↓')) + '</button></p>';
+    var b = card.querySelector('[data-act="go-reviews"]');
+    if (b) b.addEventListener('click', function () {
+      var sec = D.getElementById('reviews') || D.querySelector('[data-reviews]');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', harmonizeRating);
+  else harmonizeRating();
+  W.addEventListener('load', harmonizeRating);
+
+  function start() {
+    readyPromise = new Promise(function (resolve) { readyDone = resolve; });
+    function begin() {
+      loadVendor().then(function () {
+        try {
+          sb = W.supabase.createClient(CFG.url, CFG.anonKey, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          });
+          api.client = sb;
+          sb.auth.onAuthStateChange(function (evt) {
+            if (evt === 'SIGNED_OUT') { sessionPromise = null; state.session = null; state.me = null; }
+            if (evt === 'SIGNED_IN' || evt === 'USER_UPDATED' || evt === 'TOKEN_REFRESHED') {
+              setTimeout(function () {
+                if (sessionPromise) refreshMe().then(maybeImportLegacy).catch(function () {});
+              }, 0);
+            }
+          });
+        } catch (e) { failStart(); return; }
+        if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+        else boot();
+      }).catch(failStart);
+    }
+    /* Landing pages load the 223 KB client library only when the visitor gets
+       near the comments section (or after 10 seconds). Every other page loads
+       it at once. */
+    var landing = /^\/(?:ar\/)?play\/[a-z0-9-]+\/$/.test(location.pathname);
+    var target = D.getElementById('reviews') || D.querySelector('[data-reviews]');
+    if (landing && target && 'IntersectionObserver' in W) {
+      var begun = false;
+      var io = null;
+      var once = function () {
+        if (begun) return;
+        begun = true;
+        try { if (io) io.disconnect(); } catch (e) {}
+        begin();
+      };
+      io = new W.IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) { if (entries[i].isIntersecting) { once(); return; } }
+      }, { rootMargin: '900px 0px' });
+      io.observe(target);
+      setTimeout(once, 10000);
+    } else {
+      begin();
+    }
+  }
+  start();
+})();

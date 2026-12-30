@@ -482,6 +482,9 @@
   }
 
   function boot() {
+    /* Account comments (play/social/comments.js) take over when the social
+       layer is enabled. Without it, this widget keeps working as before. */
+    if (W.MDNComments && W.MDNComments.takeover) return;
     if (!D.getElementById('mdn-rv-css')) {
       var s = D.createElement('style');
       s.id = 'mdn-rv-css'; s.textContent = CSS;
@@ -494,6 +497,7 @@
     [].forEach.call(D.querySelectorAll('[data-reviews]'), mount);
     flush();
   }
+  W.MDNReviews = { boot: boot };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else boot();
   W.addEventListener('online', function () { flush(); });
