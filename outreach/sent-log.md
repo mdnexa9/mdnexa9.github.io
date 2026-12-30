@@ -7,9 +7,8 @@ email costs more than no email.
 
 Offer in every message: the white-label arcade. `$900` Starter — 8 of our 43 studio games under
 the buyer's brand, one page, deployed on their domain. `$2,400` Full — all 43 studio games,
-Arabic with RTL, the hit counter, deploy and handover. `$300/month` Care after launch, and
-`$29/month` Arcade Source Club — one new HTML5 game source every month for small sites and
-agencies not ready for a licence. Landing page: `/store/#arcade-licence`, playable proof: `/play/`.
+Arabic with RTL, the hit counter, deploy and handover. One-time only: no monthly plans, no
+retainer, no hosting contract. Landing page: `/store/#arcade-licence`, playable proof: `/play/`.
 
 The site shows 70 games. 43 of them are ours and can be licensed. The other 27 are
 by other authors and stay on `/play/` only. Never quote a number above 43 in a licence
