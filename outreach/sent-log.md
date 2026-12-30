@@ -5,14 +5,19 @@ follow-up is due. The addresses below are the ones each organisation publishes o
 site (or on its developer guidelines page) — none were guessed, because a bounced cold
 email costs more than no email.
 
-Offer in every message: the white-label arcade. `$900` Starter — 8 of our games under the
-buyer's brand, one page, deployed on their domain. `$2,400` Full — all 18 studio games,
-Arabic with RTL, the hit counter, deploy and handover. `$300/month` Care after launch.
-Landing page: `/store/#arcade-licence`, playable proof: `/play/`.
+Offer in every message: the white-label arcade. `$900` Starter — 8 of our 43 studio games under
+the buyer's brand, one page, deployed on their domain. `$2,400` Full — all 43 studio games,
+Arabic with RTL, the hit counter, deploy and handover. `$300/month` Care after launch, and
+`$29/month` Arcade Source Club — one new HTML5 game source every month for small sites and
+agencies not ready for a licence. Landing page: `/store/#arcade-licence`, playable proof: `/play/`.
 
-The site shows 106 games. 18 of them are ours and can be licensed. The other 88 are
-by other authors and stay on `/play/` only. Never quote a number above 18 in a licence
-message; the store page says "18 of ours / 88 by other authors".
+The site shows 70 games. 43 of them are ours and can be licensed. The other 27 are
+by other authors and stay on `/play/` only. Never quote a number above 43 in a licence
+message; the store page says "43 of them are ours / 27 by other authors".
+
+NOTE (30 Dec): the 10 messages below were sent with the old 18/88 wording; no new sends
+yet because web search has been down since 30 Dec 08:00 UTC. Use the 43/27 numbers above
+on the next round.
 
 | # | Recipient | Who they are | Angle used | Sent | Follow up |
 | --- | --- | --- | --- | --- | --- |
