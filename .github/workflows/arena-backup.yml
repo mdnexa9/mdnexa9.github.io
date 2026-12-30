@@ -1,0 +1,21 @@
+name: arena-db-backup
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump the arena database (PostgreSQL 17 client)
+        env:
+          ARENA_DB_URL: ${{ secrets.ARENA_DB_URL }}
+        run: |
+          docker run --rm -e ARENA_DB_URL postgres:17-alpine sh -c 'pg_dump "$ARENA_DB_URL" --no-owner --no-privileges --format=plain | gzip -9' > arena-db.sql.gz
+          ls -la arena-db.sql.gz
+      - name: Keep the dump as a private artifact for 90 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-db-dump
+          path: arena-db.sql.gz
+          retention-days: 90
