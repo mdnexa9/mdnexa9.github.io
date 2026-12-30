@@ -29,6 +29,7 @@ WASD أو الأسهم للحركة أو اسحب على الشاشة، وSpace 
 ## ألعاب مثلها
 
 - [ألعاب مثل فامباير سرفايفرز](https://mdnexa.online/ar/play/games-like-vampire-survivors/)
+- [ألعاب مثل Space Invaders](https://mdnexa.online/ar/play/games-like-space-invaders/)
 
 ## المزيد
 

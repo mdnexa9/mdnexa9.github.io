@@ -30,6 +30,7 @@ Every twenty seconds the wave number goes up, enemies spawn faster and their sho
 
 - [games like Doom](https://mdnexa.online/play/games-like-doom/)
 - [games like Vampire Survivors](https://mdnexa.online/play/games-like-vampire-survivors/)
+- [games like Space Invaders](https://mdnexa.online/play/games-like-space-invaders/)
 
 ## More
 

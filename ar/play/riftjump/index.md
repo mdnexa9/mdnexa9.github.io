@@ -32,6 +32,7 @@
 - [ألعاب مثل تمبل رن](https://mdnexa.online/ar/play/games-like-temple-run/)
 - [ألعاب مثل سب وي سرفرز](https://mdnexa.online/ar/play/games-like-subway-surfers/)
 - [ألعاب مثل كروسي رود](https://mdnexa.online/ar/play/games-like-crossy-road/)
+- [ألعاب مثل Doodle Jump](https://mdnexa.online/ar/play/games-like-doodle-jump/)
 
 ## المزيد
 

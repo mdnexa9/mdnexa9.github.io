@@ -29,6 +29,7 @@
 ## ألعاب مثلها
 
 - [ألعاب مثل سوبر ماريو](https://mdnexa.online/ar/play/games-like-super-mario/)
+- [ألعاب مثل Doodle Jump](https://mdnexa.online/ar/play/games-like-doodle-jump/)
 
 ## المزيد
 

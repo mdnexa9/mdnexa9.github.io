@@ -4,7 +4,7 @@ Last updated: 2026-12-27 · Site: https://mdnexa.online/ · Language: English (A
 
 ## Who MD Nexa is
 
-MD Nexa (مد نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no subscriptions, no cloud sync. The site is static and fast; every game runs from mdnexa.online.
+MD Nexa (مد نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no cloud sync. The site is static and fast; every game runs from mdnexa.online; paid source files and an optional monthly source club are on Gumroad.
 
 Key facts:
 

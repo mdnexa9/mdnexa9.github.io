@@ -194,3 +194,6 @@ MD Nexa made its own games. The open-source games belong to their own authors, a
 - [games like Jetpack Joyride](https://mdnexa.online/play/games-like-jetpack-joyride/)
 - [games like Woodoku](https://mdnexa.online/play/games-like-woodoku/)
 - [games like Agar.io](https://mdnexa.online/play/games-like-agar-io/)
+- [games like Flappy Bird](https://mdnexa.online/play/games-like-flappy-bird/)
+- [games like Doodle Jump](https://mdnexa.online/play/games-like-doodle-jump/)
+- [games like Space Invaders](https://mdnexa.online/play/games-like-space-invaders/)

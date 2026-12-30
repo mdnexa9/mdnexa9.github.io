@@ -194,3 +194,6 @@
 - [ألعاب مثل جيتباك جوي رايد](https://mdnexa.online/ar/play/games-like-jetpack-joyride/)
 - [ألعاب مثل وودوكو](https://mdnexa.online/ar/play/games-like-woodoku/)
 - [ألعاب مثل أجار يو](https://mdnexa.online/ar/play/games-like-agar-io/)
+- [ألعاب مثل Flappy Bird](https://mdnexa.online/ar/play/games-like-flappy-bird/)
+- [ألعاب مثل Doodle Jump](https://mdnexa.online/ar/play/games-like-doodle-jump/)
+- [ألعاب مثل Space Invaders](https://mdnexa.online/ar/play/games-like-space-invaders/)

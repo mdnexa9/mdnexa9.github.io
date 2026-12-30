@@ -37,6 +37,8 @@ MD Nexa. Every sprite, sound and line of code is built at MD Nexa and served fro
 - [games like Subway Surfers](https://mdnexa.online/play/games-like-subway-surfers/)
 - [games like Crossy Road](https://mdnexa.online/play/games-like-crossy-road/)
 - [games like Jetpack Joyride](https://mdnexa.online/play/games-like-jetpack-joyride/)
+- [games like Flappy Bird](https://mdnexa.online/play/games-like-flappy-bird/)
+- [games like Doodle Jump](https://mdnexa.online/play/games-like-doodle-jump/)
 
 ## More
 

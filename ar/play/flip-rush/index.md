@@ -34,6 +34,8 @@
 - [ألعاب مثل سب وي سرفرز](https://mdnexa.online/ar/play/games-like-subway-surfers/)
 - [ألعاب مثل كروسي رود](https://mdnexa.online/ar/play/games-like-crossy-road/)
 - [ألعاب مثل جيتباك جوي رايد](https://mdnexa.online/ar/play/games-like-jetpack-joyride/)
+- [ألعاب مثل Flappy Bird](https://mdnexa.online/ar/play/games-like-flappy-bird/)
+- [ألعاب مثل Doodle Jump](https://mdnexa.online/ar/play/games-like-doodle-jump/)
 
 ## المزيد
 

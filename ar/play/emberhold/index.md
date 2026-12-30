@@ -30,6 +30,7 @@
 
 - [ألعاب مثل بلانتس ضد زومبي](https://mdnexa.online/ar/play/games-like-plants-vs-zombies/)
 - [ألعاب مثل فامباير سرفايفرز](https://mdnexa.online/ar/play/games-like-vampire-survivors/)
+- [ألعاب مثل Space Invaders](https://mdnexa.online/ar/play/games-like-space-invaders/)
 
 ## المزيد
 

@@ -32,6 +32,7 @@ MD Nexa. Every shelf, sound and stage is our own code and served from this site.
 ## Games like it
 
 - [games like Super Mario](https://mdnexa.online/play/games-like-super-mario/)
+- [games like Doodle Jump](https://mdnexa.online/play/games-like-doodle-jump/)
 
 ## More
 

@@ -32,6 +32,7 @@ Your best score is stored in this browser only. Nothing is sent to a server, and
 ## Games like it
 
 - [games like Jetpack Joyride](https://mdnexa.online/play/games-like-jetpack-joyride/)
+- [games like Flappy Bird](https://mdnexa.online/play/games-like-flappy-bird/)
 
 ## More
 

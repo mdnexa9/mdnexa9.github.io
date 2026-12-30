@@ -41,6 +41,7 @@ The best score is saved on this device, and a finished run can be posted from th
 - [games like Temple Run](https://mdnexa.online/play/games-like-temple-run/)
 - [games like Subway Surfers](https://mdnexa.online/play/games-like-subway-surfers/)
 - [games like Crossy Road](https://mdnexa.online/play/games-like-crossy-road/)
+- [games like Doodle Jump](https://mdnexa.online/play/games-like-doodle-jump/)
 
 ## More
 

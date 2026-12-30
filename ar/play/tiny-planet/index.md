@@ -29,6 +29,7 @@
 ## ألعاب مثلها
 
 - [ألعاب مثل جيتباك جوي رايد](https://mdnexa.online/ar/play/games-like-jetpack-joyride/)
+- [ألعاب مثل Flappy Bird](https://mdnexa.online/ar/play/games-like-flappy-bird/)
 
 ## المزيد
 

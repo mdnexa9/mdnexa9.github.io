@@ -32,6 +32,7 @@ Yes, once the page has loaded. It runs on a phone or a computer, and your best s
 ## Games like it
 
 - [games like Vampire Survivors](https://mdnexa.online/play/games-like-vampire-survivors/)
+- [games like Space Invaders](https://mdnexa.online/play/games-like-space-invaders/)
 
 ## More
 

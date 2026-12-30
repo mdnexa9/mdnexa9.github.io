@@ -30,6 +30,7 @@
 
 - [ألعاب مثل دوم](https://mdnexa.online/ar/play/games-like-doom/)
 - [ألعاب مثل فامباير سرفايفرز](https://mdnexa.online/ar/play/games-like-vampire-survivors/)
+- [ألعاب مثل Space Invaders](https://mdnexa.online/ar/play/games-like-space-invaders/)
 
 ## المزيد
 

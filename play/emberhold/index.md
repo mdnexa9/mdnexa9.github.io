@@ -39,6 +39,7 @@ There is no best one: PULSE is the safest, SCATTER clears a swarm that is alread
 
 - [games like Plants vs Zombies](https://mdnexa.online/play/games-like-plants-vs-zombies/)
 - [games like Vampire Survivors](https://mdnexa.online/play/games-like-vampire-survivors/)
+- [games like Space Invaders](https://mdnexa.online/play/games-like-space-invaders/)
 
 ## More
 
