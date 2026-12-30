@@ -59,7 +59,7 @@ Index: https://mdnexa.online/play/ (section "Games like the classics") · full l
 
 ## Store and products for sale
 
-One-time payments on Gumroad (plus an optional $29/month source club and $300/month Care plan), and no account on mdnexa.online. Prices from $3 to $2,400. Every paid kit carries a commercial licence and a 30-day refund. Full product list, prices and checkout links: https://mdnexa.online/products/llms.txt
+One-time payments on Gumroad, no subscription and no account on mdnexa.online. Prices from $3 to $39. Every paid kit carries a commercial licence and a 30-day refund. Full product list, prices and checkout links: https://mdnexa.online/products/llms.txt
 
 Main files:
 

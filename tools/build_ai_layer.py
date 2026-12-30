@@ -698,7 +698,7 @@ Index: https://mdnexa.online/play/ (section "Games like the classics") · full l
 
 ## Store and products for sale
 
-One-time payments on Gumroad (plus an optional $29/month source club and $300/month Care plan), and no account on mdnexa.online. Prices from $3 to $2,400. Every paid kit carries a commercial licence and a 30-day refund. Full product list, prices and checkout links: https://mdnexa.online/products/llms.txt
+One-time payments on Gumroad, no subscription and no account on mdnexa.online. Prices from $3 to $39. Every paid kit carries a commercial licence and a 30-day refund. Full product list, prices and checkout links: https://mdnexa.online/products/llms.txt
 
 Main files:
 
@@ -773,7 +773,7 @@ Last updated: %(today)s · Site: https://mdnexa.online/ · Language: English (Ar
 
 ## Who MD Nexa is
 
-MD Nexa (مد نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no cloud sync. The site is static and fast; every game runs from mdnexa.online; paid source files and an optional monthly source club are on Gumroad.
+MD Nexa (مد نكسا) is an independent software studio. It builds free browser games, four free Android apps and paid source kits. No accounts, no subscriptions, no cloud sync. The site is static and fast; every game runs from mdnexa.online.
 
 Key facts:
 
@@ -963,7 +963,7 @@ Last updated: %(today)s
         (" · Google Play: " + a["play"]) if a["play"] else "") + "\n  " + a["desc"] for a in APPS)
     prod_txt = """# MD Nexa — products, prices and checkout links
 
-> Everything MD Nexa sells, with prices read from the product pages on %(today)s. One-time payment on Gumroad (or the $29/month Arcade Source Club), commercial licence with kits, 30-day refund. Store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/ · Products page: https://mdnexa.online/products/ · Arabic products: https://mdnexa.online/ar/products/
+> Everything MD Nexa sells, with prices read from the product pages on %(today)s. One-time payment on Gumroad, no subscription, commercial licence with kits, 30-day refund. Store: https://mdnexa.online/store/ · Arabic store: https://mdnexa.online/ar/store/ · Products page: https://mdnexa.online/products/ · Arabic products: https://mdnexa.online/ar/products/
 
 ## Free apps on Google Play
 

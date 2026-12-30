@@ -1,6 +1,6 @@
 # Store — HTML5 Game Source Code & Launch Kits from $3 | MD Nexa
 
-> HTML5 game source, landing pages and launch kits with a commercial licence. One-time from $3, instant download, or $29/month for a new game source each month.
+> HTML5 game source code, landing pages and launch kits with a commercial licence. One-time price from $3, instant download, no subscription — plus a free graphics pack.
 
 - Store: https://mdnexa.online/store/
 - Arabic store: https://mdnexa.online/ar/store/
