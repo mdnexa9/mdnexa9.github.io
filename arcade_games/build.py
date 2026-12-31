@@ -514,7 +514,7 @@ def render(g):
 
 <script src="/play/api.js?v={JS_V}" defer></script>
 <script src="/play/points.js?v={JS_V}" defer></script>
-<script src="/play/ratings.js?v={JS_V}" defer></script>
+<script src="/play/ratings.js?v=17" defer></script>
 <script src="/play/player.js?v={JS_V}" defer></script>
 <script>(function(){{var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading\u2026</span>';st.appendChild(v);
