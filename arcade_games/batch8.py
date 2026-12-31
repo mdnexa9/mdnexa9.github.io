@@ -240,7 +240,7 @@ GAMES = [
         ],
         scores_note='Minutes on the island on this visit. The game draws its own counter into the canvas, so the board counts length of stay and is labelled as one.',
         links=[('/play/voxelcraft/', 'Voxelcraft'), ('/play/tiny-world/', 'TinyWorld'),
-               ('/play/sky-isles/', 'Sky Isles'), ('/play/astray/', 'Astray'),
+               ('/play/astray/', 'Astray'),
                ('/play/cube-range/', 'Cube Range'), ('/play/block-out/', 'Block Out')],
     ),
 

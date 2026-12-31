@@ -30,10 +30,6 @@
    "avg": 5,
    "count": 1
   },
-  "sky-isles": {
-   "avg": 4,
-   "count": 1
-  },
   "tiny-world": {
    "avg": 4,
    "count": 1
@@ -75,12 +71,6 @@
    "name": "Explorer",
    "score": 3,
    "at": 1796508556463
-  },
-  {
-   "slug": "sky-isles",
-   "name": "Explorer",
-   "score": 100,
-   "at": 1796547566355
   },
   {
    "slug": "kilnheart",

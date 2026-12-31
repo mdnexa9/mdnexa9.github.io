@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 438 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 433 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -74,7 +74,6 @@
 - [/play/hexgl/](https://mdnexa.online/play/hexgl/)
 - [/play/skyline/](https://mdnexa.online/play/skyline/)
 - [/play/kilnheart/](https://mdnexa.online/play/kilnheart/)
-- [/play/sky-isles/](https://mdnexa.online/play/sky-isles/)
 - [/play/neon-vortex/](https://mdnexa.online/play/neon-vortex/)
 - [/play/dodge/](https://mdnexa.online/play/dodge/)
 - [/play/2048/](https://mdnexa.online/play/2048/)
@@ -139,7 +138,6 @@
 - [/play/rpg-games/](https://mdnexa.online/play/rpg-games/)
 - [/play/platform-games/](https://mdnexa.online/play/platform-games/)
 - [/play/idle-games/](https://mdnexa.online/play/idle-games/)
-- [/play/offline-games/](https://mdnexa.online/play/offline-games/)
 
 ## Arcade in Arabic
 
@@ -195,7 +193,6 @@
 - [/ar/play/hexgl/](https://mdnexa.online/ar/play/hexgl/)
 - [/ar/play/skyline/](https://mdnexa.online/ar/play/skyline/)
 - [/ar/play/kilnheart/](https://mdnexa.online/ar/play/kilnheart/)
-- [/ar/play/sky-isles/](https://mdnexa.online/ar/play/sky-isles/)
 - [/ar/play/neon-vortex/](https://mdnexa.online/ar/play/neon-vortex/)
 - [/ar/play/dodge/](https://mdnexa.online/ar/play/dodge/)
 - [/ar/play/2048/](https://mdnexa.online/ar/play/2048/)
@@ -260,7 +257,6 @@
 - [/ar/play/rpg-games/](https://mdnexa.online/ar/play/rpg-games/)
 - [/ar/play/platform-games/](https://mdnexa.online/ar/play/platform-games/)
 - [/ar/play/idle-games/](https://mdnexa.online/ar/play/idle-games/)
-- [/ar/play/offline-games/](https://mdnexa.online/ar/play/offline-games/)
 
 ## Store and products
 
@@ -397,7 +393,6 @@
 - [/articles/dino-run-chrome-dinosaur-game/](https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/)
 - [/articles/neon-runner-rooftop-endless-runner/](https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/)
 - [/articles/hexapipes-pipe-puzzle-3d/](https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/)
-- [/articles/sky-isles-floating-islands-game/](https://mdnexa.online/articles/sky-isles-floating-islands-game/)
 - [/articles/freedoom-free-doom-game/](https://mdnexa.online/articles/freedoom-free-doom-game/)
 - [/articles/shapez-factory-game-guide/](https://mdnexa.online/articles/shapez-factory-game-guide/)
 - [/articles/skifree-yeti-ski-game/](https://mdnexa.online/articles/skifree-yeti-ski-game/)

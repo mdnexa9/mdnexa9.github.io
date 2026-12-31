@@ -59,7 +59,6 @@ import play_layout  # noqa: E402
 import play_size  # noqa: E402
 import play_ui  # noqa: E402
 import retire  # noqa: E402
-import skyisles  # noqa: E402
 import tinyworld  # noqa: E402
 import vortex3d  # noqa: E402
 
@@ -72,7 +71,6 @@ hexapipes3d.apply(build)
 pelican3d.apply(build)
 vortex3d.apply(build)
 tinyworld.apply(build)
-skyisles.apply(build)
 kilnheart.apply(build)
 batch6.apply(build)
 batch7.apply(build)

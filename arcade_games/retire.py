@@ -19,7 +19,7 @@ import sys
 
 RETIRED = {'q1k3', 'pacman', 'flappy', 'doodle-jump', 'dino-run', 'skifree',
             'prism-reaper', 'beatline', 'gloam', 'rampart', 'inklands',
-            'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web'}
+            'vellum', 'memory-grid', 'orbit-hook', 'slay-the-web', 'sky-isles'}
 
 
 def apply(build):

@@ -31,9 +31,6 @@ EN = {
     "hexapipes": (
         "Hexapipes — Play Free 3D Pipe Puzzle Online | MD Nexa",
         "Play Hexapipes (Pipeworks 3D) free: rotate hex pipes on a 3D board until every outlet is powered by the core. A calm puzzle for phone and desktop."),
-    "sky-isles": (
-        "Sky Isles — Play Free 3D Floating Islands Game Online | MD Nexa",
-        "Explore nine pastel 3D islands above the clouds in Sky Isles, a free open-source browser game. Cross rope bridges, find hidden jumps, no download."),
     "kiosk": (
         "Kiosk — Play a Free Shop Tycoon Game Online | MD Nexa",
         "Run your own kiosk free in the browser: serve coffee, sandwiches and cake, keep the queue happy and spend tips on upgrades. No install, no account."),
@@ -125,9 +122,6 @@ AR = {
     "hexapipes": (
         "أنابيب سداسية (Pipeworks 3D) — لعبة ألغاز أنابيب مجانية أونلاين | MD Nexa",
         "العب أنابيب سداسية مجانًا: أدر الأنابيب على لوح ثلاثي الأبعاد حتى تصل كل المخارج إلى المصدر. لغز هادئ للجوال والكمبيوتر بدون تحميل."),
-    "sky-isles": (
-        "جزر السماء — العب لعبة استكشاف ثلاثية الأبعاد مجانًا أونلاين | MD Nexa",
-        "العب جزر السماء مجانًا: تسع جزر معلّقة فوق السحاب وجسور حبال وأسرار صغيرة. لعبة استكشاف ثلاثية الأبعاد مفتوحة المصدر بدون تحميل."),
     "kiosk": (
         "الكشك — العب لعبة كشك وإدارة متجر مجانًا أونلاين بدون تحميل | MD Nexa",
         "العب لعبة كشك مجانًا: خدّم القهوة والسندويتشات والكيك قبل أن ينفد صبر الطابور، ثم اشترِ ترقيات بالبقشيش. لعبة إدارة متجر سريعة في المتصفح."),

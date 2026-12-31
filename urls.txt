@@ -121,7 +121,6 @@ https://mdnexa.online/ar/play/shapez/
 https://mdnexa.online/ar/play/shattered-pixel-dungeon/
 https://mdnexa.online/ar/play/shooting-games/
 https://mdnexa.online/ar/play/sky-hop/
-https://mdnexa.online/ar/play/sky-isles/
 https://mdnexa.online/ar/play/skyline/
 https://mdnexa.online/ar/play/slice-rush/
 https://mdnexa.online/ar/play/solitaire/
@@ -206,7 +205,6 @@ https://mdnexa.online/articles/play-image-errors/
 https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/
 https://mdnexa.online/articles/shapez-factory-game-guide/
 https://mdnexa.online/articles/skifree-yeti-ski-game/
-https://mdnexa.online/articles/sky-isles-floating-islands-game/
 https://mdnexa.online/articles/three-weeks-23-views/
 https://mdnexa.online/articles/timesheet-construction-site/
 https://mdnexa.online/articles/tiny-planet-webgl-phone/
@@ -384,7 +382,6 @@ https://mdnexa.online/play/shattered-pixel-dungeon/
 https://mdnexa.online/play/shooting-games/
 https://mdnexa.online/play/skifree/
 https://mdnexa.online/play/sky-hop/
-https://mdnexa.online/play/sky-isles/
 https://mdnexa.online/play/skyline/
 https://mdnexa.online/play/slay-the-web/
 https://mdnexa.online/play/slice-rush/

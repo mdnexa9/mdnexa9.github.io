@@ -1,6 +1,6 @@
-# Free Browser Games — 70 Online Games to Play Now, No Signup | MD Nexa
+# 69 Free Browser Games — Play Online, No Download | MD Nexa Arcade
 
-> 70 free online games you can play right now in your browser: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
+> 69 free browser games you can play right now: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
 
 - English arcade: https://mdnexa.online/play/
 - Arabic arcade: https://mdnexa.online/ar/play/
@@ -44,7 +44,6 @@ MD Nexa made its own games. The open-source games belong to their own authors, a
 ### Action & reflex
 
 - [Kilnheart](https://mdnexa.online/play/kilnheart/) [https://mdnexa.online/ar/play/kilnheart/]: An open-source clay action RPG we host here: smash the husks with a mallet, pick an upgrade between zones and go deeper towards the Kilnwright.
-- [Sky Isles](https://mdnexa.online/play/sky-isles/) [https://mdnexa.online/ar/play/sky-isles/]: An open-source 3D sky world we build and host here: nine floating islands, rope bridges and a five-chime puzzle that opens a portal to the star isle. (works offline)
 - [Neon Vortex](https://mdnexa.online/play/neon-vortex/) [https://mdnexa.online/ar/play/neon-vortex/]: Our 3D tunnel runner: spin around the inside of a neon tube, thread the gaps, catch orbs and keep the speed climbing. (works offline)
 - [Neon Dodge](https://mdnexa.online/play/dodge/) [https://mdnexa.online/ar/play/dodge/]: Our reflex game: drag or use the arrow keys and stay clear of blocks that keep speeding up. (works offline)
 - [Hole City](https://mdnexa.online/play/hole-city/) [https://mdnexa.online/ar/play/hole-city/]: You are the hole. Swallow the street until the buildings fit, and do it before the clock runs out. (works offline)

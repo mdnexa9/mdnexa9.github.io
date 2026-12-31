@@ -22,7 +22,6 @@ EN = {
     'rubber-grab': [('/articles/rubber-grab-stretchy-arm-puzzle/', 'Rubber Grab: a rubber arm, 100 rooms and no engine')],
     'merge-lab': [('/articles/merge-lab-tilt-physics/', 'Merge Lab: eleven tiers in a bowl that tilts')],
     'neon-runner': [('/articles/neon-runner-rooftop-endless-runner/', 'Neon Runner: a rooftop endless runner in one tap')],
-    'sky-isles': [('/articles/sky-isles-floating-islands-game/', 'Sky Isles: nine floating islands and five chimes')],
     'flip-rush': [('/articles/flip-rush-gravity-runner/', 'Flip Rush: one button, two floors and no finish line')],
     'ink-road': [('/articles/ink-road-draw-physics/', 'Ink Road: a physics puzzle where you draw the road')],
     'echo-blocks': [('/articles/echo-blocks-music-puzzle/', 'ECHO: Blocks: an 8x8 puzzle that answers in music')],

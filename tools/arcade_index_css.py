@@ -386,7 +386,7 @@ FONT_AR = ("-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,'Noto Kufi Arabic
            "'IBM Plex Sans Arabic',Arial,sans-serif")
 
 # The six covers on the hero wall: our own games, picked for colour.
-HERO_COVERS = ["level-liar", "echo-cosmos", "sky-isles", "neon-vortex",
+HERO_COVERS = ["level-liar", "echo-cosmos", "neon-vortex",
                "echo-survivors", "tiny-planet"]
 
 # Bump when the index CSS changes: the link gets ?v=N, so a browser that

@@ -204,7 +204,7 @@ INTRO = {
 
 FAQ = {
     "action": ("Which action game should I start with?",
-               "Start with Neon Runner if you have two minutes, or Sky Isles if you want to walk around a 3D world instead of reacting."),
+               "Start with Neon Runner if you have two minutes, or Flip Rush if you want a one-tap gravity flip instead."),
     "puzzle": ("Which puzzle game is best for a short break?",
                "2048 and Neon Stack are the two-minute ones; Hexapipes and ECHO: Blocks are the ones to sit with."),
     "racing": ("Which racing game is the easiest to pick up?",
@@ -247,7 +247,7 @@ FAQ = {
 
 FAQ_AR = {
     "action": ("بأي لعبة أكشن أبدأ؟",
-               "ابدأ بعدّاء النيون إن كان عندك دقيقتان، أو جزر السماء إن أردت التجول في عالم ثلاثي الأبعاد بدل ردة الفعل."),
+               "ابدأ بعدّاء النيون إن كان عندك دقيقتان، أو فلب رش إن أردت قلب الجاذبية بنقرة."),
     "puzzle": ("أي لعبة ألغاز مناسبة لاستراحة قصيرة؟",
                "2048 والمكدّس النيون هما لعبتا الدقيقتين، أما الأنابيب السداسية وإيكو: المكعبات فتحتاجان جلسة أطول."),
     "racing": ("أي لعبة سباق أسهل للبداية؟",

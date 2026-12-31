@@ -131,7 +131,7 @@ GAMES = [
         ],
         scores_note='Minutes in the air on this visit. Baron keeps its landing grades and skywriting scores inside its own screens, so this board counts length of stay and is labelled as one.',
         links=[('/play/littlecity/', 'Little City'), ('/play/cinderwatch/', 'Cinderwatch'),
-               ('/play/sky-isles/', 'Sky Isles'), ('/play/neon-vortex/', 'Neon Vortex'),
+               ('/play/neon-vortex/', 'Neon Vortex'),
                ('/play/hexgl/', 'HexGL'), ('/play/voidsea/', 'Voidsea Odyssey')],
     ),
 

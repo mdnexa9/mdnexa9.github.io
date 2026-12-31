@@ -435,5 +435,5 @@ GAMES = [
      'footer': 'Orbit Hook is our own code, made in-house for 2026. No third-party assets.',
      'links': [('/play/prism-reaper/', 'Prism Reaper'), ('/play/sky-hop/', 'Sky Hop'),
                ('/play/gravity-well/', 'Gravity Well'), ('/play/asteroid-field/', 'Asteroid Field'),
-               ('/play/sky-isles/', 'Sky Isles'), ('/play/slice-rush/', 'Slice Rush')]},
+               ('/play/slice-rush/', 'Slice Rush')]},
 ]

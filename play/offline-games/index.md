@@ -1,6 +1,6 @@
-# Free Offline Games — 43 Browser Games That Work Without Internet | MD Nexa
+# Free Offline Games — 42 Browser Games That Work Without Internet | MD Nexa
 
-> Free games that work offline: 43 browser games keep running with no internet and no Wi-Fi after the first visit. Open a game once while online and the browser saves it on your device. No download, no account.
+> Free games that work offline: 42 browser games keep running with no internet and no Wi-Fi after the first visit. Open a game once while online and the browser saves it on your device. No download, no account.
 
 - Page: https://mdnexa.online/play/offline-games/
 - Arabic page: https://mdnexa.online/ar/play/offline-games/

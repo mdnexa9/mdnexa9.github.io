@@ -39,14 +39,12 @@ def main():
         ('/play/covers/pipeworks.jpg', '/play/covers/hexapipes.jpg'),
         ('href="/play/pipeworks/"', 'href="/play/hexapipes/"'),
     ])
-    for page in ('play/kilnheart/index.html', 'play/sky-isles/index.html',
-                 'play/tiny-world/index.html'):
+    for page in ('play/kilnheart/index.html', 'play/tiny-world/index.html'):
         swap(page, [
             ('/play/covers/pipeworks.jpg', '/play/covers/hexapipes.jpg'),
             ('href="/play/pipeworks/"', 'href="/play/hexapipes/"'),
         ])
-    for mod in ('arcade_games/kilnheart.py', 'arcade_games/skyisles.py',
-                'arcade_games/tinyworld.py'):
+    for mod in ('arcade_games/kilnheart.py', 'arcade_games/tinyworld.py'):
         swap(mod, [("('/play/pipeworks/', 'Pipeworks 3D')",
                     "('/play/hexapipes/', 'Pipeworks 3D')")])
     swap('arcade_games/batch7.py', [

@@ -114,8 +114,8 @@ jobs:
               anchor = "import hexapipes3d  # noqa: E402\n"
               assert anchor in s, "build_all.py: hexapipes3d import not found"
               s = s.replace(anchor, anchor + "import kilnheart  # noqa: E402\n", 1)
-              anchor2 = "skyisles.apply(build)\n"
-              assert anchor2 in s, "build_all.py: skyisles.apply not found"
+              anchor2 = "tinyworld.apply(build)\n"
+              assert anchor2 in s, "build_all.py: tinyworld.apply not found"
               s = s.replace(anchor2, anchor2 + "kilnheart.apply(build)\n", 1)
               p.write_text(s, encoding="utf-8")
               print("build_all.py: registered")

@@ -28,7 +28,7 @@ BASE = 'https://mdnexa.online/play/'
 ORIGIN = 'https://mdnexa.online'
 COVER = ORIGIN + '/play/covers/%s.jpg'
 OG = ORIGIN + '/assets/og/%s.jpg'
-JS_V = '13'
+JS_V = '16'
 _LIVE_META = {}
 if (OUT / 'games.json').exists():
     for _x in json.loads((OUT / 'games.json').read_text(encoding='utf-8')):
@@ -445,15 +445,17 @@ def render(g):
   · <a href="/ar/play/{slug}/" hreflang="ar" lang="ar">العب {g['title']} بالعربية</a>
 </footer>
 
-<script src="/play/api.js?v={JS_V}" defer></script>
-<script src="/play/points.js?v={JS_V}" defer></script>
-<script src="/play/ratings.js?v={JS_V}" defer></script>
-<script src="/play/player.js?v={JS_V}" defer></script>
-<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
-<script src="/play/arcade-events.js?v={JS_V}" defer></script>
-<script src="/play/reviews.js?v={JS_V}" defer></script>
-<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
-<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
+<script src="/play/api.js?v=16" defer></script>
+<script src="/play/points.js?v=16" defer></script>
+<script src="/play/ratings.js?v=17" defer></script>
+<script src="/play/player.js?v=16" defer></script>
+<script src="/play/arcade-pwa.js?v=16" defer></script>
+<script src="/play/arcade-events.js?v=16" defer></script>
+<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=3" defer></script><script src="/play/social/comments.js?v=1" defer></script>
+<script src="/play/reviews.js?v=17" defer></script>
+<script src="/play/share-score.js?v=16" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=16" defer></script>
 </body>
 </html>
 '''
@@ -561,11 +563,14 @@ setTimeout(off,25000);}})();</script>
   }}
 }})();
 </script>
-<script src="/play/arcade-pwa.js?v={JS_V}" defer></script>
-<script src="/play/arcade-events.js?v={JS_V}" defer></script>
-<script src="/play/arcade-quests.js?v={JS_V}" defer></script>
-<script src="/play/arcade-plus.js?v={JS_V}" defer></script>
-<script src="/play/arcade-game-hooks.js?v={JS_V}" defer></script>
+<script src="/play/arcade-pwa.js?v=16" defer></script>
+<script src="/play/arcade-startend.js?v=1" defer></script>
+<script src="/play/arcade-events.js?v=17" defer></script>
+<script src="/play/share-score.js?v=17" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=17" defer></script>
+<script src="/play/arcade-game-hooks.js?v=16" defer></script>
+<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=3" defer></script>
 {psh}</body>
 </html>
 '''

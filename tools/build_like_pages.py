@@ -352,46 +352,47 @@ TOPICS = {
             ],
         },
     },
-    'games-like-minecraft': {'games': ['voxel-musou', 'sky-isles', 'foundry', 'hole-city'],
+    'games-like-minecraft': {'games': ['voxel-musou', 'foundry', 'hole-city'],
                           'en': {'word': 'games like Minecraft',
                                  'title': 'Games Like Minecraft — Free in Your Browser, No Download | MD Nexa',
-                                 'desc': 'Free browser games like Minecraft: a 3D voxel world, floating islands to '
-                                         'explore, a mining factory and more. No download, no account, play on phone '
+                                 'desc': 'Free browser games like Minecraft: a 3D voxel world, a city-swallowing hole, '
+                                         'a mining factory and more. No download, no account, play on phone '
                                          'or desktop.',
                                  'intro': 'Looking for a Minecraft-style game that runs in the browser with no '
                                           'download? These free games from the MD Nexa arcade bring building, mining '
                                           'and 3D exploring. Open any one in a tap, on phone or desktop.',
                                  'faq': [('Is there a free Minecraft-style game in the browser?',
-                                          'Yes. Voxel Musou is a 3D voxel world, Sky Isles is a set of floating '
-                                          'islands to explore, and Foundry is a mining and production game. All are '
-                                          'free in the browser.'),
+                                          'Yes. Voxel Musou is a 3D voxel world, Hole City is a 3D city you swallow, '
+                                          'and Foundry is a mining and production game. All are free in the '
+                                          'browser.'),
                                          ('Do these games need a download or an account?',
                                           'No. They run in the browser, with no install and no account.'),
                                          ('Do they work on a phone?', 'Yes. Every game plays on phone and desktop.')],
                                  'picks': [('voxel-musou',
                                             'A 3D voxel world and a crowd battle: the closest to the Minecraft '
                                             'style.'),
-                                           ('sky-isles', 'Explore nine floating 3D islands above the clouds.'),
                                            ('foundry',
-                                            'Mine ore, smelt it and grow your factory while you are away.')]},
+                                            'Mine ore, smelt it and grow your factory while you are away.'),
+                                           ('hole-city',
+                                            'Be the hole: swallow the street and grow wide before the clock runs out.')]},
                           'ar': {'word': 'ألعاب مثل ماين كرافت',
                                  'title': 'ألعاب مثل ماين كرافت — العب مجانًا في المتصفح بدون تحميل | MD Nexa',
-                                 'desc': 'ألعاب مثل ماين كرافت مجانية في المتصفح: عالم مكعبات ثلاثي الأبعاد، جزر '
-                                         'معلّقة للاستكشاف، مصنع تعدين وإنتاج، وألعاب بناء أخرى. بدون تحميل وبدون '
+                                 'desc': 'ألعاب مثل ماين كرافت مجانية في المتصفح: عالم مكعبات ثلاثي الأبعاد، وثقب '
+                                         'يبتلع المدينة، ومصنع تعدين وإنتاج، وألعاب بناء أخرى. بدون تحميل وبدون '
                                          'حساب.',
                                  'intro': 'تبحث عن لعبة مثل ماين كرافت تلعبها في المتصفح بلا تحميل؟ هذه ألعاب مجانية '
                                           'من أركيد MD Nexa تجمع البناء والتنقيب والاستكشاف ثلاثي الأبعاد. افتح أي '
                                           'واحدة بنقرة، والعب على الجوال أو الكمبيوتر.',
                                  'faq': [('هل توجد لعبة مثل ماين كرافت مجانية في المتصفح؟',
-                                          'نعم. Voxel Musou لعبة عالم مكعبات ثلاثي الأبعاد، وSky Isles جزر معلّقة '
-                                          'للاستكشاف، وFoundry مصنع تعدين وإنتاج. كلها مجانية في المتصفح.'),
+                                          'نعم. Voxel Musou لعبة عالم مكعبات ثلاثي الأبعاد، وHole City مدينة ثلاثية '
+                                          'الأبعاد تبتلعها، وFoundry مصنع تعدين وإنتاج. كلها مجانية في المتصفح.'),
                                          ('هل تحتاج هذه الألعاب إلى تحميل أو حساب؟',
                                           'لا. تعمل في المتصفح مباشرة، بلا تثبيت وبلا حساب.'),
                                          ('هل تعمل على الجوال؟', 'نعم. كل الألعاب تُلعب على الجوال والكمبيوتر.')],
                                  'picks': [('voxel-musou',
                                             'عالم مكعبات ثلاثي الأبعاد ومعركة حشود: الأقرب إلى أسلوب ماين كرافت.'),
-                                           ('sky-isles', 'استكشف تسع جزر ثلاثية الأبعاد معلّقة فوق السحاب.'),
-                                           ('foundry', 'استخرج الخام واصهره وطوّر مصنعك حتى وأنت بعيد.')]}},
+                                           ('foundry', 'استخرج الخام واصهره وطوّر مصنعك حتى وأنت بعيد.'),
+                                           ('hole-city', 'كن الثقب: ابتلع الشارع وكبّر الثقب قبل انتهاء الوقت.')]}},
  'games-like-super-mario': {'games': ['md-corpses', 'neon-runner', 'level-liar', 'flip-rush', 'riftjump'],
                             'en': {'word': 'games like Super Mario',
                                    'title': 'Games Like Super Mario — Free Platform Games in Your Browser | MD Nexa',
@@ -1126,17 +1127,17 @@ TOPICS = {
         },
     },
     'best-browser-games': {
-        'games': ['neon-runner', 'echo-survivors', 'hole-city', 'echo-blocks', '2048', 'cinderwatch', 'turbo-drift', 'chess', 'solitaire', 'mahjong-solitaire', 'slice-rush', 'sky-isles'],
+        'games': ['neon-runner', 'echo-survivors', 'hole-city', 'echo-blocks', '2048', 'cinderwatch', 'turbo-drift', 'chess', 'solitaire', 'mahjong-solitaire', 'slice-rush'],
         'en': {
             'word': 'best free browser games',
             'title': 'Best Free Browser Games to Play Online in 2026 (No Download) | MD Nexa',
             'desc': 'The best free browser games you can play right now: a neon runner, a survival arena, a hole that swallows the city, block puzzles, tower defence, karts, chess and more. No download, no account.',
-            'intro': 'Twelve free browser games from the MD Nexa arcade, picked by genre and rated by players: a one-tap runner, an auto-fire survival arena, a hole that swallows the city, an 8x8 block puzzle, tower defence, kart racing, chess, solitaire and more. Every one opens in a tab, works on a phone and saves your best score on your device.',
+            'intro': 'Eleven free browser games from the MD Nexa arcade, picked by genre and rated by players: a one-tap runner, an auto-fire survival arena, a hole that swallows the city, an 8x8 block puzzle, tower defence, kart racing, chess, solitaire and more. Every one opens in a tab, works on a phone and saves your best score on your device.',
             'faq': [
                 ('What is the best free browser game to start with?',
                  'Start with Neon Runner for an instant one-tap game, ECHO: Survivors for a longer run, or 2048 for a quiet two-minute puzzle.'),
                 ('Are these browser games really free?',
-                 'Yes. All twelve are free, need no account and have no ads inside the game.'),
+                 'Yes. All eleven are free, need no account and have no ads inside the game.'),
                 ('Can I play them on a phone?',
                  'Yes. Every game on this page uses touch controls and runs in a phone browser.'),
             ],
@@ -1152,19 +1153,18 @@ TOPICS = {
                 ('solitaire', 'Klondike with undo, hints, auto-play and a clock.'),
                 ('mahjong-solitaire', 'The 144-tile turtle with hints, undo and a shuffle.'),
                 ('slice-rush', 'Swipe through flying fruit, chain combos and keep the blade away from bombs.'),
-                ('sky-isles', 'Explore nine floating 3D islands above the clouds.'),
             ],
         },
         'ar': {
             'word': 'أفضل الألعاب المجانية في المتصفح',
             'title': 'أفضل الألعاب المجانية في المتصفح 2026 — بدون تحميل | MD Nexa',
             'desc': 'أفضل ألعاب المتصفح المجانية التي تلعبها الآن: عدّاء نيون، ساحة نجاة، ثقب يبتلع المدينة، ألغاز مكعبات، دفاع عن أبراج، سباق، شطرنج وغيرها. بدون تحميل وبدون حساب.',
-            'intro': 'اثنتا عشرة لعبة مجانية في المتصفح من أركيد MD Nexa، مختارة حسب التصنيف ومقيّمة من اللاعبين: عدّاء بنقرة، وساحة نجاة بإطلاق تلقائي، وثقب يبتلع المدينة، ولغز مكعبات 8×8، ودفاع عن أبراج، وسباق كارت، وشطرنج وسوليتير وغيرها. كلها تفتح في تبويب واحد، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.',
+            'intro': 'إحدى عشرة لعبة مجانية في المتصفح من أركيد MD Nexa، مختارة حسب التصنيف ومقيّمة من اللاعبين: عدّاء بنقرة، وساحة نجاة بإطلاق تلقائي، وثقب يبتلع المدينة، ولغز مكعبات 8×8، ودفاع عن أبراج، وسباق كارت، وشطرنج وسوليتير وغيرها. كلها تفتح في تبويب واحد، وتعمل على الجوال، وتحفظ أفضل نتيجة على جهازك.',
             'faq': [
                 ('ما أفضل لعبة مجانية في المتصفح أبدأ بها؟',
                  'ابدأ بعدّاء النيون للعب فوري بنقرة، أو إيكو: الناجون لجولة أطول، أو 2048 للغز هادئ في دقيقتين.'),
                 ('هل هذه الألعاب مجانية فعلًا؟',
-                 'نعم. الاثنتا عشرة مجانية، ولا تحتاج حسابًا، ولا إعلانات داخل اللعبة.'),
+                 'نعم. الإحدى عشرة مجانية، ولا تحتاج حسابًا، ولا إعلانات داخل اللعبة.'),
                 ('هل أستطيع لعبها على الجوال؟',
                  'نعم. كل لعبة في هذه الصفحة تعمل باللمس وتعمل في متصفح الجوال.'),
             ],
@@ -1180,7 +1180,6 @@ TOPICS = {
                 ('solitaire', 'سوليتير كلوندايك بتراجع وتلميحات ولعب تلقائي وساعة.'),
                 ('mahjong-solitaire', 'سلحفاة الماهجونغ ذات 144 قطعة، مع تلميحات وتراجع وخلط.'),
                 ('slice-rush', 'مرّر إصبعك لتقطيع الفاكهة واجمع الكومبو وتفادَ القنابل.'),
-                ('sky-isles', 'استكشف تسع جزر طائرة ثلاثية الأبعاد فوق السحاب.'),
             ],
         },
     },

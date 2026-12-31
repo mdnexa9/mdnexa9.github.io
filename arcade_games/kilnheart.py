@@ -110,7 +110,7 @@ GAME = {
                'Its licence text and a note on the changes we made are in play/kilnheart/game/.'),
     'scores_label': 'Shared leaderboard',
     'scores_note': 'Clay points, posted by players on MD Nexa. Post yours with the "Post progress" button on the play page.',
-    'links': [('/play/sky-isles/', 'Sky Isles'), ('/play/tiny-world/', 'TinyWorld'),
+    'links': [('/play/tiny-world/', 'TinyWorld'),
               ('/play/neon-vortex/', 'Neon Vortex'), ('/play/pelican-ride/', 'Pelican Coast Ride'),
               ('/play/hexapipes/', 'Pipeworks 3D'), ('/play/neon-runner/', 'Neon Runner')],
 }

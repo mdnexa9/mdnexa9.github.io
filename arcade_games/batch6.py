@@ -447,7 +447,7 @@ GAMES = [
         ],
         scores_note='Wisps gathered out of twenty, read from the game\u2019s own counter. Post it with the button on the play page.',
         links=[('/play/luminous-lake/', 'Luminous Lake'), ('/play/tropical-island/', 'Tropical Island'),
-               ('/play/sky-isles/', 'Sky Isles'), ('/play/kilnheart/', 'Kilnheart'),
+               ('/play/kilnheart/', 'Kilnheart'),
                ('/play/tiny-world/', 'TinyWorld'), ('/play/sunforge/', 'Sunforge')],
     ),
 
@@ -496,7 +496,7 @@ GAMES = [
         ],
         scores_note='Minutes you spent at the lake in this session, posted from the play page. It is a place, not a contest \u2014 the number is just how long you stayed.',
         links=[('/play/lumen-isles/', 'Lumen Isles'), ('/play/tropical-island/', 'Tropical Island'),
-               ('/play/tiny-world/', 'TinyWorld'), ('/play/sky-isles/', 'Sky Isles'),
+               ('/play/tiny-world/', 'TinyWorld'),
                ('/play/skyline/', 'Skyline Flight'), ('/play/voidsea/', 'Voidsea Odyssey')],
     ),
 
