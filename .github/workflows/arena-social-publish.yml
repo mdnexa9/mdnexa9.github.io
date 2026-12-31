@@ -1,0 +1,31 @@
+name: arena-social-publish
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: tarball url
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and extract
+        run: |
+          curl -fsSL "${{ inputs.url }}" -o /tmp/arena.tar.xz
+          tar -xJf /tmp/arena.tar.xz -C .
+          if [ -f _arena_deleted.txt ]; then
+            while IFS= read -r p; do [ -n "$p" ] && rm -rf "$p"; done < _arena_deleted.txt
+            rm -f _arena_deleted.txt
+          fi
+      - name: Commit and push
+        run: |
+          git config user.name "MD Nexa"
+          git config user.email "mdnexa9@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "feat(arena): players directory and hub level progress bar"; git push origin HEAD:main; fi
