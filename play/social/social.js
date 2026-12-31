@@ -120,7 +120,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=7';
+      l.href = '/play/social/social.css?v=8';
       (D.head || D.documentElement).appendChild(l);
     }
   }
@@ -508,6 +508,8 @@
         else if (n.type === 'challenge_completed') {
           ic = pl.result === 'win' ? '🏆' : pl.result === 'draw' ? '🤝' : '⚔';
           txt = pl.result === 'win' ? t('فزت في تحدي', 'You won a challenge') : pl.result === 'draw' ? t('تعادل في تحدي', 'You drew a challenge') : t('خسرت في تحدي', 'You lost a challenge');
+        } else if (n.type === 'challenge_accepted') {
+          ic = '⚔'; txt = t('قبل لاعب تحديك المفتوح — بانتظار نتيجته', 'A player accepted your open challenge — waiting for their score');
         } else { txt = t('إشعار', 'Notification'); }
         var inner = '<span class="ar-av sm" style="display:grid;place-items:center;font-size:13px;color:#8b96b4">' + ic + '</span>' +
           '<span class="ar-nm"><b>' + esc(txt) + '</b><small>' + esc(dateStr(n.created_at)) + '</small></span>' +

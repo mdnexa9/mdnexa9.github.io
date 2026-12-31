@@ -83,6 +83,21 @@
       '<a class="ar-btn" target="_blank" rel="noopener" href="' + tg + '">Telegram</a></div>';
   }
 
+  function toggleListed(code, listed, btn) {
+    btn.disabled = true;
+    S.rpc('set_challenge_listed', { p_code: code, p_listed: listed }).then(function (d) {
+      if (!d || !d.ok) throw { code: (d && d.error) || '' };
+      S.toast(listed ? t('نُشر في التحديات المفتوحة ✓', 'Listed in open challenges ✓') : t('أُزيل من التحديات المفتوحة.', 'Removed from open challenges.'));
+      loadChallenge(code);
+    }).catch(function (e) {
+      btn.disabled = false;
+      var c = (e && e.code) || '';
+      S.toast(c === 'need_account' ? t('انشره من حساب مؤكد (13+).', 'List it from a confirmed account (13+).')
+        : c === 'not_ready' ? t('العب دورك أولًا ثم انشره.', 'Play your side first, then list it.')
+        : t('تعذّر التحديث. حاول مرة أخرى.', 'Could not update. Try again.'), true);
+    });
+  }
+
   function renderChallenge(ch, code, doneFlag) {
     var role = (ch.viewer && ch.viewer.role) || 'guest';
     var next = ch.next_round;
@@ -128,6 +143,13 @@
           html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('أرسل التحدي لصديق', 'Send the challenge to a friend')) + '</h2>' +
             '<p class="ar-muted" style="margin-top:0">' + esc(t('انسخ الرابط وأرسله. عندما يلعب الخصم تُحدَّث النتيجة هنا تلقائيًا.', 'Copy the link and send it. When your friend plays, the result updates here by itself.')) + '</p>' +
             shareBox(code, t('تحديتك في ' + ((ch.rounds && ch.rounds[0] && ch.rounds[0].title) || 'MD Nexa Arena') + ' — هل تتجاوز نتيجتي؟', 'I challenged you on ' + ((ch.rounds && ch.rounds[0] && ch.rounds[0].title) || 'MD Nexa Arena') + ' — can you beat my score?')) +
+            '<div class="ar-listed-box">' +
+            (ch.listed
+              ? '<span class="ar-listed ok">' + esc(t('✓ منشور في التحديات المفتوحة — يظهر لكل اللاعبين المؤكدين.', '✓ Listed in open challenges — visible to every confirmed player.')) + '</span>' +
+                '<button type="button" class="ar-link" data-act="unlist">' + esc(t('إزالة من القائمة', 'Remove from the open list')) + '</button>'
+              : '<span class="ar-listed">' + esc(t('غير منشور في التحديات المفتوحة.', 'Not in the open list.')) + '</span>' +
+                '<button type="button" class="ar-link" data-act="list">' + esc(t('انشره في التحديات المفتوحة (ابحث عن خصم)', 'List it in open challenges (find an opponent)')) + '</button>') +
+            '</div>' +
             '<p style="margin:12px 0 0"><button type="button" class="ar-link" data-act="cancel">' + esc(t('إلغاء التحدي', 'Cancel challenge')) + '</button></p></div>';
         }
       } else if (next && (ch.viewer && ch.viewer.can_play)) {
@@ -181,6 +203,10 @@
         }).catch(function () { b.disabled = false; S.toast(t('تعذّر إنشاء الإعادة.', 'Could not create the rematch.'), true); });
       });
     });
+    var listBtn = root.querySelector('[data-act="list"]');
+    if (listBtn) listBtn.addEventListener('click', function () { toggleListed(code, true, listBtn); });
+    var unlistBtn = root.querySelector('[data-act="unlist"]');
+    if (unlistBtn) unlistBtn.addEventListener('click', function () { toggleListed(code, false, unlistBtn); });
     if (doneFlag) {
       S.toast(t('تم إرسال نتيجتك ✓', 'Score sent ✓'));
       try { history.replaceState(null, '', arenaPath() + '?c=' + encodeURIComponent(code)); } catch (e) {}
@@ -222,7 +248,7 @@
   }
 
   /* ------------------------------------------------------------------- hub */
-  function hubHtml(games, mine) {
+  function hubHtml(games, mine, openList) {
     var me = S.me();
     var p = me && me.profile;
     var options = function (sel) {
@@ -270,13 +296,19 @@
       '<label>' + esc(t('اللعبة 2', 'Game 2')) + '<select name="s2">' + options(defs[1]) + '</select></label>' +
       '<label>' + esc(t('اللعبة 3', 'Game 3')) + '<select name="s3">' + options(defs[2]) + '</select></label></div>' +
       '<label style="max-width:220px">' + esc(t('صلاحية التحدي', 'Expires in')) + '<select name="days"><option value="1">' + esc(t('يوم واحد', '1 day')) + '</option><option value="3">' + esc(t('3 أيام', '3 days')) + '</option><option value="7" selected>' + esc(t('7 أيام', '7 days')) + '</option></select></label>' +
+      (me && me.registered ? '<label class="ar-check"><input type="checkbox" name="open" checked> <span>' + esc(t('انشره في التحديات المفتوحة ليبحث لك عن خصم', 'List it in open challenges so a rival can find you')) + '</span></label>' : '') +
       '<div class="ar-form-row"><button type="submit" class="ar-btn pri lg">' + esc(t('أنشئ التحدي وابدأ بلعب دورك', 'Create it and play your side')) + '</button><span class="ar-form-msg" role="status"></span></div>' +
       '<p class="ar-muted" style="margin:0">' + esc(t('لكل لاعب 5 محاولات كحد أقصى في الجولة، وتُحفظ أفضل نتيجة. النتائج والأوسمة يحسبها الخادم.', 'Each player gets up to 5 attempts per round and the best one counts. The server calculates results and badges.')) + '</p>' +
       '</form></section>';
 
+    var openItems = openList || [];
+    html += '<section class="ar-panel" id="ar-open-panel"><div class="ar-panel-head"><span class="ar-stepno">02</span><div><h2 class="ar-h2">' + esc(t('تحديات مفتوحة — ابحث عن خصم', 'Open challenges — find an opponent')) + '</h2>' +
+      '<p class="ar-muted">' + esc(t('لاعبون مؤكدون سجّلوا نتائجهم ويبحثون عن منافس. اقبل تحديًا والعب فورًا دون رابط.', 'Confirmed players posted their scores and look for a rival. Accept one and play right away, no link needed.')) + '</p></div></div>' +
+      '<div id="ar-open" aria-live="polite"><p class="ar-muted" style="margin:0">' + esc(t('جارٍ تحميل التحديات المفتوحة…', 'Loading open challenges…')) + '</p></div></section>';
+
     var liveCount = (mine || []).filter(function (c) { return c.status === 'draft' || c.status === 'open' || c.status === 'active'; }).length;
     var doneCount = (mine || []).filter(function (c) { return c.status === 'completed'; }).length;
-    html += '<section class="ar-panel" id="ar-mine-panel"><div class="ar-panel-head"><span class="ar-stepno">02</span><div><h2 class="ar-h2">' + esc(t('تحدياتي', 'My challenges')) + '</h2></div></div>' +
+    html += '<section class="ar-panel" id="ar-mine-panel"><div class="ar-panel-head"><span class="ar-stepno">03</span><div><h2 class="ar-h2">' + esc(t('تحدياتي', 'My challenges')) + '</h2></div></div>' +
       '<div class="ar-tabs" role="group" aria-label="' + esc(t('تصفية التحديات', 'Filter challenges')) + '">' +
       '<button type="button" data-f="all" class="on">' + esc(t('الكل', 'All')) + ' <b>' + (mine || []).length + '</b></button>' +
       '<button type="button" data-f="live">' + esc(t('نشطة', 'Active')) + ' <b>' + liveCount + '</b></button>' +
@@ -316,7 +348,7 @@
         var pts = c.status === 'completed' ? fmt(c.points || 0) + ' – ' + fmt(c.their_points || 0) : '';
         return '<a class="ar-item" href="' + arenaPath() + '?c=' + encodeURIComponent(c.code) + '">' +
           '<span class="ar-item-ic" aria-hidden="true">⚔</span>' +
-          '<span class="ar-nm"><b>' + esc(title) + '</b><small>' + esc((other ? t('مع ', 'vs ') + other.display_name : t('رابط مفتوح', 'Open link')) + ' · ' + S.dateStr(c.created_at)) + '</small></span>' +
+          '<span class="ar-nm"><b>' + esc(title) + '</b><small>' + esc((other ? t('مع ', 'vs ') + other.display_name : t('رابط مفتوح', 'Open link')) + (c.listed && (c.status === 'draft' || c.status === 'open') ? ' · ' + t('منشور للعموم', 'Listed') : '') + ' · ' + S.dateStr(c.created_at)) + '</small></span>' +
           '<span class="ar-val">' + res + (pts ? '<small>' + pts + '</small>' : '') + '</span></a>';
       }).join('');
     }
@@ -325,6 +357,53 @@
       b.addEventListener('click', function () {
         root.querySelectorAll('#ar-mine-panel .ar-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
         paintMine(b.getAttribute('data-f') || 'all');
+      });
+    });
+
+    // open challenges lobby
+    var openEl = D.getElementById('ar-open');
+    function paintOpen() {
+      if (!openItems.length) {
+        openEl.innerHTML = '<p class="ar-muted" style="margin:0">' + esc(t('لا تحديات مفتوحة الآن. أنشئ تحديًا وفعّل خيار النشر في التحديات المفتوحة ليجدك خصم.', 'No open challenges right now. Create one and tick "list it in open challenges" so a rival can find you.')) + '</p>';
+        return;
+      }
+      openEl.innerHTML = openItems.map(function (o) {
+        var cr = o.creator || {};
+        var gs = (o.games || []).map(function (g) { return g.title; }).join(' · ');
+        var meta = (o.mode === 'single' && o.score_to_beat != null ? t('نتيجة تتجاوزها: ', 'Score to beat: ') + fmt(o.score_to_beat) + ' · ' : '') +
+          t('ينتهي ', 'Ends ') + S.dateStr(o.expires_at);
+        return '<div class="ar-open-row">' +
+          '<img class="ar-av" alt="" src="' + esc(S.avatarUrl(cr)) + '" loading="lazy">' +
+          '<div class="ar-open-info"><b>' + esc(cr.display_name || '') + ' <small><bdi dir="ltr">@' + esc(cr.handle || '') + '</bdi> · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(cr.level || 1) + '</small></b>' +
+          '<span>' + esc(gs) + '</span><small>' + esc(meta) + '</small></div>' +
+          '<button type="button" class="ar-btn sm pri" data-accept="' + esc(o.code) + '">' + esc(t('اقبل التحدي', 'Accept')) + '</button></div>';
+      }).join('');
+    }
+    paintOpen();
+    openEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-accept]') : null;
+      if (!b) return;
+      e.preventDefault();
+      function needAccount() {
+        S.toast(t('أنشئ حسابًا مؤكدًا (13+) لتقبل التحديات المفتوحة.', 'Create a confirmed account (13+) to accept open challenges.'), true);
+        if (S.openAuth) S.openAuth('register');
+      }
+      var cur = S.me();
+      if (!cur || !cur.profile || !cur.registered) { needAccount(); return; }
+      var code = b.getAttribute('data-accept');
+      b.disabled = true;
+      S.rpc('accept_open_challenge', { p_code: code }).then(function (d) {
+        if (!d || !d.ok) throw { code: (d && d.error) || '' };
+        location.href = playLink(d.next_round, d.code);
+      }).catch(function (err) {
+        b.disabled = false;
+        var c = (err && err.code) || '';
+        if (c === 'need_account') { needAccount(); }
+        else if (c === 'taken' || c === 'not_open' || c === 'expired' || c === 'not_ready') {
+          S.toast(t('سبقك لاعب إلى هذا التحدي أو انتهى.', 'Another player took this challenge, or it ended.'), true);
+          loadHub();
+        } else if (c === 'own') { S.toast(t('هذا تحديك أنت.', 'This is your own challenge.'), true); }
+        else { S.toast(t('تعذّر قبول التحدي الآن.', 'Could not accept the challenge right now.'), true); }
       });
     });
 
@@ -351,14 +430,16 @@
       }
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
-      S.rpc('create_challenge', { p_slugs: slugs, p_days: parseInt(fd.get('days') || '7', 10) }).then(function (d) {
-        if (!d || !d.ok) throw new Error('create');
+      var useOpen = !!(me && me.registered) && fd.get('open') === 'on';
+      S.rpc(useOpen ? 'create_open_challenge' : 'create_challenge', { p_slugs: slugs, p_days: parseInt(fd.get('days') || '7', 10) }).then(function (d) {
+        if (!d || !d.ok) throw { code: (d && d.error) || '' };
         var rd = d.rounds[0];
         location.href = playLink(rd, d.code);
       }).catch(function (err) {
         btn.disabled = false;
         var code = (err && err.code) || '';
         msg.textContent = code === 'rate_limit' ? t('أنشأت تحديات كثيرة اليوم. جرّب غدًا.', 'You created many challenges today. Try tomorrow.')
+          : code === 'need_account' ? t('أنشئ حسابًا مؤكدًا (13+) للنشر في التحديات المفتوحة.', 'Create a confirmed account (13+) to list in open challenges.')
           : t('تعذّر إنشاء التحدي. حاول مرة أخرى.', 'Could not create the challenge. Try again.');
         msg.className = 'ar-form-msg bad';
       });
@@ -370,10 +451,11 @@
     S.readyPromise().then(function () {
       return Promise.all([
         fetch('/play/games.json').then(function (r) { return r.json(); }),
-        S.rpc('my_challenges').catch(function () { return { ok: true, challenges: [] }; })
+        S.rpc('my_challenges').catch(function () { return { ok: true, challenges: [] }; }),
+        S.rpc('list_open_challenges', { p_limit: 12 }).catch(function () { return []; })
       ]);
     }).then(function (res) {
-      hubHtml(res[0] || [], (res[1] && res[1].challenges) || []);
+      hubHtml(res[0] || [], (res[1] && res[1].challenges) || [], Array.isArray(res[2]) ? res[2] : []);
     }).catch(function () {
       root.innerHTML = (S.topBar ? S.topBar('arena') : '') + '<div class="ar-state bad">' + esc(t('تعذّر تحميل الأرينا الآن.', 'The arena could not load right now.')) + '</div>';
     });

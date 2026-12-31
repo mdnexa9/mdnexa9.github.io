@@ -479,6 +479,19 @@ a.ar-item:hover { border-color: rgba(255, 255, 255, .24); background: rgba(255, 
 .ar-playerbar-id .ar-progress { max-width: 260px; margin: 6px 0 0; }
 .ar-item .ar-nm b .ar-pill { font-size: 10px; padding: 1px 7px; vertical-align: 1px; font-weight: 700; }
 .ar-panel .ar-more { margin: 12px 0 0; }
+.ar-open-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--ar-line); border-radius: 14px; background: rgba(255, 255, 255, .025); margin-top: 8px; }
+.ar-open-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.ar-open-info > b { font-size: 14px; color: var(--ar-text); }
+.ar-open-info > b small { font-weight: 600; color: var(--ar-mut); font-size: 11.5px; }
+.ar-open-info > span { font-size: 13px; color: #cdd7f3; }
+.ar-open-info > small { color: var(--ar-mut); font-size: 11.5px; }
+.ar-open-row .ar-btn { flex: 0 0 auto; }
+.ar-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cdd7f3; cursor: pointer; }
+.ar-check input { width: 16px; height: 16px; accent-color: var(--ar-cyan); }
+.ar-listed-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--ar-line); font-size: 12.5px; }
+.ar-listed { color: var(--ar-mut); }
+.ar-listed.ok { color: var(--ar-mint); font-weight: 650; }
+@media (max-width: 520px) { .ar-open-row { flex-wrap: wrap; } .ar-open-row .ar-btn { width: 100%; } }
 
 /* stage 3 helpers */
 .ar-dangerzone { margin: 14px 0 0; font-size: 12.5px; }
