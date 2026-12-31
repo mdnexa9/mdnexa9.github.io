@@ -282,13 +282,13 @@ footer.site a{color:#a9a4d6;text-decoration:underline;text-decoration-color:#332
       <div class="postwrap" data-submit-score="kilnheart" data-over="#ov" data-score-src="#ovScore"></div>
     </div>
   </div>
-  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/neon-vortex/"><img src="/play/covers/neon-vortex.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Neon Vortex</span></a><a href="/play/pelican-ride/"><img src="/play/covers/pelican-ride.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Pelican Coast Ride</span></a><a href="/play/hexapipes/"><img src="/play/covers/hexapipes.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Pipeworks 3D</span></a></div></aside>
+  <aside class="prail r" aria-hidden="true"><p class="rk">More from the studio</p><div class="pmore"><a href="/play/neon-vortex/"><img src="/play/covers/neon-vortex.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Neon Vortex</span></a><a href="/play/pelican-ride/"><img src="/play/covers/pelican-ride.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Pelican Coast Ride</span></a><a href="/play/hexapipes/"><img src="/play/covers/hexapipes.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Pipeworks 3D</span></a><a href="/play/neon-runner/"><img src="/play/covers/neon-runner.webp" alt="" loading="lazy" onerror="if(this.src.endsWith(&apos;.jpg&apos;))this.remove();else this.src=this.src.replace(&apos;.webp&apos;,&apos;.jpg&apos;)"><span>Neon Runner</span></a></div></aside>
   <p class="phint">On a keyboard: point with the mouse, W to run at the cursor, A and D to strafe, S to back off, click to swing the mallet, Space to dash and E for the clay burst. On a phone drag anywhere on the left half to move and use the HIT, DASH and BURST buttons. Press "Post progress" in the top bar to put your clay points on the shared board.</p>
 </div>
 
 <script src="/play/api.js?v=16" defer></script>
 <script src="/play/points.js?v=16" defer></script>
-<script src="/play/ratings.js?v=17" defer></script>
+<script src="/play/ratings.js?v=16" defer></script>
 <script src="/play/player.js?v=16" defer></script>
 <script>(function(){var st=document.querySelector('.pstage');if(!st)return;var f=st.querySelector('iframe');if(!f)return;
 var v=document.createElement('div');v.className='pload';v.setAttribute('aria-hidden','true');v.innerHTML='<span>Loading…</span>';st.appendChild(v);
@@ -586,7 +586,7 @@ setTimeout(off,25000);})();</script>
         return;
       }
       mdn.postScore(SLUG, best, who).then(function (r) {
-        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : (r && r.rejected ? 'Score not accepted' : 'Saved on this device');
+        btn.textContent = r && r.shared ? 'Posted \u00b7 #' + r.rank : 'Saved on this device';
         posted = true;
         var board = document.querySelector('[data-scores="' + SLUG + '"]');
         if (board && board._mdnReload && r && r.scores) board._mdnReload(r.scores);
@@ -636,7 +636,13 @@ setTimeout(off,25000);})();</script>
 })();
 </script>
 <script src="/play/arcade-pwa.js?v=16" defer></script>
-<script src="/play/arcade-events.js?v=16" defer></script>
+<script src="/play/arcade-startend.js?v=1" defer></script>
+<script src="/play/arcade-events.js?v=17" defer></script>
+<script src="/play/share-score.js?v=17" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=17" defer></script>
+<script src="/play/arcade-game-hooks.js?v=16" defer></script>
+<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=3" defer></script>
 <script src="/play/play-shell.js?v=16" defer></script>
 <script>
 (function(){
@@ -668,10 +674,5 @@ setTimeout(off,25000);})();</script>
   }, true);
 })();
 </script>
-<script src="/play/share-score.js?v=16" defer></script>
-<script src="/play/hosted-auto.js?v=16" defer></script>
-<script src="/play/arcade-quests.js?v=16" defer></script>
-<script src="/play/arcade-plus.js?v=16" defer></script>
-<script src="/play/arcade-game-hooks.js?v=16" defer></script>
-<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=3" defer></script></body>
+</body>
 </html>
