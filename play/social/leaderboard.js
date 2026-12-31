@@ -46,7 +46,7 @@
     box.innerHTML = '<section class="ar-panel"><div class="ar-row ar-sp"><h2 class="ar-h2" style="margin:0">' + esc(t('أفضل لاعبي الأرينا', 'Top arena players')) + '</h2>' +
       '<div class="ar-row"><a class="ar-btn sm" href="' + (AR ? '/ar/play/p/' : '/play/p/') + '">' + esc(t('كل اللاعبين', 'All players')) + '</a>' +
       '<a class="ar-btn sm pri" href="' + (AR ? '/ar/play/c/' : '/play/c/') + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a></div></div>' +
-      '<p class="ar-muted" style="margin:6px 0 10px">' + esc(t('ترتيب حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Ranked by XP from play, challenges and comments.')) + '</p>' +
+      '<p class="ar-muted" style="margin:6px 0 10px">' + esc(t('حسابات مؤكدة فقط، مرتّبون حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Confirmed accounts only, ranked by XP from play, challenges and comments.')) + '</p>' +
       items + '</section>';
     main.appendChild(box);
   }

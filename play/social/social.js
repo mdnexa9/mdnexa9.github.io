@@ -120,7 +120,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=6';
+      l.href = '/play/social/social.css?v=7';
       (D.head || D.documentElement).appendChild(l);
     }
   }

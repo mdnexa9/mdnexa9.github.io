@@ -28,15 +28,32 @@
 
   function playerHref(p) { return (AR ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(p.short_id); }
 
-  function boardHtml(list) {
-    var me = S.me();
-    var myId = me && me.profile ? me.profile.short_id : '';
-    if (!list.length) {
-      return '<div class="ar-state">' + esc(t('لا لاعبين عامّين بعد — كن أول من يفتح بطاقته.', 'No public players yet — be the first to open a card.')) + '</div>' +
+  var directory = { all: null, q: '', shown: 25, failed: false };
+
+  function dirMatch(p, q) {
+    var s = q.toLowerCase().replace(/^@/, '');
+    return String(p.display_name || '').toLowerCase().indexOf(s) >= 0 ||
+      String(p.handle || '').toLowerCase().indexOf(s) >= 0 ||
+      String(p.short_id || '').toLowerCase().indexOf(s) >= 0;
+  }
+
+  function dirBoardHtml() {
+    if (directory.failed) return '<div class="ar-state bad">' + esc(t('تعذّر تحميل اللاعبين الآن.', 'The players could not load right now.')) + '</div>';
+    var all = directory.all || [];
+    if (!all.length) {
+      return '<div class="ar-state">' + esc(t('لا لاعبين بحساب مؤكد بعد — كن أول من يفتح بطاقته.', 'No confirmed players yet — be the first to open a card.')) + '</div>' +
         '<p style="margin:0"><a class="ar-btn pri" href="' + (AR ? '/ar/play/me/' : '/play/me/') + '">' + esc(t('افتح بطاقتي', 'Open my player card')) + '</a></p>';
     }
-    var top3 = list.slice(0, 3), rest = list, start = 1, podium = '';
-    if (top3.length === 3) {
+    var me = S.me();
+    var myId = me && me.profile ? me.profile.short_id : '';
+    var q = directory.q.trim();
+    var list = q ? all.filter(function (p) { return dirMatch(p, q); }) : all;
+    if (!list.length) {
+      return '<div class="ar-state">' + esc(t('لا لاعب بهذا الاسم. جرّب اسمًا آخر أو استخدم البحث برمز الملف.', 'No player matches that name. Try another name or use the profile code search.')) + '</div>';
+    }
+    var podium = '', rest = list, start = 1;
+    if (!q && list.length >= 3) {
+      var top3 = list.slice(0, 3);
       rest = list.slice(3); start = 4;
       podium = '<div class="ar-podium">' + top3.map(function (p, i) {
         return '<a class="ar-pod p' + (i + 1) + '" href="' + esc(playerHref(p)) + '">' +
@@ -47,7 +64,8 @@
           '<span class="ar-pod-xp">' + fmt(p.xp) + ' XP</span></a>';
       }).join('') + '</div>';
     }
-    var rows = rest.map(function (p, j) {
+    var visible = rest.slice(0, directory.shown);
+    var rows = visible.map(function (p, j) {
       var i = start - 1 + j;
       return '<a class="ar-item" href="' + esc(playerHref(p)) + '">' +
         '<span class="ar-rank">' + (i + 1) + '</span>' +
@@ -56,21 +74,25 @@
         '<small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + (p.wins ? ' · ⚔ ' + fmt(p.wins) + ' ' + esc(t('فوز', 'wins')) : '') + '</small></span>' +
         '<span class="ar-val">' + fmt(p.xp) + '<small>XP</small></span></a>';
     }).join('');
-    return podium + (rows ? '<div class="ar-list">' + rows + '</div>' : '');
+    var more = rest.length > visible.length
+      ? '<p class="ar-more"><button type="button" class="ar-btn" id="pf-more">' + esc(t('أظهر المزيد', 'Show more')) + ' (' + fmt(rest.length - visible.length) + ')</button></p>' : '';
+    return podium + (rows ? '<div class="ar-list">' + rows + '</div>' : '') + more;
   }
 
   function searchPage(prefill) {
     root.innerHTML = topBar() +
       '<section class="ar-hero"><p class="ar-eyebrow"><i></i>MD NEXA ARENA · ' + esc(t('اللاعبون', 'PLAYERS')) + '</p>' +
       '<h1 class="ar-h1">' + esc(t('ابحث عن لاعب.', 'Find a player.')) + ' <span>' + esc(t('افتح بطاقته.', 'Open their card.')) + '</span></h1>' +
-      '<p class="ar-lead">' + esc(t('كل بطاقات اللاعبين العامة في مكان واحد: المستوى والخبرة والأوسمة وأفضل النتائج وسجل التحديات. ابحث بالمعرّف أو رمز الملف، أو اختر لاعبًا من اللوحة.', 'Every public player card in one place: level, XP, badges, best scores and challenge record. Search by handle or profile code, or pick a player from the board.')) + '</p>' +
+      '<p class="ar-lead">' + esc(t('كل بطاقات اللاعبين العامة للحسابات المؤكدة في مكان واحد: المستوى والخبرة والأوسمة وأفضل النتائج وسجل التحديات. ابحث بالمعرّف أو رمز الملف، أو اختر لاعبًا من اللوحة.', 'Every public player card for confirmed accounts in one place: level, XP, badges, best scores and challenge record. Search by handle or profile code, or pick a player from the board.')) + '</p>' +
       '<div class="ar-tags"><span>' + esc(t('المستوى وXP', 'Level & XP')) + '</span><span>' + esc(t('الأوسمة', 'Badges')) + '</span><span>' + esc(t('سجل التحديات', 'Challenge record')) + '</span></div></section>' +
       '<section class="ar-panel"><div class="ar-panel-head"><span class="ar-stepno">01</span><div><h2 class="ar-h2">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</h2></div></div>' +
       '<form class="ar-form" id="pf-find" novalidate><label>' + esc(t('اسم المستخدم أو رمز الملف', 'Handle or profile code')) +
       '<input type="text" name="key" autocomplete="off" spellcheck="false" placeholder="' + esc(t('مثال: @nexa أو 8k2m4q', 'e.g. @nexa or 8k2m4q')) + '" value="' + esc(prefill || '') + '"></label>' +
       '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('افتح الملف', 'Open profile')) + '</button><span class="ar-form-msg bad" role="status"></span></div></form></section>' +
       '<section class="ar-panel"><div class="ar-panel-head"><span class="ar-stepno">02</span><div><h2 class="ar-h2">' + esc(t('أفضل اللاعبين', 'Top players')) + '</h2>' +
-      '<p class="ar-muted">' + esc(t('مرتّبون حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Ranked by XP from play, challenges and comments.')) + '</p></div></div>' +
+      '<p class="ar-muted">' + esc(t('حسابات مؤكدة فقط (13+)، مرتّبون حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Confirmed accounts only (13+), ranked by XP from play, challenges and comments.')) + '</p></div></div>' +
+      '<div class="ar-form"><label>' + esc(t('ابحث في القائمة', 'Search the list')) +
+      '<input type="search" id="pf-filter" autocomplete="off" placeholder="' + esc(t('الاسم أو @المعرّف', 'Name or @handle')) + '"></label></div>' +
       '<div id="pf-board" aria-live="polite"><p class="ar-muted" style="margin:0">' + esc(t('جارٍ تحميل اللاعبين…', 'Loading players…')) + '</p></div>' +
       '<p style="margin:14px 0 0"><a class="ar-btn sm" href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('لوحة الصدارة الأسبوعية', 'Weekly leaderboard')) + '</a></p></section>' +
       (S.foot ? S.foot() : '');
@@ -82,15 +104,28 @@
       if (!v) { f.querySelector('.ar-form-msg').textContent = t('اكتب اسم المستخدم أو الرمز.', 'Type a handle or code.'); return; }
       location.href = (AR ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(v);
     });
+    var box = D.getElementById('pf-board');
+    var filter = D.getElementById('pf-filter');
+    function paint() { if (box) box.innerHTML = dirBoardHtml(); }
+    filter.addEventListener('input', function () { directory.q = filter.value || ''; directory.shown = 25; paint(); });
+    if (box) box.addEventListener('click', function (e) {
+      var more = e.target && e.target.closest ? e.target.closest('#pf-more') : null;
+      if (!more) return;
+      e.preventDefault();
+      directory.shown += 25;
+      paint();
+      var again = D.getElementById('pf-more');
+      if (again && again.focus) again.focus();
+    });
     S.readyPromise().then(function () {
-      return S.rpc('leaderboard_players', { p_limit: 24 });
+      return S.rpc('leaderboard_players', { p_limit: 100 });
     }).then(function (d) {
-      var list = Array.isArray(d) ? d : ((d && d.players) || []);
-      var box = D.getElementById('pf-board');
-      if (box) box.innerHTML = boardHtml(list);
+      directory.all = Array.isArray(d) ? d : ((d && d.players) || []);
+      directory.failed = false;
+      paint();
     }).catch(function () {
-      var box = D.getElementById('pf-board');
-      if (box) box.innerHTML = '<div class="ar-state bad">' + esc(t('تعذّر تحميل اللاعبين الآن.', 'The players could not load right now.')) + '</div>';
+      directory.failed = true;
+      paint();
     });
   }
 

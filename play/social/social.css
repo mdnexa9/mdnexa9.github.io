@@ -478,6 +478,7 @@ a.ar-item:hover { border-color: rgba(255, 255, 255, .24); background: rgba(255, 
 /* stage 5: players directory + hub progress */
 .ar-playerbar-id .ar-progress { max-width: 260px; margin: 6px 0 0; }
 .ar-item .ar-nm b .ar-pill { font-size: 10px; padding: 1px 7px; vertical-align: 1px; font-weight: 700; }
+.ar-panel .ar-more { margin: 12px 0 0; }
 
 /* stage 3 helpers */
 .ar-dangerzone { margin: 14px 0 0; font-size: 12.5px; }
