@@ -27,6 +27,6 @@ Yes. All four are played with a tap or a press, so they work on phone and deskto
 
 ## More
 
-- All 70 free games: https://mdnexa.online/play/
+- All 69 free games: https://mdnexa.online/play/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Daily games: https://mdnexa.online/play/daily-games/

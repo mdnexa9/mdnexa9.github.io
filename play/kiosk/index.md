@@ -41,7 +41,7 @@ The clock stops if you close the page, but the day is lost. There is no pause bu
 
 ## More
 
-- All 70 free games: https://mdnexa.online/play/
+- All 69 free games: https://mdnexa.online/play/
 - Game of the day: https://mdnexa.online/play/daily-games/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Games that work offline: https://mdnexa.online/play/offline-games/

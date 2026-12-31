@@ -1,6 +1,6 @@
 # MD Nexa Arcade — games catalog
 
-> 70 free browser games on https://mdnexa.online/play/. Phone and desktop, no install, no account, no ads inside the games. 43 of them keep working offline after the first visit.
+> 69 free browser games on https://mdnexa.online/play/. Phone and desktop, no install, no account, no ads inside the games. 42 of them keep working offline after the first visit.
 
 - English arcade: https://mdnexa.online/play/
 - Arabic arcade: https://mdnexa.online/ar/play/
@@ -10,7 +10,7 @@
 - Weekly leaderboard: https://mdnexa.online/play/leaderboard/
 - Games like the classics (35 topics): https://mdnexa.online/play/#like-topics
 
-## All 70 games
+## All 69 games
 
 ### Action & reflex
 
@@ -172,13 +172,13 @@ Each topic has an Arabic twin under https://mdnexa.online/ar/play/<topic>/.
 ## Quick answers
 
 Q: What is MD Nexa Arcade?
-A: MD Nexa Arcade is a free browser arcade with 70 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
+A: MD Nexa Arcade is a free browser arcade with 69 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
 
 Q: Are the games free? Are there ads inside them?
 A: Yes, every game is free to play. There are no ads inside the games, and no level is locked behind a payment.
 
 Q: Do the games work on a phone?
-A: Yes. All 70 games run in a phone or desktop browser. The 43 games listed on the offline page also keep working without internet after the first visit.
+A: Yes. All 69 games run in a phone or desktop browser. The 42 games listed on the offline page also keep working without internet after the first visit.
 
 Q: Do I need an account or a download?
 A: No. Each game opens in the browser tab. Best scores stay on the device and can be posted to the weekly leaderboard.

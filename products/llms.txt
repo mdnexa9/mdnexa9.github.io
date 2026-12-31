@@ -15,7 +15,7 @@
 
 ## Free browser games
 
-70 free games in the browser, no download and no account: https://mdnexa.online/play/ · catalog: https://mdnexa.online/play/llms.txt
+69 free games in the browser, no download and no account: https://mdnexa.online/play/ · catalog: https://mdnexa.online/play/llms.txt
 
 ## Paid files on Gumroad (24 product pages)
 
@@ -86,7 +86,7 @@
 ## Answers
 
 Q: What can I buy from MD Nexa?
-A: Free Android apps and 70 free browser games, plus paid files on Gumroad: game source files, bundles, the Game Kit, the Landing Kit, the Play Launch Kit and smaller tools, one-time prices from $3 to $39.
+A: Free Android apps and 69 free browser games, plus paid files on Gumroad: game source files, bundles, the Game Kit, the Landing Kit, the Play Launch Kit and smaller tools, one-time prices from $3 to $39.
 
 Q: How do I buy a file?
 A: Open its page and press the Gumroad button. Pay on Gumroad and it sends the download link by email. You do not need an account on mdnexa.online.
@@ -98,6 +98,6 @@ Q: Can I use a kit in a commercial app?
 A: Yes. Kits include a commercial licence: sell the app you build as many times as you like. You may not resell the kit itself as a kit or template.
 
 Q: Are any files free?
-A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates download without an account. The four Android apps and all 70 browser games are free too.
+A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates download without an account. The four Android apps and all 69 browser games are free too.
 
 Last updated: 2026-12-27

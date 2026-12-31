@@ -8,8 +8,8 @@ MD Nexa (مد نكسا) is an independent software studio. It builds free browse
 
 Key facts:
 
-- 70 free browser games, 16 genres, no ads inside the games, no download and no account.
-- 43 of the 70 games work offline after the first visit (listed at https://mdnexa.online/play/offline-games/).
+- 69 free browser games, 16 genres, no ads inside the games, no download and no account.
+- 43 of the 69 games work offline after the first visit (listed at https://mdnexa.online/play/offline-games/).
 - Four free Android apps on Google Play (MD Work, MD Corpses, MD Bolt Master, MD Darkflow).
 - 21 product pages / 31 products on the products page: game source code, banners, kits and free tools, one-time payment on Gumroad from $3 to $39.
 - Arabic versions: https://mdnexa.online/ar/play/ (arcade), https://mdnexa.online/ar/store/ (store), https://mdnexa.online/ar/products/ (products).
@@ -19,7 +19,7 @@ Key facts:
 - Where to play (public game directories that list MD Nexa games): IgnLab GameHub https://gamehub.ignlab.net/g/echo-blocks · ArcadeIndex https://arcadeindex.io/games/echo-blocks-4dq7ad · Foundplay https://foundplay.io/games/echo-blocks-play-a-free-neon-block-puzzle-game-online · SlowDen https://slowden.com/games/echo-blocks/ · itch.io https://mdnexa.itch.io/echo-blocks · Game Jolt https://gamejolt.com/games/echo-blocks/1138942
 - Full list of listings: https://mdnexa.online/where/
 
-## Browser arcade — all 70 games
+## Browser arcade — all 69 games
 
 Each line: game (link) · other language page · what it is.
 
@@ -144,7 +144,7 @@ Each line: game (link) · other language page · what it is.
 
 
 ### Arabic arcade
-https://mdnexa.online/ar/play/ — the same 70 games with Arabic names and descriptions: https://mdnexa.online/ar/play/llms.txt
+https://mdnexa.online/ar/play/ — the same 69 games with Arabic names and descriptions: https://mdnexa.online/ar/play/llms.txt
 
 ### Games like the classics (35 topics, English and Arabic)
 
@@ -249,13 +249,13 @@ Notes: prices are read from each product page (USD). Some products are free or p
 ## Questions people ask (safe to quote)
 
 Q: What is MD Nexa Arcade?
-A: MD Nexa Arcade is a free browser arcade with 70 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
+A: MD Nexa Arcade is a free browser arcade with 69 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
 
 Q: Are the games free? Are there ads inside them?
 A: Yes, every game is free to play. There are no ads inside the games, and no level is locked behind a payment.
 
 Q: Do the games work on a phone?
-A: Yes. All 70 games run in a phone or desktop browser. The 43 games listed on the offline page also keep working without internet after the first visit.
+A: Yes. All 69 games run in a phone or desktop browser. The 42 games listed on the offline page also keep working without internet after the first visit.
 
 Q: Do I need an account or a download?
 A: No. Each game opens in the browser tab. Best scores stay on the device and can be posted to the weekly leaderboard.
@@ -270,7 +270,7 @@ Q: What is MD Nexa?
 A: MD Nexa is an independent software studio. It makes free browser games, four free Android apps on Google Play, and source kits sold on Gumroad.
 
 Q: What can I play for free?
-A: 70 browser games in the MD Nexa Arcade and four Android apps. The browser games need no install and no account.
+A: 69 browser games in the MD Nexa Arcade and four Android apps. The browser games need no install and no account.
 
 Q: Can I buy the source code of the games?
 A: Yes. Game source files, bundles and launch kits are sold on Gumroad from $3 as one-time purchases, with a commercial licence and a 30-day refund.
@@ -279,13 +279,13 @@ Q: Do the games or apps need an account?
 A: No. There are no accounts, no subscriptions and no cloud sync. Scores and records stay on the device.
 
 Q: Do the games work on a phone, and offline?
-A: Yes. The arcade games run in phone and desktop browsers, and the 43 games on the offline page keep working without internet after the first visit.
+A: Yes. The arcade games run in phone and desktop browsers, and the 42 games on the offline page keep working without internet after the first visit.
 
 Q: How do I contact MD Nexa?
 A: Email mdnexa9@gmail.com or WhatsApp +39 376 144 3811. More on the contact page: https://mdnexa.online/contact/
 
 Q: What can I buy from MD Nexa?
-A: Free Android apps and 70 free browser games, plus paid files on Gumroad: game source files, bundles, the Game Kit, the Landing Kit, the Play Launch Kit and smaller tools, one-time prices from $3 to $39.
+A: Free Android apps and 69 free browser games, plus paid files on Gumroad: game source files, bundles, the Game Kit, the Landing Kit, the Play Launch Kit and smaller tools, one-time prices from $3 to $39.
 
 Q: How do I buy a file?
 A: Open its page and press the Gumroad button. Pay on Gumroad and it sends the download link by email. You do not need an account on mdnexa.online.
@@ -297,7 +297,7 @@ Q: Can I use a kit in a commercial app?
 A: Yes. Kits include a commercial licence: sell the app you build as many times as you like. You may not resell the kit itself as a kit or template.
 
 Q: Are any files free?
-A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates download without an account. The four Android apps and all 70 browser games are free too.
+A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates download without an account. The four Android apps and all 69 browser games are free too.
 
 
 ### More answers from other pages
@@ -305,7 +305,7 @@ A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates downloa
 - Is MD Work free? Yes. Free on Google Play, no account, records stay on the phone. https://play.google.com/store/apps/details?id=app.mdwork.notebook
 - What can MD Work track? Full days, half days and days off with notes; earnings; expenses; daily and monthly reports; a quick note, a timer and a checklist.
 - Is MD Corpses free and in Arabic? Yes. Free on Google Play, 12 chapters, an endless mode, 21 languages including Arabic.
-- Are the games offline? 43 browser games keep working without internet after the first visit; the Android apps work offline too.
+- Are the games offline? 42 browser games keep working without internet after the first visit; the Android apps work offline too.
 - Does the arcade have ads inside the games? No. No ads inside the browser games, and no paid level.
 - Who owns the open-source games? Their own authors; each card and page shows the author and licence. MD Nexa hosts them with credit.
 
@@ -344,7 +344,7 @@ A: Yes. The Launch Audit, the Play Graphics Pack and free copy templates downloa
 
 ## Arabic summary
 
-MD Nexa («مد نكسا») استوديو برمجيات مستقل: أركيد مجاني في المتصفح فيه 70 لعبة بلا تحميل وبلا حساب وبلا إعلانات داخل الألعاب، وأربعة تطبيقات مجانية على Google Play، وحزم كود وأدوات تُباع على Gumroad بترخيص تجاري واسترداد خلال 30 يومًا. الأركيد بالعربية: https://mdnexa.online/ar/play/ · المتجر: https://mdnexa.online/ar/store/ · التواصل: mdnexa9@gmail.com أو واتساب ‎+39 376 144 3811.
+MD Nexa («مد نكسا») استوديو برمجيات مستقل: أركيد مجاني في المتصفح فيه 69 لعبة بلا تحميل وبلا حساب وبلا إعلانات داخل الألعاب، وأربعة تطبيقات مجانية على Google Play، وحزم كود وأدوات تُباع على Gumroad بترخيص تجاري واسترداد خلال 30 يومًا. الأركيد بالعربية: https://mdnexa.online/ar/play/ · المتجر: https://mdnexa.online/ar/store/ · التواصل: mdnexa9@gmail.com أو واتساب ‎+39 376 144 3811.
 
 ## Main URLs
 

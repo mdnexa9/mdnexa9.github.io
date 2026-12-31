@@ -22,7 +22,7 @@ Your best score on your device stays. The weekly leaderboard and reviews need a 
 
 ## More
 
-- All 70 games: https://mdnexa.online/play/
+- All 69 games: https://mdnexa.online/play/
 - Daily games: https://mdnexa.online/play/daily-games/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Games that work offline: https://mdnexa.online/play/offline-games/

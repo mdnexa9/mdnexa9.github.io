@@ -1,6 +1,6 @@
-# 69 Free Browser Games — Play Online, No Download | MD Nexa Arcade
+# Free Browser Games — 70 Online Games to Play Now, No Signup | MD Nexa
 
-> 69 free browser games you can play right now: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
+> 69 free online games you can play right now in your browser: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
 
 - English arcade: https://mdnexa.online/play/
 - Arabic arcade: https://mdnexa.online/ar/play/
@@ -21,13 +21,13 @@
 ## Quick answers
 
 **What is MD Nexa Arcade?**  
-MD Nexa Arcade is a free browser arcade with 70 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
+MD Nexa Arcade is a free browser arcade with 69 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
 
 **Are the games free? Are there ads inside them?**  
 Yes, every game is free to play. There are no ads inside the games, and no level is locked behind a payment.
 
 **Do the games work on a phone?**  
-Yes. All 70 games run in a phone or desktop browser. The 43 games listed on the offline page also keep working without internet after the first visit.
+Yes. All 69 games run in a phone or desktop browser. The 42 games listed on the offline page also keep working without internet after the first visit.
 
 **Do I need an account or a download?**  
 No. Each game opens in the browser tab. Best scores stay on the device and can be posted to the weekly leaderboard.
@@ -39,7 +39,7 @@ Yes. Source kits are sold on Gumroad from $3 with a commercial licence and a 30-
 MD Nexa made its own games. The open-source games belong to their own authors, and each card shows the author and licence.
 
 
-## All 70 games
+## All 69 games
 
 ### Action & reflex
 

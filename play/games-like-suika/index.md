@@ -26,6 +26,6 @@ Yes. All three are made for taps and drags, so they run on a phone and on a desk
 
 ## More
 
-- All 70 free games: https://mdnexa.online/play/
+- All 69 free games: https://mdnexa.online/play/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Daily games: https://mdnexa.online/play/daily-games/

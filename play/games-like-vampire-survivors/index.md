@@ -26,6 +26,6 @@ Yes. All three use drag or tap controls, so they work with touch and with a keyb
 
 ## More
 
-- All 70 free games: https://mdnexa.online/play/
+- All 69 free games: https://mdnexa.online/play/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Daily games: https://mdnexa.online/play/daily-games/

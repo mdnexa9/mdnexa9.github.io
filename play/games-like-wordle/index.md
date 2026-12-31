@@ -26,6 +26,6 @@ Trivault gives everyone the same five questions each day, and MD Darkflow has a 
 
 ## More
 
-- All 70 free games: https://mdnexa.online/play/
+- All 69 free games: https://mdnexa.online/play/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Daily games: https://mdnexa.online/play/daily-games/

@@ -1,6 +1,6 @@
 # MD Nexa — sitemap in Markdown
 
-> 433 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
+> 438 URLs from sitemap.xml, sitemap-games.xml and sitemap-editorial.xml. Last updated: 2026-12-27.
 
 ## Home and studio
 
@@ -138,6 +138,7 @@
 - [/play/rpg-games/](https://mdnexa.online/play/rpg-games/)
 - [/play/platform-games/](https://mdnexa.online/play/platform-games/)
 - [/play/idle-games/](https://mdnexa.online/play/idle-games/)
+- [/play/offline-games/](https://mdnexa.online/play/offline-games/)
 
 ## Arcade in Arabic
 
@@ -257,6 +258,7 @@
 - [/ar/play/rpg-games/](https://mdnexa.online/ar/play/rpg-games/)
 - [/ar/play/platform-games/](https://mdnexa.online/ar/play/platform-games/)
 - [/ar/play/idle-games/](https://mdnexa.online/ar/play/idle-games/)
+- [/ar/play/offline-games/](https://mdnexa.online/ar/play/offline-games/)
 
 ## Store and products
 

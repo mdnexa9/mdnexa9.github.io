@@ -6,76 +6,7 @@
     <description>An independent software company. MD Work for work records, MD Corpses for one-finger climbing.</description>
     <language>ar</language>
     <atom:link href="https://mdnexa.online/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>Overtime pay: time and a half, double time and the day off rule</title>
-      <link>https://mdnexa.online/articles/overtime-pay-time-and-a-half/</link>
-      <guid>https://mdnexa.online/articles/overtime-pay-time-and-a-half/</guid>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How overtime pay works: time and a half, double time and the day of rest rule, with the formula, three worked examples and the record that proves the hours.</description>
-    </item>
-    <item>
-      <title>Block Blast alternatives: 5 free block puzzles that run in the browser</title>
-      <link>https://mdnexa.online/articles/block-blast-alternatives/</link>
-      <guid>https://mdnexa.online/articles/block-blast-alternatives/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Five free block puzzles to play in a browser tab instead of Block Blast: ECHO: Blocks, 2048, Neon Stack, Hextris and Merge Lab. No download, no account.</description>
-    </item>
-    <item>
-      <title>Block puzzle tips: hold slot, combos and clean clears</title>
-      <link>https://mdnexa.online/articles/block-puzzle-tips/</link>
-      <guid>https://mdnexa.online/articles/block-puzzle-tips/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Six habits that keep an 8x8 block puzzle run alive: keep the board open, park the right piece in the hold slot and build combos with two lines at once. With ECHO: Blocks.</description>
-    </item>
-    <item>
-      <title>Google Play closed testing: 12 testers, 14 days, solved</title>
-      <link>https://mdnexa.online/articles/google-play-closed-testing-solution/</link>
-      <guid>https://mdnexa.online/articles/google-play-closed-testing-solution/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A step-by-step solution to Google Play's closed test: find 12 testers, keep them opted in for 14 days, track each seat and apply on time. With the $2.99 kit.</description>
-    </item>
-            <item>
-      <title>Freedoom: the free Doom game you can play in a browser</title>
-      <link>https://mdnexa.online/articles/freedoom-free-doom-game/</link>
-      <guid>https://mdnexa.online/articles/freedoom-free-doom-game/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Freedoom is a free, open-licence Doom: new levels, monsters, weapons and sounds that run in a real Doom engine. What it is, how it plays and how to start.</description>
-    </item>
-    <item>
-      <title>shapez: the open-source factory game you can play free</title>
-      <link>https://mdnexa.online/articles/shapez-factory-game-guide/</link>
-      <guid>https://mdnexa.online/articles/shapez-factory-game-guide/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>shapez is a factory game with no enemies and no timer: extract shapes, cut, rotate, paint, stack and deliver them to the hub. How it works and how to start.</description>
-    </item>
-    <item>
-      <title>SkiFree: the 1991 ski game and the yeti at 2,000 m</title>
-      <link>https://mdnexa.online/articles/skifree-yeti-ski-game/</link>
-      <guid>https://mdnexa.online/articles/skifree-yeti-ski-game/</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>SkiFree is the 1991 Windows ski game: slalom, tree slalom, freestyle, a looping hill and the yeti that chases you at 2,000 m. Free alternatives inside.</description>
-    </item>
-            <item>
-      <title>Neon Runner: a rooftop endless runner in one tap</title>
-      <link>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</link>
-      <guid>https://mdnexa.online/articles/neon-runner-rooftop-endless-runner/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Neon Runner is a free rooftop endless runner: one tap to jump, one more to double jump, spikes, drones and three hearts. How it is built.</description>
-    </item>
-    <item>
-      <title>Pipeworks 3D (Hexapipes): a 3D pipe puzzle</title>
-      <link>https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/</link>
-      <guid>https://mdnexa.online/articles/hexapipes-pipe-puzzle-3d/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Pipeworks 3D (Hexapipes) is a free 3D pipe puzzle: rotate hex pipes until every outlet is powered by the core. How it is built.</description>
-    </item>
-            <item>
-      <title>Dino Run: the Chrome dinosaur game and three free runners</title>
-      <link>https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/</link>
-      <guid>https://mdnexa.online/articles/dino-run-chrome-dinosaur-game/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Dino Run is the little dinosaur that appears when Chrome loses its connection. How it works, why it stuck, and three free browser runners you can play today.</description>
-    </item>
+    
             <item>
       <title>Rubber Grab: a rubber arm, 100 rooms and no engine</title>
       <link>https://mdnexa.online/articles/rubber-grab-stretchy-arm-puzzle/</link>

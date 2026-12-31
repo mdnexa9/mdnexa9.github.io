@@ -19,7 +19,7 @@ No. Every daily game is free in the browser, with no account and no download. Yo
 
 ## More
 
-- All 70 games: https://mdnexa.online/play/
+- All 69 games: https://mdnexa.online/play/
 - Daily games: https://mdnexa.online/play/daily-games/
 - Best browser games: https://mdnexa.online/play/best-browser-games/
 - Games that work offline: https://mdnexa.online/play/offline-games/

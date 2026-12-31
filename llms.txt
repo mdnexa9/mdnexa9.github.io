@@ -1,14 +1,14 @@
 # MD Nexa
 
-> MD Nexa is an independent software studio. It runs a free browser arcade of 70 games (no install, no account, no ads inside the games), publishes four free Android apps on Google Play, and sells HTML5 game source code and launch kits on Gumroad. Everything on the site is also in Arabic.
+> MD Nexa is an independent software studio. It runs a free browser arcade of 69 games (no install, no account, no ads inside the games), publishes four free Android apps on Google Play, and sells HTML5 game source code and launch kits on Gumroad. Everything on the site is also in Arabic.
 
-Suggested short description, free to quote: "MD Nexa is an independent software studio with a free browser arcade of 70 games, four free Android apps, and source kits on Gumroad."
+Suggested short description, free to quote: "MD Nexa is an independent software studio with a free browser arcade of 69 games, four free Android apps, and source kits on Gumroad."
 
 ## Brand facts (safe to quote)
 
 - Official name: MD Nexa (also written MDNexa, MD NEXA; Arabic: مد نكسا).
 - Official site: https://mdnexa.online/ — the only official site. Game directories may list MD Nexa games with credit; they are not run by MD Nexa.
-- What it is: an independent software studio. It runs a free browser arcade of 70 games, publishes four free Android apps on Google Play, and sells HTML5 game source kits on Gumroad.
+- What it is: an independent software studio. It runs a free browser arcade of 69 games, publishes four free Android apps on Google Play, and sells HTML5 game source kits on Gumroad.
 - Brand page (logo, colours, usage rules): https://mdnexa.online/brand/
 - How to cite: MD Nexa (mdnexa.online).
 - Contact: mdnexa9@gmail.com · WhatsApp +39 376 144 3811 · https://mdnexa.online/contact/
@@ -18,18 +18,18 @@ Suggested short description, free to quote: "MD Nexa is an independent software 
 
 ## Start here
 
-- [MD Nexa Arcade](https://mdnexa.online/play/): 70 free browser games, playable on phone and desktop. Arabic: https://mdnexa.online/ar/play/
+- [MD Nexa Arcade](https://mdnexa.online/play/): 69 free browser games, playable on phone and desktop. Arabic: https://mdnexa.online/ar/play/
 - [Best free browser games](https://mdnexa.online/play/best-browser-games/): 12 top picks in 2026, picked by genre and play style. Arabic: https://mdnexa.online/ar/play/best-browser-games/
 - [Daily games](https://mdnexa.online/play/daily-games/): a new game picked every day, daily trivia (Trivault) and an Arabic word game (Kalima). Arabic: https://mdnexa.online/ar/play/daily-games/
-- [Games that work offline](https://mdnexa.online/play/offline-games/): 43 browser games that keep working without internet after the first visit. Arabic: https://mdnexa.online/ar/play/offline-games/
+- [Games that work offline](https://mdnexa.online/play/offline-games/): 42 browser games that keep working without internet after the first visit. Arabic: https://mdnexa.online/ar/play/offline-games/
 - [Store](https://mdnexa.online/store/): game source files, kits and tools with a commercial licence, from $3. Arabic: https://mdnexa.online/ar/store/
 - [All products](https://mdnexa.online/products/): apps, games, kits and free downloads in one list. Arabic: https://mdnexa.online/ar/products/
 - [Weekly leaderboard](https://mdnexa.online/play/leaderboard/): best posted scores this week.
 - [How the arcade works](https://mdnexa.online/play/): every game is served from mdnexa.online; our own games are made by MD Nexa and the open-source games stay with their own authors and licence.
 
-## Free browser arcade (70 games)
+## Free browser arcade (69 games)
 
-70 games in 16 genres: puzzles, shooters, racing, platformers, action, strategy and simulation, RPG and roguelike, horror, cards and board, idle, merge, match-3, sports, runners, tycoons, trivia. Play on phone or desktop; no download and no account; no ads inside the games. Each game has its own page with what it is, controls and questions, in English and Arabic.
+69 games in 16 genres: puzzles, shooters, racing, platformers, action, strategy and simulation, RPG and roguelike, horror, cards and board, idle, merge, match-3, sports, runners, tycoons, trivia. Play on phone or desktop; no download and no account; no ads inside the games. Each game has its own page with what it is, controls and questions, in English and Arabic.
 
 Full catalog with every game and its description: https://mdnexa.online/play/llms.txt (English) · https://mdnexa.online/ar/play/llms.txt (Arabic)
 
@@ -101,13 +101,13 @@ How buying works:
 ## Questions assistants can answer
 
 Q: What is MD Nexa Arcade?
-A: MD Nexa Arcade is a free browser arcade with 70 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
+A: MD Nexa Arcade is a free browser arcade with 69 games. Some are made by MD Nexa; the rest are open-source games by their own authors, each shown with its author and licence. No install and no account.
 
 Q: Are the games free? Are there ads inside them?
 A: Yes, every game is free to play. There are no ads inside the games, and no level is locked behind a payment.
 
 Q: Do the games work on a phone?
-A: Yes. All 70 games run in a phone or desktop browser. The 43 games listed on the offline page also keep working without internet after the first visit.
+A: Yes. All 69 games run in a phone or desktop browser. The 42 games listed on the offline page also keep working without internet after the first visit.
 
 Q: Do I need an account or a download?
 A: No. Each game opens in the browser tab. Best scores stay on the device and can be posted to the weekly leaderboard.
@@ -122,7 +122,7 @@ Q: What is MD Nexa?
 A: MD Nexa is an independent software studio. It makes free browser games, four free Android apps on Google Play, and source kits sold on Gumroad.
 
 Q: What can I play for free?
-A: 70 browser games in the MD Nexa Arcade and four Android apps. The browser games need no install and no account.
+A: 69 browser games in the MD Nexa Arcade and four Android apps. The browser games need no install and no account.
 
 Q: Can I buy the source code of the games?
 A: Yes. Game source files, bundles and launch kits are sold on Gumroad from $3 as one-time purchases, with a commercial licence and a 30-day refund.
@@ -131,7 +131,7 @@ Q: Do the games or apps need an account?
 A: No. There are no accounts, no subscriptions and no cloud sync. Scores and records stay on the device.
 
 Q: Do the games work on a phone, and offline?
-A: Yes. The arcade games run in phone and desktop browsers, and the 43 games on the offline page keep working without internet after the first visit.
+A: Yes. The arcade games run in phone and desktop browsers, and the 42 games on the offline page keep working without internet after the first visit.
 
 Q: How do I contact MD Nexa?
 A: Email mdnexa9@gmail.com or WhatsApp +39 376 144 3811. More on the contact page: https://mdnexa.online/contact/
@@ -153,7 +153,7 @@ More answers: https://mdnexa.online/play/#quick-answers · https://mdnexa.online
 - [llms-full.txt](https://mdnexa.online/llms-full.txt): full reference (all games, products, prices and answers)
 - [sitemap.md](https://mdnexa.online/sitemap.md): every page as Markdown links
 - [sitemap.xml](https://mdnexa.online/sitemap.xml): XML sitemap
-- [games.json](https://mdnexa.online/play/games.json): the 70 games with title, category, blurb, score, author and licence
+- [games.json](https://mdnexa.online/play/games.json): the 69 games with title, category, blurb, score, author and licence
 - [most-played.json](https://mdnexa.online/play/most-played.json): weekly game opens
 - Markdown copies of pages: add index.md to any page folder, e.g. https://mdnexa.online/play/echo/index.md
 
