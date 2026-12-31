@@ -1,4 +1,4 @@
-# Free Browser Games — 70 Online Games to Play Now, No Signup | MD Nexa
+# Free Browser Games — 69 Online Games to Play Now, No Signup | MD Nexa
 
 > 69 free online games you can play right now in your browser: racing, puzzles, shooters, tower defence and more. No installs, no account, no ads inside the game.
 

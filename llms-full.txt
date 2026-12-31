@@ -9,7 +9,7 @@ MD Nexa (مد نكسا) is an independent software studio. It builds free browse
 Key facts:
 
 - 69 free browser games, 16 genres, no ads inside the games, no download and no account.
-- 43 of the 69 games work offline after the first visit (listed at https://mdnexa.online/play/offline-games/).
+- 42 of the 69 games work offline after the first visit (listed at https://mdnexa.online/play/offline-games/).
 - Four free Android apps on Google Play (MD Work, MD Corpses, MD Bolt Master, MD Darkflow).
 - 21 product pages / 31 products on the products page: game source code, banners, kits and free tools, one-time payment on Gumroad from $3 to $39.
 - Arabic versions: https://mdnexa.online/ar/play/ (arcade), https://mdnexa.online/ar/store/ (store), https://mdnexa.online/ar/products/ (products).
