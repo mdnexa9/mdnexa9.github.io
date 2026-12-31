@@ -26,16 +26,54 @@
   }
   if (!S || !S.enabled) { soon(); return; }
 
+  function playerHref(p) { return (AR ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(p.short_id); }
+
+  function boardHtml(list) {
+    var me = S.me();
+    var myId = me && me.profile ? me.profile.short_id : '';
+    if (!list.length) {
+      return '<div class="ar-state">' + esc(t('لا لاعبين عامّين بعد — كن أول من يفتح بطاقته.', 'No public players yet — be the first to open a card.')) + '</div>' +
+        '<p style="margin:0"><a class="ar-btn pri" href="' + (AR ? '/ar/play/me/' : '/play/me/') + '">' + esc(t('افتح بطاقتي', 'Open my player card')) + '</a></p>';
+    }
+    var top3 = list.slice(0, 3), rest = list, start = 1, podium = '';
+    if (top3.length === 3) {
+      rest = list.slice(3); start = 4;
+      podium = '<div class="ar-podium">' + top3.map(function (p, i) {
+        return '<a class="ar-pod p' + (i + 1) + '" href="' + esc(playerHref(p)) + '">' +
+          '<span class="ar-pod-rank">' + (i + 1) + '</span>' +
+          '<img class="ar-av lg" alt="" src="' + esc(S.avatarUrl(p)) + '" loading="lazy">' +
+          '<b>' + esc(p.display_name) + '</b>' +
+          '<small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + '</small>' +
+          '<span class="ar-pod-xp">' + fmt(p.xp) + ' XP</span></a>';
+      }).join('') + '</div>';
+    }
+    var rows = rest.map(function (p, j) {
+      var i = start - 1 + j;
+      return '<a class="ar-item" href="' + esc(playerHref(p)) + '">' +
+        '<span class="ar-rank">' + (i + 1) + '</span>' +
+        '<img class="ar-av" alt="" src="' + esc(S.avatarUrl(p)) + '" loading="lazy">' +
+        '<span class="ar-nm"><b>' + esc(p.display_name) + (myId && p.short_id === myId ? ' <i class="ar-pill">' + esc(t('أنت', 'You')) + '</i>' : '') + '</b>' +
+        '<small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + (p.wins ? ' · ⚔ ' + fmt(p.wins) + ' ' + esc(t('فوز', 'wins')) : '') + '</small></span>' +
+        '<span class="ar-val">' + fmt(p.xp) + '<small>XP</small></span></a>';
+    }).join('');
+    return podium + (rows ? '<div class="ar-list">' + rows + '</div>' : '');
+  }
+
   function searchPage(prefill) {
     root.innerHTML = topBar() +
-      '<p class="ar-eyebrow">MD NEXA ARENA</p>' +
-      '<h1 class="ar-h1">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</h1>' +
-      '<p class="ar-lead">' + esc(t('أدخل اسم المستخدم أو رمز الملف لفتح البطاقة العامة للاعب: مستواه، أوسمته، أفضل نتائجه وسجل تحدياته.', 'Enter a handle or profile code to open a public player card: level, badges, best scores and challenge record.')) + '</p>' +
-      '<div class="ar-card"><form class="ar-form" id="pf-find" novalidate><label>' + esc(t('اسم المستخدم أو رمز الملف', 'Handle or profile code')) +
+      '<section class="ar-hero"><p class="ar-eyebrow"><i></i>MD NEXA ARENA · ' + esc(t('اللاعبون', 'PLAYERS')) + '</p>' +
+      '<h1 class="ar-h1">' + esc(t('ابحث عن لاعب.', 'Find a player.')) + ' <span>' + esc(t('افتح بطاقته.', 'Open their card.')) + '</span></h1>' +
+      '<p class="ar-lead">' + esc(t('كل بطاقات اللاعبين العامة في مكان واحد: المستوى والخبرة والأوسمة وأفضل النتائج وسجل التحديات. ابحث بالمعرّف أو رمز الملف، أو اختر لاعبًا من اللوحة.', 'Every public player card in one place: level, XP, badges, best scores and challenge record. Search by handle or profile code, or pick a player from the board.')) + '</p>' +
+      '<div class="ar-tags"><span>' + esc(t('المستوى وXP', 'Level & XP')) + '</span><span>' + esc(t('الأوسمة', 'Badges')) + '</span><span>' + esc(t('سجل التحديات', 'Challenge record')) + '</span></div></section>' +
+      '<section class="ar-panel"><div class="ar-panel-head"><span class="ar-stepno">01</span><div><h2 class="ar-h2">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</h2></div></div>' +
+      '<form class="ar-form" id="pf-find" novalidate><label>' + esc(t('اسم المستخدم أو رمز الملف', 'Handle or profile code')) +
       '<input type="text" name="key" autocomplete="off" spellcheck="false" placeholder="' + esc(t('مثال: @nexa أو 8k2m4q', 'e.g. @nexa or 8k2m4q')) + '" value="' + esc(prefill || '') + '"></label>' +
-      '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('افتح الملف', 'Open profile')) + '</button><span class="ar-form-msg bad"></span></div></form></div>' +
-      '<p class="ar-muted">' + esc(t('تجد لاعبين في ', 'You can find players on the ')) + '<a class="ar-link" href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('لوحة الصدارة', 'leaderboard')) + '</a> ' +
-      esc(t('وفي تعليقات الألعاب.', 'and in game comments.')) + '</p>' + (S.foot ? S.foot() : '');
+      '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('افتح الملف', 'Open profile')) + '</button><span class="ar-form-msg bad" role="status"></span></div></form></section>' +
+      '<section class="ar-panel"><div class="ar-panel-head"><span class="ar-stepno">02</span><div><h2 class="ar-h2">' + esc(t('أفضل اللاعبين', 'Top players')) + '</h2>' +
+      '<p class="ar-muted">' + esc(t('مرتّبون حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Ranked by XP from play, challenges and comments.')) + '</p></div></div>' +
+      '<div id="pf-board" aria-live="polite"><p class="ar-muted" style="margin:0">' + esc(t('جارٍ تحميل اللاعبين…', 'Loading players…')) + '</p></div>' +
+      '<p style="margin:14px 0 0"><a class="ar-btn sm" href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('لوحة الصدارة الأسبوعية', 'Weekly leaderboard')) + '</a></p></section>' +
+      (S.foot ? S.foot() : '');
     if (S.paintTopAuth) S.paintTopAuth();
     var f = D.getElementById('pf-find');
     f.addEventListener('submit', function (e) {
@@ -43,6 +81,16 @@
       var v = String(f.key.value || '').trim();
       if (!v) { f.querySelector('.ar-form-msg').textContent = t('اكتب اسم المستخدم أو الرمز.', 'Type a handle or code.'); return; }
       location.href = (AR ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(v);
+    });
+    S.readyPromise().then(function () {
+      return S.rpc('leaderboard_players', { p_limit: 24 });
+    }).then(function (d) {
+      var list = Array.isArray(d) ? d : ((d && d.players) || []);
+      var box = D.getElementById('pf-board');
+      if (box) box.innerHTML = boardHtml(list);
+    }).catch(function () {
+      var box = D.getElementById('pf-board');
+      if (box) box.innerHTML = '<div class="ar-state bad">' + esc(t('تعذّر تحميل اللاعبين الآن.', 'The players could not load right now.')) + '</div>';
     });
   }
 

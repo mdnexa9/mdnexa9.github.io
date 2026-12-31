@@ -239,10 +239,14 @@
       '<div class="ar-tags"><span>' + esc(t('لعبة واحدة أو ثلاث', '1 game or best of 3')) + '</span><span>' + esc(t('الأعلى نتيجة يفوز', 'Highest score wins')) + '</span><span>' + esc(t('تلعب في وقتك', 'Play at your own time')) + '</span></div></section>';
 
     if (p) {
+      var pLvl = Math.max(1, Number(p.level) || 1), pXp = Math.max(0, Number(p.xp) || 0);
+      var pBase = 100 * (pLvl - 1) * (pLvl - 1), pNext = 100 * pLvl * pLvl;
+      var pPct = pNext > pBase ? Math.max(0, Math.min(100, Math.round((pXp - pBase) / (pNext - pBase) * 100))) : 0;
       html += '<section class="ar-playerbar"><div class="ar-playerbar-main">' +
         '<span class="ar-ring"><img class="ar-av lg" alt="" src="' + esc(S.avatarUrl(p)) + '"></span>' +
         '<div class="ar-playerbar-id"><b>' + esc(p.display_name) + '</b>' +
-        '<span class="ar-muted"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · ' + esc(t('مستوى', 'Level')) + ' ' + p.level + ' · ' + fmt(p.xp) + ' XP</span></div></div>' +
+        '<span class="ar-muted"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · ' + esc(t('مستوى', 'Level')) + ' ' + p.level + ' · ' + fmt(p.xp) + ' XP</span>' +
+        '<div class="ar-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pPct + '" aria-label="' + esc(t('التقدّم إلى المستوى التالي', 'Progress to the next level')) + '"><i style="width:' + pPct + '%"></i></div></div></div>' +
         '<div class="ar-playerbar-act">' +
         (me.registered ? '' : '<button type="button" class="ar-btn sm pri" data-act="upgrade">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button>') +
         '<a class="ar-btn sm" href="' + esc(S.profileUrl(p.short_id)) + '">' + esc(t('ملفي العام', 'Public profile')) + '</a></div></div></section>';

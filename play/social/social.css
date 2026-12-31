@@ -475,6 +475,10 @@ a.ar-item:hover { border-color: rgba(255, 255, 255, .24); background: rgba(255, 
 .ar-progress i { display: block; height: 100%; border-radius: 999px; background: var(--ar-grad); box-shadow: 0 0 14px rgba(123, 140, 248, .6); }
 .ar-progress-lbl { display: block; }
 
+/* stage 5: players directory + hub progress */
+.ar-playerbar-id .ar-progress { max-width: 260px; margin: 6px 0 0; }
+.ar-item .ar-nm b .ar-pill { font-size: 10px; padding: 1px 7px; vertical-align: 1px; font-weight: 700; }
+
 /* stage 3 helpers */
 .ar-dangerzone { margin: 14px 0 0; font-size: 12.5px; }
 .ar-dangerzone .ar-link { color: #ff9bab; text-decoration-color: #5a2b38; }
