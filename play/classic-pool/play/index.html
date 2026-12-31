@@ -4,14 +4,14 @@
 <meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6RJDZLR"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Classic Pool — play | MD Nexa</title>
-<meta name="description" content="Play Classic Pool free: an 8-ball table with real cue physics, spin and a computer opponent. Runs in your browser on phone and desktop, no download.">
+<meta name="description" content="Play Classic Pool free: real cue physics, spin and a computer opponent on a full 8-ball table. Runs in your browser on phone and desktop, no account.">
 <link rel="canonical" href="https://mdnexa.online/play/classic-pool/">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#04030c">
 <link rel="manifest" href="/play/classic-pool/manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Classic Pool — Free 8-Ball Pool in Your Browser">
-<meta property="og:description" content="Play Classic Pool free: an 8-ball table with real cue physics, spin and a computer opponent. Runs in your browser on phone and desktop, no download.">
+<meta property="og:title" content="Classic Pool — Play Free 8-Ball Billiards Online (No Download)">
+<meta property="og:description" content="Play Classic Pool free: real cue physics, spin and a computer opponent on a full 8-ball table. Runs in your browser on phone and desktop, no account.">
 <meta property="og:url" content="https://mdnexa.online/play/classic-pool/play/">
 <meta property="og:image" content="https://mdnexa.online/assets/og/classic-pool.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mdnexa.online/assets/og/classic-pool.jpg">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -560,7 +560,7 @@ setTimeout(off,25000);})();</script>
         return;
       }
       mdn.postScore(SLUG, best, who).then(function (r) {
-        btn.textContent = r && r.shared ? 'Posted · #' + r.rank : 'Saved on this device';
+        btn.textContent = r && r.shared ? 'Posted · #' + r.rank : (r && r.rejected ? 'Score not accepted' : 'Saved on this device');
         posted = true;
         var board = document.querySelector('[data-scores="' + SLUG + '"]');
         if (board && board._mdnReload && r && r.scores) board._mdnReload(r.scores);
@@ -610,13 +610,7 @@ setTimeout(off,25000);})();</script>
 })();
 </script>
 <script src="/play/arcade-pwa.js?v=16" defer></script>
-<script src="/play/arcade-startend.js?v=1" defer></script>
-<script src="/play/arcade-events.js?v=17" defer></script>
-<script src="/play/share-score.js?v=17" defer></script>
-<script src="/play/arcade-quests.js?v=16" defer></script>
-<script src="/play/arcade-plus.js?v=17" defer></script>
-<script src="/play/arcade-game-hooks.js?v=16" defer></script>
-<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=3" defer></script>
+<script src="/play/arcade-events.js?v=16" defer></script>
 <script src="/play/play-shell.js?v=16" defer></script>
 <script>
 (function(){
@@ -648,5 +642,10 @@ setTimeout(off,25000);})();</script>
   }, true);
 })();
 </script>
-</body>
+<script src="/play/share-score.js?v=16" defer></script>
+<script src="/play/hosted-auto.js?v=16" defer></script>
+<script src="/play/arcade-quests.js?v=16" defer></script>
+<script src="/play/arcade-plus.js?v=16" defer></script>
+<script src="/play/arcade-game-hooks.js?v=16" defer></script>
+<script src="/play/social/config.js?v=1" defer></script><script src="/play/social/social.js?v=5" defer></script></body>
 </html>

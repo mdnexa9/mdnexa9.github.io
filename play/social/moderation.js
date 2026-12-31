@@ -39,6 +39,7 @@
   };
 
   function topBar() {
+    if (S && S.topBar) return S.topBar('mod');
     return '<div class="ar-top"><a class="ar-brand" href="/"><i></i>MD Nexa</a><nav>' +
       '<a href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
       '<a href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
@@ -85,7 +86,7 @@
       '<p class="ar-lead">' + esc(T.lead) + '</p>' +
       '<div class="ar-tabs" role="group">' + tabs + '</div>' +
       (items ? items : '<div class="ar-state">' + esc(T.empty) + '</div>') +
-      '<p><a class="ar-btn" href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(T.back) + '</a></p>';
+      '<p><a class="ar-btn" href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(T.back) + '</a></p>' + S.foot();
 
     root.querySelectorAll('[data-status]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -135,6 +136,13 @@
       var r = D.getElementById('mod-retry');
       if (r) r.addEventListener('click', load);
     });
+  }
+  /* keep the header account chip after every re-render */
+  if (W.MutationObserver && S.paintTopAuth) {
+    new W.MutationObserver(function () {
+      var box = root.querySelector('[data-ar-top-auth]');
+      if (box && !box.firstChild) S.paintTopAuth();
+    }).observe(root, { childList: true });
   }
   load();
 })();

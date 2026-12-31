@@ -72,6 +72,12 @@
       return ok;
     } catch (e) { return false; }
   }
+  function defaultAvatar(name) {
+    var ch = String(name || 'P').trim().charAt(0).toUpperCase() || 'P';
+    ch = ch.replace(/[&<>"']/g, '');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37d3ff"/><stop offset=".55" stop-color="#7b8cf8"/><stop offset="1" stop-color="#b06bff"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="url(#g)"/><text x="32" y="43" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#06101f">' + ch + '</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
   function avatarUrl(profile) {
     if (!profile) return '';
     var id = profile.avatar_id || '';
@@ -81,7 +87,8 @@
       }
       return W.MDNAvatar.url(profile.display_name || profile.handle || profile.short_id || 'Player');
     }
-    return '';
+    /* pages that do not ship the local avatar library still get a picture */
+    return defaultAvatar(profile.display_name || profile.handle || profile.short_id || 'Player');
   }
   function arenaPath() {
     return (AR ? '/ar' : '') + '/play/c/';
@@ -113,7 +120,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=3';
+      l.href = '/play/social/social.css?v=5';
       (D.head || D.documentElement).appendChild(l);
     }
   }
@@ -473,7 +480,7 @@
     var readAll = root.querySelector('[data-act="notifs-read"]');
     if (readAll) readAll.addEventListener('click', function () {
       readAll.disabled = true;
-      rpc('notifications_mark_read', {}).then(function () { state.unread = 0; renderAccountPanel(root); }).catch(function () { readAll.disabled = false; });
+      rpc('notifications_mark_read', {}).then(function () { state.unread = 0; renderAccountPanel(root); paintTopAuth(); injectNav(); }).catch(function () { readAll.disabled = false; });
     });
     var delAcc = root.querySelector('[data-act="delete-account"]');
     if (delAcc) delAcc.addEventListener('click', confirmDeleteAccount);
@@ -855,7 +862,10 @@
       injectHubStrip();
       injectHubCardStats();
       syncFab();
+      paintTopAuth();
       D.addEventListener('mdn:me', syncFab);
+      D.addEventListener('mdn:auth', paintTopAuth);
+      D.addEventListener('mdn:me', paintTopAuth);
       if (isHubPage()) {
         D.addEventListener('mdn:auth', function () { injectNav(); injectHubStrip(); syncFab(); });
       }
@@ -883,6 +893,59 @@
     });
   }
 
+  /* ---------------------------------------------------------- app shell (v4) */
+  var NAV = [
+    { key: 'games', href: '/play/', en: 'Games', ar: 'الألعاب' },
+    { key: 'arena', href: '/play/c/', en: 'Arena', ar: 'الأرينا' },
+    { key: 'board', href: '/play/leaderboard/', en: 'Leaderboard', ar: 'الصدارة' },
+    { key: 'players', href: '/play/p/', en: 'Players', ar: 'اللاعبون' }
+  ];
+  function navPath(href) { return AR ? '/ar' + href : href; }
+  function topBar(active) {
+    var links = NAV.map(function (n) {
+      var on = n.key === active;
+      return '<a href="' + navPath(n.href) + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + esc(t(n.ar, n.en)) + '</a>';
+    }).join('');
+    return '<header class="ar-top">' +
+      '<a class="ar-brand" href="/"><span class="ar-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg></span>' +
+      '<span class="ar-brand-t">MD Nexa<i>Arena</i></span></a>' +
+      '<nav class="ar-nav" aria-label="' + esc(t('أقسام الأرينا', 'Arena sections')) + '">' + links + '</nav>' +
+      '<div class="ar-top-auth" data-ar-top-auth></div></header>';
+  }
+  function paintTopAuth() {
+    var boxes = D.querySelectorAll('[data-ar-top-auth]');
+    if (!boxes.length) return;
+    var me = state.me || {};
+    var p = me.profile;
+    var html = '';
+    if (me.registered) {
+      html += '<a class="ar-bell' + (state.unread > 0 ? ' has' : '') + '" href="' + (AR ? '/ar' : '') + '/play/me/#ar-notifs" title="' + esc(t('الإشعارات', 'Notifications')) + '" aria-label="' + esc(t('الإشعارات', 'Notifications')) + '">🔔' +
+        (state.unread > 0 ? '<b>' + Math.min(99, state.unread) + '</b>' : '') + '</a>';
+    }
+    if (p) {
+      html += '<a class="ar-mechip" href="' + (AR ? '/ar' : '') + '/play/me/" title="' + esc(t('حسابي', 'My account')) + '">' +
+        '<img alt="" src="' + esc(avatarUrl(p)) + '"><span><b>' + esc(p.display_name) + '</b><small>' + esc(t('مستوى ', 'Level ')) + p.level + ' · ' + fmt(p.xp) + ' XP</small></span></a>';
+    } else {
+      html += '<button type="button" class="ar-btn sm pri" data-ar-signin>' + esc(t('دخول', 'Sign in')) + '</button>';
+    }
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].innerHTML = html;
+      var b = boxes[i].querySelector('[data-ar-signin]');
+      if (b) b.addEventListener('click', function () { openAuth('login'); });
+    }
+  }
+  function foot() {
+    var alt = (AR ? (location.pathname.replace(/^\/ar/, '') || '/') : '/ar' + location.pathname) + location.search;
+    return '<footer class="ar-foot"><span><b>MD Nexa</b> Arena</span><span class="ar-foot-l">' +
+      '<a href="' + navPath('/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
+      '<a href="' + navPath('/play/c/') + '">' + esc(t('التحديات', 'Challenges')) + '</a>' +
+      '<a href="' + navPath('/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
+      '<a href="' + navPath('/play/p/') + '">' + esc(t('اللاعبون', 'Players')) + '</a>' +
+      '<a href="' + (AR ? '/ar/play/me/' : '/play/me/') + '">' + esc(t('حسابي', 'My account')) + '</a>' +
+      '<a href="' + esc(alt) + '" hreflang="' + (AR ? 'en' : 'ar') + '" lang="' + (AR ? 'en' : 'ar') + '">' + (AR ? 'English' : 'العربية') + '</a>' +
+      '</span></footer>';
+  }
+
   api = {
     enabled: enabled, ar: AR, t: t, esc: esc, fmt: fmt, dateStr: dateStr,
     rpc: rpc, client: null, ensureSession: ensureSession, refreshMe: refreshMe,
@@ -890,6 +953,7 @@
     openAuth: openAuth, closeModal: closeModal, errText: errText,
     avatarUrl: avatarUrl, profileUrl: profileUrl, challengeUrl: challengeUrl, arenaPath: arenaPath,
     copy: copy, toast: toast, renderAccountPanel: renderAccountPanel,
+    topBar: topBar, foot: foot, paintTopAuth: paintTopAuth,
     openCreateChallenge: openCreateChallenge, readyPromise: function () { return readyPromise; }
   };
   W.MDNSocial = api;

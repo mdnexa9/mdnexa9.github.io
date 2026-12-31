@@ -14,6 +14,7 @@
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 
   function topBar() {
+    if (S && S.topBar) return S.topBar('players');
     return '<div class="ar-top"><a class="ar-brand" href="/"><i></i>MD Nexa</a><nav>' +
       '<a href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
       '<a href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
@@ -34,7 +35,8 @@
       '<input type="text" name="key" autocomplete="off" spellcheck="false" placeholder="' + esc(t('مثال: @nexa أو 8k2m4q', 'e.g. @nexa or 8k2m4q')) + '" value="' + esc(prefill || '') + '"></label>' +
       '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('افتح الملف', 'Open profile')) + '</button><span class="ar-form-msg bad"></span></div></form></div>' +
       '<p class="ar-muted">' + esc(t('تجد لاعبين في ', 'You can find players on the ')) + '<a class="ar-link" href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('لوحة الصدارة', 'leaderboard')) + '</a> ' +
-      esc(t('وفي تعليقات الألعاب.', 'and in game comments.')) + '</p>';
+      esc(t('وفي تعليقات الألعاب.', 'and in game comments.')) + '</p>' + (S.foot ? S.foot() : '');
+    if (S.paintTopAuth) S.paintTopAuth();
     var f = D.getElementById('pf-find');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -74,16 +76,18 @@
       'Player card of ' + p.display_name + ' (@' + p.handle + ') on MD Nexa Arena — Level ' + p.level + ' with ' + earned + ' badges');
     try { document.title = p.display_name + ' (@' + p.handle + ') — MD Nexa Arena'; } catch (e) {}
     var html = topBar();
-    html += '<p class="ar-eyebrow">' + esc(t('بطاقة لاعب', 'Player card')) + '</p>';
-    html += '<div class="ar-card"><div class="ar-account-top">' +
-      '<img class="ar-av xl" alt="" src="' + esc(S.avatarUrl(p)) + '">' +
-      '<div class="ar-account-id"><b>' + esc(p.display_name) + '</b>' +
-      '<span class="ar-handle"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · <bdi dir="ltr">#' + esc(String(p.short_id).toUpperCase()) + '</bdi></span>' +
+    html += '<section class="ar-hero-card"><div class="ar-hero-main">' +
+      '<span class="ar-ring"><img class="ar-av xl" alt="" src="' + esc(S.avatarUrl(p)) + '"></span>' +
+      '<div class="ar-hero-id">' +
+      '<p class="ar-eyebrow"><i></i>' + esc(t('بطاقة لاعب', 'Player card')) + '</p>' +
+      '<h1 class="ar-name-h1">' + esc(p.display_name) + '</h1>' +
+      '<div class="ar-handle"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · <bdi dir="ltr">#' + esc(String(p.short_id).toUpperCase()) + '</bdi></div>' +
       '<div class="ar-chips"><i class="ar-chip">' + esc(t('مستوى', 'Level')) + ' ' + esc(p.level) + '</i>' +
       '<i class="ar-chip">' + fmt(p.xp) + ' XP</i>' +
       (p.streak_days > 0 ? '<i class="ar-chip">🔥 ' + esc(p.streak_days) + ' ' + esc(t('يوم متتالي', 'day streak')) + '</i>' : '') +
-      '<i class="ar-chip">' + esc(t('انضم', 'Joined')) + ' ' + esc(S.dateStr(p.created_at)) + '</i></div>' + levelProgress(p) + '</div></div>' +
-      '<div class="ar-share" style="margin-top:14px">' +
+      '<i class="ar-chip">' + esc(t('انضم', 'Joined')) + ' ' + esc(S.dateStr(p.created_at)) + '</i></div>' +
+      '<div class="ar-xpwrap">' + levelProgress(p) + '</div></div></div>' +
+      '<div class="ar-share">' +
       (isSelf
         ? '<a class="ar-btn pri" href="' + (AR ? '/ar/play/me/' : '/play/me/') + '">' + esc(t('إدارة حسابي وملفي', 'Manage my account and profile')) + '</a>'
         : '<a class="ar-btn pri" href="' + (AR ? '/ar/play/c/' : '/play/c/') + '">' + esc(t('⚔ تحدَّ هذا اللاعب', '⚔ Challenge this player')) + '</a>') +
@@ -92,24 +96,24 @@
       '<a class="ar-btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(purl) + '&text=' + encodeURIComponent(shareText) + '">Telegram</a>' +
       (isSelf ? '' : '<button type="button" class="ar-btn" id="pf-copy-name">' + esc(t('انسخ اسم المستخدم', 'Copy handle')) + '</button>') +
       (!isSelf && !viewerReg ? '<button type="button" class="ar-btn" id="pf-join">' + esc(t('أنشئ بطاقتك أنت أيضًا', 'Create your own player card')) + '</button>' : '') +
-      '</div></div>';
+      '</div></section>';
 
     html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('السجل', 'Record')) + '</h2><div class="ar-stat-grid">' +
-      '<div class="ar-stat"><b>' + fmt(r.wins) + '</b><small>' + esc(t('فوز', 'Wins')) + '</small></div>' +
-      '<div class="ar-stat"><b>' + fmt(r.losses) + '</b><small>' + esc(t('خسارة', 'Losses')) + '</small></div>' +
-      '<div class="ar-stat"><b>' + fmt(r.draws) + '</b><small>' + esc(t('تعادل', 'Draws')) + '</small></div>' +
-      '<div class="ar-stat"><b>' + fmt(r.win_rate) + '%</b><small>' + esc(t('نسبة الفوز', 'Win rate')) + '</small></div>' +
+      '<div class="ar-stat win"><b>' + fmt(r.wins) + '</b><small>' + esc(t('فوز', 'Wins')) + '</small></div>' +
+      '<div class="ar-stat loss"><b>' + fmt(r.losses) + '</b><small>' + esc(t('خسارة', 'Losses')) + '</small></div>' +
+      '<div class="ar-stat draw"><b>' + fmt(r.draws) + '</b><small>' + esc(t('تعادل', 'Draws')) + '</small></div>' +
+      '<div class="ar-stat rate"><b>' + fmt(r.win_rate) + '%</b><small>' + esc(t('نسبة الفوز', 'Win rate')) + '</small></div>' +
       '<div class="ar-stat"><b>' + fmt(p.games_played) + '</b><small>' + esc(t('لعبة لعبها', 'Games played')) + '</small></div>' +
       '</div><p class="ar-muted" style="margin:10px 0 0">' + esc(r.played > 0 ? t('من ' + r.played + ' تحديًا مكتملًا.', 'From ' + r.played + ' completed challenges.') : t('لم يكمل تحديات بعد. أنشئ تحديًا وشاركه.', 'No completed challenges yet. Create one and share it.')) + '</p></div>';
 
-    html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('الأوسمة', 'Badges')) + ' <span class="ar-muted">' + earned + ' / ' + badges.length + '</span></h2>' +
+    html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('الأوسمة', 'Badges')) + ' <span class="ar-pill">' + earned + ' / ' + badges.length + '</span></h2>' +
       '<div class="ar-badges">' + badges.map(badgeHtml).join('') + '</div></div>';
 
     html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('أفضل النتائج', 'Best scores')) + '</h2>';
     if (bests.length) {
       html += '<div class="ar-list">' + bests.map(function (b, i) {
         return '<a class="ar-item" href="' + (AR ? '/ar' : '') + '/play/' + encodeURIComponent(b.slug) + '/">' +
-          '<span class="ar-av sm" style="display:grid;place-items:center;font-size:12px;color:#8b96b4">#' + (i + 1) + '</span>' +
+          '<span class="ar-rank' + (i < 3 ? ' p' + (i + 1) : '') + '">' + (i + 1) + '</span>' +
           '<span class="ar-nm"><b>' + esc(b.title) + '</b><small>' + esc(b.slug) + '</small></span>' +
           '<span class="ar-val">' + fmt(b.score) + '</span></a>';
       }).join('') + '</div>';
@@ -132,7 +136,7 @@
           '<span class="ar-tag-loss">' + esc(t('خسارة', 'Loss')) + '</span>';
         var opp = c.opponent ? t('ضد ', 'vs ') + c.opponent.display_name : t('تحدي', 'Challenge');
         return '<a class="ar-item" href="' + (AR ? '/ar/play/c/' : '/play/c/') + '?c=' + encodeURIComponent(c.code) + '">' +
-          '<span class="ar-av sm" style="display:grid;place-items:center;font-size:13px;color:#8b96b4">⚔</span>' +
+          '<span class="ar-item-ic" aria-hidden="true">⚔</span>' +
           '<span class="ar-nm"><b>' + esc(opp) + '</b><small>' + esc((c.mode === 'series' ? t('سلسلة 3 ألعاب', 'Best of 3') : t('لعبة واحدة', 'Single game')) + ' · ' + S.dateStr(c.completed_at)) + '</small></span>' +
           '<span class="ar-val">' + res + '</span></a>';
       }).join('') + '</div>';
@@ -142,6 +146,7 @@
     html += '</div>';
     html += '<p><a class="ar-btn" href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('← كل الألعاب', '← All games')) + '</a> ' +
       '<a class="ar-btn" href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('لوحة الصدارة', 'Leaderboard')) + '</a></p>';
+    html += S.foot();
     root.innerHTML = html;
 
     var cp = D.getElementById('pf-copy');
@@ -185,4 +190,11 @@
   var key = q.get('u') || q.get('h');
   if (key) load(key);
   else searchPage('');
+  /* keep the header account chip and bell after every re-render */
+  if (W.MutationObserver && S && S.paintTopAuth) {
+    new W.MutationObserver(function () {
+      var box = root.querySelector('[data-ar-top-auth]');
+      if (box && !box.firstChild) S.paintTopAuth();
+    }).observe(root, { childList: true });
+  }
 })();

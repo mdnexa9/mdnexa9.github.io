@@ -17,17 +17,33 @@
     var box = D.createElement('div');
     box.id = 'ar-board-root';
     box.className = 'ar-board';
-    var items = list.length
-      ? '<div class="ar-list">' + list.map(function (p, i) {
-          var rank = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1);
-          return '<a class="ar-item" href="' + esc(S.profileUrl(p.short_id)) + '">' +
-            '<span class="ar-av" style="display:grid;place-items:center;font-size:13px;color:#8b96b4">' + rank + '</span>' +
-            '<img class="ar-av" alt="" src="' + esc(S.avatarUrl(p)) + '" loading="lazy">' +
-            '<span class="ar-nm"><b>' + esc(p.display_name) + '</b><small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + (p.wins ? ' · ⚔ ' + fmt(p.wins) : '') + '</small></span>' +
-            '<span class="ar-val">' + fmt(p.xp) + '<small>XP</small></span></a>';
-        }).join('') + '</div>'
+    var top3 = list.slice(0, 3);
+    var podium = '', restHtml = '';
+    if (top3.length === 3) {
+      podium = '<div class="ar-podium">' + top3.map(function (p, i) {
+        return '<a class="ar-pod p' + (i + 1) + '" href="' + esc(S.profileUrl(p.short_id)) + '">' +
+          '<span class="ar-pod-rank">' + (i + 1) + '</span>' +
+          '<img class="ar-av lg" alt="" src="' + esc(S.avatarUrl(p)) + '" loading="lazy">' +
+          '<b>' + esc(p.display_name) + '</b>' +
+          '<small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + '</small>' +
+          '<span class="ar-pod-xp">' + fmt(p.xp) + ' XP</span></a>';
+      }).join('') + '</div>';
+    }
+    var rest = top3.length === 3 ? list.slice(3) : list;
+    var startRank = top3.length === 3 ? 4 : 1;
+    if (rest.length) {
+      restHtml = '<div class="ar-list">' + rest.map(function (p, j) {
+        var i = startRank - 1 + j;
+        return '<a class="ar-item" href="' + esc(S.profileUrl(p.short_id)) + '">' +
+          '<span class="ar-rank">' + (i + 1) + '</span>' +
+          '<img class="ar-av" alt="" src="' + esc(S.avatarUrl(p)) + '" loading="lazy">' +
+          '<span class="ar-nm"><b>' + esc(p.display_name) + '</b><small>@' + esc(p.handle) + ' · ' + esc(t('مستوى', 'Lv')) + ' ' + esc(p.level) + (p.wins ? ' · ⚔ ' + fmt(p.wins) : '') + '</small></span>' +
+          '<span class="ar-val">' + fmt(p.xp) + '<small>XP</small></span></a>';
+      }).join('') + '</div>';
+    }
+    var items = list.length ? podium + restHtml
       : '<p class="ar-muted" style="margin:0">' + esc(t('لا لاعبين على لوحة الأرينا بعد — كن الأول.', 'No arena players yet — be the first.')) + '</p>';
-    box.innerHTML = '<section class="ar-card"><div class="ar-row ar-sp"><h2 class="ar-h2" style="margin:0">' + esc(t('أفضل لاعبي الأرينا', 'Top arena players')) + '</h2>' +
+    box.innerHTML = '<section class="ar-panel"><div class="ar-row ar-sp"><h2 class="ar-h2" style="margin:0">' + esc(t('أفضل لاعبي الأرينا', 'Top arena players')) + '</h2>' +
       '<a class="ar-btn sm pri" href="' + (AR ? '/ar/play/c/' : '/play/c/') + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a></div>' +
       '<p class="ar-muted" style="margin:6px 0 10px">' + esc(t('ترتيب حسب نقاط الخبرة من اللعب والتحديات والتعليقات.', 'Ranked by XP from play, challenges and comments.')) + '</p>' +
       items + '</section>';

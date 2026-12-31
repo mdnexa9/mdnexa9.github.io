@@ -89,11 +89,7 @@
     var isMine = role === 'creator' || role === 'opponent';
     var oppName = ch.opponent ? ch.opponent.display_name : '';
     var hostName = ch.creator ? ch.creator.display_name : '';
-    var html = '<div class="ar-top"><a class="ar-brand" href="/"><i></i>MD Nexa</a><nav>' +
-      '<a href="' + arenaPath() + '">' + esc(t('كل التحديات', 'All challenges')) + '</a>' +
-      '<a href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
-      '<a href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
-      '<a href="' + (AR ? '/ar/play/p/' : '/play/p/') + '">' + esc(t('اللاعبون', 'Players')) + '</a></nav></div>';
+    var html = S.topBar('arena');
 
     var chTitle = ch.mode === 'series' ? t('الأفضل من 3 ألعاب', 'Best of 3 games') : ((ch.rounds && ch.rounds[0] && ch.rounds[0].title) || t('تحدي', 'Challenge'));
     try { document.title = chTitle + ' — ' + (ch.creator ? ch.creator.display_name : 'MD Nexa Arena') + (ch.opponent ? ' vs ' + ch.opponent.display_name : '') + ' — MD Nexa Arena'; } catch (e) {}
@@ -157,7 +153,9 @@
       html += '<p><a class="ar-btn" href="' + arenaPath() + '">' + esc(t('← كل التحديات', '← All challenges')) + '</a> ' +
         '<a class="ar-btn" href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('العب لعبة أخرى', 'Play another game')) + '</a></p>';
     }
+    html += S.foot();
     root.innerHTML = html;
+    if (S.paintTopAuth) S.paintTopAuth();
 
     // wire actions
     root.querySelectorAll('[data-act="copy-link"]').forEach(function (b) {
@@ -210,7 +208,7 @@
 
   function loadChallenge(code, doneFlag) {
     if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
-    root.innerHTML = '<div class="ar-state">' + esc(t('جارٍ تحميل التحدي…', 'Loading the challenge…')) + '</div>';
+    root.innerHTML = S.topBar('arena') + '<div class="ar-state">' + esc(t('جارٍ تحميل التحدي…', 'Loading the challenge…')) + '</div>';
     S.readyPromise().then(function () {
       return S.rpc('get_challenge', { p_code: code });
     }).then(function (ch) {
@@ -219,7 +217,7 @@
     }).catch(function (e) {
       var msg = (e && e.code === 'not_found') ? t('لم نجد هذا التحدي. ربما الرابط ناقص.', 'We could not find this challenge. The link may be incomplete.') :
         t('تعذّر تحميل التحدي الآن.', 'The challenge could not load right now.');
-      root.innerHTML = '<div class="ar-state bad">' + esc(msg) + '<br><br><a class="ar-btn" href="' + arenaPath() + '">' + esc(t('كل التحديات', 'All challenges')) + '</a></div>';
+      root.innerHTML = S.topBar('arena') + '<div class="ar-state bad">' + esc(msg) + '<br><br><a class="ar-btn" href="' + arenaPath() + '">' + esc(t('كل التحديات', 'All challenges')) + '</a></div>';
     });
   }
 
@@ -233,26 +231,31 @@
       }).join('');
     };
     var defs = games.slice(0, 3).map(function (g) { return g.slug; });
-    var html = '<div class="ar-top"><a class="ar-brand" href="/"><i></i>MD Nexa</a><nav>' +
-      '<a href="' + (AR ? '/ar/play/' : '/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
-      '<a href="' + (AR ? '/ar/play/leaderboard/' : '/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
-      '<a href="' + (AR ? '/ar/play/p/' : '/play/p/') + '">' + esc(t('اللاعبون', 'Players')) + '</a>' +
-      (p ? '<a href="' + esc(S.profileUrl(p.short_id)) + '">' + esc(t('ملفي', 'My profile')) + '</a>' : '') + '</nav></div>';
-    html += '<p class="ar-eyebrow">MD NEXA ARENA</p>';
-    html += '<h1 class="ar-h1">' + esc(t('تحدَّ صديقًا.', 'Challenge a friend.')) + ' <span>' + esc(t('ارفع اسمك.', 'Climb the arena.')) + '</span></h1>';
-    html += '<p class="ar-lead">' + esc(t('اختر لعبة أو ثلاثًا، سجّل نتيجتك أولًا، ثم أرسل رابطًا لصديق. من يسجّل نتيجة أعلى يأخذ النقاط والوسام. لا تحتاج أن يكون الطرفان متصلين في نفس اللحظة.',
-      'Pick one game or three, post your score first, then send a link to a friend. Highest score takes the points and the badge. You do not need to be online at the same time.')) + '</p>';
+    var html = S.topBar('arena');
+    html += '<section class="ar-hero"><p class="ar-eyebrow"><i></i>MD NEXA ARENA</p>' +
+      '<h1 class="ar-h1">' + esc(t('تحدَّ صديقًا.', 'Challenge a friend.')) + ' <span>' + esc(t('ارفع اسمك.', 'Climb the arena.')) + '</span></h1>' +
+      '<p class="ar-lead">' + esc(t('اختر لعبة أو ثلاثًا، سجّل نتيجتك أولًا، ثم أرسل رابطًا لصديق. من يسجّل نتيجة أعلى يأخذ النقاط والوسام. لا تحتاج أن يكون الطرفان متصلين في نفس اللحظة.',
+        'Pick one game or three, post your score first, then send a link to a friend. Highest score takes the points and the badge. You do not need to be online at the same time.')) + '</p>' +
+      '<div class="ar-tags"><span>' + esc(t('لعبة واحدة أو ثلاث', '1 game or best of 3')) + '</span><span>' + esc(t('الأعلى نتيجة يفوز', 'Highest score wins')) + '</span><span>' + esc(t('تلعب في وقتك', 'Play at your own time')) + '</span></div></section>';
 
     if (p) {
-      html += '<div class="ar-card"><div class="ar-row ar-sp"><div class="ar-row">' +
-        '<img class="ar-av" alt="" src="' + esc(S.avatarUrl(p)) + '">' +
-        '<div><b>' + esc(p.display_name) + '</b><div class="ar-muted"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · ' + esc(t('مستوى', 'Level')) + ' ' + p.level + ' · ' + fmt(p.xp) + ' XP</div></div></div>' +
-        '<div class="ar-row"><a class="ar-btn sm" href="' + esc(S.profileUrl(p.short_id)) + '">' + esc(t('ملفي العام', 'Public profile')) + '</a>' +
+      html += '<section class="ar-playerbar"><div class="ar-playerbar-main">' +
+        '<span class="ar-ring"><img class="ar-av lg" alt="" src="' + esc(S.avatarUrl(p)) + '"></span>' +
+        '<div class="ar-playerbar-id"><b>' + esc(p.display_name) + '</b>' +
+        '<span class="ar-muted"><bdi dir="ltr">@' + esc(p.handle) + '</bdi> · ' + esc(t('مستوى', 'Level')) + ' ' + p.level + ' · ' + fmt(p.xp) + ' XP</span></div></div>' +
+        '<div class="ar-playerbar-act">' +
         (me.registered ? '' : '<button type="button" class="ar-btn sm pri" data-act="upgrade">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button>') +
-        '</div></div></div>';
+        '<a class="ar-btn sm" href="' + esc(S.profileUrl(p.short_id)) + '">' + esc(t('ملفي العام', 'Public profile')) + '</a></div></div></section>';
     }
 
-    html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('تحدٍّ جديد', 'New challenge')) + '</h2>' +
+    html += '<section class="ar-steps" aria-label="' + esc(t('كيف يعمل', 'How it works')) + '">' +
+      '<div class="ar-step"><i>1</i><span>' + esc(t('اختر لعبة أو ثلاثًا', 'Pick 1 or 3 games')) + '</span></div>' +
+      '<div class="ar-step"><i>2</i><span>' + esc(t('العب وسجّل نتيجتك', 'Play and post your score')) + '</span></div>' +
+      '<div class="ar-step"><i>3</i><span>' + esc(t('أرسل الرابط لصديق', 'Send the link to a friend')) + '</span></div>' +
+      '<div class="ar-step"><i>4</i><span>' + esc(t('الأعلى نقاطًا يفوز', 'Highest score wins')) + '</span></div></section>';
+
+    html += '<section class="ar-panel" id="ar-create"><div class="ar-panel-head"><span class="ar-stepno">01</span><div><h2 class="ar-h2">' + esc(t('تحدٍّ جديد', 'New challenge')) + '</h2>' +
+      '<p class="ar-muted">' + esc(t('اختر اللعبة والمدة، ثم العب دورك أولًا.', 'Pick the game and the window, then play your turn first.')) + '</p></div></div>' +
       '<form id="ar-new" class="ar-form" novalidate>' +
       '<div class="ar-seg" role="group"><button type="button" data-mode="single" class="on">' + esc(t('لعبة واحدة', 'One game')) + '</button>' +
       '<button type="button" data-mode="series">' + esc(t('الأفضل من 3 ألعاب', 'Best of 3 games')) + '</button></div>' +
@@ -263,42 +266,63 @@
       '<label>' + esc(t('اللعبة 2', 'Game 2')) + '<select name="s2">' + options(defs[1]) + '</select></label>' +
       '<label>' + esc(t('اللعبة 3', 'Game 3')) + '<select name="s3">' + options(defs[2]) + '</select></label></div>' +
       '<label style="max-width:220px">' + esc(t('صلاحية التحدي', 'Expires in')) + '<select name="days"><option value="1">' + esc(t('يوم واحد', '1 day')) + '</option><option value="3">' + esc(t('3 أيام', '3 days')) + '</option><option value="7" selected>' + esc(t('7 أيام', '7 days')) + '</option></select></label>' +
-      '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أنشئ التحدي وابدأ بلعب دورك', 'Create it and play your side')) + '</button><span class="ar-form-msg"></span></div>' +
-      '</form></div>';
+      '<div class="ar-form-row"><button type="submit" class="ar-btn pri lg">' + esc(t('أنشئ التحدي وابدأ بلعب دورك', 'Create it and play your side')) + '</button><span class="ar-form-msg" role="status"></span></div>' +
+      '<p class="ar-muted" style="margin:0">' + esc(t('لكل لاعب 5 محاولات كحد أقصى في الجولة، وتُحفظ أفضل نتيجة. النتائج والأوسمة يحسبها الخادم.', 'Each player gets up to 5 attempts per round and the best one counts. The server calculates results and badges.')) + '</p>' +
+      '</form></section>';
 
-    html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('تحدياتي', 'My challenges')) + '</h2><div class="ar-list" id="ar-mine"></div></div>';
-    html += '<div class="ar-card"><h2 class="ar-h2" style="margin-top:0">' + esc(t('كيف يعمل؟', 'How it works')) + '</h2>' +
-      '<div class="ar-stat-grid">' +
-      '<div class="ar-stat"><b>1</b><small>' + esc(t('اختر لعبة أو ثلاثًا', 'Pick 1 or 3 games')) + '</small></div>' +
-      '<div class="ar-stat"><b>2</b><small>' + esc(t('العب وسجّل نتيجتك', 'Play and post your score')) + '</small></div>' +
-      '<div class="ar-stat"><b>3</b><small>' + esc(t('أرسل الرابط لصديق', 'Send the link to a friend')) + '</small></div>' +
-      '<div class="ar-stat"><b>4</b><small>' + esc(t('الأعلى نقاطًا يفوز', 'Highest score wins')) + '</small></div>' +
-      '</div><p class="ar-muted" style="margin-bottom:0">' + esc(t('لكل لاعب 5 محاولات كحد أقصى في الجولة، وتُحفظ أفضل نتيجة. النتائج والأوسمة يحسبها الخادم.', 'Each player gets up to 5 attempts per round and the best one counts. The server calculates results and badges.')) + '</p></div>';
+    var liveCount = (mine || []).filter(function (c) { return c.status === 'draft' || c.status === 'open' || c.status === 'active'; }).length;
+    var doneCount = (mine || []).filter(function (c) { return c.status === 'completed'; }).length;
+    html += '<section class="ar-panel" id="ar-mine-panel"><div class="ar-panel-head"><span class="ar-stepno">02</span><div><h2 class="ar-h2">' + esc(t('تحدياتي', 'My challenges')) + '</h2></div></div>' +
+      '<div class="ar-tabs" role="group" aria-label="' + esc(t('تصفية التحديات', 'Filter challenges')) + '">' +
+      '<button type="button" data-f="all" class="on">' + esc(t('الكل', 'All')) + ' <b>' + (mine || []).length + '</b></button>' +
+      '<button type="button" data-f="live">' + esc(t('نشطة', 'Active')) + ' <b>' + liveCount + '</b></button>' +
+      '<button type="button" data-f="done">' + esc(t('مكتملة', 'Completed')) + ' <b>' + doneCount + '</b></button></div>' +
+      '<div class="ar-list" id="ar-mine"></div></section>';
+    html += S.foot();
     root.innerHTML = html;
+    if (S.paintTopAuth) S.paintTopAuth();
 
-    // my challenges list
+    // my challenges list with filter tabs
     var listEl = D.getElementById('ar-mine');
-    if (!mine || !mine.length) {
-      listEl.innerHTML = '<p class="ar-muted" style="margin:0">' + esc(t('لا تحديات بعد. أنشئ أول تحدٍّ من الأعلى.', 'No challenges yet. Create your first one above.')) + '</p>';
-    } else {
-      listEl.innerHTML = mine.map(function (c) {
+    var allMine = mine || [];
+    function paintMine(f) {
+      var rows = allMine.filter(function (c) {
+        if (f === 'live') return c.status === 'draft' || c.status === 'open' || c.status === 'active';
+        if (f === 'done') return c.status === 'completed';
+        return true;
+      });
+      if (!rows.length) {
+        listEl.innerHTML = '<p class="ar-muted" style="margin:0">' + esc(allMine.length
+          ? t('لا تحديات في هذه القائمة.', 'No challenges in this list.')
+          : t('لا تحديات بعد. أنشئ أول تحدٍّ من الأعلى.', 'No challenges yet. Create your first one above.')) + '</p>';
+        return;
+      }
+      listEl.innerHTML = rows.map(function (c) {
         var other = c.opponent;
         var title = (c.games || []).map(function (g) { return g.title; }).join(' · ') || c.mode;
-        var res = '';
+        var res;
         if (c.status === 'completed') {
           var outcome = c.winner === 'draw' ? 'draw' : (c.winner === c.role ? 'win' : 'loss');
-          res = outcome === 'draw' ? '<span class="ar-tag-draw">' + esc(t('تعادل', 'Draw')) + '</span>' :
-            outcome === 'win' ? '<span class="ar-tag-win">' + esc(t('فوز', 'Win')) + '</span>' : '<span class="ar-tag-loss">' + esc(t('خسارة', 'Loss')) + '</span>';
+          res = '<i class="ar-res ' + outcome + '">' + esc(outcome === 'draw' ? t('تعادل', 'Draw') : outcome === 'win' ? t('فوز', 'Win') : t('خسارة', 'Loss')) + '</i>';
         } else {
-          res = '<span class="ar-muted">' + esc(c.status === 'draft' ? t('بانتظارك', 'Your turn') : c.status === 'open' ? t('بانتظار خصم', 'Waiting') : c.status === 'active' ? t('جارٍ', 'Live') : c.status === 'expired' ? t('منتهي', 'Expired') : t('ملغى', 'Cancelled')) + '</span>';
+          var stt = c.status === 'draft' ? ['wait', t('بانتظارك', 'Your turn')] : c.status === 'open' ? ['wait', t('بانتظار خصم', 'Waiting')] :
+            c.status === 'active' ? ['wait', t('جارٍ', 'Live')] : ['off', c.status === 'expired' ? t('منتهي', 'Expired') : t('ملغى', 'Cancelled')];
+          res = '<i class="ar-res ' + stt[0] + '">' + esc(stt[1]) + '</i>';
         }
         var pts = c.status === 'completed' ? fmt(c.points || 0) + ' – ' + fmt(c.their_points || 0) : '';
         return '<a class="ar-item" href="' + arenaPath() + '?c=' + encodeURIComponent(c.code) + '">' +
-          '<span class="ar-av" style="display:grid;place-items:center;font-size:16px;color:#8b96b4">⚔</span>' +
-          '<span class="ar-nm"><b>' + esc(title) + '</b><small>' + esc((other ? t('مع ', 'vs ') + other.display_name : t('بانتظار خصم', 'Open link')) + ' · ' + S.dateStr(c.created_at)) + '</small></span>' +
+          '<span class="ar-item-ic" aria-hidden="true">⚔</span>' +
+          '<span class="ar-nm"><b>' + esc(title) + '</b><small>' + esc((other ? t('مع ', 'vs ') + other.display_name : t('رابط مفتوح', 'Open link')) + ' · ' + S.dateStr(c.created_at)) + '</small></span>' +
           '<span class="ar-val">' + res + (pts ? '<small>' + pts + '</small>' : '') + '</span></a>';
       }).join('');
     }
+    paintMine('all');
+    root.querySelectorAll('#ar-mine-panel .ar-tabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('#ar-mine-panel .ar-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        paintMine(b.getAttribute('data-f') || 'all');
+      });
+    });
 
     // wire hub
     var form = D.getElementById('ar-new');
@@ -338,7 +362,7 @@
   }
 
   function loadHub() {
-    root.innerHTML = '<div class="ar-top"><a class="ar-brand" href="/"><i></i>MD Nexa</a></div><div class="ar-state">' + esc(t('جارٍ تحميل الأرينا…', 'Loading the arena…')) + '</div>';
+    root.innerHTML = (S.topBar ? S.topBar('arena') : '') + '<div class="ar-state">' + esc(t('جارٍ تحميل الأرينا…', 'Loading the arena…')) + '</div>';
     S.readyPromise().then(function () {
       return Promise.all([
         fetch('/play/games.json').then(function (r) { return r.json(); }),
@@ -347,7 +371,7 @@
     }).then(function (res) {
       hubHtml(res[0] || [], (res[1] && res[1].challenges) || []);
     }).catch(function () {
-      root.innerHTML = '<div class="ar-state bad">' + esc(t('تعذّر تحميل الأرينا الآن.', 'The arena could not load right now.')) + '</div>';
+      root.innerHTML = (S.topBar ? S.topBar('arena') : '') + '<div class="ar-state bad">' + esc(t('تعذّر تحميل الأرينا الآن.', 'The arena could not load right now.')) + '</div>';
     });
   }
 
