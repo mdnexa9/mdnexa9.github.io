@@ -80,6 +80,9 @@
   }
   function avatarUrl(profile) {
     if (!profile) return '';
+    /* Uploaded picture (Storage) wins over presets and the initial. */
+    var up = String(profile.avatar_url || '');
+    if (/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(up)) return up;
     var id = profile.avatar_id || '';
     if (W.MDNAvatar && W.MDNAvatar.presets) {
       for (var i = 0; i < W.MDNAvatar.presets.length; i++) {
@@ -120,7 +123,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=10';
+      l.href = '/play/social/social.css?v=11';
       (D.head || D.documentElement).appendChild(l);
     }
   }
@@ -137,6 +140,7 @@
       if (d && typeof d === 'object' && d.ok === false) {
         var e2 = new Error(d.error || 'error');
         e2.code = d.error || 'error';
+        e2.data = d;
         throw e2;
       }
       return d;
@@ -170,7 +174,7 @@
       return (list || []).map(function (p) {
         return {
           short_id: p.short_id || '', handle: p.handle || '', display_name: p.display_name || 'Player',
-          avatar_id: p.avatar_id || '', level: Number(p.level) || 1,
+          avatar_id: p.avatar_id || '', avatar_url: p.avatar_url || '', level: Number(p.level) || 1,
           total: Number(p.total) || 0, best: Number(p.best) || 0, games: Number(p.games) || 0,
           best_slug: p.best_slug || '', best_title: p.best_title || '', last: p.last || null,
           name: p.display_name || 'Player'
@@ -269,6 +273,72 @@
         toast(t('نُقل تقدّمك المحلي إلى حسابك ✓', 'Your local progress moved to your account ✓'));
         refreshMe();
       }
+    }).catch(function () {});
+  }
+
+  /* ---------------------------------------------------------- uploaded picture */
+  /* A chosen photo is cut to a 256x256 square JPEG in the browser, uploaded to
+     the public `avatars` bucket under the player's own id, and saved on the
+     profile. Every device and every card reads it from the profile. */
+  function resizeImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\/(jpeg|png|webp)$/.test(String(file && file.type || ''))) { reject(new Error('type')); return; }
+      var url = '';
+      try { url = URL.createObjectURL(file); } catch (e) { reject(e); return; }
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var S = 256, c = D.createElement('canvas');
+          c.width = S; c.height = S;
+          var ctx = c.getContext('2d');
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var side = Math.min(w, h) || 1;
+          ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
+          try { URL.revokeObjectURL(url); } catch (e) {}
+          c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('encode')); }, 'image/jpeg', 0.85);
+        } catch (e) { try { URL.revokeObjectURL(url); } catch (e2) {} reject(e); }
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('read')); };
+      img.src = url;
+    });
+  }
+  function uploadAvatarBlob(blob, uid) {
+    var path = uid + '/pic-' + Date.now() + '.jpg';
+    if (!sb || !sb.storage) return Promise.reject(new Error('storage'));
+    return sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '3600', upsert: false })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        return CFG.url + '/storage/v1/object/public/avatars/' + path;
+      });
+  }
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl || '').split(',');
+    var mime = (parts[0] || '').match(/^data:(image\/(?:png|jpe?g|webp));base64$/i);
+    if (!mime || !parts[1]) return null;
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime[1].toLowerCase() });
+  }
+  var localAvTried = false;
+  /* A picture chosen in an older version lived only in this browser
+     (localStorage mdn:avatar). Move it to the account once. */
+  function maybeSyncLocalAvatar() {
+    if (localAvTried || !state.me || !state.me.profile) return;
+    if (state.me.profile.avatar_url) { localAvTried = true; return; }
+    var av = '';
+    try { av = String(localStorage.getItem('mdn:avatar') || ''); } catch (e) { return; }
+    if (!/^data:image\/(png|jpe?g|webp);base64,/.test(av)) { localAvTried = true; return; }
+    localAvTried = true;
+    var blob = dataUrlToBlob(av);
+    if (!blob || av.length > 600000) return;
+    resizeImage(blob).then(function (b) {
+      return uploadAvatarBlob(b, state.me.profile.id);
+    }).then(function (url) {
+      return rpc('update_profile', { p_avatar_url: url });
+    }).then(function (d) {
+      state.me = d;
+      dispatch('mdn:me', d);
     }).catch(function () {});
   }
 
@@ -385,7 +455,7 @@
       wrap.innerHTML = '<h2>' + esc(t('أكّد بريدك برمز من 6 أرقام', 'Confirm your email with a 6-digit code')) + '</h2>' +
         '<p class="ar-msg-line">' + esc(t('أرسلنا رمزًا من 6 أرقام إلى', 'We sent a 6-digit code to')) + ' <b dir="ltr">' + esc(meta.email) + '</b>. ' +
           esc(t('اكتبه هنا وليصبح حسابك جاهزًا فورًا — من دون مغادرة الصفحة.', 'Type it here and your account is ready at once — without leaving the page.')) + '</p>' +
-        '<p class="ar-msg-line" style="margin-top:-4px">' + esc(t('وإن كان في الرسالة رابط فيمكنك الضغط عليه أيضًا. لم يصل الرمز؟ راجع الرسائل غير المرغوبة.', 'If the email also has a link, you can tap it. No code? Check the spam folder.')) + '</p>' +
+        '<p class="ar-msg-line" style="margin-top:-4px">' + esc(t('لا تغادر الصفحة. قد تصلك أيضًا رسالة أخرى فيها رابط تأكيد — يمكنك استخدام أي منهما. لم يصل الرمز؟ راجع الرسائل غير المرغوبة.', 'Stay on this page. A second email with a confirmation link may also arrive — either one works. No code? Check the spam folder.')) + '</p>' +
         '<form class="ar-form" data-form="code" novalidate>' +
         '<label>' + esc(t('الرمز المكوّن من 6 أرقام', 'The 6-digit code')) + '<input type="text" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="••••••" aria-label="' + esc(t('رمز التأكيد', 'Confirmation code')) + '" style="letter-spacing:.34em;text-align:center;font-size:22px;font-weight:750;direction:ltr"></label>' +
         '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أكّد الحساب', 'Confirm account')) + '</button>' +
@@ -406,37 +476,107 @@
         left -= 1;
         setTimeout(tick, 1000);
       }
-      tick();
       var bk = nf.querySelector('[data-act=back]');
       if (bk) bk.addEventListener('click', function () { openAuth('register', onDone); });
+      /* The Arena mails its own 6-digit code (Resend) and confirms the address
+         when it is typed here. */
+      function codeErr(code) {
+        var map = {
+          wait: t('أرسلنا رمزًا قبل قليل. انتظر ثوانٍ ثم أعد المحاولة.', 'We sent a code a moment ago. Wait a few seconds and try again.'),
+          rate_limit: t('طلبت رموزًا كثيرة. حاول بعد قليل.', 'Too many codes just now. Try again later.'),
+          mail: t('تعذّر إرسال البريد الآن. جرّب مرة أخرى بعد قليل.', 'The email could not be sent right now. Try again shortly.'),
+          bad_code: t('الرمز غير صحيح. راجع البريد وحاول مرة أخرى.', 'That code is wrong. Check the email and try again.'),
+          expired: t('انتهت صلاحية الرمز. أرسل رمزًا جديدًا.', 'That code has expired. Send a new code.'),
+          too_many: t('محاولات كثيرة خاطئة. أرسل رمزًا جديدًا.', 'Too many wrong tries. Send a new code.'),
+          no_code: t('لا يوجد رمز فعّال. أرسل رمزًا جديدًا.', 'No active code. Send a new code.'),
+          code: t('اكتب الرمز المكوّن من 6 أرقام.', 'Enter the 6-digit code.'),
+          auth: t('انتهت الجلسة. أعد تحميل الصفحة وحاول مرة أخرى.', 'Your session ended. Reload the page and try again.')
+        };
+        return map[code] || t('تعذّر التحقق من الرمز. حاول مرة أخرى.', 'The code could not be checked. Try again.');
+      }
+      function sendCode(first) {
+        if (rs) { rs.disabled = true; rs.textContent = t('جارٍ الإرسال…', 'Sending…'); }
+        return ensureSession().then(function () {
+          return rpc('request_email_code', {});
+        }).then(function (d) {
+          if (d && d.ok === false) {
+            var code = d.error || '';
+            if (code === 'already') {
+              toast(t('بريدك مؤكَّد بالفعل ✓', 'Your email is already confirmed ✓'));
+              finishAuth();
+              return;
+            }
+            if (code === 'wait') left = Math.max(5, Number(d.wait) || 30);
+            else left = 20;
+            showMsg(codeErr(code), true);
+            tick();
+            return;
+          }
+          showMsg(first ? t('أرسلنا الرمز إلى بريدك — قد يتأخر ثوانٍ.', 'The code is on its way — it may take a few seconds.')
+                        : t('أرسلنا رمزًا جديدًا إلى بريدك.', 'A new code is on its way to your email.'), false);
+          left = 45;
+          tick();
+        }, function (err) {
+          var code = (err && (err.code || err.message)) || '';
+          if (code === 'already') {
+            toast(t('بريدك مؤكَّد بالفعل ✓', 'Your email is already confirmed ✓'));
+            finishAuth();
+            return;
+          }
+          left = code === 'wait' ? Math.max(5, Number(err && err.data && err.data.wait) || 30) : 20;
+          showMsg(codeErr(code), true);
+          tick();
+        });
+      }
+      tick();
+      setTimeout(function () { sendCode(true); }, 10);
       if (rs) rs.addEventListener('click', function () {
         if (left > 0) return;
-        rs.disabled = true; rs.textContent = t('جارٍ الإرسال…', 'Sending…');
-        var rp = meta.type === 'email_change'
-          ? sb.auth.resend({ type: 'email_change', email: meta.email })
-          : sb.auth.resend({ type: 'signup', email: meta.email, options: { emailRedirectTo: meta.redirect } });
-        rp.then(function (r) {
-          if (r.error) { showMsg(errText(r.error.code || r.error.message), true); left = 5; tick(); return; }
-          showMsg(t('أرسلنا رمزًا جديدًا إلى بريدك.', 'A new code is on its way to your email.'), false);
-          left = 45; tick();
-        }, function (err) { showMsg(errText(err && (err.code || err.message) || String(err)), true); left = 5; tick(); });
+        sendCode(false);
       });
       nf.addEventListener('submit', function (e) {
         e.preventDefault();
         var token = String(new FormData(nf).get('token') || '').replace(/\D/g, '');
         var sb2 = nf.querySelector('button[type=submit]');
         function b2(on) { if (sb2) { sb2.disabled = on; sb2.classList.toggle('busy', on); } }
-        if (token.length !== 6) { showMsg(t('اكتب الرمز المكوّن من 6 أرقام.', 'Enter the 6-digit code.'), true); return; }
+        if (token.length !== 6) { showMsg(codeErr('code'), true); return; }
         b2(true);
-        sb.auth.verifyOtp({ email: meta.email, token: token, type: meta.type }).then(function (r) {
-          if (r.error) { b2(false); showMsg(errText(r.error.code || r.error.message), true); return; }
+        rpc('verify_email_code', { p_code: token }).then(function (d) {
+          if (!d || !d.ok) {
+            b2(false);
+            var code = (d && d.error) || '';
+            showMsg(codeErr(code), true);
+            if (code === 'expired' || code === 'too_many' || code === 'no_code') { if (rs) { left = 0; tick(); } }
+            return;
+          }
           var finish = function () {
             toast(t('تم تأكيد بريدك وحسابك جاهز ✓', 'Email confirmed and your account is ready ✓'));
-            finishAuth();
+            /* Refresh the session so the client sees the confirmed account,
+               then land on the Arena account page. */
+            var go = function () {
+              if (meta.registeredEmail) location.href = meta.redirect;
+              else finishAuth();
+            };
+            try {
+              sb.auth.refreshSession().then(function () {
+                if (meta.name && meta.isAnon) rpc('update_profile', { p_display_name: meta.name }).then(go, go);
+                else go();
+              }, function () {
+                if (meta.name && meta.isAnon) rpc('update_profile', { p_display_name: meta.name }).then(go, go);
+                else go();
+              });
+            } catch (e2) {
+              if (meta.name && meta.isAnon) rpc('update_profile', { p_display_name: meta.name }).then(go, go);
+              else go();
+            }
           };
-          if (meta.name && meta.isAnon) rpc('update_profile', { p_display_name: meta.name }).then(finish, finish);
-          else finish();
-        }, function (err) { b2(false); showMsg(errText(err && (err.code || err.message) || String(err)), true); });
+          finish();
+        }, function (err) {
+          b2(false);
+          var code = (err && (err.code || err.message)) || '';
+          showMsg(codeErr(code), true);
+          if (code === 'expired' || code === 'too_many' || code === 'no_code') { if (rs) { left = 0; tick(); } }
+        });
       });
     }
     var form = box.querySelector('form');
@@ -478,7 +618,7 @@
           var pending = isAnon ? !!(u && u.new_email) : !(r.data && r.data.session);
           if (pending) {
             busy(false);
-            showCode({ email: email, name: dn, isAnon: !!isAnon, type: isAnon ? 'email_change' : 'email', redirect: redirect });
+            showCode({ email: email, name: dn, isAnon: !!isAnon, type: isAnon ? 'email_change' : 'email', redirect: redirect, registeredEmail: !isAnon });
             return;
           }
           var finish = function () {
@@ -559,8 +699,14 @@
         '<div class="ar-avpick"><span>' + esc(t('الصورة', 'Picture')) + '</span>' +
           AVATARS.map(function (id) {
             var url = id ? avatarUrl({ avatar_id: id, display_name: p.display_name }) : avatarUrl({ avatar_id: '', display_name: p.display_name });
-            return '<button type="button" data-av="' + esc(id) + '" class="' + (p.avatar_id === id ? 'on' : '') + '" aria-label="' + esc(id || t('تلقائية', 'Auto')) + '"><img src="' + esc(url) + '" alt=""></button>';
+            return '<button type="button" data-av="' + esc(id) + '" class="' + (!p.avatar_url && p.avatar_id === id ? 'on' : '') + '" aria-label="' + esc(id || t('تلقائية', 'Auto')) + '"><img src="' + esc(url) + '" alt=""></button>';
           }).join('') + '</div>' +
+        '<div class="ar-avup">' +
+          '<label class="ar-btn sm ar-avup-btn">📷 ' + esc(p.avatar_url ? t('غيّر صورتك', 'Change your photo') : t('ارفع صورتك', 'Upload your photo')) +
+            '<input type="file" accept="image/jpeg,image/png,image/webp" id="ar-av-file" hidden></label>' +
+          (p.avatar_url ? '<button type="button" class="ar-link" data-act="av-remove">' + esc(t('إزالة الصورة', 'Remove photo')) + '</button>' : '') +
+          '<span class="ar-muted">' + esc(t('JPG أو PNG. نُقصّها مربعة ونعرضها على كل أجهزتك وبطاقتك العامة.', 'JPG or PNG. We crop it square and show it on every device and on your public card.')) + '</span>' +
+        '</div>' +
         '<label class="ar-check"><input type="checkbox" name="is_public"' + (p.is_public ? ' checked' : '') + '> ' + esc(t('ملفي عام يراه الآخرون', 'My profile is public')) + '</label>' +
         '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('احفظ التغييرات', 'Save changes')) + '</button><span class="ar-form-msg" role="status"></span></div>' +
       '</form>' +
@@ -573,6 +719,42 @@
       b.addEventListener('click', function () {
         chosen = b.getAttribute('data-av');
         root.querySelectorAll('[data-av]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+    });
+    var fIn = root.querySelector('#ar-av-file');
+    if (fIn) fIn.addEventListener('change', function () {
+      var f = fIn.files && fIn.files[0];
+      if (!f) return;
+      if (!state.me || !state.me.profile) { toast(t('انتظر لحظة ثم أعد المحاولة.', 'Wait a moment and try again.'), true); return; }
+      if (f.size > 12 * 1024 * 1024) { toast(t('الصورة كبيرة جدًا (الحد 12 ميغابايت).', 'That image is too big (12 MB max).'), true); return; }
+      toast(t('جارٍ رفع الصورة…', 'Uploading your picture…'));
+      resizeImage(f).then(function (blob) {
+        return uploadAvatarBlob(blob, state.me.profile.id);
+      }).then(function (url) {
+        return rpc('update_profile', { p_avatar_url: url });
+      }).then(function (d) {
+        state.me = d;
+        dispatch('mdn:me', d);
+        toast(t('حُفظت صورتك ✓', 'Your picture is saved ✓'));
+        renderAccountPanel(root);
+      }).catch(function (err) {
+        var code = (err && (err.code || err.message)) || '';
+        toast(code === 'type' || code === 'read' ? t('اختر صورة JPG أو PNG.', 'Pick a JPG or PNG image.')
+          : t('تعذّر رفع الصورة. حاول مرة أخرى.', 'Could not upload the picture. Try again.'), true);
+        try { fIn.value = ''; } catch (e) {}
+      });
+    });
+    var avRm = root.querySelector('[data-act="av-remove"]');
+    if (avRm) avRm.addEventListener('click', function () {
+      avRm.disabled = true;
+      rpc('update_profile', { p_avatar_url: '' }).then(function (d) {
+        state.me = d;
+        dispatch('mdn:me', d);
+        toast(t('أُزيلت الصورة.', 'Picture removed.'));
+        renderAccountPanel(root);
+      }).catch(function () {
+        avRm.disabled = false;
+        toast(t('تعذّر الحذف. حاول مرة أخرى.', 'Could not remove it. Try again.'), true);
       });
     });
     var cp = root.querySelector('[data-act="copy-profile"]');
@@ -997,6 +1179,7 @@
       return refreshMe();
     }).then(function () {
       maybeImportLegacy();
+      maybeSyncLocalAvatar();
       if (state.me && state.me.registered) {
         return rpc('notifications_list', { p_limit: 1 }).then(function (d) {
           state.unread = (d && d.unread) || 0;
@@ -1182,7 +1365,7 @@
             if (evt === 'SIGNED_OUT') { sessionPromise = null; state.session = null; state.me = null; }
             if (evt === 'SIGNED_IN' || evt === 'USER_UPDATED' || evt === 'TOKEN_REFRESHED') {
               setTimeout(function () {
-                if (sessionPromise) refreshMe().then(maybeImportLegacy).catch(function () {});
+                if (sessionPromise) refreshMe().then(maybeImportLegacy).then(maybeSyncLocalAvatar).catch(function () {});
               }, 0);
             }
           });
