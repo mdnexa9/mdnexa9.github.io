@@ -120,7 +120,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=8';
+      l.href = '/play/social/social.css?v=9';
       (D.head || D.documentElement).appendChild(l);
     }
   }
@@ -728,8 +728,13 @@
 
   /* --------------------------------------------------------------- nav link */
   function injectNav() {
-    var sel = AR ? 'a[href="/ar/play/leaderboard/"]' : 'a[href="/play/leaderboard/"]';
-    var links = D.querySelectorAll(sel);
+    /* Arena-shell pages already carry the full nav, and game landing pages
+       have their own small breadcrumb. Only the legacy top bar (the arcade
+       hub) gets the extra links — and only links inside a <nav>, never
+       leaderboard links in the page content (weekly board cards). */
+    if (D.querySelector('.ar-top') || /^\/(?:ar\/)?play\/[a-z0-9-]+\/$/.test(location.pathname)) return;
+    var lb = (AR ? '/ar' : '') + '/play/leaderboard/';
+    var links = D.querySelectorAll('nav a[href="' + lb + '"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (!a.parentNode || a.parentNode.querySelector('.ar-nav-link')) continue;
@@ -772,39 +777,40 @@
     if (!anchor || !anchor.parentNode) return;
     var me = state.me || {};
     var p = me.profile || null;
-    var html = '<section class="ar-hub-strip" id="ar-hub-strip"><div class="ar-hub-copy">' +
-      '<p class="ar-eyebrow">MD NEXA ARENA</p>' +
-      '<b>' + esc(t('تحدَّ صديقًا وارفع مستواك.', 'Challenge a friend. Level up your account.')) + '</b>' +
-      '<p class="ar-muted">' + esc(t('أرسل تحديًا برابط، اجمع النقاط والأوسمة، وتابع موقعك بين لاعبي الأركيد.', 'Send a challenge by link, collect XP and badges, and see where you stand among arcade players.')) + '</p>' +
-      (p && !me.registered ? '<p class="ar-muted ar-hub-guest">' + esc(t('تلعب الآن كضيف. أنشئ حسابًا دائمًا (13 عامًا أو أكثر) لتحفظ اسمك وتقدّمك وتشارك في التحديات.', 'You play now as a guest. Create a permanent account (13+) to keep your name and progress, and join challenges.')) + '</p>' : '') +
-      '</div><div class="ar-hub-actions">' +
-      '<a class="ar-btn pri" href="' + arenaPath() + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a>' +
-      (p && me.registered ? '<a class="ar-btn" href="' + esc(profileUrl(p.short_id)) + '">' + esc(t('ملفي', 'My profile')) + '</a>' : '') +
-      (p && !me.registered ? '<button type="button" class="ar-btn" data-act="hub-register">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button>' : '') +
-      '<a class="ar-btn" href="' + (AR ? '/ar' : '') + '/play/p/">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</a>' +
-      '</div></section>';
+    /* Slim community banner: who you are + one clear next step. It sits after
+       the weekly board and before the games list, so games stay first. */
+    var copy = p
+      ? '<a class="ar-hub-who" href="' + (AR ? '/ar' : '') + '/play/me/" title="' + esc(t('حسابي', 'My account')) + '"><span class="ar-ring"><img class="ar-av" alt="" src="' + esc(avatarUrl(p)) + '"></span>' +
+        '<span class="ar-hub-copy"><span class="ar-eyebrow">MD NEXA ARENA</span>' +
+        '<b>' + esc(p.display_name) + (me.registered ? '' : ' · ' + esc(t('ضيف', 'Guest'))) + '</b>' +
+        '<span class="ar-muted">' + esc(t('المستوى ', 'Level ')) + p.level + ' · ' + fmt(p.xp) + ' XP' +
+        (me.registered ? '' : ' — ' + esc(t('أنشئ حسابًا دائمًا (13+) لتحفظ تقدّمك وتشارك في التحديات.', 'create a permanent account (13+) to keep progress and join challenges.'))) + '</span></span></a>'
+      : '<div class="ar-hub-who"><div class="ar-hub-copy"><p class="ar-eyebrow">MD NEXA ARENA</p>' +
+        '<b>' + esc(t('تحدَّ صديقًا وارفع مستواك.', 'Challenge a friend. Level up your account.')) + '</b>' +
+        '<p class="ar-muted">' + esc(t('أرسل تحديًا برابط، واجمع النقاط والأوسمة.', 'Send a challenge by link, and collect XP and badges.')) + '</p></div></div>';
+    var actions = (p && me.registered
+      ? '<a class="ar-btn pri" href="' + arenaPath() + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a>' +
+        '<a class="ar-btn" href="' + esc(profileUrl(p.short_id)) + '">' + esc(t('ملفي', 'My profile')) + '</a>'
+      : (p
+        ? '<button type="button" class="ar-btn pri" data-act="hub-register">' + esc(t('أنشئ حسابًا دائمًا', 'Create a permanent account')) + '</button>'
+        : '<a class="ar-btn pri" href="' + arenaPath() + '">' + esc(t('⚔ ابدأ تحديًا', '⚔ Start a challenge')) + '</a>')) +
+      '<a class="ar-btn" href="' + (AR ? '/ar' : '') + '/play/p/">' + esc(t('ابحث عن لاعب', 'Find a player')) + '</a>';
+    var html = '<section class="ar-hub-strip" id="ar-hub-strip">' + copy + '<div class="ar-hub-actions">' + actions + '</div></section>';
     var wrap = D.createElement('div');
     wrap.innerHTML = html;
     var el = wrap.firstChild;
-    anchor.parentNode.insertBefore(el, anchor);
+    var tools = D.querySelector('.tools');
+    if (tools && tools.parentNode) tools.parentNode.insertBefore(el, tools);
+    else anchor.parentNode.insertBefore(el, anchor.nextSibling);
     var btn = el.querySelector('[data-act="hub-register"]');
     if (btn) btn.addEventListener('click', function () { openAuth('register'); });
   }
-  /* The arcade has an older local player button (#mdn-fab, arcade-plus.js) that
-     shows a local name. For a signed-in arena account, show the real name,
-     level and XP there instead. */
+  /* The arcade's legacy local-player pill (#mdn-fab, arcade-plus.js) is a
+     second identity that overlaps content on phones. The Arena identity
+     (hub strip, account chip) replaces it, so remove it when the arena is on. */
   function syncFab() {
     var fab = D.getElementById('mdn-fab');
-    if (!fab || !state.me || !state.me.registered || !state.me.profile) return;
-    var p = state.me.profile;
-    var txt = fab.querySelector('[data-fab-txt]');
-    if (!txt) return;
-    txt.textContent = '';
-    txt.appendChild(D.createTextNode(p.display_name));
-    var small = D.createElement('small');
-    small.textContent = t('المستوى ', 'Level ') + p.level + ' · ' + fmt(p.xp) + ' XP';
-    txt.appendChild(small);
-    fab.setAttribute('aria-label', p.display_name);
+    if (fab && fab.parentNode) fab.parentNode.removeChild(fab);
   }
   function injectHubCardStats() {
     if (!isHubPage()) return;
@@ -1004,9 +1010,23 @@
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', harmonizeRating);
-  else harmonizeRating();
-  W.addEventListener('load', harmonizeRating);
+  /* Landing pages used to end with the reviews panel, after scores, FAQ,
+     related links and more games. Move it right under the "Rate this game"
+     card so the comments are easy to find and the chat stays active. */
+  function moveReviews() {
+    if (!/^\/(?:ar\/)?play\/[a-z0-9-]+\/$/.test(location.pathname)) return;
+    var rev = D.getElementById('reviews');
+    if (!rev) return;
+    var rate = D.querySelector('[data-rate]');
+    var card = rate && rate.closest ? rate.closest('.card') : null;
+    if (card && card.parentNode && rev.previousElementSibling !== card) {
+      card.parentNode.insertBefore(rev, card.nextSibling);
+    }
+  }
+  function initLanding() { moveReviews(); harmonizeRating(); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', initLanding);
+  else initLanding();
+  W.addEventListener('load', initLanding);
 
   function start() {
     readyPromise = new Promise(function (resolve) { readyDone = resolve; });

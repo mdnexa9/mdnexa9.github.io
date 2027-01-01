@@ -21,7 +21,7 @@
     level: 'المستوى', points: 'نقطة', streak: 'سلسلة الأيام', streakUnit: 'يوم', coins: 'عملة',
     games: 'ألعاب لعبتها', rounds: 'جولة', badges: 'الأوسمة', favs: 'المفضلة', best: 'أفضل نتيجة',
     profile: 'ملفي', daily: 'تحدّي اليوم', arcade: 'كل الألعاب', back: 'العودة للأركيد',
-    statsTitle: 'إحصاءاتك', badgesTitle: 'الأوسمة والإنجازات', badgesHint: 'اضغط على أي وسام مفتوح لتصنع بطاقة مشاركة.',
+    statsTitle: 'إحصاءاتك', deviceTitle: 'تقدّمك على هذا الجهاز', deviceLevel: 'مستوى الجهاز', badgesTitle: 'الأوسمة والإنجازات', badgesHint: 'اضغط على أي وسام مفتوح لتصنع بطاقة مشاركة.',
     continueTitle: 'تابع اللعب', favTitle: 'قائمتي', scoresTitle: 'أفضل نتائجك', scoresEmpty: 'العب أي لعبة وسجّل نتيجة لتظهر هنا.',
     questsTitle: 'المهام والمتجر', syncTitle: 'نقل التقدم بين الأجهزة', syncHint: 'انسخ رمز النقل من جهاز، والصقه في جهاز آخر لتنقل النقاط والعملات والأوسمة والمفضلة. اختياري تمامًا ولا يحتاج حسابًا.',
     exportCode: 'أنشئ رمز النقل', importCode: 'طبّق الرمز', copyCode: 'انسخ الرمز', exported: 'جاهز — انسخ الرمز وضعه في جهازك الآخر.', copied: 'نُسخ الرمز ✓',
@@ -46,7 +46,7 @@
     level: 'Level', points: 'points', streak: 'Day streak', streakUnit: 'days', coins: 'coins',
     games: 'Games played', rounds: 'Rounds', badges: 'Badges', favs: 'Favourites', best: 'Best',
     profile: 'My profile', daily: 'Daily challenge', arcade: 'All games', back: 'Back to the arcade',
-    statsTitle: 'Your stats', badgesTitle: 'Badges and achievements', badgesHint: 'Tap any unlocked badge to make a share card.',
+    statsTitle: 'Your stats', deviceTitle: 'Progress on this device', deviceLevel: 'Device level', badgesTitle: 'Badges and achievements', badgesHint: 'Tap any unlocked badge to make a share card.',
     continueTitle: 'Continue playing', favTitle: 'My list', scoresTitle: 'Your best scores', scoresEmpty: 'Play any game and set a score to see it here.',
     questsTitle: 'Quests and shop', syncTitle: 'Move progress between devices', syncHint: 'Copy a transfer code on one device and paste it on another to move points, coins, badges and favourites. Optional, no account needed.',
     exportCode: 'Make a transfer code', importCode: 'Apply the code', copyCode: 'Copy code', exported: 'Ready — copy the code to your other device.', copied: 'Code copied ✓',
@@ -192,9 +192,9 @@
       '<p class="mdn-note" id="pf-avnote"></p></section>';
 
     h += '<div class="mdn-grid2">';
-    h += '<section class="mdn-card"><h2>' + S.statsTitle + '</h2><div class="mdn-stat-grid">' +
+    h += '<section class="mdn-card"><h2>' + S.deviceTitle + '</h2><div class="mdn-stat-grid">' +
       '<div class="mdn-stat"><b>' + fmt(total) + '</b><small>' + S.points + '</small></div>' +
-      '<div class="mdn-stat"><b>' + fmt(level) + '</b><small>' + S.level + '</small></div>' +
+      '<div class="mdn-stat"><b>' + fmt(level) + '</b><small>' + S.deviceLevel + '</small></div>' +
       '<div class="mdn-stat"><b>' + fmt(gamesPlayed) + '</b><small>' + S.games + '</small></div>' +
       '<div class="mdn-stat"><b>' + fmt(rounds) + '</b><small>' + S.rounds + '</small></div>' +
       '<div class="mdn-stat"><b>' + fmt(bestBeats) + '</b><small>📈</small></div>' +
@@ -220,7 +220,7 @@
 
     h += '<section class="mdn-card" style="margin-bottom:14px"><h2>' + S.scoresTitle + '</h2><div class="mdn-list" data-pf-scores><p class="mdn-empty">' + esc(S.scoresEmpty) + '</p></div></section>';
 
-    h += '<section class="mdn-card" style="margin-bottom:14px"><h2>' + S.metricsTitle + '</h2><p class="mdn-empty" style="margin-top:-6px">' + esc(S.metricsHint) + '</p>' +
+    h += '<section class="mdn-card mdn-metrics" style="margin-bottom:14px"><h2>' + S.metricsTitle + '</h2><p class="mdn-empty" style="margin-top:-6px">' + esc(S.metricsHint) + '</p>' +
       '<div data-pf-metrics></div><p class="mdn-note" id="pf-mnote"></p>' +
       '<div class="mdn-mrow"><button type="button" class="mdn-btn ghost" data-pf-mcopy>' + esc(S.metricsCopy) + '</button>' +
       '<button type="button" class="mdn-btn ghost" data-pf-mreset>' + esc(S.metricsReset) + '</button></div></section>';

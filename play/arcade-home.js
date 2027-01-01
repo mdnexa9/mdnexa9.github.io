@@ -276,14 +276,17 @@
     var week = D.getElementById('week');
     if (!week || !week.parentNode) return;
     var box = D.getElementById('daily');
+    dailyCss();
     if (!box) {
-      dailyCss();
       box = D.createElement('section');
       box.id = 'daily';
-      box.className = 'daily';
       box.setAttribute('aria-label', T.dailyKicker);
       week.parentNode.insertBefore(box, week);
     }
+    /* The page ships a static #daily section (class "genres" or no class).
+       Always give it the daily layout class and drop the stale heading ref. */
+    box.className = 'daily';
+    box.removeAttribute('aria-labelledby');
     var g = dailyPick();
     if (!g) return;
     var st = null;

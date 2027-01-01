@@ -218,7 +218,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .ar-form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .ar-form label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #9fa9c9; font-weight: 600; }
-.ar-form input[type=text], .ar-form input[type=email], .ar-form input[type=password], .ar-form select, .ar-form textarea, .ar-cm textarea {
+.ar-form input[type=text], .ar-form input[type=search], .ar-form input[type=email], .ar-form input[type=password], .ar-form select, .ar-form textarea, .ar-cm textarea {
   width: 100%; box-sizing: border-box; background: rgba(4, 7, 16, .85); border: 1px solid rgba(255, 255, 255, .13); color: var(--ar-text);
   border-radius: 13px; padding: 11px 13px; font: inherit; font-weight: 500; font-size: 14px; transition: border-color .15s, box-shadow .15s;
 }
@@ -549,3 +549,63 @@ a.ar-item:hover { border-color: rgba(255, 255, 255, .24); background: rgba(255, 
   .ar-step span { font-size: 12.5px; }
   .ar-av.xl { width: 78px; height: 78px; }
 }
+
+/* ================================================================ v9 polish */
+
+/* The legacy floating local-player pill is a second identity; the Arena
+   hub strip and account chip replace it. */
+#mdn-fab { display: none !important; }
+
+/* hub strip v2 — slim community banner under the weekly board */
+.ar-hub-strip { margin: 0 0 20px; padding: 18px 22px; border-radius: 24px; align-items: center; animation: arRise .5s cubic-bezier(.2, .7, .2, 1) both; }
+.ar-hub-who { display: flex; align-items: center; gap: 13px; flex: 1 1 300px; min-width: 0; text-decoration: none; color: inherit; border-radius: 16px; }
+a.ar-hub-who:hover b { color: #fff; }
+a.ar-hub-who:focus-visible { outline: 2px solid #6fe0ff; outline-offset: 4px; }
+.ar-hub-who .ar-hub-copy { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; flex-basis: auto; }
+.ar-hub-who .ar-eyebrow { margin: 0; }
+.ar-hub-copy b { display: block; font-size: 20px; margin: 0 0 1px; }
+.ar-hub-copy .ar-muted { display: block; font-size: 13.5px; line-height: 1.55; }
+.ar-hub-actions { gap: 8px; }
+@media (max-width: 680px) {
+  .ar-hub-strip { padding: 15px 16px; gap: 13px; border-radius: 20px; }
+  .ar-hub-copy b { font-size: 18px; }
+  .ar-hub-actions { width: 100%; }
+  .ar-hub-actions .ar-btn { flex: 1 1 auto; }
+}
+
+/* unified account page (/play/me/): one Arena shell + one identity card,
+   followed by the device-only extras in the same visual language. */
+html.ar-unified body { background: radial-gradient(900px 520px at 86% -12%, rgba(158, 109, 247, .2), transparent 62%), radial-gradient(760px 460px at -6% 0%, rgba(78, 213, 255, .13), transparent 62%), #04050c; background-attachment: fixed; min-height: 100vh; }
+html.ar-unified #mdn-social-account { max-width: 920px; padding: 16px 16px 0; }
+#mdn-social-account .ar-top { margin-bottom: 20px; }
+.ar-me-next { margin: 28px 0 14px; }
+.ar-me-next .ar-h2 { margin: 0 0 3px; font-size: 20px; }
+.ar-me-next p { margin: 0; }
+html.ar-unified #mdn-profile { max-width: 920px; margin: 0 auto; padding: 0 16px 8px; color: var(--ar-text); font: 15px/1.6 var(--ar-font); }
+html.ar-unified #mdn-profile .mdn-ptop,
+html.ar-unified #mdn-profile .mdn-hero,
+html.ar-unified #mdn-profile #pf-avatar-card,
+html.ar-unified #mdn-profile .mdn-metrics,
+html.ar-unified #mdn-profile .mdn-foot { display: none !important; }
+html.ar-unified #mdn-profile .mdn-card { margin: 0 0 14px; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--ar-line); background: linear-gradient(180deg, rgba(16, 22, 42, .9), rgba(9, 12, 24, .94)); box-shadow: var(--ar-shadow); color: #cdd7f0; }
+html.ar-unified #mdn-profile .mdn-card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 750; letter-spacing: -.015em; color: var(--ar-text); }
+html.ar-unified #mdn-profile .mdn-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin: 0; }
+html.ar-unified #mdn-profile .mdn-grid2 .mdn-card { margin: 0 0 14px; }
+html.ar-unified #mdn-profile textarea.code { width: 100%; box-sizing: border-box; min-height: 86px; padding: 11px 13px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, .13); background: rgba(4, 7, 16, .85); color: var(--ar-text); font: 13px/1.5 var(--ar-font); resize: vertical; }
+html.ar-unified #mdn-profile .mdn-btn { border: 1px solid var(--ar-line2); background: rgba(255, 255, 255, .045); color: #e6ecfb; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 16px; cursor: pointer; }
+html.ar-unified #mdn-profile .mdn-btn:hover { border-color: rgba(255, 255, 255, .34); color: #fff; }
+.ar-me-foot { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; }
+@media (max-width: 680px) {
+  html.ar-unified #mdn-social-account { padding: 12px 12px 0; }
+  html.ar-unified #mdn-profile { padding: 0 12px 8px; }
+  html.ar-unified #mdn-profile .mdn-card { padding: 16px 15px; border-radius: 18px; }
+  html.ar-unified #mdn-profile .mdn-grid2 { grid-template-columns: 1fr; gap: 0; }
+  .ar-me-foot { padding: 0 12px 32px; }
+}
+
+/* slow aurora behind the public player card + soft avatar halo */
+.ar-hero-card { isolation: isolate; }
+.ar-hero-card::after { content: ""; position: absolute; z-index: -1; inset: -30% -10% auto; height: 320px; pointer-events: none; background: radial-gradient(closest-side, rgba(78, 213, 255, .16), transparent 72%); filter: blur(26px); animation: arGlow 9s ease-in-out infinite alternate; }
+.ar-hero-main .ar-ring { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 36px -12px rgba(123, 140, 248, .8); }
+@keyframes arGlow { from { transform: translate3d(-8%, 0, 0); opacity: .55; } to { transform: translate3d(10%, 14px, 0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ar-hero-card::after { animation: none; opacity: .7; } }
