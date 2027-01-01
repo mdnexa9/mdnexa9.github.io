@@ -1575,5 +1575,174 @@
     "MD Bolt Master"
    ]
   ]
+ },
+ {
+  "slug": "futtobe",
+  "ld_genre": [
+   "Action",
+   "Fighting"
+  ],
+  "title": "Futtobe",
+  "meta_title": "Futtobe — Free 3D Battle Arena Game in Your Browser | MD Nexa",
+  "desc": "Play Futtobe free: a 3D last-one-standing arena brawler on a floating island. Fight up to 16 bots with hammer swings, ring waves and a guard, with touch controls on phones. Open source under the MIT licence, hosted here. No install, no account.",
+  "og_title": "Futtobe — 16 fighters, one floating island, one winner",
+  "og_desc": "A bright 3D arena brawler in the browser. Swing, wave, guard and stay on the island.",
+  "kicker": "3D arena brawler · last one standing · keyboard, mouse or touch",
+  "tagline": "A floating island, up to sixteen fighters and a hammer. Swing, guard and send ring waves until one of you is left standing.",
+  "about": "Futtobe is a fast 3D last-one-standing arena brawler that runs entirely in your browser. You fight on a round green island floating above the clouds against up to 15 bots, and everyone starts with 100 HP. A hammer swing costs 2 HP, a ring wave 2 HP and a straight line wave 3 HP — and a well-timed guard blocks a hit completely. Fall off the edge and you lose 10 HP, then climb back after a moment. The island fills with expanding ring waves, so standing still is never safe. Everything you see — fighters, helmets, hammers, islands and trees — is built from geometry in code, so the whole game is only about a megabyte. Futtobe is open source under the MIT licence by Tingwei; we host the single-player release here together with its licence. Its online rooms need a small relay server that this site does not run, so the single-player mode against bots is the active mode on this page.",
+  "meta": [
+   "Action",
+   "3D",
+   "1 player vs bots",
+   "Touch & keyboard"
+  ],
+  "accent": "#3fb7f0",
+  "accent2": "#ffcf4d",
+  "controls": "WASD or arrow keys to move, Space or left click to swing, Z for the ring wave, X for the line wave, C to guard; on a phone use the on-screen arrows and buttons",
+  "own_tag": "Open source · MIT · hosted here",
+  "author": "Tingwei",
+  "license": "MIT",
+  "repo": "https://github.com/tingwei628/Futtobe",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "A bright 3D brawler on a floating island: hammer swings, ring waves and a guard, against up to 15 bots.",
+  "howto": [
+   "<b>Move first.</b> WASD or the arrow keys move your fighter; the arrow keys also set which way you face. On a phone the arrows and action buttons sit on the screen.",
+   "<b>Swing and wave.</b> Space or the left mouse button swings the hammer at the nearest target. Z sends a ring wave in every direction and X fires a straight wave that passes through opponents.",
+   "<b>Guard at the right moment.</b> Tap C just before a hit lands to block all of it; holding C blocks knockback but lets 1 HP through.",
+   "<b>Stay on the island.</b> Falling costs 10 HP and you return a moment later. The last fighter with HP left wins."
+  ],
+  "tips": [
+   "Ring waves travel all the way to the edge. Stepping out of the direction you were standing in is often enough to make them miss.",
+   "The guard is strongest in the moment before impact — do not hold it all the time, or you give up your attack.",
+   "Straight waves hit harder than the hammer but only along the line you face. Line one up after you see an opponent commit to a swing.",
+   "In big fights, let the bots wear each other down and keep the island between you and the crowd."
+  ],
+  "faq": [
+   [
+    "Is Futtobe free?",
+    "Yes. It is free in the browser, with no account, no install and no ads inside the game."
+   ],
+   [
+    "Can I play online with friends here?",
+    "Not yet. Futtobe's online rooms need a small relay server that this site does not run, so the single-player mode against bots is the active mode on this page. It is the full game with up to 16 fighters."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Touch screens get movement arrows and buttons for Swing, Ring, Line and Guard."
+   ],
+   [
+    "Who made it?",
+    "Futtobe is an open-source game by Tingwei under the MIT licence. We host the release at /play/futtobe/game/ and keep the licence and third-party notices next to it."
+   ],
+   [
+    "Can I play with a keyboard and mouse?",
+    "Yes. WASD or arrows move, Space or the left mouse button swings, Z and X fire waves and C guards."
+   ]
+  ],
+  "own": false,
+  "related": [
+   [
+    "/play/voxel-musou/",
+    "Voxel Musou"
+   ],
+   [
+    "/play/ring-battle/",
+    "Ring Battle"
+   ],
+   [
+    "/play/kart-royale/",
+    "Kart Royale"
+   ],
+   [
+    "/play/hexgl/",
+    "HexGL"
+   ]
+  ]
+ },
+ {
+  "slug": "net-shooter",
+  "ld_genre": [
+   "Shooter",
+   "FPS",
+   "Co-op"
+  ],
+  "title": "Net Shooter",
+  "meta_title": "Net Shooter — Free 3D Co-op FPS in Your Browser | MD Nexa",
+  "desc": "Play Net Shooter free: a 3D first-person shooter in the browser. Practise solo in a walled arena, then host a co-op game for 2–4 players linked browser-to-browser over WebRTC. Open source under the MIT licence, hosted here. No install, no account.",
+  "og_title": "Net Shooter — a browser FPS with real co-op",
+  "og_desc": "Solo arena or 2–4 player peer-to-peer co-op, straight from the browser.",
+  "kicker": "3D shooter · solo + 2–4 player co-op · keyboard & mouse",
+  "tagline": "A walled arena, eight moving targets and a rifle. Then open Co-op and bring up to three friends over a direct connection.",
+  "about": "Net Shooter is a first-person shooter that runs entirely in the browser. Solo, it drops you in a walled arena with crates, cover and eight target dummies that patrol, take damage — headshots count double — and come back a few seconds later. Open Co-op and your browser becomes the host: up to four players join over a direct peer-to-peer link, with the host running the game and predicting your own movement on your side so it still feels sharp. The server browser lists open rooms by region, map and player count, with optional passwords and friendly fire. It is built with three.js by the AI 2070 Contributors and released under the MIT licence. Solo never loads the networking code; co-op uses the NET public anchor only to introduce the players to each other.",
+  "meta": [
+   "Shooter",
+   "3D",
+   "1 player + 2–4 co-op",
+   "Keyboard & mouse"
+  ],
+  "accent": "#c4ff3d",
+  "accent2": "#1f3350",
+  "controls": "W A S D to move, mouse to look and fire, right click to aim down sights, R to reload, Shift to sprint, Space to jump, Esc to pause",
+  "own_tag": "Open source · MIT · hosted here",
+  "author": "AI 2070 Contributors",
+  "license": "MIT",
+  "repo": "https://github.com/ai-2070/net-fps",
+  "category": "shooter",
+  "score": 4.5,
+  "blurb": "A 3D first-person shooter with a solo arena and 2–4 player browser-to-browser co-op.",
+  "howto": [
+   "<b>Move and look.</b> W A S D moves and the mouse looks around; click to fire and hold for automatic fire. Shift sprints and Space jumps.",
+   "<b>Aim for the head.</b> Headshots do double damage. Dummies go down and respawn three seconds later, so keep moving.",
+   "<b>Bring a team.</b> Open Co-op and choose Host game. Up to four players join from the server browser with a region, map and optional password.",
+   "<b>Use the keyboard.</b> Right click aims down sights, R reloads, Esc pauses and F4 shows the network panel while you play co-op."
+  ],
+  "tips": [
+   "Reload behind cover, not in the open lane between the crates.",
+   "In co-op, say which dummy you are shooting: two players on one target waste half the magazine.",
+   "If a join fails, try a different region or host the room again — strict networks sometimes block direct links.",
+   "Lower the mouse sensitivity in Settings before your first round; the arena turns fast."
+  ],
+  "faq": [
+   [
+    "Is Net Shooter free?",
+    "Yes. It is free in the browser, with no account, install or ads inside the game."
+   ],
+   [
+    "How many players can play co-op?",
+    "Two to four players. The host's browser runs the match and the others join over a direct WebRTC link listed in the in-game server browser."
+   ],
+   [
+    "Do I need a server to play co-op?",
+    "No. The game uses a public introduction service (NET's anchor) to connect players, and the game itself runs on the host's browser."
+   ],
+   [
+    "Does it work on a phone?",
+    "No. It is a desktop game: keyboard and mouse are required. The arena is built for a full-size screen."
+   ],
+   [
+    "Who made it?",
+    "Net Shooter is an open-source project by the AI 2070 Contributors under the MIT licence. We host the built game at /play/net-shooter/game/ and keep the licence next to it."
+   ]
+  ],
+  "own": false,
+  "related": [
+   [
+    "/play/doom/",
+    "Doom"
+   ],
+   [
+    "/play/hexgl/",
+    "HexGL"
+   ],
+   [
+    "/play/skyline/",
+    "Skyline Flight"
+   ],
+   [
+    "/play/voxel-musou/",
+    "Voxel Musou"
+   ]
+  ]
  }
 ]

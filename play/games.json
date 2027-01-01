@@ -895,5 +895,31 @@
   "score": 4.7,
   "blurb": "A one-tap endless gravity-flip runner: tap to swap floor and ceiling, dodge neon spikes, grab sparks and chase your best score.",
   "own": true
+ },
+ {
+  "title": "Futtobe",
+  "slug": "futtobe",
+  "url": "/play/futtobe/",
+  "license": "MIT",
+  "license_full": "MIT — Tingwei",
+  "repo": "https://github.com/tingwei628/Futtobe",
+  "author": "Tingwei",
+  "category": "action",
+  "score": 4.6,
+  "blurb": "A bright 3D brawler on a floating island: hammer swings, ring waves and a guard, against up to 15 bots.",
+  "own": false
+ },
+ {
+  "title": "Net Shooter",
+  "slug": "net-shooter",
+  "url": "/play/net-shooter/",
+  "license": "MIT",
+  "license_full": "MIT — AI 2070 Contributors",
+  "repo": "https://github.com/ai-2070/net-fps",
+  "author": "AI 2070 Contributors",
+  "category": "shooter",
+  "score": 4.5,
+  "blurb": "A 3D first-person shooter with a solo arena and 2–4 player browser-to-browser co-op.",
+  "own": false
  }
 ]

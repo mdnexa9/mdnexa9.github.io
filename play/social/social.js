@@ -294,7 +294,10 @@
       'already registered': t('هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.', 'This email already has an account. Sign in instead.'),
       'User already registered': t('هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.', 'This email already has an account. Sign in instead.'),
       'Invalid login credentials': t('البريد أو كلمة المرور غير صحيحة.', 'Wrong email or password.'),
-      'Email not confirmed': t('أكّد بريدك أولًا من الرابط الذي أرسلناه.', 'Confirm your email from the link we sent first.'),
+      'Email not confirmed': t('أكّد بريدك أولًا بالرمز الذي أرسلناه إلى بريدك (أو افتح الرابط في الرسالة).', 'Confirm your email first with the code we sent (or the link in the email).'),
+      'Token has expired or is invalid': t('الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزًا جديدًا.', 'That code is wrong or expired. Ask for a new code.'),
+      'otp_expired': t('انتهت صلاحية الرمز. اطلب رمزًا جديدًا.', 'That code has expired. Ask for a new code.'),
+      'Invalid token': t('الرمز غير صحيح. راجع البريد أو اطلب رمزًا جديدًا.', 'That code is wrong. Check the email or ask for a new code.'),
       'over_email_send_rate_limit': t('أرسلنا رسائل كثيرة الآن. انتظر دقيقة ثم أعد المحاولة.', 'Too many emails just now. Wait a minute and try again.'),
       'email rate limit exceeded': t('أرسلنا رسائل كثيرة الآن. انتظر دقيقة ثم أعد المحاولة.', 'Too many emails just now. Wait a minute and try again.'),
       'Password should be at least 6 characters': t('كلمة المرور قصيرة (6 أحرف على الأقل).', 'Password is too short (at least 6 characters).'),
@@ -338,11 +341,12 @@
         '<p class="ar-form-msg" role="status"></p></form>';
     } else {
       mode = 'register';
-      msg = t('أنشئ حسابًا دائمًا (13 عامًا أو أكثر) لتحفظ تقدّمك وتنشر تعليقات وتحديات. بريدك لا يظهر لأحد.',
-              'Create a permanent account (13 or older) to keep progress, post comments and challenges. Your email is never shown.');
+      msg = t('أنشئ حسابًا دائمًا (13 عامًا أو أكثر) في نصف دقيقة: اكتب اسمك وبريدك وكلمة المرور، ثم الرمز المكوّن من 6 أرقام الذي يصلك بالبريد. لا تغادر الصفحة.',
+              'Create a permanent account (13 or older) in half a minute: your name, email and password, then the 6-digit code that arrives by email. You never leave the page.');
       html = '<h2>' + esc(t('احفظ هويتك في الأرينا', 'Keep your arena identity')) + '</h2>' + tabs('register') +
         '<p class="ar-msg-line">' + esc(msg) + '</p>' +
         '<form class="ar-form" data-form="register" novalidate>' +
+        '<label>' + esc(t('الاسم في الأرينا', 'Arena name')) + '<input type="text" name="display_name" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="' + esc(t('الاسم الذي تريده — مثال: فهد', 'The name you want — e.g. Fahad')) + '"></label>' +
         '<label>' + esc(t('البريد الإلكتروني', 'Email')) + '<input type="email" name="email" autocomplete="email" required></label>' +
         '<label>' + esc(t('كلمة المرور (8 أحرف على الأقل)', 'Password (8+ characters)')) + '<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>' +
         '<label class="ar-check"><input type="checkbox" name="age" required> ' + esc(t('عمري 13 عامًا أو أكثر', 'I am 13 or older')) + '</label>' +
@@ -362,6 +366,79 @@
     });
     var forgot = box.querySelector('[data-act="forgot"]');
     if (forgot) forgot.addEventListener('click', function () { openAuth('reset', onDone); });
+    function finishAuth() {
+      closeModal();
+      dispatch('mdn:auth', {});
+      Promise.resolve(refreshMe()).then(function () {
+        maybeImportLegacy();
+        if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
+      }).catch(function () {});
+    }
+    /* Same-page email confirmation: Supabase mails a 6-digit code (the
+       "Confirm sign up" and "Change Email Address" templates carry
+       {{ .Token }}). The visitor types it here and never leaves the page.
+       An email that only has a link keeps working: the link is the fallback. */
+    function showCode(meta) {
+      var old = box.querySelector('form');
+      if (!old) return;
+      var wrap = D.createElement('div');
+      wrap.innerHTML = '<h2>' + esc(t('أكّد بريدك برمز من 6 أرقام', 'Confirm your email with a 6-digit code')) + '</h2>' +
+        '<p class="ar-msg-line">' + esc(t('أرسلنا رمزًا من 6 أرقام إلى', 'We sent a 6-digit code to')) + ' <b dir="ltr">' + esc(meta.email) + '</b>. ' +
+          esc(t('اكتبه هنا وليصبح حسابك جاهزًا فورًا — من دون مغادرة الصفحة.', 'Type it here and your account is ready at once — without leaving the page.')) + '</p>' +
+        '<p class="ar-msg-line" style="margin-top:-4px">' + esc(t('وإن كان في الرسالة رابط فيمكنك الضغط عليه أيضًا. لم يصل الرمز؟ راجع الرسائل غير المرغوبة.', 'If the email also has a link, you can tap it. No code? Check the spam folder.')) + '</p>' +
+        '<form class="ar-form" data-form="code" novalidate>' +
+        '<label>' + esc(t('الرمز المكوّن من 6 أرقام', 'The 6-digit code')) + '<input type="text" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="••••••" aria-label="' + esc(t('رمز التأكيد', 'Confirmation code')) + '" style="letter-spacing:.34em;text-align:center;font-size:22px;font-weight:750;direction:ltr"></label>' +
+        '<div class="ar-form-row"><button type="submit" class="ar-btn pri">' + esc(t('أكّد الحساب', 'Confirm account')) + '</button>' +
+        '<button type="button" class="ar-link" data-act="resend" disabled>' + esc(t('إعادة إرسال الرمز', 'Send a new code')) + '</button>' +
+        '<button type="button" class="ar-link" data-act="back">' + esc(t('تغيير البريد', 'Change email')) + '</button></div>' +
+        '<p class="ar-form-msg" role="status"></p></form>';
+      var nf = wrap.querySelector('form');
+      old.parentNode.replaceChild(nf, old);
+      var tokEl = nf.querySelector('input[name=token]');
+      try { if (tokEl) tokEl.focus(); } catch (e) {}
+      var rs = nf.querySelector('[data-act=resend]');
+      var left = 45;
+      function tick() {
+        if (!rs) return;
+        if (left <= 0) { rs.disabled = false; rs.textContent = t('إعادة إرسال الرمز', 'Send a new code'); return; }
+        rs.disabled = true;
+        rs.textContent = t('إعادة الإرسال بعد ', 'Send again in ') + left + t(' ث', 's');
+        left -= 1;
+        setTimeout(tick, 1000);
+      }
+      tick();
+      var bk = nf.querySelector('[data-act=back]');
+      if (bk) bk.addEventListener('click', function () { openAuth('register', onDone); });
+      if (rs) rs.addEventListener('click', function () {
+        if (left > 0) return;
+        rs.disabled = true; rs.textContent = t('جارٍ الإرسال…', 'Sending…');
+        var rp = meta.type === 'email_change'
+          ? sb.auth.resend({ type: 'email_change', email: meta.email })
+          : sb.auth.resend({ type: 'signup', email: meta.email, options: { emailRedirectTo: meta.redirect } });
+        rp.then(function (r) {
+          if (r.error) { showMsg(errText(r.error.code || r.error.message), true); left = 5; tick(); return; }
+          showMsg(t('أرسلنا رمزًا جديدًا إلى بريدك.', 'A new code is on its way to your email.'), false);
+          left = 45; tick();
+        }, function (err) { showMsg(errText(err && (err.code || err.message) || String(err)), true); left = 5; tick(); });
+      });
+      nf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var token = String(new FormData(nf).get('token') || '').replace(/\D/g, '');
+        var sb2 = nf.querySelector('button[type=submit]');
+        function b2(on) { if (sb2) { sb2.disabled = on; sb2.classList.toggle('busy', on); } }
+        if (token.length !== 6) { showMsg(t('اكتب الرمز المكوّن من 6 أرقام.', 'Enter the 6-digit code.'), true); return; }
+        b2(true);
+        sb.auth.verifyOtp({ email: meta.email, token: token, type: meta.type }).then(function (r) {
+          if (r.error) { b2(false); showMsg(errText(r.error.code || r.error.message), true); return; }
+          var finish = function () {
+            toast(t('تم تأكيد بريدك وحسابك جاهز ✓', 'Email confirmed and your account is ready ✓'));
+            finishAuth();
+          };
+          if (meta.name && meta.isAnon) rpc('update_profile', { p_display_name: meta.name }).then(finish, finish);
+          else finish();
+        }, function (err) { b2(false); showMsg(errText(err && (err.code || err.message) || String(err)), true); });
+      });
+    }
     var form = box.querySelector('form');
     if (!form) return;
     form.addEventListener('submit', function (e) {
@@ -374,35 +451,43 @@
       function fail(err) { showMsg(errText(err && (err.code || err.message) || String(err)), true); busy(false); }
       function done() {
         busy(false);
-        closeModal();
-        dispatch('mdn:auth', {});
-        Promise.resolve(refreshMe()).then(function () {
-          maybeImportLegacy();
-          if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
-        }).catch(function () {});
+        finishAuth();
       }
       var f = form.getAttribute('data-form');
       if (f === 'register') {
+        var dn = String(fd.get('display_name') || '').replace(/\s+/g, ' ').trim();
+        if (dn.length < 2) { showMsg(t('اكتب اسمًا من حرفين على الأقل.', 'Enter a name of at least 2 characters.'), true); return; }
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg(t('اكتب بريدًا صحيحًا.', 'Enter a valid email.'), true); return; }
         if (pass.length < 8) { showMsg(t('كلمة المرور 8 أحرف على الأقل.', 'Password needs 8+ characters.'), true); return; }
         if (!fd.get('age')) { showMsg(t('الحساب لمن عمره 13 عامًا أو أكثر.', 'Accounts are for ages 13 and older.'), true); return; }
         busy(true);
         var redirect = location.origin + '/play/me/?welcome=1';
         var isAnon = state.me && state.me.registered === false && state.session;
+        var meta = { display_name: dn, age_gate: true };
         var call = isAnon
-          ? sb.auth.updateUser({ email: email, password: pass, data: { age_gate: true } }, { emailRedirectTo: redirect })
-          : sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: redirect, data: { age_gate: true } } });
+          ? sb.auth.updateUser({ email: email, password: pass, data: meta }, { emailRedirectTo: redirect })
+          : sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: redirect, data: meta } });
         call.then(function (r) {
           if (r.error) { fail(r.error); return; }
           var u = r.data && r.data.user;
-          var anonNow = u ? (u.is_anonymous === true || (!u.email)) : true;
-          if (isAnon && anonNow) {
+          if (!isAnon && u && Array.isArray(u.identities) && u.identities.length === 0) {
             busy(false);
-            showMsg(t('أرسلنا رابط تأكيد إلى بريدك. افتحه ثم عد إلى التحديث — نفس حسابك ونفس تقدّمك.', 'We sent a confirmation link to your email. Open it, then come back — same account, same progress.'), false);
-          } else {
+            showMsg(t('هذا البريد مسجّل بالفعل. سجّل الدخول بدلًا من ذلك.', 'This email already has an account. Sign in instead.'), true);
+            return;
+          }
+          var pending = isAnon ? !!(u && u.new_email) : !(r.data && r.data.session);
+          if (pending) {
+            busy(false);
+            showCode({ email: email, name: dn, isAnon: !!isAnon, type: isAnon ? 'email_change' : 'email', redirect: redirect });
+            return;
+          }
+          var finish = function () {
             toast(t('تم إنشاء حسابك ✓', 'Your account is ready ✓'));
             done();
-          }
+          };
+          if (isAnon && dn && !(state.me && state.me.profile && state.me.profile.display_name === dn)) {
+            rpc('update_profile', { p_display_name: dn }).then(finish, finish);
+          } else finish();
         }, fail);
       } else if (f === 'login') {
         if (!email || !pass) { showMsg(t('اكتب البريد وكلمة المرور.', 'Enter email and password.'), true); return; }

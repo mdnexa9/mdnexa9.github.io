@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 179">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop offset=".59" stop-color="white"/><stop offset=".6" stop-color="#e2f5ff"/><stop offset="1" stop-color="#a3dbff"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff65b"/><stop offset=".56" stop-color="#ffdf26"/><stop offset=".57" stop-color="#ffc220"/><stop offset="1" stop-color="#ff9014"/></linearGradient>
+<g id="letters" fill-rule="evenodd">
+<path id="fut" d="M0 0H71V25H31V43H61V67H31V108H0Z M76 0H107V78Q107 86 116 86T125 78V0H155V79Q155 110 116 110T76 79Z M160 0H235V28H213V108H182V28H160Z"/>
+<path id="tobe" d="M241 0H316V28H294V108H263V28H241Z M321 32Q321 -2 362 -2Q403 -2 403 32V76Q403 110 362 110Q321 110 321 76Z M352 33V75Q352 85 362 85Q372 85 372 75V33Q372 23 362 23Q352 23 352 33Z M410 0H452Q488 0 488 27V34Q488 46 474 51Q491 55 491 74V80Q491 108 454 108H410Z M440 23V43H450Q459 43 459 33Q459 23 450 23Z M440 64V85H451Q461 85 461 75Q461 64 451 64Z M497 0H562L559 25H527V41H557V65H527V83H562V108H497Z"/>
+</g></defs>
+<g transform="translate(26 43) skewX(-10) skewY(-3)" stroke-linejoin="round">
+<use href="#letters" y="14" stroke="#142449" stroke-width="17" fill="#142449"/>
+<use href="#letters" y="6" stroke="#142449" stroke-width="18" fill="#142449"/>
+<use href="#letters" stroke="#142449" stroke-width="17" fill="#142449"/>
+<use href="#fut" y="8" fill="#5080ca"/><use href="#tobe" y="8" fill="#ed6413"/>
+<use href="#fut" fill="url(#ice)"/><use href="#tobe" fill="url(#sun)"/>
+</g></svg>
