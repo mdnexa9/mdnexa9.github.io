@@ -17,21 +17,21 @@ It also refreshes `summary.json` and this file. It never changes the site on `ma
 | Item | Value |
 | --- | --- |
 | Status | **OK** |
-| Checked at | 2027-01-01 04:47:14 UTC |
+| Checked at | 2027-01-01 13:12:26 UTC |
 | Reasons | none |
-| Health | HTTP 200 in 487 ms (TTFB 486 ms) |
-| Week | HTTP 200 in 98 ms (TTFB 98 ms), 37 players, no duplicate names |
+| Health | HTTP 200 in 692 ms (TTFB 691 ms) |
+| Week | HTTP 200 in 411 ms (TTFB 410 ms), 38 players, no duplicate names |
 | CORS (health / week) | `https://mdnexa.online` / `https://mdnexa.online` |
-| Worker | version 10, 353 runs, 1 reviews, 19 votes, backup age 467 min |
+| Worker | version 10, 362 runs, 1 reviews, 19 votes, backup age 6 min |
 
 ## Last 24 hours and all recorded checks
 
 | Window | Checks | OK | Slow | Down | Uptime | Avg health | Max health | Avg week | p95 week | Max week |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Last 24 h | 4 | 4 | 0 | 0 | 100.0% | 638 ms | 822 ms | 387 ms | 593 ms | 593 ms |
-| All recorded | 43 | 42 | 1 | 0 | 100.0% | 814 ms | 1899 ms | 839 ms | 3818 ms | 4692 ms |
+| Last 24 h | 4 | 4 | 0 | 0 | 100.0% | 655 ms | 822 ms | 374 ms | 593 ms | 593 ms |
+| All recorded | 44 | 43 | 1 | 0 | 100.0% | 811 ms | 1899 ms | 830 ms | 3818 ms | 4692 ms |
 
-Monitor since 2026-12-21 19:35:36 UTC. Last ok 2027-01-01 04:47:14 UTC. Last slow 2026-12-23 20:38:09 UTC. Last down -.
+Monitor since 2026-12-21 19:35:36 UTC. Last ok 2027-01-01 13:12:26 UTC. Last slow 2026-12-23 20:38:09 UTC. Last down -.
 
 ## Recent incidents (last 20)
 
