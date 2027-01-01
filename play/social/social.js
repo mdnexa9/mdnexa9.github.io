@@ -120,7 +120,7 @@
       var l = D.createElement('link');
       l.id = 'mdn-social-css';
       l.rel = 'stylesheet';
-      l.href = '/play/social/social.css?v=9';
+      l.href = '/play/social/social.css?v=10';
       (D.head || D.documentElement).appendChild(l);
     }
   }
@@ -140,6 +140,62 @@
         throw e2;
       }
       return d;
+    });
+  }
+
+  /* Public RPC with the anon key only: for read-only boards that do not need
+     a session, so a visitor can see the weekly board before (or without)
+     signing in as a guest. */
+  function publicRpc(name, args) {
+    return fetch(CFG.url + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'apikey': CFG.anonKey, 'Authorization': 'Bearer ' + CFG.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ------------------------------------------------------------ weekly board */
+  /* Arena weekly board: confirmed public players, best score per game added
+     up over the last 7 or 30 days. Keeps the last answer in localStorage so
+     the board still shows while the network reconnects. */
+  var WEEK_KEY = 'mdn:arena:week:v1:';
+  function weekBoard(days, limit) {
+    days = Math.max(1, Math.min(31, parseInt(days, 10) || 7));
+    limit = Math.max(1, Math.min(100, parseInt(limit, 10) || 25));
+    var key = WEEK_KEY + limit + ':' + days;
+    function shape(list) {
+      return (list || []).map(function (p) {
+        return {
+          short_id: p.short_id || '', handle: p.handle || '', display_name: p.display_name || 'Player',
+          avatar_id: p.avatar_id || '', level: Number(p.level) || 1,
+          total: Number(p.total) || 0, best: Number(p.best) || 0, games: Number(p.games) || 0,
+          best_slug: p.best_slug || '', best_title: p.best_title || '', last: p.last || null,
+          name: p.display_name || 'Player'
+        };
+      });
+    }
+    function fromCache() {
+      try {
+        var raw = localStorage.getItem(key);
+        if (!raw) return null;
+        var box = JSON.parse(raw);
+        if (!box || !box.data || Date.now() - box.at > 7 * 24 * 60 * 60 * 1000) return null;
+        box.data.cached = true;
+        return box.data;
+      } catch (e) { return null; }
+    }
+    return publicRpc('weekly_leaderboard', { p_days: days, p_limit: limit }).then(function (d) {
+      var list = Array.isArray(d) ? d : ((d && d.players) || []);
+      var out = { ok: true, arena: true, days: days, players: shape(list) };
+      try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data: out })); } catch (e) {}
+      return out;
+    }).catch(function (err) {
+      var c = fromCache();
+      if (c) return c;
+      throw err;
     });
   }
 
@@ -956,7 +1012,7 @@
 
   api = {
     enabled: enabled, ar: AR, t: t, esc: esc, fmt: fmt, dateStr: dateStr,
-    rpc: rpc, client: null, ensureSession: ensureSession, refreshMe: refreshMe,
+    rpc: rpc, publicRpc: publicRpc, weekBoard: weekBoard, client: null, ensureSession: ensureSession, refreshMe: refreshMe,
     me: function () { return state.me; }, state: state,
     openAuth: openAuth, closeModal: closeModal, errText: errText,
     avatarUrl: avatarUrl, profileUrl: profileUrl, challengeUrl: challengeUrl, arenaPath: arenaPath,

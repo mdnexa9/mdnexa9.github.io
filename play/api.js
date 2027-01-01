@@ -228,6 +228,7 @@
       err: 'The weekly board could not load right now.',
       retry: 'Try again',
       cached: 'Showing the last saved board while we reconnect.',
+      arenaEmpty: 'No confirmed Arena players on the board this week yet. Play a game to post a score, and create a permanent Arena account to appear here.',
       player: 'Player'
     },
     ar: {
@@ -236,6 +237,7 @@
       err: 'تعذّر تحميل لوحة الأسبوع الآن.',
       retry: 'إعادة المحاولة',
       cached: 'نعرض آخر لوحة محفوظة أثناء إعادة الاتصال.',
+      arenaEmpty: 'لا لاعبين بحساب أرينا مؤكد على اللوحة هذا الأسبوع بعد. العب وسجّل نتيجة، وأنشئ حسابًا دائمًا لتظهر هنا.',
       player: 'لاعب'
     }
   };
@@ -248,6 +250,42 @@
     var href = opts.href || '/play/leaderboard/';
     var medals = ['🥇', '🥈', '🥉'];
     var limit = opts.limit || WEEK_LIMIT;
+
+    /* When the Arena layer is on, the weekly board comes from real Arena
+       accounts: confirmed public players only, best score per game added up.
+       The old local /api/week board stays as the fallback when the layer is
+       off. */
+    function arenaOn() {
+      return !!(W.MDNSocial && W.MDNSocial.enabled && typeof W.MDNSocial.weekBoard === 'function');
+    }
+    function paintArena(j) {
+      var rows = (j && j.players) || [];
+      box.removeAttribute('aria-busy');
+      if (!rows.length) {
+        box.innerHTML = '<p class="empty"></p>';
+        box.firstChild.textContent = t.arenaEmpty;
+        return;
+      }
+      box.innerHTML = '';
+      rows.slice(0, limit).forEach(function (p, i) {
+        var a = document.createElement('a');
+        a.className = 'wrow';
+        a.href = (lang === 'ar' ? '/ar' : '') + '/play/p/?u=' + encodeURIComponent(p.short_id || '');
+        a.title = '@' + (p.handle || '') + ' · ' + (lang === 'ar' ? 'مستوى ' : 'Level ') + (p.level || 1);
+        a.innerHTML = '<span class="m"></span><img class="av" alt="" width="84" height="84" loading="lazy"><span class="nm"></span><span class="pt"></span>';
+        a.querySelector('.m').textContent = medals[i] || String(i + 1);
+        a.querySelector('.av').src = W.MDNSocial.avatarUrl(p);
+        a.querySelector('.nm').textContent = p.display_name || t.player;
+        a.querySelector('.pt').textContent = Number(p.total || 0).toLocaleString('en-US');
+        box.appendChild(a);
+      });
+      if (j && j.cached) {
+        var note = document.createElement('p');
+        note.className = 'week-note';
+        note.textContent = t.cached;
+        box.appendChild(note);
+      }
+    }
 
     function paint(j) {
       var rows = (j && j.players) || [];
@@ -290,7 +328,8 @@
       box.setAttribute('aria-busy', 'true');
       box.innerHTML = '<p class="empty"></p>';
       box.firstChild.textContent = t.loading;
-      week(limit, opts.days || 7).then(paint, fail);
+      if (arenaOn()) W.MDNSocial.weekBoard(opts.days || 7, limit).then(paintArena, fail);
+      else week(limit, opts.days || 7).then(paint, fail);
     }
 
     load();

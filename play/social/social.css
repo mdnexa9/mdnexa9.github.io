@@ -582,11 +582,6 @@ html.ar-unified #mdn-social-account { max-width: 920px; padding: 16px 16px 0; }
 .ar-me-next .ar-h2 { margin: 0 0 3px; font-size: 20px; }
 .ar-me-next p { margin: 0; }
 html.ar-unified #mdn-profile { max-width: 920px; margin: 0 auto; padding: 0 16px 8px; color: var(--ar-text); font: 15px/1.6 var(--ar-font); }
-html.ar-unified #mdn-profile .mdn-ptop,
-html.ar-unified #mdn-profile .mdn-hero,
-html.ar-unified #mdn-profile #pf-avatar-card,
-html.ar-unified #mdn-profile .mdn-metrics,
-html.ar-unified #mdn-profile .mdn-foot { display: none !important; }
 html.ar-unified #mdn-profile .mdn-card { margin: 0 0 14px; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--ar-line); background: linear-gradient(180deg, rgba(16, 22, 42, .9), rgba(9, 12, 24, .94)); box-shadow: var(--ar-shadow); color: #cdd7f0; }
 html.ar-unified #mdn-profile .mdn-card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 750; letter-spacing: -.015em; color: var(--ar-text); }
 html.ar-unified #mdn-profile .mdn-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin: 0; }

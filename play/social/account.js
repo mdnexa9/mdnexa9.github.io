@@ -1,9 +1,9 @@
 /* MD Nexa Arena — mounts the Arena account panel on /play/me/ and
  * /ar/play/me/ as the single account page: one Arena top bar, one identity
- * card, then the useful device-only extras (favourites, best scores, badges,
- * quests) that the old local profile holds. The duplicate local identity
- * blocks are hidden in social.css. When the social layer is disabled this
- * file does nothing, so the page stays exactly as it was. */
+ * card, then the device-only extras (local points, badges, quests, best
+ * scores) that profile.js builds in the same visual language. The old local
+ * identity blocks are not built any more. When the social layer is disabled
+ * this file does nothing and the page keeps only those local extras. */
 (function () {
   'use strict';
   var W = window, D = document;
