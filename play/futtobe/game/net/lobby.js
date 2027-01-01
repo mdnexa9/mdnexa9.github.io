@@ -2,6 +2,7 @@ import { VERSION,LONE_WAIT_MS,INPUT_DELAY,CODE,ID,NAME,MAX_SIGNAL,ROOM_SIZES,ROO
 import { C } from '../game/sim.js'
 import { Mesh } from './mesh.js'
 import { Lockstep } from './lockstep.js'
+import { RoomSocket } from './socket.js'
 
 export function newCode() {
   const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -21,7 +22,7 @@ export class Lobby {
       url.searchParams.set('create','1')
       url.searchParams.set('size',capacity)
     }
-    const ws=this.ws=new WebSocket(url)
+    const ws=this.ws=new RoomSocket(url)
     ws.onopen=()=>this.send('join',prefs.name)
     ws.onmessage=e=>{
       if(this.closed || e.data===ROOM_PONG) return

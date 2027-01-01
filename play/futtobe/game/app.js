@@ -344,6 +344,11 @@ function conclude() {
   paused=true
   clearKeys()
   const {players:ps,winner}=state
+  if(!match) {
+    // MD Nexa: solo result goes to the arena board (KOs + win bonus by field size).
+    const score=Math.round((state.players[me].score||0)*20+(winner===me?50*Math.max(0,names.length-1):0))
+    if(score>0) { try { if(window.parent&&window.parent!==window) window.parent.postMessage({type:'mdn:score',score,game:'futtobe'},'*') } catch {} }
+  }
   const title=winner===-1?'Draw!':winner===me?'Victory!':names[winner]+' wins!'
   dialog(title,'<p>'+(winner===-1?'No survivors':'Last fighter standing')+'</p>')
   if(!match && winner===me) {
