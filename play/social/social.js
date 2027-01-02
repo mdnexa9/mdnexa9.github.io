@@ -311,6 +311,16 @@
         return CFG.url + '/storage/v1/object/public/avatars/' + path;
       });
   }
+  /* Remove an old uploaded picture from the bucket so files do not pile up.
+     Only touches the signed-in player's own folder; errors are ignored. */
+  function deleteAvatarUrl(url, uid) {
+    var m = /\/storage\/v1\/object\/public\/avatars\/([0-9a-f-]+\/pic-[0-9]+\.(?:jpg|jpeg|png|webp))$/.exec(String(url || ''));
+    if (!m || !uid || m[1].indexOf(uid + '/') !== 0) return Promise.resolve(false);
+    if (!sb || !sb.storage) return Promise.resolve(false);
+    return sb.storage.from('avatars').remove([m[1]]).then(function (r) {
+      return !(r && r.error);
+    }, function () { return false; });
+  }
   function dataUrlToBlob(dataUrl) {
     var parts = String(dataUrl || '').split(',');
     var mime = (parts[0] || '').match(/^data:(image\/(?:png|jpe?g|webp));base64$/i);
@@ -728,13 +738,18 @@
       if (!state.me || !state.me.profile) { toast(t('انتظر لحظة ثم أعد المحاولة.', 'Wait a moment and try again.'), true); return; }
       if (f.size > 12 * 1024 * 1024) { toast(t('الصورة كبيرة جدًا (الحد 12 ميغابايت).', 'That image is too big (12 MB max).'), true); return; }
       toast(t('جارٍ رفع الصورة…', 'Uploading your picture…'));
+      var uid = state.me.profile.id;
+      var oldUrl = state.me.profile.avatar_url || '';
+      var newUrl = '';
       resizeImage(f).then(function (blob) {
-        return uploadAvatarBlob(blob, state.me.profile.id);
+        return uploadAvatarBlob(blob, uid);
       }).then(function (url) {
+        newUrl = url;
         return rpc('update_profile', { p_avatar_url: url });
       }).then(function (d) {
         state.me = d;
         dispatch('mdn:me', d);
+        if (oldUrl && oldUrl !== newUrl) deleteAvatarUrl(oldUrl, uid);
         toast(t('حُفظت صورتك ✓', 'Your picture is saved ✓'));
         renderAccountPanel(root);
       }).catch(function (err) {
@@ -742,14 +757,19 @@
         toast(code === 'type' || code === 'read' ? t('اختر صورة JPG أو PNG.', 'Pick a JPG or PNG image.')
           : t('تعذّر رفع الصورة. حاول مرة أخرى.', 'Could not upload the picture. Try again.'), true);
         try { fIn.value = ''; } catch (e) {}
+        /* the freshly uploaded file is not linked to the profile: drop it */
+        if (newUrl) { var nu = newUrl; newUrl = ''; deleteAvatarUrl(nu, uid); }
       });
     });
     var avRm = root.querySelector('[data-act="av-remove"]');
     if (avRm) avRm.addEventListener('click', function () {
       avRm.disabled = true;
+      var rmUid = state.me && state.me.profile ? state.me.profile.id : '';
+      var rmUrl = state.me && state.me.profile ? (state.me.profile.avatar_url || '') : '';
       rpc('update_profile', { p_avatar_url: '' }).then(function (d) {
         state.me = d;
         dispatch('mdn:me', d);
+        if (rmUrl) deleteAvatarUrl(rmUrl, rmUid);
         toast(t('أُزيلت الصورة.', 'Picture removed.'));
         renderAccountPanel(root);
       }).catch(function () {
