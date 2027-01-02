@@ -1173,4 +1173,274 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/offline-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/offline-games/"/>
   </url>
+  <url>
+    <loc>https://mdnexa.online/play/echo-blocks/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/echo-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/echo-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/echo-blocks/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/echo-blocks/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/echo-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/echo-blocks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/echo-blocks/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/echo-cosmos/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/echo-cosmos/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/echo-cosmos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/echo-cosmos/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/echo-cosmos/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/echo-cosmos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/echo-cosmos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/echo-cosmos/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/md-darkflow/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/md-darkflow/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/md-darkflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/md-darkflow/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/md-darkflow/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/md-darkflow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/md-darkflow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/md-darkflow/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/bolt-master/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bolt-master/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bolt-master/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bolt-master/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/bolt-master/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/bolt-master/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/bolt-master/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/bolt-master/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/one-shot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/one-shot/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/one-shot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/one-shot/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/one-shot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/one-shot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/one-shot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/one-shot/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/loop/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/loop/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/loop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/loop/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/loop/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/loop/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/loop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/loop/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/sunforge/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/sunforge/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/sunforge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/sunforge/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/sunforge/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/sunforge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/sunforge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/sunforge/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/cayley/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/cayley/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/cayley/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/cayley/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/cayley/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/cayley/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/cayley/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/cayley/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/ring-battle/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/ring-battle/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/ring-battle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/ring-battle/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/ring-battle/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/ring-battle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/ring-battle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/ring-battle/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/voidsea/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/voidsea/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/voidsea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/voidsea/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/voidsea/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/voidsea/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/voidsea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/voidsea/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/hexgl/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/hexgl/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/hexgl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/hexgl/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/hexgl/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/hexgl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/hexgl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/hexgl/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/skyline/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/skyline/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/skyline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skyline/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/skyline/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/skyline/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/skyline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/skyline/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/kilnheart/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kilnheart/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/kilnheart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kilnheart/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/kilnheart/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/kilnheart/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/kilnheart/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/kilnheart/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/futtobe/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/futtobe/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/futtobe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/futtobe/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/futtobe/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/futtobe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/futtobe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/futtobe/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/play/net-shooter/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/net-shooter/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/net-shooter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/net-shooter/"/>
+  </url>
+  <url>
+    <loc>https://mdnexa.online/ar/play/net-shooter/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mdnexa.online/ar/play/net-shooter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdnexa.online/play/net-shooter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdnexa.online/play/net-shooter/"/>
+  </url>
 </urlset>

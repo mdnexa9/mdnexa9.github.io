@@ -84,7 +84,7 @@ def main():
         _RETIRED_INDEXABLE = set()
     like_slugs = {p.name for p in PLAY.glob("games-like-*") if (p / "index.html").exists()}
     for d in sorted(p.name for p in PLAY.iterdir() if p.is_dir()):
-        if d in {"covers", "launch-kit", "leaderboard", "me", "daily"} or d.endswith("-games"):
+        if d in {"covers", "launch-kit", "leaderboard", "me", "daily", "c", "social"} or d.endswith("-games"):
             continue
         if d in _RETIRED_INDEXABLE or d == "offline-games" or d in like_slugs:
             continue
@@ -133,7 +133,7 @@ def main():
     from genres import CATS as _CATS
     genre_slugs = {v[0] for v in _CATS.values()}
     static = {"leaderboard", "launch-kit", "covers", "me", "daily", "offline-games",
-              "best-browser-games", "daily-games"} | like_slugs
+              "best-browser-games", "daily-games", "c", "social"} | like_slugs
     allowed = set(slugs) | genre_slugs | static
     pages = [ROOT / "index.html", ROOT / "ar" / "index.html",
              PLAY / "index.html", AR / "index.html"]
