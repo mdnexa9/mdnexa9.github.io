@@ -5,6 +5,9 @@
  *   2. Stamps every Gumroad link with utm_* so a click is attributable end to end.
  *   3. Pushes `buy_click` and `outbound_click` into the GTM dataLayer (and to gtag when present).
  *   4. Sends one page hit to the first-party counter.
+ *   5. Fires `home_play_click` (Play links from the official home to the arcade),
+ *      `return_visit` (coming back on a later day) and `d7_return` (coming back
+ *      7+ days after the first visit, once per browser) in the top window.
  *
  * The counter endpoint is resolved in this order:
  *   window.MDNEXA_HIT_URL  ->  <meta name="mdnexa-hit" content="...">  ->  DEFAULT_HIT_URL
@@ -169,6 +172,12 @@
     if (!a) return;
     var href = a.getAttribute('href') || '';
 
+    // Play links that leave the official home page for the arcade.
+    if (/^\/(ar\/)?$/.test(location.pathname) && /^\/(ar\/)?play\//.test(href)) {
+      track('home_play_click', { placement: 'site_home', link_url: href, page_path: location.pathname });
+      return;
+    }
+
     if (href.indexOf('gumroad.com') > -1) {
       var sku = skuOf(a);
       var price = a.getAttribute('data-price') || '';
@@ -242,11 +251,41 @@
     beacon({ p: location.pathname, r: D.referrer || '' });
   }
 
+  // --------------------------------------------------- return visits (D7)
+  // First visit is remembered per browser. A later day fires return_visit
+  // once that day; 7+ days after the first visit fires d7_return once ever.
+  // content_group carries the day bucket (Analytics shows it with no setup).
+  function returnVisit() {
+    if (inFrame()) return;
+    try {
+      if (!/^https?:$/.test(location.protocol)) return;
+      var now = Date.now();
+      var first = +(W.localStorage.getItem('mdn_first_seen') || 0);
+      if (!first) {
+        W.localStorage.setItem('mdn_first_seen', String(now));
+        return;
+      }
+      var days = Math.floor((now - first) / 86400000);
+      if (days < 1) return;
+      var bucket = days >= 31 ? 'd31_plus' : days >= 15 ? 'd15_30' : days >= 7 ? 'd7_14' : days >= 2 ? 'd2_6' : 'd1';
+      var today = new Date().toISOString().slice(0, 10);
+      if (W.localStorage.getItem('mdn_return_day') !== today) {
+        W.localStorage.setItem('mdn_return_day', today);
+        track('return_visit', { content_group: bucket, days_since_first: days, page_path: location.pathname });
+      }
+      if (days >= 7 && W.localStorage.getItem('mdn_d7_sent') !== '1') {
+        W.localStorage.setItem('mdn_d7_sent', '1');
+        track('d7_return', { content_group: bucket, days_since_first: days, page_path: location.pathname });
+      }
+    } catch (e) {}
+  }
+
   // -------------------------------------------------------------------- start
 
   function start() {
     stampAll();
     pageHit();
+    returnVisit();
     D.addEventListener('click', onClick, true);
   }
 

@@ -235,6 +235,8 @@
         ...(st.reply ? { p_parent_id: st.reply.id } : {})
       }).then(function (d) {
         btn.disabled = false;
+        var kind = st.reply ? 'reply' : 'comment';
+        try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event('comment_post', { slug: st.slug, kind: kind, content_group: kind, status: d && d.status }); } catch (e) {}
         st.pick = 0; st.reply = null; ta.value = '';
         S.toast(d.status === 'pending' ? T.sentPending : T.sentVisible);
         load(true);

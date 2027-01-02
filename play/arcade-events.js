@@ -6,8 +6,13 @@
  *
  *   arcade_search   a search was typed        {q_len, results}
  *   arcade_filter   a genre chip was pressed  {cat}
+ *   home_play_click the hero Play now / Surprise me button on the home {placement}
+ *   play_click      a game card was clicked   {slug, from}
  *   game_open       the play page was opened  {slug}
  *   game_start      the game loaded (iframe or inline page) {slug, ms}
+ *   first_game_start the first game this browser ever started {slug, from}
+ *                   (from = home | direct; first_game_start users / home users
+ *                   is the share of visitors who reached a first game)
  *   game_exit       the player left the game  {slug, seconds, content_group: play length bucket}
  *                   The bucket goes in content_group because Analytics reports
  *                   that field without extra setup. Values: play_under_10,
@@ -81,8 +86,28 @@
       var a = e.target && e.target.closest ? e.target.closest('a[data-play]') : null;
       if (!a) return;
       event('play_click', { slug: String(a.getAttribute('data-play') || ''), from: 'index' });
+      try { sessionStorage.setItem('mdn_play_click', '1'); } catch (err) {}
       try { if (W.MDNMetrics && W.MDNMetrics.count) W.MDNMetrics.count('play_click'); } catch (e) {}
     });
+    /* The home hero buttons do not open a game right away (Play now scrolls
+       to the list, Surprise me picks a game), so they get their own event. */
+    D.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.cta .go')) event('home_play_click', { placement: 'hero' });
+      else if (t.closest('#random-game')) event('home_play_click', { placement: 'random' });
+    });
+  }
+
+  /* First game this browser ever starts: one event, never again. */
+  function firstGame(slug) {
+    try {
+      if (localStorage.getItem('mdn_first_game_done')) return;
+      localStorage.setItem('mdn_first_game_done', '1');
+      var from = 'direct';
+      try { if (sessionStorage.getItem('mdn_play_click')) from = 'home'; } catch (e) {}
+      event('first_game_start', { slug: slug, from: from, content_group: from });
+    } catch (e) {}
   }
 
   var RECENT_KEY = 'mdn:recent:v1';
@@ -108,6 +133,7 @@
       if (startSent) return;
       startSent = true;
       event('game_start', { slug: slug, ms: Math.max(0, Math.round(ms)) });
+      firstGame(slug);
     }
     /* When the start card is up (arcade-startend.js), game_start waits for
        the Start press, so the event counts players who really began. */

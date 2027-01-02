@@ -41,6 +41,17 @@
 
   W.MDNGameView = { enabled: true, slug: slug };
 
+  /* GA4: did this visitor open (see) the comments section? One event per page view. */
+  var saidComments = false;
+  function say(name, params) {
+    try { if (W.MDNAnalytics && W.MDNAnalytics.event) W.MDNAnalytics.event(name, params || {}); } catch (e) {}
+  }
+  function commentsOpen(via) {
+    if (saidComments) return;
+    saidComments = true;
+    say('comments_open', { slug: slug, via: via, content_group: via });
+  }
+
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -247,7 +258,11 @@
       if (name === 'scores') loadBoard(false);
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t.getAttribute('data-gv')); });
+      t.addEventListener('click', function () {
+        var name = t.getAttribute('data-gv');
+        show(name);
+        if (name === 'comments') commentsOpen('tab');
+      });
       t.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
@@ -268,6 +283,22 @@
     if (rev) {
       try { new MutationObserver(countComments).observe(rev, { childList: true, subtree: true }); } catch (e) {}
       countComments();
+    }
+    /* comments_open: the comments panel became clearly visible on screen. */
+    var cPanel = gv.querySelector('[data-gv-panel="comments"]');
+    if (cPanel && 'IntersectionObserver' in W) {
+      try {
+        var cio = new W.IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.4) {
+              commentsOpen('view');
+              cio.disconnect();
+              break;
+            }
+          }
+        }, { threshold: [0.4] });
+        cio.observe(cPanel);
+      } catch (e) {}
     }
     wireOverlay();
   }
