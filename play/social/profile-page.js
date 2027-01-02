@@ -177,6 +177,8 @@
       '<button type="button" class="ar-btn" id="pf-copy">' + esc(t('انسخ رابط الملف', 'Copy profile link')) + '</button>' +
       '<a class="ar-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + purl) + '">WhatsApp</a>' +
       '<a class="ar-btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(purl) + '&text=' + encodeURIComponent(shareText) + '">Telegram</a>' +
+      '<a class="ar-btn" target="_blank" rel="noopener nofollow" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(purl) + '">X</a>' +
+      '<button type="button" class="ar-btn" data-share-native data-url="' + esc(purl) + '" data-text="' + esc(shareText) + '">' + esc(t('شارك الملف', 'Share profile')) + '</button>' +
       (isSelf ? '' : '<button type="button" class="ar-btn" id="pf-copy-name">' + esc(t('انسخ اسم المستخدم', 'Copy handle')) + '</button>') +
       (!isSelf && !viewerReg ? '<button type="button" class="ar-btn" id="pf-join">' + esc(t('أنشئ بطاقتك أنت أيضًا', 'Create your own player card')) + '</button>' : '') +
       '</div></section>';

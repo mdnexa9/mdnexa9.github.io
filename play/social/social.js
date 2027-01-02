@@ -102,6 +102,36 @@
   function challengeUrl(code) {
     return location.origin + arenaPath() + '?c=' + encodeURIComponent(code || '');
   }
+  /* Share row used on challenge, profile and community screens. Buttons carry
+     data-url/data-text; one delegated listener below copies or opens the
+     native share sheet. */
+  function shareRow(url, text, o) {
+    o = o || {};
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+    var tg = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    var x = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    var cls = o.sm === false ? 'ar-btn' : 'ar-btn sm';
+    return '<div class="ar-share-row">' +
+      '<a class="' + cls + '" target="_blank" rel="noopener nofollow" href="' + esc(wa) + '">WhatsApp</a>' +
+      '<a class="' + cls + '" target="_blank" rel="noopener nofollow" href="' + esc(tg) + '">Telegram</a>' +
+      '<a class="' + cls + '" target="_blank" rel="noopener nofollow" href="' + esc(x) + '">X</a>' +
+      '<button type="button" class="' + cls + (o.pri ? ' pri' : '') + '" data-share-copy data-url="' + esc(url) + '" data-msg="' + esc(o.copied || t('نُسخ الرابط ✓', 'Link copied ✓')) + '">' + esc(o.copy || t('انسخ الرابط', 'Copy link')) + '</button>' +
+      '<button type="button" class="' + cls + '" data-share-native data-url="' + esc(url) + '" data-text="' + esc(text) + '">' + esc(o.share || t('شارك', 'Share')) + '</button>' +
+      '</div>';
+  }
+  function onShareClick(e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-share-copy], [data-share-native]') : null;
+    if (!b) return;
+    var url = b.getAttribute('data-url') || '';
+    if (b.hasAttribute('data-share-native') && navigator.share) {
+      try {
+        navigator.share({ title: document.title, text: b.getAttribute('data-text') || '', url: url }).catch(function () {});
+        return;
+      } catch (err) {}
+    }
+    copy(url).then(function () { toast(b.getAttribute('data-msg') || t('نُسخ الرابط ✓', 'Link copied ✓')); });
+  }
+  D.addEventListener('click', onShareClick);
   function gameTitleFromPage() {
     var h = D.querySelector('main h1, h1');
     var tx = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : '';
@@ -1081,12 +1111,17 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (!a.parentNode || a.parentNode.querySelector('.ar-nav-link')) continue;
+      var cm = D.createElement('a');
+      cm.className = 'ar-nav-link';
+      cm.href = (AR ? '/ar' : '') + '/play/community/';
+      cm.textContent = t('المجتمع', 'Community');
+      a.parentNode.insertBefore(cm, a.nextSibling);
       var l = D.createElement('a');
       l.className = 'ar-nav-link';
       l.href = arenaPath();
       l.textContent = t('⚔ التحديات', '⚔ Challenges');
       l.style.color = '#8ef0c0';
-      a.parentNode.insertBefore(l, a.nextSibling);
+      a.parentNode.insertBefore(l, cm.nextSibling);
       if (state.me && state.me.profile && !a.parentNode.querySelector('.ar-nav-link.ar-nav-me')) {
         var pm = D.createElement('a');
         pm.className = 'ar-nav-link ar-nav-me';
@@ -1252,6 +1287,7 @@
   /* ---------------------------------------------------------- app shell (v4) */
   var NAV = [
     { key: 'games', href: '/play/', en: 'Games', ar: 'الألعاب' },
+    { key: 'community', href: '/play/community/', en: 'Community', ar: 'المجتمع' },
     { key: 'arena', href: '/play/c/', en: 'Arena', ar: 'الأرينا' },
     { key: 'board', href: '/play/leaderboard/', en: 'Leaderboard', ar: 'الصدارة' },
     { key: 'players', href: '/play/p/', en: 'Players', ar: 'اللاعبون' }
@@ -1294,9 +1330,12 @@
     var alt = (AR ? (location.pathname.replace(/^\/ar/, '') || '/') : '/ar' + location.pathname) + location.search;
     return '<footer class="ar-foot"><span><b>MD Nexa</b> Arena</span><span class="ar-foot-l">' +
       '<a href="' + navPath('/play/') + '">' + esc(t('الألعاب', 'Games')) + '</a>' +
+      '<a href="' + navPath('/play/community/') + '">' + esc(t('المجتمع', 'Community')) + '</a>' +
       '<a href="' + navPath('/play/c/') + '">' + esc(t('التحديات', 'Challenges')) + '</a>' +
       '<a href="' + navPath('/play/leaderboard/') + '">' + esc(t('الصدارة', 'Leaderboard')) + '</a>' +
       '<a href="' + navPath('/play/p/') + '">' + esc(t('اللاعبون', 'Players')) + '</a>' +
+      '<a href="' + navPath('/play/help/') + '">' + esc(t('المساعدة', 'Help')) + '</a>' +
+      '<a href="' + navPath('/contact/') + '">' + esc(t('تواصل', 'Contact')) + '</a>' +
       '<a href="' + (AR ? '/ar/play/me/' : '/play/me/') + '">' + esc(t('حسابي', 'My account')) + '</a>' +
       '<a href="' + esc(alt) + '" hreflang="' + (AR ? 'en' : 'ar') + '" lang="' + (AR ? 'en' : 'ar') + '">' + (AR ? 'English' : 'العربية') + '</a>' +
       '</span></footer>';
@@ -1308,6 +1347,7 @@
     me: function () { return state.me; }, state: state,
     openAuth: openAuth, closeModal: closeModal, errText: errText,
     avatarUrl: avatarUrl, profileUrl: profileUrl, challengeUrl: challengeUrl, arenaPath: arenaPath,
+    shareRow: shareRow,
     copy: copy, toast: toast, renderAccountPanel: renderAccountPanel,
     topBar: topBar, foot: foot, paintTopAuth: paintTopAuth,
     openCreateChallenge: openCreateChallenge, readyPromise: function () { return readyPromise; }

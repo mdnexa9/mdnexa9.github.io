@@ -75,9 +75,14 @@
 
   function shareBox(code, text) {
     var url = S.challengeUrl(code);
+    var input = '<input type="text" readonly value="' + esc(url) + '" aria-label="' + esc(t('رابط التحدي', 'Challenge link')) + '" onclick="this.select()">';
+    if (S.shareRow) {
+      return '<div class="ar-share">' + input + '</div>' +
+        S.shareRow(url, text, { pri: true, copy: t('انسخ الرابط', 'Copy link'), share: t('شارك', 'Share'), copied: t('نُسخ رابط التحدي ✓', 'Challenge link copied ✓') });
+    }
     var wa = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
     var tg = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
-    return '<div class="ar-share"><input type="text" readonly value="' + esc(url) + '" aria-label="' + esc(t('رابط التحدي', 'Challenge link')) + '" onclick="this.select()">' +
+    return '<div class="ar-share">' + input +
       '<button type="button" class="ar-btn pri" data-act="copy-link">' + esc(t('انسخ الرابط', 'Copy link')) + '</button>' +
       '<a class="ar-btn" target="_blank" rel="noopener" href="' + wa + '">WhatsApp</a>' +
       '<a class="ar-btn" target="_blank" rel="noopener" href="' + tg + '">Telegram</a></div>';

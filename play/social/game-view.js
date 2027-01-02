@@ -81,9 +81,11 @@
     '.gv-score{flex:0 0 auto;font-weight:800;font-size:14.5px;color:#8ef0c0;font-variant-numeric:tabular-nums}' +
     '.gv-state{margin:0;padding:12px 14px;border:1px dashed #24304d;border-radius:12px;color:#98a3bf;font-size:13.5px;list-style:none}' +
     '.gv-state button{margin-inline-start:8px;background:none;border:0;color:#5fe3ff;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}' +
+    '.gv-hero-share{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(140,160,255,.35);background:rgba(123,140,248,.14);color:#dfe7ff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;align-self:center}' +
+    '.gv-hero-share:hover{background:rgba(95,227,255,.18);border-color:#5fe3ff;color:#fff}' +
     '.gv-ovbtn{margin:0;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#eef1f9;font:700 14px system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;cursor:pointer}' +
     '.gv-ovbtn:hover{background:rgba(95,227,255,.18);border-color:#5fe3ff}' +
-    '@media(max-width:640px){.gv-tabs{gap:2px;padding:5px;border-radius:14px;top:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gv-tabs::-webkit-scrollbar{display:none}.gv-tab{flex:1 1 auto;font-size:12px;padding:8px 3px;gap:3px;min-height:38px}.gv-card{padding:14px}}';
+    '@media(max-width:640px){.gv-tabs{gap:2px;padding:5px;border-radius:14px;top:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gv-tabs::-webkit-scrollbar{display:none}.gv-tab{flex:1 1 auto;font-size:12px;padding:8px 3px;gap:3px;min-height:38px}.gv-card{padding:14px}.gv-hero-share{min-height:40px;padding:9px 14px;font-size:13px}}';
 
   function injectCss() {
     if (D.getElementById('gv-css')) return;
@@ -216,6 +218,7 @@
     if (crumbs && main.classList.contains('about')) panels.about.insertBefore(crumbs, panels.about.firstChild);
 
     anchor.parentNode.insertBefore(gv, anchor.nextSibling);
+    heroShare(hero);
 
     /* move the page footer below the tabs when it was inside the old main */
     if (footer && main.contains(footer) && main.classList.contains('about')) {
@@ -267,6 +270,32 @@
       countComments();
     }
     wireOverlay();
+  }
+
+  /* Share button next to the game name (phone share sheet, else copy link) */
+  function heroShare(hero) {
+    if (!hero || hero.querySelector('.gv-hero-share')) return;
+    var cta = hero.querySelector('.cta');
+    if (!cta) return;
+    var b = D.createElement('button');
+    b.type = 'button';
+    b.className = 'gv-hero-share';
+    b.textContent = '🔗 ' + (AR ? 'شارك' : 'Share');
+    b.setAttribute('aria-label', AR ? 'شارك هذه اللعبة مع صديق' : 'Share this game with a friend');
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      var h = hero.querySelector('h1');
+      var name = (h && h.textContent.trim()) || String(D.title || '').split('—')[0].trim();
+      var text = name + ' — ' + (AR ? 'العبها مجانًا على MD Nexa Arena' : 'play it free on MD Nexa Arena');
+      var S = W.MDNSocial;
+      if (navigator.share) {
+        try { navigator.share({ title: name, text: text, url: url }).catch(function () {}); return; } catch (e) {}
+      }
+      var done = function () { if (S && S.toast) S.toast(AR ? 'نُسخ رابط اللعبة ✓' : 'Game link copied ✓'); };
+      if (S && S.copy) S.copy(url).then(done);
+      else { try { if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {}); } catch (e) {} }
+    });
+    cta.appendChild(b);
   }
 
   /* ---------------------------------------------------------------- scores */

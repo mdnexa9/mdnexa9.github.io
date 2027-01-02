@@ -608,3 +608,32 @@ html.ar-unified #mdn-profile .mdn-btn:hover { border-color: rgba(255, 255, 255, 
 .ar-hero-main .ar-ring { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 12px 36px -12px rgba(123, 140, 248, .8); }
 @keyframes arGlow { from { transform: translate3d(-8%, 0, 0); opacity: .55; } to { transform: translate3d(10%, 14px, 0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ar-hero-card::after { animation: none; opacity: .7; } }
+
+/* ------------------------------------------- stage 3: community + help */
+.ar-share-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.ar-share-row .ar-btn { margin: 0; }
+.ar-comm-tabs { margin-top: 4px; }
+.ar-comm-list { display: flex; flex-direction: column; gap: 12px; }
+.ar-comm-item { margin: 0; }
+.ar-comm-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.ar-comm-head time { margin-inline-start: auto; font-size: 12px; }
+.ar-comm-body { margin: 0 0 8px; color: #dfe6f8; font-size: 14.5px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
+.ar-comm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.ar-comm-game { color: #7ee7ff; text-decoration: none; font-weight: 650; }
+.ar-comm-game:hover { text-decoration: underline; }
+.ar-comm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ar-comm-player { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; text-decoration: none; color: var(--ar-text); margin: 0; padding: 14px 10px; }
+.ar-comm-player:hover { border-color: rgba(126, 231, 255, .4); }
+.ar-comm-player small { color: var(--ar-mut); font-size: 12px; line-height: 1.4; }
+.ar-comm-sent h3 { margin: 0 0 6px; color: #8ef0c0; font-size: 18px; }
+.ar-comm-sent p { margin: 0 0 12px; color: var(--ar-mut); }
+.ar-faq { border: 1px solid var(--ar-line); border-radius: 14px; background: rgba(4, 7, 16, .45); margin: 8px 0 0; overflow: hidden; }
+.ar-faq summary { cursor: pointer; list-style: none; padding: 13px 15px; font-weight: 700; color: #e9eeff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ar-faq summary::-webkit-details-marker { display: none; }
+.ar-faq summary::after { content: "+"; color: var(--ar-cyan); font-size: 18px; font-weight: 700; flex: 0 0 auto; }
+.ar-faq[open] summary::after { content: "–"; }
+.ar-faq[open] summary { background: rgba(78, 213, 255, .07); }
+.ar-faq-a { padding: 0 15px 14px; color: var(--ar-mut); font-size: 14.5px; line-height: 1.7; }
+.ar-faq-a p { margin: 8px 0 0; }
+#cc-page { opacity: .75; }
+@media (max-width: 640px) { .ar-comm-head time { margin-inline-start: 0; } }
