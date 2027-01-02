@@ -1,8 +1,10 @@
 /* MD Nexa Arena — moderation (/play/mod/ and /ar/play/mod/).
  * Only accounts listed in the private moderators table can use it.
- * Two queues:
+ * Three queues:
  *   Comments — pending / hidden / visible comments (approve, hide, reject).
  *   Feedback — messages from the community form (new / read / done).
+ *   Room chat — reported / recent / deleted messages from game rooms
+ *               (delete removes a message from the room, restore puts it back).
  * Every action goes through a server-side RPC.
  */
 (function () {
@@ -26,7 +28,14 @@
     deniedTitle: t('هذه الصفحة للمشرفين فقط', 'Moderators only'),
     deniedText: t('سجّل الدخول بحساب مصرّح له من لوحة الإعدادات. إن كنت لاعبًا، يمكنك الإبلاغ عن أي تعليق مخالف من صفحة اللعبة.', 'Sign in with an account listed by the site owner. If you are a player, you can report a bad comment from the game page.'),
     back: t('← كل الألعاب', '← All games'),
-    modeComments: t('التعليقات', 'Comments'), modeFeedback: t('رسائل اللاعبين', 'Player messages'),
+    modeComments: t('التعليقات', 'Comments'), modeFeedback: t('رسائل اللاعبين', 'Player messages'), modeChat: t('دردشة الغرف', 'Room chat'),
+    chatLead: t('رسائل دردشة غرف Futtobe وNet Shooter. احذف الرسالة المخالفة فتختفي من الغرفة، أو استعدها.', 'Messages from the Futtobe and Net Shooter room chat. Delete a bad message to remove it from the room, or restore it.'),
+    chatReported: t('المبلّغ عنها', 'Reported'), chatRecent: t('الأحدث', 'Recent'), chatDeleted: t('المحذوفة', 'Deleted'),
+    emptyChat: t('لا رسائل في هذه القائمة.', 'No messages in this list.'),
+    chatDel: t('حذف', 'Delete'), chatRestore: t('استعادة', 'Restore'),
+    confirmChatDel: t('حذف هذه الرسالة من الغرفة؟', 'Delete this message from the room?'),
+    okChatDel: t('حُذفت الرسالة ✓', 'Message deleted ✓'), okChatRestore: t('أُعيدت الرسالة ✓', 'Message restored ✓'),
+    roomLabel: t('الغرفة', 'Room'), roomGame: { futtobe: 'Futtobe', 'net-shooter': 'Net Shooter' },
     modeAria: t('نوع قائمة الإشراف', 'Moderation queue'),
     tabPending: t('قيد المراجعة', 'Pending'), tabHidden: t('مخفية', 'Hidden'), tabVisible: t('منشورة', 'Visible'),
     fbNew: t('جديدة', 'New'), fbRead: t('مقروءة', 'Read'), fbDone: t('منجزة', 'Done'),
@@ -63,13 +72,44 @@
   }
   if (!S || !S.enabled) { soon(); return; }
 
-  var st = { mode: 'comments', status: 'pending', data: null, fbStatus: 'new', fb: null, fbNew: 0, busy: false };
+  var st = { mode: 'comments', status: 'pending', data: null, fbStatus: 'new', fb: null, fbNew: 0, chat: null, chatFilter: 'reported', chatNew: 0, busy: false };
 
   function modeSwitch() {
     return '<div class="ar-seg" role="group" aria-label="' + esc(T.modeAria) + '" style="margin-bottom:12px">' +
       '<button type="button" data-mode="comments" class="' + (st.mode === 'comments' ? 'on' : '') + '" aria-pressed="' + (st.mode === 'comments') + '">' + esc(T.modeComments) + '</button>' +
       '<button type="button" data-mode="feedback" class="' + (st.mode === 'feedback' ? 'on' : '') + '" aria-pressed="' + (st.mode === 'feedback') + '">' + esc(T.modeFeedback) + (st.fbNew ? ' <b>' + fmt(st.fbNew) + '</b>' : '') + '</button>' +
+      '<button type="button" data-mode="chat" class="' + (st.mode === 'chat' ? 'on' : '') + '" aria-pressed="' + (st.mode === 'chat') + '">' + esc(T.modeChat) + (st.chatNew ? ' <b>' + fmt(st.chatNew) + '</b>' : '') + '</button>' +
       '</div>';
+  }
+  function roomShort(r) {
+    r = String(r || '');
+    return r.length > 16 ? r.slice(0, 8) + '…' : r;
+  }
+  function chatHtml() {
+    var d = st.chat || { items: [], counts: {} };
+    var c = d.counts || {};
+    var tabs = [['reported', T.chatReported], ['recent', T.chatRecent], ['deleted', T.chatDeleted]].map(function (x) {
+      return '<button type="button" data-chat-filter="' + x[0] + '" aria-pressed="' + (st.chatFilter === x[0] ? 'true' : 'false') + '" class="' + (st.chatFilter === x[0] ? 'on' : '') + '">' +
+        esc(x[1]) + (c[x[0]] != null ? ' <b>' + fmt(c[x[0]]) + '</b>' : '') + '</button>';
+    }).join('');
+    var items = (d.items || []).map(function (x) {
+      var acts = x.deleted_at
+        ? '<button type="button" class="ar-btn pri sm" data-chat-act="restore" data-id="' + x.id + '">' + esc(T.chatRestore) + '</button>'
+        : '<button type="button" class="ar-btn danger sm" data-chat-act="delete" data-id="' + x.id + '">' + esc(T.chatDel) + '</button>';
+      return '<article class="ar-mod-item">' +
+        '<div class="ar-mod-head"><i class="ar-chip">' + esc(T.roomGame[x.game] || x.game) + '</i>' +
+        '<b>' + esc(x.nickname || T.author) + '</b>' +
+        '<span class="ar-muted">' + esc(T.roomLabel) + ' <bdi dir="ltr" title="' + esc(x.room) + '">' + esc(roomShort(x.room)) + '</bdi></span>' +
+        (x.reports ? '<i class="ar-pend">' + esc(fmt(x.reports) + ' ' + T.reports) + '</i>' : '') +
+        (x.deleted_at ? '<i class="ar-pend">' + esc(T.chatDeleted) + '</i>' : '') +
+        '<time>' + esc(S.dateStr(x.created_at)) + '</time></div>' +
+        '<p class="ar-mod-body">' + esc(x.body) + '</p>' +
+        '<div class="ar-mod-acts">' + acts + '</div>' +
+        '</article>';
+    }).join('');
+    return '<p class="ar-muted" style="margin-top:-4px">' + esc(T.chatLead) + '</p>' +
+      '<div class="ar-tabs" role="group">' + tabs + '</div>' +
+      (items || '<div class="ar-state">' + esc(T.emptyChat) + '</div>');
   }
   function feedbackHtml() {
     var d = st.fb || { items: [], counts: {} };
@@ -137,7 +177,7 @@
       '<h1 class="ar-h1">' + esc(T.title) + '</h1>' +
       '<p class="ar-lead">' + esc(T.lead) + '</p>' +
       modeSwitch() +
-      (st.mode === 'comments' ? commentsHtml() : feedbackHtml()) +
+      (st.mode === 'comments' ? commentsHtml() : st.mode === 'feedback' ? feedbackHtml() : chatHtml()) +
       '<p><a class="ar-btn" href="' + home('/play/') + '">' + esc(T.back) + '</a></p>' + S.foot();
     if (S.paintTopAuth) S.paintTopAuth();
 
@@ -146,7 +186,7 @@
         var m = b.getAttribute('data-mode');
         if (m === st.mode) return;
         st.mode = m;
-        if (m === 'feedback' && !st.fb) load();
+        if ((m === 'feedback' && !st.fb) || (m === 'chat' && !st.chat)) load();
         else render();
       });
     });
@@ -167,6 +207,15 @@
     });
     root.querySelectorAll('[data-fb-act]').forEach(function (b) {
       b.addEventListener('click', function () { fbAct(b); });
+    });
+    root.querySelectorAll('[data-chat-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        st.chatFilter = b.getAttribute('data-chat-filter');
+        load();
+      });
+    });
+    root.querySelectorAll('[data-chat-act]').forEach(function (b) {
+      b.addEventListener('click', function () { chatAct(b); });
     });
   }
 
@@ -206,6 +255,25 @@
     });
   }
 
+  function chatAct(btn) {
+    if (st.busy) return;
+    var action = btn.getAttribute('data-chat-act');
+    var id = +btn.getAttribute('data-id');
+    if (action === 'delete' && !W.confirm(T.confirmChatDel)) return;
+    st.busy = true;
+    btn.disabled = true;
+    S.rpc('moderate_room_chat', { p_id: id, p_action: action }).then(function (d) {
+      if (d && d.ok === false) throw { code: d.error || '' };
+      S.toast(action === 'delete' ? T.okChatDel : T.okChatRestore);
+      st.busy = false;
+      load();
+    }).catch(function () {
+      btn.disabled = false;
+      st.busy = false;
+      S.toast(T.fail, true);
+    });
+  }
+
   function denied() {
     root.innerHTML = topBar() + '<p class="ar-eyebrow">MODERATION</p><h1 class="ar-h1">' + esc(T.deniedTitle) + '</h1>' +
       '<div class="ar-state bad">' + esc(T.deniedText) + '</div>' +
@@ -214,6 +282,13 @@
   function load() {
     root.innerHTML = topBar() + '<div class="ar-state">' + esc(T.loading) + '</div>';
     S.readyPromise().then(function () {
+      if (st.mode === 'chat') {
+        return S.rpc('moderation_room_chat', { p_filter: st.chatFilter, p_limit: 50 }).then(function (d) {
+          if (!d || d.ok === false) throw { code: (d && d.error) || '' };
+          st.chat = d;
+          st.chatNew = (d.counts && d.counts.reported) || 0;
+        });
+      }
       if (st.mode === 'feedback') {
         return S.rpc('moderation_feedback', { p_status: st.fbStatus, p_limit: 50 }).then(function (d) {
           if (!d || d.ok === false) throw { code: (d && d.error) || '' };
@@ -231,6 +306,11 @@
           if (!d || d.ok === false) return;
           var n = (d.counts && d.counts.new) || 0;
           if (n !== st.fbNew) { st.fbNew = n; var sw = root.querySelector('[data-mode="feedback"]'); if (sw) sw.innerHTML = esc(T.modeFeedback) + (n ? ' <b>' + fmt(n) + '</b>' : ''); }
+        }).catch(function () {});
+        S.rpc('moderation_room_chat', { p_filter: 'reported', p_limit: 1 }).then(function (d) {
+          if (!d || d.ok === false) return;
+          var n = (d.counts && d.counts.reported) || 0;
+          if (n !== st.chatNew) { st.chatNew = n; var cw = root.querySelector('[data-mode="chat"]'); if (cw) cw.innerHTML = esc(T.modeChat) + (n ? ' <b>' + fmt(n) + '</b>' : ''); }
         }).catch(function () {});
       }
     }).catch(function (e) {

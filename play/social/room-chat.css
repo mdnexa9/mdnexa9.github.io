@@ -1,0 +1,223 @@
+/* MD Nexa Arena — small room chat (Futtobe + Net Shooter rooms only, stage 4). */
+#mdn-roomchat {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: 10px;
+  z-index: 35;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.35;
+  text-align: start;
+  max-width: calc(100vw - 20px);
+}
+#mdn-roomchat.rc-fixed { position: fixed; }
+#mdn-roomchat[hidden] { display: none !important; }
+#mdn-roomchat * { box-sizing: border-box; }
+
+#mdn-roomchat .rc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 231, 255, .28);
+  background: rgba(8, 10, 22, .86);
+  color: #eaf0ff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .8);
+}
+#mdn-roomchat .rc-pill:hover, #mdn-roomchat .rc-pill:focus-visible { border-color: #4ed5ff; outline: none; }
+#mdn-roomchat .rc-badge {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #4ed5ff;
+  color: #06101f;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+}
+#mdn-roomchat .rc-badge[hidden] { display: none; }
+
+#mdn-roomchat .rc-box {
+  width: 268px;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(126, 231, 255, .24);
+  background: rgba(8, 10, 22, .93);
+  color: #e9eeff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .9);
+  overflow: hidden;
+}
+#mdn-roomchat .rc-box[hidden] { display: none; }
+#mdn-roomchat .rc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: rgba(78, 213, 255, .08);
+  font-size: 12px;
+  font-weight: 800;
+  color: #dff6ff;
+}
+#mdn-roomchat .rc-pub {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 10px;
+  font-weight: 500;
+  color: #8f9bb8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mdn-roomchat .rc-x {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+  color: #cfd8f2;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+#mdn-roomchat .rc-x:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+#mdn-roomchat .rc-list {
+  list-style: none;
+  margin: 0;
+  padding: 7px 10px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 148px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#mdn-roomchat .rc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+#mdn-roomchat .rc-nick {
+  flex: 0 1 auto;
+  max-width: 42%;
+  color: #7ee7ff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mdn-roomchat .rc-item.mine .rc-nick { color: #b9a3ff; }
+#mdn-roomchat .rc-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #eef2ff;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  white-space: pre-line;
+}
+#mdn-roomchat .rc-item time {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  color: #6f7b96;
+}
+#mdn-roomchat .rc-rep {
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  padding: 0 1px;
+  color: #7b87a6;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+#mdn-roomchat .rc-rep:hover { color: #ffb86b; }
+#mdn-roomchat .rc-rep.done { color: #8ef0c0; cursor: default; }
+#mdn-roomchat .rc-empty {
+  margin: 0;
+  padding: 10px 12px;
+  color: #8f9bb8;
+  font-size: 12px;
+  text-align: center;
+}
+#mdn-roomchat .rc-empty[hidden] { display: none; }
+#mdn-roomchat .rc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 10px 0;
+}
+#mdn-roomchat .rc-q {
+  border: 1px solid rgba(255, 255, 255, .13);
+  background: rgba(255, 255, 255, .045);
+  color: #dfe7ff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#mdn-roomchat .rc-q:hover, #mdn-roomchat .rc-q:focus-visible { border-color: #4ed5ff; outline: none; }
+#mdn-roomchat .rc-form {
+  display: flex;
+  gap: 6px;
+  padding: 7px 10px 8px;
+}
+#mdn-roomchat .rc-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid #2a3350;
+  background: #11162a;
+  color: #eef2ff;
+  font: inherit;
+  font-size: 12.5px;
+}
+#mdn-roomchat .rc-form input::placeholder { color: #71809f; }
+#mdn-roomchat .rc-form input:focus { outline: none; border-color: #4ed5ff; }
+#mdn-roomchat .rc-send {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(96deg, #4ed5ff, #7b8cf8);
+  color: #06101f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#mdn-roomchat .rc-send:disabled { opacity: .55; cursor: default; }
+#mdn-roomchat .rc-note {
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 11px;
+  color: #8ef0c0;
+}
+#mdn-roomchat .rc-note:empty { display: none; }
+#mdn-roomchat .rc-note.bad { color: #ffb86b; }
+
+@media (max-width: 480px) {
+  #mdn-roomchat { inset-inline-start: 8px; bottom: 8px; }
+  #mdn-roomchat .rc-box { width: 244px; }
+  #mdn-roomchat .rc-list { max-height: 120px; }
+  #mdn-roomchat .rc-pill { height: 34px; padding: 0 10px; font-size: 12px; }
+}
+@media (max-height: 460px) {
+  #mdn-roomchat .rc-list { max-height: 84px; }
+  #mdn-roomchat .rc-quick { padding-top: 3px; }
+}
