@@ -51,10 +51,12 @@
   var S = AR ? {
     brand: 'أركيد MD Nexa', play: '▶ العب', best: 'أفضل نتيجة', newBest: '★ رقم قياسي جديد',
     again: '▶ العب مرة أخرى', next: 'جرّب لعبة أخرى →', close: 'إغلاق',
+    share: '↗ شارك نتيجتك', challenge: '⚔ تحدَّ صديقًا',
     round: 'انتهت الجولة', pts: 'نقطة', startAria: 'ابدأ اللعبة'
   } : {
     brand: 'MD Nexa Arcade', play: '▶ Play', best: 'Best', newBest: '★ New best',
     again: '▶ Play again', next: 'Try another game →', close: 'Close',
+    share: '↗ Share score', challenge: '⚔ Challenge a friend',
     round: 'Round over', pts: 'score', startAria: 'Start the game'
   };
 
@@ -346,6 +348,26 @@
       }
     });
     row.appendChild(again);
+    if (score > 0 && W.MDNShare && typeof W.MDNShare.share === 'function') {
+      var sh = D.createElement('button');
+      sh.type = 'button'; sh.id = 'mdn-se-share'; sh.className = 'btn ghost'; sh.textContent = S.share;
+      sh.addEventListener('click', function () {
+        track('share_click', { slug: SLUG, score: score });
+        var nm = '';
+        try { nm = (W.MDN && W.MDN.autoName && W.MDN.autoName()) || ''; } catch (e) {}
+        try { W.MDNShare.share(SLUG, score, nm); } catch (e) {}
+      });
+      row.appendChild(sh);
+    }
+    if (W.MDNSocial && typeof W.MDNSocial.openCreateChallenge === 'function') {
+      var ch = D.createElement('button');
+      ch.type = 'button'; ch.id = 'mdn-se-challenge'; ch.className = 'btn ghost'; ch.textContent = S.challenge;
+      ch.addEventListener('click', function () {
+        track('challenge_click', { slug: SLUG, score: score });
+        try { W.MDNSocial.openCreateChallenge(SLUG, ovHeading()); } catch (e) {}
+      });
+      row.appendChild(ch);
+    }
     var nl = nextLink();
     var next = D.createElement('a');
     next.className = 'btn ghost'; next.textContent = S.next;

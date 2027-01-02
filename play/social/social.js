@@ -1239,6 +1239,10 @@
         setupChallengePlay(slug);
         if (D.readyState === 'complete') hookScores(slug);
         else W.addEventListener('load', function () { hookScores(slug); });
+      } else if (slug && /^\/(?:ar\/)?play\/[a-z0-9-]+\/$/.test(location.pathname)) {
+        /* Landing page with the game inside: its scores go to the arena too. */
+        if (D.readyState === 'complete') hookScores(slug);
+        else W.addEventListener('load', function () { hookScores(slug); });
       }
       dispatch('mdn:social-ready', { enabled: true });
       if (readyDone) { var done = readyDone; readyDone = null; done(true); }
@@ -1367,7 +1371,11 @@
       card.parentNode.insertBefore(rev, card.nextSibling);
     }
   }
-  function initLanding() { moveReviews(); harmonizeRating(); }
+  function initLanding() {
+    /* game-view.js builds the tabbed layout on game pages; leave it alone */
+    if (W.MDNGameView && W.MDNGameView.enabled) return;
+    moveReviews(); harmonizeRating();
+  }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', initLanding);
   else initLanding();
   W.addEventListener('load', initLanding);
