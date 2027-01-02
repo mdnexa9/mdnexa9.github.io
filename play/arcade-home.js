@@ -130,7 +130,7 @@
 
   /* ----------------------------------------------------- continue playing row */
   function renderRecent() {
-    var week = D.getElementById('week');
+    var week = D.getElementById('week') || D.getElementById('daily') || D.getElementById('most-played');
     if (!week || !DATA.length) return;
     var box = D.getElementById('recent');
     if (!box) {
@@ -273,7 +273,7 @@
   }
   function renderDaily() {
     if (!DATA.length) return;
-    var week = D.getElementById('week');
+    var week = D.getElementById('week') || D.getElementById('daily') || D.getElementById('most-played');
     if (!week || !week.parentNode) return;
     var box = D.getElementById('daily');
     dailyCss();
